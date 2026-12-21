@@ -1,0 +1,29 @@
+# Archives, symbols & local IDE/OS artifacts
+*.zip
+*.7z
+*.pdb
+*.tmp
+bin/
+obj/
+.vs/
+.vscode/
+Thumbs.db
+Desktop.ini
+*.user
+
+# User secrets, runtime settings & backups (never commit personal configs)
+settings.json
+*.backup.json
+ai_conversations.json
+dieline_library.json
+
+# Keep curated acceptance screenshots & UI audit evidence under 验收1.0,
+# while ignoring temporary regression outputs and test harness binaries
+验收1.0/*
+!验收1.0/UI/
+验收1.0/UI/*
+!验收1.0/UI/*.png
+!验收1.0/UI/ui_audit_bounds.txt
+!验收1.0/包装刀线验收/
+!验收1.0/智能与刀模升级验收/
+!验收1.0/生产升级验收/

@@ -1,0 +1,675 @@
+<UserControl xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Foreground="{DynamicResource TextPrimaryBrush}"
+             Background="{DynamicResource DrawerSurfaceBg}"
+             FontSize="13.5"
+             FontFamily="{DynamicResource UiFontFamily}"
+             TextOptions.TextFormattingMode="Ideal"
+             TextOptions.TextRenderingMode="Grayscale"
+             UseLayoutRounding="True"
+             SnapsToDevicePixels="True">
+    <Grid x:Name="SerialRootGrid" Background="{DynamicResource DrawerSurfaceBg}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition x:Name="RightPanelCol" Width="312"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ==================== Zone 1: Left / Center White-Paper Preview Hero ==================== -->
+        <Grid Grid.Column="0" Background="{DynamicResource DrawerSurfaceBg}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- 1. Minimal Borderless Top Control Bar: Centered 整版 / 单码 + Narrow Drawer & Fallback Triggers -->
+            <Grid Grid.Row="0" Margin="16,10,16,4" MinHeight="34">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Left subtle range / slot context (collapsed when ultra-narrow) -->
+                <StackPanel x:Name="TopRangeHost" Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,8,0">
+                    <Border x:Name="TaskSlotBadge"
+                            Visibility="Collapsed"
+                            Margin="0,0,8,0"
+                            Padding="8,2"
+                            CornerRadius="10"
+                            Background="{DynamicResource HoverBg}"
+                            VerticalAlignment="Center">
+                        <TextBlock x:Name="TaskSlotText"
+                                   FontSize="11.5"
+                                   FontWeight="Medium"
+                                   Foreground="{DynamicResource TextPrimaryBrush}"/>
+                    </Border>
+                    <TextBlock x:Name="First"
+                               Style="{DynamicResource MonoText}"
+                               FontSize="12"
+                               Foreground="{DynamicResource TextSecondaryBrush}"
+                               VerticalAlignment="Center"/>
+                    <TextBlock x:Name="RangeDash"
+                               Text=" – "
+                               FontSize="12"
+                               Foreground="{DynamicResource TextMutedBrush}"
+                               VerticalAlignment="Center"/>
+                    <TextBlock x:Name="Last"
+                               Style="{DynamicResource MonoText}"
+                               FontSize="12"
+                               Foreground="{DynamicResource TextSecondaryBrush}"
+                               VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <!-- Centered Segmented Switch: 整版 / 单码 -->
+                <Border x:Name="PreviewModeTrack" Grid.Column="1" Style="{DynamicResource SegmentedTrack}" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <StackPanel x:Name="PreviewModePanel" Orientation="Horizontal">
+                        <RadioButton x:Name="ModeSheet" Style="{DynamicResource SegmentedSliderItem}" Content="整版" IsChecked="True" Padding="18,4"/>
+                        <RadioButton x:Name="ModeSingle" Style="{DynamicResource SegmentedSliderItem}" Content="单码" Padding="18,4"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Right: 参数 drawer toggle (always reachable; highlights when collapsed/narrow) -->
+                <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <Button x:Name="ToggleParamsBtn"
+                            Style="{DynamicResource GhostButtonCompact}"
+                            Height="30"
+                            Padding="10,0"
+                            ToolTip="展开或收起右侧参数栏">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <ContentControl x:Name="ToggleParamsIcon" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="参数" FontSize="12.5" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </Grid>
+
+            <!-- 2. Contextual Non-Blocking Banner Host (Missing Fields / Validation Errors) -->
+            <Border x:Name="BannerHost" Grid.Row="1" Margin="16,4,16,4" Visibility="Collapsed"/>
+
+            <!-- 3. White-Paper Preview Stage (Min 16 DIP breathing margin; SHARP CornerRadius="0" on artwork!) -->
+            <Border x:Name="Paper"
+                    Grid.Row="2"
+                    Margin="16,12,16,12"
+                    Background="Transparent"
+                    ClipToBounds="True">
+                <Grid>
+                    <!-- Whole Sheet Preview (ScrollViewer enables smooth 25%-800% cursor-centered wheel zoom & drag-pan!) -->
+                    <ScrollViewer x:Name="SheetScroll"
+                                  HorizontalScrollBarVisibility="Auto"
+                                  VerticalScrollBarVisibility="Auto"
+                                  PanningMode="Both"
+                                  Focusable="False"
+                                  FocusVisualStyle="{x:Null}"
+                                  Background="Transparent">
+                        <Border x:Name="SheetWrap"
+                                Background="{DynamicResource CanvasPaperBg}"
+                                BorderThickness="0"
+                                CornerRadius="0"
+                                Padding="12"
+                                Margin="20"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center">
+                            <Border.Effect>
+                                <DropShadowEffect Color="{DynamicResource ShadowColor}" BlurRadius="22" ShadowDepth="6" Opacity="0.22"/>
+                            </Border.Effect>
+                            <Border.LayoutTransform>
+                                <ScaleTransform x:Name="SheetZoomTransform" ScaleX="1" ScaleY="1"/>
+                            </Border.LayoutTransform>
+                            <Image x:Name="Sheet"
+                                   Stretch="Uniform"
+                                   RenderOptions.BitmapScalingMode="HighQuality"/>
+                        </Border>
+                    </ScrollViewer>
+
+                    <!-- Single Barcode Preview (ScrollViewer enables 25%-800% wheel zoom & drag-pan with SHARP CornerRadius="0" white label sheet!) -->
+                    <ScrollViewer x:Name="SingleScroll"
+                                  Visibility="Collapsed"
+                                  HorizontalScrollBarVisibility="Auto"
+                                  VerticalScrollBarVisibility="Auto"
+                                  PanningMode="Both"
+                                  Focusable="False"
+                                  FocusVisualStyle="{x:Null}"
+                                  Background="Transparent">
+                        <Border x:Name="SingleWrap"
+                                Background="{DynamicResource CanvasPaperBg}"
+                                BorderThickness="0"
+                                CornerRadius="0"
+                                Padding="32,26"
+                                Margin="20"
+                                MaxWidth="560"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center">
+                            <Border.Effect>
+                                <DropShadowEffect Color="{DynamicResource ShadowColor}" BlurRadius="22" ShadowDepth="6" Opacity="0.22"/>
+                            </Border.Effect>
+                            <Border.LayoutTransform>
+                                <ScaleTransform x:Name="SingleZoomTransform" ScaleX="1" ScaleY="1"/>
+                            </Border.LayoutTransform>
+                            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <Image x:Name="Sample"
+                                       Stretch="Uniform"
+                                       MaxHeight="164"
+                                       MinHeight="84"
+                                       RenderOptions.BitmapScalingMode="HighQuality"
+                                       ToolTip="当前页首个条码"/>
+                                <TextBlock x:Name="SingleCodeLabel"
+                                           Style="{DynamicResource MonoText}"
+                                           FontSize="13.5"
+                                           FontWeight="Medium"
+                                           Foreground="#202020"
+                                           HorizontalAlignment="Center"
+                                           Margin="0,14,0,4"/>
+                                <TextBlock x:Name="SingleSpecLabel"
+                                           FontSize="12"
+                                           Foreground="#555555"
+                                           HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+                    </ScrollViewer>
+
+                    <!-- Empty / Invalid Params Placeholder -->
+                    <ContentControl x:Name="Empty"
+                                    Visibility="Collapsed"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"/>
+                </Grid>
+            </Border>
+
+            <!-- 4. Bottom Floating Zoom & Page Controls (Matches 04-流水码.png) + Narrow Fallback CTA -->
+            <Grid Grid.Row="3" Margin="16,2,16,14">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <WrapPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <!-- Floating Zoom Pill: - 100% + | 自适应 -->
+                    <Border x:Name="ZoomPill" Style="{DynamicResource ZoomPillBar}" Margin="0,0,10,4">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Button x:Name="ZoomOutBtn" Style="{DynamicResource IconButtonCompact}" Width="26" Height="26" ToolTip="缩小预览（滚轮向下）"/>
+                            <Button x:Name="ZoomResetBtn" Style="{DynamicResource GhostButtonCompact}" Height="26" Padding="8,0" ToolTip="恢复 100% 预览（双击画布复位）">
+                                <TextBlock x:Name="ZoomLabel" Text="100%" FontSize="12.5" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center"/>
+                            </Button>
+                            <Button x:Name="ZoomInBtn" Style="{DynamicResource IconButtonCompact}" Width="26" Height="26" ToolTip="放大预览（滚轮向上）"/>
+                            <Rectangle Style="{DynamicResource HairlineVertical}" Height="14" Margin="4,0"/>
+                            <Button x:Name="ZoomFitBtn" Style="{DynamicResource GhostButtonCompact}" Height="26" Padding="9,0" Content="自适应" ToolTip="适应画布并居中复位（双击画布）"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Floating Page Stepper Pill: < 1 / 6 > >> -->
+                    <Border x:Name="PagePill" Style="{DynamicResource ZoomPillBar}" Margin="0,0,0,4">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Button x:Name="Prev" Style="{DynamicResource IconButtonCompact}" Width="26" Height="26"/>
+                            <TextBox x:Name="Page"
+                                     Style="{DynamicResource BorderlessReadOnlyTextBox}"
+                                     IsReadOnly="False"
+                                     Background="Transparent"
+                                     BorderThickness="0"
+                                     Width="32"
+                                     Height="24"
+                                     Padding="0"
+                                     FontSize="12.5"
+                                     Text="1"
+                                     TextAlignment="Center"
+                                     VerticalContentAlignment="Center"
+                                     Foreground="{DynamicResource TextPrimaryBrush}"
+                                     ToolTip="输入页码后回车跳转"/>
+                            <TextBlock x:Name="Pages"
+                                       FontSize="12.5"
+                                       Foreground="{DynamicResource TextSecondaryBrush}"
+                                       VerticalAlignment="Center"
+                                       Margin="0,0,4,0"
+                                       Text="/ 2"/>
+                            <Button x:Name="Next" Style="{DynamicResource IconButtonCompact}" Width="26" Height="26"/>
+                            <Button x:Name="End" Style="{DynamicResource IconButtonCompact}" Width="24" Height="26" Margin="2,0,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Always-reachable collapsed/narrow fallback export CTA -->
+                    <Button x:Name="CollapsedExportBtn"
+                            Style="{DynamicResource PrimaryButtonCompact}"
+                            Visibility="Collapsed"
+                            Height="34"
+                            Padding="16,0"
+                            Margin="10,0,0,4"
+                            Content="导出流水码"/>
+                </WrapPanel>
+
+                <!-- Subtle single-line carton/dieline info under pills (wraps cleanly on narrow panes) -->
+                <WrapPanel x:Name="CanvasMetaRow" Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,4,0,0">
+                    <TextBlock x:Name="Location"
+                               Style="{DynamicResource CaptionText}"
+                               FontSize="12"
+                               Margin="0,0,8,0"/>
+                    <TextBlock x:Name="DieInfo"
+                               Style="{DynamicResource CaptionText}"
+                               FontSize="12"/>
+                </WrapPanel>
+            </Grid>
+        </Grid>
+
+        <!-- ==================== Backdrop for Narrow Overlay Drawer Mode (< 760 DIP) ==================== -->
+        <Border x:Name="DrawerBackdrop"
+                Grid.Column="0"
+                Grid.ColumnSpan="2"
+                Background="{DynamicResource OverlayBackdropBrush}"
+                Visibility="Collapsed"
+                Panel.ZIndex="40"/>
+
+        <!-- ==================== Zone 2: Right Parameter Column (W=312; Converts to Overlay Drawer < 760 DIP) ==================== -->
+        <Border x:Name="RightPanel"
+                Grid.Column="1"
+                Background="{DynamicResource DrawerSurfaceBg}"
+                BorderThickness="0"
+                CornerRadius="0"
+                Panel.ZIndex="50">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- 1. Top Pill Tabs: 编码 / 排版 / 导出 (Matches 04-流水码.png) -->
+                <Grid Grid.Row="0" Margin="16,10,16,14">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel x:Name="ParamTabsPanel" Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                        <RadioButton x:Name="TabCoding" Style="{DynamicResource PillTabItem}" Content="编码" IsChecked="True" Margin="0,0,6,0"/>
+                        <RadioButton x:Name="TabLayout" Style="{DynamicResource PillTabItem}" Content="排版" Margin="0,0,6,0"/>
+                        <RadioButton x:Name="TabExport" Style="{DynamicResource PillTabItem}" Content="导出"/>
+                    </StackPanel>
+
+                    <Button x:Name="CloseDrawerBtn"
+                            Grid.Column="1"
+                            Style="{DynamicResource IconButtonCompact}"
+                            Width="28" Height="28"
+                            Visibility="Collapsed"
+                            ToolTip="收起参数抽屉 (Esc)"/>
+                </Grid>
+
+                <!-- 2. Middle Scrollable Parameter Forms (All 3 stay live in visual tree -> zero data loss on tab switch!) -->
+                <ScrollViewer Grid.Row="1"
+                              VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Disabled"
+                              CanContentScroll="False">
+                    <StackPanel x:Name="Inputs" Margin="16,0,16,12">
+
+                        <!-- ==================== TAB 1: 编码 ==================== -->
+                        <StackPanel x:Name="PanelCoding" Visibility="Visible">
+
+                            <!-- Primary 4 Clean Label-Left / Pill-Right Rows (Matches 04-流水码.png!) -->
+                            <Grid Margin="0,0,0,12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="78"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="条码类型" FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+                                <ComboBox x:Name="Format" Grid.Column="1" SelectedIndex="0" Height="32"/>
+                            </Grid>
+
+                            <Grid Margin="0,0,0,12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="78"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="起始编号" FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+                                <TextBox x:Name="Start" Grid.Column="1" Text="1" MaxLength="20" Height="32"/>
+                            </Grid>
+
+                            <Grid Margin="0,0,0,4">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="78"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="生成数量" FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+                                    <TextBlock x:Name="CountAiBadge"
+                                               Text="AI 预填"
+                                               FontSize="10.5"
+                                               Foreground="{DynamicResource TextMutedBrush}"
+                                               Visibility="Collapsed"/>
+                                </StackPanel>
+                                <TextBox x:Name="Count" Grid.Column="1" Text="100" MaxLength="10" Height="32"/>
+                            </Grid>
+
+                            <TextBlock x:Name="CountError"
+                                       Style="{DynamicResource FieldErrorText}"
+                                       Margin="78,0,0,8"
+                                       Visibility="Collapsed"/>
+
+                            <Grid Margin="0,8,0,16">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="78"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="每箱数量" FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+                                <TextBox x:Name="PerBox" Grid.Column="1" Text="50" MaxLength="6" Height="32"/>
+                            </Grid>
+
+                            <!-- Collapsible Prefix / Model / Month / Color / Digits Options (Keeps panel sleek while preserving all inputs) -->
+                            <Button x:Name="CodingAdvancedToggle"
+                                    Style="{DynamicResource GhostButtonCompact}"
+                                    HorizontalAlignment="Stretch"
+                                    HorizontalContentAlignment="Stretch"
+                                    Height="30"
+                                    Padding="2,0"
+                                    Margin="0,2,0,8">
+                                <Grid>
+                                    <TextBlock Text="型号、前后缀与位数" FontSize="12.5" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+                                    <TextBlock x:Name="CodingAdvancedArrow" Text="展开" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                </Grid>
+                            </Button>
+
+                            <StackPanel x:Name="CodingAdvancedPanel" Visibility="Collapsed" Margin="0,2,0,12">
+                                <Grid Margin="0,0,0,10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="78"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="型号前缀" FontSize="12.5" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+                                    <TextBox x:Name="Model" Grid.Column="1" Text="MU627" MaxLength="80" Height="32"/>
+                                </Grid>
+
+                                <Grid Margin="0,0,0,10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="78"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="年月" FontSize="12.5" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+                                    <TextBox x:Name="Month" Grid.Column="1" Text="202606" MaxLength="20" Height="32" ToolTip="YYYYMM，可留空"/>
+                                    <Button x:Name="Today"
+                                            Grid.Column="2"
+                                            Style="{DynamicResource GhostButtonCompact}"
+                                            Content="本月"
+                                            FontSize="11.5"
+                                            Height="28"
+                                            Padding="8,0"
+                                            Margin="4,0,0,0"/>
+                                </Grid>
+
+                                <Grid Margin="0,0,0,10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="78"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="颜色后缀" FontSize="12.5" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+                                    <TextBox x:Name="Color" Grid.Column="1" Text="G" MaxLength="20" Height="32"/>
+                                </Grid>
+
+                                <Grid Margin="0,0,0,10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="78"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="流水位数" FontSize="12.5" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+                                    <TextBox x:Name="Digits" Grid.Column="1" Text="5" MaxLength="4" Height="32"/>
+                                </Grid>
+
+                                <WrapPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                    <Button x:Name="Numeric"
+                                            Style="{DynamicResource SecondaryButtonCompact}"
+                                            Content="纯数字示例"
+                                            Margin="0,0,8,4"
+                                            Visibility="Collapsed"/>
+                                    <Button x:Name="Reset"
+                                            Style="{DynamicResource GhostButtonCompact}"
+                                            Content="恢复示例"
+                                            Margin="0,0,8,4"/>
+                                    <Button x:Name="SaveDefaultsBtn"
+                                            Style="{DynamicResource GhostButtonCompact}"
+                                            Content="设为默认"
+                                            Margin="0,0,0,4"
+                                            ToolTip="将当前参数保存为新建任务的默认值（不影响已打开的其他任务）"/>
+                                </WrapPanel>
+                            </StackPanel>
+
+                            <!-- Quick Action Row: 续接下一批 -->
+                            <Grid Margin="0,4,0,10">
+                                <Button x:Name="Advance"
+                                        Style="{DynamicResource SecondaryButton}"
+                                        Content="续接下一批"
+                                        HorizontalAlignment="Stretch"
+                                        ToolTip="保持生成数量不变，将起始流水号设为当前批末号 + 1"/>
+                            </Grid>
+
+                            <!-- Subtle inline hint / validation message (borderless spacing, no heavy card box) -->
+                            <TextBlock x:Name="Hint"
+                                       FontSize="12"
+                                       LineHeight="18"
+                                       TextWrapping="Wrap"
+                                       Foreground="{DynamicResource TextMutedBrush}"
+                                       Margin="2,4,2,0"/>
+                        </StackPanel>
+
+                        <!-- ==================== TAB 2: 排版 ==================== -->
+                        <StackPanel x:Name="PanelLayout" Visibility="Collapsed">
+                            <Grid Margin="0,0,0,10">
+                                <TextBlock Text="单码尺寸与间距" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                <TextBlock Text="mm" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" HorizontalAlignment="Right"/>
+                            </Grid>
+
+                            <Grid Margin="0,0,0,10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="10"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="单码宽度" Style="{DynamicResource FieldLabelText}"/>
+                                    <TextBox x:Name="W" Text="50" Height="32" ToolTip="含条码左右空白静区"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="2">
+                                    <TextBlock Text="单码总高" Style="{DynamicResource FieldLabelText}"/>
+                                    <TextBox x:Name="H" Text="14" Height="32" ToolTip="含下方编号文字"/>
+                                </StackPanel>
+                            </Grid>
+
+                            <Grid Margin="0,0,0,10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="10"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="横向间距" Style="{DynamicResource FieldLabelText}"/>
+                                    <TextBox x:Name="DX" Text="1" Height="32"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="2">
+                                    <TextBlock Text="纵向间距" Style="{DynamicResource FieldLabelText}"/>
+                                    <TextBox x:Name="DY" Text="12" Height="32"/>
+                                </StackPanel>
+                            </Grid>
+
+                            <Grid Margin="0,0,0,10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="10"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="每行列数" Style="{DynamicResource FieldLabelText}"/>
+                                    <TextBox x:Name="Columns" Text="8" Height="32"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="2">
+                                    <TextBlock Text="字高" Style="{DynamicResource FieldLabelText}"/>
+                                    <TextBox x:Name="Font" Text="2.1" Height="32"/>
+                                </StackPanel>
+                            </Grid>
+
+                            <CheckBox x:Name="Label"
+                                      Style="{DynamicResource ToggleSwitchRight}"
+                                      Content="条码下方显示编号"
+                                      IsChecked="True"
+                                      Margin="0,4,0,18"/>
+
+                            <StackPanel x:Name="SheetOptions">
+                                <Grid Margin="0,0,0,10">
+                                    <TextBlock Text="整版画布与刀线" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                    <TextBlock Text="mm" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" HorizontalAlignment="Right"/>
+                                </Grid>
+
+                                <CheckBox x:Name="Fixed"
+                                          Style="{DynamicResource ToggleSwitchRight}"
+                                          Content="限定整版宽高"
+                                          IsChecked="True"
+                                          ToolTip="关闭时按每箱数量、列数和内距自动计算尺寸"
+                                          Margin="0,0,0,12"/>
+
+                                <Grid Margin="0,0,0,10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="10"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock x:Name="WTitle" Text="刀线总宽" Style="{DynamicResource FieldLabelText}"/>
+                                        <TextBox x:Name="TW" Text="435" Height="32"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock x:Name="HTitle" Text="刀线总高" Style="{DynamicResource FieldLabelText}"/>
+                                        <TextBox x:Name="TH" Text="196" Height="32"/>
+                                    </StackPanel>
+                                </Grid>
+
+                                <TextBlock Text="刀线类型" Style="{DynamicResource FieldLabelText}"/>
+                                <ComboBox x:Name="Cut" SelectedIndex="2" Height="32" Margin="0,0,0,10">
+                                    <ComboBoxItem Content="无刀线"/>
+                                    <ComboBoxItem Content="每码一圈"/>
+                                    <ComboBoxItem Content="整版一圈"/>
+                                </ComboBox>
+
+                                <Grid Margin="0,0,0,10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="10"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock x:Name="PadTitle" Text="最小内距" Style="{DynamicResource FieldLabelText}"/>
+                                        <TextBox x:Name="Pad" Text="1" Height="32"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock x:Name="EdgeTitle" Text="画布外扩" Style="{DynamicResource FieldLabelText}"/>
+                                        <TextBox x:Name="Margin" Text="5" Height="32"/>
+                                    </StackPanel>
+                                </Grid>
+
+                                <TextBlock Text="刀线线宽" Style="{DynamicResource FieldLabelText}"/>
+                                <TextBox x:Name="Stroke" Text="0.1" Height="32" ToolTip="CutContour 专色刀线宽度，单位 mm"/>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <!-- ==================== TAB 3: 导出 ==================== -->
+                        <StackPanel x:Name="PanelExport" Visibility="Collapsed">
+                            <TextBlock Text="导出设置" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,12"/>
+
+                            <CheckBox x:Name="Svg"
+                                      Style="{DynamicResource ToggleSwitchRight}"
+                                      Content="同时导出每页 SVG 矢量图"
+                                      IsChecked="True"
+                                      Margin="0,0,0,16"/>
+
+                            <TextBlock x:Name="SeparationNote"
+                                       Text="印刷与刀线分开导出"
+                                       FontWeight="Medium"
+                                       Foreground="{DynamicResource TextPrimaryBrush}"
+                                       FontSize="12.5"/>
+                            <TextBlock x:Name="Size"
+                                       Style="{DynamicResource CaptionText}"
+                                       Margin="0,6,0,0"/>
+                            <TextBlock x:Name="Range"
+                                       Style="{DynamicResource MonoText}"
+                                       FontSize="12"
+                                       Foreground="{DynamicResource TextSecondaryBrush}"
+                                       Margin="0,6,0,18"
+                                       TextWrapping="Wrap"/>
+
+                            <Button x:Name="Open"
+                                    Style="{DynamicResource SecondaryButton}"
+                                    Content="打开输出目录"
+                                    HorizontalAlignment="Stretch"
+                                    Visibility="Collapsed"
+                                    Margin="0,0,0,8"/>
+                            <Button x:Name="ChooseDirExport"
+                                    Style="{DynamicResource GhostButton}"
+                                    Content="更改输出目录…"
+                                    HorizontalAlignment="Stretch"
+                                    Margin="0,0,0,8"/>
+                            <Button x:Name="SaveDefaultsExportBtn"
+                                    Style="{DynamicResource GhostButton}"
+                                    Content="将当前参数设为默认"
+                                    HorizontalAlignment="Stretch"/>
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <!-- 3. Pinned Bottom Area inside Right Column (Matches 04-流水码.png): Stats + Output Path + White Pill CTA -->
+                <StackPanel Grid.Row="2" Margin="16,8,16,18">
+                    <!-- Output path button (middle-ellipsis, hover full path, click to change) -->
+                    <Button x:Name="Folder"
+                            Style="{DynamicResource GhostButtonCompact}"
+                            Height="28"
+                            Padding="6,0"
+                            Margin="0,0,0,6"
+                            HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Left">
+                        <Grid VerticalAlignment="Center">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <ContentControl x:Name="FolderIcon" Grid.Column="0" Margin="0,0,7,0" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="Root"
+                                       Grid.Column="1"
+                                       FontSize="12"
+                                       Foreground="{DynamicResource TextMutedBrush}"
+                                       TextTrimming="CharacterEllipsis"
+                                       VerticalAlignment="Center"/>
+                        </Grid>
+                    </Button>
+
+                    <!-- Live Export Progress -->
+                    <ProgressBar x:Name="Progress"
+                                 Visibility="Collapsed"
+                                 Height="3"
+                                 Margin="2,0,2,8"/>
+
+                    <!-- Stats Summary: "100 个 · 2 箱 · 6 页" (Wraps cleanly when narrow; never fake-exportable on invalid!) -->
+                    <TextBlock x:Name="Summary"
+                               FontSize="13"
+                               Foreground="{DynamicResource TextSecondaryBrush}"
+                               TextAlignment="Center"
+                               TextWrapping="Wrap"
+                               Margin="0,0,0,4"/>
+
+                    <TextBlock x:Name="State"
+                               FontSize="11.5"
+                               Foreground="{DynamicResource TextMutedBrush}"
+                               TextAlignment="Center"
+                               TextWrapping="Wrap"
+                               Visibility="Collapsed"
+                               Margin="0,0,0,8"/>
+
+                    <!-- Primary Action CTA: Full-width White Pill "导出流水码" (H=36 R=18) -->
+                    <Button x:Name="Run"
+                            Style="{DynamicResource PrimaryButton}"
+                            Height="36"
+                            Margin="0,6,0,0"
+                            HorizontalAlignment="Stretch">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
+                            <ContentControl x:Name="RunIcon" Margin="0,0,7,0" VerticalAlignment="Center" Visibility="Collapsed"/>
+                            <TextBlock x:Name="RunLabel" Text="导出流水码" FontSize="13.5" FontWeight="Medium" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>
