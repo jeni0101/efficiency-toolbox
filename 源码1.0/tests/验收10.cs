@@ -431,10 +431,11 @@ class Verify10
 
     private static void TestC06_IdentityMutexPluginsAndPortablePackage()
     {
-        // 1. 1.0 Identity & 6.0 / 1.0 side-by-side mutex independence + 1.0 single-instance activation
-        AssertEqual("1.0.0.0", ToolboxIdentity.VersionString, "[C06] ToolboxIdentity.VersionString == 1.0.0.0");
-        AssertEqual("WangStudio.Toolbox10.Activate", ToolboxIdentity.SingleInstanceMutexName, "[C06] 1.0 mutex uses Toolbox10 version segment");
-        Assert(!string.Equals(ToolboxIdentity.SingleInstanceMutexName, "WangStudio.Toolbox60Flash.Activate", StringComparison.OrdinalIgnoreCase), "[C06] 1.0 mutex distinct from 6.0-flash");
+        // 1. 1.x Identity & 6.0 / 1.x side-by-side mutex independence + 1.x single-instance activation
+        Version asmVer = Assembly.GetExecutingAssembly().GetName().Version;
+        Assert(asmVer != null && ToolboxIdentity.VersionString == asmVer.ToString(), "[C06] ToolboxIdentity.VersionString matches AssemblyVersion (" + ToolboxIdentity.VersionString + ")");
+        AssertEqual("WangStudio.Toolbox10.Activate", ToolboxIdentity.SingleInstanceMutexName, "[C06] 1.x mutex uses stable Toolbox10 version segment");
+        Assert(!string.Equals(ToolboxIdentity.SingleInstanceMutexName, "WangStudio.Toolbox60Flash.Activate", StringComparison.OrdinalIgnoreCase), "[C06] 1.x mutex distinct from 6.0-flash");
 
         bool created60, created10a, created10b;
         using (EventWaitHandle ev60 = new EventWaitHandle(false, EventResetMode.AutoReset, @"Local\WangStudio.Toolbox60Flash.Activate", out created60))

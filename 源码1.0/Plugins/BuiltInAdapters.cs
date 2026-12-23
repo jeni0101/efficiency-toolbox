@@ -998,7 +998,7 @@ namespace Toolbox.Plugins
                 Keywords = new string[] { "pdf", "键位", "logo", "文版", "提取", "矢量", "svg", "png", "丝印" },
                 SupportedExtensions = new string[] { ".pdf" },
                 Order = 10,
-                Version = "1.0.0",
+                Version = "1.1.0",
                 IsExternal = false,
                 SupportsMultiInstance = true,
                 HasSettingsPage = true
@@ -1339,7 +1339,7 @@ namespace Toolbox.Plugins
                 Keywords = new string[] { "条码", "流水码", "序列号", "code128", "ean", "itf", "刀线", "upc" },
                 SupportedExtensions = new string[0],
                 Order = 20,
-                Version = "1.0.0",
+                Version = "1.1.0",
                 IsExternal = false,
                 SupportsMultiInstance = true,
                 HasSettingsPage = true
@@ -1802,7 +1802,7 @@ namespace Toolbox.Plugins
                 Keywords = new string[] { "校验", "比对", "对比", "包装", "ai", "pdf", "ocr", "差异", "新版", "旧版" },
                 SupportedExtensions = new string[] { ".pdf", ".ai" },
                 Order = 30,
-                Version = "1.0.0",
+                Version = "1.1.0",
                 IsExternal = false,
                 SupportsMultiInstance = true,
                 HasSettingsPage = true
@@ -2269,7 +2269,7 @@ namespace Toolbox.Plugins
                 },
                 SupportedExtensions = new string[] { ".json" },
                 Order = 40,
-                Version = "1.0.0",
+                Version = "1.1.0",
                 IsExternal = false,
                 SupportsMultiInstance = true,
                 HasSettingsPage = true

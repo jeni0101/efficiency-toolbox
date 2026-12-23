@@ -40,7 +40,7 @@ namespace Toolbox.SamplePlugin
                 Keywords = new string[] { "示例", "插件", "多开", "隔离", "sample" },
                 SupportedExtensions = new string[0],
                 Order = 95,
-                Version = "1.0.0",
+                Version = "1.1.0",
                 IsExternal = true,
                 SupportsMultiInstance = true,
                 HasSettingsPage = true

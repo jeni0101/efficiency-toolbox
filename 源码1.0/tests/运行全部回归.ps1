@@ -40,11 +40,15 @@ $dielineScript   = Require-Script '检查刀线.ps1'
 $proofScript     = Require-Script '检查包装.ps1'
 $realProofScript = Require-Script '实稿复测.ps1'
 $pluginAiScript  = Require-Script '检查插件AI.ps1'
+$packDesignScript = Require-Script '检查包装设计.ps1'
 $verify60Script  = Require-Script '运行60Flash验收.ps1'
 $verify10Script  = Require-Script '运行10验收.ps1'
 $uiAuditScript   = Require-Script '运行UI审查.ps1'
 
-Invoke-Step '1. 主程序编译 (编译.ps1)' {
+$verFile = Join-Path $TestRootDir 'VERSION'
+$verLabel = if (Test-Path -LiteralPath $verFile) { (Get-Content -LiteralPath $verFile -Raw -Encoding UTF8).Trim() } else { '1.x' }
+
+Invoke-Step '1. 主程序与独立插件编译 (编译.ps1)' {
     powershell -NoProfile -ExecutionPolicy Bypass -File $compileScript
 }
 
@@ -77,19 +81,23 @@ Invoke-Step '7. 插件热插拔、DPAPI 与 AI 路由回归 (检查插件AI.ps1)
     powershell -NoProfile -ExecutionPolicy Bypass -File $pluginAiScript
 }
 
-Invoke-Step '8. 6.0-flash 业务核心回归验收 (运行60Flash验收.ps1)' {
+Invoke-Step '8. 包装设计独立插件与 ClearType 字体回归 (检查包装设计.ps1)' {
+    powershell -NoProfile -ExecutionPolicy Bypass -File $packDesignScript
+}
+
+Invoke-Step '9. 6.0-flash 业务核心回归验收 (运行60Flash验收.ps1)' {
     powershell -NoProfile -ExecutionPolicy Bypass -File $verify60Script
 }
 
-Invoke-Step '9. 1.0 正式版全场景自动化验收 A01-A08 / B01-B06 / C01-C06 (运行10验收.ps1)' {
+Invoke-Step "10. v$verLabel 正式版全场景自动化验收 A01-A08 / B01-B06 / C01-C06 (运行10验收.ps1)" {
     powershell -NoProfile -ExecutionPolicy Bypass -File $verify10Script
 }
 
 if (-not $SkipUiAudit) {
-    Invoke-Step '10. 1.0 正式版原生窗口与深浅双主题 UI 截图审查 (运行UI审查.ps1)' {
+    Invoke-Step "11. v$verLabel 正式版原生窗口与深浅双主题 UI 截图审查 (运行UI审查.ps1)" {
         powershell -NoProfile -ExecutionPolicy Bypass -File $uiAuditScript -OutDir $UiOutDir
     }
 }
 
 Write-Host ""
-Write-Host "ALL 1.0 RELEASE REGRESSION SUITES PASSED!" -ForegroundColor Green
+Write-Host "ALL v$verLabel RELEASE REGRESSION SUITES PASSED!" -ForegroundColor Green

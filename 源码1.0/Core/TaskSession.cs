@@ -11,9 +11,9 @@ namespace Toolbox.Core
     public static class ToolboxIdentity
     {
         public const string ProductName = "提效工具箱";
-        public const string EditionLabel = "1.0";
-        public const string DisplayTitle = "提效工具箱 1.0";
-        public const string VersionString = "1.0.0.0";
+        public const string EditionLabel = "1.1";
+        public const string DisplayTitle = "提效工具箱 1.1";
+        public const string VersionString = "1.1.0.0";
         public const string CompanyName = "WangStudio";
         public const string SingleInstanceMutexName = "WangStudio.Toolbox10.Activate";
         public const string SingleInstanceEventName = @"Local\WangStudio.Toolbox10.Activate";

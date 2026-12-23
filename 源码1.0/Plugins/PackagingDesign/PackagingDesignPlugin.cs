@@ -43,7 +43,7 @@ namespace Toolbox.PackagingDesign
                 },
                 SupportedExtensions = new string[] { ".png", ".jpg", ".jpeg", ".webp", ".json" },
                 Order = 42,
-                Version = "1.0.0",
+                Version = "1.1.0",
                 IsExternal = true,
                 SupportsMultiInstance = true,
                 HasSettingsPage = true

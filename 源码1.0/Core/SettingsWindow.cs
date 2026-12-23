@@ -2034,7 +2034,7 @@ namespace Toolbox.Core
             list.Add(new SearchEntry { Title = "工具写入策略（写入前确认 / 全自动）", CategoryPath = "AI / 执行策略", Description = "控制 AI 写入文件前的确认卡片", Keywords = "执行策略 确认 自动 模式 confirm auto", SectionKey = SectionAiPolicy, FieldKey = "executionMode" });
             list.Add(new SearchEntry { Title = "单次请求超时与最大工具轮次", CategoryPath = "AI / 执行策略", Description = "配置 AI 超时时间（5–600秒）与最大轮次（1–32，默认 16 轮，支持流式输出与实时步骤）", Keywords = "超时 轮次 流式 步骤 历史对话 加宽 timeout rounds stream", SectionKey = SectionAiPolicy, FieldKey = "aiTimeoutSeconds" });
             list.Add(new SearchEntry { Title = "允许 AI 读取当前工具界面状态与截图", CategoryPath = "AI / 执行策略", Description = "控制 AI 界面视觉感知与代操作软件权限（支持持久化历史对话与面板加宽）", Keywords = "界面感知 视觉 截图 ai vision screenshot 看界面 历史对话 加宽", SectionKey = SectionAiPolicy });
-            list.Add(new SearchEntry { Title = "关于与版本信息", CategoryPath = "其他 / 关于", Description = ToolboxIdentity.DisplayTitle + " · 版本与配置文件目录", Keywords = "关于 版本 version about 1.0", SectionKey = SectionAbout });
+            list.Add(new SearchEntry { Title = "关于与版本信息", CategoryPath = "其他 / 关于", Description = ToolboxIdentity.DisplayTitle + " · 版本与配置文件目录", Keywords = "关于 版本 version about 1.1 1.1.0", SectionKey = SectionAbout });
 
             List<PluginEntryInfo> plugins = CollectPluginEntries();
             for (int i = 0; i < plugins.Count; i++)

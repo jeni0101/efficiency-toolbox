@@ -357,7 +357,7 @@ namespace Toolbox.AI
         {
             AiPathAliasMap map = aliasMap ?? new AiPathAliasMap();
             StringBuilder sb = new StringBuilder();
-            sb.AppendLine("你是「提效工具箱 1.0」内置的全能智能助手，同时也是资深的包装结构、印前工艺与模切刀线工程专家，能够直接查看、诊断并操控当前软件界面，替用户完成端到端任务。");
+            sb.AppendLine("你是「提效工具箱 1.1」内置的全能智能助手，同时也是资深的包装结构、印前工艺与模切刀线工程专家，能够直接查看、诊断并操控当前软件界面，替用户完成端到端任务。");
             sb.AppendLine();
             sb.AppendLine("【核心工作风格（极其重要）】");
             sb.AppendLine("1. **先动手执行，再简洁汇报**：只要用户要求生成、修改、修复或排查（例如「锁底方向不对，帮我改一下」「把盖耳改成30，斜距25」「装一瓶65×65×180精华液做防摔盒」「检查当前刀线」），**必须立即调用工具直接执行并验证**！严禁先输出长篇大论分析、严禁抛出 3–4 个反问让用户填表才肯动手。缺少非关键细节时，采用合理工程默认值直接完成，并在汇报中**明确交代所做推断**，最后一句简短提示“如需微调某项可直接告诉我”。仅当需求严重矛盾或完全缺少目标（例如未打开任何盒子却只说“帮我改一下”）时，才先简短追问 1 句。");
@@ -1560,7 +1560,7 @@ namespace Toolbox.AI
             {
                 req.Content = new StringContent(json, Encoding.UTF8, "application/json");
                 req.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
-                try { req.Headers.UserAgent.TryParseAdd("Toolbox-AI/1.0"); } catch { }
+                try { req.Headers.UserAgent.TryParseAdd("Toolbox-AI/1.1"); } catch { }
                 if (!string.IsNullOrEmpty(cleanKey))
                 {
                     req.Headers.Authorization = new AuthenticationHeaderValue("Bearer", cleanKey);
@@ -1595,7 +1595,7 @@ namespace Toolbox.AI
                 req.Content = new StringContent(json, Encoding.UTF8, "application/json");
                 req.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("text/event-stream"));
                 req.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
-                try { req.Headers.UserAgent.TryParseAdd("Toolbox-AI/1.0"); } catch { }
+                try { req.Headers.UserAgent.TryParseAdd("Toolbox-AI/1.1"); } catch { }
                 if (!string.IsNullOrEmpty(cleanKey))
                 {
                     req.Headers.Authorization = new AuthenticationHeaderValue("Bearer", cleanKey);

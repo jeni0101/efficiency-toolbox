@@ -1,4 +1,7 @@
-﻿$ErrorActionPreference = 'Stop'
+﻿param(
+    [switch]$SkipPlugins
+)
+$ErrorActionPreference = 'Stop'
 $srcRoot = $PSScriptRoot
 $workRoot = Split-Path -Parent $srcRoot
 Set-Location -LiteralPath $workRoot
@@ -122,3 +125,13 @@ if (Test-Path -LiteralPath $appConfig) {
 }
 
 Write-Host "[编译成功] $exePath (源码 $($sources.Count) 个, 嵌入资源 $($resources.Count) 个)" -ForegroundColor Green
+
+if (-not $SkipPlugins) {
+    $packBuild = Join-Path $srcRoot 'Plugins\PackagingDesign\编译插件.ps1'
+    if (Test-Path -LiteralPath $packBuild) {
+        & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $packBuild -HostExePath $exePath
+        if ($LASTEXITCODE -ne 0) {
+            throw "包装设计插件编译失败（退出码 $LASTEXITCODE）"
+        }
+    }
+}
