@@ -4,8 +4,9 @@
              Foreground="{DynamicResource TextPrimaryBrush}"
              FontSize="13"
              FontFamily="{DynamicResource UiFontFamily}"
-             TextOptions.TextFormattingMode="Ideal"
-             TextOptions.TextRenderingMode="Grayscale"
+             TextOptions.TextFormattingMode="Display"
+             TextOptions.TextRenderingMode="ClearType"
+             RenderOptions.ClearTypeHint="Enabled"
              UseLayoutRounding="True"
              SnapsToDevicePixels="True"
              Focusable="True">

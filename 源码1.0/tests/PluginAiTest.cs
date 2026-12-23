@@ -10,8 +10,12 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Web.Script.Serialization;
 using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Media;
 using Toolbox.AI;
 using Toolbox.Core;
+using Toolbox.Dieline;
+using Toolbox.Plugins;
 
 class PluginAiTest
 {
@@ -542,6 +546,174 @@ class PluginAiTest
         Check(inlines.Any(delegate(AiMarkdownInline x) { return x.Kind == AiMarkdownInlineKind.Strikethrough && x.Text == "删除线"; }), "md inline strikethrough");
         Check(inlines.Any(delegate(AiMarkdownInline x) { return x.Kind == AiMarkdownInlineKind.Code && x.Text == "inline_code"; }), "md inline code");
         Check(!inlines.Any(delegate(AiMarkdownInline x) { return x.Text.Contains("**") || x.Text.Contains("`"); }), "md inline has ZERO raw ** or ` markers");
+
+        // 4. Phase 2 GFM Table parser regressions (single-dash, alignments, 1-col, full-width pipe, backtick/escaped pipes, <br>, dup separator)
+        string mdSingleDash = "| 参数 | 数值 | 说明 |\n|:-|:-:|:-:|\n| `bottomOrientation` | `standing|landscape|flat` | 朝向\\|选型 |\n|---|---|---|\n| 尺寸 | 135*80*40 | 第一行<br>第二行<br/>第三行 |";
+        List<AiMarkdownBlock> tBlocks = AiMarkdownParser.ParseBlocks(mdSingleDash);
+        CheckEqual(1, tBlocks.Count, "md table single-dash parsed as single Table block");
+        AiMarkdownBlock tbl = tBlocks[0];
+        CheckEqual(AiMarkdownBlockKind.Table, tbl.Kind, "md table block kind");
+        Check(tbl.TableHasHeader, "md table TableHasHeader=true");
+        CheckEqual(3, tbl.TableAlignments.Count, "md table parsed 3 column alignments");
+        CheckEqual(AiTableAlignment.Left, tbl.TableAlignments[0], "md table align col0 Left");
+        CheckEqual(AiTableAlignment.Center, tbl.TableAlignments[1], "md table align col1 Center");
+        CheckEqual(AiTableAlignment.Center, tbl.TableAlignments[2], "md table align col2 Center");
+        // Header + 2 data rows (duplicate |---|---| MUST be skipped!)
+        CheckEqual(3, tbl.TableRows.Count, "md table skipped duplicate separator row (header + 2 body rows)");
+        CheckEqual(3, tbl.TableRows[0].Length, "md table header has exact 3 columns (not inflated by inline pipe!)");
+        CheckEqual(3, tbl.TableRows[1].Length, "md table body row 1 has exact 3 columns");
+        Check(tbl.TableRows[1][1].Contains("standing|landscape|flat"), "md table preserved pipe inside backticks without splitting column");
+        Check(tbl.TableRows[1][2].Contains("朝向|选型") && !tbl.TableRows[1][2].Contains("\\|"), "md table unescaped \\| to literal | without splitting column");
+        Check(tbl.TableRows[2][2].Contains("\n") && !tbl.TableRows[2][2].Contains("<br"), "md table converted <br>/<br/> to newline");
+
+        // Right alignment + 1-col table + full-width pipe ｜
+        string mdRight1Col = "| 金额 |\n|---:|\n| 120 |\n\n｜名称｜推荐｜\n｜---｜---:｜\n｜N19｜防撞｜";
+        List<AiMarkdownBlock> tBlocks2 = AiMarkdownParser.ParseBlocks(mdRight1Col);
+        CheckEqual(2, tBlocks2.Count, "md parsed 1-col table + full-width pipe table");
+        CheckEqual(AiMarkdownBlockKind.Table, tBlocks2[0].Kind, "md 1-col table recognized");
+        CheckEqual(AiTableAlignment.Right, tBlocks2[0].TableAlignments[0], "md 1-col right alignment");
+        CheckEqual(AiMarkdownBlockKind.Table, tBlocks2[1].Kind, "md full-width ｜ table recognized");
+        CheckEqual(AiTableAlignment.Right, tBlocks2[1].TableAlignments[1], "md full-width ｜ right alignment");
+
+        // Streaming partial table & partial inline safety (no raw broken separator leak!)
+        string partialTbl = "方案参数如下：\n| 参数 | 数值 |\n| --";
+        List<AiMarkdownBlock> stBlocks = AiMarkdownParser.ParseBlocks(partialTbl, true);
+        Check(stBlocks.Any(delegate(AiMarkdownBlock b) { return b.Kind == AiMarkdownBlockKind.Table; }), "md streaming partial separator recognized as clean Table");
+        Check(!stBlocks.Any(delegate(AiMarkdownBlock b) { return b.Kind == AiMarkdownBlockKind.Paragraph && b.Text.Contains("| --"); }), "md streaming partial separator does NOT leak into Paragraph");
+
+        List<AiMarkdownInline> stInlines = AiMarkdownParser.ParseInlines("正在分析 **立式锁底", true);
+        Check(!stInlines.Any(delegate(AiMarkdownInline x) { return x.Text.Contains("**"); }), "md streaming unclosed ** stripped cleanly");
+        List<AiMarkdownInline> stInlinesCode = AiMarkdownParser.ParseInlines("参数 `reliefGap", true);
+        Check(!stInlinesCode.Any(delegate(AiMarkdownInline x) { return x.Text.Contains("`"); }), "md streaming unclosed ` stripped cleanly");
+
+        // 5. Inline edge cases: 135*80*40, __init__, **`code`**, [label](url), H1-H4, ###中文标题, nested ItemIndentLevels
+        List<AiMarkdownInline> dimInlines = AiMarkdownParser.ParseInlines("推荐尺寸 135*80*40 与 __init__ 方法");
+        Check(!dimInlines.Any(delegate(AiMarkdownInline x) { return x.Kind == AiMarkdownInlineKind.Italic; }), "md 135*80*40 NOT mangled into italic");
+        Check(!dimInlines.Any(delegate(AiMarkdownInline x) { return x.Kind == AiMarkdownInlineKind.Bold; }), "md __init__ NOT mangled into bold");
+
+        List<AiMarkdownInline> bcInlines = AiMarkdownParser.ParseInlines("请调用 **`dieline_autofix`** 查看 [帮助文档](https://example.com/docs)");
+        Check(bcInlines.Any(delegate(AiMarkdownInline x) { return x.Kind == AiMarkdownInlineKind.BoldCode && x.Text == "dieline_autofix"; }), "md **`code`** produces BoldCode without raw backticks");
+        Check(bcInlines.Any(delegate(AiMarkdownInline x) { return x.Kind == AiMarkdownInlineKind.Link && x.Text == "帮助文档" && x.Url == "https://example.com/docs"; }), "md [label](url) produces Link with Url");
+
+        string mdHier = "###中文标题\n#### 四级标题\n- 一级项\n  - 二级子项\n    - 三级子项\n\n1. 步骤一\n  1. 子步骤";
+        List<AiMarkdownBlock> hierBlocks = AiMarkdownParser.ParseBlocks(mdHier);
+        Check(hierBlocks.Count >= 4 && hierBlocks[0].Kind == AiMarkdownBlockKind.Heading && hierBlocks[0].HeadingLevel == 3 && hierBlocks[0].Text == "中文标题", "md ###中文标题 parsed as H3");
+        Check(hierBlocks[1].Kind == AiMarkdownBlockKind.Heading && hierBlocks[1].HeadingLevel == 4, "md #### parsed as H4");
+        Check(hierBlocks[2].Kind == AiMarkdownBlockKind.BulletList && hierBlocks[2].ItemIndentLevels.Count == 3
+            && hierBlocks[2].ItemIndentLevels[0] == 0 && hierBlocks[2].ItemIndentLevels[1] == 1 && hierBlocks[2].ItemIndentLevels[2] == 2,
+            "md nested bullet ItemIndentLevels = [0, 1, 2]");
+        Check(hierBlocks[3].Kind == AiMarkdownBlockKind.OrderedList && hierBlocks[3].ItemIndentLevels.Count == 2
+            && hierBlocks[3].ItemIndentLevels[0] == 0 && hierBlocks[3].ItemIndentLevels[1] == 1,
+            "md nested ordered ItemIndentLevels = [0, 1]");
+    }
+
+    private static IEnumerable<DependencyObject> WalkVisualChildren(DependencyObject root)
+    {
+        if (root == null) yield break;
+        Queue<DependencyObject> q = new Queue<DependencyObject>();
+        q.Enqueue(root);
+        while (q.Count > 0)
+        {
+            DependencyObject cur = q.Dequeue();
+            yield return cur;
+            int cnt = (cur is Visual || cur is System.Windows.Media.Media3D.Visual3D)
+                ? VisualTreeHelper.GetChildrenCount(cur)
+                : 0;
+            if (cnt > 0)
+            {
+                for (int i = 0; i < cnt; i++)
+                    q.Enqueue(VisualTreeHelper.GetChild(cur, i));
+            }
+            else
+            {
+                foreach (object child in LogicalTreeHelper.GetChildren(cur))
+                {
+                    DependencyObject dep = child as DependencyObject;
+                    if (dep != null) q.Enqueue(dep);
+                }
+            }
+        }
+    }
+
+    private static void TestWpfMarkdownTableAndCodeBlockLayout()
+    {
+        // Real STA WPF verification using Studio's themed BuildMarkdownContent / BuildMarkdownTable / BuildMarkdownCodeBlock
+        string isoCfg = Path.Combine(Path.GetTempPath(), "Toolbox10_MdWpfTest_" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(isoCfg);
+        string prevCfg = Environment.GetEnvironmentVariable("TOOLBOX_CONFIG_DIR");
+        Environment.SetEnvironmentVariable("TOOLBOX_CONFIG_DIR", isoCfg);
+        try
+        {
+            if (Application.Current == null)
+                new Application();
+
+            Type studioType = typeof(AiOrchestrator).Assembly.GetType("Studio", true);
+            object studio = Activator.CreateInstance(studioType, true);
+            System.Reflection.FieldInfo winField = studioType.GetField("win", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public);
+            Window studioWin = winField != null ? (winField.GetValue(studio) as Window) : null;
+            Check(studioWin != null, "WPF Studio window initialized");
+
+            System.Reflection.MethodInfo buildMdMethod = studioType.GetMethod(
+                "BuildMarkdownContent",
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public,
+                null,
+                new Type[] { typeof(string), typeof(bool) },
+                null);
+            Check(buildMdMethod != null, "WPF Studio.BuildMarkdownContent(string, bool) found");
+
+            string sampleMd =
+                "## 参数对比\n\n"
+                + "| 参数 | 推荐值 |\n| --- | ---: |\n| 盒型 | `HX7` |\n| 纸厚 | 0.5 mm |\n\n"
+                + "| 盒型编号 | 结构名称 | 适用场景 | 推荐纸材 | 朝向与参数 |\n"
+                + "| --- | --- | --- | :---: | --- |\n"
+                + "| `N19` | 中空护边防撞飞机盒 | 机械键盘 / 3C防摔 | 三层E瓦 1.5mm | `flat` 扁平平放 |\n"
+                + "| `HX7` | 下扣底盒（1-2-3互锁） | 精华液瓶 / 五金承重 | 厚卡 / 350对裱 | `standing|landscape` |\n\n"
+                + "```json\n{\n  \"box\": \"N19\",\n  \"length\": 366,\n  \"width\": 146,\n  \"height\": 51,\n  \"board\": 1.5\n}\n```";
+
+            FrameworkElement mdRoot = buildMdMethod.Invoke(studio, new object[] { sampleMd, false }) as FrameworkElement;
+            Check(mdRoot != null, "WPF BuildMarkdownContent returned non-null FrameworkElement");
+
+            // Host inside a realistic narrow 300 DIP container (matching 340 DIP AI dock minus padding)
+            Grid hostBox = new Grid { Width = 300.0 };
+            hostBox.Resources = studioWin.Resources;
+            hostBox.Children.Add(mdRoot);
+            hostBox.Measure(new Size(300.0, 4000.0));
+            hostBox.Arrange(new Rect(0, 0, 300.0, hostBox.DesiredSize.Height));
+            hostBox.UpdateLayout();
+
+            List<ScrollViewer> tableScrollers = new List<ScrollViewer>();
+            TextBox codeTb = null;
+            foreach (DependencyObject node in WalkVisualChildren(mdRoot))
+            {
+                ScrollViewer sv = node as ScrollViewer;
+                if (sv != null && sv.Content is Grid)
+                    tableScrollers.Add(sv);
+                TextBox tb = node as TextBox;
+                if (tb != null && tb.IsReadOnly && tb.Text.Contains("\"box\": \"N19\""))
+                    codeTb = tb;
+            }
+
+            CheckEqual(2, tableScrollers.Count, "WPF rendered both compact 2-col and wide 5-col table ScrollViewers");
+            // Compact 2-col table: Fit mode (HorizontalScrollBarVisibility == Disabled)
+            CheckEqual(ScrollBarVisibility.Disabled, tableScrollers[0].HorizontalScrollBarVisibility, "WPF compact 2-col table stays in Fit mode without horizontal scrollbar");
+            // Wide 5-col table in 300 DIP narrow pane: Scroll mode (HorizontalScrollBarVisibility == Auto) with crisp MinWidth > 300
+            Grid wideGrid = tableScrollers[1].Content as Grid;
+            CheckEqual(ScrollBarVisibility.Auto, tableScrollers[1].HorizontalScrollBarVisibility, "WPF wide 5-col table in 300 DIP pane enables HorizontalScrollBar Auto");
+            Check(wideGrid != null && wideGrid.Width > 300.0 && wideGrid.ColumnDefinitions.Count == 5, "WPF wide 5-col table expands to crisp readable pixel widths > 300 DIP");
+            Check(wideGrid.ColumnDefinitions.All(delegate(ColumnDefinition cd) { return cd.Width.Value >= 48.0; }), "WPF every wide-table column has comfortable width >= 48 DIP (no 1-char collapse)");
+
+            // Multi-line 7-line code block MUST render taller than old implicit 32px TextBox Height bug!
+            Check(codeTb != null, "WPF rendered read-only multi-line code block TextBox");
+            Check(double.IsNaN(codeTb.Height) && codeTb.DesiredSize.Height > 70.0,
+                "WPF 7-line code block TextBox is NOT truncated to 32px (actual DesiredSize.Height=" + codeTb.DesiredSize.Height.ToString("0.0") + ")");
+
+            studioWin.Close();
+        }
+        finally
+        {
+            Environment.SetEnvironmentVariable("TOOLBOX_CONFIG_DIR", prevCfg);
+            try { if (Directory.Exists(isoCfg)) Directory.Delete(isoCfg, true); } catch { }
+        }
     }
 
     private static async Task TestOpenAiClientAsync()
@@ -1257,6 +1429,494 @@ class PluginAiTest
         CheckEqual(AiConversationStore.MaxConversations, capped.Count, "store enforces MaxConversations (60) cap across disk reload");
     }
 
+    private static IAiTool FindToolByName(IList<IAiTool> tools, string name)
+    {
+        for (int i = 0; i < tools.Count; i++)
+        {
+            if (string.Equals(tools[i].Name, name, StringComparison.OrdinalIgnoreCase))
+                return tools[i];
+        }
+        return null;
+    }
+
+    private static double ReadDoubleField(Dictionary<string, object> data, string key)
+    {
+        if (data == null || !data.ContainsKey(key) || data[key] == null)
+            return double.NaN;
+        return Convert.ToDouble(data[key]);
+    }
+
+    private static async Task TestPackagingBenchmarkEvalAsync(string workDir)
+    {
+        OfflineIntentRouter router = new OfflineIntentRouter();
+
+        // Real DielineToolPlugin exposes all 7 canonical tools
+        DummyHost host = new DummyHost { OutDir = Path.Combine(workDir, "eval_out") };
+        DielineToolPlugin diePlugin = new DielineToolPlugin();
+        diePlugin.Initialize(host);
+        List<IAiTool> realTools = new List<IAiTool>(diePlugin.GetAiTools());
+        CheckEqual(7, realTools.Count, "DielineToolPlugin exposes all 7 canonical tools");
+        IAiTool tGen = FindToolByName(realTools, "dieline_generate");
+        IAiTool tUpd = FindToolByName(realTools, "dieline_update");
+        IAiTool tInsp = FindToolByName(realTools, "dieline_inspect");
+        IAiTool tRec = FindToolByName(realTools, "dieline_recommend");
+        IAiTool tFix = FindToolByName(realTools, "dieline_autofix");
+        IAiTool tSearch = FindToolByName(realTools, "dieline_search_boxes");
+        IAiTool tExp = FindToolByName(realTools, "dieline_export");
+        Check(tGen != null && tUpd != null && tInsp != null && tRec != null && tFix != null && tSearch != null && tExp != null,
+            "All 7 canonical tool names registered (generate/update/inspect/recommend/autofix/search/export)");
+
+        // === Group A: Colloquial & Unit/Format Parsing (EVAL-01 .. EVAL-05) ===
+        // EVAL-01: 公分 units
+        AiRoutePlan e01 = router.Route("帮我做个20公分长、15公分宽、8公分高的飞机盒", null);
+        Check(e01.Matched && e01.Steps.Count == 1 && e01.Steps[0].ToolName == "dieline_generate", "EVAL-01 route generate");
+        CheckEqual("HX24", e01.Steps[0].Args["box"], "EVAL-01 box=HX24");
+        CheckEqual(200.0, e01.Steps[0].Args["length"], "EVAL-01 20公分 -> L=200");
+        CheckEqual(150.0, e01.Steps[0].Args["width"], "EVAL-01 15公分 -> W=150");
+        CheckEqual(80.0, e01.Steps[0].Args["height"], "EVAL-01 8公分 -> H=80");
+
+        // EVAL-02: per-token mixed units (trailing axis inherits cm!) + window-strip & lid-height non-clobber
+        AiRoutePlan e02 = router.Route("做一个20cm×15cm×8的飞机盒", null);
+        Check(e02.Matched && e02.Steps[0].ToolName == "dieline_generate", "EVAL-02 route generate");
+        CheckEqual(200.0, e02.Steps[0].Args["length"], "EVAL-02 20cm -> L=200");
+        CheckEqual(150.0, e02.Steps[0].Args["width"], "EVAL-02 15cm -> W=150");
+        CheckEqual(80.0, e02.Steps[0].Args["height"], "EVAL-02 trailing 8 inherits cm -> H=80");
+
+        AiRoutePlan e02b = router.Route("做一个20cm×15cm×80mm的双插盒", null);
+        Check(e02b.Matched && e02b.Steps[0].ToolName == "dieline_generate", "EVAL-02b mixed cm+mm route");
+        double[] e02bDims = new double[]
+        {
+            Convert.ToDouble(e02b.Steps[0].Args["length"]),
+            Convert.ToDouble(e02b.Steps[0].Args["width"]),
+            Convert.ToDouble(e02b.Steps[0].Args["height"])
+        };
+        Array.Sort(e02bDims);
+        Check(Math.Abs(e02bDims[0] - 80.0) < 0.01 && Math.Abs(e02bDims[1] - 150.0) < 0.01 && Math.Abs(e02bDims[2] - 200.0) < 0.01,
+            "EVAL-02b mixed 20cm×15cm×80mm parsed as {80,150,200} mm");
+
+        AiRoutePlan e02WinStrip = router.Route("做一个带开窗的200x120x80飞机盒", null);
+        Check(e02WinStrip.Matched && e02WinStrip.Steps[0].Args.ContainsKey("length")
+            && Convert.ToDouble(e02WinStrip.Steps[0].Args["length"]) == 200.0
+            && Convert.ToDouble(e02WinStrip.Steps[0].Args["width"]) == 120.0
+            && Convert.ToDouble(e02WinStrip.Steps[0].Args["height"]) == 80.0
+            && !e02WinStrip.Steps[0].Args.ContainsKey("winW"),
+            "EVAL-02c window prefix did NOT wipe 200x120x80 dims or falsely copy them into winW");
+
+        AiRoutePlan e02Lid = router.Route("做一个160x100x50的天地盒，上盖高度35", null);
+        Check(e02Lid.Matched && Convert.ToDouble(e02Lid.Steps[0].Args["height"]) == 50.0
+            && Convert.ToDouble(e02Lid.Steps[0].Args["lid"]) == 35.0,
+            "EVAL-02d 上盖高度35 sets lid=35 without clobbering box H=50");
+
+        // EVAL-03: 厚50 means box H=50, NOT paper thickness=50!
+        AiRoutePlan e03 = router.Route("长220宽140厚50的快递盒，用E瓦", null);
+        Check(e03.Matched && e03.Steps[0].ToolName == "dieline_generate", "EVAL-03 route generate");
+        CheckEqual(220.0, e03.Steps[0].Args["length"], "EVAL-03 L=220");
+        CheckEqual(140.0, e03.Steps[0].Args["width"], "EVAL-03 W=140");
+        CheckEqual(50.0, e03.Steps[0].Args["height"], "EVAL-03 厚50 -> H=50");
+        CheckEqual(1.5, e03.Steps[0].Args["thickness"], "EVAL-03 E瓦 -> thickness=1.5 (not 50!)");
+
+        // EVAL-04: space-separated triple + N15 + reverseCrease
+        AiRoutePlan e04 = router.Route("搞个 300 200 60 的双壁飞机盒，带反压线", null);
+        Check(e04.Matched && e04.Steps[0].ToolName == "dieline_generate", "EVAL-04 route generate");
+        CheckEqual("N15", e04.Steps[0].Args["box"], "EVAL-04 box=N15");
+        CheckEqual(300.0, e04.Steps[0].Args["length"], "EVAL-04 space-sep L=300");
+        CheckEqual(200.0, e04.Steps[0].Args["width"], "EVAL-04 space-sep W=200");
+        CheckEqual(60.0, e04.Steps[0].Args["height"], "EVAL-04 space-sep H=60");
+        CheckEqual(true, e04.Steps[0].Args["enableReverseCrease"], "EVAL-04 enableReverseCrease=true");
+
+        // EVAL-05: tiny lipstick box 25x25x90 白卡 executes cleanly with auto-adapted geometry
+        AiRoutePlan e05 = router.Route("做一个口红盒 25x25x90 白卡", null);
+        Check(e05.Matched && e05.Steps[0].ToolName == "dieline_generate", "EVAL-05 lipstick route");
+        AiToolResult e05Res = tGen.Execute(e05.Steps[0].Args, null, CancellationToken.None);
+        Check(e05Res != null && e05Res.Success, "EVAL-05 tiny lipstick box 25x25x90 auto-adapts & builds cleanly: " + (e05Res != null ? e05Res.Message : "null"));
+        Check(Math.Abs(ReadDoubleField(e05Res.Data, "thickness") - 0.35) < 0.01, "EVAL-05 lipstick Board=0.35");
+
+        // === Group B: Product & Scenario Box Recommendation (EVAL-06 .. EVAL-10) ===
+        // EVAL-06: mechanical keyboard anti-crush -> recommends/selects N19
+        AiRoutePlan e06 = router.Route("我要装一把机械键盘（360×140×45），怕快递摔坏，推荐什么盒型", null);
+        Check(e06.Matched && e06.Steps.Count >= 1, "EVAL-06 keyboard prompt matched");
+        IAiTool e06Tool = FindToolByName(realTools, e06.Steps[0].ToolName);
+        Check(e06Tool != null, "EVAL-06 mapped to valid tool: " + e06.Steps[0].ToolName);
+        AiToolResult e06Res = e06Tool.Execute(e06.Steps[0].Args, null, CancellationToken.None);
+        Check(e06Res != null && e06Res.Success, "EVAL-06 execution succeeded");
+        string e06Top = e06Res.Data.ContainsKey("topBoxCode") ? Convert.ToString(e06Res.Data["topBoxCode"]) : Convert.ToString(e06Res.Data["boxCode"]);
+        CheckEqual("N19", e06Top, "EVAL-06 mechanical keyboard anti-crush picks N19");
+
+        // EVAL-07: 2kg hardware, NOT tuck box -> heavy-duty non-tuck box
+        AiRoutePlan e07 = router.Route("装2公斤重的五金配件，不要普通双插盒，要承重好不易塌底", null);
+        Check(e07.Matched && e07.Steps.Count >= 1, "EVAL-07 heavy hardware matched");
+        IAiTool e07Tool = FindToolByName(realTools, e07.Steps[0].ToolName);
+        AiToolResult e07Res = e07Tool.Execute(e07.Steps[0].Args, null, CancellationToken.None);
+        Check(e07Res != null && e07Res.Success, "EVAL-07 execution succeeded");
+        string e07Code = e07Res.Data.ContainsKey("topBoxCode") ? Convert.ToString(e07Res.Data["topBoxCode"]) : Convert.ToString(e07Res.Data["boxCode"]);
+        DielineDesign e07Design = DielineCatalog.TryGetByCode(e07Code);
+        Check(e07Design != null && !e07Design.Profile.IsTuckBox && e07Design.Profile.LoadRating >= 3,
+            "EVAL-07 rejects tuck box and picks heavy-duty box (got " + e07Code + ")");
+
+        // EVAL-08: 30ml serum glass bottle 35x35x110 standing carton
+        AiRoutePlan e08 = router.Route("装一瓶30ml精华液玻璃瓶，35×35×110，想要立着放的彩盒", null);
+        Check(e08.Matched && e08.Steps.Count >= 1, "EVAL-08 serum bottle matched");
+        AiToolResult e08Res = FindToolByName(realTools, e08.Steps[0].ToolName).Execute(e08.Steps[0].Args, null, CancellationToken.None);
+        Check(e08Res != null && e08Res.Success, "EVAL-08 execution succeeded");
+        string e08Code = e08Res.Data.ContainsKey("topBoxCode") ? Convert.ToString(e08Res.Data["topBoxCode"]) : Convert.ToString(e08Res.Data["boxCode"]);
+        DielineDesign e08Design = DielineCatalog.TryGetByCode(e08Code);
+        Check(e08Design != null && e08Design.IsTubularCarton, "EVAL-08 picks tubular standing carton (got " + e08Code + ")");
+        if (e08Res.Data.ContainsKey("height"))
+            Check(ReadDoubleField(e08Res.Data, "height") >= 110.0, "EVAL-08 standing H >= 110");
+
+        // EVAL-09: easy-tear & returnable e-commerce mailer -> N22 or N01
+        AiRoutePlan e09 = router.Route("做一个电商发货用的快递盒，希望客户收到好拆、退货还能二次封箱，280×180×70", null);
+        Check(e09.Matched && e09.Steps.Count >= 1, "EVAL-09 return mailer matched");
+        string e09Box = e09.Steps[0].Args.ContainsKey("box") ? Convert.ToString(e09.Steps[0].Args["box"]) : "";
+        Check(e09Box == "N22" || e09Box == "N01", "EVAL-09 easy-tear returnable mailer -> N22/N01 (got " + e09Box + ")");
+
+        // EVAL-10: retail hanging + visible product -> hanger box + window
+        AiRoutePlan e10 = router.Route("商超货架挂起来卖的数码数据线包装，前面要能看到产品，推荐盒型", null);
+        Check(e10.Matched && e10.Steps.Count >= 1, "EVAL-10 retail hanging+window matched");
+        AiToolResult e10Res = FindToolByName(realTools, e10.Steps[0].ToolName).Execute(e10.Steps[0].Args, null, CancellationToken.None);
+        Check(e10Res != null && e10Res.Success, "EVAL-10 execution succeeded");
+        string e10Code = e10Res.Data.ContainsKey("topBoxCode") ? Convert.ToString(e10Res.Data["topBoxCode"]) : Convert.ToString(e10Res.Data["boxCode"]);
+        DielineDesign e10Design = DielineCatalog.TryGetByCode(e10Code);
+        Check(e10Design != null && e10Design.Profile.HasHanger && e10Design.SupportsWindow,
+            "EVAL-10 picks retail hanger supporting window (got " + e10Code + ")");
+
+        // === Group C: Inner/Outer Sizing & Product Clearance (EVAL-11 .. EVAL-13) ===
+        // EVAL-11: 内径 -> basis=1 & effectiveInner/Outer envelope
+        AiRoutePlan e11 = router.Route("内径长200宽120高50的三层E瓦飞机盒", null);
+        Check(e11.Matched && e11.Steps[0].ToolName == "dieline_generate", "EVAL-11 inner dims route");
+        CheckEqual(1, e11.Steps[0].Args["basis"], "EVAL-11 basis=1 (内尺寸)");
+        AiToolResult e11Res = tGen.Execute(e11.Steps[0].Args, null, CancellationToken.None);
+        Check(e11Res != null && e11Res.Success, "EVAL-11 generate succeeded");
+        Check(Math.Abs(ReadDoubleField(e11Res.Data, "effectiveInnerL") - 200.0) < 0.01
+            && Math.Abs(ReadDoubleField(e11Res.Data, "effectiveOuterL") - 203.0) < 0.01,
+            "EVAL-11 effectiveInnerL=200 & effectiveOuterL=203 returned in snapshot");
+
+        // EVAL-12: 外径 -> basis=2
+        AiRoutePlan e12 = router.Route("外径不能超过300×200×80的灰板天地盒", null);
+        Check(e12.Matched && e12.Steps[0].ToolName == "dieline_generate", "EVAL-12 outer dims route");
+        CheckEqual("HX39", e12.Steps[0].Args["box"], "EVAL-12 box=HX39");
+        CheckEqual(2, e12.Steps[0].Args["basis"], "EVAL-12 basis=2 (外尺寸)");
+        AiToolResult e12Res = tGen.Execute(e12.Steps[0].Args, null, CancellationToken.None);
+        Check(e12Res != null && e12Res.Success && Math.Abs(ReadDoubleField(e12Res.Data, "effectiveOuterL") - 300.0) < 0.01
+            && ReadDoubleField(e12Res.Data, "effectiveInnerL") < 300.0,
+            "EVAL-12 outer=300 & inner < 300 returned in snapshot");
+
+        // EVAL-13: product 100x60x40 + 2mm clearance each side -> basis=1, 104x64x44
+        AiRoutePlan e13 = router.Route("里面装的东西是100×60×40，每边留2毫米海绵余量，做个天地盖", null);
+        Check(e13.Matched && e13.Steps[0].ToolName == "dieline_generate", "EVAL-13 product clearance route");
+        CheckEqual("HX39", e13.Steps[0].Args["box"], "EVAL-13 box=HX39");
+        AiToolResult e13Res = tGen.Execute(e13.Steps[0].Args, null, CancellationToken.None);
+        Check(e13Res != null && e13Res.Success, "EVAL-13 product clearance execute succeeded");
+        CheckEqual(1, Convert.ToInt32(e13Res.Data["basis"]), "EVAL-13 basis=1 (内尺寸)");
+        Check(Math.Abs(ReadDoubleField(e13Res.Data, "effectiveInnerL") - 104.0) < 0.01
+            && Math.Abs(ReadDoubleField(e13Res.Data, "effectiveInnerW") - 64.0) < 0.01
+            && Math.Abs(ReadDoubleField(e13Res.Data, "effectiveInnerH") - 44.0) < 0.01,
+            "EVAL-13 inner dims = 104x64x44 (product + 2*2mm)");
+
+        // === Group D: Negations & Contrastive Corrections (EVAL-14 .. EVAL-16) ===
+        // EVAL-14: 不要双插盒，换成扣底盒 -> HX7 update keeping dims!
+        AiRoutePlan e14 = router.Route("不要双插盒，换成扣底盒", null);
+        Check(e14.Matched && e14.Steps[0].ToolName == "dieline_update", "EVAL-14 negated switch -> dieline_update");
+        CheckEqual("HX7", e14.Steps[0].Args["box"], "EVAL-14 ignores negated 双插盒 and picks HX7");
+        CheckEqual(true, e14.Steps[0].Args["keepDimensions"], "EVAL-14 keepDimensions=true");
+
+        // EVAL-15: 保留水口，但关闭反压线，去掉开窗
+        AiRoutePlan e15 = router.Route("保留水口，但关闭反压线，去掉开窗", null);
+        Check(e15.Matched && e15.Steps[0].ToolName == "dieline_update", "EVAL-15 craft polarity route");
+        CheckEqual(true, e15.Steps[0].Args["enableRelief"], "EVAL-15 enableRelief=true");
+        CheckEqual(false, e15.Steps[0].Args["enableReverseCrease"], "EVAL-15 enableReverseCrease=false");
+        CheckEqual(false, e15.Steps[0].Args["window"], "EVAL-15 window=false");
+
+        // EVAL-16: 别用大面做底，改回小面立式锁底，也不要底部双插
+        AiRoutePlan e16 = router.Route("别用大面做底，改回小面立式锁底，也不要底部双插", null);
+        Check(e16.Matched && e16.Steps[0].ToolName == "dieline_update", "EVAL-16 negated flat orient route");
+        CheckEqual("standing", e16.Steps[0].Args["bottomOrientation"], "EVAL-16 bottomOrientation=standing");
+        CheckEqual(2, e16.Steps[0].Args["bottomDoubleLock"], "EVAL-16 bottomDoubleLock=2 (否)");
+
+        // === Group E: Relative & Qualitative Edits (EVAL-17 .. EVAL-20) ===
+        // Seed real session with N15 300x200x60, Board=1.5, ReliefGap=2.0
+        AiToolResult seedRes = tGen.Execute(new Dictionary<string, object>
+        {
+            { "box", "N15" }, { "length", 300.0 }, { "width", 200.0 }, { "height", 60.0 },
+            { "thickness", 1.5 }, { "reliefGap", 2.0 }
+        }, null, CancellationToken.None);
+        Check(seedRes != null && seedRes.Success, "Group E seed N15 300x200x60");
+
+        // EVAL-17: 加高20 -> H: 60 -> 80
+        AiRoutePlan e17 = router.Route("高度加20毫米", null, seedRes.Data);
+        Check(e17.Matched && e17.Steps[0].ToolName == "dieline_update", "EVAL-17 relative height route");
+        AiToolResult e17Res = tUpd.Execute(e17.Steps[0].Args, null, CancellationToken.None);
+        Check(e17Res != null && e17Res.Success
+            && Math.Abs(ReadDoubleField(e17Res.Data, "length") - 300.0) < 0.01
+            && Math.Abs(ReadDoubleField(e17Res.Data, "width") - 200.0) < 0.01
+            && Math.Abs(ReadDoubleField(e17Res.Data, "height") - 80.0) < 0.01,
+            "EVAL-17 高度加20毫米 -> 300x200x80");
+
+        // EVAL-18: 长度缩短30，宽度加宽15 -> 270x215x80
+        AiRoutePlan e18 = router.Route("长度缩短30，宽度加宽15", null, e17Res.Data);
+        Check(e18.Matched && e18.Steps[0].ToolName == "dieline_update", "EVAL-18 relative L/W route");
+        AiToolResult e18Res = tUpd.Execute(e18.Steps[0].Args, null, CancellationToken.None);
+        Check(e18Res != null && e18Res.Success
+            && Math.Abs(ReadDoubleField(e18Res.Data, "length") - 270.0) < 0.01
+            && Math.Abs(ReadDoubleField(e18Res.Data, "width") - 215.0) < 0.01
+            && Math.Abs(ReadDoubleField(e18Res.Data, "height") - 80.0) < 0.01,
+            "EVAL-18 长度缩短30宽度加宽15 -> 270x215x80");
+
+        // EVAL-19: 纸板换厚一点 + 水口加大1毫米 + 锁底改紧一点
+        AiRoutePlan e19a = router.Route("纸板换厚一点，水口加大1毫米", null, e18Res.Data);
+        Check(e19a.Matched && e19a.Steps[0].ToolName == "dieline_update", "EVAL-19a relative board+relief route");
+        AiToolResult e19aRes = tUpd.Execute(e19a.Steps[0].Args, null, CancellationToken.None);
+        Check(e19aRes != null && e19aRes.Success
+            && ReadDoubleField(e19aRes.Data, "thickness") > 1.5
+            && Math.Abs(ReadDoubleField(e19aRes.Data, "effectiveReliefGap") - 3.0) < 0.01,
+            "EVAL-19a board stepped up (>1.5mm) and reliefGap 2.0 -> 3.0mm");
+
+        AiRoutePlan e19b = router.Route("锁底改紧一点", null);
+        Check(e19b.Matched && e19b.Steps[0].ToolName == "dieline_update"
+            && e19b.Steps[0].Args.ContainsKey("lockTightness")
+            && Convert.ToString(e19b.Steps[0].Args["lockTightness"]) == "tighter",
+            "EVAL-19b 锁底改紧一点 -> lockTightness=tighter");
+
+        // EVAL-20: 整体放大10% (200x150x80 -> 220x165x88)
+        AiToolResult e20Seed = tGen.Execute(new Dictionary<string, object>
+        {
+            { "box", "HX24" }, { "length", 200.0 }, { "width", 150.0 }, { "height", 80.0 }
+        }, null, CancellationToken.None);
+        AiRoutePlan e20 = router.Route("整体放大10%", null, e20Seed.Data);
+        Check(e20.Matched && e20.Steps[0].ToolName == "dieline_update", "EVAL-20 scale 10% route");
+        AiToolResult e20Res = tUpd.Execute(e20.Steps[0].Args, null, CancellationToken.None);
+        Check(e20Res != null && e20Res.Success
+            && Math.Abs(ReadDoubleField(e20Res.Data, "length") - 220.0) < 0.01
+            && Math.Abs(ReadDoubleField(e20Res.Data, "width") - 165.0) < 0.01
+            && Math.Abs(ReadDoubleField(e20Res.Data, "height") - 88.0) < 0.01,
+            "EVAL-20 整体放大10% -> 220x165x88");
+
+        // === Group F: Multi-Turn Real Orchestrator + DielineToolPlugin Chains (EVAL-21 .. EVAL-23) ===
+        // EVAL-21: 5-turn real offline chain + compound update+export DXF confirm gate
+        SettingsStore chainSettings = new SettingsStore();
+        chainSettings.ExecutionMode = SettingsStore.ModeConfirmBeforeWrite;
+        DummyHost chainHost = new DummyHost { OutDir = Path.Combine(workDir, "eval21_out") };
+        DielineToolPlugin chainPlugin = new DielineToolPlugin();
+        chainPlugin.Initialize(chainHost);
+        List<IAiTool> chainTools = new List<IAiTool>(chainPlugin.GetAiTools());
+        AiOrchestrator chainOrch = new AiOrchestrator(null, chainSettings, chainTools, new OpenAiClient());
+
+        await chainOrch.SendUserMessageAsync("帮我生成一个长300宽200高60的双壁飞机盒", null, CancellationToken.None);
+        await chainOrch.SendUserMessageAsync("加高20，换三层B瓦", null, CancellationToken.None);
+        await chainOrch.SendUserMessageAsync("开启反压线，加一个100×60的开窗", null, CancellationToken.None);
+        IAiTool chainUpd = FindToolByName(chainTools, "dieline_update");
+        IAiTool chainInsp = FindToolByName(chainTools, "dieline_inspect");
+        AiToolResult shiftWin = chainUpd.Execute(new Dictionary<string, object> { { "offsetX", 10.0 } }, null, CancellationToken.None);
+        Check(shiftWin != null && shiftWin.Success, "EVAL-21 turn 4 window offsetX=10 succeeded");
+
+        // Turn 5: compound "update L=280 + export DXF" -> updates L=280 AND gates DXF export!
+        await chainOrch.SendUserMessageAsync("把当前盒子长度改280并导出DXF", null, CancellationToken.None);
+        AiToolResult cInsp = chainInsp.Execute(new Dictionary<string, object>(), null, CancellationToken.None);
+        Check(cInsp != null && cInsp.Success
+            && Convert.ToString(cInsp.Data["boxCode"]) == "N15"
+            && Math.Abs(ReadDoubleField(cInsp.Data, "length") - 280.0) < 0.01
+            && Math.Abs(ReadDoubleField(cInsp.Data, "width") - 200.0) < 0.01
+            && Math.Abs(ReadDoubleField(cInsp.Data, "height") - 80.0) < 0.01
+            && Math.Abs(ReadDoubleField(cInsp.Data, "thickness") - 2.0) < 0.01
+            && Convert.ToBoolean(cInsp.Data["enableReverseCrease"]),
+            "EVAL-21 5-turn chain preserved N15 280x200x80 Board=2.0 ReverseCrease=true");
+        CheckEqual(1, chainOrch.PendingConfirmations.Count, "EVAL-21 compound update+export queued DXF confirmation");
+        CheckEqual("dieline_export", chainOrch.PendingConfirmations[0].ToolName, "EVAL-21 confirmation is dieline_export");
+        AiToolResult expApproved = await chainOrch.ApproveConfirmationAsync(chainOrch.PendingConfirmations[0].Id, CancellationToken.None);
+        Check(expApproved != null && expApproved.Success && !string.IsNullOrEmpty(expApproved.OutputFolder) && Directory.Exists(expApproved.OutputFolder),
+            "EVAL-21 approved DXF export wrote real files to disk");
+
+        // EVAL-22: Box switch HX24 300x200x60 E瓦 -> HX7 keeping dims, valid geometry & FLAT_LOCK_BOTTOM_ORIENTATION warning
+        AiToolResult e22Start = tGen.Execute(new Dictionary<string, object>
+        {
+            { "box", "HX24" }, { "length", 300.0 }, { "width", 200.0 }, { "height", 60.0 }, { "material", "三层E瓦" }
+        }, null, CancellationToken.None);
+        Check(e22Start != null && e22Start.Success, "EVAL-22 start HX24 300x200x60");
+        AiRoutePlan e22Plan = router.Route("换成扣底盒", null, e22Start.Data);
+        Check(e22Plan.Matched && e22Plan.Steps[0].ToolName == "dieline_update", "EVAL-22 换成扣底盒 -> dieline_update");
+        AiToolResult e22Sw = tUpd.Execute(e22Plan.Steps[0].Args, null, CancellationToken.None);
+        Check(e22Sw != null && e22Sw.Success && Convert.ToString(e22Sw.Data["boxCode"]) == "HX7"
+            && Math.Abs(ReadDoubleField(e22Sw.Data, "length") - 300.0) < 0.01
+            && Math.Abs(ReadDoubleField(e22Sw.Data, "width") - 200.0) < 0.01
+            && Math.Abs(ReadDoubleField(e22Sw.Data, "height") - 60.0) < 0.01,
+            "EVAL-22 HX24->HX7 kept 300x200x60 with valid geometry");
+        IList e22SwWarns = e22Sw.Data["structuredWarnings"] as IList;
+        bool hasFlatWarn = false;
+        if (e22SwWarns != null)
+        {
+            foreach (object w in e22SwWarns)
+            {
+                Dictionary<string, object> wd = w as Dictionary<string, object>;
+                if (wd != null && Convert.ToString(wd["code"]) == "FLAT_LOCK_BOTTOM_ORIENTATION") hasFlatWarn = true;
+            }
+        }
+        Check(hasFlatWarn, "EVAL-22 HX24->HX7 flat lock-bottom emits structured FLAT_LOCK_BOTTOM_ORIENTATION warning");
+
+        // EVAL-23: Scale-down safety chain (200x120x250 w/ 100x80 window -> 40x30x60 without ValidatePart crash!)
+        AiToolResult e23Big = tGen.Execute(new Dictionary<string, object>
+        {
+            { "box", "HX1" }, { "length", 200.0 }, { "width", 120.0 }, { "height", 250.0 },
+            { "winW", 100.0 }, { "winH", 80.0 }, { "tuck", 25.0 }, { "glue", 20.0 }
+        }, null, CancellationToken.None);
+        Check(e23Big != null && e23Big.Success, "EVAL-23 start big HX1 with window");
+        AiToolResult e23Small = tUpd.Execute(new Dictionary<string, object>
+        {
+            { "length", 40.0 }, { "width", 30.0 }, { "height", 60.0 }
+        }, null, CancellationToken.None);
+        Check(e23Small != null && e23Small.Success, "EVAL-23 scale-down 200x120x250 -> 40x30x60 succeeded with ZERO geometry crash");
+        List<string> e23Adapted = e23Small.Data["adaptedParams"] as List<string>;
+        Check(e23Adapted != null && e23Adapted.Count > 0, "EVAL-23 adaptedParams recorded dependent clamps on scale-down");
+
+        // === Group G: Engineering Traps, AutoFix & Inapplicable Params (EVAL-24 .. EVAL-26) ===
+        // EVAL-24: Craft trap -> dieline_inspect -> dieline_autofix clears craft warnings
+        AiToolResult e24Gen = tGen.Execute(new Dictionary<string, object>
+        {
+            { "box", "N15" }, { "length", 300.0 }, { "width", 200.0 }, { "height", 60.0 },
+            { "thickness", 2.5 }, { "reliefGap", 1.0 }, { "slotWidth", 1.5 }, { "slot", 2.8 }
+        }, null, CancellationToken.None);
+        Check(e24Gen != null && e24Gen.Success && Convert.ToInt32(e24Gen.Data["autoFixableCount"]) >= 3,
+            "EVAL-24 N15 craft trap exposes autoFixableCount >= 3");
+        AiRoutePlan e24FixPlan = router.Route("一键自动修复工艺警告", null, e24Gen.Data);
+        Check(e24FixPlan.Matched && e24FixPlan.Steps[0].ToolName == "dieline_autofix", "EVAL-24 router -> dieline_autofix");
+        AiToolResult e24FixRes = tFix.Execute(e24FixPlan.Steps[0].Args, null, CancellationToken.None);
+        Check(e24FixRes != null && e24FixRes.Success && Convert.ToInt32(e24FixRes.Data["warningsAfter"]) == 0,
+            "EVAL-24 dieline_autofix cleared all craft warnings to 0");
+
+        // EVAL-25: WIDE_LOCK_BOTTOM_RATIO auto-fix + adapter string-with-unit normalization ("28cm"/"6公分")
+        AiToolResult e25Gen = tGen.Execute(new Dictionary<string, object>
+        {
+            { "box", "HX7" }, { "length", "28cm" }, { "width", "6公分" }, { "height", "120mm" }, { "bottomDoubleLock", 2 }
+        }, null, CancellationToken.None);
+        Check(e25Gen != null && e25Gen.Success
+            && Math.Abs(ReadDoubleField(e25Gen.Data, "length") - 280.0) < 0.01
+            && Math.Abs(ReadDoubleField(e25Gen.Data, "width") - 60.0) < 0.01,
+            "EVAL-25 BuiltInAdapters normalized 28cm/6公分 -> 280x60mm");
+        AiToolResult e25Fix = tFix.Execute(new Dictionary<string, object>(), null, CancellationToken.None);
+        Check(e25Fix != null && e25Fix.Success && Convert.ToInt32(e25Fix.Data["bottomDoubleLock"]) == 1,
+            "EVAL-25 dieline_autofix enabled bottomDoubleLock=1 for wide HX7");
+
+        // EVAL-26: Inapplicable parameter guard (footW/bottomMainPos on N15, lidEar on HX39)
+        tGen.Execute(new Dictionary<string, object> { { "box", "N15" }, { "length", 300.0 }, { "width", 200.0 }, { "height", 60.0 } }, null, CancellationToken.None);
+        AiToolResult e26a = tUpd.Execute(new Dictionary<string, object> { { "footW", 30.0 }, { "bottomMainPos", 1 } }, null, CancellationToken.None);
+        List<string> e26aIgnored = e26a.Data["ignoredParams"] as List<string>;
+        Check(e26a != null && e26a.Success && e26aIgnored != null && e26aIgnored.Contains("footW") && e26aIgnored.Contains("bottomMainPos"),
+            "EVAL-26a N15 explicitly reports footW & bottomMainPos in ignoredParams");
+        Check(e26a.Message.Contains("不适用") || e26a.Message.Contains("忽略"), "EVAL-26a message informs user/AI about ignored params");
+
+        tGen.Execute(new Dictionary<string, object> { { "box", "HX39" }, { "length", 160.0 }, { "width", 100.0 }, { "height", 50.0 } }, null, CancellationToken.None);
+        AiToolResult e26b = tUpd.Execute(new Dictionary<string, object> { { "lidEar", 30.0 } }, null, CancellationToken.None);
+        List<string> e26bIgnored = e26b.Data["ignoredParams"] as List<string>;
+        Check(e26b != null && e26b.Success && e26bIgnored != null && e26bIgnored.Contains("lidEar"),
+            "EVAL-26b HX39 explicitly reports lidEar in ignoredParams");
+
+        // === Group H: Online/Offline Boundary & Autonomous Multi-Round Self-Correction (EVAL-27 .. EVAL-28) ===
+        // EVAL-27: Consultative / comparison queries are NOT hijacked into dieline_generate or Help!
+        AiRoutePlan q1 = router.Route("飞机盒和扣底盒哪个承重更好？", null);
+        Check(q1.Matched && q1.ActionKind == AiRouteActionKind.Chat && q1.IsAdvisoryQuery && q1.NeedsOnlineReasoning && q1.Steps.Count == 0 && !string.IsNullOrWhiteSpace(q1.ReplyText),
+            "EVAL-27a advisory comparison returns Chat+IsAdvisoryQuery+NeedsOnlineReasoning with 0 steps");
+
+        AiRoutePlan q2 = router.Route("锁底盒怎么用不塌底？", null);
+        Check(q2.Matched && q2.ActionKind == AiRouteActionKind.Chat && q2.IsAdvisoryQuery && q2.NeedsOnlineReasoning && q2.Steps.Count == 0,
+            "EVAL-27b 锁底盒怎么用不塌底 is NOT hijacked into Help Center");
+
+        AiRoutePlan q3 = router.Route("水口怎么用？", null);
+        Check(q3.Matched && q3.ActionKind == AiRouteActionKind.Chat && q3.IsAdvisoryQuery && q3.NeedsOnlineReasoning && q3.Steps.Count == 0,
+            "EVAL-27c 水口怎么用 is NOT hijacked into Help Center");
+
+        // Online orchestrator PreviewOfflineRoute lets Online AI take over advisory queries
+        SettingsStore boundarySettings = new SettingsStore();
+        boundarySettings.BaseUrl = "https://api.boundary-test.local/v1";
+        boundarySettings.Model = "deepseek-chat";
+        boundarySettings.SetApiKey("sk-boundary");
+        AiOrchestrator boundaryOrch = new AiOrchestrator(null, boundarySettings, realTools, new OpenAiClient());
+        AiRoutePlan previewOnline = boundaryOrch.PreviewOfflineRoute("锁底盒怎么用不塌底？", null);
+        Check(!previewOnline.Matched, "EVAL-27d PreviewOfflineRoute yields advisory Q&A to Online AI when configured");
+
+        // EVAL-28: Real AiOrchestrator + real DielineToolPlugin + ScriptedHttpHandler autonomous self-correction loop
+        DummyHost autoHost = new DummyHost { OutDir = Path.Combine(workDir, "eval28_out") };
+        DielineToolPlugin autoPlugin = new DielineToolPlugin();
+        autoPlugin.Initialize(autoHost);
+        List<IAiTool> autoTools = new List<IAiTool>(autoPlugin.GetAiTools());
+
+        ScriptedHttpHandler selfFixHandler = new ScriptedHttpHandler(delegate(string body, int idx)
+        {
+            if (idx == 0)
+            {
+                return SseResp(
+                    "{\"choices\":[{\"delta\":{\"reasoning_content\":\"先生成用户要求的 HX7 135x80x40 看看工艺诊断。\"}}]}",
+                    "{\"choices\":[{\"delta\":{\"tool_calls\":[{\"index\":0,\"id\":\"call_e28_1\",\"type\":\"function\",\"function\":{\"name\":\"dieline_generate\",\"arguments\":\"{\\\"box\\\":\\\"HX7\\\",\\\"length\\\":135,\\\"width\\\":80,\\\"height\\\":40,\\\"thickness\\\":0.35}\"}}]}}]}",
+                    "[DONE]");
+            }
+            if (idx == 1)
+            {
+                return SseResp(
+                    "{\"choices\":[{\"delta\":{\"reasoning_content\":\"工具返回 FLAT_LOCK_BOTTOM_ORIENTATION 警告，立即改小面立式并升级厚卡 0.5mm。\"}}]}",
+                    "{\"choices\":[{\"delta\":{\"tool_calls\":[{\"index\":0,\"id\":\"call_e28_2\",\"type\":\"function\",\"function\":{\"name\":\"dieline_update\",\"arguments\":\"{\\\"bottomOrientation\\\":\\\"standing\\\",\\\"material\\\":\\\"厚卡\\\"}\"}}]}}]}",
+                    "[DONE]");
+            }
+            return SseResp(
+                "{\"choices\":[{\"delta\":{\"content\":\"已生成并自检修正为立式锁底盒 HX7（80×40×135 mm，0.5 mm 厚卡），0 项工艺警告。\"}}]}",
+                "[DONE]");
+        });
+
+        SettingsStore e28Settings = new SettingsStore();
+        e28Settings.BaseUrl = "https://api.eval28-test.local/v1";
+        e28Settings.Model = "deepseek-reasoner";
+        e28Settings.SetApiKey("sk-eval28");
+        e28Settings.AiAllowWorkspaceVision = false;
+
+        AiOrchestrator e28Orch = new AiOrchestrator(null, e28Settings, autoTools, new OpenAiClient(selfFixHandler, 15, 16));
+        AiEngineSource e28Eng = await e28Orch.SendUserMessageAsync("做个135×80×40的锁底盒，纸厚0.35", null, CancellationToken.None);
+        CheckEqual(AiEngineSource.Online, e28Eng, "EVAL-28 autonomous loop used Online engine");
+        CheckEqual(3, selfFixHandler.CapturedRequests.Count, "EVAL-28 executed 3 HTTP rounds (generate -> self-correct -> final summary)");
+        Check(selfFixHandler.CapturedRequests[1].Contains("FLAT_LOCK_BOTTOM_ORIENTATION") && selfFixHandler.CapturedRequests[1].Contains("_verificationHint"),
+            "EVAL-28 round 2 received structured FLAT_LOCK_BOTTOM_ORIENTATION + _verificationHint from real tool");
+
+        IAiTool autoInsp = FindToolByName(autoTools, "dieline_inspect");
+        AiToolResult e28FinalState = autoInsp.Execute(new Dictionary<string, object>(), null, CancellationToken.None);
+        Check(e28FinalState != null && e28FinalState.Success
+            && Math.Abs(ReadDoubleField(e28FinalState.Data, "length") - 80.0) < 0.01
+            && Math.Abs(ReadDoubleField(e28FinalState.Data, "width") - 40.0) < 0.01
+            && Math.Abs(ReadDoubleField(e28FinalState.Data, "height") - 135.0) < 0.01
+            && Math.Abs(ReadDoubleField(e28FinalState.Data, "thickness") - 0.5) < 0.01,
+            "EVAL-28 real session self-corrected to standing HX7 80x40x135 Board=0.5");
+        List<string> e28FinalWarns = e28FinalState.Data["warnings"] as List<string>;
+        Check(e28FinalWarns != null && e28FinalWarns.Count == 0, "EVAL-28 final craft warnings cleared to 0");
+
+        // Verify OpenAiClient malformed tool JSON argument error feedback (does NOT silently run {})
+        int badArgToolCalls = 0;
+        FakeTool badArgGuard = new FakeTool("dieline_update", "Update", AiToolSafety.AutoRun, "dieline", delegate(Dictionary<string, object> a)
+        {
+            badArgToolCalls++;
+            return AiToolResult.Ok("updated");
+        });
+        ScriptedHttpHandler badJsonHandler = new ScriptedHttpHandler(delegate(string body, int idx)
+        {
+            if (idx == 0)
+            {
+                return JsonResp(HttpStatusCode.OK,
+                    "{\"choices\":[{\"message\":{\"role\":\"assistant\",\"content\":\"\",\"tool_calls\":[{\"id\":\"call_bad\",\"type\":\"function\",\"function\":{\"name\":\"dieline_update\",\"arguments\":\"{not valid json\"}}]}}]}");
+            }
+            return JsonResp(HttpStatusCode.OK,
+                "{\"choices\":[{\"message\":{\"role\":\"assistant\",\"content\":\"已收到参数解析错误反馈。\"}}]}");
+        });
+        OpenAiClient badJsonClient = new OpenAiClient(badJsonHandler, 10, 8);
+        List<Dictionary<string, object>> bjHist = new List<Dictionary<string, object>>();
+        bjHist.Add(new Dictionary<string, object> { { "role", "user" }, { "content", "改长250" } });
+        OpenAiLoopResult bjRes = await badJsonClient.RunToolLoopAsync(
+            "https://api.badjson-test.local/v1", "sk-bj", "chat", bjHist,
+            new List<IAiTool> { badArgGuard },
+            delegate(AiToolCall call, CancellationToken ct)
+            {
+                AiToolResult r = badArgGuard.Execute(call.Arguments, null, ct);
+                return Task.FromResult(new AiToolDispatchOutcome { Executed = true, Result = r });
+            },
+            null, CancellationToken.None);
+        Check(bjRes.Success && badArgToolCalls == 0, "EVAL-28b malformed tool JSON did NOT silently execute empty {}");
+        Check(badJsonHandler.CapturedRequests.Count == 2 && badJsonHandler.CapturedRequests[1].Contains("JSON"),
+            "EVAL-28b malformed tool JSON fed actionable error back to LLM");
+    }
+
     [STAThread]
     public static int Main(string[] args)
     {
@@ -1275,6 +1935,8 @@ class PluginAiTest
             TestConfirmationGateAndFallbackAsync().GetAwaiter().GetResult();
             TestExternalPluginHotPlugAsync(extDir).GetAwaiter().GetResult();
             TestSettingsStoreDpapi(settingsPath);
+            TestPackagingBenchmarkEvalAsync(workDir).GetAwaiter().GetResult();
+            TestWpfMarkdownTableAndCodeBlockLayout();
 
             Console.WriteLine("ALL PLUGIN/AI TESTS PASSED (" + _passed + " assertions)");
             return 0;

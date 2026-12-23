@@ -13,8 +13,9 @@
         Background="{DynamicResource AppBg}"
         UseLayoutRounding="True"
         SnapsToDevicePixels="True"
-        TextOptions.TextFormattingMode="Ideal"
-        TextOptions.TextRenderingMode="Grayscale"
+        TextOptions.TextFormattingMode="Display"
+        TextOptions.TextRenderingMode="ClearType"
+        RenderOptions.ClearTypeHint="Enabled"
         AllowDrop="True">
     <sh:WindowChrome.WindowChrome>
         <sh:WindowChrome CaptionHeight="0" GlassFrameThickness="0" ResizeBorderThickness="6" CornerRadius="0" UseAeroCaptionButtons="False"/>
@@ -107,17 +108,30 @@
                     <ColumnDefinition Name="SidebarCol" Width="48"/>
                 </Grid.ColumnDefinitions>
 
-                <!-- Col 0: Left Tool Workspace Card (Sleek 4px outer / 6px center gap, 8px rounded card with 7px inner clip) -->
+                <!-- Col 0 (or Col 3 when Mirrored): Tool Workspace Card (Zero curved UIElement.Clip over text; corner-mask rim keeps 8px rounded silhouette with 100% ClearType!) -->
                 <Border Name="WorkspaceDrawerFrame" Grid.Column="0"
                         Background="{DynamicResource DrawerSurfaceBg}"
-                        BorderBrush="{DynamicResource PanelBorderBrush}"
-                        BorderThickness="1"
+                        BorderThickness="0"
                         CornerRadius="{DynamicResource RadiusPanel}"
                         Margin="4,0,0,4"
+                        RenderOptions.ClearTypeHint="Enabled"
                         SnapsToDevicePixels="True"
                         ClipToBounds="True"
                         Visibility="Collapsed">
-                    <Grid Name="WorkspaceHost" Background="Transparent" ClipToBounds="True"/>
+                    <Grid Background="Transparent" RenderOptions.ClearTypeHint="Enabled">
+                        <Grid Name="WorkspaceHost" Background="Transparent" Margin="1" ClipToBounds="True" RenderOptions.ClearTypeHint="Enabled"/>
+                        <Border IsHitTestVisible="False" Panel.ZIndex="95"
+                                Margin="-5"
+                                BorderBrush="{DynamicResource AppBg}"
+                                BorderThickness="6"
+                                CornerRadius="13"
+                                SnapsToDevicePixels="False"/>
+                        <Border IsHitTestVisible="False" Panel.ZIndex="96"
+                                BorderBrush="{DynamicResource PanelBorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="{DynamicResource RadiusPanel}"
+                                SnapsToDevicePixels="True"/>
+                    </Grid>
                 </Border>
 
                 <!-- Col 1: Sleek 6px Drag Splitter Between Tool Workspace & Right AI Dock (reveals 2px pill on hover/drag) -->
@@ -151,43 +165,56 @@
                     </GridSplitter.Template>
                 </GridSplitter>
 
-                <!-- Col 2: Persistent Right AI Dock Card (8px rounded card, pixel-locked across Compact <-> Workspace!) -->
+                <!-- Col 2 (or Col 1 when Mirrored): Persistent AI Dock Card (Zero curved UIElement.Clip over text; 100% ClearType + crisp 8px rounded rim!) -->
                 <Border Name="AiDockFrame" Grid.Column="2"
                         Background="{DynamicResource AiDockBg}"
-                        BorderBrush="{DynamicResource PanelBorderBrush}"
-                        BorderThickness="1"
+                        BorderThickness="0"
                         CornerRadius="{DynamicResource RadiusPanel}"
                         Margin="4,0,2,4"
+                        RenderOptions.ClearTypeHint="Enabled"
                         SnapsToDevicePixels="True"
                         ClipToBounds="True">
-                    <Grid Name="AiDockClipHost" Background="Transparent" ClipToBounds="True">
-                        <!-- Live Single Unified AI Home & Chat Host (NEVER destroyed when opening tools!) -->
-                        <Grid Name="AiCompactHost" Background="Transparent" Visibility="Visible"/>
+                    <Grid Background="Transparent" RenderOptions.ClearTypeHint="Enabled">
+                        <Grid Name="AiDockClipHost" Background="Transparent" Margin="1" ClipToBounds="True" RenderOptions.ClearTypeHint="Enabled">
+                            <!-- Live Single Unified AI Home & Chat Host (NEVER destroyed when opening tools!) -->
+                            <Grid Name="AiCompactHost" Background="Transparent" Visibility="Visible" RenderOptions.ClearTypeHint="Enabled"/>
 
-                        <!-- Narrow-Mode Temporary Help Overlay inside AI Dock -->
-                        <Grid Name="NarrowHelpHost" Background="{DynamicResource AiDockBg}" Visibility="Collapsed" Panel.ZIndex="40">
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="38"/>
-                                <RowDefinition Height="*"/>
-                            </Grid.RowDefinitions>
-                            <Grid Grid.Row="0" Margin="12,0,8,0">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="Auto"/>
-                                    <ColumnDefinition Width="*"/>
-                                </Grid.ColumnDefinitions>
-                                <Button Name="NarrowHelpBackBtn" Grid.Column="0" Style="{DynamicResource GhostButtonCompact}"
-                                        Height="28" Padding="8,0" VerticalAlignment="Center" ToolTip="返回 AI 助手 (Esc)">
-                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                        <TextBlock Text="← 返回" FontSize="12.5" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center"/>
-                                    </StackPanel>
-                                </Button>
-                                <TextBlock Grid.Column="1" Text="帮助中心" FontSize="13" FontWeight="Medium"
-                                           Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center"
-                                           HorizontalAlignment="Right" Margin="0,0,8,0"/>
+                            <!-- Narrow-Mode Temporary Help Overlay inside AI Dock -->
+                            <Grid Name="NarrowHelpHost" Background="{DynamicResource AiDockBg}" Visibility="Collapsed" Panel.ZIndex="40" RenderOptions.ClearTypeHint="Enabled">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="38"/>
+                                    <RowDefinition Height="*"/>
+                                </Grid.RowDefinitions>
+                                <Grid Grid.Row="0" Margin="12,0,8,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Button Name="NarrowHelpBackBtn" Grid.Column="0" Style="{DynamicResource GhostButtonCompact}"
+                                            Height="28" Padding="8,0" VerticalAlignment="Center" ToolTip="返回 AI 助手 (Esc)">
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <TextBlock Text="← 返回" FontSize="12.5" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Button>
+                                    <TextBlock Grid.Column="1" Text="帮助中心" FontSize="13" FontWeight="Medium"
+                                               Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center"
+                                               HorizontalAlignment="Right" Margin="0,0,8,0"/>
+                                </Grid>
+                                <ContentControl Name="NarrowHelpBody" Grid.Row="1" Focusable="False"
+                                                HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/>
                             </Grid>
-                            <ContentControl Name="NarrowHelpBody" Grid.Row="1" Focusable="False"
-                                            HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/>
                         </Grid>
+                        <Border IsHitTestVisible="False" Panel.ZIndex="95"
+                                Margin="-5"
+                                BorderBrush="{DynamicResource AppBg}"
+                                BorderThickness="6"
+                                CornerRadius="13"
+                                SnapsToDevicePixels="False"/>
+                        <Border IsHitTestVisible="False" Panel.ZIndex="96"
+                                BorderBrush="{DynamicResource PanelBorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="{DynamicResource RadiusPanel}"
+                                SnapsToDevicePixels="True"/>
                     </Grid>
                 </Border>
 
@@ -235,8 +262,15 @@
 
                             <StackPanel Grid.Row="3" Margin="8,4,8,10">
                                 <Rectangle Height="1" Fill="{DynamicResource DividerBrush}" Margin="6,0,6,6"/>
-                                <Button Name="OverlayThemeBtn" Style="{DynamicResource GhostButton}"
+                                <Button Name="OverlayMirrorLayoutBtn" Style="{DynamicResource GhostButton}"
                                         Height="34" Padding="10,0" HorizontalContentAlignment="Left">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Border Name="OverlayMirrorLayoutIconSlot" Width="16" Height="16" Margin="0,0,10,0"/>
+                                        <TextBlock Name="OverlayMirrorLayoutLabel" Text="切换左侧镜像布局" FontSize="12.5" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Button>
+                                <Button Name="OverlayThemeBtn" Style="{DynamicResource GhostButton}"
+                                        Height="34" Padding="10,0" HorizontalContentAlignment="Left" Margin="0,2,0,0">
                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                         <Border Name="OverlayThemeIconSlot" Width="16" Height="16" Margin="0,0,10,0"/>
                                         <TextBlock Name="OverlayThemeLabel" Text="切换亮色 / 暗色" FontSize="12.5" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center"/>
@@ -261,7 +295,7 @@
                     </Border>
                 </Grid>
 
-                <!-- Col 3: Right-Edge 48 DIP Precision Icon Rail (Expands to 196 DIP only in wide single-pane Workspace) -->
+                <!-- Col 3 (or Col 0 when Mirrored): 48 DIP Precision Icon Rail (Expands to 196 DIP only in wide single-pane Workspace) -->
                 <Border Name="Sidebar" Grid.Column="3"
                         Background="{DynamicResource SidebarBg}"
                         BorderThickness="0">
@@ -273,10 +307,10 @@
                         </Grid.RowDefinitions>
 
                         <!-- Top: Unified Single AI Entry + Optional Plugin Filter (>=8 plugins in expanded mode) -->
-                        <StackPanel Grid.Row="0" Margin="6,8,6,0">
+                        <StackPanel Grid.Row="0" Margin="0,8,0,0">
                             <Border Name="NavHomeWrap" Margin="0,0,0,8"/>
 
-                            <Grid Name="PluginFilterWrap" Margin="0,0,0,8" Visibility="Collapsed">
+                            <Grid Name="PluginFilterWrap" Margin="6,0,6,8" Visibility="Collapsed">
                                 <TextBox Name="PluginFilterBox" Style="{DynamicResource SearchTextBoxCompact}"
                                          Height="30" FontSize="12" Padding="26,0,8,0"
                                          VerticalContentAlignment="Center" ToolTip="筛选插件"/>
@@ -291,12 +325,23 @@
                         <!-- Middle: Scrollable Tool Icons (Keyboard, Barcode, Cube, External Plugins) -->
                         <ScrollViewer Name="SidebarScroll" Grid.Row="1"
                                       VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
-                                      Padding="6,0,6,8">
+                                      Padding="0,0,0,8">
                             <StackPanel Name="SidebarPlugins"/>
                         </ScrollViewer>
 
-                        <!-- Bottom Fixed Utility Stack: Quick Dark/Light Theme Toggle + Help (?) + Settings (Cog) -->
-                        <StackPanel Name="SidebarFooter" Grid.Row="2" Margin="6,4,6,17">
+                        <!-- Bottom Fixed Utility Stack: Mirror Layout Switch + Quick Dark/Light Theme Toggle + Help (?) + Settings (Cog) -->
+                        <StackPanel Name="SidebarFooter" Grid.Row="2" Margin="0,4,0,17">
+                            <Button Name="NavMirrorLayoutBtn" Style="{DynamicResource GhostButton}"
+                                    Height="36" Width="36" Margin="0,0,0,6" Padding="0"
+                                    HorizontalAlignment="Center" HorizontalContentAlignment="Center"
+                                    ToolTipService.Placement="Left" ToolTipService.HorizontalOffset="-6">
+                                <StackPanel Name="NavMirrorLayoutContent" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Border Name="NavMirrorLayoutIconSlot" Width="18" Height="18" VerticalAlignment="Center"/>
+                                    <TextBlock Name="NavMirrorLayoutLabel" Text="左侧镜像" FontSize="13"
+                                               Foreground="{DynamicResource TextSecondaryBrush}"
+                                               Margin="10,0,0,0" VerticalAlignment="Center" Visibility="Collapsed"/>
+                                </StackPanel>
+                            </Button>
                             <Button Name="NavThemeBtn" Style="{DynamicResource GhostButton}"
                                     Height="36" Width="36" Margin="0,0,0,6" Padding="0"
                                     HorizontalAlignment="Center" HorizontalContentAlignment="Center"
@@ -308,17 +353,23 @@
                                                Margin="10,0,0,0" VerticalAlignment="Center" Visibility="Collapsed"/>
                                 </StackPanel>
                             </Button>
-                            <Button Name="NavHelpBtn" Style="{DynamicResource GhostButton}"
-                                    Height="36" Width="36" Margin="0,0,0,6" Padding="0"
-                                    HorizontalAlignment="Center" HorizontalContentAlignment="Center"
-                                    ToolTipService.Placement="Left" ToolTipService.HorizontalOffset="-6">
-                                <StackPanel Name="NavHelpContent" Orientation="Horizontal" VerticalAlignment="Center">
-                                    <Border Name="NavHelpIconSlot" Width="18" Height="18" VerticalAlignment="Center"/>
-                                    <TextBlock Name="NavHelpLabel" Text="帮助中心" FontSize="13"
-                                               Foreground="{DynamicResource TextSecondaryBrush}"
-                                               Margin="10,0,0,0" VerticalAlignment="Center" Visibility="Collapsed"/>
-                                </StackPanel>
-                            </Button>
+                            <Grid Name="NavHelpRow" Margin="0,0,0,6">
+                                <Border Name="NavHelpActiveBar" Width="2.5" Height="14" CornerRadius="1.25"
+                                        HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,2,0"
+                                        Background="{DynamicResource IconPrimaryBrush}" Opacity="0.85"
+                                        Visibility="Collapsed" IsHitTestVisible="False"/>
+                                <Button Name="NavHelpBtn" Style="{DynamicResource GhostButton}"
+                                        Height="36" Width="36" Padding="0"
+                                        HorizontalAlignment="Center" HorizontalContentAlignment="Center"
+                                        ToolTipService.Placement="Left" ToolTipService.HorizontalOffset="-6">
+                                    <StackPanel Name="NavHelpContent" Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Border Name="NavHelpIconSlot" Width="18" Height="18" VerticalAlignment="Center"/>
+                                        <TextBlock Name="NavHelpLabel" Text="帮助中心" FontSize="13"
+                                                   Foreground="{DynamicResource TextSecondaryBrush}"
+                                                   Margin="10,0,0,0" VerticalAlignment="Center" Visibility="Collapsed"/>
+                                    </StackPanel>
+                                </Button>
+                            </Grid>
                             <Button Name="NavSettingsBtn" Style="{DynamicResource GhostButton}"
                                     Height="36" Width="36" Padding="0"
                                     HorizontalAlignment="Center" HorizontalContentAlignment="Center"
@@ -334,6 +385,17 @@
                     </Grid>
                 </Border>
             </Grid>
+
+            <!-- Compact-Mode Inner-Edge Resize Grip (Left edge in Right-docked mode; Right edge in Mirrored Left-docked mode) -->
+            <Border Name="CompactResizeGrip" Grid.Row="1" Panel.ZIndex="35"
+                    Width="5" HorizontalAlignment="Left" VerticalAlignment="Stretch"
+                    Background="Transparent" Cursor="SizeWE" Margin="0,0,0,4"
+                    ToolTip="向左拖拽自由加宽 AI 窄窗（双击恢复默认宽度）">
+                <Border Name="CompactResizeGripPill" Width="2" Height="36" CornerRadius="1"
+                        HorizontalAlignment="Center" VerticalAlignment="Center"
+                        Background="{DynamicResource AccentBrush}" Opacity="0"
+                        IsHitTestVisible="False"/>
+            </Border>
 
             <!-- ==================== Overlay 1: Ctrl+K Command Palette (Full-Window Span Above Right Rail) ==================== -->
             <Grid Name="CommandPaletteOverlay" Grid.RowSpan="2" Visibility="Collapsed" Panel.ZIndex="70">

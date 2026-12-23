@@ -133,8 +133,8 @@ public static class UiTheme
     }
 
     /// <summary>
-    /// Installs smooth anti-aliased WPF typography defaults (Ideal + Grayscale, zero Display-mode pixel burrs
-    /// and zero dark-mode ClearType RGB fringes) and Simplified Chinese font-fallback language metadata.
+    /// Installs crisp Windows ClearType WPF typography defaults (Display + ClearType + zh-CN language metadata)
+    /// so TitleBar, tool panels, and AI chat share identical pixel-sharp Chinese/English rendering.
     /// Safe to invoke multiple times; executes once per AppDomain.
     /// </summary>
     public static void EnsureGlobalTypographyDefaults()
@@ -149,7 +149,7 @@ public static class UiTheme
         {
             TextOptions.TextFormattingModeProperty.OverrideMetadata(
                 typeof(Window),
-                new FrameworkPropertyMetadata(TextFormattingMode.Ideal));
+                new FrameworkPropertyMetadata(TextFormattingMode.Display));
         }
         catch
         {
@@ -159,7 +159,7 @@ public static class UiTheme
         {
             TextOptions.TextRenderingModeProperty.OverrideMetadata(
                 typeof(Window),
-                new FrameworkPropertyMetadata(TextRenderingMode.Grayscale));
+                new FrameworkPropertyMetadata(TextRenderingMode.ClearType));
         }
         catch
         {
@@ -169,7 +169,7 @@ public static class UiTheme
         {
             TextOptions.TextFormattingModeProperty.OverrideMetadata(
                 typeof(TextBlock),
-                new FrameworkPropertyMetadata(TextFormattingMode.Ideal));
+                new FrameworkPropertyMetadata(TextFormattingMode.Display));
         }
         catch
         {
@@ -179,7 +179,7 @@ public static class UiTheme
         {
             TextOptions.TextRenderingModeProperty.OverrideMetadata(
                 typeof(TextBlock),
-                new FrameworkPropertyMetadata(TextRenderingMode.Grayscale));
+                new FrameworkPropertyMetadata(TextRenderingMode.ClearType));
         }
         catch
         {
@@ -201,8 +201,9 @@ public static class UiTheme
         if (element == null) return;
         try
         {
-            TextOptions.SetTextFormattingMode(element, TextFormattingMode.Ideal);
-            TextOptions.SetTextRenderingMode(element, TextRenderingMode.Grayscale);
+            TextOptions.SetTextFormattingMode(element, TextFormattingMode.Display);
+            TextOptions.SetTextRenderingMode(element, TextRenderingMode.ClearType);
+            RenderOptions.SetClearTypeHint(element, ClearTypeHint.Enabled);
         }
         catch
         {
@@ -210,9 +211,9 @@ public static class UiTheme
     }
 
     /// <summary>
-    /// Resolves a clean modern Chinese + English UI FontFamily using installed fonts only.
-    /// Prefers Win11 Segoe UI Variable Text for crisp Latin/digits paired with PingFang SC /
-    /// HarmonyOS Sans SC / Noto Sans SC, with graceful Windows fallback to Segoe UI + Microsoft YaHei UI.
+    /// Resolves a crisp Windows-native ClearType-hinted UI FontFamily stack.
+    /// Deliberately excludes broken/unhinted per-user PingFang SC on Windows so all weights and sizes
+    /// render consistently across TitleBar, tool workspaces, AI chat, and external plugins.
     /// </summary>
     public static FontFamily ResolveUiFontFamily()
     {
@@ -236,38 +237,20 @@ public static class UiTheme
             List<string> chain = new List<string>();
             if (installed.Contains("Segoe UI Variable Text"))
                 chain.Add("Segoe UI Variable Text");
-            else if (installed.Contains("Segoe UI"))
+            if (installed.Contains("Microsoft YaHei UI"))
+                chain.Add("Microsoft YaHei UI");
+            else if (installed.Contains("Microsoft YaHei"))
+                chain.Add("Microsoft YaHei");
+            if (installed.Contains("Segoe UI"))
                 chain.Add("Segoe UI");
 
-            string[] preferredCjk = new string[]
+            if (chain.Count == 0)
             {
-                "PingFang SC",
-                "HarmonyOS Sans SC",
-                "Noto Sans SC",
-                "Alibaba PuHuiTi 3.0",
-                "Alibaba PuHuiTi 2.0",
-                "OPPO Sans",
-                "Sarasa UI SC",
-                "Source Han Sans SC",
-                "MiSans"
-            };
-
-            for (int i = 0; i < preferredCjk.Length; i++)
-            {
-                if (installed.Contains(preferredCjk[i]))
-                {
-                    chain.Add(preferredCjk[i]);
-                    if (chain.Count >= 3) break;
-                }
+                chain.Add("Microsoft YaHei UI");
+                chain.Add("Segoe UI");
             }
 
-            if (!chain.Contains("Microsoft YaHei UI"))
-                chain.Add("Microsoft YaHei UI");
-            if (!chain.Contains("Segoe UI") && !chain.Contains("Segoe UI Variable Text"))
-                chain.Add("Segoe UI");
-
-            if (chain.Count > 0)
-                selectedChain = string.Join(", ", chain.ToArray());
+            selectedChain = string.Join(", ", chain.ToArray());
         }
         catch
         {
@@ -282,7 +265,7 @@ public static class UiTheme
     }
 
     /// <summary>
-    /// Resolves a crisp modern monospace + CJK fallback stack (Cascadia Mono -> Consolas -> UI stack).
+    /// Resolves a crisp Windows-native monospace + CJK fallback stack (Cascadia Mono -> Consolas -> Microsoft YaHei UI).
     /// </summary>
     public static FontFamily ResolveMonoFontFamily()
     {
@@ -291,7 +274,7 @@ public static class UiTheme
             if (CachedMonoFontFamily != null) return CachedMonoFontFamily;
         }
 
-        string selectedChain = "Consolas, Segoe UI, Microsoft YaHei UI";
+        string selectedChain = "Consolas, Microsoft YaHei UI, Segoe UI";
         try
         {
             HashSet<string> installed = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -308,15 +291,14 @@ public static class UiTheme
                 chain.Add("Cascadia Mono");
             if (installed.Contains("Consolas"))
                 chain.Add("Consolas");
+            if (installed.Contains("Microsoft YaHei UI"))
+                chain.Add("Microsoft YaHei UI");
+            else if (installed.Contains("Microsoft YaHei"))
+                chain.Add("Microsoft YaHei");
             if (installed.Contains("Segoe UI Variable Text"))
                 chain.Add("Segoe UI Variable Text");
             else if (installed.Contains("Segoe UI"))
                 chain.Add("Segoe UI");
-            if (installed.Contains("PingFang SC"))
-                chain.Add("PingFang SC");
-            else if (installed.Contains("HarmonyOS Sans SC"))
-                chain.Add("HarmonyOS Sans SC");
-            chain.Add("Microsoft YaHei UI");
 
             if (chain.Count > 0)
                 selectedChain = string.Join(", ", chain.ToArray());

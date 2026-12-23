@@ -20,9 +20,9 @@ namespace Toolbox.Dieline
         private void FactoryMailer()
         {
             double minBridge = Math.Max(2.0, Math.Round(t * 1.5, 2));
-            double rawBridge = s.Gap > 0 && s.Gap >= t && s.Gap < h * 0.45 ? s.Gap : s.Slot;
+            double rawBridge = DielineSpec.ResolveMailerBridgeInput(s.Slot, s.Gap, t, h);
             double bridge = Math.Max(rawBridge, minBridge);
-            Check(s.Slot >= t && s.Slot > 0 && s.Slot < h * 0.45, "折边间距需大于 0、不小于纸厚且小于盒高的 45%");
+            Check(rawBridge >= t && rawBridge > 0 && rawBridge < h * 0.45, "折边间距需大于 0、不小于纸厚且小于盒高的 45%");
             Check(w >= Math.Max(60, 6 * t + 20) && l >= Math.Max(80, 6 * t + 30), "厂用飞机盒需长 ≥ 80 mm、宽 ≥ 60 mm");
             Check(h >= 24, "厂用飞机盒高度需至少 24 mm");
             Check(s.Radius <= Math.Min(h * 0.65, w * 0.25), "圆角过大，请减小");
@@ -85,7 +85,7 @@ namespace Toolbox.Dieline
             // Front roll-over & lock geometry
             double frontTaper = Math.Min(l * 0.04, Math.Max(3.0, h * 0.12));
             double frontLip = s.TabH > 0 ? Math.Min(s.TabH, 8.0) : Math.Max(1.8, Math.Min(4.5, t * 1.4));
-            double frontSlotW = Math.Min(l * 0.15, Math.Max(18.0, l * 0.12));
+            double frontSlotW = Math.Min(l * 0.15, Math.Max(14.0, l * 0.12));
             double frontSlotInsetX = l * 0.14;
 
             // Tuck flap bottom center lock tab
@@ -101,6 +101,9 @@ namespace Toolbox.Dieline
 
             string partName = Design != null ? Design.Name : "厂用飞机盒";
             DielinePart p = new DielinePart(partName, 0, 0, l, w);
+            // Display windows on factory mailers belong on the top lid panel (avoiding front bottom lock tongue collisions)
+            double lidWinInsetX = isN21AntiPopExterior ? (Math.Max(10.0, l * 0.06) + sw + 2.0) : 0.0;
+            p.WindowFace = new Rect(lidWinInsetX, yBackBot, Math.Max(10.0, l - 2.0 * lidWinInsetX), w);
 
             // =================================================================
             // 1. TOP EDGE (Front Roll-Over Inner Wall OR Direct Front Wall Top)
@@ -139,7 +142,8 @@ namespace Toolbox.Dieline
 
                 if (hasCenterFrontTab)
                 {
-                    double cTabW = Math.Min(l * 0.14, Math.Max(22.0, t * 14));
+                    double maxCenterW = Math.Max(10.0, (xR1 - xL2) - 8.0);
+                    double cTabW = Math.Min(maxCenterW, Math.Min(l * 0.14, Math.Max(18.0, t * 12)));
                     double cTabH = Math.Min(h * 0.42, Math.Max(14.0, w * 0.11));
                     double cx1 = (l - cTabW) * 0.5;
                     double cx2 = (l + cTabW) * 0.5;
@@ -223,8 +227,8 @@ namespace Toolbox.Dieline
             // =================================================================
             if (isN20CarryHandle)
             {
-                double handleW = Math.Min(l * 0.36, Math.Max(68.0, s.Hole * 2.2));
-                double handleH = Math.Min(h * 0.40, 22.0);
+                double handleW = Math.Min(l * 0.65, Math.Max(40.0, s.Hole > 0 ? s.Hole : 85.0));
+                double handleH = Math.Min(h * 0.44, 22.0);
                 Check(handleW < l * 0.72 && handleH >= 10.0, "手提飞机盒长/高需满足提手孔空间");
                 p.Oval(l * 0.5, w + h * 0.5, handleW, handleH);
                 p.AnnotateSpan("Hole", "提手孔宽", handleW, new Point(l * 0.5 - handleW * 0.5, w + h * 0.5), new Point(l * 0.5 + handleW * 0.5, w + h * 0.5), new Rect(l * 0.5 - handleW * 0.5, w + h * 0.5 - handleH * 0.5, handleW, handleH), 1);
@@ -496,9 +500,13 @@ namespace Toolbox.Dieline
             }
             if (isNoTape || isAntiPop)
             {
-                double hookD = Math.Min(4.5, wingWidth * 0.14);
-                q.P(wingWidth * 0.48, wBot + hookD);
-                q.P(wingWidth * 0.35, wBot);
+                double maxHook = Math.Max(1.0, (yLidBot - (wg > 0.05 ? wg * 1.15 : 0.8) - wBot) * 0.65);
+                double hookD = Math.Min(4.5, Math.Min(wingWidth * 0.14, maxHook));
+                if (hookD >= 1.0)
+                {
+                    q.P(wingWidth * 0.48, wBot + hookD);
+                    q.P(wingWidth * 0.35, wBot);
+                }
             }
             if (wg > 0.05)
             {
@@ -554,11 +562,11 @@ namespace Toolbox.Dieline
         private void Extras()
         {
             DielinePart p = Parts[0];
-            Rect f = p.Face;
+            Rect f = (!p.WindowFace.IsEmpty && p.WindowFace.Width > 0 && p.WindowFace.Height > 0) ? p.WindowFace : p.Face;
             if (s.WinW != 0 || s.WinH != 0)
             {
                 double x = f.X + (f.Width - s.WinW) / 2 + s.OffsetX, y = f.Y + (f.Height - s.WinH) / 2 + s.OffsetY;
-                Check(s.WinW > 0 && s.WinH > 0 && x > f.Left && y > f.Top && x + s.WinW < f.Right && y + s.WinH < f.Bottom, "开窗需完整位于第一主面内，两项填 0 关闭");
+                Check(s.WinW > 0 && s.WinH > 0 && x > f.Left && y > f.Top && x + s.WinW < f.Right && y + s.WinH < f.Bottom, "开窗需完整位于主展示面内，两项填 0 关闭");
                 p.Slot(x, y, s.WinW, s.WinH);
                 p.AnnotateSpan("WinW", "窗宽", s.WinW, new Point(x, y + s.WinH * 0.5), new Point(x + s.WinW, y + s.WinH * 0.5), new Rect(x, y, s.WinW, s.WinH), 1);
                 p.AnnotateSpan("WinH", "窗高", s.WinH, new Point(x + s.WinW * 0.5, y), new Point(x + s.WinW * 0.5, y + s.WinH), new Rect(x, y, s.WinW, s.WinH), 1);

@@ -16,6 +16,7 @@ settings.json
 *.backup.json
 ai_conversations.json
 dieline_library.json
+packaging_design_config.json
 
 # Keep curated acceptance screenshots & UI audit evidence under 验收1.0,
 # while ignoring temporary regression outputs and test harness binaries

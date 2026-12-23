@@ -638,6 +638,179 @@ public static class DielineTest
         Assert(File.Exists(libPath), "Concurrent library access succeeded");
     }
 
+    private static void TestPackagingReasoningEngine()
+    {
+        Console.WriteLine("[8/8] Testing Phase 2 packaging profiles, semantic recommend, envelope, mailer WindowFace, and craft self-fix...");
+
+        // 1. Box profiles & family-applicable parameter introspection across all 148 boxes
+        foreach (DielineDesign d in DielineCatalog.All)
+        {
+            DielineBoxProfile p = DielineCatalog.GetProfile(d.Id);
+            Assert(p != null && !string.IsNullOrWhiteSpace(p.Summary), d.Code + " has non-empty profile Summary");
+            Assert(!string.IsNullOrWhiteSpace(p.MaterialClass) && p.DefaultBoardMm > 0, d.Code + " profile material/board valid");
+            Assert(p.LoadRating >= 1 && p.LoadRating <= 4, d.Code + " profile LoadRating in 1..4");
+            string[] app = d.GetApplicableParamKeys();
+            Assert(app != null && app.Length >= 3, d.Code + " exposes applicable param keys");
+        }
+        DielineDesign n15Design = DielineCatalog.Get(215);
+        Assert(n15Design.IsParamApplicable("foldFlap") && n15Design.IsParamApplicable("lidEar") && n15Design.IsParamApplicable("slotWidth"), "N15 supports mailer params");
+        Assert(!n15Design.IsParamApplicable("footW") && !n15Design.IsParamApplicable("bottomMainPos") && !n15Design.IsParamApplicable("lid"), "N15 rejects lock-bottom/lid params");
+
+        DielineDesign hx7Design = DielineCatalog.Get(7);
+        Assert(hx7Design.IsParamApplicable("footW") && hx7Design.IsParamApplicable("bottomMainPos") && hx7Design.IsParamApplicable("bottomDoubleLock"), "HX7 supports lock-bottom params");
+        Assert(!hx7Design.IsParamApplicable("foldFlap") && !hx7Design.IsParamApplicable("lidEar") && !hx7Design.IsParamApplicable("lid"), "HX7 rejects mailer/lid params");
+
+        DielineDesign hx39Design = DielineCatalog.Get(39);
+        Assert(hx39Design.IsParamApplicable("lid") && hx39Design.IsParamApplicable("gap"), "HX39 supports lid/gap");
+        Assert(!hx39Design.IsParamApplicable("foldFlap") && !hx39Design.IsParamApplicable("footW") && !hx39Design.IsParamApplicable("bottomMainPos"), "HX39 rejects mailer/lock params");
+
+        // 2. Semantic catalog recommendation & multi-token search (EVAL-06..10 engine layer)
+        List<DielineRecommendation> recKb = DielineCatalog.RecommendFromText("装一把机械键盘，防撞快递发货", 360, 140, 45, 5);
+        Assert(recKb.Count > 0 && recKb[0].Design.Code == "N19", "EVAL-06 engine: mechanical keyboard anti-crush -> N19, got " + (recKb.Count > 0 ? recKb[0].Design.Code : "none"));
+        Assert(recKb[0].MatchedReasons.Count > 0 && recKb[0].RecommendedOrientation == "flat", "EVAL-06 engine: N19 has reasons and flat orientation");
+
+        List<DielineRecommendation> recHeavy = DielineCatalog.RecommendFromText("装2公斤重的五金配件，不要普通双插盒，要承重好不易塌底", null, null, null, 5);
+        Assert(recHeavy.Count > 0, "EVAL-07 engine: heavy hardware returns candidates");
+        Assert(recHeavy.All(delegate(DielineRecommendation r) { return !r.Profile.IsTuckBox; }), "EVAL-07 engine: excludes all tuck boxes when negated");
+        Assert(recHeavy[0].Profile.LoadRating >= 3, "EVAL-07 engine: top candidate has LoadRating >= 3, got " + recHeavy[0].Design.Code);
+
+        List<DielineRecommendation> recSerum = DielineCatalog.RecommendFromText("30ml精华液玻璃瓶，立着放的彩盒", 35, 35, 110, 5);
+        Assert(recSerum.Count > 0 && recSerum[0].Design.IsTubularCarton && recSerum[0].RecommendedOrientation == "standing",
+            "EVAL-08 engine: serum bottle recommends standing tubular carton, got " + (recSerum.Count > 0 ? recSerum[0].Design.Code : "none"));
+        Assert(Math.Abs(recSerum[0].SuggestedH - 110.0) < 0.01, "EVAL-08 engine: suggested standing H=110");
+
+        List<DielineRecommendation> recTear = DielineCatalog.RecommendFromText("电商发货快递盒，希望客户收到好拆、退货还能二次封箱", 260, 180, 70, 5);
+        Assert(recTear.Count > 0 && (recTear[0].Design.Code == "N22" || recTear[0].Design.Code == "N01") && recTear[0].Profile.HasTearZipper,
+            "EVAL-09 engine: easy-tear return mailer -> N22/N01, got " + (recTear.Count > 0 ? recTear[0].Design.Code : "none"));
+
+        List<DielineRecommendation> recHang = DielineCatalog.RecommendFromText("商超货架挂起来卖的数码数据线包装，前面要能看到产品", 90, 35, 150, 5);
+        Assert(recHang.Count > 0 && recHang[0].Profile.HasHanger && recHang[0].Design.SupportsWindow,
+            "EVAL-10 engine: retail hanging + visible -> hanger supporting window, got " + (recHang.Count > 0 ? recHang[0].Design.Code : "none"));
+
+        List<DielineDesign> multiSearch = DielineCatalog.Search("双壁 防撞");
+        Assert(multiSearch.Count > 0 && multiSearch[0].Code == "N19", "Multi-token Search('双壁 防撞') ranks N19 #1");
+
+        // 3. Inner/Center/Outer envelope, Product clearance & PaperPreset stepping (EVAL-11..13, EVAL-19)
+        DielineSpec envSpec = DielineCatalog.Get(215).CreateSample();
+        envSpec.L = 200; envSpec.W = 120; envSpec.H = 50; envSpec.Board = 1.5; envSpec.Basis = 1;
+        double iL, iW, iH, cL, cW, cH, oL, oW, oH;
+        envSpec.ComputeDimensionEnvelope(out iL, out iW, out iH, out cL, out cW, out cH, out oL, out oW, out oH);
+        Assert(Math.Abs(iL - 200.0) < 0.001 && Math.Abs(cL - 201.5) < 0.001 && Math.Abs(oL - 203.0) < 0.001, "EVAL-11 engine: Basis=1 inner=200, center=201.5, outer=203");
+        envSpec.Basis = 2;
+        envSpec.ComputeDimensionEnvelope(out iL, out iW, out iH, out cL, out cW, out cH, out oL, out oW, out oH);
+        Assert(Math.Abs(oL - 200.0) < 0.001 && Math.Abs(cL - 198.5) < 0.001 && Math.Abs(iL - 197.0) < 0.001, "EVAL-12 engine: Basis=2 outer=200, center=198.5, inner=197");
+
+        double prodBoxL, prodBoxW, prodBoxH;
+        DielineSpec.ComputeProductBoxDimensions(100, 60, 40, 2.0, out prodBoxL, out prodBoxW, out prodBoxH);
+        Assert(Math.Abs(prodBoxL - 104.0) < 0.001 && Math.Abs(prodBoxW - 64.0) < 0.001 && Math.Abs(prodBoxH - 44.0) < 0.001, "EVAL-13 engine: product 100x60x40 + 2mm/side -> 104x64x44");
+
+        Assert(Math.Abs(PaperPreset.StepThicker(0.5).ThicknessMm - 1.0) < 0.001, "PaperPreset.StepThicker(0.5) -> 1.0");
+        Assert(Math.Abs(PaperPreset.StepThinner(1.5).ThicknessMm - 1.2) < 0.001, "PaperPreset.StepThinner(1.5) -> 1.2");
+        PaperPreset extPreset;
+        Assert(PaperPreset.TryResolve("白板纸", out extPreset) && Math.Abs(extPreset.ThicknessMm - 0.35) < 0.001, "Extended preset alias 白板纸=0.35");
+        Assert(PaperPreset.TryResolve("黑卡", out extPreset) && Math.Abs(extPreset.ThicknessMm - 0.5) < 0.001, "Extended preset alias 黑卡=0.5");
+        Assert(PaperPreset.TryResolve("1200g灰板", out extPreset) && Math.Abs(extPreset.ThicknessMm - 2.0) < 0.001, "Extended preset alias 1200g灰板=2.0");
+        Assert(PaperPreset.TryResolve("AB坑", out extPreset) && Math.Abs(extPreset.ThicknessMm - 5.0) < 0.001, "Extended preset alias AB坑=5.0");
+
+        // 4. Geometry fixes: tiny lipstick box, mailer top-lid WindowFace, N20/N18/N21 edge cases
+        DielineSpec lipstick = DielineCatalog.Get(1).CreateSample();
+        lipstick.L = 25; lipstick.W = 25; lipstick.H = 90; lipstick.Board = 0.35; lipstick.Glue = 8; lipstick.Tuck = 12;
+        DielineNet lipstickNet = new DielineNet(lipstick);
+        foreach (DielinePart part in lipstickNet.Parts) AuditPart(part);
+
+        DielineSpec n15Win = DielineCatalog.Get(215).CreateSample();
+        n15Win.L = 300; n15Win.W = 200; n15Win.H = 60; n15Win.WinW = 100; n15Win.WinH = 60;
+        DielineNet n15WinNet = new DielineNet(n15Win);
+        foreach (DielinePart part in n15WinNet.Parts) AuditPart(part);
+        Assert(!n15WinNet.Parts[0].WindowFace.IsEmpty && n15WinNet.Parts[0].WindowFace.Height > 150, "N15 window placed on top lid WindowFace without tongueCut collision");
+
+        DielineSpec hx24Win = DielineCatalog.Get(24).CreateSample();
+        hx24Win.L = 300; hx24Win.W = 200; hx24Win.H = 60; hx24Win.WinW = 100; hx24Win.WinH = 60;
+        DielineNet hx24WinNet = new DielineNet(hx24Win);
+        foreach (DielinePart part in hx24WinNet.Parts) AuditPart(part);
+
+        DielineSpec n20Edge = DielineCatalog.Get(220).CreateSample();
+        n20Edge.L = 260; n20Edge.W = 160; n20Edge.H = 24; n20Edge.Hole = 80;
+        DielineNet n20EdgeNet = new DielineNet(n20Edge);
+        foreach (DielinePart part in n20EdgeNet.Parts) AuditPart(part);
+
+        foreach (int hookBoxId in new int[] { 218, 221 })
+        {
+            DielineSpec hSpec = DielineCatalog.Get(hookBoxId).CreateSample();
+            hSpec.L = 160; hSpec.W = 60; hSpec.H = 35;
+            DielineNet hNet = new DielineNet(hSpec);
+            foreach (DielinePart part in hNet.Parts) AuditPart(part);
+        }
+
+        // 5. Structured craft diagnostics & AutoFix patches (EVAL-24 & EVAL-25 engine layer)
+        DielineSpec craftTrap = DielineCatalog.Get(215).CreateSample();
+        craftTrap.Board = 2.5;
+        craftTrap.ReliefGap = 1.0;
+        craftTrap.SlotWidth = 1.5;
+        craftTrap.Slot = 2.8;
+        craftTrap.Gap = 0;
+        DielineCheckReport trapRep = DielineCheck.Inspect(craftTrap);
+        Assert(trapRep.IsValid && trapRep.GetAutoFixableIssues().Count >= 3, "EVAL-24 engine: craft trap detects >=3 auto-fixable issues");
+        Dictionary<string, object> autoPatch = trapRep.BuildAutoFixArgs();
+        Assert(autoPatch.ContainsKey("reliefGap") && autoPatch.ContainsKey("slotWidth") && autoPatch.ContainsKey("slot"),
+            "EVAL-24 engine: BuildAutoFixArgs produces reliefGap, slotWidth, slot patch");
+        craftTrap.ReliefGap = Convert.ToDouble(autoPatch["reliefGap"]);
+        craftTrap.SlotWidth = Convert.ToDouble(autoPatch["slotWidth"]);
+        craftTrap.Slot = Convert.ToDouble(autoPatch["slot"]);
+        DielineCheckReport postFixRep = DielineCheck.Inspect(craftTrap);
+        Assert(postFixRep.WarningCount == 0, "EVAL-24 engine: applying auto-fix patch clears all craft warnings, got " + postFixRep.WarningCount);
+
+        // EVAL-25 additional structured diagnostics
+        DielineSpec wideLock = DielineCatalog.Get(7).CreateSample();
+        wideLock.L = 280; wideLock.W = 60; wideLock.H = 120; wideLock.BottomDoubleLock = 2;
+        DielineCheckReport wideRep = DielineCheck.Inspect(wideLock);
+        DielineIssue wideIss = wideRep.Issues.FirstOrDefault(i => i.Code == "WIDE_LOCK_BOTTOM_RATIO");
+        Assert(wideIss != null && wideIss.AutoFixable && wideIss.ParamName == "bottomDoubleLock" && Convert.ToInt32(wideIss.SuggestedValue) == 1,
+            "EVAL-25 engine: WIDE_LOCK_BOTTOM_RATIO exposes bottomDoubleLock=1 auto-fix");
+
+        DielineSpec thinLarge = DielineCatalog.Get(1).CreateSample();
+        thinLarge.L = 400; thinLarge.W = 300; thinLarge.H = 150; thinLarge.Board = 0.35;
+        Assert(DielineCheck.Inspect(thinLarge).Issues.Any(i => i.Code == "THIN_BOARD_LARGE_BOX"), "EVAL-25 engine: THIN_BOARD_LARGE_BOX");
+
+        DielineSpec narrowGlue = DielineCatalog.Get(1).CreateSample();
+        narrowGlue.Glue = 5.0;
+        DielineIssue glueIss = DielineCheck.Inspect(narrowGlue).Issues.FirstOrDefault(i => i.Code == "NARROW_GLUE");
+        Assert(glueIss != null && glueIss.AutoFixable && glueIss.ParamName == "glue", "EVAL-25 engine: NARROW_GLUE auto-fixable");
+
+        DielineSpec matMismatch = DielineCatalog.Get(215).CreateSample();
+        matMismatch.Board = 0.35;
+        Assert(DielineCheck.Inspect(matMismatch).Issues.Any(i => i.Code == "MATERIAL_BOX_MISMATCH"), "EVAL-25 engine: MATERIAL_BOX_MISMATCH on thin mailer");
+
+        DielineSpec shortTuck = DielineCatalog.Get(1).CreateSample();
+        shortTuck.Tuck = 5.0;
+        Assert(DielineCheck.Inspect(shortTuck).Issues.Any(i => i.Code == "TUCK_PROPORTION_RISK"), "EVAL-25 engine: TUCK_PROPORTION_RISK");
+
+        DielineSpec badFlap = DielineCatalog.Get(215).CreateSample();
+        badFlap.FoldFlap = 62.0;
+        Assert(DielineCheck.Inspect(badFlap).Issues.Any(i => i.Code == "MAILER_FLAP_INTERFERENCE"), "EVAL-25 engine: MAILER_FLAP_INTERFERENCE");
+
+        DielineSpec badLid = DielineCatalog.Get(39).CreateSample();
+        badLid.Gap = 0.2; badLid.Lid = 12.0; badLid.H = 80.0; badLid.Finger = 0;
+        DielineCheckReport lidRep = DielineCheck.Inspect(badLid);
+        Assert(lidRep.Issues.Any(i => i.Code == "LID_GAP_RISK") && lidRep.Issues.Any(i => i.Code == "LID_TOO_SHALLOW"),
+            "EVAL-25 engine: LID_GAP_RISK & LID_TOO_SHALLOW");
+
+        DielineSpec badHandle = DielineCatalog.Get(12).CreateSample();
+        badHandle.L = 200; badHandle.Hole = 35.0;
+        Assert(DielineCheck.Inspect(badHandle).Issues.Any(i => i.Code == "HANDLE_TEAR_RISK"), "EVAL-25 engine: HANDLE_TEAR_RISK");
+
+        DielineSpec dupWin = DielineCatalog.Get(210).CreateSample();
+        dupWin.WinW = 50; dupWin.WinH = 40;
+        Assert(DielineCheck.Inspect(dupWin).Issues.Any(i => i.Code == "WINDOW_DUPLICATE_CONFLICT"), "EVAL-25 engine: WINDOW_DUPLICATE_CONFLICT");
+
+        // Info advisories must NOT inflate WarningCount on healthy N15 sample
+        DielineCheckReport cleanN15Rep = DielineCheck.Inspect(DielineCatalog.Get(215).CreateSample());
+        Assert(cleanN15Rep.IsValid && cleanN15Rep.WarningCount == 0
+            && cleanN15Rep.Issues.Any(i => i.Code == "CENTERLINE_THICK_BOARD_INFO" && i.Severity == DielineIssueSeverity.Info)
+            && cleanN15Rep.Issues.Any(i => i.Code == "REVERSE_CREASE_ADVISORY" && i.Severity == DielineIssueSeverity.Info),
+            "Healthy N15 emits Info advisories with 0 Warnings");
+    }
+
     public static int Main(string[] args)
     {
         string tempRoot = (args != null && args.Length > 0 && !string.IsNullOrWhiteSpace(args[0]))
@@ -653,7 +826,8 @@ public static class DielineTest
             TestJsonRoundTrip();
             TestExports(tempRoot);
             TestUserLibrary(tempRoot);
-            Console.WriteLine("[PASS] DielineTest: 148 boxes x 2 (296 geometry cases), factory mailers N15..N22, water-gaps/slots/reverse-crease, 148 vector/JSON exports & library verified (" + _passed + " assertions).");
+            TestPackagingReasoningEngine();
+            Console.WriteLine("[PASS] DielineTest: 148 boxes x 2 (296 geometry cases), factory mailers N15..N22, water-gaps/slots/reverse-crease, semantic reasoning, 148 vector/JSON exports & library verified (" + _passed + " assertions).");
             return 0;
         }
         catch (Exception ex)

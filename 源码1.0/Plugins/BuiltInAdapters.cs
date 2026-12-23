@@ -261,6 +261,58 @@ namespace Toolbox.Plugins
                 && !double.IsNaN(value) && !double.IsInfinity(value);
         }
 
+        public static bool TryGetMmDouble(Dictionary<string, object> args, out double value, params string[] keys)
+        {
+            if (TryGetDouble(args, out value, keys))
+                return true;
+            string raw = GetString(args, keys);
+            if (string.IsNullOrWhiteSpace(raw))
+                return false;
+            string s = raw.Trim().ToLowerInvariant();
+            double mult = 1.0;
+            if (s.EndsWith("mm"))
+            {
+                s = s.Substring(0, s.Length - 2).Trim();
+            }
+            else if (s.EndsWith("毫米"))
+            {
+                s = s.Substring(0, s.Length - 2).Trim();
+            }
+            else if (s.EndsWith("cm"))
+            {
+                s = s.Substring(0, s.Length - 2).Trim();
+                mult = 10.0;
+            }
+            else if (s.EndsWith("厘米") || s.EndsWith("公分"))
+            {
+                s = s.Substring(0, s.Length - 2).Trim();
+                mult = 10.0;
+            }
+            else if (s.EndsWith("inch"))
+            {
+                s = s.Substring(0, s.Length - 4).Trim();
+                mult = 25.4;
+            }
+            else if (s.EndsWith("英寸"))
+            {
+                s = s.Substring(0, s.Length - 2).Trim();
+                mult = 25.4;
+            }
+            else if (s.EndsWith("in"))
+            {
+                s = s.Substring(0, s.Length - 2).Trim();
+                mult = 25.4;
+            }
+            double parsed;
+            if (double.TryParse(s, NumberStyles.Any, CultureInfo.InvariantCulture, out parsed)
+                && !double.IsNaN(parsed) && !double.IsInfinity(parsed))
+            {
+                value = Math.Round(parsed * mult, 2);
+                return true;
+            }
+            return false;
+        }
+
         public static bool TryGetBool(Dictionary<string, object> args, out bool value, params string[] keys)
         {
             value = false;
@@ -2188,7 +2240,7 @@ namespace Toolbox.Plugins
         }
     }
 
-    public sealed class DielineToolPlugin : ToolPluginBase
+    public sealed class DielineToolPlugin : ToolPluginBase, IDielineDesignBridge
     {
         private readonly PluginDescriptor _descriptor;
         private IPluginHost _host;
@@ -2230,6 +2282,23 @@ namespace Toolbox.Plugins
         {
             base.Initialize(host);
             _host = host;
+        }
+
+        public DielineDesignSnapshot CaptureActiveDielineSnapshot(int blueprintMaxEdgePx = 1280)
+        {
+            return AdapterArgs.RunOnUi(_host, delegate
+            {
+                string err;
+                DielineSession sess = ResolveSessionForAi(null, false, false, false, out err);
+                if (sess == null)
+                    return DielineDesignSnapshot.Empty("当前尚未打开包装刀线，请先在「包装刀线」中生成盒型，或导入 .json 刀线文件。");
+                return sess.BuildDesignSnapshot(blueprintMaxEdgePx);
+            });
+        }
+
+        public DielineDesignSnapshot LoadDielineFromJson(string json, int blueprintMaxEdgePx = 1280)
+        {
+            return DielineSession.BuildDesignSnapshotFromJson(json, blueprintMaxEdgePx);
         }
 
         public override IToolTaskSession CreateTaskSession(ToolTaskContext context)
@@ -2307,61 +2376,81 @@ namespace Toolbox.Plugins
             List<IAiTool> tools = new List<IAiTool>();
 
             const string paramPropsJson =
-                "\"box\":{\"type\":\"string\",\"description\":\"盒型编号或名称，支持 148 款盒型，含厂用飞机盒系列 N15(厂用双壁前扣飞机盒)/N16(三面双壁重型)/N17(双插耳前锁)/N18(无胶自锁)/N19(中空护边防撞)/N20(手提重型)/N21(外插耳防盗锁)/N22(易撕双胶条) 以及 HX7(上翻盖下别底/扣底盒)、HX24、HX1、HX39、N10、飞机盒、双插盒、天地盒、开窗盒\"},"
-                + "\"boxId\":{\"type\":\"integer\",\"description\":\"数字盒型 ID，如 215(N15厂用双壁飞机盒)..222(N22)、7(HX7上翻盖下别底)、24(HX24)、1(HX1)、39(HX39)、210(N10)\"},"
+                "\"box\":{\"type\":\"string\",\"description\":\"盒型编号或名称，支持 148 款盒型，含厂用飞机盒系列 N15(厂用双壁前扣飞机盒)/N16(三面双壁重型)/N17(双插耳前锁)/N18(无胶自锁)/N19(中空护边防撞)/N20(手提重型)/N21(外插耳防盗锁)/N22(易撕双胶条) 以及 HX7(下扣底/锁底盒)、HX8(自动底盒)、HX1(双插盒)、HX24(经典飞机盒)、HX39(天地盒)、HX37(书型盒)、N02(抽屉盒)、HX12(手提盒)、HX9(手提袋)、HX41(挂耳盒)、HX121(展示盒)、HX31(外箱)、N01(双封易撕电商盒)、N10(开窗飞机盒)\"},"
+                + "\"boxId\":{\"type\":\"integer\",\"description\":\"数字盒型 ID，如 215(N15厂用双壁飞机盒)..222(N22)、7(HX7下扣底)、8(HX8自动底)、24(HX24)、1(HX1)、39(HX39)、37(HX37)、202(N02抽屉盒)、210(N10)\"},"
                 + "\"length\":{\"type\":\"number\",\"description\":\"底面/开口面长度 L（毫米，管式锁底盒/双插盒中 L×W 为锁底和开口面且须 L≥W；例如 135×80×40 的常规立式锁底盒应传 L=80, W=40, H=135）\"},"
                 + "\"width\":{\"type\":\"number\",\"description\":\"底面/开口面宽度 W（毫米，须 ≤ L；管式锁底盒一般取较窄边做底宽）\"},"
                 + "\"height\":{\"type\":\"number\",\"description\":\"盒体高度 H（毫米，从底面到顶盖的垂直高度；常规立式锁底盒取最长边）\"},"
+                + "\"deltaLength\":{\"type\":\"number\",\"description\":\"相对长度增减量（毫米，正数加长/负数缩短，仅 dieline_update 有效）\"},"
+                + "\"deltaWidth\":{\"type\":\"number\",\"description\":\"相对宽度增减量（毫米，正数加宽/负数缩窄，仅 dieline_update 有效）\"},"
+                + "\"deltaHeight\":{\"type\":\"number\",\"description\":\"相对高度增减量（毫米，正数加高/负数减矮，仅 dieline_update 有效）\"},"
+                + "\"scaleFactor\":{\"type\":\"number\",\"description\":\"等比缩放系数（如 1.1 表示整体放大 10%，0.9 表示缩小 10%）\"},"
+                + "\"scalePercent\":{\"type\":\"number\",\"description\":\"等比缩放百分比变化（如 10 表示放大 10%，-15 表示缩小 15%，与 scaleFactor 二选一）\"},"
+                + "\"productLength\":{\"type\":\"number\",\"description\":\"内装产品实物长度（毫米；配合 clearanceMm 自动按内尺寸 basis=1 计算盒内长=产品长+2×余量）\"},"
+                + "\"productWidth\":{\"type\":\"number\",\"description\":\"内装产品实物宽度（毫米）\"},"
+                + "\"productHeight\":{\"type\":\"number\",\"description\":\"内装产品实物高度（毫米）\"},"
+                + "\"clearanceMm\":{\"type\":\"number\",\"description\":\"每边缓冲/装配余量（毫米，默认 2 mm，易碎/泡沫内衬常用 3-10 mm）\"},"
                 + "\"bottomOrientation\":{\"type\":\"string\",\"description\":\"管式/锁底盒三边朝向快捷切换：standing(小面做底/立式常规，最省纸最稳)、landscape(窄面做底/横式正视)、flat(大面做底/扁盒)\"},"
                 + "\"thickness\":{\"type\":\"number\",\"description\":\"纸厚/材料厚度（毫米，0-10）\"},"
+                + "\"deltaThickness\":{\"type\":\"number\",\"description\":\"相对纸厚增减量（毫米）\"},"
+                + "\"boardStep\":{\"type\":\"integer\",\"description\":\"按纸材预设档位升降厚薄：+1 换厚一档，-1 换薄一档\"},"
                 + "\"material\":{\"type\":\"string\",\"description\":\"纸材预设：白卡/厚卡/微瓦/350对裱/三层E瓦/E瓦/三层B瓦/灰板/五层瓦2.5/五层瓦3.0/B瓦/五层瓦3.5/五层瓦4.0/C瓦/厚瓦\"},"
                 + "\"basis\":{\"type\":\"integer\",\"description\":\"尺寸基准：0压线中心 1内尺寸 2外尺寸\"},"
                 + "\"enableRelief\":{\"type\":\"boolean\",\"description\":\"是否开启水口/避位清角槽（折耳/侧翼/糊口交汇避位，默认 true）\"},"
                 + "\"reliefGap\":{\"type\":\"number\",\"description\":\"水口/避位槽宽度（毫米，0 为按纸厚自动计算，常用 1.5-4.0）\"},"
+                + "\"deltaReliefGap\":{\"type\":\"number\",\"description\":\"相对水口宽度增减量（毫米）\"},"
                 + "\"waterGap\":{\"type\":\"number\",\"description\":\"reliefGap 别名：水口宽度（毫米）\"},"
                 + "\"slotWidth\":{\"type\":\"number\",\"description\":\"开槽/实体锁槽宽度（毫米，0 为按纸厚自动计算，替代零宽单切缝）\"},"
+                + "\"deltaSlotWidth\":{\"type\":\"number\",\"description\":\"相对实体锁槽宽度增减量（毫米）\"},"
                 + "\"enableReverseCrease\":{\"type\":\"boolean\",\"description\":\"是否开启紫色反压线图层（ReverseCrease，适合双壁回折结构）\"},"
                 + "\"reverseCrease\":{\"type\":\"boolean\",\"description\":\"enableReverseCrease 别名\"},"
                 + "\"topPanelPos\":{\"type\":\"integer\",\"description\":\"折叠彩盒/扣底盒顶部盖子位置：0=上一(第1面板)，1=上三(第3面板)\"},"
                 + "\"bottomMainPos\":{\"type\":\"integer\",\"description\":\"扣底盒/别底盒(HX7等)底部大片位置：0=下一(第1面板放底部大片，第3面板放锁底插片)，1=下三(第3面板放底部大片，第1面板放锁底插片)\"},"
                 + "\"bottomDoubleLock\":{\"type\":\"integer\",\"description\":\"扣底盒/别底盒底部双插锁扣模式：0=自动判断，1=是(强制双插)，2=否(单插)\"},"
+                + "\"lockTightness\":{\"type\":\"string\",\"description\":\"锁底/插扣松紧微调：tighter(调紧：增大插脚咬合或收紧锁槽) / looser(调松)\"},"
                 + "\"lockSlit\":{\"type\":\"number\",\"description\":\"锁口宽度（毫米，0 为自动计算，常用 6-12 mm）\"},"
-                + "\"footW\":{\"type\":\"number\",\"description\":\"扣底盒/别底盒插脚宽度（毫米，0 为自动，须 <= W/2）\"},"
-                + "\"footH\":{\"type\":\"number\",\"description\":\"扣底盒/别底盒插脚高度（毫米，0 为自动）\"},"
-                + "\"foldFlap\":{\"type\":\"number\",\"description\":\"飞机盒折边/回折内侧壁高度（毫米，0 为自动）\"},"
-                + "\"tabH\":{\"type\":\"number\",\"description\":\"飞机盒锁扣凸A/凸出高度（毫米，0 为自动）\"},"
-                + "\"tabW\":{\"type\":\"number\",\"description\":\"飞机盒锁扣凸B/凸出宽度（毫米，0 为自动）\"},"
-                + "\"sideEar\":{\"type\":\"number\",\"description\":\"飞机盒侧耳长度（毫米，0 为自动）\"},"
-                + "\"lidEar\":{\"type\":\"number\",\"description\":\"飞机盒盖耳宽度（毫米，0 为自动）\"},"
-                + "\"bevel\":{\"type\":\"number\",\"description\":\"飞机盒斜距/盖耳斜边退让（毫米，0 为自动）\"},"
+                + "\"footW\":{\"type\":\"number\",\"description\":\"扣底盒/别底盒插脚宽度（毫米，0 为自动，须 <= W/2，仅扣底盒适用）\"},"
+                + "\"footH\":{\"type\":\"number\",\"description\":\"扣底盒/别底盒插脚高度（毫米，0 为自动，仅扣底盒适用）\"},"
+                + "\"foldFlap\":{\"type\":\"number\",\"description\":\"飞机盒折边/回折内侧壁高度（毫米，0 为自动，仅飞机盒适用）\"},"
+                + "\"tabH\":{\"type\":\"number\",\"description\":\"飞机盒锁扣凸A/凸出高度（毫米，0 为自动，仅飞机盒适用）\"},"
+                + "\"tabW\":{\"type\":\"number\",\"description\":\"飞机盒锁扣凸B/凸出宽度（毫米，0 为自动，仅飞机盒适用）\"},"
+                + "\"sideEar\":{\"type\":\"number\",\"description\":\"飞机盒侧耳长度（毫米，0 为自动，仅飞机盒适用）\"},"
+                + "\"lidEar\":{\"type\":\"number\",\"description\":\"飞机盒盖耳宽度（毫米，0 为自动，仅飞机盒适用）\"},"
+                + "\"bevel\":{\"type\":\"number\",\"description\":\"飞机盒斜距/盖耳斜边退让（毫米，0 为自动，仅飞机盒适用）\"},"
                 + "\"window\":{\"type\":\"boolean\",\"description\":\"是否开启开窗\"},"
                 + "\"winW\":{\"type\":\"number\",\"description\":\"开窗宽度（毫米）\"},"
                 + "\"winH\":{\"type\":\"number\",\"description\":\"开窗高度（毫米）\"},"
+                + "\"deltaWinW\":{\"type\":\"number\",\"description\":\"相对开窗宽度增减量（毫米）\"},"
+                + "\"deltaWinH\":{\"type\":\"number\",\"description\":\"相对开窗高度增减量（毫米）\"},"
                 + "\"offsetX\":{\"type\":\"number\",\"description\":\"开窗水平偏移（毫米）\"},"
                 + "\"offsetY\":{\"type\":\"number\",\"description\":\"开窗垂直偏移（毫米）\"},"
-                + "\"glue\":{\"type\":\"number\",\"description\":\"糊口宽度（毫米）\"},"
+                + "\"glue\":{\"type\":\"number\",\"description\":\"糊口/糊耳宽度（毫米）\"},"
+                + "\"deltaGlue\":{\"type\":\"number\",\"description\":\"相对糊口宽度增减量（毫米）\"},"
                 + "\"tuck\":{\"type\":\"number\",\"description\":\"插口/插舌高度（毫米）\"},"
+                + "\"deltaTuck\":{\"type\":\"number\",\"description\":\"相对插口高度增减量（毫米）\"},"
                 + "\"ear\":{\"type\":\"number\",\"description\":\"耳朵/防尘翼宽度（毫米）\"},"
-                + "\"radius\":{\"type\":\"number\",\"description\":\"圆角半径（毫米）\"},"
-                + "\"finger\":{\"type\":\"number\",\"description\":\"指扣缺口尺寸（毫米）\"},"
-                + "\"gap\":{\"type\":\"number\",\"description\":\"背脊/双折间距或扣缝（毫米）\"},"
-                + "\"lid\":{\"type\":\"number\",\"description\":\"盒盖高度（毫米）\"},"
-                + "\"slot\":{\"type\":\"number\",\"description\":\"卡槽宽度（毫米）\"},"
-                + "\"wrap\":{\"type\":\"number\",\"description\":\"包边宽度（毫米）\"},"
-                + "\"hole\":{\"type\":\"number\",\"description\":\"提手/挂孔宽度（毫米）\"},"
-                + "\"lock\":{\"type\":\"number\",\"description\":\"锁舌/防脱耳长度（毫米）\"},"
-                + "\"rows\":{\"type\":\"integer\",\"description\":\"格挡行数\"},"
-                + "\"cols\":{\"type\":\"integer\",\"description\":\"格挡列数\"},"
+                + "\"radius\":{\"type\":\"number\",\"description\":\"圆角半径（毫米，0 为关闭圆角）\"},"
+                + "\"finger\":{\"type\":\"number\",\"description\":\"指扣缺口尺寸（毫米，0 为关闭指扣）\"},"
+                + "\"gap\":{\"type\":\"number\",\"description\":\"天地盒/抽屉盒/书型盒盖盒配合间隙（毫米；飞机盒背脊间距亦可兼容）\"},"
+                + "\"lid\":{\"type\":\"number\",\"description\":\"天地盒上盖深度/高度（毫米，0 为自动，仅天地盒/多格礼盒适用）\"},"
+                + "\"deltaLid\":{\"type\":\"number\",\"description\":\"相对盖深增减量（毫米）\"},"
+                + "\"slot\":{\"type\":\"number\",\"description\":\"飞机盒背脊/双折间距，或纸箱/隔板槽宽（毫米）\"},"
+                + "\"wrap\":{\"type\":\"number\",\"description\":\"书型盒/手提袋包边宽度（毫米）\"},"
+                + "\"hole\":{\"type\":\"number\",\"description\":\"提手孔/挂孔宽度（毫米）\"},"
+                + "\"lock\":{\"type\":\"number\",\"description\":\"锁口/防脱耳长度（毫米）\"},"
+                + "\"rows\":{\"type\":\"integer\",\"description\":\"格挡/多格礼盒行数\"},"
+                + "\"cols\":{\"type\":\"integer\",\"description\":\"格挡/多格礼盒列数\"},"
                 + "\"custom\":{\"type\":\"string\",\"description\":\"自定义线段或开放画板轮廓指令\"},"
                 + "\"part\":{\"type\":\"string\",\"description\":\"分件名称或 all/全部\"},"
                 + "\"zoom\":{\"type\":\"number\",\"description\":\"画布缩放倍率（如 1.0 表示自适应，2.0 表示放大 200%）\"},"
                 + "\"showDimensions\":{\"type\":\"boolean\",\"description\":\"是否显示总尺寸标注\"},"
                 + "\"showPartLabels\":{\"type\":\"boolean\",\"description\":\"是否显示绿色结构部位标注\"},"
-                + "\"keepDimensions\":{\"type\":\"boolean\"}";
+                + "\"keepDimensions\":{\"type\":\"boolean\",\"description\":\"切换盒型时是否保留当前长宽高与尺寸基准（dieline_update 默认为 true）\"},"
+                + "\"autoFixWarnings\":{\"type\":\"boolean\",\"description\":\"参数应用后是否顺带自动修复安全可修的工艺警告（如水口/锁槽/双插）\"}";
 
             tools.Add(new DelegateAiTool(
                 "dieline_generate",
-                "打开或聚焦「包装刀线」并按盒型（支持 148 款含 N15-N22 厂用飞机盒与 HX7 上翻盖下别底）、长宽高、纸厚、纸材、水口/锁槽/反压线、锁底方向(bottomMainPos/topPanelPos/bottomDoubleLock/footW/footH/lockSlit)及飞机盒结构变量(foldFlap/tabH/tabW/sideEar/lidEar/bevel)生成实时刀线预览。",
+                "打开或聚焦「包装刀线」并按盒型（支持 148 款含 N15-N22 厂用飞机盒与 HX7/HX8 扣底盒）、长宽高或产品实物尺寸+缓冲余量(productLength/Width/Height+clearanceMm)、纸厚、纸材、水口/锁槽/反压线、锁底方向及细部结构变量生成实时刀线预览，并返回有效内外尺寸、适用参数列表与结构化工艺诊断。",
                 "{\"type\":\"object\",\"properties\":{" + paramPropsJson
                     + ",\"openNewTask\":{\"type\":\"boolean\",\"description\":\"是否新开独立包装刀线标签页\"}"
                     + ",\"missingFields\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}"
@@ -2379,10 +2468,12 @@ namespace Toolbox.Plugins
                     if (sess == null)
                         return AiToolResult.Fail(string.IsNullOrEmpty(err) ? "无法打开包装刀线任务。" : err);
 
-                    AiToolResult res = sess.ExecuteAiCommand("dieline_generate", args, progress, ct);
+                    Dictionary<string, object> normArgs = NormalizeDielineArgs(args, sess, false);
+                    AiToolResult res = sess.ExecuteAiCommand("dieline_generate", normArgs, progress, ct);
                     if (res == null)
                         return AiToolResult.Fail("包装刀线生成未返回结果。");
 
+                    EnrichDielineToolResult(sess, res, normArgs, false, false);
                     res.TargetTaskId = sess.TaskId;
                     res.NavigateKey = _descriptor.Key;
                     if (string.IsNullOrEmpty(res.NavigateLabel))
@@ -2392,15 +2483,21 @@ namespace Toolbox.Plugins
 
             tools.Add(new DelegateAiTool(
                 "dieline_update",
-                "在当前已打开的「包装刀线」任务中连续修改尺寸、纸厚、纸材、水口/锁槽/反压线、锁底方向与插脚(bottomMainPos/topPanelPos/bottomDoubleLock/footW/footH/lockSlit)、飞机盒折边/凸A/凸B/侧耳/盖耳/斜距(foldFlap/tabH/tabW/sideEar/lidEar/bevel)、开窗、分件、标注或画布缩放，同时保留其余已有配置。",
+                "在当前已打开的「包装刀线」任务中连续修改尺寸（支持绝对值及相对增减 deltaLength/deltaWidth/deltaHeight/scaleFactor/scalePercent）、纸厚/纸材升降档(boardStep/deltaThickness)、水口/锁槽/反压线、锁底方向与松紧(lockTightness/bottomMainPos/topPanelPos/bottomDoubleLock)、飞机盒细部变量、开窗、分件、标注或缩放，同时保留其余已有配置并返回适用参数与工艺诊断。",
                 "{\"type\":\"object\",\"properties\":{" + paramPropsJson + "}}",
                 AiToolSafety.AutoRun,
                 _descriptor.Key,
                 null,
                 delegate(Dictionary<string, object> args, Action<string> progress, CancellationToken ct)
                 {
-                    string err;
-                    DielineSession sess = ResolveSessionForAi(args, true, false, true, out err);
+                    string checkErr;
+                    DielineSession existing = ResolveSessionForAi(args, false, false, true, out checkErr);
+                    if (existing == null && !string.IsNullOrEmpty(checkErr))
+                        return AiToolResult.Fail(checkErr);
+
+                    bool initializedDefault = (existing == null);
+                    string err = null;
+                    DielineSession sess = existing ?? ResolveSessionForAi(args, true, false, true, out err);
                     if (sess == null)
                         return AiToolResult.Fail(string.IsNullOrEmpty(err) ? "原绑定的包装刀线任务已关闭，请重新打开后再修改。" : err);
 
@@ -2410,10 +2507,123 @@ namespace Toolbox.Plugins
                         AdapterArgs.RunOnUi(_host, delegate { HostV2.OpenOrFocusTool(_descriptor.Key); });
                     }
 
-                    AiToolResult res = sess.ExecuteAiCommand("dieline_update", args, progress, ct);
+                    Dictionary<string, object> normArgs = NormalizeDielineArgs(args, sess, true);
+                    AiToolResult res = sess.ExecuteAiCommand("dieline_update", normArgs, progress, ct);
                     if (res == null)
                         return AiToolResult.Fail("包装刀线参数更新未返回结果。");
 
+                    EnrichDielineToolResult(sess, res, normArgs, true, initializedDefault);
+                    res.TargetTaskId = sess.TaskId;
+                    res.NavigateKey = _descriptor.Key;
+                    if (string.IsNullOrEmpty(res.NavigateLabel))
+                        res.NavigateLabel = "查看包装刀线";
+                    return res;
+                }));
+
+            tools.Add(new DelegateAiTool(
+                "dieline_inspect",
+                "只读查看当前包装刀线的完整工程快照：当前盒型与画像能力、名义/有效内尺寸/压线中心/外尺寸、仅适用于当前盒型的参数清单、展开幅面与结构化工艺警告（含可自动修复项及建议值），不修改任何状态。",
+                "{\"type\":\"object\",\"properties\":{\"targetTaskId\":{\"type\":\"string\",\"description\":\"可选，指定要检查的包装刀线任务 ID\"}}}",
+                AiToolSafety.ReadOnly,
+                _descriptor.Key,
+                null,
+                delegate(Dictionary<string, object> args, Action<string> progress, CancellationToken ct)
+                {
+                    string err;
+                    DielineSession sess = ResolveSessionForAi(args, false, false, true, out err);
+                    if (sess == null)
+                    {
+                        if (!string.IsNullOrEmpty(err))
+                            return AiToolResult.Fail(err);
+                        Dictionary<string, object> emptyData = new Dictionary<string, object>();
+                        emptyData["hasActiveSession"] = false;
+                        return AiToolResult.Ok("当前尚未打开包装刀线任务，可先调用 dieline_recommend 推荐盒型，或调用 dieline_generate 生成预览。", emptyData);
+                    }
+
+                    AiToolResult res = sess.ExecuteAiCommand("dieline_inspect", args, progress, ct);
+                    if (res == null)
+                    {
+                        Dictionary<string, object> snap = AdapterArgs.RunOnUi(_host, delegate { return sess.BuildLiveUiSnapshot(); });
+                        string summary = AdapterArgs.RunOnUi(_host, delegate { return sess.BuildLiveUiSummary(); });
+                        res = AiToolResult.Ok(summary, snap);
+                    }
+                    if (res.Data == null)
+                        res.Data = new Dictionary<string, object>();
+                    res.Data["hasActiveSession"] = true;
+                    EnrichDielineToolResult(sess, res, null, false, false);
+                    res.TargetTaskId = sess.TaskId;
+                    res.NavigateKey = _descriptor.Key;
+                    if (string.IsNullOrEmpty(res.NavigateLabel))
+                        res.NavigateLabel = "查看包装刀线";
+                    return res;
+                }));
+
+            tools.Add(new DelegateAiTool(
+                "dieline_recommend",
+                "按产品类型、重量/承重等级、三维尺寸、使用场景、功能需求（开窗/手提/挂货架/免胶/双壁/易撕退货/精品礼盒）与用户排除约束，从 148 款盒型中智能推荐并排序，返回每款的结构优缺点、匹配理由、推荐纸材与朝向建议（只读，不切换当前画布）。",
+                "{\"type\":\"object\",\"properties\":{"
+                    + "\"query\":{\"type\":\"string\",\"description\":\"自然语言包装需求，如：装一把机械键盘防撞快递发货、装2kg五金配件不要双插\"},"
+                    + "\"productName\":{\"type\":\"string\",\"description\":\"内装产品名称，如：精华液、机械键盘、五金配件、口红、香水\"},"
+                    + "\"scenario\":{\"type\":\"string\",\"description\":\"使用场景，如：电商快递发货、超市挂货架、高端送礼、台面展示、电商易撕退货\"},"
+                    + "\"loadLevel\":{\"type\":\"string\",\"description\":\"承重等级：light(轻载<0.5kg) / medium(常规0.5-1.5kg) / heavy(较重1.5-3kg) / extra_heavy(重型>3kg)，亦兼容数字 1-4\"},"
+                    + "\"length\":{\"type\":\"number\",\"description\":\"参考长度（毫米，可选）\"},"
+                    + "\"width\":{\"type\":\"number\",\"description\":\"参考宽度（毫米，可选）\"},"
+                    + "\"height\":{\"type\":\"number\",\"description\":\"参考高度（毫米，可选）\"},"
+                    + "\"requireWindow\":{\"type\":\"boolean\",\"description\":\"是否需要开窗展示\"},"
+                    + "\"requireHandle\":{\"type\":\"boolean\",\"description\":\"是否需要手提/提手\"},"
+                    + "\"requireHanger\":{\"type\":\"boolean\",\"description\":\"是否需要挂孔/挂耳上架\"},"
+                    + "\"requireGlueFree\":{\"type\":\"boolean\",\"description\":\"是否需要免胶带/无胶自锁\"},"
+                    + "\"requireDoubleWall\":{\"type\":\"boolean\",\"description\":\"是否需要双壁抗压/护边防撞\"},"
+                    + "\"requireTearStrip\":{\"type\":\"boolean\",\"description\":\"是否需要易撕拉链/退货双胶条\"},"
+                    + "\"preferRigidGift\":{\"type\":\"boolean\",\"description\":\"是否偏向硬盒/礼盒/天地盖/书型盒\"},"
+                    + "\"excludedKeywords\":{\"type\":\"array\",\"items\":{\"type\":\"string\"},\"description\":\"排除的盒型或结构关键词，如 [\\\"双插\\\",\\\"飞机盒\\\"]\"},"
+                    + "\"limit\":{\"type\":\"integer\",\"description\":\"返回候选数量上限（默认 5，最大 15）\"}"
+                    + "}}",
+                AiToolSafety.ReadOnly,
+                _descriptor.Key,
+                null,
+                delegate(Dictionary<string, object> args, Action<string> progress, CancellationToken ct)
+                {
+                    return BuildDirectBoxRecommendResult(args);
+                }));
+
+            tools.Add(new DelegateAiTool(
+                "dieline_autofix",
+                "根据当前包装刀线的工艺诊断报告（DielineCheck），自动修复可安全修正的工艺警告（水口避位、实体锁槽宽度、双壁折边间距、宽锁底双插、开窗安全边距、可选纸厚升级与扁管朝向优化），并返回修复前后对比与剩余警告。",
+                "{\"type\":\"object\",\"properties\":{"
+                    + "\"includeMaterial\":{\"type\":\"boolean\",\"description\":\"存在薄卡大盒或材质不匹配警告时是否允许自动加厚纸材（默认 false，传 true 开启）\"},"
+                    + "\"includeOrientation\":{\"type\":\"boolean\",\"description\":\"存在扁管锁底朝向警告时是否允许自动切换为小面立式（默认 false，避免违背用户显式尺寸）\"},"
+                    + "\"allowMaterialUpgrade\":{\"type\":\"boolean\",\"description\":\"includeMaterial 别名\"},"
+                    + "\"allowOrientationFix\":{\"type\":\"boolean\",\"description\":\"includeOrientation 别名\"}"
+                    + "}}",
+                AiToolSafety.AutoRun,
+                _descriptor.Key,
+                null,
+                delegate(Dictionary<string, object> args, Action<string> progress, CancellationToken ct)
+                {
+                    string err;
+                    DielineSession sess = ResolveSessionForAi(args, false, false, true, out err);
+                    if (sess == null)
+                        return AiToolResult.Fail(string.IsNullOrEmpty(err) ? "当前尚无打开的包装刀线可修复，请先生成或打开一个盒型。" : err);
+
+                    Dictionary<string, object> fwdArgs = new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase);
+                    if (args != null)
+                    {
+                        foreach (KeyValuePair<string, object> kv in args)
+                            fwdArgs[kv.Key] = kv.Value;
+                    }
+                    bool flagVal;
+                    if (!fwdArgs.ContainsKey("includeMaterial") && AdapterArgs.TryGetBool(args, out flagVal, "allowMaterialUpgrade", "fixMaterial"))
+                        fwdArgs["includeMaterial"] = flagVal;
+                    if (!fwdArgs.ContainsKey("includeOrientation") && AdapterArgs.TryGetBool(args, out flagVal, "allowOrientationFix", "fixOrientation"))
+                        fwdArgs["includeOrientation"] = flagVal;
+
+                    AiToolResult res = sess.ExecuteAiCommand("dieline_autofix", fwdArgs, progress, ct);
+                    if (res == null)
+                    {
+                        res = ExecuteAdapterAutoFixFallback(sess, fwdArgs, progress, ct);
+                    }
+                    EnrichDielineToolResult(sess, res, fwdArgs, true, false);
                     res.TargetTaskId = sess.TaskId;
                     res.NavigateKey = _descriptor.Key;
                     if (string.IsNullOrEmpty(res.NavigateLabel))
@@ -2423,8 +2633,8 @@ namespace Toolbox.Plugins
 
             tools.Add(new DelegateAiTool(
                 "dieline_search_boxes",
-                "按关键词、分类或盒型编号检索全部 148 种包装盒型（含厂用飞机盒系列 N15-N22），并可在「包装刀线」中打开盒型库筛选展示。",
-                "{\"type\":\"object\",\"properties\":{\"query\":{\"type\":\"string\",\"description\":\"检索关键词，如 厂用飞机盒、飞机盒、双壁飞机盒、天地盒、双插盒、N15、HX24\"},\"category\":{\"type\":\"string\",\"description\":\"可选分类名\"},\"openLibrary\":{\"type\":\"boolean\",\"description\":\"是否打开包装刀线盒型库并应用筛选（默认 true）\"},\"limit\":{\"type\":\"integer\",\"description\":\"返回条数上限（默认 30）\"}}}",
+                "按关键词、分类或盒型编号检索全部 148 种包装盒型（含厂用飞机盒系列 N15-N22），返回结构特性说明与匹配结果；openLibrary=true 时在「包装刀线」中打开盒型库展示，AI 仅调研选型时建议传 openLibrary=false。",
+                "{\"type\":\"object\",\"properties\":{\"query\":{\"type\":\"string\",\"description\":\"检索关键词，如 厂用飞机盒、飞机盒、双壁飞机盒、天地盒、双插盒、N15、HX24\"},\"category\":{\"type\":\"string\",\"description\":\"可选分类名\"},\"openLibrary\":{\"type\":\"boolean\",\"description\":\"是否打开包装刀线盒型库并应用筛选（默认 true；仅查询选型时可设 false）\"},\"limit\":{\"type\":\"integer\",\"description\":\"返回条数上限（默认 30）\"}}}",
                 AiToolSafety.AutoRun,
                 _descriptor.Key,
                 null,
@@ -2470,7 +2680,12 @@ namespace Toolbox.Plugins
                     {
                         return AdapterArgs.RunOnUi(_host, delegate
                         {
-                            return sess.BuildExportConfirmation(args);
+                            AiConfirmationSpec conf = sess.BuildExportConfirmation(args);
+                            if (conf != null && sess.CheckReport != null && sess.CheckReport.HasWarnings && !conf.Details.ContainsKey("工艺提醒"))
+                            {
+                                conf.Details["工艺提醒"] = "当前存在 " + sess.CheckReport.WarningCount + " 项工艺提醒，建议确认或先执行自动修复";
+                            }
+                            return conf;
                         });
                     }
 
@@ -2515,6 +2730,382 @@ namespace Toolbox.Plugins
                 }));
 
             return tools;
+        }
+
+        private Dictionary<string, object> NormalizeDielineArgs(Dictionary<string, object> rawArgs, DielineSession sess, bool isUpdate)
+        {
+            Dictionary<string, object> norm = new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase);
+            if (rawArgs != null)
+            {
+                foreach (KeyValuePair<string, object> kv in rawArgs)
+                    norm[kv.Key] = kv.Value;
+            }
+
+            // Normalize string-with-unit numeric parameters (e.g. "20cm" -> 200.0, "20公分" -> 200.0)
+            string[] mmKeys = new string[]
+            {
+                "length", "width", "height", "thickness", "board",
+                "deltaLength", "deltaWidth", "deltaHeight", "deltaThickness",
+                "productLength", "productWidth", "productHeight", "clearanceMm",
+                "reliefGap", "waterGap", "deltaReliefGap", "slotWidth", "deltaSlotWidth",
+                "glue", "deltaGlue", "tuck", "deltaTuck", "lid", "deltaLid",
+                "winW", "winH", "deltaWinW", "deltaWinH", "offsetX", "offsetY",
+                "ear", "radius", "finger", "gap", "slot", "wrap", "hole", "lock",
+                "lockSlit", "footW", "footH", "foldFlap", "tabH", "tabW", "sideEar", "lidEar", "bevel"
+            };
+            for (int i = 0; i < mmKeys.Length; i++)
+            {
+                string key = mmKeys[i];
+                if (norm.ContainsKey(key) && norm[key] is string)
+                {
+                    double parsedMm;
+                    if (AdapterArgs.TryGetMmDouble(norm, out parsedMm, key))
+                        norm[key] = parsedMm;
+                }
+            }
+
+            // Prevent double-scaling if both scaleFactor and scalePercent were provided
+            if (norm.ContainsKey("scaleFactor") && norm.ContainsKey("scalePercent"))
+            {
+                norm.Remove("scalePercent");
+            }
+
+            return norm;
+        }
+
+        private void EnrichDielineToolResult(
+            DielineSession sess,
+            AiToolResult res,
+            Dictionary<string, object> passedArgs,
+            bool isUpdate,
+            bool initializedDefaultSession)
+        {
+            if (sess == null || res == null)
+                return;
+            if (res.Data == null)
+                res.Data = new Dictionary<string, object>();
+
+            AdapterArgs.RunOnUi(_host, delegate
+            {
+                DielineDesign design = sess.Design;
+                DielineSpec spec = sess.Spec;
+                DielineCheckReport report = sess.CheckReport;
+
+                if (isUpdate)
+                    res.Data["initializedDefaultSession"] = initializedDefaultSession;
+
+                // Ensure canonical inner/centerline/outer effective dimensions are always present
+                if (spec != null && !res.Data.ContainsKey("effectiveInnerL"))
+                {
+                    double iL, iW, iH, cL, cW, cH, oL, oW, oH;
+                    spec.ComputeDimensionEnvelope(out iL, out iW, out iH, out cL, out cW, out cH, out oL, out oW, out oH);
+                    res.Data["effectiveInnerL"] = Math.Round(iL, 2);
+                    res.Data["effectiveInnerW"] = Math.Round(iW, 2);
+                    res.Data["effectiveInnerH"] = Math.Round(iH, 2);
+                    res.Data["effectiveCenterL"] = Math.Round(cL, 2);
+                    res.Data["effectiveCenterW"] = Math.Round(cW, 2);
+                    res.Data["effectiveCenterH"] = Math.Round(cH, 2);
+                    res.Data["effectiveOuterL"] = Math.Round(oL, 2);
+                    res.Data["effectiveOuterW"] = Math.Round(oW, 2);
+                    res.Data["effectiveOuterH"] = Math.Round(oH, 2);
+                }
+
+                // Ensure canonical applicableParams list is always present
+                if (design != null && !res.Data.ContainsKey("applicableParams"))
+                {
+                    List<string> appKeys = new List<string>();
+                    IEnumerable<string> rawKeys = design.GetApplicableParamKeys();
+                    if (rawKeys != null)
+                    {
+                        foreach (string k in rawKeys)
+                        {
+                            if (!string.IsNullOrWhiteSpace(k))
+                                appKeys.Add(k);
+                        }
+                    }
+                    res.Data["applicableParams"] = appKeys;
+                }
+
+                // Ensure canonical structuredWarnings and autoFixableCount are always present
+                if (report != null)
+                {
+                    if (!res.Data.ContainsKey("structuredWarnings"))
+                    {
+                        res.Data["structuredWarnings"] = report.ToIssueDictionaries();
+                    }
+                    if (!res.Data.ContainsKey("autoFixableCount"))
+                    {
+                        IList<DielineIssue> fixable = report.GetAutoFixableIssues();
+                        res.Data["autoFixableCount"] = fixable != null ? fixable.Count : 0;
+                    }
+                }
+
+                // Build recovery guidance when validation failed
+                if (!res.Success && design != null && spec != null)
+                {
+                    Dictionary<string, object> validRanges = new Dictionary<string, object>();
+                    List<string> hints = new List<string>();
+                    double minDim = design.SupportsHeight
+                        ? Math.Min(spec.L, Math.Min(spec.W, spec.H))
+                        : Math.Min(spec.L, spec.W);
+                    double maxBoard = Math.Max(0.2, Math.Round(minDim / 3.0 - 0.1, 2));
+                    validRanges["minDimensionMm"] = 10.0;
+                    validRanges["maxBoardForCurrentSizeMm"] = maxBoard;
+                    if (spec.Board * 3.0 >= minDim)
+                        hints.Add("当前纸厚(" + DielineNet.FormatMm(spec.Board) + "mm)对尺寸偏厚，建议纸厚 < " + DielineNet.FormatMm(maxBoard) + " mm 或增大最小边尺寸");
+
+                    if (design.Family == DielineStyleId.LidBase)
+                    {
+                        validRanges["lidRangeMm"] = "5 ~ " + DielineNet.FormatMm(spec.H) + " (或 0 自动)";
+                        if (spec.Lid > spec.H || (spec.Lid > 0 && spec.Lid < 5))
+                            hints.Add("盖深需在 5~" + DielineNet.FormatMm(spec.H) + " mm 之间，或设为 0 自动计算");
+                    }
+                    if (design.SupportsWindow && (spec.WinW > 0 || spec.WinH > 0))
+                    {
+                        double faceH = (design.Family == DielineStyleId.Mailer || design.Family == DielineStyleId.MailerLock || design.Family == DielineStyleId.Return || design.Family == DielineStyleId.LidBase || design.Family == DielineStyleId.Tray || design.Family == DielineStyleId.Book || design.Family == DielineStyleId.Drawer)
+                            ? spec.W
+                            : (design.SupportsHeight ? spec.H : spec.W);
+                        double maxWinW = Math.Max(0, Math.Round(spec.L - 16.0, 1));
+                        double maxWinH = Math.Max(0, Math.Round(faceH - 16.0, 1));
+                        validRanges["maxSafeWindowMm"] = DielineNet.FormatMm(maxWinW) + " × " + DielineNet.FormatMm(maxWinH);
+                        hints.Add("建议开窗尺寸不超过 " + DielineNet.FormatMm(maxWinW) + "×" + DielineNet.FormatMm(maxWinH) + " mm 并保持居中");
+                    }
+                    if (design.IsSnapLockBottom)
+                    {
+                        validRanges["maxFootWMm"] = Math.Round(spec.W * 0.5, 1);
+                    }
+                    res.Data["validRanges"] = validRanges;
+                    res.Data["recoveryHints"] = hints;
+                    if (hints.Count > 0 && (res.Message ?? "").IndexOf("建议", StringComparison.Ordinal) < 0)
+                    {
+                        res.Message = (res.Message ?? "") + "（排查建议：" + string.Join("；", hints.ToArray()) + "）";
+                    }
+                    return;
+                }
+
+                // Success message enrichment: make default-init, ignored params, adapted params, and craft warnings visible to BOTH AI and offline users
+                StringBuilder extra = new StringBuilder();
+                string baseMsg = res.Message ?? "";
+
+                if (initializedDefaultSession && baseMsg.IndexOf("默认盒型", StringComparison.Ordinal) < 0)
+                {
+                    extra.Append("（注：当前无活动刀线任务，已初始化默认盒型并应用本次修改）");
+                }
+
+                List<string> ignoredDetails = ReadStringListFromData(res.Data, "ignoredParamDetails");
+                if (ignoredDetails.Count == 0)
+                    ignoredDetails = ReadStringListFromData(res.Data, "ignoredParams");
+                if (ignoredDetails.Count > 0 && baseMsg.IndexOf("忽略", StringComparison.Ordinal) < 0 && baseMsg.IndexOf("不适用", StringComparison.Ordinal) < 0)
+                {
+                    extra.Append(" 已忽略不适用于当前盒型的参数：").Append(string.Join("、", ignoredDetails.ToArray())).Append("。");
+                }
+
+                List<string> adapted = ReadStringListFromData(res.Data, "adaptedParams");
+                if (adapted.Count > 0
+                    && baseMsg.IndexOf("自动适配", StringComparison.Ordinal) < 0
+                    && baseMsg.IndexOf("联动调整", StringComparison.Ordinal) < 0)
+                {
+                    extra.Append(" 已自动适配关联参数：").Append(string.Join("、", adapted.ToArray())).Append("。");
+                }
+
+                if (report != null && report.HasWarnings && baseMsg.IndexOf("工艺提醒", StringComparison.Ordinal) < 0)
+                {
+                    List<string> warnTexts = new List<string>();
+                    for (int i = 0; i < report.Issues.Count; i++)
+                    {
+                        DielineIssue iss = report.Issues[i];
+                        if (iss != null && iss.Severity == DielineIssueSeverity.Warning && !string.IsNullOrWhiteSpace(iss.Message))
+                        {
+                            warnTexts.Add(iss.Message);
+                            if (warnTexts.Count >= 2) break;
+                        }
+                    }
+                    if (warnTexts.Count > 0)
+                    {
+                        extra.Append(" 工艺提醒（").Append(report.WarningCount).Append(" 项）：");
+                        extra.Append(string.Join("；", warnTexts.ToArray()));
+                        if (report.WarningCount > warnTexts.Count)
+                            extra.Append(" 等。");
+                        else
+                            extra.Append("。");
+                        int fixCount = 0;
+                        object fcObj;
+                        if (res.Data.TryGetValue("autoFixableCount", out fcObj) && fcObj != null)
+                            int.TryParse(Convert.ToString(fcObj, CultureInfo.InvariantCulture), out fixCount);
+                        if (fixCount > 0)
+                            extra.Append("（其中 ").Append(fixCount).Append(" 项支持一键自动修复）");
+                    }
+                }
+
+                if (extra.Length > 0)
+                {
+                    res.Message = baseMsg + extra.ToString();
+                }
+            });
+        }
+
+        private static List<string> ReadStringListFromData(Dictionary<string, object> data, string key)
+        {
+            List<string> result = new List<string>();
+            if (data == null || !data.ContainsKey(key) || data[key] == null)
+                return result;
+            IEnumerable en = data[key] as IEnumerable;
+            if (en != null && !(data[key] is string))
+            {
+                foreach (object item in en)
+                {
+                    if (item == null) continue;
+                    string s = Convert.ToString(item, CultureInfo.InvariantCulture);
+                    if (!string.IsNullOrWhiteSpace(s))
+                        result.Add(s.Trim());
+                }
+            }
+            return result;
+        }
+
+        private AiToolResult ExecuteAdapterAutoFixFallback(
+            DielineSession sess,
+            Dictionary<string, object> args,
+            Action<string> progress,
+            CancellationToken ct)
+        {
+            bool allowMat = false;
+            bool parsedMat;
+            if (AdapterArgs.TryGetBool(args, out parsedMat, "includeMaterial", "allowMaterialUpgrade", "fixMaterial"))
+                allowMat = parsedMat;
+
+            bool allowOrient = false;
+            bool parsedOrient;
+            if (AdapterArgs.TryGetBool(args, out parsedOrient, "includeOrientation", "allowOrientationFix", "fixOrientation"))
+                allowOrient = parsedOrient;
+
+            Dictionary<string, object> fixArgs = AdapterArgs.RunOnUi(_host, delegate
+            {
+                return sess.CheckReport != null
+                    ? sess.CheckReport.BuildAutoFixArgs(allowMat, allowOrient)
+                    : new Dictionary<string, object>();
+            });
+            if (fixArgs == null || fixArgs.Count == 0)
+            {
+                Dictionary<string, object> snap = AdapterArgs.RunOnUi(_host, delegate { return sess.BuildLiveUiSnapshot(); });
+                return AiToolResult.Ok("当前包装刀线未发现需要自动修复的工艺警告。", snap);
+            }
+
+            AiToolResult updated = sess.ExecuteAiCommand("dieline_update", fixArgs, progress, ct);
+            if (updated == null)
+                return AiToolResult.Fail("自动修复未返回结果。");
+            if (updated.Data == null)
+                updated.Data = new Dictionary<string, object>();
+            updated.Data["appliedFixes"] = fixArgs;
+            return updated;
+        }
+
+        private AiToolResult BuildDirectBoxRecommendResult(Dictionary<string, object> args)
+        {
+            DielineRecommendationQuery q = new DielineRecommendationQuery();
+            q.Query = (AdapterArgs.GetString(args, "query", "keyword", "requirement") ?? "").Trim();
+            q.ProductName = (AdapterArgs.GetString(args, "productName", "product") ?? "").Trim();
+            q.Scenario = (AdapterArgs.GetString(args, "scenario", "usage") ?? "").Trim();
+
+            string rawLoad = (AdapterArgs.GetString(args, "loadLevel", "loadRating", "weight", "load") ?? "").Trim();
+            int loadNum;
+            if (int.TryParse(rawLoad, NumberStyles.Integer, CultureInfo.InvariantCulture, out loadNum))
+            {
+                if (loadNum >= 4) q.LoadLevel = "extra_heavy";
+                else if (loadNum == 3) q.LoadLevel = "heavy";
+                else if (loadNum == 2) q.LoadLevel = "medium";
+                else if (loadNum == 1) q.LoadLevel = "light";
+            }
+            else if (!string.IsNullOrEmpty(rawLoad))
+            {
+                q.LoadLevel = rawLoad;
+            }
+
+            double dv;
+            if (AdapterArgs.TryGetMmDouble(args, out dv, "length", "l", "productLength") && dv > 0) q.LengthMm = dv;
+            if (AdapterArgs.TryGetMmDouble(args, out dv, "width", "w", "productWidth") && dv > 0) q.WidthMm = dv;
+            if (AdapterArgs.TryGetMmDouble(args, out dv, "height", "h", "productHeight") && dv > 0) q.HeightMm = dv;
+
+            bool bv;
+            if (AdapterArgs.TryGetBool(args, out bv, "requireWindow", "window")) q.RequireWindow = bv;
+            if (AdapterArgs.TryGetBool(args, out bv, "requireHandle", "handle")) q.RequireHandle = bv;
+            if (AdapterArgs.TryGetBool(args, out bv, "requireHanger", "hanger")) q.RequireHanger = bv;
+            if (AdapterArgs.TryGetBool(args, out bv, "requireGlueFree", "glueFree")) q.RequireGlueFree = bv;
+            if (AdapterArgs.TryGetBool(args, out bv, "requireDoubleWall", "doubleWall")) q.RequireDoubleWall = bv;
+            if (AdapterArgs.TryGetBool(args, out bv, "requireTearStrip", "tearStrip")) q.RequireTearStrip = bv;
+            if (AdapterArgs.TryGetBool(args, out bv, "preferRigidGift", "rigidGift")) q.PreferRigidGift = bv;
+
+            string[] excluded = AdapterArgs.GetStringArray(args, "excludedKeywords", "avoidBoxTypes", "exclude");
+            if (excluded.Length > 0)
+            {
+                if (q.ExcludedKeywords == null)
+                    q.ExcludedKeywords = new List<string>();
+                for (int i = 0; i < excluded.Length; i++)
+                    q.ExcludedKeywords.Add(excluded[i]);
+            }
+
+            int limit = 5;
+            int parsedLimit;
+            if (AdapterArgs.TryGetInt(args, out parsedLimit, "limit") && parsedLimit > 0)
+                limit = Math.Min(15, parsedLimit);
+            q.Limit = limit;
+
+            List<DielineRecommendation> recs = DielineCatalog.Recommend(q);
+            List<object> items = new List<object>();
+            StringBuilder sb = new StringBuilder();
+            if (recs == null || recs.Count == 0)
+            {
+                sb.Append("未找到完全满足所有排除条件的盒型，请适当放宽筛选条件。");
+            }
+            else
+            {
+                sb.AppendLine("根据你的包装需求，推荐以下 " + recs.Count + " 款盒型（按匹配度排序）：");
+                for (int i = 0; i < recs.Count; i++)
+                {
+                    DielineRecommendation rec = recs[i];
+                    if (rec == null || rec.Design == null) continue;
+                    Dictionary<string, object> row = rec.ToDictionary();
+                    items.Add(row);
+
+                    List<string> reasons = new List<string>();
+                    if (rec.MatchedReasons != null)
+                    {
+                        foreach (string r in rec.MatchedReasons)
+                        {
+                            if (!string.IsNullOrWhiteSpace(r))
+                                reasons.Add(r.Trim());
+                            if (reasons.Count >= 3) break;
+                        }
+                    }
+
+                    sb.Append(i + 1).Append(". **").Append(rec.Design.Code).Append(" ").Append(rec.Design.Name).Append("**（").Append(rec.Design.Group).Append("）");
+                    if (!string.IsNullOrEmpty(rec.RecommendedMaterial))
+                        sb.Append(" · 推荐 ").Append(rec.RecommendedMaterial).Append(" ").Append(DielineNet.FormatMm(rec.RecommendedBoardMm)).Append("mm");
+                    if (reasons.Count > 0)
+                        sb.Append(" — ").Append(string.Join("；", reasons.ToArray()));
+                    sb.AppendLine();
+                }
+            }
+
+            Dictionary<string, object> data = new Dictionary<string, object>();
+            data["query"] = q.Query;
+            data["count"] = items.Count;
+            data["recommendations"] = items;
+            if (items.Count > 0)
+            {
+                data["topMatch"] = items[0];
+                if (recs != null && recs.Count > 0 && recs[0].Design != null)
+                {
+                    data["topBoxCode"] = recs[0].Design.Code;
+                    data["topBoxId"] = recs[0].Design.Id;
+                    data["topBoxName"] = recs[0].Design.Name;
+                }
+            }
+
+            AiToolResult res = AiToolResult.Ok(sb.ToString().TrimEnd(), data);
+            res.NavigateKey = _descriptor.Key;
+            res.NavigateLabel = "打开包装刀线";
+            return res;
         }
 
         private DielineSession ResolveSessionForAi(
@@ -2611,6 +3202,21 @@ namespace Toolbox.Plugins
                 row["code"] = d.Code;
                 row["name"] = d.Name;
                 row["group"] = d.Group;
+                row["family"] = d.Family.ToString();
+                row["hintText"] = d.HintText ?? "";
+                row["supportsHeight"] = d.SupportsHeight;
+                row["supportsWindow"] = d.SupportsWindow;
+                row["isLockBottom"] = d.IsLockBottomBox;
+                row["isFactoryMailer"] = d.IsFactoryMailer;
+                DielineBoxProfile prof = DielineCatalog.GetProfile(d.Id);
+                if (prof != null)
+                {
+                    row["pros"] = prof.Pros ?? "";
+                    row["cons"] = prof.Cons ?? "";
+                    row["materialClass"] = prof.MaterialClass ?? "";
+                    row["loadRating"] = prof.LoadRating;
+                    row["defaultBoardMm"] = prof.DefaultBoardMm;
+                }
                 items.Add(row);
 
                 if (i < 12)

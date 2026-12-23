@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
@@ -11,6 +12,7 @@ using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
+using System.Windows.Interop;
 using System.Windows.Markup;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
@@ -23,7 +25,7 @@ using Toolbox.Plugins;
 
 partial class Studio
 {
-    sealed class StudioPluginHost : IPluginHostV2, IAiWorkspaceInspector, IArtBridge, ISerialBridge, IProofBridge
+    sealed class StudioPluginHost : IPluginHostV2, IDielineDesignBridge, IAiWorkspaceInspector, IArtBridge, ISerialBridge, IProofBridge
     {
         readonly Studio _studio;
 
@@ -145,6 +147,27 @@ partial class Studio
         public void ShowToast(string message, string level = "info")
         {
             UiFeedback.ShowToast(message, level, 0, null, null, _studio.win);
+        }
+
+        // ---------------- IDielineDesignBridge ----------------
+        public DielineDesignSnapshot CaptureActiveDielineSnapshot(int blueprintMaxEdgePx = 1280)
+        {
+            var bridge = _studio.pluginManager != null
+                ? _studio.pluginManager.Get("dieline") as IDielineDesignBridge
+                : null;
+            if (bridge == null)
+                return DielineDesignSnapshot.Empty("包装刀线插件未加载。");
+            return bridge.CaptureActiveDielineSnapshot(blueprintMaxEdgePx);
+        }
+
+        public DielineDesignSnapshot LoadDielineFromJson(string json, int blueprintMaxEdgePx = 1280)
+        {
+            var bridge = _studio.pluginManager != null
+                ? _studio.pluginManager.Get("dieline") as IDielineDesignBridge
+                : null;
+            if (bridge == null)
+                return DielineDesignSnapshot.Empty("包装刀线插件未加载。");
+            return bridge.LoadDielineFromJson(json, blueprintMaxEdgePx);
         }
 
         // ---------------- IAiWorkspaceInspector ----------------
@@ -280,6 +303,7 @@ partial class Studio
         public string Shortcut;
         public IToolPlugin Plugin;
         public Border RootBorder;
+        public Border ActiveEdgeBar;
         public Border CirclePill;
         public Grid RowGrid;
         public Grid IconHost;
@@ -341,6 +365,8 @@ partial class Studio
     string overlayFilterQuery = "";
     bool isPaletteImeComposing = false;
     bool isEnteringAiOrWorkspace = false;
+    bool isMirroredLayoutAnimating = false;
+    int mirrorLayoutAnimSeq = 0;
 
     const double AiDockAutoHideBreakpoint = 1180.0;
     const double MinWorkspaceToolWidthWithAi = 540.0;
@@ -348,6 +374,16 @@ partial class Studio
     const double AiDockWideToggleWidth = 540.0;
     const double AiDockWideThreshold = 460.0;
     const double AiSplitterWidth = 6.0;
+    const int WM_NCLBUTTONDOWN = 0x00A1;
+    const int HTLEFT = 10;
+    const int HTRIGHT = 11;
+
+    [DllImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    static extern bool ReleaseCapture();
+
+    [DllImport("user32.dll")]
+    static extern IntPtr SendMessage(IntPtr hWnd, int msg, IntPtr wParam, IntPtr lParam);
 
     public event Action<bool> AiPanelWideChanged;
 
@@ -363,6 +399,15 @@ partial class Studio
     public bool IsAiDockVisible { get { return IsCompactMode || aiDockVisibleInWorkspace; } }
     public bool IsSidebarOverlayOpen { get { return IsOverlayVisible("SidebarOverlayHost"); } }
     public bool IsNarrowHelpOpen { get { return IsOverlayVisible("NarrowHelpHost"); } }
+    public ShellDockSide DockSide
+    {
+        get
+        {
+            if (shellLayout != null) return shellLayout.DockSide;
+            return settings != null ? settings.GetShellDockSide() : ShellDockSide.Right;
+        }
+    }
+    public bool IsMirroredLayout { get { return DockSide == ShellDockSide.Left; } }
     public ShellLayoutController ShellLayout { get { return shellLayout; } }
     public TabSplitHost TabHost { get { return tabSplitHost; } }
     public SettingsWindow ActiveSettingsWindow { get { return settingsWin; } }
@@ -495,12 +540,14 @@ partial class Studio
         sidebarCollapsed = settings.SidebarCollapsed;
         customAiDockWidth = settings.AiDockWidth;
 
-        // 2. First-frame right-docked 360 DIP Compact layout BEFORE Window.Show()
+        // 2. First-frame docked 360 DIP Compact layout BEFORE Window.Show() (honors persisted Right/Left dock side)
         shellLayout = new ShellLayoutController(win, settings);
         shellLayout.InitializeCompactBeforeShow();
         shellLayout.ApplyDwmWindowChrome(dark);
         shellLayout.ModeChanged += OnShellModeChanged;
         shellLayout.TransitionCompleted += OnShellTransitionCompleted;
+        shellLayout.DockSideChanged += OnShellDockSideChanged;
+        shellLayout.DockSideTransitionCompleted += OnShellDockSideTransitionCompleted;
         shellLayout.CompactWidthChanged += delegate
         {
             NotifyAiPanelWideChangedIfNeeded();
@@ -527,8 +574,7 @@ partial class Studio
         };
 
         // 3. Initialize single-pane multi-tab engine (tool tabs ONLY — AI never lives inside TabSplitHost)
-        AttachRoundedClip(Get<FrameworkElement>("WorkspaceHost"), 7.0);
-        AttachRoundedClip(Get<FrameworkElement>("AiDockClipHost"), 7.0);
+        // NOTE: Intentionally NO curved UIElement.Clip on WorkspaceHost / AiDockClipHost so ClearType stays 100% hardware-sharp!
         tabSplitHost = new TabSplitHost(Get<StackPanel>("TopTabStrip"), Get<Grid>("WorkspaceHost"));
         tabSplitHost.ActiveTabChanged += OnActiveTabChanged;
         tabSplitHost.TabClosing += OnTabClosing;
@@ -552,16 +598,17 @@ partial class Studio
             aiHost.Children.Add(unifiedAiView);
         }
 
-        // 7. Build Right-Edge Navigation Rail, Overlays, Chrome Icons
+        // 7. Build Edge Navigation Rail, Overlays, Chrome Icons & Initial Dock Direction
         BuildPrimaryNavItems();
         RebuildPluginSidebar();
         InitializeCommandPalette();
         InitializeEnvCheckOverlay();
         InitializeSidebarOverlay();
         PopulateChromeIcons();
+        ApplyMirroredLayoutVisuals(DockSide);
         SyncShellChromeForMode(ShellWindowMode.Compact, false);
 
-        // 8. Wire topbar, sidebar & narrow help controls
+        // 8. Wire topbar, sidebar, narrow help & resize grip controls
         Click("NewTabBtn", ShowNewTabMenu);
         Click("CmdPaletteBtn", OpenCommandPalette);
         Click("DrawerCollapseBtn", delegate { SelectPage("home"); });
@@ -570,11 +617,13 @@ partial class Studio
             if (!string.IsNullOrEmpty(workingFocusTaskId))
                 ActivateTaskById(workingFocusTaskId);
         });
+        Click("NavMirrorLayoutBtn", delegate { ToggleMirroredLayout(true); });
         Click("NavThemeBtn", ToggleTheme);
         Click("NavHelpBtn", OnNavHelpClicked);
         Click("NavSettingsBtn", delegate { OpenSettings(null, null); });
         Click("NarrowHelpBackBtn", CloseNarrowHelpOverlay);
         WireAiDockSplitter();
+        WireCompactResizeGrip();
 
         var filterBox = Get<TextBox>("PluginFilterBox");
         if (filterBox != null)
@@ -652,28 +701,6 @@ partial class Studio
         {
             UiFeedback.ToastWarning(settings.ApiKeyWarning, win);
         }
-    }
-
-    static void AttachRoundedClip(FrameworkElement element, double radius)
-    {
-        if (element == null || radius <= 0.0) return;
-        Action applyClip = delegate
-        {
-            double w = element.ActualWidth;
-            double h = element.ActualHeight;
-            if (w > 1.0 && h > 1.0)
-            {
-                var geo = new RectangleGeometry(new Rect(0.0, 0.0, w, h), radius, radius);
-                geo.Freeze();
-                element.Clip = geo;
-            }
-            else
-            {
-                element.Clip = null;
-            }
-        };
-        element.SizeChanged += delegate { applyClip(); };
-        applyClip();
     }
 
     void UpdateWindowFrameBorderForState()
@@ -766,7 +793,9 @@ partial class Studio
         double w = GetEffectiveWindowWidth();
         if (w < 920.0)
         {
-            UiFeedback.ToastInfo("当前窗口较窄，拉宽窗口后可调整右侧 AI 面板宽度", win);
+            UiFeedback.ToastInfo(
+                IsMirroredLayout ? "当前窗口较窄，拉宽窗口后可调整左侧 AI 面板宽度" : "当前窗口较窄，拉宽窗口后可调整右侧 AI 面板宽度",
+                win);
             return;
         }
 
@@ -829,7 +858,9 @@ partial class Studio
             var aiCol = Get<ColumnDefinition>("AiDockCol");
             if (aiCol == null) return;
             double maxAllowed = ComputeMaxWorkspaceAiDockWidth();
-            double actual = aiCol.ActualWidth > 1.0 ? aiCol.ActualWidth : aiCol.Width.Value;
+            double actual = aiCol.Width.IsAbsolute
+                ? aiCol.Width.Value
+                : (aiCol.ActualWidth > 1.0 ? aiCol.ActualWidth : aiCol.Width.Value);
             double clamped = Math.Max(SettingsStore.MinAiDockWidth, Math.Min(maxAllowed, Math.Round(actual)));
             customAiDockWidth = clamped;
             if (Math.Abs(actual - clamped) > 0.5)
@@ -844,7 +875,9 @@ partial class Studio
             var aiCol = Get<ColumnDefinition>("AiDockCol");
             if (aiCol == null) return;
             double maxAllowed = ComputeMaxWorkspaceAiDockWidth();
-            double actual = aiCol.ActualWidth > 1.0 ? aiCol.ActualWidth : aiCol.Width.Value;
+            double actual = aiCol.Width.IsAbsolute
+                ? aiCol.Width.Value
+                : (aiCol.ActualWidth > 1.0 ? aiCol.ActualWidth : aiCol.Width.Value);
             double clamped = Math.Max(SettingsStore.MinAiDockWidth, Math.Min(maxAllowed, Math.Round(actual)));
             aiCol.Width = new GridLength(clamped, GridUnitType.Pixel);
             customAiDockWidth = clamped;
@@ -861,6 +894,327 @@ partial class Studio
             NotifyAiPanelWideChangedIfNeeded();
             UiFeedback.ToastInfo("已恢复 AI 面板默认宽度", win);
         };
+    }
+
+    void WireCompactResizeGrip()
+    {
+        var grip = Get<Border>("CompactResizeGrip");
+        var pill = Get<Border>("CompactResizeGripPill");
+        if (grip == null) return;
+
+        grip.MouseEnter += delegate
+        {
+            if (!IsCompactMode) return;
+            if (pill != null)
+            {
+                pill.Opacity = 0.72;
+                pill.Height = 52;
+            }
+        };
+        grip.MouseLeave += delegate
+        {
+            if (pill != null)
+            {
+                pill.Opacity = 0.0;
+                pill.Height = 36;
+            }
+        };
+        grip.MouseLeftButtonDown += delegate(object s, MouseButtonEventArgs e)
+        {
+            if (!IsCompactMode) return;
+            e.Handled = true;
+            if (e.ClickCount == 2)
+            {
+                if (shellLayout != null)
+                    shellLayout.SetCompactWidth(ShellLayoutController.DefaultCompactWidth, true);
+                UiFeedback.ToastInfo("已恢复 AI 窄窗默认宽度", win);
+                return;
+            }
+            if (win == null) return;
+            IntPtr hwnd = new WindowInteropHelper(win).Handle;
+            if (hwnd == IntPtr.Zero) return;
+            if (pill != null)
+            {
+                pill.Opacity = 1.0;
+                pill.Height = 68;
+            }
+            try
+            {
+                ReleaseCapture();
+                SendMessage(hwnd, WM_NCLBUTTONDOWN, new IntPtr(IsMirroredLayout ? HTRIGHT : HTLEFT), IntPtr.Zero);
+            }
+            catch { }
+            finally
+            {
+                if (pill != null)
+                {
+                    pill.Opacity = grip.IsMouseOver ? 0.72 : 0.0;
+                    pill.Height = grip.IsMouseOver ? 52 : 36;
+                }
+            }
+        };
+    }
+
+    public void ToggleMirroredLayout(bool animate = true)
+    {
+        SetDockSide(IsMirroredLayout ? ShellDockSide.Right : ShellDockSide.Left, animate);
+    }
+
+    public void SetDockSide(ShellDockSide targetSide, bool animate = true)
+    {
+        CloseSidebarOverlay();
+        try { CloseAiPopovers(false); } catch { }
+        if (shellLayout != null)
+        {
+            shellLayout.SetDockSide(targetSide, animate);
+        }
+        else
+        {
+            if (settings != null && !settings.HasLoadError && !settings.MigrationFailed && !settings.IsUsingFallbackDefaults)
+                settings.ApplyLayoutDockSide(ShellLayoutController.FormatDockSide(targetSide), true);
+            ApplyMirroredLayoutVisuals(targetSide);
+            UpdateResponsiveChrome();
+            RefreshNavVisualStates();
+        }
+    }
+
+    void OnShellDockSideChanged(ShellDockSide side)
+    {
+        bool useWorkspaceMotion = !IsCompactMode
+            && shellLayout != null
+            && !shellLayout.IsApplyingBounds
+            && shellLayout.LastDockSideSwitchAnimated
+            && win != null
+            && win.IsVisible
+            && !UiMotion.IsReducedMotion;
+
+        if (useWorkspaceMotion)
+        {
+            int seq = ++mirrorLayoutAnimSeq;
+            isMirroredLayoutAnimating = true;
+            UiMotion.RunMirroredLayoutTransition(
+                Get<Grid>("MainShellGrid"),
+                Get<Border>("Sidebar"),
+                Get<Border>("AiDockFrame"),
+                Get<Border>("WorkspaceDrawerFrame"),
+                Get<GridSplitter>("AiDockSplitter"),
+                side == ShellDockSide.Left,
+                true,
+                delegate
+                {
+                    ApplyMirroredLayoutVisuals(side);
+                },
+                delegate
+                {
+                    if (seq != mirrorLayoutAnimSeq) return;
+                    isMirroredLayoutAnimating = false;
+                    UpdateResponsiveChrome();
+                    RefreshNavVisualStates();
+                    NotifyAiPanelWideChangedIfNeeded();
+                });
+        }
+        else
+        {
+            mirrorLayoutAnimSeq++;
+            isMirroredLayoutAnimating = false;
+            ApplyMirroredLayoutVisuals(side);
+            if (shellLayout == null || !shellLayout.IsTransitioning || shellLayout.IsApplyingBounds)
+            {
+                UpdateResponsiveChrome();
+                RefreshNavVisualStates();
+                NotifyAiPanelWideChangedIfNeeded();
+            }
+        }
+    }
+
+    void OnShellDockSideTransitionCompleted(ShellDockSide side)
+    {
+        if (isMirroredLayoutAnimating)
+            return;
+        ApplyMirroredLayoutVisuals(side);
+        UpdateResponsiveChrome();
+        RefreshNavVisualStates();
+        NotifyAiPanelWideChangedIfNeeded();
+    }
+
+    void ApplyMirroredLayoutVisuals(ShellDockSide side)
+    {
+        bool mirrored = (side == ShellDockSide.Left);
+
+        var mainGrid = Get<Grid>("MainShellGrid");
+        var drawerCol = Get<ColumnDefinition>("WorkspaceDrawerCol");
+        var splitterCol = Get<ColumnDefinition>("AiSplitterCol");
+        var aiCol = Get<ColumnDefinition>("AiDockCol");
+        var sidebarCol = Get<ColumnDefinition>("SidebarCol");
+
+        var drawerFrame = Get<Border>("WorkspaceDrawerFrame");
+        var splitter = Get<GridSplitter>("AiDockSplitter");
+        var aiDockFrame = Get<Border>("AiDockFrame");
+        var sidebar = Get<Border>("Sidebar");
+        var overlayHost = Get<Grid>("SidebarOverlayHost");
+        var overlayCard = Get<Border>("SidebarOverlayCard");
+
+        if (mainGrid != null && drawerCol != null && splitterCol != null && aiCol != null && sidebarCol != null)
+        {
+            ColumnDefinition c0 = mirrored ? sidebarCol : drawerCol;
+            ColumnDefinition c1 = mirrored ? aiCol : splitterCol;
+            ColumnDefinition c2 = mirrored ? splitterCol : aiCol;
+            ColumnDefinition c3 = mirrored ? drawerCol : sidebarCol;
+
+            bool orderMatches = mainGrid.ColumnDefinitions.Count == 4
+                && ReferenceEquals(mainGrid.ColumnDefinitions[0], c0)
+                && ReferenceEquals(mainGrid.ColumnDefinitions[1], c1)
+                && ReferenceEquals(mainGrid.ColumnDefinitions[2], c2)
+                && ReferenceEquals(mainGrid.ColumnDefinitions[3], c3);
+
+            if (!orderMatches)
+            {
+                mainGrid.ColumnDefinitions.Clear();
+                mainGrid.ColumnDefinitions.Add(c0);
+                mainGrid.ColumnDefinitions.Add(c1);
+                mainGrid.ColumnDefinitions.Add(c2);
+                mainGrid.ColumnDefinitions.Add(c3);
+            }
+        }
+
+        if (mirrored)
+        {
+            if (sidebar != null) Grid.SetColumn(sidebar, 0);
+            if (aiDockFrame != null) Grid.SetColumn(aiDockFrame, 1);
+            if (splitter != null) Grid.SetColumn(splitter, 2);
+            if (drawerFrame != null) Grid.SetColumn(drawerFrame, 3);
+            if (overlayHost != null)
+            {
+                Grid.SetColumn(overlayHost, 1);
+                Grid.SetColumnSpan(overlayHost, 3);
+            }
+            if (overlayCard != null) overlayCard.HorizontalAlignment = HorizontalAlignment.Left;
+        }
+        else
+        {
+            if (drawerFrame != null) Grid.SetColumn(drawerFrame, 0);
+            if (splitter != null) Grid.SetColumn(splitter, 1);
+            if (aiDockFrame != null) Grid.SetColumn(aiDockFrame, 2);
+            if (sidebar != null) Grid.SetColumn(sidebar, 3);
+            if (overlayHost != null)
+            {
+                Grid.SetColumn(overlayHost, 0);
+                Grid.SetColumnSpan(overlayHost, 3);
+            }
+            if (overlayCard != null) overlayCard.HorizontalAlignment = HorizontalAlignment.Right;
+        }
+
+        ApplyWorkspaceDrawerColumns(mirrored);
+        SyncCompactResizeGripVisual(mirrored);
+        SyncRailDirectionalAffordances(mirrored);
+        UpdateLayoutDirectionChrome(mirrored);
+        SyncToastHostMargin(mirrored);
+    }
+
+    void SyncCompactResizeGripVisual(bool mirrored)
+    {
+        var grip = Get<Border>("CompactResizeGrip");
+        if (grip == null) return;
+        grip.Visibility = IsCompactMode ? Visibility.Visible : Visibility.Collapsed;
+        grip.HorizontalAlignment = mirrored ? HorizontalAlignment.Right : HorizontalAlignment.Left;
+        grip.ToolTip = mirrored
+            ? "向右拖拽自由加宽 AI 窄窗（双击恢复默认宽度）"
+            : "向左拖拽自由加宽 AI 窄窗（双击恢复默认宽度）";
+    }
+
+    void SyncRailDirectionalAffordances(bool mirrored)
+    {
+        PlacementMode tipPlace = mirrored ? PlacementMode.Right : PlacementMode.Left;
+        double tipOffset = mirrored ? 6.0 : -6.0;
+        HorizontalAlignment barAlign = mirrored ? HorizontalAlignment.Left : HorizontalAlignment.Right;
+        Thickness barMargin = mirrored ? new Thickness(2, 0, 0, 0) : new Thickness(0, 0, 2, 0);
+
+        if (homeNavItem != null)
+        {
+            if (homeNavItem.RootBorder != null)
+            {
+                ToolTipService.SetPlacement(homeNavItem.RootBorder, tipPlace);
+                ToolTipService.SetHorizontalOffset(homeNavItem.RootBorder, tipOffset);
+            }
+            if (homeNavItem.ActiveEdgeBar != null)
+            {
+                homeNavItem.ActiveEdgeBar.HorizontalAlignment = barAlign;
+                homeNavItem.ActiveEdgeBar.Margin = barMargin;
+            }
+        }
+
+        for (int i = 0; i < navItems.Count; i++)
+        {
+            var item = navItems[i];
+            if (item == null) continue;
+            if (item.RootBorder != null)
+            {
+                ToolTipService.SetPlacement(item.RootBorder, tipPlace);
+                ToolTipService.SetHorizontalOffset(item.RootBorder, tipOffset);
+            }
+            if (item.ActiveEdgeBar != null)
+            {
+                item.ActiveEdgeBar.HorizontalAlignment = barAlign;
+                item.ActiveEdgeBar.Margin = barMargin;
+            }
+        }
+
+        string[] footerBtnNames = new string[] { "NavMirrorLayoutBtn", "NavThemeBtn", "NavHelpBtn", "NavSettingsBtn" };
+        for (int i = 0; i < footerBtnNames.Length; i++)
+        {
+            var fb = Get<Button>(footerBtnNames[i]);
+            if (fb != null)
+            {
+                ToolTipService.SetPlacement(fb, tipPlace);
+                ToolTipService.SetHorizontalOffset(fb, tipOffset);
+            }
+        }
+
+        var helpBar = Get<Border>("NavHelpActiveBar");
+        if (helpBar != null)
+        {
+            helpBar.HorizontalAlignment = barAlign;
+            helpBar.Margin = barMargin;
+        }
+    }
+
+    void UpdateLayoutDirectionChrome(bool mirrored)
+    {
+        string collapseIcon = mirrored ? "IconGeoDrawerCollapseLeft" : "IconGeoDrawerCollapse";
+        string collapseTip = mirrored ? "收起右侧工具抽屉，返回纯 AI 窄窗" : "收起左侧工具抽屉，返回纯 AI 窄窗";
+        SetButtonIcon("DrawerCollapseBtn", collapseIcon, 15, collapseTip, "Ctrl+1", "IconDefaultBrush");
+
+        string mirrorIconKey = mirrored ? "IconGeoDockRight" : "IconGeoDockLeft";
+        string mirrorTitle = mirrored ? "切换右侧默认布局" : "切换左侧镜像布局";
+        string mirrorDesc = mirrored
+            ? "恢复导航栏与 AI 栏在右侧，工作区向左展开"
+            : "将导航栏与 AI 栏镜像至左侧，工作区向右展开";
+
+        SetSlotStrokeIcon("NavMirrorLayoutIconSlot", mirrorIconKey, 18, "IconDefaultBrush");
+        SetSlotStrokeIcon("OverlayMirrorLayoutIconSlot", mirrorIconKey, 16, "IconDefaultBrush");
+
+        var mirrorBtn = Get<Button>("NavMirrorLayoutBtn");
+        if (mirrorBtn != null)
+        {
+            mirrorBtn.ToolTip = UiFeedback.BuildShortcutTooltip(mirrorTitle, null, mirrorDesc);
+            AutomationProperties.SetName(mirrorBtn, mirrorTitle);
+        }
+        var navMirrorLbl = Get<TextBlock>("NavMirrorLayoutLabel");
+        if (navMirrorLbl != null) navMirrorLbl.Text = mirrored ? "右侧默认" : "左侧镜像";
+
+        var overlayMirrorLbl = Get<TextBlock>("OverlayMirrorLayoutLabel");
+        if (overlayMirrorLbl != null) overlayMirrorLbl.Text = mirrorTitle;
+    }
+
+    void SyncToastHostMargin(bool mirrored)
+    {
+        if (win == null) return;
+        double railPad = isSidebarVisuallyExpanded ? 204.0 : 56.0;
+        double outerPad = IsCompactMode ? 12.0 : 16.0;
+        if (mirrored)
+            UiFeedback.SetToastHostMargin(win, new Thickness(railPad, 48, outerPad, 16));
+        else
+            UiFeedback.SetToastHostMargin(win, new Thickness(outerPad, 48, railPad, 16));
     }
 
     void OnShellModeChanged(ShellWindowMode mode)
@@ -896,6 +1250,11 @@ partial class Studio
 
     void ApplyWorkspaceDrawerColumns()
     {
+        ApplyWorkspaceDrawerColumns(IsMirroredLayout);
+    }
+
+    void ApplyWorkspaceDrawerColumns(bool mirrored)
+    {
         if (isDraggingAiSplitter) return;
 
         var drawerCol = Get<ColumnDefinition>("WorkspaceDrawerCol");
@@ -904,6 +1263,8 @@ partial class Studio
         var drawerFrame = Get<Border>("WorkspaceDrawerFrame");
         var splitter = Get<GridSplitter>("AiDockSplitter");
         var aiDockFrame = Get<Border>("AiDockFrame");
+
+        SyncCompactResizeGripVisual(mirrored);
 
         if (IsCompactMode)
         {
@@ -929,14 +1290,13 @@ partial class Studio
             if (aiDockFrame != null)
             {
                 aiDockFrame.Visibility = Visibility.Visible;
-                aiDockFrame.Margin = new Thickness(4, 0, 2, 4);
-                aiDockFrame.BorderThickness = new Thickness(1);
+                aiDockFrame.Margin = mirrored ? new Thickness(2, 0, 4, 4) : new Thickness(4, 0, 2, 4);
             }
             Show("AiCompactHost", true);
             return;
         }
 
-        // Workspace mode: sleek 4px outer / 6px draggable splitter gap rounded tool card on left, resizable AI card on right!
+        // Workspace mode: sleek 4px outer / 6px draggable splitter gap rounded tool card & resizable AI card (mirrored cleanly when Left-docked!)
         double w = GetEffectiveWindowWidth();
         if (!userToggledAiDockInWorkspace)
             aiDockVisibleInWorkspace = (w >= AiDockAutoHideBreakpoint);
@@ -966,12 +1326,12 @@ partial class Studio
                 aiCol.MaxWidth = maxAiW;
                 aiCol.Width = new GridLength(dockW, GridUnitType.Pixel);
             }
-            if (drawerFrame != null) drawerFrame.Margin = new Thickness(4, 0, 0, 4);
+            if (drawerFrame != null)
+                drawerFrame.Margin = mirrored ? new Thickness(0, 0, 4, 4) : new Thickness(4, 0, 0, 4);
             if (aiDockFrame != null)
             {
                 aiDockFrame.Visibility = Visibility.Visible;
-                aiDockFrame.Margin = new Thickness(0, 0, 2, 4);
-                aiDockFrame.BorderThickness = new Thickness(1);
+                aiDockFrame.Margin = mirrored ? new Thickness(2, 0, 0, 4) : new Thickness(0, 0, 2, 4);
             }
             Show("AiCompactHost", true);
         }
@@ -984,7 +1344,8 @@ partial class Studio
             }
             if (splitterCol != null) splitterCol.Width = new GridLength(0.0, GridUnitType.Pixel);
             if (splitter != null) splitter.Visibility = Visibility.Collapsed;
-            if (drawerFrame != null) drawerFrame.Margin = new Thickness(4, 0, 2, 4);
+            if (drawerFrame != null)
+                drawerFrame.Margin = mirrored ? new Thickness(2, 0, 4, 4) : new Thickness(4, 0, 2, 4);
             if (aiCol != null)
             {
                 aiCol.MinWidth = 0.0;
@@ -1055,6 +1416,19 @@ partial class Studio
                 bool effectiveDark = settings.ResolveEffectiveDarkTheme();
                 if (UiTheme.IsDark != effectiveDark)
                     UiTheme.ApplyTheme(effectiveDark);
+            }
+            else if (string.Equals(category, "layout", StringComparison.OrdinalIgnoreCase))
+            {
+                ShellDockSide desired = settings.GetShellDockSide();
+                if (shellLayout != null)
+                {
+                    if (shellLayout.DockSide != desired)
+                        shellLayout.SetDockSide(desired, true);
+                }
+                else
+                {
+                    ApplyMirroredLayoutVisuals(desired);
+                }
             }
             else if (string.Equals(category, "important", StringComparison.OrdinalIgnoreCase))
             {
@@ -1360,9 +1734,10 @@ partial class Studio
         if (filterWrap != null)
             filterWrap.Visibility = effectiveExpanded && pluginManager != null && pluginManager.Plugins.Count >= 8 ? Visibility.Visible : Visibility.Collapsed;
 
-        ApplyFooterButtonLayout("NavThemeBtn", "NavThemeLabel", effectiveExpanded);
-        ApplyFooterButtonLayout("NavHelpBtn", "NavHelpLabel", effectiveExpanded);
-        ApplyFooterButtonLayout("NavSettingsBtn", "NavSettingsLabel", effectiveExpanded);
+        ApplyFooterButtonLayout("NavMirrorLayoutBtn", "NavMirrorLayoutLabel", effectiveExpanded, 6);
+        ApplyFooterButtonLayout("NavThemeBtn", "NavThemeLabel", effectiveExpanded, 6);
+        ApplyFooterButtonLayout("NavHelpBtn", "NavHelpLabel", effectiveExpanded, 0);
+        ApplyFooterButtonLayout("NavSettingsBtn", "NavSettingsLabel", effectiveExpanded, 0);
 
         if (homeNavItem != null) ApplyNavItemLayout(homeNavItem, effectiveExpanded);
         for (int i = 0; i < navItems.Count; i++)
@@ -1378,10 +1753,11 @@ partial class Studio
                     hdr.Visibility = effectiveExpanded ? Visibility.Visible : Visibility.Collapsed;
             }
         }
+        SyncToastHostMargin(IsMirroredLayout);
         RefreshNavVisualStates();
     }
 
-    void ApplyFooterButtonLayout(string btnName, string labelName, bool expanded)
+    void ApplyFooterButtonLayout(string btnName, string labelName, bool expanded, double bottomMargin)
     {
         var btn = Get<Button>(btnName);
         var lbl = Get<TextBlock>(labelName);
@@ -1392,16 +1768,17 @@ partial class Studio
             btn.HorizontalAlignment = expanded ? HorizontalAlignment.Stretch : HorizontalAlignment.Center;
             btn.HorizontalContentAlignment = expanded ? HorizontalAlignment.Left : HorizontalAlignment.Center;
             btn.Padding = expanded ? new Thickness(10, 0, 10, 0) : new Thickness(0);
+            btn.Margin = expanded ? new Thickness(6, 0, 6, bottomMargin) : new Thickness(0, 0, 0, bottomMargin);
         }
     }
 
     void ApplyNavItemLayout(SidebarNavItem item, bool expanded)
     {
         if (item == null || item.RootBorder == null) return;
-        item.RootBorder.Width = expanded ? double.NaN : 36.0;
+        item.RootBorder.Width = double.NaN;
         item.RootBorder.Height = 36.0;
-        item.RootBorder.HorizontalAlignment = expanded ? HorizontalAlignment.Stretch : HorizontalAlignment.Center;
-        item.RootBorder.Padding = expanded ? new Thickness(10, 0, 8, 0) : new Thickness(0);
+        item.RootBorder.HorizontalAlignment = HorizontalAlignment.Stretch;
+        item.RootBorder.Padding = new Thickness(0);
 
         if (item.CirclePill != null)
         {
@@ -1410,6 +1787,8 @@ partial class Studio
             item.CirclePill.CornerRadius = new CornerRadius(expanded ? 18.0 : 17.0);
             item.CirclePill.HorizontalAlignment = expanded ? HorizontalAlignment.Stretch : HorizontalAlignment.Center;
             item.CirclePill.VerticalAlignment = VerticalAlignment.Center;
+            item.CirclePill.Margin = expanded ? new Thickness(6, 0, 6, 0) : new Thickness(0);
+            item.CirclePill.Padding = expanded ? new Thickness(10, 0, 8, 0) : new Thickness(0);
         }
 
         if (item.TextStack != null) item.TextStack.Visibility = expanded ? Visibility.Visible : Visibility.Collapsed;
@@ -1430,6 +1809,11 @@ partial class Studio
         var backdrop = Get<Border>("SidebarOverlayBackdrop");
         if (backdrop != null) backdrop.MouseLeftButtonDown += delegate { CloseSidebarOverlay(); };
         Click("SidebarOverlayCloseBtn", CloseSidebarOverlay);
+        Click("OverlayMirrorLayoutBtn", delegate
+        {
+            CloseSidebarOverlay();
+            ToggleMirroredLayout(true);
+        });
         Click("OverlayThemeBtn", delegate
         {
             CloseSidebarOverlay();
@@ -1476,7 +1860,7 @@ partial class Studio
             UiMotion.FadeIn(host, UiMotion.MenuDropdownMs);
         }
         var card = Get<Border>("SidebarOverlayCard");
-        if (card != null) UiMotion.SlideFadeIn(card, 10, 0, UiMotion.PanelCollapseMs);
+        if (card != null) UiMotion.SlideFadeIn(card, IsMirroredLayout ? -10 : 10, 0, UiMotion.PanelCollapseMs);
 
         if (box != null)
         {
@@ -1693,7 +2077,7 @@ partial class Studio
                     Text = PluginCategory.DisplayName(d.Category),
                     FontSize = 11.5,
                     FontWeight = FontWeights.Medium,
-                    Margin = new Thickness(10, i == 0 ? 2 : 10, 6, 4),
+                    Margin = new Thickness(16, i == 0 ? 2 : 10, 6, 4),
                     Tag = "cat_header",
                     Visibility = isSidebarVisuallyExpanded ? Visibility.Visible : Visibility.Collapsed
                 };
@@ -1721,22 +2105,38 @@ partial class Studio
         };
 
         string tipDesc = supportsNewTask ? "左键回到最近任务 · 中键新开独立任务" : "返回 AI 首页与对话";
+        bool mirrored = IsMirroredLayout;
         var rootBorder = new Border
         {
-            Width = 36,
             Height = 36,
             Margin = new Thickness(0, 0, 0, 8),
-            HorizontalAlignment = HorizontalAlignment.Center,
+            HorizontalAlignment = HorizontalAlignment.Stretch,
             Background = Brushes.Transparent,
             Cursor = Cursors.Hand,
             Focusable = true,
             FocusVisualStyle = null,
             ToolTip = UiFeedback.BuildShortcutTooltip(name, shortcut, tipDesc)
         };
-        ToolTipService.SetPlacement(rootBorder, PlacementMode.Left);
-        ToolTipService.SetHorizontalOffset(rootBorder, -6.0);
+        ToolTipService.SetPlacement(rootBorder, mirrored ? PlacementMode.Right : PlacementMode.Left);
+        ToolTipService.SetHorizontalOffset(rootBorder, mirrored ? 6.0 : -6.0);
         AutomationProperties.SetName(rootBorder, string.IsNullOrEmpty(shortcut) ? name : (name + " (" + shortcut + ")"));
         item.RootBorder = rootBorder;
+
+        var activeEdgeBar = new Border
+        {
+            Width = 2.5,
+            Height = 14,
+            CornerRadius = new CornerRadius(1.25),
+            HorizontalAlignment = mirrored ? HorizontalAlignment.Left : HorizontalAlignment.Right,
+            VerticalAlignment = VerticalAlignment.Center,
+            Margin = mirrored ? new Thickness(2, 0, 0, 0) : new Thickness(0, 0, 2, 0),
+            Opacity = 0.85,
+            Visibility = Visibility.Collapsed,
+            IsHitTestVisible = false,
+            SnapsToDevicePixels = true
+        };
+        activeEdgeBar.SetResourceReference(Border.BackgroundProperty, "IconPrimaryBrush");
+        item.ActiveEdgeBar = activeEdgeBar;
 
         // 34px circular selection pill (expands to 36px full-width pill when sidebar text labels are shown)
         var circlePill = new Border
@@ -1845,7 +2245,10 @@ partial class Studio
         grid.Children.Add(rightPanel);
 
         circlePill.Child = grid;
-        rootBorder.Child = circlePill;
+        var itemShell = new Grid { HorizontalAlignment = HorizontalAlignment.Stretch, VerticalAlignment = VerticalAlignment.Stretch };
+        itemShell.Children.Add(activeEdgeBar);
+        itemShell.Children.Add(circlePill);
+        rootBorder.Child = itemShell;
 
         Action activateNav = delegate
         {
@@ -1912,6 +2315,7 @@ partial class Studio
         // Update Help button highlight cleanly (only ONE rail icon highlighted at a time!)
         var helpBtn = Get<Button>("NavHelpBtn");
         var helpIcon = Get<Border>("NavHelpIconSlot");
+        var helpBar = Get<Border>("NavHelpActiveBar");
         bool helpActive = string.Equals(activeKey, "help", StringComparison.OrdinalIgnoreCase);
         if (helpBtn != null)
         {
@@ -1921,6 +2325,8 @@ partial class Studio
             else
                 helpBtn.ClearValue(Button.BackgroundProperty);
         }
+        if (helpBar != null)
+            helpBar.Visibility = helpActive ? Visibility.Visible : Visibility.Collapsed;
         if (helpIcon != null)
             helpIcon.Child = UiTheme.BuildStrokeIcon("IconGeoHelp", 18, helpActive ? "IconPrimaryBrush" : "IconDefaultBrush");
     }
@@ -1934,6 +2340,8 @@ partial class Studio
     {
         if (item == null || item.CirclePill == null) return;
         bool active = string.Equals(activeKey, item.Key, StringComparison.OrdinalIgnoreCase);
+        if (item.ActiveEdgeBar != null)
+            item.ActiveEdgeBar.Visibility = active ? Visibility.Visible : Visibility.Collapsed;
 
         if (active)
         {
@@ -2615,7 +3023,13 @@ partial class Studio
         settingsWin.AppearanceChanged += delegate
         {
             UiMotion.UserReducedMotion = settings.ReduceMotion;
-            UiTheme.ApplyTheme(settings.ResolveEffectiveDarkTheme());
+            bool effectiveDark = settings.ResolveEffectiveDarkTheme();
+            if (UiTheme.IsDark != effectiveDark)
+                UiTheme.ApplyTheme(effectiveDark);
+        };
+        settingsWin.LayoutDockSideChanged += delegate(ShellDockSide nextSide)
+        {
+            SetDockSide(nextSide, true);
         };
         settingsWin.OutputRootChanged += delegate(string newRoot)
         {
@@ -2949,19 +3363,34 @@ partial class Studio
             }
         }
 
-        AddPaletteCommand(q, "收起工具抽屉，返回纯 AI 窄窗", "收起左侧工具抽屉（保留所有已打开的任务标签）", "Ctrl+1", "IconGeoDrawerCollapse", delegate { SelectPage("home"); });
+        bool mirrored = IsMirroredLayout;
+        AddPaletteCommand(q, "收起工具抽屉，返回纯 AI 窄窗", mirrored ? "收起右侧工具抽屉（保留所有已打开的任务标签）" : "收起左侧工具抽屉（保留所有已打开的任务标签）", "Ctrl+1", mirrored ? "IconGeoDrawerCollapseLeft" : "IconGeoDrawerCollapse", delegate { SelectPage("home"); });
 
-        AddPaletteCommand(q, IsAiPanelWide() ? "收窄 AI 对话面板宽度" : "加宽 AI 对话面板宽度", IsCompactMode ? "在 380 与 580 宽度间一键切换（也可拖拽窗口左边缘自由调宽）" : "在 340 与 540 宽度间一键切换（也可拖动中间分隔条自由调宽）", "AI", "IconGeoAi", delegate { ToggleAiPanelWide(); });
+        AddPaletteCommand(q, IsAiPanelWide() ? "收窄 AI 对话面板宽度" : "加宽 AI 对话面板宽度", IsCompactMode ? (mirrored ? "在 380 与 580 宽度间一键切换（也可拖拽窗口右边缘自由调宽）" : "在 380 与 580 宽度间一键切换（也可拖拽窗口左边缘自由调宽）") : "在 340 与 540 宽度间一键切换（也可拖动中间分隔条自由调宽）", "AI", "IconGeoAi", delegate { ToggleAiPanelWide(); });
 
         if (!IsCompactMode)
         {
-            AddPaletteCommand(q, aiDockVisibleInWorkspace ? "隐藏右侧 AI 对话栏" : "显示右侧 AI 对话栏", "在工具抽屉模式下显示或隐藏右侧 AI 栏", "AI", "IconGeoAi", delegate { ToggleAiDockInWorkspace(); });
+            AddPaletteCommand(
+                q,
+                aiDockVisibleInWorkspace ? (mirrored ? "隐藏左侧 AI 对话栏" : "隐藏右侧 AI 对话栏") : (mirrored ? "显示左侧 AI 对话栏" : "显示右侧 AI 对话栏"),
+                mirrored ? "在工具抽屉模式下显示或隐藏左侧 AI 栏" : "在工具抽屉模式下显示或隐藏右侧 AI 栏",
+                "AI",
+                "IconGeoAi",
+                delegate { ToggleAiDockInWorkspace(); });
         }
+
+        AddPaletteCommand(
+            q,
+            mirrored ? "切换右侧默认布局" : "切换左侧镜像布局",
+            mirrored ? "恢复导航栏与 AI 栏在右侧，工作区向左展开" : "将导航栏与 AI 栏镜像至左侧，工作区向右展开",
+            "布局",
+            mirrored ? "IconGeoDockRight" : "IconGeoDockLeft",
+            delegate { ToggleMirroredLayout(true); });
 
         AddPaletteCommand(q, "打开内置帮助中心", IsCompactMode ? "在窄窗内查看离线帮助" : "在工作区标签页中打开当前工具对应的离线帮助主题", "F1", "IconGeoHelp", delegate { OpenContextualHelp(); });
         AddPaletteCommand(q, "打开独立设置窗口", "配置主题、输出目录、AI 连接与插件默认值", "Ctrl+,", "IconGeoSettings", delegate { OpenSettings(null, null); });
         AddPaletteCommand(q, UiTheme.IsDark ? "切换为浅色主题" : "切换为深色主题", "即时切换浅色 / 深色主题", "外观", UiTheme.IsDark ? "IconGeoSun" : "IconGeoMoon", delegate { ToggleTheme(); });
-        AddPaletteCommand(q, "展开 / 收起右侧导航栏", IsCompactMode ? "在窄窗内暂显工具名称与搜索" : "切换右侧图标列与文字标签", "Ctrl+B", "IconGeoSidebar", delegate { ToggleSidebarManual(); });
+        AddPaletteCommand(q, mirrored ? "展开 / 收起左侧导航栏" : "展开 / 收起右侧导航栏", IsCompactMode ? "在窄窗内暂显工具名称与搜索" : (mirrored ? "切换左侧图标列与文字标签" : "切换右侧图标列与文字标签"), "Ctrl+B", mirrored ? "IconGeoPanelLeft" : "IconGeoSidebar", delegate { ToggleSidebarManual(); });
         AddPaletteCommand(q, "运行环境自检", "查看 PDFium、OCR 与插件加载报告", "诊断", "IconGeoCheck", delegate { OpenEnvCheckOverlay(); });
         AddPaletteCommand(q, "打开默认输出目录", root, "目录", "IconGeoFolder", delegate { Launch(root); });
         AddPaletteCommand(q, "打开 Plugins 扩展目录", GetExternalPluginDir(), "扩展", "IconGeoExt", delegate { OpenExternalPluginsFolder(); });
@@ -3259,7 +3688,7 @@ partial class Studio
     {
         SetButtonIcon("NewTabBtn", "IconGeoPlus", 14, "新建任务标签", "Ctrl+T", "IconDefaultBrush");
         SetButtonIcon("CmdPaletteBtn", "IconGeoSearch", 15, "搜索工具或命令", "Ctrl+K", "IconDefaultBrush");
-        SetButtonIcon("DrawerCollapseBtn", "IconGeoDrawerCollapse", 15, "收起左侧工具抽屉，返回纯 AI 窄窗", "Ctrl+1", "IconDefaultBrush");
+        UpdateLayoutDirectionChrome(IsMirroredLayout);
         SetButtonIcon("SidebarOverlayCloseBtn", "IconGeoClose", 12, "关闭导航浮层", "Esc", "IconDefaultBrush");
 
         string themeIconKey = UiTheme.IsDark ? "IconGeoSun" : "IconGeoMoon";
@@ -3336,6 +3765,8 @@ partial class Studio
     void UpdateResponsiveChrome()
     {
         // Never mutate mainHwnd layout before Stage 1 cloaks it during a freeze-frame bridge transition
+        if (isMirroredLayoutAnimating)
+            return;
         if (shellLayout != null && shellLayout.IsTransitioning && !shellLayout.IsApplyingBounds)
             return;
 
@@ -3408,14 +3839,8 @@ partial class Studio
             if (brand != null) brand.Visibility = Visibility.Visible;
         }
 
-        // 4. Keep Top-Center toast host cleanly below 42px TitleBar and clear of the 48px right icon rail
-        if (win != null)
-        {
-            if (IsCompactMode)
-                UiFeedback.SetToastHostMargin(win, new Thickness(12, 48, 56, 16));
-            else
-                UiFeedback.SetToastHostMargin(win, new Thickness(16, 48, 56, 16));
-        }
+        // 4. Keep Top-Center toast host cleanly below 42px TitleBar and clear of the active edge icon rail
+        SyncToastHostMargin(IsMirroredLayout);
     }
 
     void UpdateWindowTitle()
@@ -3774,7 +4199,9 @@ partial class Studio
             else if (act == "collapse" || act == "compact" || act == "home")
             {
                 SelectPage("home");
-                message = "已收起工具抽屉，返回右侧 AI 窄窗（所有已打开任务均保留）。";
+                message = IsMirroredLayout
+                    ? "已收起工具抽屉，返回左侧 AI 窄窗（所有已打开任务均保留）。"
+                    : "已收起工具抽屉，返回右侧 AI 窄窗（所有已打开任务均保留）。";
             }
             else if (act == "new" || act == "create")
             {
@@ -3892,7 +4319,10 @@ partial class Studio
             state["theme"] = UiTheme.IsDark ? "dark" : "light";
             state["themeName"] = UiTheme.IsDark ? "深色" : "浅色";
             state["windowMode"] = IsCompactMode ? "compact" : "workspace";
-            state["windowModeName"] = IsCompactMode ? "右侧 AI 窄窗" : "工具工作区展开";
+            state["dockSide"] = IsMirroredLayout ? "left" : "right";
+            state["windowModeName"] = IsCompactMode
+                ? (IsMirroredLayout ? "左侧 AI 窄窗" : "右侧 AI 窄窗")
+                : "工具工作区展开";
 
             double w = win != null && win.ActualWidth > 1 ? win.ActualWidth : (win != null ? win.Width : 360.0);
             double h = win != null && win.ActualHeight > 1 ? win.ActualHeight : (win != null ? win.Height : 720.0);

@@ -49,6 +49,9 @@ namespace Toolbox.Core
         public const string ThemeDark = "Dark";
         public const string ThemeSystem = "System";
 
+        public const string DockSideRight = "Right";
+        public const string DockSideLeft = "Left";
+
         public const string ConflictAutoSuffix = "AutoSuffix";
         public const string ConflictOverwrite = "Overwrite";
         public const string ConflictSkip = "Skip";
@@ -100,6 +103,7 @@ namespace Toolbox.Core
         private bool _decryptedWithLegacyEntropy;
         private string _themeMode;
         private bool _isDarkTheme;
+        private string _layoutDockSide;
 
         public event Action<SettingsStore, string> Changed;
 
@@ -149,6 +153,24 @@ namespace Toolbox.Core
                 if (!string.Equals(_themeMode, ThemeSystem, StringComparison.OrdinalIgnoreCase))
                     _themeMode = value ? ThemeDark : ThemeLight;
             }
+        }
+
+        public string LayoutDockSide
+        {
+            get { return string.IsNullOrEmpty(_layoutDockSide) ? DockSideRight : _layoutDockSide; }
+            set { _layoutDockSide = NormalizeLayoutDockSide(value); }
+        }
+
+        [ScriptIgnore]
+        public bool IsMirroredLayout
+        {
+            get { return string.Equals(LayoutDockSide, DockSideLeft, StringComparison.OrdinalIgnoreCase); }
+            set { LayoutDockSide = value ? DockSideLeft : DockSideRight; }
+        }
+
+        public ShellDockSide GetShellDockSide()
+        {
+            return IsMirroredLayout ? ShellDockSide.Left : ShellDockSide.Right;
         }
 
         public bool ReduceMotion { get; set; }
@@ -322,6 +344,7 @@ namespace Toolbox.Core
             AiAllowWorkspaceVision = true;
             _themeMode = ThemeDark;
             _isDarkTheme = true;
+            _layoutDockSide = DockSideRight;
             ReduceMotion = false;
             ConfirmOnCloseBusy = true;
             DefaultOutputRoot = "";
@@ -584,6 +607,17 @@ namespace Toolbox.Core
                 catch { }
             }
             RaiseChanged("appearance");
+        }
+
+        public void ApplyLayoutDockSide(string side, bool saveImmediately = true)
+        {
+            LayoutDockSide = NormalizeLayoutDockSide(side);
+            if (saveImmediately)
+            {
+                try { Save(); }
+                catch { }
+            }
+            RaiseChanged("layout");
         }
 
         public void ApplyWorkspaceVisionOption(bool allow, bool saveImmediately = true)
@@ -1516,6 +1550,7 @@ namespace Toolbox.Core
             copy.AiAllowWorkspaceVision = AiAllowWorkspaceVision;
             copy._themeMode = _themeMode;
             copy._isDarkTheme = _isDarkTheme;
+            copy._layoutDockSide = _layoutDockSide;
             copy.ReduceMotion = ReduceMotion;
             copy.ConfirmOnCloseBusy = ConfirmOnCloseBusy;
             copy.DefaultOutputRoot = DefaultOutputRoot;
@@ -1970,6 +2005,7 @@ namespace Toolbox.Core
                 _themeMode = _isDarkTheme ? ThemeDark : ThemeLight;
             else
                 _themeMode = NormalizeThemeMode(_themeMode);
+            _layoutDockSide = NormalizeLayoutDockSide(_layoutDockSide);
             CompactWidth = NormalizeCompactWidth(CompactWidth);
             CompactHeight = NormalizeCompactHeight(CompactHeight);
             LastWorkspaceWidth = NormalizeWorkspaceWidth(LastWorkspaceWidth);
@@ -2039,6 +2075,15 @@ namespace Toolbox.Core
             if (string.Equals(value, ThemeSystem, StringComparison.OrdinalIgnoreCase))
                 return ThemeSystem;
             return ThemeLight;
+        }
+
+        public static string NormalizeLayoutDockSide(string value)
+        {
+            if (string.Equals(value, DockSideLeft, StringComparison.OrdinalIgnoreCase)
+                || string.Equals(value, "mirrored", StringComparison.OrdinalIgnoreCase)
+                || string.Equals(value, "mirror", StringComparison.OrdinalIgnoreCase))
+                return DockSideLeft;
+            return DockSideRight;
         }
 
         private static string NormalizeConflictPolicy(string value)

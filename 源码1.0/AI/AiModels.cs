@@ -757,6 +757,8 @@ namespace Toolbox.AI
         public string Name { get; set; }
         public Dictionary<string, object> Arguments { get; set; }
         public string RawArgumentsJson { get; set; }
+        public bool ArgumentsParseFailed { get; set; }
+        public string ArgumentsParseError { get; set; }
 
         public AiToolCall()
         {
@@ -764,6 +766,8 @@ namespace Toolbox.AI
             Name = "";
             Arguments = new Dictionary<string, object>();
             RawArgumentsJson = "{}";
+            ArgumentsParseFailed = false;
+            ArgumentsParseError = "";
         }
     }
 
@@ -827,6 +831,11 @@ namespace Toolbox.AI
         public bool? ProofAutoAlign { get; set; }
         public bool? ProofUseOcr { get; set; }
 
+        // Smart online/offline boundary & reasoning metadata
+        public bool NeedsOnlineReasoning { get; set; }
+        public bool IsAdvisoryQuery { get; set; }
+        public string ReasoningNote { get; set; }
+
         public AiRoutePlan()
         {
             ReplyText = "";
@@ -843,6 +852,9 @@ namespace Toolbox.AI
             ProofOldFile = "";
             ProofNewFile = "";
             ProofMode = "standard";
+            NeedsOnlineReasoning = false;
+            IsAdvisoryQuery = false;
+            ReasoningNote = "";
         }
     }
 
@@ -861,6 +873,8 @@ namespace Toolbox.AI
         public bool Cancelled { get; set; }
         public string PrivacyDisclosure { get; set; }
         public int ToolRoundsExecuted { get; set; }
+        public int SelfCorrectionRounds { get; set; }
+        public bool HitMaxRounds { get; set; }
         public List<AiToolCall> ToolCallsExecuted { get; set; }
 
         public OpenAiLoopResult()
@@ -870,6 +884,8 @@ namespace Toolbox.AI
             ThinkingDurationMs = 0;
             ErrorMessage = "";
             PrivacyDisclosure = "";
+            SelfCorrectionRounds = 0;
+            HitMaxRounds = false;
             ToolCallsExecuted = new List<AiToolCall>();
         }
     }
@@ -1000,6 +1016,13 @@ namespace Toolbox.AI
         }
     }
 
+    public enum AiTableAlignment
+    {
+        Left = 0,
+        Center = 1,
+        Right = 2
+    }
+
     public enum AiMarkdownBlockKind
     {
         Paragraph,
@@ -1019,18 +1042,27 @@ namespace Toolbox.AI
         Italic,
         BoldItalic,
         Strikethrough,
-        Code
+        Code,
+        BoldCode,
+        Link
     }
 
     public sealed class AiMarkdownInline
     {
         public AiMarkdownInlineKind Kind { get; set; }
         public string Text { get; set; }
+        public string Url { get; set; }
 
         public AiMarkdownInline(AiMarkdownInlineKind kind, string text)
+            : this(kind, text, "")
+        {
+        }
+
+        public AiMarkdownInline(AiMarkdownInlineKind kind, string text, string url)
         {
             Kind = kind;
             Text = text ?? "";
+            Url = url ?? "";
         }
     }
 
@@ -1042,7 +1074,10 @@ namespace Toolbox.AI
         public string Language { get; set; }
         public List<string> Items { get; set; }
         public List<string> OrderedNumbers { get; set; }
+        public List<int> ItemIndentLevels { get; set; }
         public List<string[]> TableRows { get; set; }
+        public bool TableHasHeader { get; set; }
+        public List<AiTableAlignment> TableAlignments { get; set; }
 
         public AiMarkdownBlock()
         {
@@ -1051,7 +1086,10 @@ namespace Toolbox.AI
             Language = "";
             Items = new List<string>();
             OrderedNumbers = new List<string>();
+            ItemIndentLevels = new List<int>();
             TableRows = new List<string[]>();
+            TableHasHeader = true;
+            TableAlignments = new List<AiTableAlignment>();
         }
     }
 
@@ -1070,23 +1108,31 @@ namespace Toolbox.AI
             RegexOptions.IgnoreCase | RegexOptions.Compiled);
 
         private static readonly Regex HeadingRegex = new Regex(
-            @"^\s{0,3}(#{1,6})\s+(.+?)\s*#*\s*$",
+            @"^\s{0,3}(#{1,6})(?:\s+|(?=[\u4E00-\u9FFF\u3000-\u303F\uFF00-\uFFEF]))(.+?)\s*#*\s*$",
             RegexOptions.Compiled);
 
         private static readonly Regex BulletRegex = new Regex(
-            @"^\s*([-*+•·])\s+(.+)$",
+            @"^([ \t]*)([-*+•·])\s+(.+)$",
             RegexOptions.Compiled);
 
         private static readonly Regex OrderedRegex = new Regex(
-            @"^\s*(\d{1,3})[\.\)、]\s+(.+)$",
+            @"^([ \t]*)(\d{1,3})[\.\)、]\s+(.+)$",
             RegexOptions.Compiled);
 
         private static readonly Regex HrRegex = new Regex(
             @"^\s*(?:[-*_]\s*){3,}$",
             RegexOptions.Compiled);
 
-        private static readonly Regex TableSepRegex = new Regex(
-            @"^\s*\|?\s*:?-{2,}:?\s*(?:\|\s*:?-{2,}:?\s*)+\|?\s*$",
+        private static readonly Regex HtmlBrRegex = new Regex(
+            @"<br\s*/?>",
+            RegexOptions.IgnoreCase | RegexOptions.Compiled);
+
+        private static readonly Regex TableSepCellRegex = new Regex(
+            @"^\s*:?[-—–]{1,}:?\s*$",
+            RegexOptions.Compiled);
+
+        private static readonly Regex StreamingPartialSepRegex = new Regex(
+            @"^\s*[\|｜][\s:\-—–\|｜]*$",
             RegexOptions.Compiled);
 
         public static void ExtractThinking(string rawContent, string reasoningField, out string cleanAnswer, out string thinking)
@@ -1131,6 +1177,11 @@ namespace Toolbox.AI
 
         public static List<AiMarkdownBlock> ParseBlocks(string markdown)
         {
+            return ParseBlocks(markdown, false);
+        }
+
+        public static List<AiMarkdownBlock> ParseBlocks(string markdown, bool isStreaming)
+        {
             List<AiMarkdownBlock> blocks = new List<AiMarkdownBlock>();
             if (string.IsNullOrEmpty(markdown))
                 return blocks;
@@ -1173,40 +1224,39 @@ namespace Toolbox.AI
                     continue;
                 }
 
-                // 2. Horizontal rule --- / *** / ___
-                if (HrRegex.IsMatch(line))
+                // 2. Horizontal rule --- / *** / ___ (skip if this line is actually a pipe table separator)
+                if (HrRegex.IsMatch(line) && !HasUnescapedTablePipe(line))
                 {
                     blocks.Add(new AiMarkdownBlock { Kind = AiMarkdownBlockKind.HorizontalRule });
                     i++;
                     continue;
                 }
 
-                // 3. Heading # / ## / ###
+                // 3. Heading # / ## / ### / ####
                 Match hm = HeadingRegex.Match(line);
                 if (hm.Success)
                 {
                     blocks.Add(new AiMarkdownBlock
                     {
                         Kind = AiMarkdownBlockKind.Heading,
-                        HeadingLevel = Math.Min(3, hm.Groups[1].Value.Length),
-                        Text = hm.Groups[2].Value.Trim()
+                        HeadingLevel = Math.Min(4, hm.Groups[1].Value.Length),
+                        Text = NormalizeHtmlFragments(hm.Groups[2].Value.Trim())
                     });
                     i++;
                     continue;
                 }
 
-                // 4. Table (header | ... + separator | --- | --- |)
-                if (line.IndexOf('|') >= 0 && i + 1 < lines.Length && TableSepRegex.IsMatch(lines[i + 1]))
+                // 4. Table (header | ... + separator | --- | --- |, plus streaming partial table header)
+                int sepLineIdx;
+                List<AiTableAlignment> sepAligns;
+                bool isStreamingHeaderOnly;
+                if (TryDetectTableStart(lines, i, isStreaming, out sepLineIdx, out sepAligns, out isStreamingHeaderOnly))
                 {
-                    AiMarkdownBlock tb = new AiMarkdownBlock { Kind = AiMarkdownBlockKind.Table };
-                    tb.TableRows.Add(SplitTableRow(line));
-                    i += 2; // skip separator
-                    while (i < lines.Length && !string.IsNullOrWhiteSpace(lines[i]) && lines[i].IndexOf('|') >= 0)
+                    AiMarkdownBlock tb = ParseTableBlock(lines, ref i, sepLineIdx, sepAligns, isStreamingHeaderOnly, isStreaming);
+                    if (tb != null && tb.TableRows.Count > 0)
                     {
-                        tb.TableRows.Add(SplitTableRow(lines[i]));
-                        i++;
+                        blocks.Add(tb);
                     }
-                    blocks.Add(tb);
                     continue;
                 }
 
@@ -1218,7 +1268,7 @@ namespace Toolbox.AI
                     {
                         string qLine = lines[i].Trim().Substring(1).TrimStart();
                         if (qSb.Length > 0) qSb.Append('\n');
-                        qSb.Append(qLine);
+                        qSb.Append(NormalizeHtmlFragments(qLine));
                         i++;
                     }
                     blocks.Add(new AiMarkdownBlock
@@ -1229,22 +1279,24 @@ namespace Toolbox.AI
                     continue;
                 }
 
-                // 6. Bullet list
+                // 6. Bullet list (supports nested indentation via ItemIndentLevels)
                 Match bm = BulletRegex.Match(line);
                 if (bm.Success)
                 {
                     AiMarkdownBlock bl = new AiMarkdownBlock { Kind = AiMarkdownBlockKind.BulletList };
                     while (i < lines.Length)
                     {
-                        Match m = BulletRegex.Match(lines[i]);
+                        string cur = lines[i];
+                        Match m = BulletRegex.Match(cur);
                         if (m.Success)
                         {
-                            bl.Items.Add(m.Groups[2].Value.Trim());
+                            bl.Items.Add(NormalizeHtmlFragments(m.Groups[3].Value.Trim()));
+                            bl.ItemIndentLevels.Add(ComputeIndentLevel(m.Groups[1].Value));
                             i++;
                         }
-                        else if (lines[i].StartsWith("  ") && !string.IsNullOrWhiteSpace(lines[i]) && bl.Items.Count > 0 && !OrderedRegex.IsMatch(lines[i]))
+                        else if (IsListContinuationLine(lines, i, isStreaming) && bl.Items.Count > 0)
                         {
-                            bl.Items[bl.Items.Count - 1] = bl.Items[bl.Items.Count - 1] + " " + lines[i].Trim();
+                            bl.Items[bl.Items.Count - 1] = bl.Items[bl.Items.Count - 1] + " " + NormalizeHtmlFragments(cur.Trim());
                             i++;
                         }
                         else
@@ -1256,23 +1308,25 @@ namespace Toolbox.AI
                     continue;
                 }
 
-                // 7. Ordered list
+                // 7. Ordered list (supports nested indentation via ItemIndentLevels)
                 Match om = OrderedRegex.Match(line);
                 if (om.Success)
                 {
                     AiMarkdownBlock ol = new AiMarkdownBlock { Kind = AiMarkdownBlockKind.OrderedList };
                     while (i < lines.Length)
                     {
-                        Match m = OrderedRegex.Match(lines[i]);
+                        string cur = lines[i];
+                        Match m = OrderedRegex.Match(cur);
                         if (m.Success)
                         {
-                            ol.OrderedNumbers.Add(m.Groups[1].Value + ".");
-                            ol.Items.Add(m.Groups[2].Value.Trim());
+                            ol.OrderedNumbers.Add(m.Groups[2].Value + ".");
+                            ol.Items.Add(NormalizeHtmlFragments(m.Groups[3].Value.Trim()));
+                            ol.ItemIndentLevels.Add(ComputeIndentLevel(m.Groups[1].Value));
                             i++;
                         }
-                        else if (lines[i].StartsWith("  ") && !string.IsNullOrWhiteSpace(lines[i]) && ol.Items.Count > 0 && !BulletRegex.IsMatch(lines[i]))
+                        else if (IsListContinuationLine(lines, i, isStreaming) && ol.Items.Count > 0)
                         {
-                            ol.Items[ol.Items.Count - 1] = ol.Items[ol.Items.Count - 1] + " " + lines[i].Trim();
+                            ol.Items[ol.Items.Count - 1] = ol.Items[ol.Items.Count - 1] + " " + NormalizeHtmlFragments(cur.Trim());
                             i++;
                         }
                         else
@@ -1290,19 +1344,22 @@ namespace Toolbox.AI
                 {
                     string cur = lines[i];
                     string curTrim = cur.Trim();
+                    int tmpSep;
+                    List<AiTableAlignment> tmpAlign;
+                    bool tmpStreamHdr;
                     if (curTrim.Length == 0
                         || curTrim.StartsWith("```")
                         || curTrim.StartsWith(">")
-                        || HrRegex.IsMatch(cur)
+                        || (HrRegex.IsMatch(cur) && !HasUnescapedTablePipe(cur))
                         || HeadingRegex.IsMatch(cur)
                         || BulletRegex.IsMatch(cur)
                         || OrderedRegex.IsMatch(cur)
-                        || (cur.IndexOf('|') >= 0 && i + 1 < lines.Length && TableSepRegex.IsMatch(lines[i + 1])))
+                        || TryDetectTableStart(lines, i, isStreaming, out tmpSep, out tmpAlign, out tmpStreamHdr))
                     {
                         break;
                     }
                     if (pSb.Length > 0) pSb.Append('\n');
-                    pSb.Append(cur);
+                    pSb.Append(NormalizeHtmlFragments(cur));
                     i++;
                 }
 
@@ -1320,7 +1377,7 @@ namespace Toolbox.AI
                     blocks.Add(new AiMarkdownBlock
                     {
                         Kind = AiMarkdownBlockKind.Paragraph,
-                        Text = line
+                        Text = NormalizeHtmlFragments(line)
                     });
                     i++;
                 }
@@ -1331,11 +1388,17 @@ namespace Toolbox.AI
 
         public static List<AiMarkdownInline> ParseInlines(string text)
         {
+            return ParseInlines(text, false);
+        }
+
+        public static List<AiMarkdownInline> ParseInlines(string text, bool isStreaming)
+        {
             List<AiMarkdownInline> result = new List<AiMarkdownInline>();
             if (string.IsNullOrEmpty(text))
                 return result;
 
-            int len = text.Length;
+            string input = NormalizeHtmlFragments(text);
+            int len = input.Length;
             int pos = 0;
             StringBuilder plain = new StringBuilder();
 
@@ -1350,13 +1413,14 @@ namespace Toolbox.AI
 
             while (pos < len)
             {
-                char ch = text[pos];
+                char ch = input[pos];
 
-                // Escape \* \` \_ \~
+                // Escape \* \` \_ \~ \# \| \\ \[ \]
                 if (ch == '\\' && pos + 1 < len)
                 {
-                    char next = text[pos + 1];
-                    if (next == '*' || next == '`' || next == '_' || next == '~' || next == '#' || next == '\\')
+                    char next = input[pos + 1];
+                    if (next == '*' || next == '`' || next == '_' || next == '~' || next == '#'
+                        || next == '\\' || next == '|' || next == '[' || next == ']')
                     {
                         plain.Append(next);
                         pos += 2;
@@ -1367,82 +1431,139 @@ namespace Toolbox.AI
                 // Inline code `...`
                 if (ch == '`')
                 {
-                    int end = text.IndexOf('`', pos + 1);
+                    int end = input.IndexOf('`', pos + 1);
                     if (end > pos + 1)
                     {
                         flushPlain();
-                        result.Add(new AiMarkdownInline(AiMarkdownInlineKind.Code, text.Substring(pos + 1, end - pos - 1)));
+                        result.Add(new AiMarkdownInline(AiMarkdownInlineKind.Code, input.Substring(pos + 1, end - pos - 1)));
                         pos = end + 1;
+                        continue;
+                    }
+                    if (isStreaming && pos + 1 < len && input.IndexOf('\n', pos + 1) < 0)
+                    {
+                        flushPlain();
+                        result.Add(new AiMarkdownInline(AiMarkdownInlineKind.Code, input.Substring(pos + 1)));
+                        pos = len;
+                        continue;
+                    }
+                    if (isStreaming && pos + 1 == len)
+                    {
+                        pos = len;
                         continue;
                     }
                 }
 
                 // Bold + Italic ***...***
-                if (pos + 2 < len && text[pos] == '*' && text[pos + 1] == '*' && text[pos + 2] == '*')
+                if (pos + 2 < len && input[pos] == '*' && input[pos + 1] == '*' && input[pos + 2] == '*')
                 {
-                    int end = text.IndexOf("***", pos + 3, StringComparison.Ordinal);
+                    int end = input.IndexOf("***", pos + 3, StringComparison.Ordinal);
                     if (end > pos + 3)
                     {
                         flushPlain();
-                        result.Add(new AiMarkdownInline(AiMarkdownInlineKind.BoldItalic, text.Substring(pos + 3, end - pos - 3)));
+                        result.Add(new AiMarkdownInline(AiMarkdownInlineKind.BoldItalic, input.Substring(pos + 3, end - pos - 3)));
                         pos = end + 3;
+                        continue;
+                    }
+                    if (isStreaming && input.IndexOf('\n', pos + 3) < 0)
+                    {
+                        string tail = input.Substring(pos + 3).TrimEnd('*');
+                        if (tail.Length > 0)
+                        {
+                            flushPlain();
+                            result.Add(new AiMarkdownInline(AiMarkdownInlineKind.BoldItalic, tail));
+                        }
+                        pos = len;
                         continue;
                     }
                 }
 
-                // Bold **...** or __...__
-                if (pos + 1 < len && ((text[pos] == '*' && text[pos + 1] == '*') || (text[pos] == '_' && text[pos + 1] == '_')))
+                // Bold **...** or __...__ (word-boundary & dunder-identifier guard on __ so __init__/snake_case is untouched)
+                bool isStarBold = pos + 1 < len && input[pos] == '*' && input[pos + 1] == '*';
+                bool isUnderBold = pos + 1 < len && input[pos] == '_' && input[pos + 1] == '_'
+                    && !IsAsciiIdentifierCharAt(input, pos - 1);
+                if (isStarBold || isUnderBold)
                 {
-                    string marker = text.Substring(pos, 2);
-                    int end = text.IndexOf(marker, pos + 2, StringComparison.Ordinal);
+                    string marker = isStarBold ? "**" : "__";
+                    int end = FindClosingDoubleMarker(input, pos + 2, marker, isUnderBold);
                     if (end > pos + 2)
                     {
-                        flushPlain();
-                        result.Add(new AiMarkdownInline(AiMarkdownInlineKind.Bold, text.Substring(pos + 2, end - pos - 2)));
-                        pos = end + 2;
+                        string inner = input.Substring(pos + 2, end - pos - 2);
+                        if (!(isUnderBold && IsLowerAsciiIdentifierToken(inner)))
+                        {
+                            flushPlain();
+                            EmitBoldSegment(inner, result);
+                            pos = end + 2;
+                            continue;
+                        }
+                    }
+                    if (isStreaming && isStarBold && input.IndexOf('\n', pos + 2) < 0)
+                    {
+                        string tail = input.Substring(pos + 2).TrimEnd('*');
+                        if (tail.Length > 0)
+                        {
+                            flushPlain();
+                            EmitBoldSegment(tail, result);
+                        }
+                        pos = len;
                         continue;
                     }
                 }
 
                 // Strikethrough ~~...~~
-                if (pos + 1 < len && text[pos] == '~' && text[pos + 1] == '~')
+                if (pos + 1 < len && input[pos] == '~' && input[pos + 1] == '~')
                 {
-                    int end = text.IndexOf("~~", pos + 2, StringComparison.Ordinal);
+                    int end = input.IndexOf("~~", pos + 2, StringComparison.Ordinal);
                     if (end > pos + 2)
                     {
                         flushPlain();
-                        result.Add(new AiMarkdownInline(AiMarkdownInlineKind.Strikethrough, text.Substring(pos + 2, end - pos - 2)));
+                        result.Add(new AiMarkdownInline(AiMarkdownInlineKind.Strikethrough, input.Substring(pos + 2, end - pos - 2)));
                         pos = end + 2;
+                        continue;
+                    }
+                    if (isStreaming && input.IndexOf('\n', pos + 2) < 0)
+                    {
+                        string tail = input.Substring(pos + 2).TrimEnd('~');
+                        if (tail.Length > 0)
+                        {
+                            flushPlain();
+                            result.Add(new AiMarkdownInline(AiMarkdownInlineKind.Strikethrough, tail));
+                        }
+                        pos = len;
                         continue;
                     }
                 }
 
-                // Markdown link [label](url) -> render clean label text (no ugly raw brackets)
+                // Markdown link [label](url) -> AiMarkdownInlineKind.Link with cleaned label + Url
                 if (ch == '[')
                 {
-                    int closeBracket = text.IndexOf("](", pos + 1, StringComparison.Ordinal);
-                    if (closeBracket > pos + 1)
+                    int closeBracket = FindLinkClosingBracket(input, pos + 1);
+                    if (closeBracket > pos + 1 && closeBracket + 1 < len && input[closeBracket + 1] == '(')
                     {
-                        int closeParen = text.IndexOf(')', closeBracket + 2);
+                        int closeParen = FindLinkClosingParen(input, closeBracket + 2);
                         if (closeParen > closeBracket + 2)
                         {
-                            string linkLabel = text.Substring(pos + 1, closeBracket - pos - 1);
-                            flushPlain();
-                            result.Add(new AiMarkdownInline(AiMarkdownInlineKind.Bold, linkLabel));
-                            pos = closeParen + 1;
-                            continue;
+                            string linkLabel = input.Substring(pos + 1, closeBracket - pos - 1).Trim();
+                            string linkUrl = input.Substring(closeBracket + 2, closeParen - closeBracket - 2).Trim();
+                            if (linkLabel.Length > 0)
+                            {
+                                flushPlain();
+                                result.Add(new AiMarkdownInline(AiMarkdownInlineKind.Link, StripSimpleInlineMarkers(linkLabel), linkUrl));
+                                pos = closeParen + 1;
+                                continue;
+                            }
                         }
                     }
                 }
 
-                // Italic *...* (single asterisk, not preceded/followed by spaces trivially)
-                if (ch == '*' && pos + 1 < len && text[pos + 1] != ' ' && text[pos + 1] != '*')
+                // Italic *...* (single asterisk; guard against math/dimensions like 135*80*40 or a*b*c)
+                if (ch == '*' && pos + 1 < len && input[pos + 1] != ' ' && input[pos + 1] != '*'
+                    && !IsAsciiIdentifierCharAt(input, pos - 1))
                 {
-                    int end = FindClosingSingleStar(text, pos + 1);
-                    if (end > pos + 1)
+                    int end = FindClosingSingleStar(input, pos + 1);
+                    if (end > pos + 1 && !IsAsciiIdentifierCharAt(input, end + 1))
                     {
                         flushPlain();
-                        result.Add(new AiMarkdownInline(AiMarkdownInlineKind.Italic, text.Substring(pos + 1, end - pos - 1)));
+                        result.Add(new AiMarkdownInline(AiMarkdownInlineKind.Italic, input.Substring(pos + 1, end - pos - 1)));
                         pos = end + 1;
                         continue;
                     }
@@ -1456,12 +1577,154 @@ namespace Toolbox.AI
             return result;
         }
 
+        private static void EmitBoldSegment(string inner, List<AiMarkdownInline> result)
+        {
+            if (string.IsNullOrEmpty(inner))
+                return;
+            if (inner.IndexOf('`') < 0)
+            {
+                result.Add(new AiMarkdownInline(AiMarkdownInlineKind.Bold, inner));
+                return;
+            }
+
+            int pos = 0;
+            int len = inner.Length;
+            StringBuilder boldPlain = new StringBuilder();
+            while (pos < len)
+            {
+                if (inner[pos] == '`')
+                {
+                    int end = inner.IndexOf('`', pos + 1);
+                    if (end > pos + 1)
+                    {
+                        if (boldPlain.Length > 0)
+                        {
+                            result.Add(new AiMarkdownInline(AiMarkdownInlineKind.Bold, boldPlain.ToString()));
+                            boldPlain.Length = 0;
+                        }
+                        result.Add(new AiMarkdownInline(AiMarkdownInlineKind.BoldCode, inner.Substring(pos + 1, end - pos - 1)));
+                        pos = end + 1;
+                        continue;
+                    }
+                }
+                boldPlain.Append(inner[pos]);
+                pos++;
+            }
+            if (boldPlain.Length > 0)
+            {
+                result.Add(new AiMarkdownInline(AiMarkdownInlineKind.Bold, boldPlain.ToString()));
+            }
+        }
+
+        private static bool IsLowerAsciiIdentifierToken(string text)
+        {
+            if (string.IsNullOrEmpty(text))
+                return false;
+            bool hasLetter = false;
+            for (int i = 0; i < text.Length; i++)
+            {
+                char c = text[i];
+                if (c >= 'a' && c <= 'z')
+                {
+                    hasLetter = true;
+                    continue;
+                }
+                if ((c >= '0' && c <= '9') || c == '_')
+                    continue;
+                return false;
+            }
+            return hasLetter;
+        }
+
+        private static bool IsAsciiIdentifierCharAt(string text, int idx)
+        {
+            if (idx < 0 || idx >= text.Length)
+                return false;
+            char c = text[idx];
+            return (c >= '0' && c <= '9')
+                || (c >= 'a' && c <= 'z')
+                || (c >= 'A' && c <= 'Z')
+                || c == '_';
+        }
+
+        private static int FindClosingDoubleMarker(string text, int start, string marker, bool requireWordBoundaryAfter)
+        {
+            int idx = start;
+            while (idx < text.Length)
+            {
+                int found = text.IndexOf(marker, idx, StringComparison.Ordinal);
+                if (found < 0)
+                    return -1;
+                if (found > start && text[found - 1] == '\\')
+                {
+                    idx = found + 2;
+                    continue;
+                }
+                if (requireWordBoundaryAfter && IsAsciiIdentifierCharAt(text, found + 2))
+                {
+                    idx = found + 2;
+                    continue;
+                }
+                return found;
+            }
+            return -1;
+        }
+
+        private static int FindLinkClosingBracket(string text, int start)
+        {
+            bool inCode = false;
+            for (int i = start; i < text.Length; i++)
+            {
+                char c = text[i];
+                if (c == '\n') return -1;
+                if (c == '\\' && i + 1 < text.Length) { i++; continue; }
+                if (c == '`') { inCode = !inCode; continue; }
+                if (!inCode && c == ']') return i;
+            }
+            return -1;
+        }
+
+        private static int FindLinkClosingParen(string text, int start)
+        {
+            int depth = 0;
+            for (int i = start; i < text.Length; i++)
+            {
+                char c = text[i];
+                if (c == '\n') return -1;
+                if (c == '\\' && i + 1 < text.Length) { i++; continue; }
+                if (c == '(') { depth++; continue; }
+                if (c == ')')
+                {
+                    if (depth == 0) return i;
+                    depth--;
+                }
+            }
+            return -1;
+        }
+
+        private static string StripSimpleInlineMarkers(string text)
+        {
+            if (string.IsNullOrEmpty(text))
+                return "";
+            string s = text.Trim();
+            if (s.Length >= 4 && s.StartsWith("**") && s.EndsWith("**"))
+                s = s.Substring(2, s.Length - 4).Trim();
+            if (s.Length >= 2 && s.StartsWith("`") && s.EndsWith("`"))
+                s = s.Substring(1, s.Length - 2).Trim();
+            return s;
+        }
+
         private static int FindClosingSingleStar(string text, int start)
         {
             for (int i = start; i < text.Length; i++)
             {
                 if (text[i] == '\n')
                     return -1;
+                if (text[i] == '\\' && i + 1 < text.Length)
+                {
+                    i++;
+                    continue;
+                }
                 if (text[i] == '*')
                 {
                     if (i + 1 < text.Length && text[i + 1] == '*')
@@ -1476,15 +1739,358 @@ namespace Toolbox.AI
             return -1;
         }
 
+        private static int ComputeIndentLevel(string leadingWhitespace)
+        {
+            if (string.IsNullOrEmpty(leadingWhitespace))
+                return 0;
+            int spaces = 0;
+            for (int i = 0; i < leadingWhitespace.Length; i++)
+                spaces += (leadingWhitespace[i] == '\t') ? 4 : 1;
+            if (spaces < 2)
+                return 0;
+            int level = spaces / 2;
+            return level > 3 ? 3 : level;
+        }
+
+        private static bool IsListContinuationLine(string[] lines, int idx, bool isStreaming)
+        {
+            if (idx < 0 || idx >= lines.Length)
+                return false;
+            string cur = lines[idx];
+            if (string.IsNullOrWhiteSpace(cur))
+                return false;
+            if (!(cur.StartsWith("  ") || cur.StartsWith("\t")))
+                return false;
+            string trim = cur.Trim();
+            if (trim.StartsWith("```") || trim.StartsWith(">"))
+                return false;
+            if (BulletRegex.IsMatch(cur) || OrderedRegex.IsMatch(cur) || HeadingRegex.IsMatch(cur))
+                return false;
+            if (HrRegex.IsMatch(cur) && !HasUnescapedTablePipe(cur))
+                return false;
+            int tmpSep;
+            List<AiTableAlignment> tmpAlign;
+            bool tmpStreamHdr;
+            if (TryDetectTableStart(lines, idx, isStreaming, out tmpSep, out tmpAlign, out tmpStreamHdr))
+                return false;
+            return true;
+        }
+
+        private static string NormalizeHtmlFragments(string text)
+        {
+            if (string.IsNullOrEmpty(text))
+                return "";
+            string s = text;
+            if (s.IndexOf('<') >= 0)
+            {
+                s = HtmlBrRegex.Replace(s, "\n");
+            }
+            if (s.IndexOf('&') >= 0)
+            {
+                s = s.Replace("&nbsp;", " ")
+                    .Replace("&lt;", "<")
+                    .Replace("&gt;", ">")
+                    .Replace("&amp;", "&");
+            }
+            return s;
+        }
+
+        private static bool IsTableRowCandidate(string line, int expectedCols)
+        {
+            if (string.IsNullOrWhiteSpace(line) || !HasUnescapedTablePipe(line))
+                return false;
+            string trim = line.Trim();
+            if (trim.StartsWith("|") || trim.StartsWith("｜") || trim.EndsWith("|") || trim.EndsWith("｜"))
+                return true;
+            string[] cells = SplitTableRowRaw(line);
+            return cells.Length >= expectedCols || cells.Length >= 2;
+        }
+
+        private static bool HasUnescapedTablePipe(string line)
+        {
+            if (string.IsNullOrEmpty(line))
+                return false;
+            bool inCode = false;
+            for (int i = 0; i < line.Length; i++)
+            {
+                char c = line[i];
+                if (c == '\\' && i + 1 < line.Length)
+                {
+                    i++;
+                    continue;
+                }
+                if (c == '`')
+                {
+                    inCode = !inCode;
+                    continue;
+                }
+                if (!inCode && (c == '|' || c == '｜'))
+                    return true;
+            }
+            return false;
+        }
+
+        private static bool TryParseTableSeparator(string line, out List<AiTableAlignment> alignments)
+        {
+            alignments = null;
+            if (string.IsNullOrWhiteSpace(line) || !HasUnescapedTablePipe(line))
+                return false;
+
+            string[] cells = SplitTableRowRaw(line);
+            if (cells == null || cells.Length == 0)
+                return false;
+
+            List<AiTableAlignment> parsed = new List<AiTableAlignment>(cells.Length);
+            bool sawDash = false;
+            for (int i = 0; i < cells.Length; i++)
+            {
+                string c = (cells[i] ?? "").Trim();
+                if (c.Length == 0 || !TableSepCellRegex.IsMatch(c))
+                    return false;
+                sawDash = true;
+                bool leftColon = c.StartsWith(":");
+                bool rightColon = c.EndsWith(":");
+                if (leftColon && rightColon)
+                    parsed.Add(AiTableAlignment.Center);
+                else if (rightColon)
+                    parsed.Add(AiTableAlignment.Right);
+                else
+                    parsed.Add(AiTableAlignment.Left);
+            }
+
+            if (!sawDash)
+                return false;
+            alignments = parsed;
+            return true;
+        }
+
+        private static bool TryDetectTableStart(
+            string[] lines,
+            int idx,
+            bool isStreaming,
+            out int sepLineIdx,
+            out List<AiTableAlignment> alignments,
+            out bool isStreamingHeaderOnly)
+        {
+            sepLineIdx = -1;
+            alignments = null;
+            isStreamingHeaderOnly = false;
+
+            if (idx < 0 || idx >= lines.Length)
+                return false;
+
+            string headerLine = lines[idx];
+            if (string.IsNullOrWhiteSpace(headerLine) || !HasUnescapedTablePipe(headerLine))
+                return false;
+
+            // Header line itself must not be a separator line
+            List<AiTableAlignment> selfSep;
+            if (TryParseTableSeparator(headerLine, out selfSep))
+                return false;
+
+            // Standard case: separator on next line (idx + 1)
+            if (idx + 1 < lines.Length && TryParseTableSeparator(lines[idx + 1], out alignments))
+            {
+                sepLineIdx = idx + 1;
+                return true;
+            }
+
+            // Tolerate a single accidental blank line between header and separator (e.g. LLM output glitch)
+            if (idx + 2 < lines.Length
+                && string.IsNullOrWhiteSpace(lines[idx + 1])
+                && TryParseTableSeparator(lines[idx + 2], out alignments))
+            {
+                sepLineIdx = idx + 2;
+                return true;
+            }
+
+            // Streaming partial table guard: header line + partial separator at the very tail of the message
+            if (isStreaming && idx + 1 == lines.Length - 1)
+            {
+                string nextTrim = (lines[idx + 1] ?? "").Trim();
+                string hdrTrim = headerLine.Trim();
+                bool looksLikePipeHeader = (hdrTrim.StartsWith("|") || hdrTrim.StartsWith("｜"));
+                if (looksLikePipeHeader && nextTrim.Length > 0 && StreamingPartialSepRegex.IsMatch(nextTrim))
+                {
+                    sepLineIdx = idx + 1;
+                    alignments = new List<AiTableAlignment>();
+                    isStreamingHeaderOnly = true;
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        private static AiMarkdownBlock ParseTableBlock(
+            string[] lines,
+            ref int i,
+            int sepLineIdx,
+            List<AiTableAlignment> sepAligns,
+            bool isStreamingHeaderOnly,
+            bool isStreaming)
+        {
+            AiMarkdownBlock tb = new AiMarkdownBlock();
+            tb.Kind = AiMarkdownBlockKind.Table;
+            tb.TableHasHeader = true;
+
+            string[] headerCells = SplitTableRow(lines[i]);
+            int colCount = headerCells.Length;
+            if (sepAligns != null && sepAligns.Count > colCount)
+                colCount = sepAligns.Count;
+            if (colCount <= 0)
+            {
+                i = sepLineIdx + 1;
+                return tb;
+            }
+
+            tb.TableRows.Add(NormalizeRowWidth(headerCells, colCount));
+            for (int c = 0; c < colCount; c++)
+            {
+                tb.TableAlignments.Add((sepAligns != null && c < sepAligns.Count) ? sepAligns[c] : AiTableAlignment.Left);
+            }
+
+            i = sepLineIdx + 1;
+            if (isStreamingHeaderOnly)
+                return tb;
+
+            while (i < lines.Length)
+            {
+                string cur = lines[i];
+                string curTrim = cur.Trim();
+                if (curTrim.Length == 0)
+                    break;
+                if (curTrim.StartsWith("```") || curTrim.StartsWith(">") || HeadingRegex.IsMatch(cur))
+                    break;
+                if (HrRegex.IsMatch(cur) && !HasUnescapedTablePipe(cur))
+                    break;
+                if (!IsTableRowCandidate(cur, colCount))
+                    break;
+
+                // Skip accidental duplicate separator rows inside body
+                List<AiTableAlignment> dupSep;
+                if (TryParseTableSeparator(cur, out dupSep))
+                {
+                    i++;
+                    continue;
+                }
+
+                // Skip half-typed trailing separator fragment during streaming
+                if (isStreaming && i == lines.Length - 1 && StreamingPartialSepRegex.IsMatch(curTrim))
+                {
+                    i++;
+                    break;
+                }
+
+                string[] rowCells = SplitTableRow(cur);
+                if (rowCells.Length == 0)
+                {
+                    i++;
+                    continue;
+                }
+
+                // If row has more columns than header, only widen when non-empty extra cells exist
+                int effectiveLen = rowCells.Length;
+                while (effectiveLen > colCount && string.IsNullOrWhiteSpace(rowCells[effectiveLen - 1]))
+                    effectiveLen--;
+
+                if (effectiveLen > colCount)
+                {
+                    colCount = effectiveLen;
+                    for (int r = 0; r < tb.TableRows.Count; r++)
+                        tb.TableRows[r] = NormalizeRowWidth(tb.TableRows[r], colCount);
+                    while (tb.TableAlignments.Count < colCount)
+                        tb.TableAlignments.Add(AiTableAlignment.Left);
+                }
+
+                tb.TableRows.Add(NormalizeRowWidth(rowCells, colCount));
+                i++;
+            }
+
+            return tb;
+        }
+
+        private static string[] NormalizeRowWidth(string[] row, int targetCols)
+        {
+            if (row != null && row.Length == targetCols)
+                return row;
+            string[] norm = new string[targetCols];
+            for (int c = 0; c < targetCols; c++)
+                norm[c] = (row != null && c < row.Length && row[c] != null) ? row[c] : "";
+            return norm;
+        }
+
         private static string[] SplitTableRow(string line)
         {
+            string[] raw = SplitTableRowRaw(line);
+            for (int i = 0; i < raw.Length; i++)
+            {
+                string cell = NormalizeHtmlFragments(raw[i] ?? "").Trim();
+                raw[i] = UnescapeTableCell(cell);
+            }
+            return raw;
+        }
+
+        private static string[] SplitTableRowRaw(string line)
+        {
             string s = (line ?? "").Trim();
-            if (s.StartsWith("|")) s = s.Substring(1);
-            if (s.EndsWith("|")) s = s.Substring(0, s.Length - 1);
-            string[] parts = s.Split('|');
-            for (int i = 0; i < parts.Length; i++)
-                parts[i] = parts[i].Trim();
-            return parts;
+            if (s.Length == 0)
+                return new string[0];
+
+            // Strip single leading unescaped pipe
+            if (s[0] == '|' || s[0] == '｜')
+                s = s.Substring(1);
+
+            // Strip single trailing unescaped pipe
+            if (s.Length > 0 && (s[s.Length - 1] == '|' || s[s.Length - 1] == '｜'))
+            {
+                int backslashes = 0;
+                for (int k = s.Length - 2; k >= 0 && s[k] == '\\'; k--)
+                    backslashes++;
+                if ((backslashes % 2) == 0)
+                    s = s.Substring(0, s.Length - 1);
+            }
+
+            List<string> cells = new List<string>();
+            StringBuilder cur = new StringBuilder();
+            bool inCode = false;
+
+            for (int i = 0; i < s.Length; i++)
+            {
+                char c = s[i];
+                if (c == '\\' && i + 1 < s.Length)
+                {
+                    char next = s[i + 1];
+                    if (next == '|' || next == '｜')
+                    {
+                        cur.Append('\\').Append(next);
+                        i++;
+                        continue;
+                    }
+                }
+                if (c == '`')
+                {
+                    inCode = !inCode;
+                    cur.Append(c);
+                    continue;
+                }
+                if (!inCode && (c == '|' || c == '｜'))
+                {
+                    cells.Add(cur.ToString());
+                    cur.Length = 0;
+                    continue;
+                }
+                cur.Append(c);
+            }
+            cells.Add(cur.ToString());
+            return cells.ToArray();
+        }
+
+        private static string UnescapeTableCell(string cell)
+        {
+            if (string.IsNullOrEmpty(cell) || cell.IndexOf('\\') < 0)
+                return cell ?? "";
+            return cell.Replace("\\|", "|").Replace("\\｜", "｜");
         }
     }
 }

@@ -6,6 +6,7 @@ using System.Windows.Controls.Primitives;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Media.Effects;
+using System.Windows.Media.Imaging;
 
 namespace Toolbox.Core
 {
@@ -321,10 +322,14 @@ namespace Toolbox.Core
         public const int PanelCollapseMs = 160;
         public const int WindowExpandMs = 160;
         public const int DrawerSlideMs = 220;
+        public const int LayoutMirrorSwitchMs = 300;
+        public const int LayoutMirrorGhostFadeMs = 170;
 
         private static bool _userReducedMotion;
         private static readonly Dictionary<ColumnDefinition, EventHandler> ActiveColumnAnimations =
             new Dictionary<ColumnDefinition, EventHandler>();
+        private static readonly Dictionary<Panel, Grid> ActiveMirrorGhosts =
+            new Dictionary<Panel, Grid>();
 
         static UiMotion()
         {
@@ -385,6 +390,14 @@ namespace Toolbox.Core
         private static IEasingFunction EaseOutCubic()
         {
             var ease = new CubicEase();
+            ease.EasingMode = EasingMode.EaseOut;
+            ease.Freeze();
+            return ease;
+        }
+
+        private static IEasingFunction EaseOutQuint()
+        {
+            var ease = new QuinticEase();
             ease.EasingMode = EasingMode.EaseOut;
             ease.Freeze();
             return ease;
@@ -634,6 +647,516 @@ namespace Toolbox.Core
         public static void AnimateDrawerSlideIn(UIElement drawer, double offsetX)
         {
             AnimateDrawerSlideIn(drawer, offsetX, 180, null);
+        }
+
+        // ==================== Silky Mirrored Layout Switch (Right <-> Left) ====================
+
+        /// <summary>
+        /// High-FPS, zero-flicker GPU-composited layout mirror transition for expanded Workspace mode.
+        /// Captures a VisualBrush snapshot of shellContainer before swapping columns, splits outgoing
+        /// Rail+AI and Tool Workspace ghost slices to glide cleanly in their true physical travel directions
+        /// while fading out, and simultaneously glides the live mirrored panels into their final slots with
+        /// Quintic Ease-Out (FillBehavior.Stop over clean X=0 / Opacity=1 base values).
+        /// Gracefully snaps in 0ms when animate==false or IsReducedMotion is enabled.
+        /// </summary>
+        public static void RunMirroredLayoutTransition(
+            Panel shellContainer,
+            FrameworkElement railPanel,
+            FrameworkElement aiPanel,
+            FrameworkElement workspacePanel,
+            FrameworkElement splitter,
+            bool toMirroredLeft,
+            bool animate,
+            Action applyLayoutSwap,
+            Action onCompleted = null)
+        {
+            CleanupActiveMirrorGhost(shellContainer);
+            ResetMirrorPanelVisual(railPanel);
+            ResetMirrorPanelVisual(aiPanel);
+            ResetMirrorPanelVisual(workspacePanel);
+            ResetMirrorPanelVisual(splitter);
+
+            if (!animate || IsReducedMotion || shellContainer == null || !shellContainer.IsVisible
+                || shellContainer.ActualWidth < 16.0 || shellContainer.ActualHeight < 16.0)
+            {
+                if (applyLayoutSwap != null) applyLayoutSwap();
+                if (onCompleted != null) onCompleted();
+                return;
+            }
+
+            double dipW = shellContainer.ActualWidth;
+            double dipH = shellContainer.ActualHeight;
+            double sx = 1.0;
+            double sy = 1.0;
+            ResolveElementDpiScale(shellContainer, out sx, out sy);
+
+            // Measure outgoing zones BEFORE mutating Grid columns
+            Rect oldRailRect = TryGetRelativeBounds(railPanel, shellContainer);
+            Rect oldAiRect = TryGetRelativeBounds(aiPanel, shellContainer);
+            Rect oldWsRect = TryGetRelativeBounds(workspacePanel, shellContainer);
+            Rect oldDockRect = UnionVisibleRects(oldRailRect, oldAiRect);
+
+            BitmapSource fullSnapshot = CaptureElementSnapshot(shellContainer, dipW, dipH, sx, sy);
+
+            // Apply actual mirrored layout swap synchronously on the exact same frame
+            if (applyLayoutSwap != null)
+                applyLayoutSwap();
+
+            // Mount directional outgoing ghost slices on top of shellContainer
+            if (fullSnapshot != null)
+            {
+                MountMirrorGhostOverlay(
+                    shellContainer,
+                    fullSnapshot,
+                    dipW,
+                    dipH,
+                    sx,
+                    sy,
+                    oldDockRect,
+                    oldWsRect,
+                    toMirroredLeft);
+            }
+
+            // Simultaneously glide real live mirrored panels into place with Quintic Ease-Out
+            AnimateMirroredLayoutSwitchInternal(
+                railPanel,
+                aiPanel,
+                splitter,
+                workspacePanel,
+                toMirroredLeft,
+                LayoutMirrorSwitchMs,
+                delegate
+                {
+                    CleanupActiveMirrorGhost(shellContainer);
+                    if (onCompleted != null) onCompleted();
+                });
+        }
+
+        /// <summary>
+        /// Direct live-panel GPU glide for mirrored layout switches (uses FillBehavior.Stop over
+        /// clean X=0 / Opacity=1 base values and snaps in 0ms under IsReducedMotion).
+        /// </summary>
+        public static void AnimateMirroredLayoutSwitch(
+            FrameworkElement sidebar,
+            FrameworkElement aiDock,
+            FrameworkElement splitter,
+            FrameworkElement workspaceDrawer,
+            bool toMirrored,
+            int durationMs = LayoutMirrorSwitchMs)
+        {
+            AnimateMirroredLayoutSwitchInternal(sidebar, aiDock, splitter, workspaceDrawer, toMirrored, durationMs, null);
+        }
+
+        private static void AnimateMirroredLayoutSwitchInternal(
+            FrameworkElement sidebar,
+            FrameworkElement aiDock,
+            FrameworkElement splitter,
+            FrameworkElement workspaceDrawer,
+            bool toMirrored,
+            int durationMs,
+            Action onCompleted)
+        {
+            ResetMirrorPanelVisual(sidebar);
+            ResetMirrorPanelVisual(aiDock);
+            ResetMirrorPanelVisual(splitter);
+            ResetMirrorPanelVisual(workspaceDrawer);
+
+            if (IsReducedMotion || durationMs <= 0)
+            {
+                if (onCompleted != null) onCompleted();
+                return;
+            }
+
+            double enterDir = toMirrored ? 1.0 : -1.0;
+            IEasingFunction quint = EaseOutQuint();
+            IEasingFunction cubic = EaseOutCubic();
+
+            int railMs = Math.Max(140, durationMs - 20);
+            int mainMs = Math.Max(160, durationMs);
+            int splitMs = Math.Max(110, (int)Math.Round(durationMs * 0.72));
+
+            bool completionAttached = false;
+            bool completionFired = false;
+            Action fireDone = delegate
+            {
+                if (completionFired) return;
+                completionFired = true;
+                if (onCompleted != null) onCompleted();
+            };
+
+            if (aiDock != null && aiDock.Visibility == Visibility.Visible)
+            {
+                AnimateMirrorPanelIn(aiDock, enterDir * 54.0, 0.30, mainMs, quint, !completionAttached ? fireDone : null);
+                completionAttached = true;
+            }
+
+            if (workspaceDrawer != null && workspaceDrawer.Visibility == Visibility.Visible)
+            {
+                AnimateMirrorPanelIn(workspaceDrawer, -enterDir * 44.0, 0.45, mainMs, quint, !completionAttached ? fireDone : null);
+                completionAttached = true;
+            }
+
+            if (sidebar != null && sidebar.Visibility == Visibility.Visible)
+            {
+                AnimateMirrorPanelIn(sidebar, enterDir * 42.0, 0.35, railMs, quint, !completionAttached ? fireDone : null);
+                completionAttached = true;
+            }
+
+            if (splitter != null && splitter.Visibility == Visibility.Visible)
+            {
+                splitter.Opacity = 1.0;
+                DoubleAnimation sFade = new DoubleAnimation(0.0, 1.0, new Duration(TimeSpan.FromMilliseconds(splitMs)));
+                sFade.EasingFunction = cubic;
+                sFade.FillBehavior = FillBehavior.Stop;
+                if (!completionAttached)
+                {
+                    sFade.Completed += delegate { fireDone(); };
+                    completionAttached = true;
+                }
+                splitter.BeginAnimation(UIElement.OpacityProperty, sFade, HandoffBehavior.SnapshotAndReplace);
+            }
+
+            if (!completionAttached)
+                fireDone();
+        }
+
+        private static void AnimateMirrorPanelIn(
+            FrameworkElement element,
+            double fromOffsetX,
+            double fromOpacity,
+            int durationMs,
+            IEasingFunction ease,
+            Action onCompleted)
+        {
+            if (element == null)
+            {
+                if (onCompleted != null) onCompleted();
+                return;
+            }
+
+            TranslateTransform tt = EnsureTranslateTransform(element);
+            element.Opacity = 1.0;
+            tt.X = 0.0;
+
+            Duration dur = new Duration(TimeSpan.FromMilliseconds(durationMs));
+            double startOp = fromOpacity < 0.0 ? 0.0 : (fromOpacity > 1.0 ? 1.0 : fromOpacity);
+
+            DoubleAnimation fade = new DoubleAnimation(startOp, 1.0, dur);
+            fade.EasingFunction = ease;
+            fade.FillBehavior = FillBehavior.Stop;
+            if (onCompleted != null)
+            {
+                fade.Completed += delegate { onCompleted(); };
+            }
+            element.BeginAnimation(UIElement.OpacityProperty, fade, HandoffBehavior.SnapshotAndReplace);
+
+            if (Math.Abs(fromOffsetX) > 0.01)
+            {
+                DoubleAnimation slide = new DoubleAnimation(fromOffsetX, 0.0, dur);
+                slide.EasingFunction = ease;
+                slide.FillBehavior = FillBehavior.Stop;
+                tt.BeginAnimation(TranslateTransform.XProperty, slide, HandoffBehavior.SnapshotAndReplace);
+            }
+        }
+
+        private static void ResetMirrorPanelVisual(FrameworkElement element)
+        {
+            if (element == null) return;
+            element.BeginAnimation(UIElement.OpacityProperty, null);
+            element.Opacity = 1.0;
+            TranslateTransform tt = element.RenderTransform as TranslateTransform;
+            if (tt != null && !tt.IsFrozen)
+            {
+                tt.BeginAnimation(TranslateTransform.XProperty, null);
+                tt.X = 0.0;
+            }
+            else
+            {
+                TransformGroup tg = element.RenderTransform as TransformGroup;
+                if (tg != null && !tg.IsFrozen)
+                {
+                    for (int i = 0; i < tg.Children.Count; i++)
+                    {
+                        TranslateTransform existing = tg.Children[i] as TranslateTransform;
+                        if (existing != null && !existing.IsFrozen)
+                        {
+                            existing.BeginAnimation(TranslateTransform.XProperty, null);
+                            existing.X = 0.0;
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+
+        private static void CleanupActiveMirrorGhost(Panel shellContainer)
+        {
+            if (shellContainer == null) return;
+            Grid existing;
+            if (ActiveMirrorGhosts.TryGetValue(shellContainer, out existing))
+            {
+                ActiveMirrorGhosts.Remove(shellContainer);
+                if (existing != null)
+                {
+                    try { shellContainer.Children.Remove(existing); }
+                    catch { }
+                }
+            }
+        }
+
+        private static void MountMirrorGhostOverlay(
+            Panel shellContainer,
+            BitmapSource fullSnapshot,
+            double dipW,
+            double dipH,
+            double sx,
+            double sy,
+            Rect oldDockRect,
+            Rect oldWsRect,
+            bool toMirroredLeft)
+        {
+            Grid ghostHost = new Grid
+            {
+                IsHitTestVisible = false,
+                ClipToBounds = true,
+                Background = Brushes.Transparent,
+                HorizontalAlignment = HorizontalAlignment.Stretch,
+                VerticalAlignment = VerticalAlignment.Stretch
+            };
+            Panel.SetZIndex(ghostHost, 950);
+
+            Grid parentGrid = shellContainer as Grid;
+            if (parentGrid != null)
+            {
+                Grid.SetColumn(ghostHost, 0);
+                Grid.SetRow(ghostHost, 0);
+                if (parentGrid.ColumnDefinitions.Count > 1)
+                    Grid.SetColumnSpan(ghostHost, parentGrid.ColumnDefinitions.Count);
+                if (parentGrid.RowDefinitions.Count > 1)
+                    Grid.SetRowSpan(ghostHost, parentGrid.RowDefinitions.Count);
+            }
+
+            Canvas canvas = new Canvas
+            {
+                Width = dipW,
+                Height = dipH,
+                IsHitTestVisible = false,
+                ClipToBounds = true
+            };
+            ghostHost.Children.Add(canvas);
+
+            Duration ghostDur = new Duration(TimeSpan.FromMilliseconds(LayoutMirrorGhostFadeMs));
+            IEasingFunction ease = EaseOutCubic();
+            bool hasSplitSlices = !oldDockRect.IsEmpty && !oldWsRect.IsEmpty
+                && oldDockRect.Width >= 8.0 && oldWsRect.Width >= 8.0;
+
+            Action removeSelf = delegate
+            {
+                Grid current;
+                if (ActiveMirrorGhosts.TryGetValue(shellContainer, out current) && ReferenceEquals(current, ghostHost))
+                {
+                    ActiveMirrorGhosts.Remove(shellContainer);
+                }
+                try { shellContainer.Children.Remove(ghostHost); }
+                catch { }
+            };
+
+            if (hasSplitSlices)
+            {
+                double dockSlideX = toMirroredLeft ? -56.0 : 56.0;
+                double wsSlideX = toMirroredLeft ? 48.0 : -48.0;
+
+                Image dockGhost = BuildGhostSliceImage(fullSnapshot, oldDockRect, dipW, dipH, sx, sy);
+                Image wsGhost = BuildGhostSliceImage(fullSnapshot, oldWsRect, dipW, dipH, sx, sy);
+
+                bool wiredDone = false;
+                if (wsGhost != null)
+                {
+                    canvas.Children.Add(wsGhost);
+                    AnimateGhostImageOut(wsGhost, wsSlideX, 0.94, ghostDur, ease, removeSelf);
+                    wiredDone = true;
+                }
+                if (dockGhost != null)
+                {
+                    canvas.Children.Add(dockGhost);
+                    AnimateGhostImageOut(dockGhost, dockSlideX, 0.94, ghostDur, ease, wiredDone ? null : removeSelf);
+                    wiredDone = true;
+                }
+                if (!wiredDone)
+                    return;
+            }
+            else
+            {
+                Image fullGhost = new Image
+                {
+                    Source = fullSnapshot,
+                    Width = dipW,
+                    Height = dipH,
+                    Stretch = Stretch.Fill,
+                    IsHitTestVisible = false,
+                    SnapsToDevicePixels = true
+                };
+                RenderOptions.SetBitmapScalingMode(fullGhost, BitmapScalingMode.NearestNeighbor);
+                Canvas.SetLeft(fullGhost, 0.0);
+                Canvas.SetTop(fullGhost, 0.0);
+                canvas.Children.Add(fullGhost);
+                AnimateGhostImageOut(fullGhost, toMirroredLeft ? -28.0 : 28.0, 0.92, ghostDur, ease, removeSelf);
+            }
+
+            shellContainer.Children.Add(ghostHost);
+            ActiveMirrorGhosts[shellContainer] = ghostHost;
+        }
+
+        private static Image BuildGhostSliceImage(
+            BitmapSource fullSnapshot,
+            Rect dipRect,
+            double containerDipW,
+            double containerDipH,
+            double sx,
+            double sy)
+        {
+            double x = Math.Max(0.0, Math.Min(containerDipW, dipRect.Left));
+            double y = Math.Max(0.0, Math.Min(containerDipH, dipRect.Top));
+            double r = Math.Max(x, Math.Min(containerDipW, dipRect.Right));
+            double b = Math.Max(y, Math.Min(containerDipH, dipRect.Bottom));
+            double w = r - x;
+            double h = b - y;
+            if (w < 2.0 || h < 2.0) return null;
+
+            int pxX = Math.Max(0, Math.Min(fullSnapshot.PixelWidth - 1, (int)Math.Round(x * sx)));
+            int pxY = Math.Max(0, Math.Min(fullSnapshot.PixelHeight - 1, (int)Math.Round(y * sy)));
+            int pxW = Math.Max(1, Math.Min(fullSnapshot.PixelWidth - pxX, (int)Math.Round(w * sx)));
+            int pxH = Math.Max(1, Math.Min(fullSnapshot.PixelHeight - pxY, (int)Math.Round(h * sy)));
+
+            BitmapSource slice;
+            try
+            {
+                CroppedBitmap cropped = new CroppedBitmap(fullSnapshot, new Int32Rect(pxX, pxY, pxW, pxH));
+                cropped.Freeze();
+                slice = cropped;
+            }
+            catch
+            {
+                return null;
+            }
+
+            Image img = new Image
+            {
+                Source = slice,
+                Width = w,
+                Height = h,
+                Stretch = Stretch.Fill,
+                IsHitTestVisible = false,
+                SnapsToDevicePixels = true
+            };
+            RenderOptions.SetBitmapScalingMode(img, BitmapScalingMode.NearestNeighbor);
+            Canvas.SetLeft(img, x);
+            Canvas.SetTop(img, y);
+            return img;
+        }
+
+        private static void AnimateGhostImageOut(
+            Image img,
+            double toOffsetX,
+            double fromOpacity,
+            Duration dur,
+            IEasingFunction ease,
+            Action onCompleted)
+        {
+            TranslateTransform tt = new TranslateTransform(0.0, 0.0);
+            img.RenderTransform = tt;
+            img.Opacity = fromOpacity;
+
+            DoubleAnimation fade = new DoubleAnimation(fromOpacity, 0.0, dur);
+            fade.EasingFunction = ease;
+            if (onCompleted != null)
+            {
+                fade.Completed += delegate { onCompleted(); };
+            }
+            img.BeginAnimation(UIElement.OpacityProperty, fade, HandoffBehavior.SnapshotAndReplace);
+
+            if (Math.Abs(toOffsetX) > 0.01)
+            {
+                DoubleAnimation slide = new DoubleAnimation(0.0, toOffsetX, dur);
+                slide.EasingFunction = ease;
+                tt.BeginAnimation(TranslateTransform.XProperty, slide, HandoffBehavior.SnapshotAndReplace);
+            }
+        }
+
+        private static Rect TryGetRelativeBounds(FrameworkElement child, UIElement ancestor)
+        {
+            if (child == null || ancestor == null || child.Visibility != Visibility.Visible)
+                return Rect.Empty;
+            if (child.ActualWidth < 1.0 || child.ActualHeight < 1.0)
+                return Rect.Empty;
+            try
+            {
+                Point p = child.TranslatePoint(new Point(0.0, 0.0), ancestor);
+                return new Rect(p.X, p.Y, child.ActualWidth, child.ActualHeight);
+            }
+            catch
+            {
+                return Rect.Empty;
+            }
+        }
+
+        private static Rect UnionVisibleRects(Rect a, Rect b)
+        {
+            if (a.IsEmpty) return b;
+            if (b.IsEmpty) return a;
+            Rect u = a;
+            u.Union(b);
+            return u;
+        }
+
+        private static void ResolveElementDpiScale(Visual visual, out double scaleX, out double scaleY)
+        {
+            scaleX = 1.0;
+            scaleY = 1.0;
+            try
+            {
+                PresentationSource src = PresentationSource.FromVisual(visual);
+                if (src != null && src.CompositionTarget != null)
+                {
+                    Matrix m = src.CompositionTarget.TransformToDevice;
+                    if (m.M11 > 0.25 && m.M22 > 0.25)
+                    {
+                        scaleX = m.M11;
+                        scaleY = m.M22;
+                    }
+                }
+            }
+            catch
+            {
+            }
+        }
+
+        private static BitmapSource CaptureElementSnapshot(Visual visual, double dipW, double dipH, double sx, double sy)
+        {
+            if (visual == null || dipW < 1.0 || dipH < 1.0) return null;
+            try
+            {
+                int pxW = Math.Max(1, (int)Math.Round(dipW * sx));
+                int pxH = Math.Max(1, (int)Math.Round(dipH * sy));
+                RenderTargetBitmap rtb = new RenderTargetBitmap(pxW, pxH, 96.0 * sx, 96.0 * sy, PixelFormats.Pbgra32);
+                // Render via DrawingVisual + VisualBrush so non-zero VisualOffset (e.g. Grid.Row="1") never shifts the capture!
+                DrawingVisual dv = new DrawingVisual();
+                using (DrawingContext dc = dv.RenderOpen())
+                {
+                    VisualBrush vb = new VisualBrush(visual);
+                    vb.Stretch = Stretch.None;
+                    vb.AlignmentX = AlignmentX.Left;
+                    vb.AlignmentY = AlignmentY.Top;
+                    dc.DrawRectangle(vb, null, new Rect(0.0, 0.0, dipW, dipH));
+                }
+                rtb.Render(dv);
+                rtb.Freeze();
+                return rtb;
+            }
+            catch
+            {
+                return null;
+            }
         }
 
         /// <summary>

@@ -17,6 +17,12 @@ namespace Toolbox.Core
         Workspace = 1
     }
 
+    public enum ShellDockSide
+    {
+        Right = 0,
+        Left = 1
+    }
+
     /// <summary>
     /// 7.0 Native Floating Companion &amp; Leftward Drawer Layout Controller:
     /// - Launches directly at right-docked 360 DIP Compact width with a UNIFIED balanced height shared
@@ -44,11 +50,13 @@ namespace Toolbox.Core
         public const double MinWorkspaceHeight = 620.0;
 
         public const double DefaultRightMargin = 16.0;
+        public const double DefaultLeftMargin = 16.0;
         public const double DefaultOuterMargin = 16.0;
         public const double MinOuterMargin = 4.0;
         public const int ExpandSlideDurationMs = 230;
         public const int CollapseSlideDurationMs = 210;
         public const int CompactResizeSlideDurationMs = 185;
+        public const int DockSideGlideDurationMs = 340;
         public const int TransitionDurationMs = ExpandSlideDurationMs;
 
         private const uint MONITOR_DEFAULTTONEAREST = 2;
@@ -59,6 +67,7 @@ namespace Toolbox.Core
         private const int WM_DPICHANGED = 0x02E0;
         private const int SPI_SETWORKAREA = 0x002F;
 
+        private const uint SWP_NOSIZE = 0x0001;
         private const uint SWP_NOZORDER = 0x0004;
         private const uint SWP_NOACTIVATE = 0x0010;
         private const uint SWP_SHOWWINDOW = 0x0040;
@@ -195,7 +204,9 @@ namespace Toolbox.Core
         private readonly DispatcherTimer _cloakSafetyTimer;
 
         private ShellWindowMode _mode = ShellWindowMode.Compact;
+        private ShellDockSide _dockSide = ShellDockSide.Right;
         private bool _isTransitioning;
+        private bool _isDockSideTransitionActive;
         private bool _isApplyingBounds;
         private bool _isCloaked;
         private bool _isStageCloaked;
@@ -207,6 +218,7 @@ namespace Toolbox.Core
         private Grid _stageRoot;
         private Grid _stageContentClipHost;
         private RectangleGeometry _stageOuterClipGeo;
+        private Border _stageOpaqueBackdrop;
         private Image _stageDrawerImage;
         private TranslateTransform _stageDrawerTranslate;
         private Border _stageSeamShadow;
@@ -232,20 +244,26 @@ namespace Toolbox.Core
         private bool _hookAttached;
         private bool _isDarkTheme = true;
         private bool _lastTransitionAnimated;
+        private bool _lastDockSideSwitchAnimated;
         private HwndSource _hwndSource;
 
         public event Action<ShellWindowMode> ModeChanged;
         public event Action<ShellWindowMode> TransitionCompleted;
         public event Action<double> CompactWidthChanged;
+        public event Action<ShellDockSide> DockSideChanged;
+        public event Action<ShellDockSide> DockSideTransitionCompleted;
 
         /// <summary>
-        /// Optional provider returning the current total width (in DIP) of the right AI dock + icon rail
+        /// Optional provider returning the current total width (in DIP) of the docked AI panel + icon rail
         /// in Workspace mode so the fixed-size sliding drawer splits cleanly at the card seam even when
         /// the user has widened or dragged the AI dock independently of CompactWidth.
+        /// Works for both Right-docked (default) and Left-docked (mirrored) modes.
         /// </summary>
         public Func<double> WorkspaceRightDockTotalWidthProvider { get; set; }
 
         public ShellWindowMode Mode { get { return _mode; } }
+        public ShellDockSide DockSide { get { return _dockSide; } }
+        public bool IsMirrored { get { return _dockSide == ShellDockSide.Left; } }
         public bool IsCompact { get { return _mode == ShellWindowMode.Compact; } }
         public bool IsWorkspace { get { return _mode == ShellWindowMode.Workspace; } }
         public bool IsCompactWide { get { return (_mode == ShellWindowMode.Compact ? GetCurrentWidth() : _compactWidth) >= CompactWideThreshold; } }
@@ -253,8 +271,24 @@ namespace Toolbox.Core
         public bool IsApplyingBounds { get { return _isApplyingBounds; } }
         public bool UsesNativeDwmBorder { get { return _usesNativeDwmBorder; } }
         public bool LastTransitionAnimated { get { return _lastTransitionAnimated; } }
+        public bool LastDockSideSwitchAnimated { get { return _lastDockSideSwitchAnimated; } }
         public double TargetWidth { get { return _targetWidth > 1.0 ? _targetWidth : GetCurrentWidth(); } }
         public double TargetHeight { get { return _targetHeight > 1.0 ? _targetHeight : GetCurrentHeight(); } }
+
+        public static ShellDockSide ParseDockSide(string value)
+        {
+            return string.Equals(
+                SettingsStore.NormalizeLayoutDockSide(value),
+                SettingsStore.DockSideLeft,
+                StringComparison.OrdinalIgnoreCase)
+                ? ShellDockSide.Left
+                : ShellDockSide.Right;
+        }
+
+        public static string FormatDockSide(ShellDockSide side)
+        {
+            return side == ShellDockSide.Left ? SettingsStore.DockSideLeft : SettingsStore.DockSideRight;
+        }
 
         public double CompactWidth
         {
@@ -322,6 +356,7 @@ namespace Toolbox.Core
                 double savedWsW = _settings.LastWorkspaceWidth;
                 _lastWorkspaceWidth = savedWsW > 0 ? (Math.Abs(savedWsW - 1240.0) < 1.0 ? DefaultWorkspaceWidth : savedWsW) : DefaultWorkspaceWidth;
                 _lastMonitorDevice = _settings.LastMonitorDeviceName ?? "";
+                _dockSide = _settings.GetShellDockSide();
             }
 
             _saveDebounce = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(420) };
@@ -331,14 +366,20 @@ namespace Toolbox.Core
                 PersistWindowLayout(false);
             };
 
-            _cloakSafetyTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(750) };
+            _cloakSafetyTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(950) };
             _cloakSafetyTimer.Tick += delegate
             {
                 _cloakSafetyTimer.Stop();
                 bool wasTransitioning = _isTransitioning || _isCloaked;
+                bool wasDockSide = _isDockSideTransitionActive;
                 ForceRestoreFromCloak();
                 if (wasTransitioning)
-                    RaiseTransitionCompleted(_mode);
+                {
+                    if (wasDockSide)
+                        RaiseDockSideTransitionCompleted(_dockSide);
+                    else
+                        RaiseTransitionCompleted(_mode);
+                }
             };
 
             _window.SourceInitialized += OnWindowSourceInitialized;
@@ -358,7 +399,7 @@ namespace Toolbox.Core
             Rect workArea = ResolveStartupWorkArea();
 
             double minW, maxW, minH;
-            Rect target = ComputeCompactBounds(workArea, _compactWidth, _compactHeight, out minW, out maxW, out minH);
+            Rect target = ComputeCompactBounds(workArea, _compactWidth, _compactHeight, _dockSide, out minW, out maxW, out minH);
 
             _isApplyingBounds = true;
             try
@@ -410,7 +451,7 @@ namespace Toolbox.Core
                 {
                     Rect exactWork = GetCurrentMonitorWorkArea();
                     double minW, maxW, minH;
-                    Rect exactTarget = ComputeCompactBounds(exactWork, _compactWidth, _compactHeight, out minW, out maxW, out minH);
+                    Rect exactTarget = ComputeCompactBounds(exactWork, _compactWidth, _compactHeight, _dockSide, out minW, out maxW, out minH);
                     if (Math.Abs(exactTarget.Left - _window.Left) > 1.5
                         || Math.Abs(exactTarget.Top - _window.Top) > 1.5
                         || Math.Abs(exactTarget.Width - _window.Width) > 1.5
@@ -492,6 +533,174 @@ namespace Toolbox.Core
             }
         }
 
+        public void ToggleDockSide(bool animate = true)
+        {
+            ShellDockSide next = (_dockSide == ShellDockSide.Left) ? ShellDockSide.Right : ShellDockSide.Left;
+            SetDockSide(next, animate);
+        }
+
+        /// <summary>
+        /// Switches between Right-docked (default) and Left-docked (mirrored) layout.
+        /// - In Compact narrow AI mode: glides smoothly across the screen work area between right and left
+        ///   edges using a DWM-cloaked fixed-size stage (SWP_NOSIZE GPU moves + synchronized internal layout morph).
+        /// - In Expanded Workspace mode: keeps outer window bounds steady and triggers DockSideChanged so
+        ///   the shell executes GPU-composited directional mirror choreography via UiMotion.
+        /// </summary>
+        public void SetDockSide(ShellDockSide targetSide, bool animate = true)
+        {
+            if (_dockSide == targetSide && !_isTransitioning)
+                return;
+
+            // If a prior animation/cloak is still in flight (e.g. rapid toggle clicks), settle it cleanly first
+            if (_isTransitioning || _isCloaked)
+                ForceRestoreFromCloak();
+
+            bool reduced = UiMotion.IsReducedMotion || (_settings != null && _settings.ShouldReduceMotion());
+
+            if (_mode == ShellWindowMode.Workspace)
+            {
+                _dockSide = targetSide;
+                _lastDockSideSwitchAnimated = animate && !reduced && _window.IsVisible;
+                PersistDockSide(targetSide);
+                RaiseDockSideChanged(targetSide);
+                RaiseDockSideTransitionCompleted(targetSide);
+                return;
+            }
+
+            // Compact narrow AI-only mode: glide between work-area Left and Right edges
+            Rect workArea = GetCurrentMonitorWorkArea();
+            double curW = GetCurrentWidth();
+            double curH = GetCurrentHeight();
+            double curLeft = SafeDouble(_window.Left, 0.0);
+            double curTop = SafeDouble(_window.Top, workArea.Top + ComputeAdaptiveMargin(workArea));
+
+            double minW, maxW, minH;
+            Rect compactBase = ComputeCompactBounds(workArea, curW, curH, targetSide, out minW, out maxW, out minH);
+            double margin = ComputeAdaptiveMargin(workArea);
+            double targetW = Clamp(curW, minW, maxW);
+            double availH = Math.Max(minH, workArea.Height - 2.0 * margin);
+            double targetH = Clamp(curH, minH, availH);
+            double minTop = workArea.Top + margin;
+            double maxTop = Math.Max(minTop, workArea.Bottom - margin - targetH);
+            double targetTop = Math.Round(Clamp(curTop, minTop, maxTop));
+            double targetLeft = compactBase.Left;
+
+            Rect target = new Rect(Math.Round(targetLeft), targetTop, Math.Round(targetW), Math.Round(targetH));
+            _targetWidth = target.Width;
+            _targetHeight = target.Height;
+
+            IntPtr hwnd = new WindowInteropHelper(_window).Handle;
+            bool canAnimate = animate
+                && !reduced
+                && hwnd != IntPtr.Zero
+                && _window.IsVisible
+                && _window.ShowInTaskbar
+                && !DebugWorkAreaOverride.HasValue
+                && _window.WindowState == WindowState.Normal;
+            _lastDockSideSwitchAnimated = canAnimate;
+
+            if (!canAnimate)
+            {
+                _dockSide = targetSide;
+                _isApplyingBounds = true;
+                try
+                {
+                    _window.MinWidth = minW;
+                    _window.MaxWidth = maxW;
+                    _window.MinHeight = minH;
+                    RaiseDockSideChanged(targetSide);
+                    ApplyAtomicWindowRect(target, false);
+                    if (_window.IsVisible)
+                        _window.UpdateLayout();
+                }
+                finally
+                {
+                    _isApplyingBounds = false;
+                }
+                ApplyDwmWindowChrome(_isDarkTheme);
+                PersistDockSide(targetSide);
+                RaiseDockSideTransitionCompleted(targetSide);
+                return;
+            }
+
+            double sx, sy;
+            GetDpiScale(out sx, out sy);
+            RECT curPx;
+            if (!GetWindowRect(hwnd, out curPx))
+            {
+                curPx.Left = (int)Math.Round(curLeft * sx);
+                curPx.Top = (int)Math.Round(curTop * sy);
+                curPx.Right = curPx.Left + Math.Max(1, (int)Math.Round(curW * sx));
+                curPx.Bottom = curPx.Top + Math.Max(1, (int)Math.Round(curH * sy));
+            }
+
+            int targetPxW = Math.Abs(target.Width - curW) <= 1.5
+                ? Math.Max(1, curPx.Right - curPx.Left)
+                : Math.Max(1, (int)Math.Round(target.Width * sx));
+            int targetPxH = Math.Abs(target.Height - curH) <= 1.5
+                ? Math.Max(1, curPx.Bottom - curPx.Top)
+                : Math.Max(1, (int)Math.Round(target.Height * sy));
+            int targetPxL = (int)Math.Round(target.Left * sx);
+            int targetPxT = Math.Abs(target.Top - curTop) <= 1.5
+                ? curPx.Top
+                : (int)Math.Round(target.Top * sy);
+
+            RECT targetPx = new RECT
+            {
+                Left = targetPxL,
+                Top = targetPxT,
+                Right = targetPxL + targetPxW,
+                Bottom = targetPxT + targetPxH
+            };
+
+            BitmapSource beforeBmp = CaptureFullWindowSnapshot(curPx, sx, sy);
+            _dockSide = targetSide;
+
+            if (beforeBmp == null)
+            {
+                _isApplyingBounds = true;
+                try
+                {
+                    _window.MinWidth = minW;
+                    _window.MaxWidth = maxW;
+                    _window.MinHeight = minH;
+                    RaiseDockSideChanged(targetSide);
+                    ApplyExactPhysicalRect(hwnd, targetPx);
+                    if (_window.IsVisible)
+                        _window.UpdateLayout();
+                }
+                finally
+                {
+                    _isApplyingBounds = false;
+                }
+                ApplyDwmWindowChrome(_isDarkTheme);
+                PersistDockSide(targetSide);
+                RaiseDockSideTransitionCompleted(targetSide);
+                return;
+            }
+
+            Action applyMirroredCompactCloaked = delegate
+            {
+                _window.MinWidth = minW;
+                _window.MaxWidth = maxW;
+                _window.MinHeight = minH;
+                RaiseDockSideChanged(targetSide);
+                ApplyExactPhysicalRect(hwnd, targetPx);
+                if (_window.IsVisible)
+                    _window.UpdateLayout();
+            };
+
+            ExecuteCompactDockSideGlideTransition(
+                hwnd,
+                targetSide,
+                beforeBmp,
+                curPx,
+                targetPx,
+                sx,
+                sy,
+                applyMirroredCompactCloaked);
+        }
+
         public void EnterWorkspaceMode(bool animate)
         {
             if (_mode == ShellWindowMode.Workspace && !_isTransitioning)
@@ -516,14 +725,16 @@ namespace Toolbox.Core
                 }
             }
 
-            double anchorRight = curLeft + curW;
+            bool isLeft = (_dockSide == ShellDockSide.Left);
+            double anchorEdge = isLeft ? curLeft : (curLeft + curW);
             Rect workArea = GetCurrentMonitorWorkArea();
 
             // Preserve the EXACT current height & Top across Compact -> Workspace (zero vertical stretch!)
             double minWsW, minWsH;
             Rect target = ComputeWorkspaceBounds(
                 workArea,
-                anchorRight,
+                anchorEdge,
+                _dockSide,
                 _lastWorkspaceWidth,
                 curH,
                 curTop,
@@ -590,14 +801,14 @@ namespace Toolbox.Core
                 curPx.Bottom = curPx.Top + Math.Max(1, (int)Math.Round(curH * sy));
             }
 
-            // Lock exact physical right edge & Top/Height to eliminate even 1px fractional DPI drift
+            // Lock exact physical docked edge & Top/Height to eliminate even 1px fractional DPI drift
             int targetPxW = Math.Max(1, (int)Math.Round(target.Width * sx));
             int targetPxH = Math.Abs(target.Height - curH) <= 1.5
                 ? Math.Max(1, curPx.Bottom - curPx.Top)
                 : Math.Max(1, (int)Math.Round(target.Height * sy));
-            int targetPxL = Math.Abs((target.Left + target.Width) - anchorRight) <= 1.5
-                ? (curPx.Right - targetPxW)
-                : (int)Math.Round(target.Left * sx);
+            int targetPxL = isLeft
+                ? (Math.Abs(target.Left - anchorEdge) <= 1.5 ? curPx.Left : (int)Math.Round(target.Left * sx))
+                : (Math.Abs((target.Left + target.Width) - anchorEdge) <= 1.5 ? (curPx.Right - targetPxW) : (int)Math.Round(target.Left * sx));
             int targetPxT = Math.Abs(target.Top - curTop) <= 1.5
                 ? curPx.Top
                 : (int)Math.Round(target.Top * sy);
@@ -634,21 +845,23 @@ namespace Toolbox.Core
 
             int curPxH = Math.Max(1, curPx.Bottom - curPx.Top);
             int targetPxH2 = Math.Max(1, targetPx.Bottom - targetPx.Top);
-            bool canSlideRightAnchored = _lastTransitionAnimated
+            bool canSlideAnchored = _lastTransitionAnimated
                 && !alreadyCloaked
                 && compactBmp != null
-                && Math.Abs(curPx.Right - targetPx.Right) <= 2
                 && Math.Abs(curPx.Top - targetPx.Top) <= 2
                 && Math.Abs(curPxH - targetPxH2) <= 2
-                && targetPx.Left < curPx.Left - 8;
+                && (isLeft
+                    ? (Math.Abs(curPx.Left - targetPx.Left) <= 2 && targetPx.Right > curPx.Right + 8)
+                    : (Math.Abs(curPx.Right - targetPx.Right) <= 2 && targetPx.Left < curPx.Left - 8));
 
-            if (canSlideRightAnchored)
+            if (canSlideAnchored)
             {
                 ExecuteExpandSlideTransition(
                     hwnd,
                     compactBmp,
                     curPx,
                     targetPx,
+                    isLeft,
                     sx,
                     sy,
                     applyWorkspaceCloaked);
@@ -679,10 +892,11 @@ namespace Toolbox.Core
 
             Rect workArea = GetCurrentMonitorWorkArea();
             bool wasMaximized = _window.WindowState == WindowState.Maximized;
+            bool isLeft = (_dockSide == ShellDockSide.Left);
 
             double curW = GetCurrentWidth();
             double curH = GetCurrentHeight();
-            double curLeft = SafeDouble(_window.Left, workArea.Right - curW - DefaultRightMargin);
+            double curLeft = SafeDouble(_window.Left, isLeft ? (workArea.Left + DefaultLeftMargin) : (workArea.Right - curW - DefaultRightMargin));
             double curTop = SafeDouble(_window.Top, workArea.Top + DefaultOuterMargin);
 
             if (wasMaximized)
@@ -707,16 +921,18 @@ namespace Toolbox.Core
 
             double minCompactW, maxCompactW, minCompactH;
             double desiredCompactH = wasMaximized ? _compactHeight : curH;
-            Rect compactBase = ComputeCompactBounds(workArea, _compactWidth, desiredCompactH, out minCompactW, out maxCompactW, out minCompactH);
+            Rect compactBase = ComputeCompactBounds(workArea, _compactWidth, desiredCompactH, _dockSide, out minCompactW, out maxCompactW, out minCompactH);
 
             double margin = ComputeAdaptiveMargin(workArea);
             double availH = Math.Max(260.0, workArea.Height - 2.0 * margin);
-            double anchorRight = wasMaximized ? (workArea.Right - margin) : (curLeft + curW);
+            double anchorEdge = isLeft
+                ? (wasMaximized ? (workArea.Left + margin) : curLeft)
+                : (wasMaximized ? (workArea.Right - margin) : (curLeft + curW));
             double targetW = compactBase.Width;
             // Preserve the EXACT current height & Top when retracting from Normal Workspace (zero vertical jump!)
             double targetH = wasMaximized ? compactBase.Height : Clamp(curH, minCompactH, availH);
 
-            double targetLeft = anchorRight - targetW;
+            double targetLeft = isLeft ? anchorEdge : (anchorEdge - targetW);
             double minLeft = workArea.Left + margin;
             double maxLeft = workArea.Right - margin - targetW;
             if (maxLeft < minLeft)
@@ -812,9 +1028,9 @@ namespace Toolbox.Core
             int targetPxH = (!wasMaximized && Math.Abs(target.Height - curH) <= 1.5)
                 ? Math.Max(1, curPx.Bottom - curPx.Top)
                 : Math.Max(1, (int)Math.Round(target.Height * sy));
-            int targetPxL = (!wasMaximized && Math.Abs((target.Left + target.Width) - anchorRight) <= 1.5)
-                ? (curPx.Right - targetPxW)
-                : (int)Math.Round(target.Left * sx);
+            int targetPxL = isLeft
+                ? ((!wasMaximized && Math.Abs(target.Left - anchorEdge) <= 1.5) ? curPx.Left : (int)Math.Round(target.Left * sx))
+                : ((!wasMaximized && Math.Abs((target.Left + target.Width) - anchorEdge) <= 1.5) ? (curPx.Right - targetPxW) : (int)Math.Round(target.Left * sx));
             int targetPxT = (!wasMaximized && Math.Abs(target.Top - curTop) <= 1.5)
                 ? curPx.Top
                 : (int)Math.Round(target.Top * sy);
@@ -865,27 +1081,29 @@ namespace Toolbox.Core
 
             int curPxH = Math.Max(1, curPx.Bottom - curPx.Top);
             int targetPxH2 = Math.Max(1, targetPx.Bottom - targetPx.Top);
-            bool canSlideRightAnchored = _lastTransitionAnimated
+            bool canSlideAnchored = _lastTransitionAnimated
                 && !alreadyCloaked
                 && !wasMaximized
                 && wsFullBmp != null
-                && Math.Abs(curPx.Right - targetPx.Right) <= 2
                 && Math.Abs(curPx.Top - targetPx.Top) <= 2
                 && Math.Abs(curPxH - targetPxH2) <= 2
-                && curPx.Left < targetPx.Left - 8;
+                && (isLeft
+                    ? (Math.Abs(curPx.Left - targetPx.Left) <= 2 && curPx.Right > targetPx.Right + 8)
+                    : (Math.Abs(curPx.Right - targetPx.Right) <= 2 && curPx.Left < targetPx.Left - 8));
 
             bool canSlideFromMaximized = _lastTransitionAnimated
                 && !alreadyCloaked
                 && wasMaximized
                 && wsFullBmp != null;
 
-            if (canSlideRightAnchored)
+            if (canSlideAnchored)
             {
                 ExecuteCollapseSlideTransition(
                     hwnd,
                     wsFullBmp,
                     curPx,
                     targetPx,
+                    isLeft,
                     sx,
                     sy,
                     applyCompactCloaked,
@@ -898,6 +1116,7 @@ namespace Toolbox.Core
                     wsFullBmp,
                     curPx,
                     targetPx,
+                    isLeft,
                     sx,
                     sy,
                     applyCompactCloaked,
@@ -931,8 +1150,9 @@ namespace Toolbox.Core
         public void SetCompactWidth(double targetWidth, bool animate = true)
         {
             Rect workArea = GetCurrentMonitorWorkArea();
+            bool isLeft = (_dockSide == ShellDockSide.Left);
             double minW, maxW, minH;
-            Rect bounds = ComputeCompactBounds(workArea, targetWidth, _compactHeight, out minW, out maxW, out minH);
+            Rect bounds = ComputeCompactBounds(workArea, targetWidth, _compactHeight, _dockSide, out minW, out maxW, out minH);
             double clampedW = Clamp(targetWidth, minW, maxW);
 
             if (_mode != ShellWindowMode.Compact)
@@ -952,8 +1172,8 @@ namespace Toolbox.Core
             double curTop = SafeDouble(_window.Top, bounds.Top);
             double margin = ComputeAdaptiveMargin(workArea);
 
-            double anchorRight = curLeft + curW;
-            double newLeft = anchorRight - clampedW;
+            double anchorEdge = isLeft ? curLeft : (curLeft + curW);
+            double newLeft = isLeft ? anchorEdge : (anchorEdge - clampedW);
             double minLeft = workArea.Left + margin;
             double maxLeft = workArea.Right - margin - clampedW;
             if (maxLeft < minLeft)
@@ -1015,9 +1235,9 @@ namespace Toolbox.Core
 
             int targetPxW = Math.Max(1, (int)Math.Round(target.Width * sx));
             int targetPxH = Math.Max(1, curPx.Bottom - curPx.Top);
-            int targetPxL = Math.Abs((target.Left + target.Width) - anchorRight) <= 1.5
-                ? (curPx.Right - targetPxW)
-                : (int)Math.Round(target.Left * sx);
+            int targetPxL = isLeft
+                ? (Math.Abs(target.Left - anchorEdge) <= 1.5 ? curPx.Left : (int)Math.Round(target.Left * sx))
+                : (Math.Abs((target.Left + target.Width) - anchorEdge) <= 1.5 ? (curPx.Right - targetPxW) : (int)Math.Round(target.Left * sx));
             RECT targetPx = new RECT
             {
                 Left = targetPxL,
@@ -1027,7 +1247,10 @@ namespace Toolbox.Core
             };
 
             BitmapSource beforeBmp = CaptureFullWindowSnapshot(curPx, sx, sy);
-            if (beforeBmp == null || Math.Abs(curPx.Right - targetPx.Right) > 3)
+            bool anchorLocked = isLeft
+                ? (Math.Abs(curPx.Left - targetPx.Left) <= 3)
+                : (Math.Abs(curPx.Right - targetPx.Right) <= 3);
+            if (beforeBmp == null || !anchorLocked)
             {
                 _isApplyingBounds = true;
                 try
@@ -1066,7 +1289,7 @@ namespace Toolbox.Core
                 RaiseCompactWidthChanged(_compactWidth);
             };
 
-            ExecuteCompactWidthSlideTransition(hwnd, beforeBmp, curPx, targetPx, sx, sy, applyCompactResizeCloaked, postHook);
+            ExecuteCompactWidthSlideTransition(hwnd, beforeBmp, curPx, targetPx, isLeft, sx, sy, applyCompactResizeCloaked, postHook);
         }
 
         public void EnsureVisibleInWorkArea()
@@ -1091,7 +1314,7 @@ namespace Toolbox.Core
                 if (_mode == ShellWindowMode.Compact)
                 {
                     double minW, maxW, minH;
-                    Rect ideal = ComputeCompactBounds(workArea, _compactWidth, _compactHeight, out minW, out maxW, out minH);
+                    Rect ideal = ComputeCompactBounds(workArea, _compactWidth, _compactHeight, _dockSide, out minW, out maxW, out minH);
                     _window.MinWidth = minW;
                     _window.MaxWidth = maxW;
                     _window.MinHeight = minH;
@@ -1137,7 +1360,8 @@ namespace Toolbox.Core
 
                     double w = Clamp(GetCurrentWidth(), minWsW, workArea.Width);
                     double h = Clamp(GetCurrentHeight(), minWsH, workArea.Height);
-                    double l = SafeDouble(_window.Left, workArea.Right - margin - w);
+                    double defaultL = (_dockSide == ShellDockSide.Left) ? (workArea.Left + margin) : (workArea.Right - margin - w);
+                    double l = SafeDouble(_window.Left, defaultL);
                     double t = SafeDouble(_window.Top, workArea.Top + margin);
 
                     double clampedL = Clamp(l, workArea.Left, Math.Max(workArea.Left, workArea.Right - w));
@@ -1215,6 +1439,18 @@ namespace Toolbox.Core
             out double maxWidth,
             out double minHeight)
         {
+            return ComputeCompactBounds(workArea, desiredWidth, desiredHeight, ShellDockSide.Right, out minWidth, out maxWidth, out minHeight);
+        }
+
+        public static Rect ComputeCompactBounds(
+            Rect workArea,
+            double desiredWidth,
+            double desiredHeight,
+            ShellDockSide dockSide,
+            out double minWidth,
+            out double maxWidth,
+            out double minHeight)
+        {
             double margin = ComputeAdaptiveMargin(workArea);
             double availW = Math.Max(260.0, workArea.Width - 2.0 * margin);
             double availH = Math.Max(260.0, workArea.Height - 2.0 * margin);
@@ -1229,8 +1465,10 @@ namespace Toolbox.Core
             double reqH = desiredHeight > 0 ? Clamp(desiredHeight, 540.0, 960.0) : autoH;
             double targetH = Clamp(reqH, minHeight, availH);
 
-            double targetLeft = workArea.Right - margin - targetW;
-            if (targetLeft < workArea.Left)
+            double targetLeft = (dockSide == ShellDockSide.Left)
+                ? (workArea.Left + margin)
+                : (workArea.Right - margin - targetW);
+            if (targetLeft < workArea.Left || targetLeft + targetW > workArea.Right)
                 targetLeft = workArea.Left + Math.Max(0.0, (workArea.Width - targetW) * 0.5);
 
             // Vertically centered floating companion (NOT full-height stretched!)
@@ -1245,6 +1483,20 @@ namespace Toolbox.Core
         public static Rect ComputeWorkspaceBounds(
             Rect workArea,
             double anchorRight,
+            double desiredWidth,
+            double desiredHeight,
+            double currentTop,
+            double currentHeight,
+            out double minWidth,
+            out double minHeight)
+        {
+            return ComputeWorkspaceBounds(workArea, anchorRight, ShellDockSide.Right, desiredWidth, desiredHeight, currentTop, currentHeight, out minWidth, out minHeight);
+        }
+
+        public static Rect ComputeWorkspaceBounds(
+            Rect workArea,
+            double anchorEdge,
+            ShellDockSide dockSide,
             double desiredWidth,
             double desiredHeight,
             double currentTop,
@@ -1268,7 +1520,9 @@ namespace Toolbox.Core
                 : (currentHeight > 10.0 ? currentHeight : autoWsH);
             double targetH = Clamp(reqH, minHeight, availH);
 
-            double targetLeft = anchorRight - targetW;
+            double targetLeft = (dockSide == ShellDockSide.Left)
+                ? anchorEdge
+                : (anchorEdge - targetW);
             double minLeft = workArea.Left + margin;
             double maxLeft = workArea.Right - margin - targetW;
             if (maxLeft < minLeft)
@@ -1328,12 +1582,14 @@ namespace Toolbox.Core
             BitmapSource compactBmp,
             RECT curPx,
             RECT wsPx,
+            bool isLeft,
             double sx,
             double sy,
             Action applyWorkspaceCloaked)
         {
             int seq = ++_transitionSeq;
             _isTransitioning = true;
+            _isDockSideTransitionActive = false;
             _cloakSafetyTimer.Stop();
             _cloakSafetyTimer.Start();
 
@@ -1344,14 +1600,16 @@ namespace Toolbox.Core
             double wsDipW = wsPxW / sx;
             double wsDipH = wsPxH / sy;
             double compactDipW = compactPxW / sx;
-            double compactLeftDip = Math.Max(0.0, wsDipW - compactDipW);
+            double compactLeftDip = isLeft ? 0.0 : Math.Max(0.0, wsDipW - compactDipW);
             double cornerR = _dwmRoundedSupported ? 8.0 : 0.0;
 
             try
             {
                 // Step 1: Configure fixed-size _animStage at wsPx WHILE CLOAKED (prevents any stale layered flash!).
-                // Initially show ONLY the right-anchored Compact AI window at [compactLeftDip .. wsDipW]; left is 100% transparent.
+                // Initially show ONLY the docked Compact AI window; drawer side is 100% transparent.
                 PrepareAnimStageCloaked(mainHwnd, wsPx, wsDipW, wsDipH);
+                if (_stageOpaqueBackdrop != null)
+                    _stageOpaqueBackdrop.Visibility = Visibility.Collapsed;
 
                 _stageOuterClipGeo.RadiusX = cornerR;
                 _stageOuterClipGeo.RadiusY = cornerR;
@@ -1418,47 +1676,74 @@ namespace Toolbox.Core
                                     return;
                                 }
 
-                                int wsRightPxW = ResolveWorkspaceRightSlicePx(wsPxW, compactPxW, sx);
-                                int wsDrawerPxW = Math.Max(1, wsPxW - wsRightPxW);
-                                double wsRightDipW = wsRightPxW / sx;
+                                int wsDockPxW = ResolveWorkspaceRightSlicePx(wsPxW, compactPxW, sx);
+                                int wsDrawerPxW = Math.Max(1, wsPxW - wsDockPxW);
+                                double wsDockDipW = wsDockPxW / sx;
                                 double wsDrawerDipW = wsDrawerPxW / sx;
 
-                                RECT drawerSliceRect = new RECT
+                                RECT drawerSliceRect;
+                                RECT dockSliceRect;
+                                if (isLeft)
                                 {
-                                    Left = wsPx.Left,
-                                    Top = wsPx.Top,
-                                    Right = wsPx.Left + wsDrawerPxW,
-                                    Bottom = wsPx.Bottom
-                                };
-                                RECT rightSliceRect = new RECT
+                                    dockSliceRect = new RECT
+                                    {
+                                        Left = wsPx.Left,
+                                        Top = wsPx.Top,
+                                        Right = wsPx.Left + wsDockPxW,
+                                        Bottom = wsPx.Bottom
+                                    };
+                                    drawerSliceRect = new RECT
+                                    {
+                                        Left = wsPx.Left + wsDockPxW,
+                                        Top = wsPx.Top,
+                                        Right = wsPx.Right,
+                                        Bottom = wsPx.Bottom
+                                    };
+                                }
+                                else
                                 {
-                                    Left = wsPx.Left + wsDrawerPxW,
-                                    Top = wsPx.Top,
-                                    Right = wsPx.Right,
-                                    Bottom = wsPx.Bottom
-                                };
+                                    drawerSliceRect = new RECT
+                                    {
+                                        Left = wsPx.Left,
+                                        Top = wsPx.Top,
+                                        Right = wsPx.Left + wsDrawerPxW,
+                                        Bottom = wsPx.Bottom
+                                    };
+                                    dockSliceRect = new RECT
+                                    {
+                                        Left = wsPx.Left + wsDrawerPxW,
+                                        Top = wsPx.Top,
+                                        Right = wsPx.Right,
+                                        Bottom = wsPx.Bottom
+                                    };
+                                }
 
                                 BitmapSource drawerBmp = SliceBitmap(wsFullBmp, wsPx, drawerSliceRect);
-                                BitmapSource rightWsBmp = SliceBitmap(wsFullBmp, wsPx, rightSliceRect);
+                                BitmapSource dockWsBmp = SliceBitmap(wsFullBmp, wsPx, dockSliceRect);
 
-                                // Mount sliding drawer & right-dock crossfade layers aligned cleanly at wsDrawerDipW
+                                // Mount sliding drawer & docked-panel crossfade layers aligned cleanly at card seam
                                 _stageDrawerImage.Width = wsDrawerDipW;
                                 _stageDrawerImage.Height = wsDipH;
                                 _stageDrawerImage.Source = drawerBmp;
                                 _stageDrawerImage.Opacity = 1.0;
-                                _stageDrawerTranslate.X = Math.Min(wsDrawerDipW, compactLeftDip);
+                                _stageDrawerTranslate.X = isLeft
+                                    ? Math.Min(wsDockDipW, compactDipW - wsDrawerDipW)
+                                    : Math.Min(wsDrawerDipW, compactLeftDip);
                                 _stageDrawerTranslate.Y = 0.0;
                                 _stageDrawerImage.Visibility = Visibility.Visible;
 
-                                _stageRightWsImage.Width = wsRightDipW;
+                                _stageRightWsImage.Width = wsDockDipW;
                                 _stageRightWsImage.Height = wsDipH;
-                                _stageRightWsTranslate.X = wsDrawerDipW;
+                                _stageRightWsTranslate.X = isLeft ? 0.0 : wsDrawerDipW;
                                 _stageRightWsTranslate.Y = 0.0;
-                                _stageRightWsImage.Source = rightWsBmp;
+                                _stageRightWsImage.Source = dockWsBmp;
                                 _stageRightWsImage.Opacity = 1.0;
                                 _stageRightWsImage.Visibility = Visibility.Visible;
 
-                                ConfigureSeamShadow(wsDrawerDipW, wsDipH, (compactLeftDip <= wsDrawerDipW + 1.0) ? 1.0 : 0.0);
+                                if (isLeft)
+                                    ConfigureSeamShadow(wsDockDipW, wsDipH, (compactDipW >= wsDockDipW - 1.0) ? 1.0 : 0.0, true);
+                                else
+                                    ConfigureSeamShadow(wsDrawerDipW, wsDipH, (compactLeftDip <= wsDrawerDipW + 1.0) ? 1.0 : 0.0, false);
 
                                 // Step 4: VSync-synced silky 230ms slide-out (Zero SetWindowPos during animation!)
                                 Stopwatch sw = Stopwatch.StartNew();
@@ -1467,15 +1752,29 @@ namespace Toolbox.Core
                                     double elapsed = sw.Elapsed.TotalMilliseconds;
                                     double t = Clamp(elapsed / ExpandSlideDurationMs, 0.0, 1.0);
                                     double p = 1.0 - Math.Pow(1.0 - t, 3.5);
-                                    double xLeft = (t >= 1.0) ? 0.0 : SnapToDevicePixel(compactLeftDip * (1.0 - p), sx);
-                                    double visW = Math.Max(compactDipW, wsDipW - xLeft);
 
-                                    _stageOuterClipGeo.Rect = new Rect(xLeft, 0.0, visW, wsDipH);
-                                    _stageDrawerTranslate.X = Math.Min(wsDrawerDipW, xLeft);
-                                    _stageRightCompactImage.Opacity = Math.Max(0.0, 1.0 - (p / 0.45));
-                                    _stageSeamShadow.Opacity = (xLeft < wsDrawerDipW) ? Math.Max(0.0, 1.0 - p) : 0.0;
-                                    _stageRimTranslate.X = xLeft;
-                                    _stageRimOverlay.Width = visW;
+                                    if (isLeft)
+                                    {
+                                        double xRight = (t >= 1.0) ? wsDipW : SnapToDevicePixel(compactDipW + (wsDipW - compactDipW) * p, sx);
+                                        double visW = Math.Max(compactDipW, xRight);
+                                        _stageOuterClipGeo.Rect = new Rect(0.0, 0.0, visW, wsDipH);
+                                        _stageDrawerTranslate.X = Math.Min(wsDockDipW, visW - wsDrawerDipW);
+                                        _stageRightCompactImage.Opacity = Math.Max(0.0, 1.0 - (p / 0.45));
+                                        _stageSeamShadow.Opacity = (visW > wsDockDipW) ? Math.Max(0.0, 1.0 - p) : 0.0;
+                                        _stageRimTranslate.X = 0.0;
+                                        _stageRimOverlay.Width = visW;
+                                    }
+                                    else
+                                    {
+                                        double xLeft = (t >= 1.0) ? 0.0 : SnapToDevicePixel(compactLeftDip * (1.0 - p), sx);
+                                        double visW = Math.Max(compactDipW, wsDipW - xLeft);
+                                        _stageOuterClipGeo.Rect = new Rect(xLeft, 0.0, visW, wsDipH);
+                                        _stageDrawerTranslate.X = Math.Min(wsDrawerDipW, xLeft);
+                                        _stageRightCompactImage.Opacity = Math.Max(0.0, 1.0 - (p / 0.45));
+                                        _stageSeamShadow.Opacity = (xLeft < wsDrawerDipW) ? Math.Max(0.0, 1.0 - p) : 0.0;
+                                        _stageRimTranslate.X = xLeft;
+                                        _stageRimOverlay.Width = visW;
+                                    }
 
                                     if (t >= 1.0)
                                     {
@@ -1512,6 +1811,7 @@ namespace Toolbox.Core
             BitmapSource wsFullBmp,
             RECT wsPx,
             RECT compactPx,
+            bool isLeft,
             double sx,
             double sy,
             Action applyCompactCloaked,
@@ -1519,45 +1819,70 @@ namespace Toolbox.Core
         {
             int seq = ++_transitionSeq;
             _isTransitioning = true;
+            _isDockSideTransitionActive = false;
             _cloakSafetyTimer.Stop();
             _cloakSafetyTimer.Start();
 
             int wsPxW = Math.Max(1, wsPx.Right - wsPx.Left);
             int wsPxH = Math.Max(1, wsPx.Bottom - wsPx.Top);
             int compactPxW = Math.Max(1, compactPx.Right - compactPx.Left);
-            int wsRightPxW = ResolveWorkspaceRightSlicePx(wsPxW, compactPxW, sx);
-            int wsDrawerPxW = Math.Max(1, wsPxW - wsRightPxW);
+            int wsDockPxW = ResolveWorkspaceRightSlicePx(wsPxW, compactPxW, sx);
+            int wsDrawerPxW = Math.Max(1, wsPxW - wsDockPxW);
 
             double wsDipW = wsPxW / sx;
             double wsDipH = wsPxH / sy;
             double compactDipW = compactPxW / sx;
-            double compactLeftDip = Math.Max(0.0, wsDipW - compactDipW);
-            double wsRightDipW = wsRightPxW / sx;
+            double compactLeftDip = isLeft ? 0.0 : Math.Max(0.0, wsDipW - compactDipW);
+            double wsDockDipW = wsDockPxW / sx;
             double wsDrawerDipW = wsDrawerPxW / sx;
             double cornerR = _dwmRoundedSupported ? 8.0 : 0.0;
 
             try
             {
-                RECT drawerSliceRect = new RECT
+                RECT drawerSliceRect;
+                RECT dockSliceRect;
+                if (isLeft)
                 {
-                    Left = wsPx.Left,
-                    Top = wsPx.Top,
-                    Right = wsPx.Left + wsDrawerPxW,
-                    Bottom = wsPx.Bottom
-                };
-                RECT rightSliceRect = new RECT
+                    dockSliceRect = new RECT
+                    {
+                        Left = wsPx.Left,
+                        Top = wsPx.Top,
+                        Right = wsPx.Left + wsDockPxW,
+                        Bottom = wsPx.Bottom
+                    };
+                    drawerSliceRect = new RECT
+                    {
+                        Left = wsPx.Left + wsDockPxW,
+                        Top = wsPx.Top,
+                        Right = wsPx.Right,
+                        Bottom = wsPx.Bottom
+                    };
+                }
+                else
                 {
-                    Left = wsPx.Left + wsDrawerPxW,
-                    Top = wsPx.Top,
-                    Right = wsPx.Right,
-                    Bottom = wsPx.Bottom
-                };
+                    drawerSliceRect = new RECT
+                    {
+                        Left = wsPx.Left,
+                        Top = wsPx.Top,
+                        Right = wsPx.Left + wsDrawerPxW,
+                        Bottom = wsPx.Bottom
+                    };
+                    dockSliceRect = new RECT
+                    {
+                        Left = wsPx.Left + wsDrawerPxW,
+                        Top = wsPx.Top,
+                        Right = wsPx.Right,
+                        Bottom = wsPx.Bottom
+                    };
+                }
 
                 BitmapSource drawerBmp = SliceBitmap(wsFullBmp, wsPx, drawerSliceRect);
-                BitmapSource rightWsBmp = SliceBitmap(wsFullBmp, wsPx, rightSliceRect);
+                BitmapSource dockWsBmp = SliceBitmap(wsFullBmp, wsPx, dockSliceRect);
 
                 // Step 1: Configure fixed-size _animStage at wsPx WHILE CLOAKED showing exact live Workspace
                 PrepareAnimStageCloaked(mainHwnd, wsPx, wsDipW, wsDipH);
+                if (_stageOpaqueBackdrop != null)
+                    _stageOpaqueBackdrop.Visibility = Visibility.Collapsed;
 
                 _stageOuterClipGeo.RadiusX = cornerR;
                 _stageOuterClipGeo.RadiusY = cornerR;
@@ -1567,17 +1892,17 @@ namespace Toolbox.Core
                 _stageDrawerImage.Height = wsDipH;
                 _stageDrawerImage.Source = drawerBmp;
                 _stageDrawerImage.Opacity = 1.0;
-                _stageDrawerTranslate.X = 0.0;
+                _stageDrawerTranslate.X = isLeft ? wsDockDipW : 0.0;
                 _stageDrawerTranslate.Y = 0.0;
                 _stageDrawerImage.Visibility = Visibility.Visible;
 
-                ConfigureSeamShadow(wsDrawerDipW, wsDipH, 0.0);
+                ConfigureSeamShadow(isLeft ? wsDockDipW : wsDrawerDipW, wsDipH, 0.0, isLeft);
 
-                _stageRightWsImage.Width = wsRightDipW;
+                _stageRightWsImage.Width = wsDockDipW;
                 _stageRightWsImage.Height = wsDipH;
-                _stageRightWsTranslate.X = wsDrawerDipW;
+                _stageRightWsTranslate.X = isLeft ? 0.0 : wsDrawerDipW;
                 _stageRightWsTranslate.Y = 0.0;
-                _stageRightWsImage.Source = rightWsBmp;
+                _stageRightWsImage.Source = dockWsBmp;
                 _stageRightWsImage.Opacity = 1.0;
                 _stageRightWsImage.Visibility = Visibility.Visible;
 
@@ -1635,17 +1960,33 @@ namespace Toolbox.Core
                                     double elapsed = sw.Elapsed.TotalMilliseconds;
                                     double t = Clamp(elapsed / CollapseSlideDurationMs, 0.0, 1.0);
                                     double p = 1.0 - Math.Pow(1.0 - t, 3.0);
-                                    double xLeft = (t >= 1.0) ? compactLeftDip : SnapToDevicePixel(compactLeftDip * p, sx);
-                                    double visW = Math.Max(compactDipW, wsDipW - xLeft);
 
-                                    _stageOuterClipGeo.Rect = new Rect(xLeft, 0.0, visW, wsDipH);
-                                    _stageDrawerTranslate.X = Math.Min(wsDrawerDipW, xLeft);
-                                    _stageRightCompactImage.Opacity = p;
-                                    _stageSeamShadow.Opacity = (xLeft < wsDrawerDipW)
-                                        ? ((p < 0.85) ? Math.Min(1.0, p * 3.0) : Math.Max(0.0, (1.0 - p) / 0.15))
-                                        : 0.0;
-                                    _stageRimTranslate.X = xLeft;
-                                    _stageRimOverlay.Width = visW;
+                                    if (isLeft)
+                                    {
+                                        double xRight = (t >= 1.0) ? compactDipW : SnapToDevicePixel(wsDipW - (wsDipW - compactDipW) * p, sx);
+                                        double visW = Math.Max(compactDipW, xRight);
+                                        _stageOuterClipGeo.Rect = new Rect(0.0, 0.0, visW, wsDipH);
+                                        _stageDrawerTranslate.X = Math.Min(wsDockDipW, visW - wsDrawerDipW);
+                                        _stageRightCompactImage.Opacity = p;
+                                        _stageSeamShadow.Opacity = (visW > wsDockDipW)
+                                            ? ((p < 0.85) ? Math.Min(1.0, p * 3.0) : Math.Max(0.0, (1.0 - p) / 0.15))
+                                            : 0.0;
+                                        _stageRimTranslate.X = 0.0;
+                                        _stageRimOverlay.Width = visW;
+                                    }
+                                    else
+                                    {
+                                        double xLeft = (t >= 1.0) ? compactLeftDip : SnapToDevicePixel(compactLeftDip * p, sx);
+                                        double visW = Math.Max(compactDipW, wsDipW - xLeft);
+                                        _stageOuterClipGeo.Rect = new Rect(xLeft, 0.0, visW, wsDipH);
+                                        _stageDrawerTranslate.X = Math.Min(wsDrawerDipW, xLeft);
+                                        _stageRightCompactImage.Opacity = p;
+                                        _stageSeamShadow.Opacity = (xLeft < wsDrawerDipW)
+                                            ? ((p < 0.85) ? Math.Min(1.0, p * 3.0) : Math.Max(0.0, (1.0 - p) / 0.15))
+                                            : 0.0;
+                                        _stageRimTranslate.X = xLeft;
+                                        _stageRimOverlay.Width = visW;
+                                    }
 
                                     if (t >= 1.0)
                                     {
@@ -1685,6 +2026,7 @@ namespace Toolbox.Core
             BitmapSource beforeBmp,
             RECT curPx,
             RECT targetPx,
+            bool isLeft,
             double sx,
             double sy,
             Action applyResizeCloaked,
@@ -1692,6 +2034,7 @@ namespace Toolbox.Core
         {
             int seq = ++_transitionSeq;
             _isTransitioning = true;
+            _isDockSideTransitionActive = false;
             _cloakSafetyTimer.Stop();
             _cloakSafetyTimer.Start();
 
@@ -1707,14 +2050,16 @@ namespace Toolbox.Core
             double stageDipH = Math.Max(1, stagePx.Bottom - stagePx.Top) / sy;
             double curDipW = Math.Max(1, curPx.Right - curPx.Left) / sx;
             double targetDipW = Math.Max(1, targetPx.Right - targetPx.Left) / sx;
-            double curLeftInStage = (curPx.Left - stagePx.Left) / sx;
-            double targetLeftInStage = (targetPx.Left - stagePx.Left) / sx;
+            double curLeftInStage = isLeft ? 0.0 : ((curPx.Left - stagePx.Left) / sx);
+            double targetLeftInStage = isLeft ? 0.0 : ((targetPx.Left - stagePx.Left) / sx);
             bool widening = targetDipW > curDipW;
             double cornerR = _dwmRoundedSupported ? 8.0 : 0.0;
 
             try
             {
                 PrepareAnimStageCloaked(mainHwnd, stagePx, stageDipW, stageDipH);
+                if (_stageOpaqueBackdrop != null)
+                    _stageOpaqueBackdrop.Visibility = Visibility.Collapsed;
 
                 _stageOuterClipGeo.RadiusX = cornerR;
                 _stageOuterClipGeo.RadiusY = cornerR;
@@ -1818,18 +2163,34 @@ namespace Toolbox.Core
                                     double elapsed = sw.Elapsed.TotalMilliseconds;
                                     double t = Clamp(elapsed / CompactResizeSlideDurationMs, 0.0, 1.0);
                                     double p = 1.0 - Math.Pow(1.0 - t, 3.0);
-                                    double xLeft = (t >= 1.0)
-                                        ? targetLeftInStage
-                                        : SnapToDevicePixel(curLeftInStage + (targetLeftInStage - curLeftInStage) * p, sx);
-                                    double visW = Math.Max(minVisW, stageDipW - xLeft);
 
-                                    _stageOuterClipGeo.Rect = new Rect(xLeft, 0.0, visW, stageDipH);
-                                    if (widening)
-                                        _stageRightCompactImage.Opacity = Math.Max(0.0, 1.0 - (p / 0.55));
+                                    if (isLeft)
+                                    {
+                                        double visW = (t >= 1.0)
+                                            ? targetDipW
+                                            : SnapToDevicePixel(curDipW + (targetDipW - curDipW) * p, sx);
+                                        _stageOuterClipGeo.Rect = new Rect(0.0, 0.0, visW, stageDipH);
+                                        if (widening)
+                                            _stageRightCompactImage.Opacity = Math.Max(0.0, 1.0 - (p / 0.55));
+                                        else
+                                            _stageRightCompactImage.Opacity = p;
+                                        _stageRimTranslate.X = 0.0;
+                                        _stageRimOverlay.Width = visW;
+                                    }
                                     else
-                                        _stageRightCompactImage.Opacity = p;
-                                    _stageRimTranslate.X = xLeft;
-                                    _stageRimOverlay.Width = visW;
+                                    {
+                                        double xLeft = (t >= 1.0)
+                                            ? targetLeftInStage
+                                            : SnapToDevicePixel(curLeftInStage + (targetLeftInStage - curLeftInStage) * p, sx);
+                                        double visW = Math.Max(minVisW, stageDipW - xLeft);
+                                        _stageOuterClipGeo.Rect = new Rect(xLeft, 0.0, visW, stageDipH);
+                                        if (widening)
+                                            _stageRightCompactImage.Opacity = Math.Max(0.0, 1.0 - (p / 0.55));
+                                        else
+                                            _stageRightCompactImage.Opacity = p;
+                                        _stageRimTranslate.X = xLeft;
+                                        _stageRimOverlay.Width = visW;
+                                    }
 
                                     if (t >= 1.0)
                                     {
@@ -1863,11 +2224,205 @@ namespace Toolbox.Core
             }
         }
 
+        private void ExecuteCompactDockSideGlideTransition(
+            IntPtr mainHwnd,
+            ShellDockSide targetSide,
+            BitmapSource beforeBmp,
+            RECT curPx,
+            RECT targetPx,
+            double sx,
+            double sy,
+            Action applyMirroredCompactCloaked)
+        {
+            int seq = ++_transitionSeq;
+            _isTransitioning = true;
+            _isDockSideTransitionActive = true;
+            _cloakSafetyTimer.Stop();
+            _cloakSafetyTimer.Start();
+
+            int pxW = Math.Max(1, curPx.Right - curPx.Left);
+            int pxH = Math.Max(1, curPx.Bottom - curPx.Top);
+            double dipW = pxW / sx;
+            double dipH = pxH / sy;
+            double cornerR = _dwmRoundedSupported ? 8.0 : 0.0;
+            double travelDir = (targetSide == ShellDockSide.Left) ? -1.0 : 1.0;
+
+            try
+            {
+                // Stage stays exact Compact window size (fast GPU translation via SWP_NOSIZE; zero resize churn!)
+                PrepareAnimStageCloaked(mainHwnd, curPx, dipW, dipH);
+
+                if (_stageOpaqueBackdrop != null)
+                {
+                    _stageOpaqueBackdrop.Background = ResolveAppBgBrush();
+                    _stageOpaqueBackdrop.Visibility = Visibility.Visible;
+                }
+
+                _stageOuterClipGeo.RadiusX = cornerR;
+                _stageOuterClipGeo.RadiusY = cornerR;
+                _stageOuterClipGeo.Rect = new Rect(0.0, 0.0, dipW, dipH);
+
+                _stageDrawerImage.Source = null;
+                _stageDrawerImage.Visibility = Visibility.Collapsed;
+                _stageSeamShadow.Visibility = Visibility.Collapsed;
+
+                _stageRightWsImage.Source = null;
+                _stageRightWsImage.Visibility = Visibility.Collapsed;
+                _stageRightWsImage.Opacity = 0.0;
+
+                _stageRightCompactImage.Width = dipW;
+                _stageRightCompactImage.Height = dipH;
+                _stageRightCompactTranslate.X = 0.0;
+                _stageRightCompactTranslate.Y = 0.0;
+                _stageRightCompactImage.Source = beforeBmp;
+                _stageRightCompactImage.Opacity = 1.0;
+                _stageRightCompactImage.Visibility = Visibility.Visible;
+
+                ConfigureRimOverlay(0.0, 0.0, dipW, dipH, cornerR);
+                _animStage.UpdateLayout();
+
+                WaitRenderTicks(seq, 2, delegate
+                {
+                    if (seq != _transitionSeq) return;
+                    try
+                    {
+                        UncloakAnimStageVisible();
+                        SafeDwmFlush();
+
+                        SetWindowCloaked(mainHwnd, true);
+                        _isCloaked = true;
+
+                        _isApplyingBounds = true;
+                        try
+                        {
+                            if (applyMirroredCompactCloaked != null)
+                                applyMirroredCompactCloaked();
+                        }
+                        finally
+                        {
+                            _isApplyingBounds = false;
+                        }
+                        ApplyDwmWindowChrome(_isDarkTheme);
+
+                        WaitRenderTicks(seq, 2, delegate
+                        {
+                            if (seq != _transitionSeq) return;
+                            try
+                            {
+                                BitmapSource afterBmp = CaptureFullWindowSnapshot(targetPx, sx, sy);
+                                if (afterBmp == null)
+                                {
+                                    FinishDockSideCloakedHandoff(mainHwnd, targetSide);
+                                    return;
+                                }
+
+                                double targetDipW = Math.Max(1, targetPx.Right - targetPx.Left) / sx;
+                                double targetDipH = Math.Max(1, targetPx.Bottom - targetPx.Top) / sy;
+
+                                _stageRightWsImage.Width = targetDipW;
+                                _stageRightWsImage.Height = targetDipH;
+                                _stageRightWsTranslate.X = -travelDir * 18.0;
+                                _stageRightWsTranslate.Y = 0.0;
+                                _stageRightWsImage.Source = afterBmp;
+                                _stageRightWsImage.Opacity = 0.0;
+                                _stageRightWsImage.Visibility = Visibility.Visible;
+
+                                IntPtr stageHwnd = new WindowInteropHelper(_animStage).Handle;
+                                Stopwatch sw = Stopwatch.StartNew();
+                                RunRenderLoop(seq, delegate
+                                {
+                                    double elapsed = sw.Elapsed.TotalMilliseconds;
+                                    double t = Clamp(elapsed / DockSideGlideDurationMs, 0.0, 1.0);
+                                    double p = EvalSilkyGlideBezier(t);
+
+                                    int curX = (t >= 1.0)
+                                        ? targetPx.Left
+                                        : (int)Math.Round(curPx.Left + (targetPx.Left - curPx.Left) * p);
+                                    int curY = (t >= 1.0)
+                                        ? targetPx.Top
+                                        : (int)Math.Round(curPx.Top + (targetPx.Top - curPx.Top) * p);
+
+                                    if (stageHwnd != IntPtr.Zero)
+                                    {
+                                        SetWindowPos(stageHwnd, IntPtr.Zero, curX, curY, 0, 0,
+                                            SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE | SWP_NOOWNERZORDER);
+                                    }
+
+                                    // Synchronized silky internal layout morph over solid AppBg backdrop
+                                    double beforeOp = 1.0 - SmoothStep(0.08, 0.56, p);
+                                    double afterOp = SmoothStep(0.04, 0.62, p);
+
+                                    _stageRightCompactImage.Opacity = (t >= 1.0) ? 0.0 : beforeOp;
+                                    _stageRightCompactTranslate.X = (t >= 1.0) ? (travelDir * 18.0) : (travelDir * 18.0 * (1.0 - beforeOp));
+
+                                    _stageRightWsImage.Opacity = (t >= 1.0) ? 1.0 : afterOp;
+                                    _stageRightWsTranslate.X = (t >= 1.0) ? 0.0 : (-travelDir * 18.0 * (1.0 - afterOp));
+
+                                    if (t >= 1.0)
+                                    {
+                                        FinishDockSideCloakedHandoff(mainHwnd, targetSide);
+                                        return true;
+                                    }
+                                    return false;
+                                });
+                            }
+                            catch
+                            {
+                                ForceRestoreFromCloak();
+                                PersistDockSide(targetSide);
+                                RaiseDockSideTransitionCompleted(targetSide);
+                            }
+                        });
+                    }
+                    catch
+                    {
+                        ForceRestoreFromCloak();
+                        PersistDockSide(targetSide);
+                        RaiseDockSideTransitionCompleted(targetSide);
+                    }
+                });
+            }
+            catch
+            {
+                ForceRestoreFromCloak();
+                PersistDockSide(targetSide);
+                RaiseDockSideTransitionCompleted(targetSide);
+            }
+        }
+
+        private void FinishDockSideCloakedHandoff(IntPtr mainHwnd, ShellDockSide targetSide)
+        {
+            try
+            {
+                SafeDwmFlush();
+                if (_isCloaked)
+                {
+                    SetWindowCloaked(mainHwnd, false);
+                    _isCloaked = false;
+                }
+                SafeDwmFlush();
+                HideAnimStage();
+                _cloakSafetyTimer.Stop();
+                _isTransitioning = false;
+                _isDockSideTransitionActive = false;
+
+                PersistDockSide(targetSide);
+                RaiseDockSideTransitionCompleted(targetSide);
+            }
+            catch
+            {
+                ForceRestoreFromCloak();
+                PersistDockSide(targetSide);
+                RaiseDockSideTransitionCompleted(targetSide);
+            }
+        }
+
         private void ExecuteCollapseFromMaximizedTransition(
             IntPtr mainHwnd,
             BitmapSource wsFullBmp,
             RECT maxPx,
             RECT compactPx,
+            bool isLeft,
             double sx,
             double sy,
             Action applyCompactCloaked,
@@ -1875,6 +2430,7 @@ namespace Toolbox.Core
         {
             int seq = ++_transitionSeq;
             _isTransitioning = true;
+            _isDockSideTransitionActive = false;
             _cloakSafetyTimer.Stop();
             _cloakSafetyTimer.Start();
 
@@ -1894,6 +2450,8 @@ namespace Toolbox.Core
             try
             {
                 PrepareAnimStageCloaked(mainHwnd, maxPx, maxDipW, maxDipH);
+                if (_stageOpaqueBackdrop != null)
+                    _stageOpaqueBackdrop.Visibility = Visibility.Collapsed;
 
                 _stageOuterClipGeo.RadiusX = 0.0;
                 _stageOuterClipGeo.RadiusY = 0.0;
@@ -1974,7 +2532,9 @@ namespace Toolbox.Core
                                     _stageOuterClipGeo.RadiusY = curR;
                                     _stageOuterClipGeo.Rect = new Rect(curL, curT, curW, curH);
 
-                                    _stageDrawerTranslate.X = targetDipL * p * 0.4;
+                                    _stageDrawerTranslate.X = isLeft
+                                        ? (-(maxDipW - targetDipW) * p * 0.14)
+                                        : (targetDipL * p * 0.4);
                                     _stageDrawerImage.Opacity = Math.Max(0.0, 1.0 - p * 1.35);
                                     _stageRightCompactImage.Opacity = Math.Min(1.0, p * 1.25);
 
@@ -2030,6 +2590,7 @@ namespace Toolbox.Core
         {
             int seq = ++_transitionSeq;
             _isTransitioning = true;
+            _isDockSideTransitionActive = false;
             _cloakSafetyTimer.Stop();
             _cloakSafetyTimer.Start();
 
@@ -2082,6 +2643,8 @@ namespace Toolbox.Core
                     double cornerR = (!skipCornerClip && _dwmRoundedSupported) ? 8.0 : 0.0;
 
                     PrepareAnimStageCloaked(mainHwnd, bridgePx, dipW, dipH);
+                    if (_stageOpaqueBackdrop != null)
+                        _stageOpaqueBackdrop.Visibility = Visibility.Collapsed;
 
                     _stageOuterClipGeo.RadiusX = cornerR;
                     _stageOuterClipGeo.RadiusY = cornerR;
@@ -2233,6 +2796,7 @@ namespace Toolbox.Core
             }
             HideAnimStage();
             _isTransitioning = false;
+            _isDockSideTransitionActive = false;
         }
 
         private void EnsureAnimStage()
@@ -2240,6 +2804,16 @@ namespace Toolbox.Core
             if (_animStage != null) return;
 
             _stageOuterClipGeo = new RectangleGeometry(new Rect(0.0, 0.0, 1.0, 1.0), 8.0, 8.0);
+
+            _stageOpaqueBackdrop = new Border
+            {
+                HorizontalAlignment = HorizontalAlignment.Stretch,
+                VerticalAlignment = VerticalAlignment.Stretch,
+                Background = Brushes.Transparent,
+                IsHitTestVisible = false,
+                Visibility = Visibility.Collapsed
+            };
+            Panel.SetZIndex(_stageOpaqueBackdrop, 0);
 
             _stageDrawerTranslate = new TranslateTransform(0.0, 0.0);
             _stageDrawerImage = new Image
@@ -2298,6 +2872,7 @@ namespace Toolbox.Core
                 Clip = _stageOuterClipGeo,
                 ClipToBounds = true
             };
+            _stageContentClipHost.Children.Add(_stageOpaqueBackdrop);
             _stageContentClipHost.Children.Add(_stageDrawerImage);
             _stageContentClipHost.Children.Add(_stageSeamShadow);
             _stageContentClipHost.Children.Add(_stageRightWsImage);
@@ -2447,9 +3022,12 @@ namespace Toolbox.Core
                     if (_animStage.IsVisible)
                         _animStage.Hide();
                 }
+                if (_stageOpaqueBackdrop != null) _stageOpaqueBackdrop.Visibility = Visibility.Collapsed;
                 if (_stageDrawerImage != null) _stageDrawerImage.Source = null;
                 if (_stageRightWsImage != null) _stageRightWsImage.Source = null;
                 if (_stageRightCompactImage != null) _stageRightCompactImage.Source = null;
+                if (_stageRightWsTranslate != null) { _stageRightWsTranslate.X = 0.0; _stageRightWsTranslate.Y = 0.0; }
+                if (_stageRightCompactTranslate != null) { _stageRightCompactTranslate.X = 0.0; _stageRightCompactTranslate.Y = 0.0; }
             }
             catch
             {
@@ -2467,7 +3045,7 @@ namespace Toolbox.Core
             _stageRimOverlay.BorderBrush = ResolveWindowRimBrush();
         }
 
-        private void ConfigureSeamShadow(double rightDockX, double height, double initialOpacity)
+        private void ConfigureSeamShadow(double seamX, double height, double initialOpacity, bool dockOnLeft)
         {
             if (_stageSeamShadow == null) return;
             const double shadowW = 12.0;
@@ -2477,17 +3055,76 @@ namespace Toolbox.Core
                 StartPoint = new Point(0.0, 0.5),
                 EndPoint = new Point(1.0, 0.5)
             };
-            grad.GradientStops.Add(new GradientStop(Color.FromArgb(0, 0, 0, 0), 0.0));
-            grad.GradientStops.Add(new GradientStop(Color.FromArgb(edgeAlpha, 0, 0, 0), 1.0));
+            if (dockOnLeft)
+            {
+                grad.GradientStops.Add(new GradientStop(Color.FromArgb(edgeAlpha, 0, 0, 0), 0.0));
+                grad.GradientStops.Add(new GradientStop(Color.FromArgb(0, 0, 0, 0), 1.0));
+            }
+            else
+            {
+                grad.GradientStops.Add(new GradientStop(Color.FromArgb(0, 0, 0, 0), 0.0));
+                grad.GradientStops.Add(new GradientStop(Color.FromArgb(edgeAlpha, 0, 0, 0), 1.0));
+            }
             grad.Freeze();
 
             _stageSeamShadow.Background = grad;
             _stageSeamShadow.Width = shadowW;
             _stageSeamShadow.Height = height;
-            _stageSeamTranslate.X = Math.Max(0.0, rightDockX - shadowW);
+            _stageSeamTranslate.X = dockOnLeft ? seamX : Math.Max(0.0, seamX - shadowW);
             _stageSeamTranslate.Y = 0.0;
             _stageSeamShadow.Opacity = initialOpacity;
             _stageSeamShadow.Visibility = Visibility.Visible;
+        }
+
+        private Brush ResolveAppBgBrush()
+        {
+            try
+            {
+                Brush b = _window.TryFindResource("AppBg") as Brush;
+                if (b != null) return b;
+            }
+            catch
+            {
+            }
+            if (_window.Background != null) return _window.Background;
+            SolidColorBrush fallback = new SolidColorBrush(_isDarkTheme ? Color.FromRgb(0x20, 0x20, 0x22) : Color.FromRgb(0xF5, 0xF6, 0xF8));
+            fallback.Freeze();
+            return fallback;
+        }
+
+        /// <summary>
+        /// Evaluates cubic-bezier(0.22, 1.0, 0.36, 1.0) — immediate responsive departure,
+        /// swift effortless travel, and velvety magnetic cushion landing.
+        /// </summary>
+        private static double EvalSilkyGlideBezier(double t)
+        {
+            if (t <= 0.0) return 0.0;
+            if (t >= 1.0) return 1.0;
+
+            const double x1 = 0.22;
+            const double y1 = 1.0;
+            const double x2 = 0.36;
+            const double y2 = 1.0;
+
+            double u = t;
+            for (int i = 0; i < 6; i++)
+            {
+                double inv = 1.0 - u;
+                double bx = 3.0 * inv * inv * u * x1 + 3.0 * inv * u * u * x2 + u * u * u;
+                double dbx = 3.0 * inv * inv * x1 + 6.0 * inv * u * (x2 - x1) + 3.0 * u * u * (1.0 - x2);
+                if (Math.Abs(dbx) < 1e-6) break;
+                u = Clamp(u - (bx - t) / dbx, 0.0, 1.0);
+            }
+
+            double iu = 1.0 - u;
+            return Clamp(3.0 * iu * iu * u * y1 + 3.0 * iu * u * u * y2 + u * u * u, 0.0, 1.0);
+        }
+
+        private static double SmoothStep(double edge0, double edge1, double x)
+        {
+            if (edge1 <= edge0) return x >= edge1 ? 1.0 : 0.0;
+            double t = Clamp((x - edge0) / (edge1 - edge0), 0.0, 1.0);
+            return t * t * (3.0 - 2.0 * t);
         }
 
         private Color ResolveWindowRimColor(bool isDark)
@@ -2928,6 +3565,7 @@ namespace Toolbox.Core
                 _stageRoot = null;
                 _stageContentClipHost = null;
                 _stageOuterClipGeo = null;
+                _stageOpaqueBackdrop = null;
                 _stageDrawerImage = null;
                 _stageDrawerTranslate = null;
                 _stageSeamShadow = null;
@@ -3004,6 +3642,22 @@ namespace Toolbox.Core
             return val;
         }
 
+        private void PersistDockSide(ShellDockSide side)
+        {
+            if (_settings == null) return;
+            if (_settings.HasLoadError || _settings.MigrationFailed || _settings.IsUsingFallbackDefaults)
+                return;
+            try
+            {
+                string formatted = FormatDockSide(side);
+                if (!string.Equals(_settings.LayoutDockSide, formatted, StringComparison.OrdinalIgnoreCase))
+                    _settings.ApplyLayoutDockSide(formatted, true);
+            }
+            catch
+            {
+            }
+        }
+
         private void RaiseModeChanged(ShellWindowMode mode)
         {
             Action<ShellWindowMode> h = ModeChanged;
@@ -3020,6 +3674,18 @@ namespace Toolbox.Core
         {
             Action<double> h = CompactWidthChanged;
             if (h != null) h(width);
+        }
+
+        private void RaiseDockSideChanged(ShellDockSide side)
+        {
+            Action<ShellDockSide> h = DockSideChanged;
+            if (h != null) h(side);
+        }
+
+        private void RaiseDockSideTransitionCompleted(ShellDockSide side)
+        {
+            Action<ShellDockSide> h = DockSideTransitionCompleted;
+            if (h != null) h(side);
         }
     }
 }

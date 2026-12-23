@@ -23,6 +23,163 @@ namespace Toolbox.Dieline
         }
     }
 
+    public sealed class DielineBoxProfile
+    {
+        public string Summary { get; set; }
+        public string Pros { get; set; }
+        public string Cons { get; set; }
+        public string MaterialClass { get; set; }
+        public double RecommendedMinBoardMm { get; set; }
+        public double RecommendedMaxBoardMm { get; set; }
+        public double DefaultBoardMm { get; set; }
+        public string RecommendedMaterialName { get; set; }
+        public int LoadRating { get; set; }
+        public bool HasBuiltInWindow { get; set; }
+        public bool HasHandle { get; set; }
+        public bool HasHanger { get; set; }
+        public bool HasTearZipper { get; set; }
+        public bool IsDoubleWall { get; set; }
+        public bool IsGlueFree { get; set; }
+        public bool IsRigidGift { get; set; }
+        public bool IsDisplay { get; set; }
+        public bool IsDividerOrInsert { get; set; }
+        public bool IsTuckBox { get; set; }
+        public string[] Scenarios { get; set; }
+        public string[] StructuralTags { get; set; }
+
+        public DielineBoxProfile()
+        {
+            Summary = "";
+            Pros = "";
+            Cons = "";
+            MaterialClass = "Card";
+            RecommendedMinBoardMm = 0.35;
+            RecommendedMaxBoardMm = 1.5;
+            DefaultBoardMm = 0.5;
+            RecommendedMaterialName = "厚卡";
+            LoadRating = 2;
+            Scenarios = new string[0];
+            StructuralTags = new string[0];
+        }
+
+        public Dictionary<string, object> ToDictionary()
+        {
+            Dictionary<string, object> d = new Dictionary<string, object>();
+            d["summary"] = Summary ?? "";
+            d["pros"] = Pros ?? "";
+            d["cons"] = Cons ?? "";
+            d["materialClass"] = MaterialClass ?? "Card";
+            d["recommendedMinBoardMm"] = RecommendedMinBoardMm;
+            d["recommendedMaxBoardMm"] = RecommendedMaxBoardMm;
+            d["defaultBoardMm"] = DefaultBoardMm;
+            d["recommendedMaterial"] = RecommendedMaterialName ?? "";
+            d["loadRating"] = LoadRating;
+            d["hasBuiltInWindow"] = HasBuiltInWindow;
+            d["hasHandle"] = HasHandle;
+            d["hasHanger"] = HasHanger;
+            d["hasTearZipper"] = HasTearZipper;
+            d["isDoubleWall"] = IsDoubleWall;
+            d["isGlueFree"] = IsGlueFree;
+            d["isRigidGift"] = IsRigidGift;
+            d["isDisplay"] = IsDisplay;
+            d["isDividerOrInsert"] = IsDividerOrInsert;
+            d["isTuckBox"] = IsTuckBox;
+            d["scenarios"] = Scenarios != null ? new List<string>(Scenarios) : new List<string>();
+            d["structuralTags"] = StructuralTags != null ? new List<string>(StructuralTags) : new List<string>();
+            return d;
+        }
+    }
+
+    public sealed class DielineRecommendationQuery
+    {
+        public string Query { get; set; }
+        public string ProductName { get; set; }
+        public string Scenario { get; set; }
+        public string LoadLevel { get; set; }
+        public double? LengthMm { get; set; }
+        public double? WidthMm { get; set; }
+        public double? HeightMm { get; set; }
+        public bool? RequireWindow { get; set; }
+        public bool? RequireHandle { get; set; }
+        public bool? RequireHanger { get; set; }
+        public bool? RequireGlueFree { get; set; }
+        public bool? RequireDoubleWall { get; set; }
+        public bool? RequireTearStrip { get; set; }
+        public bool? PreferRigidGift { get; set; }
+        public List<string> ExcludedKeywords { get; set; }
+        public int Limit { get; set; }
+
+        public DielineRecommendationQuery()
+        {
+            Query = "";
+            ProductName = "";
+            Scenario = "";
+            LoadLevel = "";
+            ExcludedKeywords = new List<string>();
+            Limit = 5;
+        }
+    }
+
+    public sealed class DielineRecommendation
+    {
+        public DielineDesign Design { get; set; }
+        public DielineBoxProfile Profile { get; set; }
+        public int Score { get; set; }
+        public List<string> MatchedReasons { get; set; }
+        public List<string> TradeOffs { get; set; }
+        public string RecommendedMaterial { get; set; }
+        public double RecommendedBoardMm { get; set; }
+        public string RecommendedOrientation { get; set; }
+        public double SuggestedL { get; set; }
+        public double SuggestedW { get; set; }
+        public double SuggestedH { get; set; }
+
+        public DielineRecommendation()
+        {
+            MatchedReasons = new List<string>();
+            TradeOffs = new List<string>();
+            RecommendedMaterial = "";
+            RecommendedOrientation = "";
+        }
+
+        public Dictionary<string, object> ToDictionary()
+        {
+            Dictionary<string, object> d = new Dictionary<string, object>();
+            if (Design != null)
+            {
+                d["id"] = Design.Id;
+                d["code"] = Design.Code;
+                d["name"] = Design.Name;
+                d["group"] = Design.Group;
+                d["family"] = Design.Family.ToString();
+                d["supportsWindow"] = Design.SupportsWindow;
+                d["isLockBottom"] = Design.IsLockBottomBox;
+                d["isFactoryMailer"] = Design.IsFactoryMailer;
+            }
+            d["score"] = Score;
+            d["reasons"] = new List<string>(MatchedReasons);
+            d["tradeOffs"] = new List<string>(TradeOffs);
+            d["recommendedMaterial"] = RecommendedMaterial ?? "";
+            d["recommendedBoardMm"] = RecommendedBoardMm;
+            d["recommendedOrientation"] = RecommendedOrientation ?? "";
+            if (SuggestedL > 0 && SuggestedW > 0)
+            {
+                d["suggestedL"] = SuggestedL;
+                d["suggestedW"] = SuggestedW;
+                if (SuggestedH > 0) d["suggestedH"] = SuggestedH;
+            }
+            if (Profile != null)
+            {
+                d["summary"] = Profile.Summary ?? "";
+                d["pros"] = Profile.Pros ?? "";
+                d["cons"] = Profile.Cons ?? "";
+                d["loadRating"] = Profile.LoadRating;
+                d["materialClass"] = Profile.MaterialClass ?? "";
+            }
+            return d;
+        }
+    }
+
     public sealed class DielineDesign
     {
         private static readonly int[] NoHeightIds = new int[] { 77, 79, 109, 115, 117, 205, 209, 214 };
@@ -136,6 +293,178 @@ namespace Toolbox.Dieline
             }
         }
 
+        public DielineBoxProfile Profile
+        {
+            get { return DielineCatalog.GetProfile(Id); }
+        }
+
+        public bool HasGlueFlap
+        {
+            get
+            {
+                DielineStyleId f = Family;
+                bool mail = f == DielineStyleId.Mailer || f == DielineStyleId.MailerLock || f == DielineStyleId.Return;
+                return (!mail && f != DielineStyleId.Flat && (f != DielineStyleId.Tray || Id < 58 || Id == 206))
+                    || Array.IndexOf(FlatGlueIds, Id) >= 0;
+            }
+        }
+
+        public bool HasDoubleWallRollOver
+        {
+            get
+            {
+                if (IsFactoryMailer) return true;
+                bool mail = Family == DielineStyleId.Mailer || Family == DielineStyleId.MailerLock || Family == DielineStyleId.Return;
+                if (mail && Id != 19 && Id != 57) return true;
+                if (Family == DielineStyleId.Tray && Id >= 58 && Id <= 64) return true;
+                return false;
+            }
+        }
+
+        public bool HasBuiltInWindow
+        {
+            get
+            {
+                return Id == 25 || Id == 129 || Id == 204 || Id == 210 || Id == 211 || Id == 214;
+            }
+        }
+
+        public bool WindowOnTopLid
+        {
+            get
+            {
+                return Family == DielineStyleId.Mailer
+                    || Family == DielineStyleId.MailerLock
+                    || Family == DielineStyleId.Return
+                    || Family == DielineStyleId.Tray
+                    || Family == DielineStyleId.LidBase
+                    || Family == DielineStyleId.Book
+                    || Family == DielineStyleId.Drawer
+                    || Family == DielineStyleId.Display;
+            }
+        }
+
+        public string[] GetApplicableParamKeys()
+        {
+            List<string> keys = new List<string>();
+            HashSet<string> seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            Action<string> addKey = delegate(string k)
+            {
+                if (!string.IsNullOrWhiteSpace(k) && seen.Add(k))
+                    keys.Add(k);
+            };
+
+            DielineFieldSpec[] visible = GetVisibleFields();
+            for (int i = 0; i < visible.Length; i++)
+                addKey(visible[i].Key);
+
+            addKey("Basis");
+
+            DielineStyleId f = Family;
+            bool isMailer = f == DielineStyleId.Mailer || f == DielineStyleId.MailerLock || f == DielineStyleId.Return;
+            bool isCartonOrLock = f == DielineStyleId.Reverse || f == DielineStyleId.Straight || f == DielineStyleId.Lock || f == DielineStyleId.Hanger || f == DielineStyleId.Handle || f == DielineStyleId.Tissue;
+
+            if (isMailer)
+            {
+                addKey("Gap"); // Mailer bridge alias (背脊)
+                addKey("Ear"); // Alias for SideEar
+            }
+            if (isCartonOrLock && Id != 71 && Id != 72 && f != DielineStyleId.Handle)
+            {
+                addKey("Lock"); // Alias for LockSlit
+            }
+            if (isMailer || isCartonOrLock || f == DielineStyleId.Case || f == DielineStyleId.HalfCase || f == DielineStyleId.Tray || f == DielineStyleId.LidBase || f == DielineStyleId.Book || f == DielineStyleId.Drawer)
+            {
+                addKey("EnableRelief");
+                addKey("ReliefGap");
+            }
+            if (HasDoubleWallRollOver || Id == 16 || Id == 30 || Id == 67 || Id == 123 || Id == 125)
+            {
+                addKey("SlotWidth");
+            }
+            if (HasDoubleWallRollOver || f == DielineStyleId.Bag || (IsLockBottomBox && !IsSnapLockBottom))
+            {
+                addKey("EnableReverseCrease");
+            }
+            if (SupportsPanelPositions && Id != 71 && Id != 72)
+            {
+                addKey("TopPanelPos");
+            }
+            if (IsSnapLockBottom)
+            {
+                addKey("BottomMainPos");
+                addKey("BottomDoubleLock");
+            }
+            if (IsTubularCarton && SupportsHeight)
+            {
+                addKey("BottomOrientation");
+            }
+            addKey("Custom");
+            return keys.ToArray();
+        }
+
+        public bool IsParamApplicable(string key)
+        {
+            if (string.IsNullOrWhiteSpace(key))
+                return false;
+            string canonical = NormalizeParamKeyForApplicability(key);
+            if (string.IsNullOrEmpty(canonical))
+                return true; // Non-structural / UI / session control keys are always allowed
+            string[] allowed = GetApplicableParamKeys();
+            for (int i = 0; i < allowed.Length; i++)
+            {
+                if (string.Equals(allowed[i], canonical, StringComparison.OrdinalIgnoreCase))
+                    return true;
+            }
+            return false;
+        }
+
+        private static string NormalizeParamKeyForApplicability(string key)
+        {
+            string k = key.Trim().ToLowerInvariant();
+            if (k == "l" || k == "length") return "L";
+            if (k == "w" || k == "width") return "W";
+            if (k == "h" || k == "height") return "H";
+            if (k == "board" || k == "thickness" || k == "material" || k == "stock" || k == "paper") return "Board";
+            if (k == "basis" || k == "dimensionbasis") return "Basis";
+            if (k == "glue") return "Glue";
+            if (k == "tuck") return "Tuck";
+            if (k == "ear") return "Ear";
+            if (k == "radius") return "Radius";
+            if (k == "finger") return "Finger";
+            if (k == "gap") return "Gap";
+            if (k == "lid") return "Lid";
+            if (k == "slot") return "Slot";
+            if (k == "wrap") return "Wrap";
+            if (k == "hole") return "Hole";
+            if (k == "lock") return "Lock";
+            if (k == "lockslit" || k == "锁口") return "LockSlit";
+            if (k == "rows") return "Rows";
+            if (k == "cols") return "Cols";
+            if (k == "enablerelief" || k == "relief" || k == "watergapenabled") return "EnableRelief";
+            if (k == "reliefgap" || k == "watergap") return "ReliefGap";
+            if (k == "slotwidth" || k == "lockslotwidth") return "SlotWidth";
+            if (k == "enablereversecrease" || k == "reversecrease") return "EnableReverseCrease";
+            if (k == "foldflap" || k == "折边") return "FoldFlap";
+            if (k == "tabh" || k == "凸a") return "TabH";
+            if (k == "tabw" || k == "凸b") return "TabW";
+            if (k == "sideear" || k == "侧耳") return "SideEar";
+            if (k == "lidear" || k == "盖耳") return "LidEar";
+            if (k == "bevel" || k == "斜距") return "Bevel";
+            if (k == "toppanelpos" || k == "盖子位置") return "TopPanelPos";
+            if (k == "bottommainpos" || k == "底部大片位置" || k == "flipbottomlock") return "BottomMainPos";
+            if (k == "bottomdoublelock" || k == "底部双插") return "BottomDoubleLock";
+            if (k == "footh" || k == "插脚高") return "FootH";
+            if (k == "footw" || k == "插脚宽") return "FootW";
+            if (k == "bottomorientation" || k == "orientation" || k == "lockbottomorientation" || k == "锁底面朝向") return "BottomOrientation";
+            if (k == "winw" || k == "windowwidth" || k == "window" || k == "haswindow") return "WinW";
+            if (k == "winh" || k == "windowheight") return "WinH";
+            if (k == "offsetx" || k == "windowoffsetx") return "OffsetX";
+            if (k == "offsety" || k == "windowoffsety") return "OffsetY";
+            if (k == "custom" || k == "customlines") return "Custom";
+            return "";
+        }
+
         public string HintText
         {
             get
@@ -157,6 +486,9 @@ namespace Toolbox.Dieline
                 if (Id == 39) return "自动配盖，间隙按单边计算";
                 if (Id == 114 || Id == 206) return "横纵隔板插槽反向，按设定行列拆件";
                 if (Id == 205 || Id == 214) return "长为筒长，宽为三角形边长";
+                DielineBoxProfile prof = DielineCatalog.GetProfile(Id);
+                if (prof != null && !string.IsNullOrEmpty(prof.Summary))
+                    return prof.Summary;
                 if (Id <= 160) return "参考结构重建 · 含避位水口与实体锁槽，请先试切折样";
                 return "扩展模板 · 请先试切折样";
             }
@@ -228,7 +560,7 @@ namespace Toolbox.Dieline
                 s.SlotWidth = 0;
                 if (Id == 216) { s.L = 320; s.W = 220; s.H = 70; s.Board = 2.0; s.Slot = 4.5; }
                 if (Id == 219) { s.L = 340; s.W = 190; s.H = 55; s.Board = 1.5; s.Slot = 4; }
-                if (Id == 220) { s.L = 310; s.W = 200; s.H = 75; s.Board = 2.0; s.Hole = 40; s.Slot = 4.5; }
+                if (Id == 220) { s.L = 310; s.W = 200; s.H = 75; s.Board = 2.0; s.Hole = 85; s.Slot = 4.5; }
                 if (Id == 222) { s.L = 300; s.W = 200; s.H = 70; s.Board = 1.5; s.Slot = 4; }
             }
             return s;
@@ -320,6 +652,7 @@ namespace Toolbox.Dieline
         private static readonly Dictionary<int, DielineDesign> _byId = _all.ToDictionary(d => d.Id);
         private static readonly Dictionary<string, DielineDesign> _byCode = CreateCodeMap(_all);
         private static readonly Dictionary<string, int> _canonicalAliases = CreateCanonicalAliases();
+        private static readonly Dictionary<int, DielineBoxProfile> _profiles = CreateProfiles(_all);
 
         public static readonly ReadOnlyCollection<DielineDesign> All = new ReadOnlyCollection<DielineDesign>(_all);
         public static readonly string[] Categories = _all.Select(z => z.Group).Distinct().ToArray();
@@ -817,35 +1150,82 @@ namespace Toolbox.Dieline
             if (nameNorm.IndexOf(q, StringComparison.Ordinal) >= 0) score = Math.Max(score, 700 - (nameNorm.Length - q.Length));
             if (groupNorm.IndexOf(q, StringComparison.Ordinal) >= 0) score = Math.Max(score, 520);
 
+            DielineBoxProfile prof = GetProfile(d.Id);
+            List<string> extraTokens = new List<string>();
             if (d.Aliases != null)
             {
                 for (int i = 0; i < d.Aliases.Length; i++)
                 {
                     string aliasNorm = NormalizeQuery(d.Aliases[i]);
+                    if (aliasNorm.Length == 0) continue;
+                    extraTokens.Add(aliasNorm);
                     if (string.Equals(aliasNorm, q, StringComparison.Ordinal))
                         score = Math.Max(score, 620);
                     else if (aliasNorm.IndexOf(q, StringComparison.Ordinal) >= 0 || (aliasNorm.Length >= 2 && q.IndexOf(aliasNorm, StringComparison.Ordinal) >= 0))
                         score = Math.Max(score, 480);
                 }
             }
-
-            if (score == 0 && tokens.Length > 1)
+            if (prof != null)
             {
-                bool allMatch = true;
-                string aliasBlob = d.Aliases != null ? string.Join("|", d.Aliases.Select(NormalizeQuery).ToArray()) : "";
-                string searchable = combined + "|" + aliasBlob;
-                for (int i = 0; i < tokens.Length; i++)
+                if (prof.StructuralTags != null)
                 {
-                    if (searchable.IndexOf(tokens[i], StringComparison.Ordinal) < 0)
+                    for (int i = 0; i < prof.StructuralTags.Length; i++)
                     {
-                        allMatch = false;
-                        break;
+                        string t = NormalizeQuery(prof.StructuralTags[i]);
+                        if (t.Length > 0) extraTokens.Add(t);
                     }
                 }
-                if (allMatch) score = 580;
+                if (prof.Scenarios != null)
+                {
+                    for (int i = 0; i < prof.Scenarios.Length; i++)
+                    {
+                        string sc = NormalizeQuery(prof.Scenarios[i]);
+                        if (sc.Length > 0) extraTokens.Add(sc);
+                    }
+                }
             }
 
-            // Rank N15 and HX24 right at the top when searching "飞机盒"
+            string searchable = combined + (extraTokens.Count > 0 ? ("|" + string.Join("|", extraTokens.ToArray())) : "");
+
+            // Evaluate multi-token matches additively even when one token already matched an alias
+            if (tokens.Length > 1)
+            {
+                int matchedCount = 0;
+                int nameHits = 0;
+                for (int i = 0; i < tokens.Length; i++)
+                {
+                    string tok = tokens[i];
+                    if (searchable.IndexOf(tok, StringComparison.Ordinal) >= 0)
+                    {
+                        matchedCount++;
+                        if (nameNorm.IndexOf(tok, StringComparison.Ordinal) >= 0)
+                            nameHits++;
+                    }
+                }
+                if (matchedCount == tokens.Length)
+                {
+                    score = Math.Max(score, 640) + matchedCount * 35 + nameHits * 25;
+                }
+                else if (matchedCount > 0)
+                {
+                    score = Math.Max(score, 320 + matchedCount * 55 + nameHits * 20);
+                }
+            }
+            else if (score == 0 && q.Length >= 2)
+            {
+                // Single Chinese phrase without spaces: match against profile tags/scenarios
+                int tagHits = 0;
+                for (int i = 0; i < extraTokens.Count; i++)
+                {
+                    string et = extraTokens[i];
+                    if (et.Length >= 2 && (et.IndexOf(q, StringComparison.Ordinal) >= 0 || q.IndexOf(et, StringComparison.Ordinal) >= 0))
+                        tagHits++;
+                }
+                if (tagHits > 0)
+                    score = 420 + Math.Min(160, tagHits * 40);
+            }
+
+            // Rank HX24 and N15 right at the top when searching "飞机盒"
             if (score > 0 && string.Equals(q, "飞机盒", StringComparison.Ordinal))
             {
                 if (d.Id == 215) score += 135;
@@ -858,6 +1238,809 @@ namespace Toolbox.Dieline
                 score += 120;
 
             return score;
+        }
+
+        public static DielineBoxProfile GetProfile(int id)
+        {
+            DielineBoxProfile p;
+            if (_profiles.TryGetValue(id, out p))
+                return p;
+            return new DielineBoxProfile();
+        }
+
+        private static Dictionary<int, DielineBoxProfile> CreateProfiles(List<DielineDesign> all)
+        {
+            Dictionary<int, DielineBoxProfile> map = new Dictionary<int, DielineBoxProfile>(all.Count);
+            for (int i = 0; i < all.Count; i++)
+            {
+                map[all[i].Id] = BuildProfile(all[i]);
+            }
+            return map;
+        }
+
+        private static DielineBoxProfile BuildProfile(DielineDesign d)
+        {
+            DielineBoxProfile p = new DielineBoxProfile();
+            DielineStyleId f = d.Family;
+            int id = d.Id;
+            List<string> scenarios = new List<string>();
+            List<string> tags = new List<string>();
+
+            p.HasBuiltInWindow = d.HasBuiltInWindow;
+            p.HasHandle = f == DielineStyleId.Handle || f == DielineStyleId.Bag || id == 220;
+            p.HasHanger = f == DielineStyleId.Hanger || id == 77 || id == 79;
+            p.HasTearZipper = id == 201 || id == 222;
+            p.IsDoubleWall = d.HasDoubleWallRollOver;
+            p.IsGlueFree = f == DielineStyleId.Mailer || f == DielineStyleId.MailerLock || f == DielineStyleId.Return || (f == DielineStyleId.Tray && id >= 58 && id <= 64);
+            p.IsRigidGift = f == DielineStyleId.LidBase || f == DielineStyleId.Book || f == DielineStyleId.Drawer || (f == DielineStyleId.Tray && id >= 49 && id <= 56);
+            p.IsDisplay = f == DielineStyleId.Display;
+            p.IsDividerOrInsert = id == 114 || id == 206 || id == 34 || id == 35 || id == 36 || id == 58 || id == 59;
+            p.IsTuckBox = f == DielineStyleId.Reverse || f == DielineStyleId.Straight;
+
+            if (f == DielineStyleId.Reverse || f == DielineStyleId.Straight)
+            {
+                bool isThick = (id >= 4 && id <= 6) || (id >= 44 && id <= 46) || (id >= 84 && id <= 86);
+                p.MaterialClass = isThick ? "Hybrid" : "Card";
+                p.RecommendedMinBoardMm = isThick ? 0.5 : 0.3;
+                p.RecommendedMaxBoardMm = isThick ? 1.5 : 0.8;
+                p.DefaultBoardMm = isThick ? 1.5 : 0.5;
+                p.RecommendedMaterialName = isThick ? "三层E瓦" : "白卡 / 厚卡";
+                p.LoadRating = isThick ? 2 : 1;
+                p.Summary = isThick
+                    ? "厚卡/微瓦双插折叠盒，省料易排版，适合中等重量零售彩盒与日化包装"
+                    : "经典上下双插折叠彩盒，成本低、自动糊盒效率高，适合轻质化妆品/药品/小件日用品";
+                p.Pros = "省纸省模切成本、单边糊口、可平放运输、自动装盒机友好";
+                p.Cons = "底部无互锁承重，装重物或玻璃瓶易从底部顶开";
+                scenarios.AddRange(new string[] { "口红", "护肤品", "化妆品", "药品", "保健品", "小家电配件", "轻质零售", "彩盒" });
+                tags.AddRange(new string[] { "双插", "插口", "彩盒", "管式", isThick ? "厚卡" : "薄卡" });
+                if (id == 2 || id == 3 || id == 5 || id == 6 || id == 211) tags.Add("正插");
+                else tags.Add("反插");
+                if (id == 129 || id == 211) { scenarios.Add("开窗展示"); tags.Add("开窗"); }
+            }
+            else if (f == DielineStyleId.Lock)
+            {
+                bool isAuto = id == 8 || id == 66 || id == 112;
+                p.MaterialClass = "Hybrid";
+                p.RecommendedMinBoardMm = 0.35;
+                p.RecommendedMaxBoardMm = 1.8;
+                p.DefaultBoardMm = 0.5;
+                p.RecommendedMaterialName = "厚卡 / 350对裱 / 三层E瓦";
+                p.LoadRating = 3;
+                p.Summary = isAuto
+                    ? "预粘自动扣底彩盒，一压成型快速装盒，底部承重强，适合批量装瓶装精华/保健品/中等重物"
+                    : "上翻盖下1-2-3互锁扣底盒，无需底胶即可承载较重瓶罐与五金，兼顾成本与防塌底安全";
+                p.Pros = isAuto ? "一撑成型人工最省、底部承重好、防脱底" : "免粘底成本低、1-2-3互锁承重稳、适合瓶装与中等重物";
+                p.Cons = isAuto ? "需勾底糊盒机预粘、单价略高于双插盒" : "手工折底需 3 步扣合；扁平大面做底时较费纸";
+                scenarios.AddRange(new string[] { "精华液", "玻璃瓶", "蜂蜜", "护肤品", "保健品", "饮料瓶", "重物", "五金", "食品", "日化" });
+                tags.AddRange(new string[] { "扣底", "锁底", "承重", "管式", isAuto ? "自动底" : "123扣底" });
+            }
+            else if (f == DielineStyleId.Mailer || f == DielineStyleId.MailerLock || f == DielineStyleId.Return)
+            {
+                p.MaterialClass = "Corrugated";
+                p.RecommendedMinBoardMm = 1.0;
+                p.RecommendedMaxBoardMm = 3.5;
+                p.DefaultBoardMm = (id == 216 || id == 220) ? 2.0 : 1.5;
+                p.RecommendedMaterialName = (id == 216 || id == 220) ? "三层B瓦 (2.0mm)" : "三层E瓦 (1.5mm)";
+                p.LoadRating = (id == 216 || id == 219 || id == 220) ? 4 : 3;
+                p.Summary = "一体成型瓦楞飞机盒，免糊口、抗压防压扁，适合电商直发与扁平产品保护";
+                p.Pros = "无需糊盒、一体模切、侧壁双折抗压、适合电商直寄";
+                p.Cons = "小尺寸（<80×60mm）不适用；纯手工折叠耗时略高于自动底盒";
+                scenarios.AddRange(new string[] { "电商快递", "邮寄", "顺丰", "服装", "3C", "数码", "礼盒外寄", "扁平产品" });
+                tags.AddRange(new string[] { "飞机盒", "瓦楞", "免糊", "抗压", "电商" });
+                if (d.HasDoubleWallRollOver) tags.Add("双壁");
+                if (id == 215)
+                {
+                    p.Summary = "厂用标准双壁前扣飞机盒：双侧回折双壁 + 前壁中扣与U形指孔，抗压与开合手感均衡";
+                    p.Pros = "标准工厂级结构、抗压稳、带水口清角与实体锁槽、通用性强";
+                    scenarios.AddRange(new string[] { "通用电商", "礼盒邮寄", "电子配件", "美妆套盒" });
+                    tags.AddRange(new string[] { "厂用", "标准", "前扣", "双壁" });
+                }
+                else if (id == 216)
+                {
+                    p.LoadRating = 4;
+                    p.Summary = "三面双壁重型飞机盒：左右双锁片+双底槽强化抗压，专为重货、五金工具与高值3C打造";
+                    p.Pros = "三面双壁超高抗压、双锁脚防弹开、重物运输不变形";
+                    p.Cons = "展开面积较大、用纸略多于普通飞机盒";
+                    scenarios.AddRange(new string[] { "重物", "五金", "工具", "电机", "陶瓷", "玻璃", "重型3C" });
+                    tags.AddRange(new string[] { "重型", "三面双壁", "高抗压", "承重" });
+                }
+                else if (id == 217)
+                {
+                    p.Summary = "双插耳前锁电商飞机盒：前壁双实体锁槽配合宽V形水口，打包速度快且锁合顺滑";
+                    p.Pros = "无前卷边省料、手工折盒最快、前锁稳固";
+                    scenarios.AddRange(new string[] { "批量电商", "服饰", "配件", "图书" });
+                    tags.AddRange(new string[] { "双插耳", "前锁", "快装" });
+                }
+                else if (id == 218)
+                {
+                    p.Summary = "无胶自锁电商飞机盒：盖翼防脱勾耳 + 前壁自锁中扣，真正免胶带封箱";
+                    p.Pros = "免胶带封箱环保省料、拆箱体验好、防意外弹开";
+                    scenarios.AddRange(new string[] { "免胶带", "环保电商", "自锁", "无胶" });
+                    tags.AddRange(new string[] { "无胶", "免胶带", "自锁" });
+                }
+                else if (id == 219)
+                {
+                    p.LoadRating = 4;
+                    p.Summary = "中空护边防撞飞机盒：左右两侧加宽中空缓冲腔，吸收侧向跌落冲击，保护键盘/3C/易碎品";
+                    p.Pros = "自带中空防撞护边，减少泡沫内衬成本，特别适合长条3C与易碎件";
+                    p.Cons = "中空护边增加展开宽度，内空需预留侧壁厚度";
+                    scenarios.AddRange(new string[] { "键盘", "机械键盘", "3C", "鼠标", "主板", "易碎品", "电子产品", "防撞", "防摔" });
+                    tags.AddRange(new string[] { "中空", "护边", "防撞", "缓冲", "防摔" });
+                }
+                else if (id == 220)
+                {
+                    p.LoadRating = 4;
+                    p.Summary = "手提重型飞机盒：背壁一体模切提手孔 + 双壁侧锁，兼具礼盒外带与电商承重";
+                    p.Pros = "无需额外塑料提手或外袋、承重好、手拎方便";
+                    scenarios.AddRange(new string[] { "手提", "伴手礼", "外带", "农产品礼盒", "特产", "重型手提" });
+                    tags.AddRange(new string[] { "手提", "提手", "重型", "双壁" });
+                }
+                else if (id == 221)
+                {
+                    p.Summary = "外插耳防盗锁飞机盒：前壁双插耳 + 盖面防弹开锁槽，防中途私拆与运输松脱";
+                    p.Pros = "双重防弹开锁扣、运输防拆防盗安全性高";
+                    scenarios.AddRange(new string[] { "防盗", "高价值商品", "贵重数码", "防私拆" });
+                    tags.AddRange(new string[] { "防盗", "防弹开", "外插耳", "安全锁" });
+                }
+                else if (id == 222 || id == 201)
+                {
+                    p.Summary = id == 222
+                        ? "易撕双胶条电商飞机盒：自带易撕拉链线 + 双贴胶定位（首寄+退货二次封箱）+ 双壁水口"
+                        : "双封易撕电商盒：分层输出易撕拉链线与双道贴胶定位，开箱即撕、支持退换货二次封箱";
+                    p.Pros = "一撕即开零胶带残留、支持电商退货二次封箱、用户拆箱体验极佳";
+                    scenarios.AddRange(new string[] { "电商退货", "鞋服", "美妆电商", "拉链开箱", "易撕", "免胶带" });
+                    tags.AddRange(new string[] { "易撕", "拉链", "双胶条", "退货", "电商" });
+                }
+                else if (id == 210)
+                {
+                    p.Summary = "开窗锁扣飞机盒：盖面自带椭圆形展示窗 + 前锁舌结构，直邮与产品展示兼得";
+                    p.Pros = "自带居中展示视窗，兼顾瓦楞保护与开窗直视";
+                    scenarios.AddRange(new string[] { "开窗展示", "礼盒", "文创", "烘焙", "玩具" });
+                    tags.AddRange(new string[] { "开窗", "展示", "锁扣" });
+                }
+            }
+            else if (f == DielineStyleId.LidBase || f == DielineStyleId.Book || f == DielineStyleId.Drawer)
+            {
+                p.MaterialClass = "RigidBoard";
+                p.RecommendedMinBoardMm = 1.2;
+                p.RecommendedMaxBoardMm = 3.0;
+                p.DefaultBoardMm = 2.0;
+                p.RecommendedMaterialName = "灰板 (2.0mm)";
+                p.LoadRating = 3;
+                if (f == DielineStyleId.LidBase)
+                {
+                    p.Summary = id == 213
+                        ? "多格日历/盲盒礼盒：天地外盒 + 行列独立小内盒，适合倒数日历、盲盒与组合装礼盒"
+                        : "经典天地盖硬质礼盒（底托+上盖分件）：挺度高、仪式感强，自动按纸厚与间隙配盖";
+                    p.Pros = "高级感强、展示面完整、配合间隙可调、适合精品礼盒";
+                    p.Cons = "多件成型与裱糊成本高于折叠彩盒，运输占体积";
+                    scenarios.AddRange(id == 213
+                        ? new string[] { "盲盒", "日历礼盒", "倒数日历", "组合套装", "多格礼盒" }
+                        : new string[] { "送礼", "精品礼盒", "茶叶", "月饼", "香水", "手表", "首饰", "高端数码", "手机盒" });
+                    tags.AddRange(new string[] { "天地盖", "礼盒", "灰板", "硬盒", "高端" });
+                }
+                else if (f == DielineStyleId.Book)
+                {
+                    p.Summary = "翻盖书型精品礼盒：含底托、面板、书脊、背板与外包纸，适合磁吸开合的高端礼盒";
+                    p.Pros = "翻开展示仪式感最佳、可配磁铁/丝带与 EVA 内托";
+                    p.Cons = "结构件多、打样与手工裱装工序复杂";
+                    scenarios.AddRange(new string[] { "高端礼盒", "磁吸盒", "茶叶", "美妆礼盒", "收藏品", "酒水配件", "送礼" });
+                    tags.AddRange(new string[] { "书型盒", "磁吸", "翻盖礼盒", "灰板", "高端" });
+                }
+                else
+                {
+                    p.Summary = "抽屉式礼盒（内托+外套双件）：带指扣推拉结构，开合顺滑且极具精致感";
+                    p.Pros = "抽拉体验精致、双层侧壁抗压好、适合小巧精致礼品";
+                    p.Cons = "配合间隙需打样微调，过紧难拉、过松易滑出";
+                    scenarios.AddRange(new string[] { "抽屉礼盒", "首饰", "茶包", "巧克力", "香水", "小礼品", "文创" });
+                    tags.AddRange(new string[] { "抽屉盒", "抽拉", "礼盒", "双件" });
+                }
+            }
+            else if (f == DielineStyleId.Hanger)
+            {
+                bool isLock = d.IsLockBottomBox;
+                p.MaterialClass = "Card";
+                p.RecommendedMinBoardMm = 0.35;
+                p.RecommendedMaxBoardMm = 1.2;
+                p.DefaultBoardMm = 0.5;
+                p.RecommendedMaterialName = "厚卡 (0.5mm)";
+                p.LoadRating = isLock ? 3 : 2;
+                p.Summary = isLock
+                    ? "带挂钩孔的扣底彩盒：顶部一体吊耳可挂零售货架，底部互锁承重，支持主面自定义开窗"
+                    : "带顶部挂钩/飞机孔的折叠彩盒：专为商超与3C配件挂架陈列设计，支持主面开窗";
+                p.Pros = "一体挂耳省额外挂钩贴、货架展示醒目、支持主面开窗";
+                p.Cons = "挂耳高度增加排版用纸；重物需选厚卡+扣底款（HX47/HX48）";
+                scenarios.AddRange(new string[] { "货架挂钩", "数据线", "手机壳", "耳机", "商超零售", "五金挂件", "文具", "开窗挂盒" });
+                tags.AddRange(new string[] { "挂耳", "挂钩", "挂孔", "货架", isLock ? "扣底" : "双插" });
+            }
+            else if (f == DielineStyleId.Handle)
+            {
+                p.MaterialClass = "Hybrid";
+                p.RecommendedMinBoardMm = 0.5;
+                p.RecommendedMaxBoardMm = 2.0;
+                p.DefaultBoardMm = 1.0;
+                p.RecommendedMaterialName = "350对裱 / 微瓦 / 三层E瓦";
+                p.LoadRating = 3;
+                p.Summary = "一体手提扣底盒：顶部模切手提结构 + 底部锁底承重，免配手提袋，适合伴手礼与外带";
+                p.Pros = "自带手提无需外袋、底部锁底承重稳、外带便捷";
+                p.Cons = "提手孔受力集中，重物需用 1.0-1.5mm 对裱卡或E瓦防撕裂";
+                scenarios.AddRange(new string[] { "手提礼盒", "伴手礼", "外带", "奶箱", "特产", "糕点", "饮品提盒" });
+                tags.AddRange(new string[] { "手提", "提手", "扣底", "外带" });
+            }
+            else if (f == DielineStyleId.Bag)
+            {
+                p.MaterialClass = "Card";
+                p.RecommendedMinBoardMm = 0.25;
+                p.RecommendedMaxBoardMm = 0.5;
+                p.DefaultBoardMm = 0.35;
+                p.RecommendedMaterialName = "白卡 / 牛皮纸 (0.3-0.35mm)";
+                p.LoadRating = 2;
+                p.Summary = d.IsHalfPiece
+                    ? "半片拼合手提纸袋（每袋需两片）：适合大尺寸礼品袋避开大版幅限制"
+                    : "一体手提纸袋：顶部内折加固包边 + 穿绳孔，适合服饰、礼品与门店打包";
+                p.Pros = "轻便美观、可折叠平放、品牌展示面大";
+                p.Cons = "抗压性弱，不适合快递直发";
+                scenarios.AddRange(new string[] { "手提袋", "礼品袋", "门店打包", "服装袋", "伴手礼" });
+                tags.AddRange(new string[] { "手提袋", "纸袋", "手拎" });
+            }
+            else if (f == DielineStyleId.Case || f == DielineStyleId.HalfCase)
+            {
+                p.MaterialClass = "Corrugated";
+                p.RecommendedMinBoardMm = 2.5;
+                p.RecommendedMaxBoardMm = 5.0;
+                p.DefaultBoardMm = 3.0;
+                p.RecommendedMaterialName = "B瓦 / 五层瓦 (3.0-4.0mm)";
+                p.LoadRating = 4;
+                p.Summary = f == DielineStyleId.HalfCase
+                    ? "半开槽瓦楞外箱（顶部开放）：适合套盖周转、托盘堆码或内衬组合"
+                    : "标准开槽对口瓦楞运输外箱（RSC）：上下摇盖封箱，适合大宗物流周转与重货装箱";
+                p.Pros = "材料利用率最高、抗堆码承重强、规格通用";
+                p.Cons = "需胶带或钉箱封口，外观偏物流工业风";
+                scenarios.AddRange(new string[] { "外箱", "物流箱", "大纸箱", "周转箱", "批量装箱", "重物运输" });
+                tags.AddRange(new string[] { "纸箱", "外箱", "瓦楞", "重型", "运输" });
+            }
+            else if (f == DielineStyleId.Display)
+            {
+                p.MaterialClass = "Hybrid";
+                p.RecommendedMinBoardMm = 0.5;
+                p.RecommendedMaxBoardMm = 2.0;
+                p.DefaultBoardMm = 1.5;
+                p.RecommendedMaterialName = "三层E瓦 / 厚卡";
+                p.LoadRating = 2;
+                p.Summary = "货架/柜台 PDQ 展示盒：低前口 + 高背板广告位，开箱即陈列";
+                p.Pros = "商超货架即拆即陈列、正面视觉展示面积大";
+                p.Cons = "开放结构无顶防尘，运输需配外箱";
+                scenarios.AddRange(new string[] { "货架展示", "门店陈列", "柜台展示", "PDQ", "盲盒陈列", "零食展示" });
+                tags.AddRange(new string[] { "展示", "陈列", "PDQ", "开放" });
+            }
+            else if (f == DielineStyleId.Tray)
+            {
+                p.MaterialClass = "Hybrid";
+                p.RecommendedMinBoardMm = 1.0;
+                p.RecommendedMaxBoardMm = 2.5;
+                p.DefaultBoardMm = 1.5;
+                p.RecommendedMaterialName = "三层E瓦 / 灰板";
+                p.LoadRating = 2;
+                p.Summary = id == 206
+                    ? "分格礼盒内托：底托 + 横纵插槽隔板一体拆件，防碰撞分隔瓶罐与礼盒内件"
+                    : "折边/天地盖托盘结构：用作礼盒内托、烘焙浅托或单盖/底托件";
+                p.Pros = "承托稳固、结构简洁、适合组合搭配";
+                p.Cons = "单托无盖，常需与上盖、袖套或外盒配合";
+                scenarios.AddRange(id == 206
+                    ? new string[] { "分格内托", "防撞隔板", "月饼", "礼盒内衬", "瓶罐分隔" }
+                    : new string[] { "内托", "托盘", "礼盒底托", "烘焙托" });
+                tags.AddRange(new string[] { "托盘", "内托", id == 206 ? "分格" : "折边" });
+            }
+            else if (f == DielineStyleId.Sleeve || f == DielineStyleId.Band)
+            {
+                p.MaterialClass = "Card";
+                p.RecommendedMinBoardMm = 0.35;
+                p.RecommendedMaxBoardMm = 0.8;
+                p.DefaultBoardMm = 0.5;
+                p.RecommendedMaterialName = "白卡 / 厚卡";
+                p.LoadRating = 1;
+                p.Summary = id == 204
+                    ? "开窗纸套/袖套：自带主面开窗，套于内托或产品外提升品牌视觉"
+                    : (f == DielineStyleId.Band ? "环绕式腰封：低成本快速提升礼盒/餐盒档次与防拆标识" : "筒式袖套外封：搭配底托形成抽拉礼盒或产品外套");
+                p.Pros = "用纸省、印刷表现好、换款成本极低";
+                p.Cons = "两端开放，不能单独封闭小件散货";
+                scenarios.AddRange(new string[] { "腰封", "外套", "袖套", "礼盒装饰", "烘焙封套" });
+                tags.AddRange(new string[] { f == DielineStyleId.Band ? "腰封" : "袖套", "纸套" });
+            }
+            else if (f == DielineStyleId.Tissue)
+            {
+                p.MaterialClass = "Card";
+                p.RecommendedMinBoardMm = 0.35;
+                p.RecommendedMaxBoardMm = 0.6;
+                p.DefaultBoardMm = 0.5;
+                p.RecommendedMaterialName = "白卡 / 厚卡";
+                p.LoadRating = 1;
+                p.Summary = "纸抽盒：顶部自带椭圆抽取口，适配抽纸/洗脸巾/一次性手套盒";
+                p.Pros = "自带椭圆抽口、标准折叠成型";
+                p.Cons = "专用结构，顶部不可再叠加主面开窗";
+                scenarios.AddRange(new string[] { "抽纸", "面巾纸", "洗脸巾", "湿巾" });
+                tags.AddRange(new string[] { "纸抽", "抽口" });
+            }
+            else
+            {
+                p.MaterialClass = (id == 114) ? "Corrugated" : "Card";
+                p.RecommendedMinBoardMm = (id == 114) ? 1.0 : 0.3;
+                p.RecommendedMaxBoardMm = (id == 114) ? 3.0 : 1.5;
+                p.DefaultBoardMm = (id == 114) ? 1.5 : 0.5;
+                p.RecommendedMaterialName = (id == 114) ? "三层E瓦 (1.5mm)" : "白卡 / 厚卡";
+                p.LoadRating = 2;
+                p.Summary = id == 114
+                    ? "横纵插槽井字隔板：按行列自动拆件，为纸箱/礼盒提供多格防撞分隔"
+                    : (id == 116 ? "枕形糖果/礼品盒：两侧弧形压痕对折闭合，造型柔美免胶封口" : "特种/异形包装结构模板，适合定制封套、吊牌、隔板或自由画板");
+                p.Pros = "针对细分包装用途定制成型";
+                p.Cons = "非通用方形盒体，大货前请先试切折样";
+                if (id == 114) { scenarios.AddRange(new string[] { "隔板", "分格", "瓶罐防撞", "内衬" }); tags.AddRange(new string[] { "隔板", "分格", "内衬" }); }
+                else if (id == 116) { scenarios.AddRange(new string[] { "糖果", "喜糖", "小饰品", "礼品" }); tags.AddRange(new string[] { "枕形", "免胶" }); }
+                else if (id == 109 || id == 115) { scenarios.AddRange(new string[] { "文件", "贺卡", "照片", "信封" }); tags.Add("信封"); }
+                else if (id == 77 || id == 79) { scenarios.AddRange(new string[] { "服装吊牌", "吊卡", "挂牌" }); tags.Add("吊牌"); }
+                else if (id == 209) { scenarios.AddRange(new string[] { "自定义刀线", "异形画板" }); tags.Add("画板"); }
+            }
+
+            p.Scenarios = scenarios.Distinct().ToArray();
+            p.StructuralTags = tags.Distinct().ToArray();
+            return p;
+        }
+
+        public static List<DielineRecommendation> RecommendFromText(
+            string query,
+            double? lengthMm = null,
+            double? widthMm = null,
+            double? heightMm = null,
+            int limit = 5)
+        {
+            DielineRecommendationQuery q = new DielineRecommendationQuery();
+            q.Query = query ?? "";
+            q.LengthMm = lengthMm;
+            q.WidthMm = widthMm;
+            q.HeightMm = heightMm;
+            q.Limit = limit > 0 ? limit : 5;
+            return Recommend(q);
+        }
+
+        public static List<DielineRecommendation> Recommend(DielineRecommendationQuery query)
+        {
+            DielineRecommendationQuery q = query ?? new DielineRecommendationQuery();
+            int limit = q.Limit > 0 ? Math.Min(20, q.Limit) : 5;
+
+            string combinedRaw = ((q.Query ?? "") + " " + (q.ProductName ?? "") + " " + (q.Scenario ?? "") + " " + (q.LoadLevel ?? "")).Trim();
+            string lower = combinedRaw.ToLowerInvariant();
+            string norm = NormalizeQuery(combinedRaw);
+
+            // Collect explicit + inline negated/excluded terms
+            List<string> excluded = new List<string>();
+            if (q.ExcludedKeywords != null)
+            {
+                for (int i = 0; i < q.ExcludedKeywords.Count; i++)
+                {
+                    string ex = NormalizeQuery(q.ExcludedKeywords[i]);
+                    if (ex.Length > 0 && !excluded.Contains(ex)) excluded.Add(ex);
+                }
+            }
+            ExtractInlineExclusions(norm, excluded);
+
+            // Detect positive domain intent signals from structured flags + text
+            bool heavyCue = string.Equals(q.LoadLevel, "heavy", StringComparison.OrdinalIgnoreCase)
+                || string.Equals(q.LoadLevel, "extra_heavy", StringComparison.OrdinalIgnoreCase)
+                || ContainsAnyText(lower, "重物", "五金", "重型", "承重", "结实", "抗压", "2kg", "3kg", "5kg", "公斤", "千克", "玻璃", "陶瓷", "蜂蜜", "酒", "工具", "电机", "怕压", "不塌底");
+            bool antiCrushCue = string.Equals(q.LoadLevel, "extra_heavy", StringComparison.OrdinalIgnoreCase)
+                || ContainsAnyText(lower, "防撞", "缓冲", "中空", "护边", "防摔", "易碎", "键盘", "机械键盘", "鼠标", "3c", "主板", "电子", "数码");
+            bool cosmeticBottleCue = ContainsAnyText(lower, "精华", "护肤", "口红", "香水", "瓶", "化妆品", "滴管", "面霜", "乳液", "药瓶", "保健品", "小瓶");
+            bool ecomCue = ContainsAnyText(lower, "电商", "快递", "顺丰", "邮寄", "寄件", "发货", "物流", "直发", "飞机盒");
+            bool tearCue = (q.RequireTearStrip.HasValue && q.RequireTearStrip.Value)
+                || ContainsAnyText(lower, "易撕", "拉链", "双胶条", "退货", "二次封", "撕拉");
+            bool glueFreeCue = (q.RequireGlueFree.HasValue && q.RequireGlueFree.Value)
+                || ContainsAnyText(lower, "无胶", "免胶", "不用胶", "免胶带", "自锁", "不用粘");
+            bool antiTheftCue = ContainsAnyText(lower, "防盗", "防弹开", "防拆", "外插耳", "安全锁");
+            bool handleCue = (q.RequireHandle.HasValue && q.RequireHandle.Value)
+                || ContainsAnyText(lower, "手提", "提手", "手拎", "拎", "外带", "伴手礼");
+            bool bagCue = ContainsAnyText(lower, "手提袋", "纸袋", "礼品袋", "拎袋");
+            bool hangerCue = (q.RequireHanger.HasValue && q.RequireHanger.Value)
+                || ContainsAnyText(lower, "挂耳", "挂钩", "挂孔", "吊耳", "货架挂", "数据线", "手机壳", "耳机线");
+            bool windowCue = (q.RequireWindow.HasValue && q.RequireWindow.Value)
+                || (!ContainsAnyText(lower, "不要开窗", "不开窗", "无开窗", "去掉开窗")
+                    && ContainsAnyText(lower, "开窗", "透明窗", "带窗", "视窗", "透视", "展示内部", "看到产品", "可见"));
+            bool displayCue = ContainsAnyText(lower, "展示盒", "陈列", "pdq", "柜台", "桌面展示", "开放展示");
+            bool giftCue = (q.PreferRigidGift.HasValue && q.PreferRigidGift.Value)
+                || ContainsAnyText(lower, "礼盒", "送礼", "高端", "精品", "茶叶", "月饼", "首饰", "手表", "天地盖", "天地盒", "书型", "磁吸", "抽屉", "高档");
+            bool drawerCue = ContainsAnyText(lower, "抽屉", "抽拉", "火柴盒");
+            bool bookCue = ContainsAnyText(lower, "书型", "磁吸", "翻盖礼盒");
+            bool dividerCue = ContainsAnyText(lower, "分格", "隔板", "格挡", "井字", "内衬", "多格", "盲盒", "日历");
+            bool outerCaseCue = ContainsAnyText(lower, "外箱", "大纸箱", "纸箱", "平口箱", "对口箱", "运输箱", "周转箱", "装整箱");
+            bool doubleWallCue = (q.RequireDoubleWall.HasValue && q.RequireDoubleWall.Value)
+                || ContainsAnyText(lower, "双壁", "三面双壁", "双折边", "厂用");
+            bool lockBottomCue = ContainsAnyText(lower, "扣底", "锁底", "插底", "别底", "自动底", "自动扣底");
+            bool autoBottomCue = ContainsAnyText(lower, "自动底", "自动扣底", "快速装盒", "批量装盒", "一压成型");
+            bool tuckCue = !excluded.Contains("双插") && ContainsAnyText(lower, "双插", "反插", "正插", "同向插", "折盒", "彩盒", "便宜", "低成本", "省料");
+
+            bool hasDims = q.LengthMm.HasValue && q.WidthMm.HasValue && q.LengthMm.Value > 0 && q.WidthMm.Value > 0;
+            double dMin = 0, dMid = 0, dMax = 0;
+            bool has3D = hasDims && q.HeightMm.HasValue && q.HeightMm.Value > 0;
+            if (has3D)
+            {
+                double[] arr = new double[] { q.LengthMm.Value, q.WidthMm.Value, q.HeightMm.Value };
+                Array.Sort(arr);
+                dMin = arr[0]; dMid = arr[1]; dMax = arr[2];
+            }
+            else if (hasDims)
+            {
+                dMax = Math.Max(q.LengthMm.Value, q.WidthMm.Value);
+                dMid = Math.Min(q.LengthMm.Value, q.WidthMm.Value);
+                dMin = dMid;
+            }
+            bool isFlatShape = has3D && (dMin < dMid * 0.65 || dMax >= dMin * 3.0);
+            bool isTallSlimShape = has3D && (dMax >= dMid * 1.45 && dMin >= dMid * 0.55);
+
+            List<DielineRecommendation> ranked = new List<DielineRecommendation>();
+
+            for (int i = 0; i < _all.Count; i++)
+            {
+                DielineDesign d = _all[i];
+                if (d.IsOpenCanvas && !ContainsAnyText(lower, "开放画板", "自定义画板", "自由画板", "自定义刀线"))
+                    continue;
+
+                DielineBoxProfile prof = GetProfile(d.Id);
+                if (IsExcludedDesign(d, prof, excluded))
+                    continue;
+
+                if (q.RequireWindow.HasValue && q.RequireWindow.Value && !d.SupportsWindow)
+                    continue;
+
+                int score = 10;
+                List<string> reasons = new List<string>();
+                List<string> tradeOffs = new List<string>();
+
+                // Direct code / name / alias match
+                string nameNorm = NormalizeQuery(d.Name);
+                string codeNorm = NormalizeQuery(d.Code);
+                if (norm.Length > 0 && (string.Equals(norm, codeNorm, StringComparison.Ordinal) || norm.IndexOf(codeNorm, StringComparison.Ordinal) >= 0 && codeNorm.Length >= 3))
+                {
+                    score += 55;
+                    reasons.Add("直接匹配盒型编号 " + d.Code);
+                }
+                else if (nameNorm.Length >= 2 && norm.IndexOf(nameNorm, StringComparison.Ordinal) >= 0)
+                {
+                    score += 45;
+                    reasons.Add("直接匹配盒型名称「" + d.Name + "」");
+                }
+
+                // Semantic scenario & trait scoring
+                if (antiCrushCue)
+                {
+                    if (d.Id == 219) { score += 48; reasons.Add("两侧加宽中空护边防撞腔，专防键盘/3C/易碎品侧向跌落"); }
+                    else if (d.Id == 216) { score += 26; reasons.Add("三面双壁重型结构，抗压抗摔能力突出"); }
+                    else if (d.Id == 215) { score += 20; reasons.Add("双壁前扣结构提供良好抗压缓冲"); }
+                    else if (prof.IsDoubleWall) { score += 14; reasons.Add("双壁折边增强防撞保护"); }
+                    else if (d.IsLockBottomBox) { score += 8; }
+                    else if (prof.IsTuckBox && prof.LoadRating <= 1) { score -= 22; tradeOffs.Add("单层薄卡抗压防撞能力有限"); }
+                }
+
+                if (heavyCue)
+                {
+                    if (prof.LoadRating >= 4) { score += 32; reasons.Add("高抗压重型结构，适合重物/五金承重"); }
+                    else if (prof.LoadRating == 3) { score += 24; reasons.Add(d.IsLockBottomBox ? "互锁扣底承重稳固，不易塌底" : "承重可靠，适合中等偏重产品"); }
+                    else if (prof.LoadRating <= 1) { score -= 35; tradeOffs.Add("薄卡/双插底承重弱，装重物易脱底"); }
+
+                    if (d.Id == 216) { score += 16; reasons.Add("三面双壁+双底槽承重最强"); }
+                    else if (d.Id == 7 || d.Id == 8) { score += 10; }
+                    else if (d.Id == 31) { score += 10; }
+                }
+
+                if (cosmeticBottleCue)
+                {
+                    if (d.Id == 7) { score += 28; reasons.Add("上翻盖下1-2-3扣底适合瓶装精华/护肤品，防重瓶坠底"); }
+                    else if (d.Id == 8) { score += 24; reasons.Add("自动扣底装瓶快、底稳防脱"); }
+                    else if (d.Id == 1) { score += heavyCue ? 4 : 20; reasons.Add("经典折叠彩盒，适配轻质口红/小支护肤品且成本低"); }
+                    else if (d.Id == 4) { score += 14; reasons.Add("厚卡双插彩盒，挺度更好"); }
+                    else if (d.Family == DielineStyleId.Hanger && hangerCue) { score += 12; }
+                }
+
+                if (tearCue)
+                {
+                    if (d.Id == 222) { score += 52; reasons.Add("自带易撕拉链线 + 双胶条（支持电商退货二次封箱）+ 厂用双壁水口"); }
+                    else if (d.Id == 201) { score += 44; reasons.Add("集成易撕拉链线与双道贴胶定位，开箱与退货方便"); }
+                    else { score -= 10; }
+                }
+
+                if (ecomCue)
+                {
+                    if (d.IsFactoryMailer) { score += 28; reasons.Add("厂用瓦楞飞机盒结构，含水口清角与实体锁槽，适合电商直寄"); }
+                    else if (d.Family == DielineStyleId.Mailer || d.Family == DielineStyleId.MailerLock || d.Family == DielineStyleId.Return) { score += 20; reasons.Add("瓦楞飞机盒免糊抗压，适合快递邮寄"); }
+                    else if (d.Family == DielineStyleId.Case) { score += 12; }
+                }
+
+                if (glueFreeCue)
+                {
+                    if (d.Id == 218) { score += 46; reasons.Add("盖翼防脱勾耳 + 前壁中扣自锁，真正免胶带封箱"); }
+                    else if (prof.IsGlueFree) { score += 22; reasons.Add("一体折合免糊盒"); }
+                    else { score -= 12; }
+                }
+
+                if (antiTheftCue)
+                {
+                    if (d.Id == 221) { score += 50; reasons.Add("外插耳前锁 + 盖面防弹开锁槽，运输防拆防松脱"); }
+                    else if (d.Id == 218) { score += 16; }
+                }
+
+                if (handleCue)
+                {
+                    if (bagCue && d.Family == DielineStyleId.Bag) { score += 46; reasons.Add("标准手提纸袋，自带包边穿绳孔"); }
+                    else if (d.Id == 220) { score += (ecomCue || heavyCue || isFlatShape) ? 48 : 34; reasons.Add("背壁一体提手孔 + 双壁重型飞机盒，兼顾外带与承重"); }
+                    else if (d.Family == DielineStyleId.Handle) { score += 40; reasons.Add("一体手提扣底结构，免外袋且承重稳"); }
+                    else if (d.Family == DielineStyleId.Bag) { score += 26; reasons.Add("轻便手提纸袋"); }
+                    else { score -= 15; }
+                }
+
+                if (hangerCue)
+                {
+                    if (d.Family == DielineStyleId.Hanger)
+                    {
+                        score += 46;
+                        reasons.Add("自带顶部货架挂耳/挂孔，适于商超与3C配件挂架陈列");
+                        if (d.Id == 41 || d.Id == 47 || d.Id == 48 || d.Id == 70) score += 8;
+                        if (heavyCue && d.IsLockBottomBox) { score += 10; reasons.Add("搭配扣底承重不脱底"); }
+                    }
+                    else { score -= 15; }
+                }
+
+                if (windowCue)
+                {
+                    if (prof.HasBuiltInWindow)
+                    {
+                        score += hangerCue ? 12 : 34;
+                        reasons.Add("盒型自带开窗视窗结构，直观展示内部产品");
+                    }
+                    else if (d.SupportsWindow)
+                    {
+                        score += hangerCue ? 14 : 10;
+                        reasons.Add("支持在主展示面按需自定义矩形开窗");
+                    }
+                }
+
+                if (displayCue)
+                {
+                    if (prof.IsDisplay) { score += 44; reasons.Add("专为门店/柜台开放式陈列展示设计"); }
+                    else if (windowCue && d.SupportsWindow) { score += 6; }
+                }
+
+                if (giftCue)
+                {
+                    if (drawerCue && d.Family == DielineStyleId.Drawer) { score += 48; reasons.Add("抽屉式双件礼盒，推拉质感精致"); }
+                    else if (bookCue && d.Family == DielineStyleId.Book) { score += 48; reasons.Add("翻盖书型精品礼盒，支持磁吸与高级展示"); }
+                    else if (prof.IsRigidGift) { score += 34; reasons.Add("硬质精品礼盒结构，挺度与送礼档次高"); }
+                    if (d.Id == 39 && !drawerCue && !bookCue) { score += 12; reasons.Add("经典天地盖自动配盖，通用礼盒首选"); }
+                }
+
+                if (dividerCue)
+                {
+                    if (d.Id == 206) { score += 46; reasons.Add("底托+横纵分格隔板一体拆件，适合礼盒多件防撞分隔"); }
+                    else if (d.Id == 114) { score += 42; reasons.Add("标准井字插槽隔板，灵活自定义行列分格"); }
+                    else if (d.Id == 213) { score += 44; reasons.Add("天地外盒 + 多格独立小内盒，适合盲盒/日历礼盒"); }
+                }
+
+                if (outerCaseCue)
+                {
+                    if (d.Family == DielineStyleId.Case || d.Family == DielineStyleId.HalfCase)
+                    {
+                        score += 44;
+                        reasons.Add("标准瓦楞外箱结构，抗堆码承重强");
+                        if (d.Id == 31) score += 8;
+                    }
+                }
+
+                if (doubleWallCue)
+                {
+                    if (prof.IsDoubleWall) { score += 24; reasons.Add("双壁回折侧壁，抗压强度显著高于单壁"); }
+                    else { score -= 12; }
+                }
+
+                if (lockBottomCue)
+                {
+                    if (d.IsLockBottomBox)
+                    {
+                        score += 34;
+                        reasons.Add(d.IsSnapLockBottom ? "1-2-3 互锁扣底，免粘底且防重物脱底" : "自动扣底结构，撑开即锁底效率高");
+                        if (autoBottomCue && !d.IsSnapLockBottom) score += 16;
+                        else if (!autoBottomCue && d.Id == 7) score += 10;
+                    }
+                }
+
+                if (tuckCue && prof.IsTuckBox)
+                {
+                    score += 24;
+                    reasons.Add("标准双插折叠彩盒，用料省、模切成本低");
+                    if (d.Id == 1 || d.Id == 2 || d.Id == 4) score += 6;
+                }
+
+                // Profile scenario keyword hits
+                if (prof.Scenarios != null && norm.Length > 0)
+                {
+                    int scHits = 0;
+                    for (int sIdx = 0; sIdx < prof.Scenarios.Length; sIdx++)
+                    {
+                        string sc = NormalizeQuery(prof.Scenarios[sIdx]);
+                        if (sc.Length >= 2 && norm.IndexOf(sc, StringComparison.Ordinal) >= 0)
+                            scHits++;
+                    }
+                    if (scHits > 0)
+                        score += Math.Min(24, scHits * 10);
+                }
+
+                // Dimension & aspect ratio feasibility
+                string recOrient = "";
+                double sugL = 0, sugW = 0, sugH = 0;
+                if (has3D)
+                {
+                    if (d.IsFactoryMailer)
+                    {
+                        if (dMax < 80 || dMid < 60 || dMin < 24)
+                        {
+                            score -= 50;
+                            tradeOffs.Add("尺寸小于厂用飞机盒最小模切要求（长≥80、宽≥60、高≥24 mm）");
+                        }
+                        else if (isFlatShape)
+                        {
+                            score += 14;
+                            reasons.Add("扁平外形高度适配飞机盒平放开盖结构");
+                        }
+                        else if (isTallSlimShape && !ecomCue)
+                        {
+                            score -= 18;
+                            tradeOffs.Add("细长立式比例用飞机盒开合较深，通常更适合管式锁底盒");
+                        }
+                        sugL = dMax; sugW = dMid; sugH = dMin;
+                        recOrient = "flat";
+                    }
+                    else if (d.Family == DielineStyleId.Mailer || d.Family == DielineStyleId.MailerLock || d.Family == DielineStyleId.Return)
+                    {
+                        if (dMin < 18 || dMid < 30) { score -= 35; tradeOffs.Add("尺寸偏小，瓦楞锁槽空间不足"); }
+                        else if (isFlatShape) { score += 12; reasons.Add("扁平尺寸适配飞机盒结构"); }
+                        else if (isTallSlimShape && !ecomCue) { score -= 15; }
+                        sugL = dMax; sugW = dMid; sugH = dMin;
+                        recOrient = "flat";
+                    }
+                    else if (d.IsTubularCarton && d.SupportsHeight)
+                    {
+                        double oL, oW, oH;
+                        DielineSpec.ComputeTubularOrientation(dMax, dMid, dMin, 0, out oL, out oW, out oH);
+                        sugL = oL; sugW = oW; sugH = oH;
+                        recOrient = "standing";
+                        if (isTallSlimShape)
+                        {
+                            score += 18;
+                            reasons.Add("立式筒身贴合竖向外形（推荐 " + DielineNet.FormatMm(oL) + "×" + DielineNet.FormatMm(oW) + " 做底，高 " + DielineNet.FormatMm(oH) + " mm）");
+                        }
+                        else if (dMax > dMin * 4.5)
+                        {
+                            score -= 22;
+                            tradeOffs.Add("长薄扁平产品立装在管式盒内抽取不便且易倾倒");
+                        }
+                    }
+                    else if (prof.IsRigidGift || d.Family == DielineStyleId.Tray || d.Family == DielineStyleId.Display)
+                    {
+                        sugL = dMax; sugW = dMid; sugH = dMin;
+                        recOrient = "flat";
+                        if (isFlatShape) { score += 10; reasons.Add("扁平比例适合平开天地盖/托盘结构"); }
+                        if (dMax < 50 && prof.IsRigidGift) { score -= 18; tradeOffs.Add("尺寸偏小，灰板硬盒包边与配盖余量较紧"); }
+                    }
+                    else if (d.Family == DielineStyleId.Case || d.Family == DielineStyleId.HalfCase)
+                    {
+                        sugL = dMax; sugW = dMid; sugH = dMin;
+                        if (dMax < 120) { score -= 25; tradeOffs.Add("小件物品不建议使用大型运输外箱"); }
+                    }
+                    else
+                    {
+                        sugL = dMax; sugW = dMid; sugH = dMin;
+                    }
+                }
+
+                // Prefer flagship factory-ready designs on close ties
+                if (IsFlagshipDesign(d.Id))
+                    score += 6;
+
+                if (reasons.Count == 0)
+                    reasons.Add(prof.Summary);
+                if (!string.IsNullOrEmpty(prof.Cons) && tradeOffs.Count == 0)
+                    tradeOffs.Add(prof.Cons);
+
+                // Adaptive material recommendation based on load/size
+                double recBoard = prof.DefaultBoardMm;
+                string recMat = prof.RecommendedMaterialName;
+                if (has3D && dMin < 45 && prof.MaterialClass == "Card")
+                {
+                    recBoard = 0.35;
+                    recMat = "白卡 (0.35mm)";
+                }
+                else if (heavyCue && d.IsLockBottomBox)
+                {
+                    recBoard = Math.Max(recBoard, has3D && dMin >= 50 ? 1.2 : 0.5);
+                    recMat = recBoard >= 1.2 ? "350对裱 (1.2mm)" : "厚卡 (0.5mm)";
+                }
+
+                DielineRecommendation rec = new DielineRecommendation();
+                rec.Design = d;
+                rec.Profile = prof;
+                rec.Score = score;
+                rec.MatchedReasons = reasons;
+                rec.TradeOffs = tradeOffs;
+                rec.RecommendedMaterial = recMat;
+                rec.RecommendedBoardMm = recBoard;
+                rec.RecommendedOrientation = recOrient;
+                rec.SuggestedL = sugL;
+                rec.SuggestedW = sugW;
+                rec.SuggestedH = sugH;
+                ranked.Add(rec);
+            }
+
+            return ranked
+                .OrderByDescending(r => r.Score)
+                .ThenBy(r => r.Design.Id)
+                .Take(limit)
+                .ToList();
+        }
+
+        private static bool IsFlagshipDesign(int id)
+        {
+            return id == 1 || id == 2 || id == 4 || id == 7 || id == 8 || id == 9 || id == 12
+                || id == 24 || id == 31 || id == 37 || id == 39 || id == 41 || id == 47 || id == 48
+                || id == 114 || id == 121 || id == 201 || id == 202 || id == 203 || id == 206
+                || id == 210 || id == 213 || (id >= 215 && id <= 222);
+        }
+
+        private static void ExtractInlineExclusions(string normText, List<string> excluded)
+        {
+            if (string.IsNullOrEmpty(normText)) return;
+            string[] negPrefixes = new string[] { "不要", "别用", "不用", "别选", "不选", "排除", "非", "别做" };
+            string[] targets = new string[] { "双插", "反插", "正插", "扣底", "锁底", "自动底", "飞机盒", "天地盖", "天地盒", "抽屉盒", "书型盒", "手提袋", "手提盒", "薄卡", "纸箱", "开窗" };
+            for (int i = 0; i < negPrefixes.Length; i++)
+            {
+                for (int j = 0; j < targets.Length; j++)
+                {
+                    if (normText.IndexOf(negPrefixes[i] + targets[j], StringComparison.OrdinalIgnoreCase) >= 0)
+                    {
+                        if (!excluded.Contains(targets[j]))
+                            excluded.Add(targets[j]);
+                    }
+                }
+            }
+        }
+
+        private static bool IsExcludedDesign(DielineDesign d, DielineBoxProfile prof, List<string> excluded)
+        {
+            if (excluded == null || excluded.Count == 0) return false;
+            string nameNorm = NormalizeQuery(d.Name);
+            string groupNorm = NormalizeQuery(d.Group);
+            string codeNorm = NormalizeQuery(d.Code);
+            for (int i = 0; i < excluded.Count; i++)
+            {
+                string ex = excluded[i];
+                if (string.IsNullOrEmpty(ex)) continue;
+                if (ex == "双插" && prof.IsTuckBox) return true;
+                if ((ex == "扣底" || ex == "锁底") && d.IsLockBottomBox) return true;
+                if (ex == "自动底" && (d.IsLockBottomBox && !d.IsSnapLockBottom)) return true;
+                if (ex == "飞机盒" && (d.Family == DielineStyleId.Mailer || d.Family == DielineStyleId.MailerLock || d.Family == DielineStyleId.Return)) return true;
+                if ((ex == "天地盖" || ex == "天地盒") && (d.Family == DielineStyleId.LidBase || (d.Family == DielineStyleId.Tray && d.Id >= 49 && d.Id <= 56))) return true;
+                if (ex == "薄卡" && d.Id >= 1 && d.Id <= 3) return true;
+                if (ex == "开窗" && prof.HasBuiltInWindow) return true;
+                if (codeNorm == ex || nameNorm.IndexOf(ex, StringComparison.OrdinalIgnoreCase) >= 0 || groupNorm.IndexOf(ex, StringComparison.OrdinalIgnoreCase) >= 0)
+                    return true;
+            }
+            return false;
+        }
+
+        private static bool ContainsAnyText(string haystack, params string[] needles)
+        {
+            if (string.IsNullOrEmpty(haystack) || needles == null) return false;
+            for (int i = 0; i < needles.Length; i++)
+            {
+                if (!string.IsNullOrEmpty(needles[i]) && haystack.IndexOf(needles[i], StringComparison.OrdinalIgnoreCase) >= 0)
+                    return true;
+            }
+            return false;
         }
     }
 }

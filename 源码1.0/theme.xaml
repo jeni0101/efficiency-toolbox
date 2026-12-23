@@ -3,8 +3,8 @@
                     xmlns:sys="clr-namespace:System;assembly=mscorlib">
 
     <!-- ==================== 7.0 Design Tokens (Soft Pill Radii, Unified Charcoal/Paper, Monochrome Hierarchy) ==================== -->
-    <FontFamily x:Key="UiFontFamily">Segoe UI Variable Text, PingFang SC, HarmonyOS Sans SC, Microsoft YaHei UI, Segoe UI</FontFamily>
-    <FontFamily x:Key="UiMonoFontFamily">Cascadia Mono, Consolas, Segoe UI Variable Text, PingFang SC, Microsoft YaHei UI</FontFamily>
+    <FontFamily x:Key="UiFontFamily">Segoe UI Variable Text, Microsoft YaHei UI, Segoe UI</FontFamily>
+    <FontFamily x:Key="UiMonoFontFamily">Cascadia Mono, Consolas, Microsoft YaHei UI, Segoe UI</FontFamily>
 
     <!-- Corner Radii -->
     <CornerRadius x:Key="RadiusWindow">24</CornerRadius>
@@ -206,6 +206,9 @@
     <!-- 包装刀线: Unfolded Flat Die-Cut Box Net (Distinct Cruciform Outer Cut Flaps + Inner Center Fold Box) -->
     <Geometry x:Key="IconGeoDieline">M7.5,8 L7.5,4 A1,1 0 0 1 8.5,3 L15.5,3 A1,1 0 0 1 16.5,4 L16.5,8 L20,8 A1,1 0 0 1 21,9 L21,15 A1,1 0 0 1 20,16 L16.5,16 L16.5,20 A1,1 0 0 1 15.5,21 L8.5,21 A1,1 0 0 1 7.5,20 L7.5,16 L4,16 A1,1 0 0 1 3,15 L3,9 A1,1 0 0 1 4,8 Z M7.5,8 L16.5,8 L16.5,16 L7.5,16 Z</Geometry>
 
+    <!-- 包装设计: Retail Packaging Box with Graphic Motif + Top-Right AI Design Sparkle -->
+    <Geometry x:Key="IconGeoPackDesign">M5,6.8 L12.4,6.8 A1.8,1.8 0 0 1 14.2,8.6 L14.2,18.7 A1.8,1.8 0 0 1 12.4,20.5 L5,20.5 A1.8,1.8 0 0 1 3.2,18.7 L3.2,8.6 A1.8,1.8 0 0 1 5,6.8 Z M6.2,6.8 L6.2,4.8 A1.2,1.2 0 0 1 7.4,3.6 L10,3.6 A1.2,1.2 0 0 1 11.2,4.8 L11.2,6.8 M8.7,10 A2,2 0 1 1 8.7,14 A2,2 0 1 1 8.7,10 Z M6,17 L11.4,17 M18.6,3.5 C18.9,5.2 19.6,5.9 21.3,6.2 C19.6,6.5 18.9,7.2 18.6,8.9 C18.3,7.2 17.6,6.5 15.9,6.2 C17.6,5.9 18.3,5.2 18.6,3.5 Z</Geometry>
+
     <Geometry x:Key="IconGeoBatch">M3.2,6.5 A2,2 0 0 1 5.2,4.5 L9.4,4.5 L11.4,7 L18.8,7 A2,2 0 0 1 20.8,9 L20.8,17.5 A2,2 0 0 1 18.8,19.5 L5.2,19.5 A2,2 0 0 1 3.2,17.5 Z</Geometry>
     <Geometry x:Key="IconGeoExt">M9,3.5 L9,7.8 M15,3.5 L15,7.8 M6.5,7.8 L17.5,7.8 L17.5,11.6 A5.5,5.5 0 0 1 6.5,11.6 Z M12,17.1 L12,20.5</Geometry>
     <Geometry x:Key="IconGeoPlugin">M9,3.5 L9,7.8 M15,3.5 L15,7.8 M6.5,7.8 L17.5,7.8 L17.5,11.6 A5.5,5.5 0 0 1 6.5,11.6 Z M12,17.1 L12,20.5</Geometry>
@@ -220,11 +223,17 @@
     <Geometry x:Key="IconGeoSendArrow">M3.2,3.6 L21.4,12 L3.2,20.4 L6.8,13.2 L14.4,12 L6.8,10.8 Z</Geometry>
     <Geometry x:Key="IconGeoStop">M6.4,5.4 L17.6,5.4 A1.2,1.2 0 0 1 18.8,6.6 L18.8,17.4 A1.2,1.2 0 0 1 17.6,18.6 L6.4,18.6 A1.2,1.2 0 0 1 5.2,17.4 L5.2,6.6 A1.2,1.2 0 0 1 6.4,5.4 Z</Geometry>
 
-    <!-- Shell, Drawer, Theme Switch & Balanced Win11 Window Controls -->
+    <!-- Shell, Drawer, Mirrored Layout Switch, Theme Switch & Balanced Win11 Window Controls -->
     <Geometry x:Key="IconGeoDrawerCollapse">M5,3.5 L19,3.5 A2,2 0 0 1 21,5.5 L21,18.5 A2,2 0 0 1 19,20.5 L5,20.5 A2,2 0 0 1 3,18.5 L3,5.5 A2,2 0 0 1 5,3.5 Z M15,3.5 L15,20.5 M8,9 L11,12 L8,15</Geometry>
+    <Geometry x:Key="IconGeoDrawerCollapseLeft">M5,3.5 L19,3.5 A2,2 0 0 1 21,5.5 L21,18.5 A2,2 0 0 1 19,20.5 L5,20.5 A2,2 0 0 1 3,18.5 L3,5.5 A2,2 0 0 1 5,3.5 Z M9,3.5 L9,20.5 M16,9 L13,12 L16,15</Geometry>
     <Geometry x:Key="IconGeoDrawerExpand">M5,3.5 L19,3.5 A2,2 0 0 1 21,5.5 L21,18.5 A2,2 0 0 1 19,20.5 L5,20.5 A2,2 0 0 1 3,18.5 L3,5.5 A2,2 0 0 1 5,3.5 Z M15,3.5 L15,20.5 M11,9 L8,12 L11,15</Geometry>
+    <Geometry x:Key="IconGeoDrawerExpandRight">M5,3.5 L19,3.5 A2,2 0 0 1 21,5.5 L21,18.5 A2,2 0 0 1 19,20.5 L5,20.5 A2,2 0 0 1 3,18.5 L3,5.5 A2,2 0 0 1 5,3.5 Z M9,3.5 L9,20.5 M13,9 L16,12 L13,15</Geometry>
     <Geometry x:Key="IconGeoSidebar">M5,3.5 L19,3.5 A2,2 0 0 1 21,5.5 L21,18.5 A2,2 0 0 1 19,20.5 L5,20.5 A2,2 0 0 1 3,18.5 L3,5.5 A2,2 0 0 1 5,3.5 Z M15,3.5 L15,20.5</Geometry>
     <Geometry x:Key="IconGeoPanelRight">M5,3.5 L19,3.5 A2,2 0 0 1 21,5.5 L21,18.5 A2,2 0 0 1 19,20.5 L5,20.5 A2,2 0 0 1 3,18.5 L3,5.5 A2,2 0 0 1 5,3.5 Z M15,3.5 L15,20.5</Geometry>
+    <Geometry x:Key="IconGeoPanelLeft">M5,3.5 L19,3.5 A2,2 0 0 1 21,5.5 L21,18.5 A2,2 0 0 1 19,20.5 L5,20.5 A2,2 0 0 1 3,18.5 L3,5.5 A2,2 0 0 1 5,3.5 Z M9,3.5 L9,20.5</Geometry>
+    <Geometry x:Key="IconGeoDockLeft">M5,3.5 L19,3.5 A2,2 0 0 1 21,5.5 L21,18.5 A2,2 0 0 1 19,20.5 L5,20.5 A2,2 0 0 1 3,18.5 L3,5.5 A2,2 0 0 1 5,3.5 Z M8.5,3.5 L8.5,20.5 M17.5,12 L11.8,12 M14.2,9.5 L11.8,12 L14.2,14.5</Geometry>
+    <Geometry x:Key="IconGeoDockRight">M5,3.5 L19,3.5 A2,2 0 0 1 21,5.5 L21,18.5 A2,2 0 0 1 19,20.5 L5,20.5 A2,2 0 0 1 3,18.5 L3,5.5 A2,2 0 0 1 5,3.5 Z M15.5,3.5 L15.5,20.5 M6.5,12 L12.2,12 M9.8,9.5 L12.2,12 L9.8,14.5</Geometry>
+    <Geometry x:Key="IconGeoLayoutMirror">M5,3.5 L19,3.5 A2,2 0 0 1 21,5.5 L21,18.5 A2,2 0 0 1 19,20.5 L5,20.5 A2,2 0 0 1 3,18.5 L3,5.5 A2,2 0 0 1 5,3.5 Z M8.5,3.5 L8.5,20.5 M17.5,12 L11.8,12 M14.2,9.5 L11.8,12 L14.2,14.5</Geometry>
     <Geometry x:Key="IconGeoSplitHorizontal">M5,3.5 L19,3.5 A2,2 0 0 1 21,5.5 L21,18.5 A2,2 0 0 1 19,20.5 L5,20.5 A2,2 0 0 1 3,18.5 L3,5.5 A2,2 0 0 1 5,3.5 Z M12,3.5 L12,20.5</Geometry>
     <Geometry x:Key="IconGeoSplitVertical">M5,3.5 L19,3.5 A2,2 0 0 1 21,5.5 L21,18.5 A2,2 0 0 1 19,20.5 L5,20.5 A2,2 0 0 1 3,18.5 L3,5.5 A2,2 0 0 1 5,3.5 Z M3,12 L21,12</Geometry>
     <Geometry x:Key="IconGeoSplitSingle">M5,3.5 L19,3.5 A2,2 0 0 1 21,5.5 L21,18.5 A2,2 0 0 1 19,20.5 L5,20.5 A2,2 0 0 1 3,18.5 L3,5.5 A2,2 0 0 1 5,3.5 Z</Geometry>
@@ -344,8 +353,8 @@
     <!-- ==================== Typography Styles (Regular Weight First, Clean Spacing, Anti-Aliased Ideal+Grayscale) ==================== -->
     <Style TargetType="TextBlock">
         <Setter Property="FontFamily" Value="{DynamicResource UiFontFamily}"/>
-        <Setter Property="TextOptions.TextFormattingMode" Value="Ideal"/>
-        <Setter Property="TextOptions.TextRenderingMode" Value="Grayscale"/>
+        <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>
+        <Setter Property="TextOptions.TextRenderingMode" Value="ClearType"/>
         <Setter Property="VerticalAlignment" Value="Center"/>
         <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
         <Setter Property="FontSize" Value="13.5"/>
@@ -354,8 +363,8 @@
 
     <Style x:Key="ProductNameText" TargetType="TextBlock">
         <Setter Property="FontFamily" Value="{DynamicResource UiFontFamily}"/>
-        <Setter Property="TextOptions.TextFormattingMode" Value="Ideal"/>
-        <Setter Property="TextOptions.TextRenderingMode" Value="Grayscale"/>
+        <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>
+        <Setter Property="TextOptions.TextRenderingMode" Value="ClearType"/>
         <Setter Property="FontSize" Value="14"/>
         <Setter Property="FontWeight" Value="Normal"/>
         <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
@@ -364,8 +373,8 @@
 
     <Style x:Key="PageTitleText" TargetType="TextBlock">
         <Setter Property="FontFamily" Value="{DynamicResource UiFontFamily}"/>
-        <Setter Property="TextOptions.TextFormattingMode" Value="Ideal"/>
-        <Setter Property="TextOptions.TextRenderingMode" Value="Grayscale"/>
+        <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>
+        <Setter Property="TextOptions.TextRenderingMode" Value="ClearType"/>
         <Setter Property="FontSize" Value="16"/>
         <Setter Property="FontWeight" Value="Medium"/>
         <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
@@ -374,8 +383,8 @@
 
     <Style x:Key="SectionTitleText" TargetType="TextBlock">
         <Setter Property="FontFamily" Value="{DynamicResource UiFontFamily}"/>
-        <Setter Property="TextOptions.TextFormattingMode" Value="Ideal"/>
-        <Setter Property="TextOptions.TextRenderingMode" Value="Grayscale"/>
+        <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>
+        <Setter Property="TextOptions.TextRenderingMode" Value="ClearType"/>
         <Setter Property="FontSize" Value="13"/>
         <Setter Property="FontWeight" Value="Medium"/>
         <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
@@ -384,8 +393,8 @@
 
     <Style x:Key="BodyText" TargetType="TextBlock">
         <Setter Property="FontFamily" Value="{DynamicResource UiFontFamily}"/>
-        <Setter Property="TextOptions.TextFormattingMode" Value="Ideal"/>
-        <Setter Property="TextOptions.TextRenderingMode" Value="Grayscale"/>
+        <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>
+        <Setter Property="TextOptions.TextRenderingMode" Value="ClearType"/>
         <Setter Property="FontSize" Value="13.5"/>
         <Setter Property="FontWeight" Value="Normal"/>
         <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
@@ -394,8 +403,8 @@
 
     <Style x:Key="SecondaryText" TargetType="TextBlock">
         <Setter Property="FontFamily" Value="{DynamicResource UiFontFamily}"/>
-        <Setter Property="TextOptions.TextFormattingMode" Value="Ideal"/>
-        <Setter Property="TextOptions.TextRenderingMode" Value="Grayscale"/>
+        <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>
+        <Setter Property="TextOptions.TextRenderingMode" Value="ClearType"/>
         <Setter Property="FontSize" Value="13"/>
         <Setter Property="FontWeight" Value="Normal"/>
         <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}"/>
@@ -404,8 +413,8 @@
 
     <Style x:Key="CaptionText" TargetType="TextBlock">
         <Setter Property="FontFamily" Value="{DynamicResource UiFontFamily}"/>
-        <Setter Property="TextOptions.TextFormattingMode" Value="Ideal"/>
-        <Setter Property="TextOptions.TextRenderingMode" Value="Grayscale"/>
+        <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>
+        <Setter Property="TextOptions.TextRenderingMode" Value="ClearType"/>
         <Setter Property="FontSize" Value="12"/>
         <Setter Property="FontWeight" Value="Normal"/>
         <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}"/>
@@ -414,8 +423,8 @@
 
     <Style x:Key="FieldLabelText" TargetType="TextBlock">
         <Setter Property="FontFamily" Value="{DynamicResource UiFontFamily}"/>
-        <Setter Property="TextOptions.TextFormattingMode" Value="Ideal"/>
-        <Setter Property="TextOptions.TextRenderingMode" Value="Grayscale"/>
+        <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>
+        <Setter Property="TextOptions.TextRenderingMode" Value="ClearType"/>
         <Setter Property="FontSize" Value="12.5"/>
         <Setter Property="FontWeight" Value="Normal"/>
         <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}"/>
@@ -425,8 +434,8 @@
 
     <Style x:Key="FieldErrorText" TargetType="TextBlock">
         <Setter Property="FontFamily" Value="{DynamicResource UiFontFamily}"/>
-        <Setter Property="TextOptions.TextFormattingMode" Value="Ideal"/>
-        <Setter Property="TextOptions.TextRenderingMode" Value="Grayscale"/>
+        <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>
+        <Setter Property="TextOptions.TextRenderingMode" Value="ClearType"/>
         <Setter Property="FontSize" Value="12"/>
         <Setter Property="Foreground" Value="{DynamicResource DangerBrush}"/>
         <Setter Property="TextWrapping" Value="Wrap"/>
@@ -435,8 +444,8 @@
 
     <Style x:Key="MonoText" TargetType="TextBlock">
         <Setter Property="FontFamily" Value="{DynamicResource UiMonoFontFamily}"/>
-        <Setter Property="TextOptions.TextFormattingMode" Value="Ideal"/>
-        <Setter Property="TextOptions.TextRenderingMode" Value="Grayscale"/>
+        <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>
+        <Setter Property="TextOptions.TextRenderingMode" Value="ClearType"/>
         <Setter Property="FontSize" Value="13"/>
         <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
         <Setter Property="VerticalAlignment" Value="Center"/>
@@ -550,8 +559,8 @@
     <!-- ==================== Unified 7.0 Pill Button System (Borderless Soft Pills, 90ms Hover, Neutral Focus) ==================== -->
     <Style TargetType="Button">
         <Setter Property="FontFamily" Value="{DynamicResource UiFontFamily}"/>
-        <Setter Property="TextOptions.TextFormattingMode" Value="Ideal"/>
-        <Setter Property="TextOptions.TextRenderingMode" Value="Grayscale"/>
+        <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>
+        <Setter Property="TextOptions.TextRenderingMode" Value="ClearType"/>
         <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="Height" Value="32"/>
         <Setter Property="FontSize" Value="13"/>
@@ -622,8 +631,8 @@
     <!-- Primary CTA Pill Button (H=36 R=18: White #F4F4F4 / Charcoal #353535 in Dark; Charcoal #252525 / White #FFFFFF in Light) -->
     <Style x:Key="PrimaryButton" TargetType="Button">
         <Setter Property="FontFamily" Value="{DynamicResource UiFontFamily}"/>
-        <Setter Property="TextOptions.TextFormattingMode" Value="Ideal"/>
-        <Setter Property="TextOptions.TextRenderingMode" Value="Grayscale"/>
+        <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>
+        <Setter Property="TextOptions.TextRenderingMode" Value="ClearType"/>
         <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="Height" Value="36"/>
         <Setter Property="FontSize" Value="13.5"/>
@@ -773,8 +782,8 @@
     <!-- Ghost Buttons (Transparent Default, Soft Pill Hover) -->
     <Style x:Key="GhostButton" TargetType="Button">
         <Setter Property="FontFamily" Value="{DynamicResource UiFontFamily}"/>
-        <Setter Property="TextOptions.TextFormattingMode" Value="Ideal"/>
-        <Setter Property="TextOptions.TextRenderingMode" Value="Grayscale"/>
+        <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>
+        <Setter Property="TextOptions.TextRenderingMode" Value="ClearType"/>
         <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="Height" Value="32"/>
         <Setter Property="FontSize" Value="13"/>
@@ -824,8 +833,8 @@
     <!-- Compact AI Home Link Row Button ("示例指令" / "最近任务", H=34, Borderless Default) -->
     <Style x:Key="CompactLinkRowButton" TargetType="Button">
         <Setter Property="FontFamily" Value="{DynamicResource UiFontFamily}"/>
-        <Setter Property="TextOptions.TextFormattingMode" Value="Ideal"/>
-        <Setter Property="TextOptions.TextRenderingMode" Value="Grayscale"/>
+        <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>
+        <Setter Property="TextOptions.TextRenderingMode" Value="ClearType"/>
         <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="Height" Value="34"/>
         <Setter Property="FontSize" Value="13"/>
@@ -871,8 +880,8 @@
     <!-- Danger Pill Buttons (Guaranteed Contrast with TextOnDangerBrush in Both Dark & Light) -->
     <Style x:Key="DangerButton" TargetType="Button">
         <Setter Property="FontFamily" Value="{DynamicResource UiFontFamily}"/>
-        <Setter Property="TextOptions.TextFormattingMode" Value="Ideal"/>
-        <Setter Property="TextOptions.TextRenderingMode" Value="Grayscale"/>
+        <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>
+        <Setter Property="TextOptions.TextRenderingMode" Value="ClearType"/>
         <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="Height" Value="32"/>
         <Setter Property="FontSize" Value="13"/>
@@ -1155,8 +1164,8 @@
     <!-- Workspace Topbar Lightweight Pill Tab (H=30, R=15, Solid Neutral Pill on Active, Zero Borders) -->
     <Style x:Key="TopTabButton" TargetType="Button">
         <Setter Property="FontFamily" Value="{DynamicResource UiFontFamily}"/>
-        <Setter Property="TextOptions.TextFormattingMode" Value="Ideal"/>
-        <Setter Property="TextOptions.TextRenderingMode" Value="Grayscale"/>
+        <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>
+        <Setter Property="TextOptions.TextRenderingMode" Value="ClearType"/>
         <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="Height" Value="30"/>
         <Setter Property="MinWidth" Value="68"/>
@@ -1200,8 +1209,8 @@
     <!-- Topbar Compact Search Trigger Pill -->
     <Style x:Key="SearchPillButton" TargetType="Button">
         <Setter Property="FontFamily" Value="{DynamicResource UiFontFamily}"/>
-        <Setter Property="TextOptions.TextFormattingMode" Value="Ideal"/>
-        <Setter Property="TextOptions.TextRenderingMode" Value="Grayscale"/>
+        <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>
+        <Setter Property="TextOptions.TextRenderingMode" Value="ClearType"/>
         <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="Height" Value="28"/>
         <Setter Property="Padding" Value="10,0"/>
@@ -1240,8 +1249,8 @@
     <!-- Legacy Compatibility Tile -->
     <Style x:Key="ToolTile" TargetType="Button">
         <Setter Property="FontFamily" Value="{DynamicResource UiFontFamily}"/>
-        <Setter Property="TextOptions.TextFormattingMode" Value="Ideal"/>
-        <Setter Property="TextOptions.TextRenderingMode" Value="Grayscale"/>
+        <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>
+        <Setter Property="TextOptions.TextRenderingMode" Value="ClearType"/>
         <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="FocusVisualStyle" Value="{StaticResource FocusRingStyle}"/>
         <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
@@ -1274,8 +1283,8 @@
     <!-- Right-Edge Navigation Rail & Expanded Drawer Navigation Buttons -->
     <Style x:Key="NavButton" TargetType="Button">
         <Setter Property="FontFamily" Value="{DynamicResource UiFontFamily}"/>
-        <Setter Property="TextOptions.TextFormattingMode" Value="Ideal"/>
-        <Setter Property="TextOptions.TextRenderingMode" Value="Grayscale"/>
+        <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>
+        <Setter Property="TextOptions.TextRenderingMode" Value="ClearType"/>
         <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="Height" Value="36"/>
         <Setter Property="FontSize" Value="13"/>
@@ -1367,8 +1376,8 @@
     <!-- ==================== Inputs (Borderless Soft Pill Inputs H=32 R=16, 2px Neutral Focus, Inline AI Sparkle) ==================== -->
     <Style TargetType="TextBox">
         <Setter Property="FontFamily" Value="{DynamicResource UiFontFamily}"/>
-        <Setter Property="TextOptions.TextFormattingMode" Value="Ideal"/>
-        <Setter Property="TextOptions.TextRenderingMode" Value="Grayscale"/>
+        <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>
+        <Setter Property="TextOptions.TextRenderingMode" Value="ClearType"/>
         <Setter Property="Height" Value="32"/>
         <Setter Property="FontSize" Value="13"/>
         <Setter Property="Padding" Value="12,0"/>
@@ -1523,8 +1532,8 @@
     <!-- Transparent Inner TextBox for the 7.0 Capsule Composer (00-输入框原图.png) -->
     <Style x:Key="ComposerTextBox" TargetType="TextBox">
         <Setter Property="FontFamily" Value="{DynamicResource UiFontFamily}"/>
-        <Setter Property="TextOptions.TextFormattingMode" Value="Ideal"/>
-        <Setter Property="TextOptions.TextRenderingMode" Value="Grayscale"/>
+        <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>
+        <Setter Property="TextOptions.TextRenderingMode" Value="ClearType"/>
         <Setter Property="FontSize" Value="13.5"/>
         <Setter Property="Background" Value="Transparent"/>
         <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
@@ -1548,10 +1557,43 @@
         </Setter>
     </Style>
 
+    <!-- Clean Auto-Height Read-Only Code Block TextBox (Overrides implicit Height=32 & pill chrome) -->
+    <Style x:Key="MarkdownCodeTextBox" TargetType="TextBox">
+        <Setter Property="FontFamily" Value="{DynamicResource UiMonoFontFamily}"/>
+        <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>
+        <Setter Property="TextOptions.TextRenderingMode" Value="ClearType"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="Height" Value="Auto"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
+        <Setter Property="CaretBrush" Value="{DynamicResource TextPrimaryBrush}"/>
+        <Setter Property="SelectionBrush" Value="{DynamicResource SelectedBg}"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="VerticalContentAlignment" Value="Top"/>
+        <Setter Property="HorizontalContentAlignment" Value="Left"/>
+        <Setter Property="IsReadOnly" Value="True"/>
+        <Setter Property="TextWrapping" Value="NoWrap"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TextBox">
+                    <ScrollViewer x:Name="PART_ContentHost"
+                                  Background="Transparent"
+                                  BorderThickness="0"
+                                  Focusable="False"
+                                  VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                  HorizontalScrollBarVisibility="Hidden"
+                                  VerticalScrollBarVisibility="Disabled"/>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
     <Style x:Key="SearchTextBox" TargetType="TextBox">
         <Setter Property="FontFamily" Value="{DynamicResource UiFontFamily}"/>
-        <Setter Property="TextOptions.TextFormattingMode" Value="Ideal"/>
-        <Setter Property="TextOptions.TextRenderingMode" Value="Grayscale"/>
+        <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>
+        <Setter Property="TextOptions.TextRenderingMode" Value="ClearType"/>
         <Setter Property="Height" Value="32"/>
         <Setter Property="FontSize" Value="13"/>
         <Setter Property="Padding" Value="4,0,12,0"/>
@@ -1619,8 +1661,8 @@
 
     <Style x:Key="BorderlessReadOnlyTextBox" TargetType="TextBox">
         <Setter Property="FontFamily" Value="{DynamicResource UiFontFamily}"/>
-        <Setter Property="TextOptions.TextFormattingMode" Value="Ideal"/>
-        <Setter Property="TextOptions.TextRenderingMode" Value="Grayscale"/>
+        <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>
+        <Setter Property="TextOptions.TextRenderingMode" Value="ClearType"/>
         <Setter Property="Background" Value="Transparent"/>
         <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}"/>
         <Setter Property="CaretBrush" Value="{DynamicResource TextPrimaryBrush}"/>
@@ -1643,8 +1685,8 @@
 
     <Style TargetType="PasswordBox">
         <Setter Property="FontFamily" Value="{DynamicResource UiFontFamily}"/>
-        <Setter Property="TextOptions.TextFormattingMode" Value="Ideal"/>
-        <Setter Property="TextOptions.TextRenderingMode" Value="Grayscale"/>
+        <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>
+        <Setter Property="TextOptions.TextRenderingMode" Value="ClearType"/>
         <Setter Property="Height" Value="32"/>
         <Setter Property="FontSize" Value="13"/>
         <Setter Property="Padding" Value="12,0"/>
@@ -1690,8 +1732,8 @@
     <!-- ==================== CheckBox (Neutral Monochrome Checked State, Zero Blue) ==================== -->
     <Style TargetType="CheckBox">
         <Setter Property="FontFamily" Value="{DynamicResource UiFontFamily}"/>
-        <Setter Property="TextOptions.TextFormattingMode" Value="Ideal"/>
-        <Setter Property="TextOptions.TextRenderingMode" Value="Grayscale"/>
+        <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>
+        <Setter Property="TextOptions.TextRenderingMode" Value="ClearType"/>
         <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="FontSize" Value="13"/>
         <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
@@ -1823,8 +1865,8 @@
     <!-- ==================== 7.0 Pill ToggleSwitch (36x20 R=10, Neutral Charcoal/White, Zero Blue — Matches 03-文版提取.png) ==================== -->
     <Style x:Key="ToggleSwitch" TargetType="CheckBox">
         <Setter Property="FontFamily" Value="{DynamicResource UiFontFamily}"/>
-        <Setter Property="TextOptions.TextFormattingMode" Value="Ideal"/>
-        <Setter Property="TextOptions.TextRenderingMode" Value="Grayscale"/>
+        <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>
+        <Setter Property="TextOptions.TextRenderingMode" Value="ClearType"/>
         <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="FontSize" Value="13"/>
         <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
@@ -1991,8 +2033,8 @@
 
     <Style TargetType="RadioButton">
         <Setter Property="FontFamily" Value="{DynamicResource UiFontFamily}"/>
-        <Setter Property="TextOptions.TextFormattingMode" Value="Ideal"/>
-        <Setter Property="TextOptions.TextRenderingMode" Value="Grayscale"/>
+        <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>
+        <Setter Property="TextOptions.TextRenderingMode" Value="ClearType"/>
         <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="FontSize" Value="13"/>
         <Setter Property="MinHeight" Value="28"/>
@@ -2040,8 +2082,8 @@
 
     <Style x:Key="SegmentedSliderItem" TargetType="RadioButton">
         <Setter Property="FontFamily" Value="{DynamicResource UiFontFamily}"/>
-        <Setter Property="TextOptions.TextFormattingMode" Value="Ideal"/>
-        <Setter Property="TextOptions.TextRenderingMode" Value="Grayscale"/>
+        <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>
+        <Setter Property="TextOptions.TextRenderingMode" Value="ClearType"/>
         <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="FontSize" Value="13"/>
         <Setter Property="MinHeight" Value="28"/>
@@ -2082,8 +2124,8 @@
     <!-- Panel Pill Tab (Matches 04-流水码.png: 编码 / 排版 / 导出) -->
     <Style x:Key="PillTabItem" TargetType="RadioButton">
         <Setter Property="FontFamily" Value="{DynamicResource UiFontFamily}"/>
-        <Setter Property="TextOptions.TextFormattingMode" Value="Ideal"/>
-        <Setter Property="TextOptions.TextRenderingMode" Value="Grayscale"/>
+        <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>
+        <Setter Property="TextOptions.TextRenderingMode" Value="ClearType"/>
         <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="Height" Value="30"/>
         <Setter Property="FontSize" Value="13"/>
@@ -2121,8 +2163,8 @@
     <!-- Panel Underline Tab (Matches 05-包装校验.png: 差异列表 / 校验设置) -->
     <Style x:Key="UnderlineTabItem" TargetType="RadioButton">
         <Setter Property="FontFamily" Value="{DynamicResource UiFontFamily}"/>
-        <Setter Property="TextOptions.TextFormattingMode" Value="Ideal"/>
-        <Setter Property="TextOptions.TextRenderingMode" Value="Grayscale"/>
+        <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>
+        <Setter Property="TextOptions.TextRenderingMode" Value="ClearType"/>
         <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="Height" Value="32"/>
         <Setter Property="FontSize" Value="13.5"/>
@@ -2164,8 +2206,8 @@
     <!-- Proof Page Pill Selector -->
     <Style x:Key="PagePillRadio" TargetType="RadioButton">
         <Setter Property="FontFamily" Value="{DynamicResource UiFontFamily}"/>
-        <Setter Property="TextOptions.TextFormattingMode" Value="Ideal"/>
-        <Setter Property="TextOptions.TextRenderingMode" Value="Grayscale"/>
+        <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>
+        <Setter Property="TextOptions.TextRenderingMode" Value="ClearType"/>
         <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="Height" Value="30"/>
         <Setter Property="FontSize" Value="12.5"/>
@@ -2202,8 +2244,8 @@
 
     <Style x:Key="Nav" TargetType="RadioButton">
         <Setter Property="FontFamily" Value="{DynamicResource UiFontFamily}"/>
-        <Setter Property="TextOptions.TextFormattingMode" Value="Ideal"/>
-        <Setter Property="TextOptions.TextRenderingMode" Value="Grayscale"/>
+        <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>
+        <Setter Property="TextOptions.TextRenderingMode" Value="ClearType"/>
         <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="FocusVisualStyle" Value="{StaticResource PillFocusRingStyle}"/>
         <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}"/>
@@ -2276,8 +2318,8 @@
     <!-- ==================== ComboBox & ComboBoxItem (Borderless Pill H=32 R=16, Popup R=16) ==================== -->
     <Style TargetType="ComboBox">
         <Setter Property="FontFamily" Value="{DynamicResource UiFontFamily}"/>
-        <Setter Property="TextOptions.TextFormattingMode" Value="Ideal"/>
-        <Setter Property="TextOptions.TextRenderingMode" Value="Grayscale"/>
+        <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>
+        <Setter Property="TextOptions.TextRenderingMode" Value="ClearType"/>
         <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="Height" Value="32"/>
         <Setter Property="FontSize" Value="13"/>
@@ -2408,8 +2450,8 @@
 
     <Style TargetType="ComboBoxItem">
         <Setter Property="FontFamily" Value="{DynamicResource UiFontFamily}"/>
-        <Setter Property="TextOptions.TextFormattingMode" Value="Ideal"/>
-        <Setter Property="TextOptions.TextRenderingMode" Value="Grayscale"/>
+        <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>
+        <Setter Property="TextOptions.TextRenderingMode" Value="ClearType"/>
         <Setter Property="Padding" Value="10,7"/>
         <Setter Property="FontSize" Value="13"/>
         <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
@@ -2479,8 +2521,9 @@
 
     <Style TargetType="ContextMenu">
         <Setter Property="FontFamily" Value="{DynamicResource UiFontFamily}"/>
-        <Setter Property="TextOptions.TextFormattingMode" Value="Ideal"/>
-        <Setter Property="TextOptions.TextRenderingMode" Value="Grayscale"/>
+        <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>
+        <Setter Property="TextOptions.TextRenderingMode" Value="ClearType"/>
+        <Setter Property="RenderOptions.ClearTypeHint" Value="Enabled"/>
         <Setter Property="Background" Value="{DynamicResource MenuBg}"/>
         <Setter Property="BorderBrush" Value="{DynamicResource MenuBorderBrush}"/>
         <Setter Property="BorderThickness" Value="1"/>
@@ -2512,8 +2555,8 @@
 
     <Style TargetType="MenuItem">
         <Setter Property="FontFamily" Value="{DynamicResource UiFontFamily}"/>
-        <Setter Property="TextOptions.TextFormattingMode" Value="Ideal"/>
-        <Setter Property="TextOptions.TextRenderingMode" Value="Grayscale"/>
+        <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>
+        <Setter Property="TextOptions.TextRenderingMode" Value="ClearType"/>
         <Setter Property="Height" Value="32"/>
         <Setter Property="Padding" Value="10,0"/>
         <Setter Property="FontSize" Value="13"/>
@@ -2627,8 +2670,8 @@
     <!-- ==================== ListBoxItem (Borderless Pill Row — Matches 05-包装校验.png Diff List) ==================== -->
     <Style TargetType="ListBoxItem">
         <Setter Property="FontFamily" Value="{DynamicResource UiFontFamily}"/>
-        <Setter Property="TextOptions.TextFormattingMode" Value="Ideal"/>
-        <Setter Property="TextOptions.TextRenderingMode" Value="Grayscale"/>
+        <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>
+        <Setter Property="TextOptions.TextRenderingMode" Value="ClearType"/>
         <Setter Property="FocusVisualStyle" Value="{StaticResource PillFocusRingStyle}"/>
         <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
@@ -2709,6 +2752,13 @@
         </Setter>
     </Style>
 
+    <!-- ==================== Crisp ClearType-Enabled ScrollViewer ==================== -->
+    <Style TargetType="ScrollViewer">
+        <Setter Property="RenderOptions.ClearTypeHint" Value="Enabled"/>
+        <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>
+        <Setter Property="TextOptions.TextRenderingMode" Value="ClearType"/>
+    </Style>
+
     <!-- ==================== Ultra-Slim 6px Dark/Light ScrollBar ==================== -->
     <Style TargetType="ScrollBar">
         <Setter Property="Width" Value="6"/>
@@ -2787,8 +2837,9 @@
     <!-- ==================== ToolTip (Soft 10px Rounded, Neutral Elevation) ==================== -->
     <Style TargetType="ToolTip">
         <Setter Property="FontFamily" Value="{DynamicResource UiFontFamily}"/>
-        <Setter Property="TextOptions.TextFormattingMode" Value="Ideal"/>
-        <Setter Property="TextOptions.TextRenderingMode" Value="Grayscale"/>
+        <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>
+        <Setter Property="TextOptions.TextRenderingMode" Value="ClearType"/>
+        <Setter Property="RenderOptions.ClearTypeHint" Value="Enabled"/>
         <Setter Property="Background" Value="{DynamicResource TooltipBg}"/>
         <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
         <Setter Property="BorderBrush" Value="{DynamicResource MenuBorderBrush}"/>

@@ -6,8 +6,9 @@
         BorderThickness="1"
         TextElement.Foreground="{DynamicResource TextPrimaryBrush}"
         TextElement.FontFamily="{DynamicResource UiFontFamily}"
-        TextOptions.TextFormattingMode="Ideal"
-        TextOptions.TextRenderingMode="Grayscale"
+        TextOptions.TextFormattingMode="Display"
+        TextOptions.TextRenderingMode="ClearType"
+        RenderOptions.ClearTypeHint="Enabled"
         SnapsToDevicePixels="True"
         UseLayoutRounding="True">
     <Grid>

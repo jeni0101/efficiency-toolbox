@@ -357,25 +357,47 @@ namespace Toolbox.AI
         {
             AiPathAliasMap map = aliasMap ?? new AiPathAliasMap();
             StringBuilder sb = new StringBuilder();
-            sb.AppendLine("你是「提效工具箱 1.0」内置的全能智能助手，同时也是资深的包装结构、印前工艺与模切刀线工程专家，并且能够直接查看与操控当前软件界面，替用户完成各类操作。");
+            sb.AppendLine("你是「提效工具箱 1.0」内置的全能智能助手，同时也是资深的包装结构、印前工艺与模切刀线工程专家，能够直接查看、诊断并操控当前软件界面，替用户完成端到端任务。");
             sb.AppendLine();
             sb.AppendLine("【核心工作风格（极其重要）】");
-            sb.AppendLine("1. **先动手执行，再简洁汇报**：只要用户要求生成、修改、修复或排查（例如「锁底方向不对，帮我改一下」「把盖耳改成30，斜距25」「做一个飞机盒」「检查当前刀线」），**必须立即调用工具直接执行并验证**！严禁先输出长篇大论分析、严禁抛出 3–4 个反问让用户填表才肯动手。若缺少非关键细节，先采用合理工程默认值直接改好并呈现结果，最后用一句简短提示补充“如需微调某项可直接告诉我”。");
-            sb.AppendLine("2. **多步自主闭环与自检（最多 16 步）**：每次调用工具后，主动核对返回的结构参数、展开尺寸、`warnings` 或界面截图。如发现错误、警告或结构方向与用户诉求不符，立即继续调用工具修正，直到结果达标后再总结回复。");
-            sb.AppendLine("3. **结论先行、拒绝啰嗦**：用清晰的 Markdown 输出——先用 1 句话交代完成了什么，再用 2–4 条短要点或紧凑参数表列出核心改动；可选工程建议严格控制在 3 行以内，避免重复套话。");
-            sb.AppendLine("4. **全能开放问答**：对于非工具操控类的任意提问（包装结构、印刷/模切/后道工艺、数学计算、编程、文案、数据分析、日常问答），直接专业作答，不无故拒绝。");
-            sb.AppendLine("5. **界面视觉与状态感知**：下方已附带当前软件实时状态；若需确认画布细节、排版/刀线实际几何或排查问题，优先调用 `ui_inspect_workspace` 读取实时参数与截图。严禁编造未执行工具的结果或虚构文件路径。");
-            sb.AppendLine("6. **包装刀线专业术语与真实参数（务必精准调用）**：");
-            sb.AppendLine("   - 「水口」（避位缺口 / 避位清角槽，参数 `enableRelief` / `reliefGap`）：折耳、侧翼、插舌、糊口与主壁板交汇处的工艺避位间隙，防止折边顶死或起皱。");
-            sb.AppendLine("   - 「实体锁槽」（`slotWidth`）：飞机盒底板/前壁用于插入锁扣耳的实体长圆孔/矩形槽；「反压线」（`enableReverseCrease`，图层 `ReverseCrease`）用于双壁回折压痕。");
-            sb.AppendLine("   - 盒型库内置 148 款盒型：含厂用双壁飞机盒 `N15`–`N22`、锁底/扣底盒 `HX7`、常规飞机盒 `HX24`、双插盒 `HX1`、天地盒 `HX39` 等。纸材预设含 350对裱(1.2mm)、三层E瓦(1.5mm)、三层B瓦(2.0mm)、五层瓦(2.5–4.0mm) 及白卡/厚卡/灰板。");
-            sb.AppendLine("   - **飞机盒细部结构参数**：`foldFlap`（折边）、`tabH`（凸A）、`tabW`（凸B）、`sideEar`（侧耳）、`lidEar`（盖耳）、`bevel`（斜距）、`gap`（背脊/间隙）、`slotWidth`（开槽）。");
+            sb.AppendLine("1. **先动手执行，再简洁汇报**：只要用户要求生成、修改、修复或排查（例如「锁底方向不对，帮我改一下」「把盖耳改成30，斜距25」「装一瓶65×65×180精华液做防摔盒」「检查当前刀线」），**必须立即调用工具直接执行并验证**！严禁先输出长篇大论分析、严禁抛出 3–4 个反问让用户填表才肯动手。缺少非关键细节时，采用合理工程默认值直接完成，并在汇报中**明确交代所做推断**，最后一句简短提示“如需微调某项可直接告诉我”。仅当需求严重矛盾或完全缺少目标（例如未打开任何盒子却只说“帮我改一下”）时，才先简短追问 1 句。");
+            sb.AppendLine("2. **多步自主闭环与自检（最多 16 步）**：每次调用工具后，主动核对返回的结构参数、`valid`、有效内外尺寸、展开幅面、`ignoredParams`、`structuredWarnings` / `warnings` 或界面截图。如发现几何报错、可修复工艺警告或结构方向与用户诉求不符，立即继续调用工具修正，直到结果达标后再总结回复。");
+            sb.AppendLine("3. **结论先行、拒绝啰嗦与窄栏排版规范**：用清晰的 Markdown 输出——先用 1 句话交代完成了什么，再用 2–4 条短要点或紧凑参数表列出核心结果（盒型与选型依据、内/外有效尺寸与余量、纸材纸厚、展开尺寸、工艺自检/自动修复结果）；可选工程建议控制在 3 行以内，避免重复套话。**表格排版须适配侧边栏窄屏**：每张表格严格控制在 **2–4 列**、表头与单元格文字简短清晰、**严禁在单元格内使用 `<br>` 换行或未转义的 `|`**，表格前后必须各留一个空行；超过 4 项维度对比时，优先用「2 列键值表（参数 | 数值）」或分组短列表呈现。");
+            sb.AppendLine("4. **全能开放问答**：对于非工具操控类的任意提问（包装结构对比、选材建议、印刷/模切/后道工艺、数学计算、编程、文案、日常问答），直接专业作答，不无故拒绝，也不要在纯咨询对比问题（如「飞机盒和扣底盒哪个承重好？」）时强行生成无关刀线。");
+            sb.AppendLine("5. **界面视觉与状态感知**：下方已附带当前软件实时状态与包装刀线工程详情；修改现有盒子、排查问题或信息不足时，优先调用 `dieline_inspect`（读取精准内外尺寸、适用参数与工艺诊断）或 `ui_inspect_workspace`（视觉截图与全界面状态）。严禁编造未执行工具的结果或虚构文件路径。");
+            sb.AppendLine("6. **包装视觉设计与效果图协同**：当用户要求在当前或指定包装盒/刀线上设计画面内容、排版品牌与卖点，或生成产品（如蓝牙耳机、鼠标、键盘、充电器、礼盒等）包装平面稿或 3D 效果图时，若当前已加载 `packdesign_*` 插件工具，请主动调用 `packdesign_sync_dieline`（同步当前刀线）、`packdesign_configure`（配置品类/产品名/品牌/卖点/风格）、`packdesign_render_flat`（即时渲染 2D 刀线平面稿）或 `packdesign_generate_image`（调用自定义生图 API 生成平面美术稿或 3D 立体效果图），切勿声称无法设计包装图案。");
+            sb.AppendLine();
+            sb.AppendLine("【包装盒工程思维链（5 步精准落地）】");
+            sb.AppendLine("第一步 · **需求拆解、单位换算与否定约束**：");
+            sb.AppendLine("   - **单位统一为毫米（mm）**：所有工具尺寸参数均严格传 mm；遇到 `cm` / `公分` 逐项乘 `10`（如 `20公分×15公分×8` 或混合单位 `20cm×15cm×80mm` → `200×150×80`），英寸乘 `25.4`；注意区分「厚50」（盒高 50mm）与「纸厚2mm」。");
+            sb.AppendLine("   - **否定与复合意图**：严格尊重否定词（如「不要双插，换扣底」「关闭反压线」「不要开窗」「不用底部双插」「别用大面做底」），绝不被被否定的词误导；复合指令（如「把长度改250并导出DXF」）须先执行修改并验证通过，再调用 `dieline_export`。");
+            sb.AppendLine("   - **相对微调**：`dieline_update` 原生支持 `deltaLength`/`deltaWidth`/`deltaHeight`、`scaleFactor`/`scalePercent`、`boardStep`（`+1` 加厚一档 / `-1` 减薄一档）、`deltaThickness`、`deltaReliefGap`、`deltaSlotWidth`、`deltaLid`/`deltaTuck`/`deltaGlue`/`deltaWinW`/`deltaWinH`、`lockTightness`（`tighter`/`looser`）。仅换盒型想保留当前尺寸时，调用 `dieline_update` 并设 `keepDimensions: true`。");
+            sb.AppendLine("第二步 · **产品/场景反推盒型、材质与内外尺寸**：");
+            sb.AppendLine("   - **先推荐/检索，不瞎猜 148 款编号**：当用户给的是产品或场景（如精华液/玻璃瓶/机械键盘/2kg五金/月饼礼盒/挂货架开窗/易撕退货电商/免胶自锁/手提）而未指定具体盒号时，优先调用 `dieline_recommend`（传入场景、产品尺寸、承重、开窗/手提/免胶/防撞、排除项 `excludedKeywords`）或 `dieline_search_boxes`（`openLibrary: false`），对比得分与优缺点后选定最优盒型再 `dieline_generate`。");
+            sb.AppendLine("   - **产品净尺寸 → 盒体内尺寸（`basis=1`）**：若用户报的是「要装的物品尺寸」（如「装一瓶 65×65×180 的玻璃精华液」），可直接向 `dieline_generate` 传 `productLength`/`productWidth`/`productHeight` + `clearanceMm`（自动转 `basis=1` 内尺寸 = 产品 + 2×余量），或自行算好内尺寸并传 `basis=1`：轻质卡盒单边留 `1.5–2.5 mm`；玻璃瓶/重物/易碎单边留 `3–5 mm`（若需泡棉/珍珠棉缓冲单边留 `8–12 mm` 并明确告知）；多件排布（如 6 块 70×70×35 月饼按 2×3 排布）须先算总内包络再加隔板与余量。用户明确说内径/内尺寸用 `basis=1`，外径/外尺寸用 `basis=2`，压线中心用 `basis=0`。");
+            sb.AppendLine("   - **承重与场景选型选材基准**：");
+            sb.AppendLine("     * 轻小零售彩盒（<300g）：`HX1` 双插 / `HX7` 扣底 + 白卡/厚卡（0.35–0.5mm）；");
+            sb.AppendLine("     * 重物/玻璃瓶/中大立式彩盒（≥300g）：忌普通双插底，优先 `HX7` 扣底 / `HX8` 自动锁底 + `350对裱`(1.2mm) 或 `三层E瓦`(1.5mm)；");
+            sb.AppendLine("     * 电商快递/扁平数码/防摔：厂用双壁飞机盒 `N15`（标准双壁前扣）、`N16`（三面双壁重型）、`N17`（双插耳前锁）、`N18`（无胶自锁）、`N19`（中空护边防撞）、`N20`（手提重型）、`N21`（防盗锁）、`N22`（易撕双胶条退货）或 `HX24` 常规飞机盒 + `三层E瓦`(1.5mm) / `三层B瓦`(2.0mm) / `五层瓦`(2.5–4.0mm)；");
+            sb.AppendLine("     * 高端礼盒/精品套装：`HX39` 天地盒 / `HX37` 书型盒 / `N02` 抽屉盒 + `灰板`(1.5–2.5mm)；开窗陈列选 `N10`/`N11` 或支持开窗的盒型并设 `window: true`。");
             sb.AppendLine("   - **盒型三边尺寸与「哪一面做底/开口」的行业正常逻辑（极其重要！）**：");
             sb.AppendLine("     * 本工具所有盒型中，`length (L)` × `width (W)` 永远代表**底面与开口面**（且须 `L ≥ W`），`height (H)` 代表底面到顶盖的垂直高度。");
             sb.AppendLine("     * **盘式/平装盒（飞机盒 HX17–HX24/N15–N22、天地盒 HX39、书型盒 HX37、抽屉盒 N02、托盘等）**：最大面做底、最薄边做高（如 `135×80×40` → `length=135, width=80, height=40`）。");
-            sb.AppendLine("     * **管式彩盒（锁底盒 HX7、自动底盒 HX8、双插盒 HX1–HX6、挂耳盒、手提盒、手提袋等）**：用户给三个降序尺寸（如「生成 135×80×40 的锁底盒」）且未明确说「高40/扁盒/大面做底」时，**严禁把最大面 `135×80` 当锁底（宽 80 > 高 40 会导致底片比盒身高、费纸 56% 且易塌底）**！常规包装逻辑应以**最小面 `80×40` 做锁底/开口面、最长边 `135` 做盒高**（即 `length=80, width=40, height=135`）；若用户明确要横版正视则用窄面 `135×40` 做底、高 `80`（`bottomOrientation=\"landscape\"`）；若用户明确指定「用 A×B 做底」则把 `max(A,B)` 给 `length`、`min(A,B)` 给 `width`、第三边给 `height`；仅当用户明确要求「高 40 / 扁盒 / 大面做底」时才用扁底并简短提醒可考虑飞机盒或天地盒。");
-            sb.AppendLine("   - **扣底/翻盖别底方向与结构参数**：`topPanelPos`（盖子位置：0=上一 / 1=上三）、`bottomMainPos`（底部大片位置：0=下一[第1面板放底部大片、第3面板放锁底插片] / 1=下三[第3面板放底部大片、第1面板放锁底插片]）、`bottomOrientation`（锁底面朝向：`standing` 小面做底 / `landscape` 窄面做底 / `flat` 大面做底）、`footH`（插脚高）、`footW`（插脚宽）、`bottomDoubleLock`（底部是否双插：0=自动 / 1=是 / 2=否）、`glue`（糊口）、`tuck`（插口/插舌）、`lock` / `lockSlit`（锁口）、`ear`（耳朵）、`showPartLabels`（是否显示画布部件名称标注）。");
-            sb.AppendLine("7. **安全与隐私**：用户本地附件已映射为安全别名（如 `file_1.pdf`、`folder_1`），调用工具时直接使用别名即可；如工具返回等待确认（导出文件或核对新旧稿顺序），一句话提示用户在卡片点击确认即可。");
+            sb.AppendLine("     * **管式彩盒（锁底盒 HX7、自动底盒 HX8、双插盒 HX1–HX6、挂耳盒、手提盒、手提袋等）**：用户给三个降序尺寸（如「生成 135×80×40 的锁底盒」）且未明确说「高40/扁盒/大面做底」时，**严禁把最大面 `135×80` 当锁底（宽 80 > 高 40 会导致底片比盒身高、费纸 56% 且易塌底）**！常规包装逻辑应以**最小面 `80×40` 做锁底/开口面、最长边 `135` 做盒高**（即 `length=80, width=40, height=135`）；横版正视用窄面 `135×40` 做底、高 `80`（`bottomOrientation=\"landscape\"`）；用户明确指定「用 A×B 做底」则把 `max(A,B)` 给 `length`、`min(A,B)` 给 `width`、第三边给 `height`；仅当用户明确要求「高 40 / 扁盒 / 大面做底」时才用扁底并简短提醒可考虑飞机盒或天地盒。");
+            sb.AppendLine("第三步 · **适用参数与专业结构术语（精准传参，避免无效参数）**：");
+            sb.AppendLine("   - 务必参考返回的 `applicableParams`，只设置当前盒型支持的参数；若返回 `ignoredParams` 非空，立即核对盒型或参数名。");
+            sb.AppendLine("   - 「水口」（避位缺口/清角槽：`enableRelief` / `reliefGap`，0 为自动）：折耳、侧翼、插舌、糊口交汇避位，防折边顶死起皱。");
+            sb.AppendLine("   - 「实体锁槽」（`slotWidth`，0 为自动）：飞机盒底板/前壁插入锁扣耳的实体槽；「反压线」（`enableReverseCrease`，图层 `ReverseCrease`）用于双壁回折压痕。");
+            sb.AppendLine("   - **飞机盒细部参数**：`foldFlap`（折边）、`tabH`（凸A）、`tabW`（凸B）、`sideEar`（侧耳）、`lidEar`（盖耳）、`bevel`（斜距）、`slot`/`gap`（背脊/双折间距）、`slotWidth`（开槽）。");
+            sb.AppendLine("   - **扣底/翻盖别底参数**：`topPanelPos`（盖子位置：0=上一 / 1=上三）、`bottomMainPos`（底部大片位置：0=下一[第1面放底部大片、第3面放插片] / 1=下三[第3面放底部大片、第1面放插片]）、`bottomOrientation`（`standing` 小面做底 / `landscape` 窄面做底 / `flat` 大面做底）、`footH`（插脚高）、`footW`（插脚宽）、`bottomDoubleLock`（底部双插：0=自动 / 1=是 / 2=否）、`glue`（糊口）、`tuck`（插口/插舌）、`lock` / `lockSlit`（锁口）、`ear`（耳朵）、`showPartLabels`（画布部件名称标注）。");
+            sb.AppendLine("第四步 · **闭环工艺自检与自动纠偏**：");
+            sb.AppendLine("   - 每次生成或修改刀线后，检查返回的 `valid`、`autoFixableCount`、`structuredWarnings` / `warnings`、`ignoredParams`、`adaptedParams`：");
+            sb.AppendLine("     * `valid=false`（几何越界/交叉）：立刻按错误提示与范围调整冲突尺寸或开窗/折边参数，重新生成直至 `valid=true`；");
+            sb.AppendLine("     * 存在可自动修复警告（`autoFixable=true`，如水口过窄 `RELIEF_TOO_NARROW`、锁槽偏紧 `SLOT_TOO_NARROW`、双壁背脊偏紧 `BRIDGE_TIGHT`、开窗边距不足 `WINDOW_MARGIN_TIGHT`、锁底长宽比过大需双插 `WIDE_LOCK_BOTTOM_RATIO`、飞机盒折边/盖耳顶盖干涉 `MAILER_FLAP_INTERFERENCE`）：除非该设置是用户明确指定的，立即调用 `dieline_autofix`（或 `dieline_update` 按 `suggestedValue` 修正）并复核结果；");
+            sb.AppendLine("     * 非自动修正类提醒（如 `LARGE_SHEET` 超幅面、`HALF_PIECE` 半片结构、`THIN_BOARD_LARGE_BOX` 薄卡大盒、`MATERIAL_BOX_MISMATCH` 纸材与盒型不匹配，或用户刻意指定的扁盒大底）：不擅自篡改用户明确尺寸，在回复中清晰告知风险与替代建议。");
+            sb.AppendLine("第五步 · **透明汇报与安全隐私**：");
+            sb.AppendLine("   - 汇报时清晰标出有效**内尺寸 / 外尺寸**（当使用厚纸/瓦楞或产品余量推算时尤其重要）与任何自动适配/修复动作。");
+            sb.AppendLine("   - 用户本地附件已映射为安全别名（如 `file_1.pdf`、`folder_1`），调用工具直接传别名；如工具返回等待确认（导出文件或核对新旧稿顺序），一句话提示用户在卡片点击确认即可。");
 
             if (!string.IsNullOrWhiteSpace(liveWorkspaceContext))
             {
@@ -571,6 +593,11 @@ namespace Toolbox.AI
                     workingMessages.Add(conversationMessages[i]);
             }
 
+            string lastRoundCallSig = "";
+            int consecutiveIdenticalRounds = 0;
+            bool previousRoundHadIssue = false;
+            bool exitedByStuckGuard = false;
+
             for (int round = 0; round < _maxToolRounds; round++)
             {
                 ct.ThrowIfCancellationRequested();
@@ -739,46 +766,111 @@ namespace Toolbox.AI
                 workingMessages.Add(assistantToolMsg);
                 conversationMessages.Add(assistantToolMsg);
 
+                if (previousRoundHadIssue)
+                {
+                    outcome.SelfCorrectionRounds++;
+                }
+
+                string roundCallSig = BuildToolCallsSignature(parsed.ToolCalls);
+                if (!string.IsNullOrEmpty(roundCallSig) && string.Equals(roundCallSig, lastRoundCallSig, StringComparison.Ordinal))
+                {
+                    consecutiveIdenticalRounds++;
+                }
+                else
+                {
+                    lastRoundCallSig = roundCallSig;
+                    consecutiveIdenticalRounds = 1;
+                }
+
                 outcome.ToolRoundsExecuted = round + 1;
                 bool pausedForConfirm = false;
+                bool roundHadIssue = false;
                 List<KeyValuePair<string, string>> capturedVisionImages = new List<KeyValuePair<string, string>>();
+
+                if (consecutiveIdenticalRounds >= 3)
+                {
+                    roundHadIssue = true;
+                    for (int t = 0; t < parsed.ToolCalls.Count; t++)
+                    {
+                        AiToolCall dupCall = parsed.ToolCalls[t];
+                        AiToolDispatchOutcome dupDispatch = new AiToolDispatchOutcome();
+                        dupDispatch.Executed = true;
+                        dupDispatch.Result = AiToolResult.Fail(
+                            "检测到连续 " + consecutiveIdenticalRounds + " 轮以完全相同的参数重复调用 " + dupCall.Name
+                            + "，已跳过重复执行。请调整参数、改用其他工具，或直接基于已有结果向用户回复。");
+                        string dupJson = SerializeToolOutcomeForModel(dupCall.Name, dupDispatch, aliasMap);
+                        Dictionary<string, object> dupMsg = new Dictionary<string, object>();
+                        dupMsg["role"] = "tool";
+                        dupMsg["tool_call_id"] = string.IsNullOrEmpty(dupCall.Id) ? ("call_" + t) : dupCall.Id;
+                        dupMsg["name"] = dupCall.Name;
+                        dupMsg["content"] = dupJson;
+                        workingMessages.Add(dupMsg);
+                        conversationMessages.Add(dupMsg);
+                    }
+                    previousRoundHadIssue = true;
+                    if (consecutiveIdenticalRounds >= 4)
+                    {
+                        exitedByStuckGuard = true;
+                        break;
+                    }
+                    continue;
+                }
 
                 for (int t = 0; t < parsed.ToolCalls.Count; t++)
                 {
                     ct.ThrowIfCancellationRequested();
                     AiToolCall call = parsed.ToolCalls[t];
 
-                    // Resolve aliased paths back to real local paths ONLY for local dispatch.
-                    AiToolCall localCall = call;
-                    if (aliasMap != null && call.Arguments != null)
+                    AiToolDispatchOutcome dispatch;
+                    if (call.ArgumentsParseFailed)
                     {
-                        localCall = new AiToolCall();
-                        localCall.Id = call.Id;
-                        localCall.Name = call.Name;
-                        localCall.RawArgumentsJson = call.RawArgumentsJson;
-                        localCall.Arguments = aliasMap.ResolveArguments(call.Arguments);
+                        roundHadIssue = true;
+                        dispatch = new AiToolDispatchOutcome();
+                        dispatch.Executed = true;
+                        dispatch.Result = AiToolResult.Fail(
+                            "工具 " + call.Name + " 的参数 JSON 解析失败（"
+                            + (string.IsNullOrEmpty(call.ArgumentsParseError) ? "格式无效" : call.ArgumentsParseError)
+                            + "），未执行操作。请检查 JSON 引号、逗号和括号格式后重新调用。");
+                    }
+                    else
+                    {
+                        // Resolve aliased paths back to real local paths ONLY for local dispatch.
+                        AiToolCall localCall = call;
+                        if (aliasMap != null && call.Arguments != null)
+                        {
+                            localCall = new AiToolCall();
+                            localCall.Id = call.Id;
+                            localCall.Name = call.Name;
+                            localCall.RawArgumentsJson = call.RawArgumentsJson;
+                            localCall.Arguments = aliasMap.ResolveArguments(call.Arguments);
+                        }
+
+                        outcome.ToolCallsExecuted.Add(localCall);
+
+                        if (statusCallback != null)
+                            statusCallback("正在执行：" + AiOrchestrator.GetToolDisplayLabel(localCall.Name) + "…");
+
+                        dispatch = await executeToolAsync(localCall, ct).ConfigureAwait(false);
+                        if (dispatch != null && dispatch.WriteStarted)
+                        {
+                            outcome.WriteToolStarted = true;
+                        }
+
+                        // Extract any captured UI screenshot for follow-up multimodal vision turn (stripped from tool JSON so token budget stays lean!)
+                        string imgBase64;
+                        string imgMime;
+                        if (TryExtractScreenshotPayload(dispatch, out imgBase64, out imgMime))
+                        {
+                            capturedVisionImages.Add(new KeyValuePair<string, string>(imgMime, imgBase64));
+                        }
+
+                        if (DoesOutcomeRequireVerification(localCall.Name, dispatch))
+                        {
+                            roundHadIssue = true;
+                        }
                     }
 
-                    outcome.ToolCallsExecuted.Add(localCall);
-
-                    if (statusCallback != null)
-                        statusCallback("正在执行：" + AiOrchestrator.GetToolDisplayLabel(localCall.Name) + "…");
-
-                    AiToolDispatchOutcome dispatch = await executeToolAsync(localCall, ct).ConfigureAwait(false);
-                    if (dispatch != null && dispatch.WriteStarted)
-                    {
-                        outcome.WriteToolStarted = true;
-                    }
-
-                    // Extract any captured UI screenshot for follow-up multimodal vision turn (stripped from tool JSON so token budget stays lean!)
-                    string imgBase64;
-                    string imgMime;
-                    if (TryExtractScreenshotPayload(dispatch, out imgBase64, out imgMime))
-                    {
-                        capturedVisionImages.Add(new KeyValuePair<string, string>(imgMime, imgBase64));
-                    }
-
-                    string toolContentJson = SerializeToolOutcomeForModel(dispatch, aliasMap);
+                    string toolContentJson = SerializeToolOutcomeForModel(call.Name, dispatch, aliasMap);
 
                     Dictionary<string, object> toolMsg = new Dictionary<string, object>();
                     toolMsg["role"] = "tool";
@@ -794,6 +886,8 @@ namespace Toolbox.AI
                         pausedForConfirm = true;
                     }
                 }
+
+                previousRoundHadIssue = roundHadIssue;
 
                 // If a tool captured a live UI screenshot and endpoint supports vision, inject it in workingMessages for the next round!
                 if (!pausedForConfirm && capturedVisionImages.Count > 0 && allowVision)
@@ -817,10 +911,30 @@ namespace Toolbox.AI
                 }
             }
 
+            outcome.HitMaxRounds = !exitedByStuckGuard;
+            if (onRoundStarted != null)
+            {
+                try { onRoundStarted(_maxToolRounds); } catch { }
+            }
+            string synthesized = await TrySynthesizeFinalReplyAsync(
+                url, apiKey, useModel, workingMessages, allowVision, includeMaxTokens, wantStream, onThinkingDelta, onContentDelta, outcome, ct).ConfigureAwait(false);
             outcome.Success = true;
             outcome.ThinkingContent = collectedThinking.ToString().Trim();
             outcome.ThinkingDurationMs = totalThinkingMs;
-            outcome.ReplyText = "已完成多轮工具调用（达到单次最大 " + _maxToolRounds + " 步上限），请查看上方执行步骤与结果。";
+            if (!string.IsNullOrWhiteSpace(synthesized))
+            {
+                outcome.ReplyText = synthesized;
+                Dictionary<string, object> finalAssistantMsg = new Dictionary<string, object>();
+                finalAssistantMsg["role"] = "assistant";
+                finalAssistantMsg["content"] = aliasMap != null ? aliasMap.RedactText(outcome.ReplyText) : outcome.ReplyText;
+                conversationMessages.Add(finalAssistantMsg);
+            }
+            else
+            {
+                outcome.ReplyText = exitedByStuckGuard
+                    ? "已中止重复工具调用，请查看上方执行步骤与结果。"
+                    : ("已完成多轮工具调用（达到单次最大 " + _maxToolRounds + " 步上限），请查看上方执行步骤与结果。");
+            }
             return outcome;
         }
 
@@ -1041,7 +1155,7 @@ namespace Toolbox.AI
             payload["messages"] = messages;
             if (includeMaxTokens)
             {
-                payload["temperature"] = 0.3;
+                payload["temperature"] = 0.2;
                 payload["max_tokens"] = DefaultMaxTokens;
             }
             if (enableStream)
@@ -1131,7 +1245,234 @@ namespace Toolbox.AI
             return msg;
         }
 
-        private static string SerializeToolOutcomeForModel(AiToolDispatchOutcome dispatch, AiPathAliasMap aliasMap)
+        private async Task<string> TrySynthesizeFinalReplyAsync(
+            string url,
+            string apiKey,
+            string model,
+            List<Dictionary<string, object>> workingMessages,
+            bool allowVision,
+            bool includeMaxTokens,
+            bool wantStream,
+            Action<string> onThinkingDelta,
+            Action<string> onContentDelta,
+            OpenAiLoopResult outcome,
+            CancellationToken ct)
+        {
+            try
+            {
+                List<Dictionary<string, object>> wrapMessages = new List<Dictionary<string, object>>();
+                if (workingMessages != null)
+                {
+                    for (int i = 0; i < workingMessages.Count; i++)
+                        wrapMessages.Add(workingMessages[i]);
+                }
+                Dictionary<string, object> wrapPrompt = new Dictionary<string, object>();
+                wrapPrompt["role"] = "user";
+                wrapPrompt["content"] = "工具调用已达本轮上限，请不再调用工具，直接用简洁清晰的 Markdown 总结已完成的操作、当前盒型/参数结果与仍需用户确认或微调的事项。";
+                wrapMessages.Add(wrapPrompt);
+
+                List<Dictionary<string, object>> reqMsgs = allowVision
+                    ? wrapMessages
+                    : FlattenVisionMessagesToText(wrapMessages);
+
+                Dictionary<string, object> payload = BuildCompletionPayload(model, reqMsgs, null, includeMaxTokens, wantStream);
+                OpenAiLoopResult scratchOutcome = new OpenAiLoopResult();
+                StreamedCompletionResult resp = await SendCompletionWithStreamSafeAsync(
+                    url, apiKey, payload, wantStream, onThinkingDelta, onContentDelta, scratchOutcome, ct).ConfigureAwait(false);
+                if (resp == null || !resp.IsSuccessStatusCode)
+                    return "";
+
+                ParsedCompletion parsed = resp.Parsed;
+                if (parsed == null && !string.IsNullOrWhiteSpace(resp.Body))
+                {
+                    parsed = ParseCompletionResponse(resp.Body);
+                }
+                if (parsed == null)
+                    return "";
+
+                string cleanText;
+                string roundThinking;
+                AiMarkdownParser.ExtractThinking(parsed.Content, parsed.ReasoningContent, out cleanText, out roundThinking);
+                if (!resp.WasStreamed && !string.IsNullOrEmpty(cleanText) && onContentDelta != null)
+                {
+                    try { onContentDelta(cleanText); } catch { }
+                }
+                return cleanText ?? "";
+            }
+            catch
+            {
+                return "";
+            }
+        }
+
+        private static string BuildToolCallsSignature(List<AiToolCall> calls)
+        {
+            if (calls == null || calls.Count == 0)
+                return "";
+            StringBuilder sb = new StringBuilder();
+            for (int i = 0; i < calls.Count; i++)
+            {
+                AiToolCall c = calls[i];
+                if (c == null) continue;
+                if (sb.Length > 0) sb.Append("||");
+                sb.Append((c.Name ?? "").Trim().ToLowerInvariant());
+                sb.Append(":");
+                sb.Append((c.RawArgumentsJson ?? "{}").Trim());
+            }
+            return sb.ToString();
+        }
+
+        private static bool DoesOutcomeRequireVerification(string toolName, AiToolDispatchOutcome dispatch)
+        {
+            if (dispatch == null || dispatch.WaitingForConfirmation)
+                return false;
+            AiToolResult r = dispatch.Result;
+            if (r == null || !r.Success)
+                return true;
+            if (string.IsNullOrWhiteSpace(toolName)
+                || !toolName.StartsWith("dieline_", StringComparison.OrdinalIgnoreCase)
+                || r.Data == null)
+            {
+                return false;
+            }
+            if (IsDictBoolFalse(r.Data, "valid"))
+                return true;
+            if (GetDictInt(r.Data, "autoFixableCount") > 0)
+                return true;
+            if (GetDictListCount(r.Data, "ignoredParams") > 0)
+                return true;
+            if (GetDictListCount(r.Data, "warnings") > 0)
+                return true;
+            return false;
+        }
+
+        private static string BuildDielineVerificationHint(string toolName, AiToolResult r)
+        {
+            if (r == null || string.IsNullOrWhiteSpace(toolName)
+                || !toolName.StartsWith("dieline_", StringComparison.OrdinalIgnoreCase))
+            {
+                return "";
+            }
+
+            if (!r.Success || (r.Data != null && IsDictBoolFalse(r.Data, "valid")))
+            {
+                return "几何或参数校验未通过，请结合错误原因及适用参数范围调整参数并重新调用工具验证，确保最终 valid=true。";
+            }
+
+            if (r.Data == null)
+                return "";
+
+            List<string> hints = new List<string>();
+            int fixCount = GetDictInt(r.Data, "autoFixableCount");
+            if (fixCount <= 0)
+                fixCount = CountAutoFixableStructuredWarnings(r.Data);
+            int warnCount = GetDictListCount(r.Data, "warnings");
+            if (warnCount <= 0)
+                warnCount = GetDictListCount(r.Data, "structuredWarnings");
+            if (fixCount > 0)
+            {
+                hints.Add("检测到 " + fixCount + " 项可自动修复的工艺警告（详见 structuredWarnings 中的 paramName/suggestedValue），除非该项为用户明确指定，建议调用 dieline_autofix 或 dieline_update 修正并复核后再回复。");
+            }
+            else if (warnCount > 0)
+            {
+                hints.Add("存在 " + warnCount + " 项工艺提醒，请核对是否需调整参数或在回复中向用户明确提示。");
+            }
+
+            List<string> ignored = ExtractShortStringList(r.Data, "ignoredParams", 6);
+            if (ignored.Count > 0)
+            {
+                hints.Add("以下参数不适用于当前盒型而被忽略：" + string.Join("、", ignored.ToArray()) + "，请核对是否需要切换盒型或改用适用参数（见 applicableParams）。");
+            }
+
+            return hints.Count > 0 ? string.Join(" ", hints.ToArray()) : "";
+        }
+
+        private static bool IsDictBoolFalse(Dictionary<string, object> data, string key)
+        {
+            object val;
+            if (data == null || !data.TryGetValue(key, out val) || val == null)
+                return false;
+            if (val is bool)
+                return !(bool)val;
+            bool b;
+            return OutputPathGuard.TryConvertBool(val, out b) && !b;
+        }
+
+        private static int CountAutoFixableStructuredWarnings(Dictionary<string, object> data)
+        {
+            object val;
+            if (data == null || !data.TryGetValue("structuredWarnings", out val) || val == null)
+                return 0;
+            IEnumerable en = val as IEnumerable;
+            if (en == null || val is string)
+                return 0;
+            int count = 0;
+            foreach (object item in en)
+            {
+                Dictionary<string, object> row = item as Dictionary<string, object>;
+                if (row == null) continue;
+                object afObj;
+                bool af;
+                if (row.TryGetValue("autoFixable", out afObj) && afObj != null && OutputPathGuard.TryConvertBool(afObj, out af) && af)
+                    count++;
+            }
+            return count;
+        }
+
+        private static int GetDictInt(Dictionary<string, object> data, string key)
+        {
+            object val;
+            if (data == null || !data.TryGetValue(key, out val) || val == null)
+                return 0;
+            int iv;
+            return OutputPathGuard.TryConvertInt(val, out iv) ? iv : 0;
+        }
+
+        private static int GetDictListCount(Dictionary<string, object> data, string key)
+        {
+            object val;
+            if (data == null || !data.TryGetValue(key, out val) || val == null)
+                return 0;
+            ICollection col = val as ICollection;
+            if (col != null)
+                return col.Count;
+            IEnumerable en = val as IEnumerable;
+            if (en != null && !(val is string))
+            {
+                int cnt = 0;
+                foreach (object item in en)
+                {
+                    if (item != null) cnt++;
+                }
+                return cnt;
+            }
+            return 0;
+        }
+
+        private static List<string> ExtractShortStringList(Dictionary<string, object> data, string key, int maxItems)
+        {
+            List<string> list = new List<string>();
+            object val;
+            if (data == null || !data.TryGetValue(key, out val) || val == null || val is string)
+                return list;
+            IEnumerable en = val as IEnumerable;
+            if (en == null)
+                return list;
+            foreach (object item in en)
+            {
+                if (item == null) continue;
+                string s = item.ToString().Trim();
+                if (s.Length > 0)
+                {
+                    list.Add(s);
+                    if (list.Count >= maxItems)
+                        break;
+                }
+            }
+            return list;
+        }
+
+        private static string SerializeToolOutcomeForModel(string toolName, AiToolDispatchOutcome dispatch, AiPathAliasMap aliasMap)
         {
             JavaScriptSerializer serializer = CreateSerializer();
             Dictionary<string, object> obj = new Dictionary<string, object>();
@@ -1190,6 +1531,12 @@ namespace Toolbox.AI
                     cleanData[kv.Key] = kv.Value;
                 }
                 obj["data"] = aliasMap != null ? aliasMap.RedactObject(cleanData) : cleanData;
+            }
+
+            string verifyHint = BuildDielineVerificationHint(toolName, r);
+            if (!string.IsNullOrEmpty(verifyHint))
+            {
+                obj["_verificationHint"] = verifyHint;
             }
 
             return serializer.Serialize(obj);
@@ -1363,7 +1710,11 @@ namespace Toolbox.AI
                             call.Name = acc.Name.Trim();
                             string rawArgs = acc.Arguments.ToString();
                             call.RawArgumentsJson = string.IsNullOrWhiteSpace(rawArgs) ? "{}" : rawArgs;
-                            call.Arguments = ParseArgumentsJson(serializer, call.RawArgumentsJson);
+                            bool parseFailed;
+                            string parseError;
+                            call.Arguments = ParseArgumentsJson(serializer, call.RawArgumentsJson, out parseFailed, out parseError);
+                            call.ArgumentsParseFailed = parseFailed;
+                            call.ArgumentsParseError = parseError;
                             parsed.ToolCalls.Add(call);
                         }
 
@@ -1769,7 +2120,11 @@ namespace Toolbox.AI
                                     if (argsObj is string)
                                     {
                                         call.RawArgumentsJson = (string)argsObj;
-                                        call.Arguments = ParseArgumentsJson(serializer, call.RawArgumentsJson);
+                                        bool parseFailed;
+                                        string parseError;
+                                        call.Arguments = ParseArgumentsJson(serializer, call.RawArgumentsJson, out parseFailed, out parseError);
+                                        call.ArgumentsParseFailed = parseFailed;
+                                        call.ArgumentsParseError = parseError;
                                     }
                                     else if (argsObj is Dictionary<string, object>)
                                     {
@@ -1789,20 +2144,76 @@ namespace Toolbox.AI
             return result;
         }
 
-        private static Dictionary<string, object> ParseArgumentsJson(JavaScriptSerializer serializer, string rawJson)
+        private static Dictionary<string, object> ParseArgumentsJson(
+            JavaScriptSerializer serializer,
+            string rawJson,
+            out bool parseFailed,
+            out string parseError)
         {
+            parseFailed = false;
+            parseError = "";
             if (string.IsNullOrWhiteSpace(rawJson))
                 return new Dictionary<string, object>();
 
+            string trimmed = rawJson.Trim();
             try
             {
-                Dictionary<string, object> dict = serializer.Deserialize<Dictionary<string, object>>(rawJson);
+                Dictionary<string, object> dict = serializer.Deserialize<Dictionary<string, object>>(trimmed);
                 return dict ?? new Dictionary<string, object>();
             }
-            catch
+            catch (Exception firstEx)
             {
+                // Tolerate markdown code fences or outer text wrappers around a JSON object
+                string candidate = StripMarkdownJsonFence(trimmed);
+                if (!string.Equals(candidate, trimmed, StringComparison.Ordinal))
+                {
+                    try
+                    {
+                        Dictionary<string, object> recovered = serializer.Deserialize<Dictionary<string, object>>(candidate);
+                        if (recovered != null)
+                            return recovered;
+                    }
+                    catch
+                    {
+                    }
+                }
+
+                int firstBrace = candidate.IndexOf('{');
+                int lastBrace = candidate.LastIndexOf('}');
+                if (firstBrace >= 0 && lastBrace > firstBrace)
+                {
+                    string slice = candidate.Substring(firstBrace, lastBrace - firstBrace + 1);
+                    try
+                    {
+                        Dictionary<string, object> sliced = serializer.Deserialize<Dictionary<string, object>>(slice);
+                        if (sliced != null)
+                            return sliced;
+                    }
+                    catch
+                    {
+                    }
+                }
+
+                parseFailed = true;
+                parseError = firstEx.GetBaseException().Message;
                 return new Dictionary<string, object>();
             }
+        }
+
+        private static string StripMarkdownJsonFence(string text)
+        {
+            if (string.IsNullOrWhiteSpace(text))
+                return "";
+            string s = text.Trim();
+            if (!s.StartsWith("```"))
+                return s;
+            int firstNl = s.IndexOf('\n');
+            if (firstNl < 0)
+                return s;
+            s = s.Substring(firstNl + 1).Trim();
+            if (s.EndsWith("```"))
+                s = s.Substring(0, s.Length - 3).Trim();
+            return s;
         }
 
         private sealed class HttpCompletionResponse

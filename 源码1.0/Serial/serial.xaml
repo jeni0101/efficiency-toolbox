@@ -4,8 +4,9 @@
              Background="{DynamicResource DrawerSurfaceBg}"
              FontSize="13.5"
              FontFamily="{DynamicResource UiFontFamily}"
-             TextOptions.TextFormattingMode="Ideal"
-             TextOptions.TextRenderingMode="Grayscale"
+             TextOptions.TextFormattingMode="Display"
+             TextOptions.TextRenderingMode="ClearType"
+             RenderOptions.ClearTypeHint="Enabled"
              UseLayoutRounding="True"
              SnapsToDevicePixels="True">
     <Grid x:Name="SerialRootGrid" Background="{DynamicResource DrawerSurfaceBg}">

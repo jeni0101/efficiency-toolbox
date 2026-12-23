@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
@@ -23,6 +24,21 @@ partial class Studio
     {
         public string Name;
         public string Reason;
+    }
+
+    private sealed class ResponsiveMarkdownTableState
+    {
+        public WeakReference TableCardRef;
+        public WeakReference ScrollerRef;
+        public WeakReference GridRef;
+        public WeakReference ScrollHintRef;
+        public double[] MinColWidths;
+        public double[] PreferredColWidths;
+        public double TotalMinWidth;
+        public double TotalPreferredWidth;
+        public int ColCount;
+        public bool? LastScrollMode;
+        public double LastAppliedWidth;
     }
 
     // Unified single-column AI view controls (ONE root, ONE input, ONE attachment list, ONE message feed)
@@ -50,8 +66,6 @@ partial class Studio
 
     StackPanel aiAttachmentsHost;
     StackPanel aiRejectedHost;
-    Grid aiRunningStatusRow;
-    TextBlock aiRunningStatusText;
     Border homeAiBoxBorder;
     Grid homeAiComposerWrap;
     AuroraGlowController aiAuroraGlow;
@@ -75,6 +89,7 @@ partial class Studio
     readonly Dictionary<string, FrameworkElement> entryWidgets = new Dictionary<string, FrameworkElement>();
     readonly HashSet<string> expandedThinkingIds = new HashSet<string>(StringComparer.Ordinal);
     readonly HashSet<string> expandedStepDetailIds = new HashSet<string>(StringComparer.Ordinal);
+    readonly List<ResponsiveMarkdownTableState> responsiveMarkdownTables = new List<ResponsiveMarkdownTableState>();
 
     bool homeExamplesExpanded;
     bool homeRecentExpanded;
@@ -139,7 +154,9 @@ partial class Studio
             UseLayoutRounding = true,
             SnapsToDevicePixels = true
         };
+        homeViewRoot.SetResourceReference(TextElement.FontFamilyProperty, "UiFontFamily");
         UiTheme.ApplyTypographyToElement(homeViewRoot);
+        RenderOptions.SetClearTypeHint(homeViewRoot, ClearTypeHint.Enabled);
         homeViewRoot.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
         homeViewRoot.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
         homeViewRoot.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
@@ -211,6 +228,7 @@ partial class Studio
         };
         emptyDrawerHost.SetResourceReference(Border.BackgroundProperty, "SurfaceElevatedBg");
         emptyDrawerHost.SetResourceReference(Border.BorderBrushProperty, "PanelBorderBrush");
+        RenderOptions.SetClearTypeHint(emptyDrawerHost, ClearTypeHint.Enabled);
         emptyTopPanel.Children.Add(emptyDrawerHost);
 
         topContainer.Children.Add(emptyTopPanel);
@@ -361,13 +379,16 @@ partial class Studio
             HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
             Padding = new Thickness(14, 4, 14, 8)
         };
+        RenderOptions.SetClearTypeHint(aiChatScroll, ClearTypeHint.Enabled);
         chatMessagesPanel = new StackPanel
         {
             Name = "AiChatMessagesPanel",
             VerticalAlignment = VerticalAlignment.Top
         };
+        RenderOptions.SetClearTypeHint(chatMessagesPanel, ClearTypeHint.Enabled);
         aiChatScroll.Content = chatMessagesPanel;
         aiChatScroll.ScrollChanged += OnAiChatScrollChanged;
+        aiChatScroll.SizeChanged += delegate { UpdateResponsiveMarkdownTables(); };
         chatFeedContainer.Children.Add(aiChatScroll);
 
         // Subtle back-to-bottom pill when user scrolled up
@@ -404,34 +425,6 @@ partial class Studio
             ClipToBounds = false
         };
         Grid.SetRow(composerOuter, 2);
-
-        // Subtle live running status strip above composer while AI is working
-        aiRunningStatusRow = new Grid
-        {
-            Name = "AiRunningStatusBar",
-            Margin = new Thickness(34, 0, 2, 7),
-            Visibility = Visibility.Collapsed
-        };
-        aiRunningStatusRow.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-        aiRunningStatusRow.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-
-        var runSpinner = UiFeedback.CreateSpinner(12, "IconPrimaryBrush", 1.6);
-        runSpinner.Margin = new Thickness(0, 0, 7, 0);
-        runSpinner.VerticalAlignment = VerticalAlignment.Center;
-        Grid.SetColumn(runSpinner, 0);
-        aiRunningStatusRow.Children.Add(runSpinner);
-
-        aiRunningStatusText = new TextBlock
-        {
-            Text = "AI 正在处理…",
-            FontSize = 11.5,
-            VerticalAlignment = VerticalAlignment.Center,
-            TextTrimming = TextTrimming.CharacterEllipsis
-        };
-        aiRunningStatusText.SetResourceReference(TextBlock.ForegroundProperty, "TextSecondaryBrush");
-        Grid.SetColumn(aiRunningStatusText, 1);
-        aiRunningStatusRow.Children.Add(aiRunningStatusText);
-        composerOuter.Children.Add(aiRunningStatusRow);
 
         // Compact attachment rows above composer
         aiAttachmentsHost = new StackPanel
@@ -478,6 +471,7 @@ partial class Studio
         };
         floatingPopoverHost.SetResourceReference(Border.BackgroundProperty, "SurfaceElevatedBg");
         floatingPopoverHost.SetResourceReference(Border.BorderBrushProperty, "MenuBorderBrush");
+        RenderOptions.SetClearTypeHint(floatingPopoverHost, ClearTypeHint.Enabled);
         Grid.SetRowSpan(floatingPopoverHost, 3);
         Panel.SetZIndex(floatingPopoverHost, 21);
         homeViewRoot.Children.Add(floatingPopoverHost);
@@ -493,6 +487,7 @@ partial class Studio
         };
         homeDropOverlay.SetResourceReference(Border.BackgroundProperty, "SurfaceElevatedBg");
         homeDropOverlay.SetResourceReference(Border.BorderBrushProperty, "FocusRingBrush");
+        RenderOptions.SetClearTypeHint(homeDropOverlay, ClearTypeHint.Enabled);
         homeDropOverlay.Opacity = 0.94;
         var dropStack = new StackPanel { VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Center };
         var dropIcon = UiTheme.BuildStrokeIcon("IconGeoAttach", 22, "IconPrimaryBrush");
@@ -537,6 +532,7 @@ partial class Studio
         homeViewRoot.SizeChanged += delegate
         {
             UpdateChatBubbleMaxWidths();
+            UpdateResponsiveMarkdownTables();
             if (homeExamplesExpanded || homeRecentExpanded || aiHistoryExpanded)
                 RefreshActiveDrawerPresentation();
         };
@@ -816,6 +812,7 @@ partial class Studio
         };
         homeAiBoxBorder.SetResourceReference(Border.BackgroundProperty, "ComposerBg");
         homeAiBoxBorder.SetResourceReference(Border.BorderBrushProperty, "ComposerBorderBrush");
+        RenderOptions.SetClearTypeHint(homeAiBoxBorder, ClearTypeHint.Enabled);
         homeAiBoxBorder.IsKeyboardFocusWithinChanged += delegate
         {
             if (homeAiBoxBorder == null) return;
@@ -1343,6 +1340,7 @@ partial class Studio
             MaxHeight = 5 * 40 + 4,
             Content = stack
         };
+        RenderOptions.SetClearTypeHint(scroll, ClearTypeHint.Enabled);
         return scroll;
     }
 
@@ -1506,6 +1504,7 @@ partial class Studio
             MaxHeight = 260,
             Content = listHost
         };
+        RenderOptions.SetClearTypeHint(scroll, ClearTypeHint.Enabled);
         root.Children.Add(scroll);
 
         Action populateList = null;
@@ -1778,7 +1777,7 @@ partial class Studio
         return txt.Length > 0 || pendingAttachments.Count > 0;
     }
 
-    void SetAiAuroraRunning(bool running, string statusText, bool pulseOnFinish)
+    void SetAiAuroraRunning(bool running, bool pulseOnFinish)
     {
         bool effective = running || aiAuditGlowOverride;
         bool wasActive = aiAuroraActive;
@@ -1801,20 +1800,12 @@ partial class Studio
             try { aiTopShimmerSetActive(effective); }
             catch { }
         }
-        if (aiRunningStatusRow != null)
-        {
-            aiRunningStatusRow.Visibility = effective ? Visibility.Visible : Visibility.Collapsed;
-        }
-        if (aiRunningStatusText != null && !string.IsNullOrWhiteSpace(statusText))
-        {
-            aiRunningStatusText.Text = statusText;
-        }
     }
 
     public void SetAuditAiRunningGlow(bool active, string statusText = null)
     {
         aiAuditGlowOverride = active;
-        SetAiAuroraRunning(active, string.IsNullOrWhiteSpace(statusText) ? "AI 正在处理指令…" : statusText, false);
+        SetAiAuroraRunning(active, false);
         UpdateSendButtonState();
     }
 
@@ -1839,9 +1830,9 @@ partial class Studio
         }
 
         if (busy && !aiAuroraActive)
-            SetAiAuroraRunning(true, "AI 正在处理…", false);
+            SetAiAuroraRunning(true, false);
         else if (!busy && aiAuroraActive)
-            SetAiAuroraRunning(false, null, true);
+            SetAiAuroraRunning(false, true);
     }
 
     void PickAttachmentsForComposer()
@@ -2432,7 +2423,7 @@ partial class Studio
         if (aiTurnCts != null) return;
 
         aiTurnCts = new CancellationTokenSource();
-        SetAiAuroraRunning(true, "AI 正在处理…", false);
+        SetAiAuroraRunning(true, false);
         UpdateSendButtonState();
         RefreshWork();
 
@@ -2459,7 +2450,7 @@ partial class Studio
             }
             FlushPendingStreamRender();
             SaveCurrentAiConversation(true);
-            SetAiAuroraRunning(false, null, !wasCancelled);
+            SetAiAuroraRunning(false, !wasCancelled);
             UpdateSendButtonState();
             RefreshComposerEngineBadge();
             RefreshWork();
@@ -2472,7 +2463,7 @@ partial class Studio
         if (aiTurnCts != null) return;
 
         aiTurnCts = new CancellationTokenSource();
-        SetAiAuroraRunning(true, "正在执行已确认的任务…", false);
+        SetAiAuroraRunning(true, false);
         UpdateSendButtonState();
         RefreshWork();
         bool wasCancelled = false;
@@ -2498,7 +2489,7 @@ partial class Studio
                 aiTurnCts = null;
             }
             SaveCurrentAiConversation(true);
-            SetAiAuroraRunning(false, null, !wasCancelled);
+            SetAiAuroraRunning(false, !wasCancelled);
             UpdateSendButtonState();
             RefreshWork();
         }
@@ -2617,6 +2608,7 @@ partial class Studio
         entryWidgets.Clear();
         expandedThinkingIds.Clear();
         expandedStepDetailIds.Clear();
+        responsiveMarkdownTables.Clear();
         if (chatMessagesPanel != null) chatMessagesPanel.Children.Clear();
         userScrolledUp = false;
         if (scrollToBottomBtn != null) scrollToBottomBtn.Visibility = Visibility.Collapsed;
@@ -2694,6 +2686,7 @@ partial class Studio
             entryWidgets.Clear();
             expandedThinkingIds.Clear();
             expandedStepDetailIds.Clear();
+            responsiveMarkdownTables.Clear();
             if (chatMessagesPanel != null) chatMessagesPanel.Children.Clear();
             userScrolledUp = false;
             if (scrollToBottomBtn != null) scrollToBottomBtn.Visibility = Visibility.Collapsed;
@@ -2709,6 +2702,7 @@ partial class Studio
             entryWidgets.Clear();
             expandedThinkingIds.Clear();
             expandedStepDetailIds.Clear();
+            responsiveMarkdownTables.Clear();
             if (aiOrchestrator != null)
             {
                 IList<AiChatEntry> all = aiOrchestrator.Entries;
@@ -2725,7 +2719,7 @@ partial class Studio
         }
         if (update.Kind == AiTurnUpdateKind.BusyChanged)
         {
-            SetAiAuroraRunning(update.IsBusy, string.IsNullOrWhiteSpace(update.StatusText) ? "AI 正在处理…" : update.StatusText, !update.IsBusy);
+            SetAiAuroraRunning(update.IsBusy, !update.IsBusy);
             UpdateSendButtonState();
             RefreshComposerEngineBadge();
             RefreshWork();
@@ -2733,14 +2727,10 @@ partial class Studio
         }
         if (update.Kind == AiTurnUpdateKind.StatusChanged)
         {
-            if (aiRunningStatusText != null && !string.IsNullOrWhiteSpace(update.StatusText))
-                aiRunningStatusText.Text = update.StatusText;
             return;
         }
         if (update.Kind == AiTurnUpdateKind.StreamingUpdated)
         {
-            if (aiRunningStatusText != null && !string.IsNullOrWhiteSpace(update.StatusText))
-                aiRunningStatusText.Text = update.StatusText;
             if (update.Entry != null)
             {
                 pendingStreamEntry = update.Entry;
@@ -2772,6 +2762,7 @@ partial class Studio
         if (chatMessagesPanel == null || lastRenderedEntries.Count == 0) return;
         chatMessagesPanel.Children.Clear();
         entryWidgets.Clear();
+        responsiveMarkdownTables.Clear();
         for (int i = 0; i < lastRenderedEntries.Count; i++)
         {
             AiChatEntry entry = lastRenderedEntries[i];
@@ -2857,7 +2848,7 @@ partial class Studio
         {
             Tag = "UserBubble",
             HorizontalAlignment = HorizontalAlignment.Right,
-            Margin = new Thickness(0, 8, 0, 10),
+            Margin = new Thickness(0, 10, 0, 10),
             MaxWidth = maxW
         };
 
@@ -2902,6 +2893,7 @@ partial class Studio
             HorizontalAlignment = HorizontalAlignment.Right
         };
         bubble.SetResourceReference(Border.BackgroundProperty, "UserMessageBg");
+        RenderOptions.SetClearTypeHint(bubble, ClearTypeHint.Enabled);
 
         var txt = new TextBlock
         {
@@ -2923,7 +2915,7 @@ partial class Studio
         // Zone 1: Live/Collapsible Thinking Block
         // Zone 2: Live Operation Steps Timeline (spinner -> check/alert + timing + details + thumbnails + actions)
         // Zone 3: Live Streaming Markdown Answer -> Copy/Regenerate footer when complete
-        var stack = new StackPanel { Margin = new Thickness(0, 6, 4, 12) };
+        var stack = new StackPanel { Margin = new Thickness(0, 6, 4, 14) };
 
         bool hasThinking = !string.IsNullOrWhiteSpace(entry.ThinkingContent);
         bool hasSteps = entry.OperationSteps != null && entry.OperationSteps.Count > 0;
@@ -2969,7 +2961,7 @@ partial class Studio
         // Zone 3: Streaming / Final Native WPF Markdown Answer
         if (hasText)
         {
-            var mdRoot = BuildMarkdownContent(entry.Text);
+            var mdRoot = BuildMarkdownContent(entry.Text, entry.IsStreaming);
             stack.Children.Add(mdRoot);
         }
 
@@ -3016,8 +3008,7 @@ partial class Studio
             var footer = new StackPanel
             {
                 Orientation = Orientation.Horizontal,
-                Margin = new Thickness(0, 6, 0, 0),
-                Opacity = 0.78
+                Margin = new Thickness(0, 6, 0, 0)
             };
             string capturedRaw = entry.Text ?? "";
             var copyBtn = new Button
@@ -3147,6 +3138,7 @@ partial class Studio
         };
         card.SetResourceReference(Border.BackgroundProperty, "SurfaceElevatedBg");
         card.SetResourceReference(Border.BorderBrushProperty, "PanelBorderBrush");
+        RenderOptions.SetClearTypeHint(card, ClearTypeHint.Enabled);
 
         var root = new StackPanel();
 
@@ -3231,6 +3223,7 @@ partial class Studio
                 HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
                 Content = bodyTxt
             };
+            RenderOptions.SetClearTypeHint(liveThinkScroll, ClearTypeHint.Enabled);
             liveThinkScroll.Loaded += delegate { liveThinkScroll.ScrollToEnd(); };
             bodyBorder.Child = liveThinkScroll;
         }
@@ -3291,6 +3284,7 @@ partial class Studio
         };
         card.SetResourceReference(Border.BackgroundProperty, "SurfaceElevatedBg");
         card.SetResourceReference(Border.BorderBrushProperty, "PanelBorderBrush");
+        RenderOptions.SetClearTypeHint(card, ClearTypeHint.Enabled);
 
         var stack = new StackPanel();
         var hdrGrid = new Grid();
@@ -3458,10 +3452,353 @@ partial class Studio
         return card;
     }
 
+    double GetMarkdownAvailableWidth()
+    {
+        if (aiChatScroll != null && aiChatScroll.ViewportWidth > 80.0)
+            return Math.Max(220.0, Math.Floor(aiChatScroll.ViewportWidth - 8.0));
+        if (homeViewRoot != null && homeViewRoot.ActualWidth > 80.0)
+            return Math.Max(220.0, Math.Floor(homeViewRoot.ActualWidth - 42.0));
+        return 296.0;
+    }
+
+    void RegisterResponsiveMarkdownTable(ResponsiveMarkdownTableState state)
+    {
+        if (state == null) return;
+        for (int i = responsiveMarkdownTables.Count - 1; i >= 0; i--)
+        {
+            ResponsiveMarkdownTableState existing = responsiveMarkdownTables[i];
+            FrameworkElement card = existing != null && existing.TableCardRef != null
+                ? (existing.TableCardRef.Target as FrameworkElement)
+                : null;
+            if (card == null || (card.Parent == null && VisualTreeHelper.GetParent(card) == null))
+                responsiveMarkdownTables.RemoveAt(i);
+        }
+        responsiveMarkdownTables.Add(state);
+    }
+
+    void UpdateResponsiveMarkdownTables()
+    {
+        if (responsiveMarkdownTables.Count == 0) return;
+        double availW = GetMarkdownAvailableWidth();
+        for (int i = responsiveMarkdownTables.Count - 1; i >= 0; i--)
+        {
+            ResponsiveMarkdownTableState st = responsiveMarkdownTables[i];
+            FrameworkElement card = st != null && st.TableCardRef != null
+                ? (st.TableCardRef.Target as FrameworkElement)
+                : null;
+            if (card == null || (card.Parent == null && VisualTreeHelper.GetParent(card) == null))
+            {
+                responsiveMarkdownTables.RemoveAt(i);
+                continue;
+            }
+            ApplyTableResponsiveLayout(st, availW, false);
+        }
+    }
+
+    void ApplyTableResponsiveLayout(ResponsiveMarkdownTableState st, double availW, bool force)
+    {
+        if (st == null || st.ColCount <= 0) return;
+        ScrollViewer scroller = st.ScrollerRef != null ? (st.ScrollerRef.Target as ScrollViewer) : null;
+        Grid grid = st.GridRef != null ? (st.GridRef.Target as Grid) : null;
+        TextBlock hintTxt = st.ScrollHintRef != null ? (st.ScrollHintRef.Target as TextBlock) : null;
+        if (scroller == null || grid == null) return;
+
+        double targetAvail = Math.Max(200.0, Math.Floor(availW));
+        bool needsScroll = st.ColCount > 1 && st.TotalMinWidth > targetAvail + 1.0;
+
+        if (!force && st.LastScrollMode.HasValue && st.LastScrollMode.Value == needsScroll)
+        {
+            if (!needsScroll && Math.Abs(targetAvail - st.LastAppliedWidth) < 20.0)
+                return;
+            if (needsScroll && Math.Abs(targetAvail - st.LastAppliedWidth) < 12.0)
+                return;
+        }
+
+        st.LastScrollMode = needsScroll;
+        st.LastAppliedWidth = targetAvail;
+        grid.ColumnDefinitions.Clear();
+
+        if (!needsScroll)
+        {
+            scroller.HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled;
+            grid.Width = double.NaN;
+            grid.MinWidth = 0.0;
+            grid.HorizontalAlignment = HorizontalAlignment.Stretch;
+
+            if (st.ColCount == 1)
+            {
+                grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+            }
+            else
+            {
+                double sumMin = Math.Max(1.0, st.TotalMinWidth);
+                double minScale = sumMin > targetAvail ? (targetAvail / sumMin) : 1.0;
+                for (int c = 0; c < st.ColCount; c++)
+                {
+                    double weight = Math.Max(36.0, st.PreferredColWidths[c]);
+                    double minW = Math.Floor(st.MinColWidths[c] * minScale);
+                    grid.ColumnDefinitions.Add(new ColumnDefinition
+                    {
+                        Width = new GridLength(weight, GridUnitType.Star),
+                        MinWidth = minW
+                    });
+                }
+            }
+
+            if (hintTxt != null)
+            {
+                string baseMeta = hintTxt.Tag as string;
+                hintTxt.Text = baseMeta ?? "";
+            }
+        }
+        else
+        {
+            scroller.HorizontalScrollBarVisibility = ScrollBarVisibility.Auto;
+            grid.HorizontalAlignment = HorizontalAlignment.Left;
+
+            double totalW = 0.0;
+            double[] colWidths = new double[st.ColCount];
+            for (int c = 0; c < st.ColCount; c++)
+            {
+                double w = Math.Max(st.MinColWidths[c], Math.Min(196.0, st.PreferredColWidths[c]));
+                colWidths[c] = Math.Ceiling(w);
+                totalW += colWidths[c];
+            }
+            if (totalW < targetAvail)
+            {
+                double extra = (targetAvail - totalW) / st.ColCount;
+                totalW = 0.0;
+                for (int c = 0; c < st.ColCount; c++)
+                {
+                    colWidths[c] = Math.Ceiling(colWidths[c] + extra);
+                    totalW += colWidths[c];
+                }
+            }
+
+            grid.Width = totalW;
+            grid.MinWidth = totalW;
+            for (int c = 0; c < st.ColCount; c++)
+            {
+                grid.ColumnDefinitions.Add(new ColumnDefinition
+                {
+                    Width = new GridLength(colWidths[c], GridUnitType.Pixel)
+                });
+            }
+
+            if (hintTxt != null)
+            {
+                string baseMeta = hintTxt.Tag as string;
+                hintTxt.Text = string.IsNullOrEmpty(baseMeta)
+                    ? "可横向滚动（Shift+滚轮）"
+                    : (baseMeta + " · 可横向滚动");
+            }
+        }
+    }
+
+    void AttachHorizontalScrollWheelPassthrough(ScrollViewer scroller)
+    {
+        if (scroller == null) return;
+        scroller.PreviewMouseWheel += delegate(object s, MouseWheelEventArgs e)
+        {
+            if (e.Handled) return;
+            bool shiftDown = (Keyboard.Modifiers & ModifierKeys.Shift) == ModifierKeys.Shift;
+            if (shiftDown && scroller.ScrollableWidth > 0.5)
+            {
+                double step = e.Delta > 0 ? -44.0 : 44.0;
+                double next = Math.Max(0.0, Math.Min(scroller.ScrollableWidth, scroller.HorizontalOffset + step));
+                scroller.ScrollToHorizontalOffset(next);
+                e.Handled = true;
+                return;
+            }
+
+            if (aiChatScroll != null)
+            {
+                e.Handled = true;
+                var forwarded = new MouseWheelEventArgs(e.MouseDevice, e.Timestamp, e.Delta);
+                forwarded.RoutedEvent = UIElement.MouseWheelEvent;
+                forwarded.Source = scroller;
+                aiChatScroll.RaiseEvent(forwarded);
+            }
+        };
+    }
+
+    void AttachCopyTextContextMenu(FrameworkElement el, string rawText, string menuLabel)
+    {
+        if (el == null || string.IsNullOrWhiteSpace(rawText)) return;
+        string captured = rawText;
+        var menu = new ContextMenu();
+        var item = new MenuItem
+        {
+            Header = string.IsNullOrEmpty(menuLabel) ? "复制此段" : menuLabel,
+            Icon = UiTheme.BuildStrokeIcon("IconGeoCopy", 13, "IconDefaultBrush")
+        };
+        item.Click += delegate
+        {
+            try
+            {
+                Clipboard.SetText(captured);
+                UiFeedback.ToastSuccess("已复制内容", win);
+            }
+            catch { }
+        };
+        menu.Items.Add(item);
+        el.ContextMenu = menu;
+    }
+
+    static double MeasureMarkdownDisplayUnits(string rawCell)
+    {
+        if (string.IsNullOrWhiteSpace(rawCell))
+            return 0.0;
+
+        List<AiMarkdownInline> inlines = AiMarkdownParser.ParseInlines(rawCell, false);
+        if (inlines == null || inlines.Count == 0)
+        {
+            inlines = new List<AiMarkdownInline>();
+            inlines.Add(new AiMarkdownInline(AiMarkdownInlineKind.Text, rawCell));
+        }
+
+        double maxUnits = 0.0;
+        double curLineUnits = 0.0;
+        for (int ti = 0; ti < inlines.Count; ti++)
+        {
+            AiMarkdownInline tok = inlines[ti];
+            if (tok == null || string.IsNullOrEmpty(tok.Text)) continue;
+            bool isMono = tok.Kind == AiMarkdownInlineKind.Code || tok.Kind == AiMarkdownInlineKind.BoldCode;
+            string part = tok.Text.Replace("\r\n", "\n").Replace("\r", "\n");
+            if (isMono) curLineUnits += 0.45;
+            for (int i = 0; i < part.Length; i++)
+            {
+                char ch = part[i];
+                if (ch == '\n')
+                {
+                    if (curLineUnits > maxUnits) maxUnits = curLineUnits;
+                    curLineUnits = 0.0;
+                    continue;
+                }
+                if (ch >= 0x2E80)
+                    curLineUnits += 1.85;
+                else if (isMono)
+                    curLineUnits += 1.12;
+                else if (ch == 'M' || ch == 'W' || ch == '@' || ch == '%' || ch == '×')
+                    curLineUnits += 1.15;
+                else if (ch == 'i' || ch == 'l' || ch == 'I' || ch == '.' || ch == ',' || ch == ':' || ch == ';' || ch == ' ')
+                    curLineUnits += 0.60;
+                else
+                    curLineUnits += 0.95;
+            }
+        }
+        if (curLineUnits > maxUnits) maxUnits = curLineUnits;
+        return maxUnits;
+    }
+
+    static bool IsSeparatorOnlyTableRow(string[] row)
+    {
+        if (row == null || row.Length == 0) return true;
+        bool hasAnyCell = false;
+        for (int i = 0; i < row.Length; i++)
+        {
+            string cell = (row[i] ?? "").Trim();
+            if (cell.Length == 0) continue;
+            hasAnyCell = true;
+            for (int k = 0; k < cell.Length; k++)
+            {
+                char ch = cell[k];
+                if (ch != '-' && ch != ':' && ch != '—' && ch != '–' && ch != ' ' && ch != '\t')
+                    return false;
+            }
+        }
+        return hasAnyCell;
+    }
+
+    static TextAlignment MapTableAlignment(AiTableAlignment align)
+    {
+        if (align == AiTableAlignment.Center) return TextAlignment.Center;
+        if (align == AiTableAlignment.Right) return TextAlignment.Right;
+        return TextAlignment.Left;
+    }
+
+    static string FlattenTableCellForCopy(string rawCell)
+    {
+        if (string.IsNullOrEmpty(rawCell)) return "";
+        List<AiMarkdownInline> inlines = AiMarkdownParser.ParseInlines(rawCell, false);
+        StringBuilder sb = new StringBuilder(rawCell.Length);
+        if (inlines != null && inlines.Count > 0)
+        {
+            for (int i = 0; i < inlines.Count; i++)
+            {
+                if (inlines[i] != null && !string.IsNullOrEmpty(inlines[i].Text))
+                    sb.Append(inlines[i].Text);
+            }
+        }
+        else
+        {
+            sb.Append(rawCell);
+        }
+        return sb.ToString().Replace("\r\n", " ").Replace("\r", " ").Replace("\n", " ").Replace('\t', ' ').Trim();
+    }
+
+    static string SerializeTableToTsv(List<string[]> rows, int colCount)
+    {
+        StringBuilder sb = new StringBuilder();
+        for (int r = 0; r < rows.Count; r++)
+        {
+            if (r > 0) sb.Append("\r\n");
+            string[] row = rows[r];
+            for (int c = 0; c < colCount; c++)
+            {
+                if (c > 0) sb.Append('\t');
+                string val = (row != null && c < row.Length) ? row[c] : "";
+                sb.Append(FlattenTableCellForCopy(val));
+            }
+        }
+        return sb.ToString();
+    }
+
+    static string SerializeTableToMarkdown(List<string[]> rows, int colCount, bool hasHeader, List<AiTableAlignment> alignments)
+    {
+        StringBuilder sb = new StringBuilder();
+        for (int r = 0; r < rows.Count; r++)
+        {
+            if (r > 0) sb.Append("\r\n");
+            string[] row = rows[r];
+            sb.Append("| ");
+            for (int c = 0; c < colCount; c++)
+            {
+                if (c > 0) sb.Append(" | ");
+                string val = (row != null && c < row.Length) ? (row[c] ?? "") : "";
+                val = val.Replace("\r\n", "<br>").Replace("\r", "<br>").Replace("\n", "<br>").Replace("|", "\\|").Trim();
+                sb.Append(val);
+            }
+            sb.Append(" |");
+
+            if (r == 0 && hasHeader)
+            {
+                sb.Append("\r\n| ");
+                for (int c = 0; c < colCount; c++)
+                {
+                    if (c > 0) sb.Append(" | ");
+                    AiTableAlignment al = (alignments != null && c < alignments.Count) ? alignments[c] : AiTableAlignment.Left;
+                    if (al == AiTableAlignment.Center) sb.Append(":---:");
+                    else if (al == AiTableAlignment.Right) sb.Append("---:");
+                    else sb.Append("---");
+                }
+                sb.Append(" |");
+            }
+        }
+        return sb.ToString();
+    }
+
     FrameworkElement BuildMarkdownContent(string markdown)
     {
+        return BuildMarkdownContent(markdown, false);
+    }
+
+    FrameworkElement BuildMarkdownContent(string markdown, bool isStreaming)
+    {
         var container = new StackPanel();
-        List<AiMarkdownBlock> blocks = AiMarkdownParser.ParseBlocks(markdown);
+        UiTheme.ApplyTypographyToElement(container);
+        RenderOptions.SetClearTypeHint(container, ClearTypeHint.Enabled);
+        List<AiMarkdownBlock> blocks = AiMarkdownParser.ParseBlocks(markdown, isStreaming);
         if (blocks.Count == 0)
         {
             var fallback = new TextBlock
@@ -3469,7 +3806,10 @@ partial class Studio
                 Text = markdown ?? "",
                 FontSize = 13.5,
                 TextWrapping = TextWrapping.Wrap,
-                LineHeight = 22
+                TextTrimming = TextTrimming.None,
+                LineHeight = 22.5,
+                LineStackingStrategy = LineStackingStrategy.BlockLineHeight,
+                VerticalAlignment = VerticalAlignment.Top
             };
             fallback.SetResourceReference(TextBlock.ForegroundProperty, "TextPrimaryBrush");
             container.Children.Add(fallback);
@@ -3484,90 +3824,194 @@ partial class Studio
 
             if (b.Kind == AiMarkdownBlockKind.Heading)
             {
-                double fontSize = b.HeadingLevel == 1 ? 15.5 : (b.HeadingLevel == 2 ? 14.5 : 13.5);
-                var h = BuildFormattedTextBlock(b.Text, fontSize, FontWeights.SemiBold, 21.5, "TextPrimaryBrush");
-                h.Margin = new Thickness(0, isFirst ? 0 : 11, 0, isLast ? 0 : 4);
-                container.Children.Add(h);
+                int lvl = b.HeadingLevel <= 0 ? 3 : b.HeadingLevel;
+                double fontSize = lvl == 1 ? 16.5 : (lvl == 2 ? 15.0 : (lvl == 3 ? 13.8 : 13.2));
+                double lineH = lvl == 1 ? 24.0 : (lvl == 2 ? 22.5 : (lvl == 3 ? 21.0 : 20.5));
+                FontWeight weight = lvl <= 3 ? FontWeights.SemiBold : FontWeights.Medium;
+                string brushKey = lvl <= 3 ? "TextPrimaryBrush" : "TextSecondaryBrush";
+                double topGap = isFirst ? 0.0 : (lvl == 1 ? 16.0 : (lvl == 2 ? 14.0 : (lvl == 3 ? 11.0 : 9.0)));
+                double bottomGap = isLast ? 0.0 : (lvl == 1 ? 6.0 : (lvl == 2 ? 5.0 : (lvl == 3 ? 4.0 : 3.0)));
+
+                var hTxt = BuildFormattedTextBlock(b.Text, fontSize, weight, lineH, brushKey, TextAlignment.Left, isStreaming, false);
+                AttachCopyTextContextMenu(hTxt, b.Text, "复制标题");
+
+                if (lvl == 1)
+                {
+                    var hWrap = new StackPanel { Margin = new Thickness(0, topGap, 0, bottomGap) };
+                    hWrap.Children.Add(hTxt);
+                    var hRule = new Border
+                    {
+                        Height = 1,
+                        Margin = new Thickness(0, 5, 0, 0),
+                        Opacity = 0.65,
+                        SnapsToDevicePixels = true
+                    };
+                    hRule.SetResourceReference(Border.BackgroundProperty, "DividerBrush");
+                    hWrap.Children.Add(hRule);
+                    container.Children.Add(hWrap);
+                }
+                else
+                {
+                    hTxt.Margin = new Thickness(0, topGap, 0, bottomGap);
+                    container.Children.Add(hTxt);
+                }
             }
             else if (b.Kind == AiMarkdownBlockKind.Paragraph)
             {
-                var p = BuildFormattedTextBlock(b.Text, 13.5, FontWeights.Normal, 22.0, "TextPrimaryBrush");
-                p.Margin = new Thickness(0, isFirst ? 0 : 2, 0, isLast ? 0 : 7);
+                var p = BuildFormattedTextBlock(b.Text, 13.5, FontWeights.Normal, 22.5, "TextPrimaryBrush", TextAlignment.Left, isStreaming, false);
+                p.Margin = new Thickness(0, 0, 0, isLast ? 0 : 9);
+                AttachCopyTextContextMenu(p, b.Text, "复制此段");
                 container.Children.Add(p);
             }
             else if (b.Kind == AiMarkdownBlockKind.BulletList)
             {
-                var listStack = new StackPanel { Margin = new Thickness(0, isFirst ? 0 : 2, 0, isLast ? 0 : 8) };
+                var listStack = new StackPanel { Margin = new Thickness(0, isFirst ? 0 : 2, 0, isLast ? 0 : 10) };
+                StringBuilder listCopySb = new StringBuilder();
                 for (int k = 0; k < b.Items.Count; k++)
                 {
-                    var row = new Grid { Margin = new Thickness(2, k == 0 ? 0 : 3.5, 0, 0) };
-                    row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(14) });
+                    int indent = (b.ItemIndentLevels != null && k < b.ItemIndentLevels.Count)
+                        ? Math.Max(0, Math.Min(3, b.ItemIndentLevels[k]))
+                        : 0;
+                    double leftIndent = indent * 16.0;
+
+                    var row = new Grid { Margin = new Thickness(leftIndent, k == 0 ? 0 : 5.0, 0, 0) };
+                    row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(16) });
                     row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
 
-                    var dot = new TextBlock
+                    UIElement marker;
+                    if (indent == 0)
                     {
-                        Text = "•",
-                        FontSize = 13.5,
-                        LineHeight = 22.0,
-                        VerticalAlignment = VerticalAlignment.Top,
-                        HorizontalAlignment = HorizontalAlignment.Center
-                    };
-                    dot.SetResourceReference(TextBlock.ForegroundProperty, "TextMutedBrush");
-                    Grid.SetColumn(dot, 0);
-                    row.Children.Add(dot);
+                        var dot = new Ellipse
+                        {
+                            Width = 4.5,
+                            Height = 4.5,
+                            Margin = new Thickness(0, 9.0, 0, 0),
+                            VerticalAlignment = VerticalAlignment.Top,
+                            HorizontalAlignment = HorizontalAlignment.Center
+                        };
+                        dot.SetResourceReference(Shape.FillProperty, "TextMutedBrush");
+                        marker = dot;
+                    }
+                    else if (indent == 1)
+                    {
+                        var ring = new Ellipse
+                        {
+                            Width = 4.5,
+                            Height = 4.5,
+                            StrokeThickness = 1.2,
+                            Fill = Brushes.Transparent,
+                            Margin = new Thickness(0, 9.0, 0, 0),
+                            VerticalAlignment = VerticalAlignment.Top,
+                            HorizontalAlignment = HorizontalAlignment.Center
+                        };
+                        ring.SetResourceReference(Shape.StrokeProperty, "TextMutedBrush");
+                        marker = ring;
+                    }
+                    else
+                    {
+                        var sq = new Rectangle
+                        {
+                            Width = 4.0,
+                            Height = 4.0,
+                            RadiusX = 0.8,
+                            RadiusY = 0.8,
+                            Margin = new Thickness(0, 9.2, 0, 0),
+                            VerticalAlignment = VerticalAlignment.Top,
+                            HorizontalAlignment = HorizontalAlignment.Center
+                        };
+                        sq.SetResourceReference(Shape.FillProperty, "TextMutedBrush");
+                        marker = sq;
+                    }
 
-                    var itemTxt = BuildFormattedTextBlock(b.Items[k], 13.5, FontWeights.Normal, 22.0, "TextPrimaryBrush");
+                    Grid.SetColumn(marker, 0);
+                    row.Children.Add(marker);
+
+                    var itemTxt = BuildFormattedTextBlock(b.Items[k], 13.5, FontWeights.Normal, 22.5, "TextPrimaryBrush", TextAlignment.Left, isStreaming, false);
                     Grid.SetColumn(itemTxt, 1);
                     row.Children.Add(itemTxt);
 
                     listStack.Children.Add(row);
+
+                    if (listCopySb.Length > 0) listCopySb.Append("\r\n");
+                    for (int sp = 0; sp < indent; sp++) listCopySb.Append("  ");
+                    listCopySb.Append("- ").Append(b.Items[k]);
                 }
+                AttachCopyTextContextMenu(listStack, listCopySb.ToString(), "复制列表");
                 container.Children.Add(listStack);
             }
             else if (b.Kind == AiMarkdownBlockKind.OrderedList)
             {
-                var listStack = new StackPanel { Margin = new Thickness(0, isFirst ? 0 : 2, 0, isLast ? 0 : 8) };
+                var listStack = new StackPanel { Margin = new Thickness(0, isFirst ? 0 : 2, 0, isLast ? 0 : 10) };
+                bool hasWideNum = false;
                 for (int k = 0; k < b.Items.Count; k++)
                 {
-                    string num = k < b.OrderedNumbers.Count ? b.OrderedNumbers[k] : ((k + 1) + ".");
-                    var row = new Grid { Margin = new Thickness(0, k == 0 ? 0 : 4, 0, 0) };
-                    row.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+                    string numCheck = (b.OrderedNumbers != null && k < b.OrderedNumbers.Count) ? b.OrderedNumbers[k] : ((k + 1) + ".");
+                    if (numCheck != null && numCheck.Length >= 3)
+                    {
+                        hasWideNum = true;
+                        break;
+                    }
+                }
+                double numColW = hasWideNum ? 28.0 : 22.0;
+
+                StringBuilder listCopySb = new StringBuilder();
+                for (int k = 0; k < b.Items.Count; k++)
+                {
+                    string num = (b.OrderedNumbers != null && k < b.OrderedNumbers.Count) ? b.OrderedNumbers[k] : ((k + 1) + ".");
+                    int indent = (b.ItemIndentLevels != null && k < b.ItemIndentLevels.Count)
+                        ? Math.Max(0, Math.Min(3, b.ItemIndentLevels[k]))
+                        : 0;
+                    double leftIndent = indent * 16.0;
+
+                    var row = new Grid { Margin = new Thickness(leftIndent, k == 0 ? 0 : 5.0, 0, 0) };
+                    row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(numColW) });
                     row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
 
                     var numTxt = new TextBlock
                     {
                         Text = num,
-                        FontSize = 13,
+                        FontSize = 13.0,
                         FontWeight = FontWeights.Medium,
-                        LineHeight = 22.0,
-                        MinWidth = 20,
-                        Margin = new Thickness(0, 0, 4, 0),
-                        VerticalAlignment = VerticalAlignment.Top
+                        LineHeight = 22.5,
+                        LineStackingStrategy = LineStackingStrategy.BlockLineHeight,
+                        TextAlignment = TextAlignment.Right,
+                        TextTrimming = TextTrimming.None,
+                        Margin = new Thickness(0, 0, 6, 0),
+                        VerticalAlignment = VerticalAlignment.Top,
+                        HorizontalAlignment = HorizontalAlignment.Stretch
                     };
                     numTxt.SetResourceReference(TextBlock.ForegroundProperty, "TextSecondaryBrush");
                     Grid.SetColumn(numTxt, 0);
                     row.Children.Add(numTxt);
 
-                    var itemTxt = BuildFormattedTextBlock(b.Items[k], 13.5, FontWeights.Normal, 22.0, "TextPrimaryBrush");
+                    var itemTxt = BuildFormattedTextBlock(b.Items[k], 13.5, FontWeights.Normal, 22.5, "TextPrimaryBrush", TextAlignment.Left, isStreaming, false);
                     Grid.SetColumn(itemTxt, 1);
                     row.Children.Add(itemTxt);
 
                     listStack.Children.Add(row);
+
+                    if (listCopySb.Length > 0) listCopySb.Append("\r\n");
+                    for (int sp = 0; sp < indent; sp++) listCopySb.Append("  ");
+                    listCopySb.Append(num).Append(' ').Append(b.Items[k]);
                 }
+                AttachCopyTextContextMenu(listStack, listCopySb.ToString(), "复制列表");
                 container.Children.Add(listStack);
             }
             else if (b.Kind == AiMarkdownBlockKind.Blockquote)
             {
                 var qBorder = new Border
                 {
-                    BorderThickness = new Thickness(2.5, 0, 0, 0),
-                    Padding = new Thickness(10, 4, 6, 4),
-                    Margin = new Thickness(0, isFirst ? 0 : 4, 0, isLast ? 0 : 8),
-                    CornerRadius = new CornerRadius(0, 6, 6, 0)
+                    BorderThickness = new Thickness(3, 0, 0, 0),
+                    Padding = new Thickness(12, 7, 10, 7),
+                    Margin = new Thickness(0, isFirst ? 0 : 4, 0, isLast ? 0 : 10),
+                    CornerRadius = new CornerRadius(0, 8, 8, 0),
+                    SnapsToDevicePixels = true
                 };
                 qBorder.SetResourceReference(Border.BorderBrushProperty, "BorderBrushStrong");
-                qBorder.SetResourceReference(Border.BackgroundProperty, "SurfaceElevatedBg");
-                qBorder.Child = BuildFormattedTextBlock(b.Text, 13, FontWeights.Normal, 21.0, "TextSecondaryBrush");
+                qBorder.SetResourceReference(Border.BackgroundProperty, "SurfaceBg");
+                RenderOptions.SetClearTypeHint(qBorder, ClearTypeHint.Enabled);
+                qBorder.Child = BuildFormattedTextBlock(b.Text, 13.0, FontWeights.Normal, 21.5, "TextSecondaryBrush", TextAlignment.Left, isStreaming, false);
+                AttachCopyTextContextMenu(qBorder, b.Text, "复制引用");
                 container.Children.Add(qBorder);
             }
             else if (b.Kind == AiMarkdownBlockKind.CodeBlock)
@@ -3576,14 +4020,16 @@ partial class Studio
             }
             else if (b.Kind == AiMarkdownBlockKind.Table)
             {
-                container.Children.Add(BuildMarkdownTable(b, isFirst, isLast));
+                container.Children.Add(BuildMarkdownTable(b, isFirst, isLast, isStreaming));
             }
             else if (b.Kind == AiMarkdownBlockKind.HorizontalRule)
             {
                 var hr = new Border
                 {
                     Height = 1,
-                    Margin = new Thickness(0, 8, 0, 8)
+                    Margin = new Thickness(0, 12, 0, 12),
+                    Opacity = 0.75,
+                    SnapsToDevicePixels = true
                 };
                 hr.SetResourceReference(Border.BackgroundProperty, "DividerBrush");
                 container.Children.Add(hr);
@@ -3595,55 +4041,139 @@ partial class Studio
 
     TextBlock BuildFormattedTextBlock(string rawText, double fontSize, FontWeight baseWeight, double lineHeight, string fgBrushKey)
     {
+        return BuildFormattedTextBlock(rawText, fontSize, baseWeight, lineHeight, fgBrushKey, TextAlignment.Left, false, false);
+    }
+
+    TextBlock BuildFormattedTextBlock(
+        string rawText,
+        double fontSize,
+        FontWeight baseWeight,
+        double lineHeight,
+        string fgBrushKey,
+        TextAlignment alignment,
+        bool isStreaming,
+        bool isInHeaderBg)
+    {
         var tb = new TextBlock
         {
             FontSize = fontSize,
             FontWeight = baseWeight,
             LineHeight = lineHeight,
+            LineStackingStrategy = LineStackingStrategy.BlockLineHeight,
             TextWrapping = TextWrapping.Wrap,
-            TextTrimming = TextTrimming.None
+            TextTrimming = TextTrimming.None,
+            TextAlignment = alignment,
+            VerticalAlignment = VerticalAlignment.Top,
+            HorizontalAlignment = HorizontalAlignment.Stretch
         };
         tb.SetResourceReference(TextBlock.ForegroundProperty, fgBrushKey);
 
-        List<AiMarkdownInline> inlines = AiMarkdownParser.ParseInlines(rawText ?? "");
+        List<AiMarkdownInline> inlines = AiMarkdownParser.ParseInlines(rawText ?? "", isStreaming);
         if (inlines.Count == 0)
         {
             tb.Text = rawText ?? "";
             return tb;
         }
 
+        FontFamily monoFont = null;
+        string codeBgKey = isInHeaderBg ? "SurfaceBg" : "InputBg";
+
         for (int i = 0; i < inlines.Count; i++)
         {
             AiMarkdownInline tok = inlines[i];
-            if (tok.Kind == AiMarkdownInlineKind.Code)
+            if (tok == null) continue;
+
+            if (tok.Kind == AiMarkdownInlineKind.Code || tok.Kind == AiMarkdownInlineKind.BoldCode)
             {
-                var chip = new Border
+                string codeVal = tok.Text ?? "";
+                if (codeVal.Length == 0) continue;
+                if (monoFont == null) monoFont = UiTheme.ResolveMonoFontFamily();
+
+                // Transparent thin-space breathing room OUTSIDE the colored Run so wrapping
+                // can NEVER strand a grey background box at line start/end or drag preceding CJK chars!
+                if (i > 0 && inlines[i - 1] != null)
                 {
-                    CornerRadius = new CornerRadius(4),
-                    Padding = new Thickness(4.5, 0.5, 4.5, 0.5),
-                    Margin = new Thickness(1, 0, 1, 0),
-                    VerticalAlignment = VerticalAlignment.Center
-                };
-                chip.SetResourceReference(Border.BackgroundProperty, "InputBg");
-                var codeRun = new TextBlock
+                    string prevTxt = inlines[i - 1].Text ?? "";
+                    if (prevTxt.Length > 0)
+                    {
+                        char prevLast = prevTxt[prevTxt.Length - 1];
+                        if (!char.IsWhiteSpace(prevLast)
+                            && prevLast != '(' && prevLast != '（' && prevLast != '[' && prevLast != '【'
+                            && prevLast != '「' && prevLast != '『' && prevLast != '/' && prevLast != '、')
+                        {
+                            tb.Inlines.Add(new Run("\u2009"));
+                        }
+                    }
+                }
+
+                var codeRun = new Run(codeVal)
                 {
-                    Text = tok.Text,
-                    FontFamily = UiTheme.ResolveMonoFontFamily(),
-                    FontSize = Math.Max(11.5, fontSize - 1.2),
-                    TextWrapping = TextWrapping.Wrap,
-                    TextTrimming = TextTrimming.None
+                    FontFamily = monoFont,
+                    FontSize = Math.Max(11.0, fontSize - 1.0),
+                    FontWeight = tok.Kind == AiMarkdownInlineKind.BoldCode ? FontWeights.SemiBold : FontWeights.Normal
                 };
-                codeRun.SetResourceReference(TextBlock.ForegroundProperty, "TextPrimaryBrush");
-                chip.Child = codeRun;
-                var container = new InlineUIContainer(chip)
+                codeRun.SetResourceReference(TextElement.BackgroundProperty, codeBgKey);
+                codeRun.SetResourceReference(TextElement.ForegroundProperty, "TextPrimaryBrush");
+                tb.Inlines.Add(codeRun);
+
+                if (i + 1 < inlines.Count && inlines[i + 1] != null)
                 {
-                    BaselineAlignment = BaselineAlignment.Center
-                };
-                tb.Inlines.Add(container);
+                    string nextTxt = inlines[i + 1].Text ?? "";
+                    if (nextTxt.Length > 0)
+                    {
+                        char nextFirst = nextTxt[0];
+                        if (!char.IsWhiteSpace(nextFirst)
+                            && nextFirst != ')' && nextFirst != '）' && nextFirst != ']' && nextFirst != '】'
+                            && nextFirst != '」' && nextFirst != '』' && nextFirst != '/' && nextFirst != '、'
+                            && nextFirst != '，' && nextFirst != '。' && nextFirst != '；' && nextFirst != '：'
+                            && nextFirst != ',' && nextFirst != '.' && nextFirst != ';' && nextFirst != ':')
+                        {
+                            tb.Inlines.Add(new Run("\u2009"));
+                        }
+                    }
+                }
+            }
+            else if (tok.Kind == AiMarkdownInlineKind.Link)
+            {
+                Uri parsedUri = null;
+                string rawUrl = (tok.Url ?? "").Trim();
+                bool isSafeHttp = rawUrl.Length > 0
+                    && Uri.TryCreate(rawUrl, UriKind.Absolute, out parsedUri)
+                    && parsedUri != null
+                    && (string.Equals(parsedUri.Scheme, Uri.UriSchemeHttp, StringComparison.OrdinalIgnoreCase)
+                        || string.Equals(parsedUri.Scheme, Uri.UriSchemeHttps, StringComparison.OrdinalIgnoreCase));
+
+                if (isSafeHttp)
+                {
+                    string safeUrl = parsedUri.AbsoluteUri;
+                    string labelText = string.IsNullOrEmpty(tok.Text) ? safeUrl : tok.Text;
+                    var hl = new Hyperlink(new Run(labelText))
+                    {
+                        TextDecorations = TextDecorations.Underline,
+                        FontWeight = FontWeights.Medium,
+                        Cursor = Cursors.Hand,
+                        ToolTip = safeUrl
+                    };
+                    hl.SetResourceReference(TextElement.ForegroundProperty, "TextPrimaryBrush");
+                    hl.Click += delegate { Launch(safeUrl); };
+                    tb.Inlines.Add(hl);
+                }
+                else
+                {
+                    string labelText = string.IsNullOrEmpty(tok.Text) ? rawUrl : tok.Text;
+                    var linkRun = new Run(labelText)
+                    {
+                        TextDecorations = TextDecorations.Underline,
+                        FontWeight = FontWeights.Medium
+                    };
+                    if (rawUrl.Length > 0)
+                        linkRun.ToolTip = rawUrl;
+                    tb.Inlines.Add(linkRun);
+                }
             }
             else
             {
-                var run = new Run(tok.Text);
+                var run = new Run(tok.Text ?? "");
                 if (tok.Kind == AiMarkdownInlineKind.Bold)
                 {
                     run.FontWeight = FontWeights.SemiBold;
@@ -3660,6 +4190,7 @@ partial class Studio
                 else if (tok.Kind == AiMarkdownInlineKind.Strikethrough)
                 {
                     run.TextDecorations = TextDecorations.Strikethrough;
+                    run.SetResourceReference(TextElement.ForegroundProperty, "TextMutedBrush");
                 }
                 tb.Inlines.Add(run);
             }
@@ -3673,24 +4204,38 @@ partial class Studio
         {
             CornerRadius = new CornerRadius(10),
             BorderThickness = new Thickness(1),
-            Margin = new Thickness(0, isFirst ? 0 : 4, 0, isLast ? 0 : 8),
-            ClipToBounds = true
+            Margin = new Thickness(0, isFirst ? 0 : 6, 0, isLast ? 0 : 10),
+            SnapsToDevicePixels = true
         };
-        card.SetResourceReference(Border.BackgroundProperty, "SurfaceElevatedBg");
-        card.SetResourceReference(Border.BorderBrushProperty, "PanelBorderBrush");
+        card.SetResourceReference(Border.BackgroundProperty, "SurfaceBg");
+        card.SetResourceReference(Border.BorderBrushProperty, "MenuBorderBrush");
+        RenderOptions.SetClearTypeHint(card, ClearTypeHint.Enabled);
 
-        var stack = new StackPanel();
+        var bodyHost = new StackPanel();
 
-        // Top bar: language tag + one-click Copy button
-        var hdr = new Grid { Margin = new Thickness(10, 5, 6, 4) };
+        // Top bar: language tag + one-click Copy button inside tinted header strip (rounded corners via Border, no curved UIElement.Clip!)
+        var hdrWrap = new Border
+        {
+            CornerRadius = new CornerRadius(9, 9, 0, 0),
+            BorderThickness = new Thickness(0, 0, 0, 1),
+            Padding = new Thickness(10, 4, 6, 4),
+            SnapsToDevicePixels = true
+        };
+        hdrWrap.SetResourceReference(Border.BackgroundProperty, "ComposerBg");
+        hdrWrap.SetResourceReference(Border.BorderBrushProperty, "DividerBrush");
+        RenderOptions.SetClearTypeHint(hdrWrap, ClearTypeHint.Enabled);
+
+        var hdr = new Grid();
         hdr.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
         hdr.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
 
         var langTxt = new TextBlock
         {
             Text = string.IsNullOrWhiteSpace(block.Language) ? "代码" : block.Language.Trim(),
+            FontFamily = UiTheme.ResolveMonoFontFamily(),
             FontSize = 11,
-            VerticalAlignment = VerticalAlignment.Center
+            VerticalAlignment = VerticalAlignment.Center,
+            TextTrimming = TextTrimming.CharacterEllipsis
         };
         langTxt.SetResourceReference(TextBlock.ForegroundProperty, "TextMutedBrush");
         Grid.SetColumn(langTxt, 0);
@@ -3699,14 +4244,21 @@ partial class Studio
         string codeText = block.Text ?? "";
         var copyBtn = new Button
         {
-            Content = "复制",
             Height = 22,
-            Padding = new Thickness(8, 0, 8, 0),
-            FontSize = 11,
+            Padding = new Thickness(6, 0, 7, 0),
             Cursor = Cursors.Hand,
-            FocusVisualStyle = null
+            FocusVisualStyle = null,
+            ToolTip = "复制代码块"
         };
         ApplyStyleIfFound(copyBtn, "GhostButtonCompact");
+        var copyInner = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
+        var copyIc = UiTheme.BuildStrokeIcon("IconGeoCopy", 10.5, "IconMutedBrush");
+        copyIc.Margin = new Thickness(0, 0, 4, 0);
+        copyInner.Children.Add(copyIc);
+        var copyLbl = new TextBlock { Text = "复制", FontSize = 11 };
+        copyLbl.SetResourceReference(TextBlock.ForegroundProperty, "TextMutedBrush");
+        copyInner.Children.Add(copyLbl);
+        copyBtn.Content = copyInner;
         copyBtn.Click += delegate
         {
             try
@@ -3718,92 +4270,414 @@ partial class Studio
         };
         Grid.SetColumn(copyBtn, 1);
         hdr.Children.Add(copyBtn);
-        stack.Children.Add(hdr);
-
-        var sep = new Border { Height = 1 };
-        sep.SetResourceReference(Border.BackgroundProperty, "DividerBrush");
-        stack.Children.Add(sep);
+        hdrWrap.Child = hdr;
+        bodyHost.Children.Add(hdrWrap);
 
         var scroller = new ScrollViewer
         {
             HorizontalScrollBarVisibility = ScrollBarVisibility.Auto,
             VerticalScrollBarVisibility = ScrollBarVisibility.Disabled,
-            Padding = new Thickness(10, 8, 10, 8)
+            Margin = new Thickness(2, 0, 2, 1),
+            Padding = new Thickness(10, 9, 10, 8)
         };
+        RenderOptions.SetClearTypeHint(scroller, ClearTypeHint.Enabled);
+        AttachHorizontalScrollWheelPassthrough(scroller);
+
         var codeBox = new TextBox
         {
-            Text = codeText,
-            IsReadOnly = true,
-            Background = Brushes.Transparent,
-            BorderThickness = new Thickness(0),
-            FontFamily = UiTheme.ResolveMonoFontFamily(),
-            FontSize = 12,
-            TextWrapping = TextWrapping.NoWrap,
-            Padding = new Thickness(0)
+            Text = codeText
         };
+        ApplyStyleIfFound(codeBox, "MarkdownCodeTextBox");
+        codeBox.Height = double.NaN;
+        codeBox.MinHeight = 18;
+        codeBox.IsReadOnly = true;
+        codeBox.Background = Brushes.Transparent;
+        codeBox.BorderThickness = new Thickness(0);
+        codeBox.Padding = new Thickness(0);
+        codeBox.TextWrapping = TextWrapping.NoWrap;
+        codeBox.VerticalContentAlignment = VerticalAlignment.Top;
+        codeBox.FontFamily = UiTheme.ResolveMonoFontFamily();
+        codeBox.FontSize = 12;
         codeBox.SetResourceReference(TextBox.ForegroundProperty, "TextPrimaryBrush");
         scroller.Content = codeBox;
-        stack.Children.Add(scroller);
+        bodyHost.Children.Add(scroller);
 
-        card.Child = stack;
+        card.Child = bodyHost;
         return card;
     }
 
-    FrameworkElement BuildMarkdownTable(AiMarkdownBlock block, bool isFirst, bool isLast)
+    FrameworkElement BuildMarkdownTable(AiMarkdownBlock block, bool isFirst, bool isLast, bool isStreaming)
     {
         var card = new Border
         {
             CornerRadius = new CornerRadius(10),
             BorderThickness = new Thickness(1),
-            Margin = new Thickness(0, isFirst ? 0 : 4, 0, isLast ? 0 : 8),
-            ClipToBounds = true
+            Margin = new Thickness(0, isFirst ? 0 : 6, 0, isLast ? 0 : 10),
+            SnapsToDevicePixels = true
         };
         card.SetResourceReference(Border.BackgroundProperty, "SurfaceElevatedBg");
-        card.SetResourceReference(Border.BorderBrushProperty, "PanelBorderBrush");
+        card.SetResourceReference(Border.BorderBrushProperty, "MenuBorderBrush");
+        RenderOptions.SetClearTypeHint(card, ClearTypeHint.Enabled);
 
-        if (block.TableRows == null || block.TableRows.Count == 0)
+        if (block == null || block.TableRows == null || block.TableRows.Count == 0)
+            return card;
+
+        // Defensive cleanup: filter null rows and any stray separator-only rows
+        List<string[]> rows = new List<string[]>(block.TableRows.Count);
+        for (int r = 0; r < block.TableRows.Count; r++)
+        {
+            string[] candidate = block.TableRows[r];
+            if (candidate == null || candidate.Length == 0) continue;
+            if (IsSeparatorOnlyTableRow(candidate)) continue;
+            rows.Add(candidate);
+        }
+        if (rows.Count == 0)
             return card;
 
         int colCount = 0;
-        for (int r = 0; r < block.TableRows.Count; r++)
-            if (block.TableRows[r].Length > colCount) colCount = block.TableRows[r].Length;
-        if (colCount <= 0) return card;
-
-        var grid = new Grid();
-        for (int c = 0; c < colCount; c++)
-            grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-
-        for (int r = 0; r < block.TableRows.Count; r++)
+        for (int r = 0; r < rows.Count; r++)
         {
+            if (rows[r].Length > colCount)
+                colCount = rows[r].Length;
+        }
+        // Trim trailing completely-empty phantom columns across all rows
+        while (colCount > 1)
+        {
+            bool lastColEmpty = true;
+            for (int r = 0; r < rows.Count; r++)
+            {
+                if (colCount - 1 < rows[r].Length && !string.IsNullOrWhiteSpace(rows[r][colCount - 1]))
+                {
+                    lastColEmpty = false;
+                    break;
+                }
+            }
+            if (!lastColEmpty) break;
+            colCount--;
+        }
+        if (colCount <= 0)
+            return card;
+
+        bool hasHeader = block.TableHasHeader;
+        int bodyStart = hasHeader ? 1 : 0;
+        bool hasBody = rows.Count > bodyStart;
+        int bodyRowCount = hasBody ? (rows.Count - bodyStart) : 0;
+
+        // Compute content-weighted comfortable minWidth & preferredWidth per column
+        double[] minColW = new double[colCount];
+        double[] prefColW = new double[colCount];
+        double totalMinW = 0.0;
+        double totalPrefW = 0.0;
+
+        for (int c = 0; c < colCount; c++)
+        {
+            double headerUnits = 0.0;
+            if (hasHeader && c < rows[0].Length)
+                headerUnits = MeasureMarkdownDisplayUnits(rows[0][c]);
+
+            List<double> bodyUnits = new List<double>();
+            double maxBodyUnits = 0.0;
+            for (int r = bodyStart; r < rows.Count; r++)
+            {
+                double u = c < rows[r].Length ? MeasureMarkdownDisplayUnits(rows[r][c]) : 0.0;
+                bodyUnits.Add(u);
+                if (u > maxBodyUnits) maxBodyUnits = u;
+            }
+            bodyUnits.Sort();
+            double p80Units = bodyUnits.Count > 0
+                ? bodyUnits[Math.Min(bodyUnits.Count - 1, (int)Math.Floor((bodyUnits.Count - 1) * 0.80))]
+                : 0.0;
+
+            double headerMin = hasHeader
+                ? Math.Min(118.0, Math.Max(56.0, headerUnits * 7.2 + 24.0))
+                : 54.0;
+
+            double colMin;
+            if (maxBodyUnits <= 5.5 && headerUnits <= 6.2)
+            {
+                // Compact index/status/unit column (floor 56 DIP so 2-3 char mono codes like N19/HX7 never wrap)
+                double tightNeed = Math.Max(headerUnits, maxBodyUnits) * 7.4 + 24.0;
+                colMin = Math.Max(56.0, Math.Min(80.0, tightNeed));
+            }
+            else
+            {
+                double bodyMin = Math.Min(122.0, p80Units * 6.5 + 24.0);
+                colMin = Math.Max(58.0, Math.Min(130.0, Math.Max(headerMin, bodyMin)));
+            }
+
+            double contentUnits = Math.Max(headerUnits * 1.04, Math.Max(p80Units, Math.Min(maxBodyUnits, p80Units * 1.35)));
+            double colPref = Math.Max(colMin, Math.Min(240.0, contentUnits * 7.0 + 24.0));
+
+            minColW[c] = Math.Ceiling(colMin);
+            prefColW[c] = Math.Ceiling(colPref);
+            totalMinW += minColW[c];
+            totalPrefW += prefColW[c];
+        }
+
+        // Non-clipping rounded container: preserves full ClearType subpixel rendering (zero curved UIElement.Clip!)
+        bool hasFooter = !isStreaming || hasBody;
+        var bodyHost = new Grid();
+        bodyHost.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        bodyHost.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+
+        var tableHost = new Grid();
+        Border headerBackdrop = null;
+        if (hasHeader)
+        {
+            headerBackdrop = new Border
+            {
+                CornerRadius = (!hasBody && !hasFooter) ? new CornerRadius(9) : new CornerRadius(9, 9, 0, 0),
+                VerticalAlignment = VerticalAlignment.Top,
+                SnapsToDevicePixels = true,
+                IsHitTestVisible = false
+            };
+            headerBackdrop.SetResourceReference(Border.BackgroundProperty, "ComposerBg");
+            tableHost.Children.Add(headerBackdrop);
+        }
+
+        var scroller = new ScrollViewer
+        {
+            HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
+            VerticalScrollBarVisibility = ScrollBarVisibility.Disabled,
+            Padding = new Thickness(0)
+        };
+        RenderOptions.SetClearTypeHint(scroller, ClearTypeHint.Enabled);
+        AttachHorizontalScrollWheelPassthrough(scroller);
+
+        var grid = new Grid { SnapsToDevicePixels = true };
+        for (int r = 0; r < rows.Count; r++)
             grid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
-            string[] rowCells = block.TableRows[r];
-            bool isHeader = r == 0;
+
+        // Layer 1: Full-row hairlines & subtle alternating zebra rows painted beneath dividers & text
+        Border headerRowTrack = null;
+        if (hasHeader)
+        {
+            headerRowTrack = new Border
+            {
+                Background = Brushes.Transparent,
+                BorderThickness = new Thickness(0, 0, 0, hasBody ? 1 : 0),
+                SnapsToDevicePixels = true,
+                IsHitTestVisible = false
+            };
+            headerRowTrack.SetResourceReference(Border.BorderBrushProperty, "MenuBorderBrush");
+            if (headerBackdrop != null)
+            {
+                Border capturedBackdrop = headerBackdrop;
+                Border capturedHeaderRow = headerRowTrack;
+                headerRowTrack.SizeChanged += delegate
+                {
+                    if (capturedHeaderRow.ActualHeight > 0.5)
+                        capturedBackdrop.Height = capturedHeaderRow.ActualHeight;
+                };
+            }
+            Grid.SetRow(headerRowTrack, 0);
+            Grid.SetColumn(headerRowTrack, 0);
+            Grid.SetColumnSpan(headerRowTrack, colCount);
+            grid.Children.Add(headerRowTrack);
+        }
+
+        for (int r = bodyStart; r < rows.Count; r++)
+        {
+            if (((r - bodyStart) % 2) == 1)
+            {
+                var zebraBg = new Border
+                {
+                    Opacity = 0.28,
+                    IsHitTestVisible = false
+                };
+                zebraBg.SetResourceReference(Border.BackgroundProperty, "HoverBg");
+                Grid.SetRow(zebraBg, r);
+                Grid.SetColumn(zebraBg, 0);
+                Grid.SetColumnSpan(zebraBg, colCount);
+                grid.Children.Add(zebraBg);
+            }
+        }
+
+        // Layer 2: Cell borders + aligned formatted content (ClipToBounds=true prevents cross-column text bleed)
+        for (int r = 0; r < rows.Count; r++)
+        {
+            string[] rowCells = rows[r];
+            bool isHeader = hasHeader && r == 0;
 
             for (int c = 0; c < colCount; c++)
             {
-                string cellVal = c < rowCells.Length ? rowCells[c] : "";
+                string cellVal = c < rowCells.Length ? (rowCells[c] ?? "") : "";
+                AiTableAlignment colAlign = (block.TableAlignments != null && c < block.TableAlignments.Count)
+                    ? block.TableAlignments[c]
+                    : AiTableAlignment.Left;
+                TextAlignment textAlign = MapTableAlignment(colAlign);
+
+                double topBorder = isHeader ? 0.0 : (r > bodyStart ? 1.0 : 0.0);
+                double rightBorder = c < colCount - 1 ? 1.0 : 0.0;
+
                 var cellBorder = new Border
                 {
-                    Padding = new Thickness(8, 5, 8, 5),
-                    BorderThickness = new Thickness(0, r == 0 ? 0 : 1, c == colCount - 1 ? 0 : 1, 0)
+                    Background = Brushes.Transparent,
+                    Padding = isHeader ? new Thickness(10, 7, 10, 7) : new Thickness(10, 6.5, 10, 6.5),
+                    BorderThickness = new Thickness(0, topBorder, rightBorder, 0),
+                    ClipToBounds = true,
+                    SnapsToDevicePixels = true
                 };
                 cellBorder.SetResourceReference(Border.BorderBrushProperty, "DividerBrush");
-                if (isHeader)
-                    cellBorder.SetResourceReference(Border.BackgroundProperty, "InputBg");
 
-                cellBorder.Child = BuildFormattedTextBlock(
+                var cellTb = BuildFormattedTextBlock(
                     cellVal,
-                    12,
+                    isHeader ? 12.0 : 12.5,
                     isHeader ? FontWeights.SemiBold : FontWeights.Normal,
-                    18.0,
-                    isHeader ? "TextPrimaryBrush" : "TextSecondaryBrush");
+                    isHeader ? 18.5 : 19.5,
+                    "TextPrimaryBrush",
+                    textAlign,
+                    isStreaming,
+                    isHeader);
+                cellTb.VerticalAlignment = isHeader ? VerticalAlignment.Center : VerticalAlignment.Top;
+                cellBorder.Child = cellTb;
+
                 Grid.SetRow(cellBorder, r);
                 Grid.SetColumn(cellBorder, c);
                 grid.Children.Add(cellBorder);
             }
         }
 
-        card.Child = grid;
+        scroller.Content = grid;
+        tableHost.Children.Add(scroller);
+        Grid.SetRow(tableHost, 0);
+        bodyHost.Children.Add(tableHost);
+
+        // Compact bottom utility bar (meta/scroll hint + one-click Copy Table) — keeps table TOP pure & uncluttered!
+        TextBlock scrollHintTxt = null;
+        string tsvCopy = SerializeTableToTsv(rows, colCount);
+        string mdCopy = SerializeTableToMarkdown(rows, colCount, hasHeader, block.TableAlignments);
+
+        if (hasFooter)
+        {
+            var footWrap = new Border
+            {
+                CornerRadius = new CornerRadius(0, 0, 9, 9),
+                BorderThickness = new Thickness(0, 1, 0, 0),
+                Padding = new Thickness(10, 3, 6, 3),
+                SnapsToDevicePixels = true
+            };
+            footWrap.SetResourceReference(Border.BackgroundProperty, "ComposerBg");
+            footWrap.SetResourceReference(Border.BorderBrushProperty, "DividerBrush");
+            RenderOptions.SetClearTypeHint(footWrap, ClearTypeHint.Enabled);
+
+            var footGrid = new Grid();
+            footGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+            footGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+
+            string baseMeta = bodyRowCount > 0
+                ? (bodyRowCount + " 行 × " + colCount + " 列")
+                : (colCount + " 列");
+            scrollHintTxt = new TextBlock
+            {
+                Text = baseMeta,
+                Tag = baseMeta,
+                FontSize = 10.5,
+                VerticalAlignment = VerticalAlignment.Center,
+                TextTrimming = TextTrimming.CharacterEllipsis
+            };
+            scrollHintTxt.SetResourceReference(TextBlock.ForegroundProperty, "TextMutedBrush");
+            Grid.SetColumn(scrollHintTxt, 0);
+            footGrid.Children.Add(scrollHintTxt);
+
+            if (!isStreaming)
+            {
+                var copyTblBtn = new Button
+                {
+                    Height = 20,
+                    Padding = new Thickness(6, 0, 7, 0),
+                    Cursor = Cursors.Hand,
+                    FocusVisualStyle = null,
+                    ToolTip = "复制表格内容（制表符分隔，可直接粘贴到 Excel/WPS；右键表格可复制 Markdown）"
+                };
+                ApplyStyleIfFound(copyTblBtn, "GhostButtonCompact");
+                var btnInner = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
+                var btnIc = UiTheme.BuildStrokeIcon("IconGeoCopy", 10, "IconMutedBrush");
+                btnIc.Margin = new Thickness(0, 0, 4, 0);
+                btnInner.Children.Add(btnIc);
+                var btnLbl = new TextBlock { Text = "复制表格", FontSize = 10.5 };
+                btnLbl.SetResourceReference(TextBlock.ForegroundProperty, "TextMutedBrush");
+                btnInner.Children.Add(btnLbl);
+                copyTblBtn.Content = btnInner;
+                copyTblBtn.Click += delegate
+                {
+                    try
+                    {
+                        Clipboard.SetText(tsvCopy);
+                        UiFeedback.ToastSuccess("表格已复制（可直接粘贴到 Excel）", win);
+                    }
+                    catch { }
+                };
+                Grid.SetColumn(copyTblBtn, 1);
+                footGrid.Children.Add(copyTblBtn);
+            }
+
+            footWrap.Child = footGrid;
+            Grid.SetRow(footWrap, 1);
+            bodyHost.Children.Add(footWrap);
+        }
+
+        // Right-click context menu on table card for TSV & Markdown copy
+        var tblMenu = new ContextMenu();
+        var copyTsvItem = new MenuItem
+        {
+            Header = "复制表格（可直接粘贴到 Excel）",
+            Icon = UiTheme.BuildStrokeIcon("IconGeoCopy", 13, "IconDefaultBrush")
+        };
+        copyTsvItem.Click += delegate
+        {
+            try
+            {
+                Clipboard.SetText(tsvCopy);
+                UiFeedback.ToastSuccess("表格已复制（可直接粘贴到 Excel）", win);
+            }
+            catch { }
+        };
+        var copyMdItem = new MenuItem
+        {
+            Header = "复制为 Markdown 表格",
+            Icon = UiTheme.BuildStrokeIcon("IconGeoDocument", 13, "IconDefaultBrush")
+        };
+        copyMdItem.Click += delegate
+        {
+            try
+            {
+                Clipboard.SetText(mdCopy);
+                UiFeedback.ToastSuccess("Markdown 表格已复制", win);
+            }
+            catch { }
+        };
+        tblMenu.Items.Add(copyTsvItem);
+        tblMenu.Items.Add(copyMdItem);
+        card.ContextMenu = tblMenu;
+
+        card.Child = bodyHost;
+
+        var tableState = new ResponsiveMarkdownTableState
+        {
+            TableCardRef = new WeakReference(card),
+            ScrollerRef = new WeakReference(scroller),
+            GridRef = new WeakReference(grid),
+            ScrollHintRef = scrollHintTxt != null ? new WeakReference(scrollHintTxt) : null,
+            MinColWidths = minColW,
+            PreferredColWidths = prefColW,
+            TotalMinWidth = totalMinW,
+            TotalPreferredWidth = totalPrefW,
+            ColCount = colCount,
+            LastScrollMode = null,
+            LastAppliedWidth = 0.0
+        };
+        ApplyTableResponsiveLayout(tableState, GetMarkdownAvailableWidth(), true);
+        RegisterResponsiveMarkdownTable(tableState);
+        Border loadedBackdrop = headerBackdrop;
+        Border loadedHeaderRow = headerRowTrack;
+        card.Loaded += delegate
+        {
+            ApplyTableResponsiveLayout(tableState, GetMarkdownAvailableWidth(), false);
+            if (loadedBackdrop != null && loadedHeaderRow != null && loadedHeaderRow.ActualHeight > 0.5)
+                loadedBackdrop.Height = loadedHeaderRow.ActualHeight;
+        };
+
         return card;
     }
 
@@ -4286,6 +5160,7 @@ partial class Studio
             };
             box.SetResourceReference(Border.BackgroundProperty, "SurfaceElevatedBg");
             box.SetResourceReference(Border.BorderBrushProperty, "PanelBorderBrush");
+            RenderOptions.SetClearTypeHint(box, ClearTypeHint.Enabled);
             var kvStack = new StackPanel();
             foreach (KeyValuePair<string, string> kv in conf.Spec.Details)
             {
@@ -4353,6 +5228,7 @@ partial class Studio
         };
         card.SetResourceReference(Border.BackgroundProperty, "SurfaceElevatedBg");
         card.SetResourceReference(Border.BorderBrushProperty, "PanelBorderBrush");
+        RenderOptions.SetClearTypeHint(card, ClearTypeHint.Enabled);
 
         var grid = new Grid();
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
@@ -4432,6 +5308,7 @@ partial class Studio
         };
         card.SetResourceReference(Border.BackgroundProperty, "SurfaceElevatedBg");
         card.SetResourceReference(Border.BorderBrushProperty, "PanelBorderBrush");
+        RenderOptions.SetClearTypeHint(card, ClearTypeHint.Enabled);
 
         var stack = new StackPanel();
 

@@ -738,6 +738,516 @@ class Verify10
         Assert(smallWs.Left >= smallScreen.Left && smallWs.Top >= smallScreen.Top, "[A05] Constrained screen workspace stays reachable");
     }
 
+    private static void TestMirrorLayoutPersistenceAndMath()
+    {
+        // 1. Backward-compatible default & persistence round-trip (Right <-> Left)
+        string cfgDir = Path.Combine(_tempRoot, "mirror_settings_test");
+        Directory.CreateDirectory(cfgDir);
+        string settingsFile = Path.Combine(cfgDir, "settings.json");
+
+        // Legacy JSON missing LayoutDockSide must default to Right
+        File.WriteAllText(settingsFile, "{\"SchemaVersion\":7,\"ThemeMode\":\"Dark\",\"Model\":\"deepseek-chat\"}", new UTF8Encoding(false));
+        SettingsStore legacy = SettingsStore.Load(settingsFile);
+        AssertEqual(SettingsStore.DockSideRight, legacy.LayoutDockSide, "[MIRROR-CFG] Missing LayoutDockSide defaults to Right");
+        AssertEqual(false, legacy.IsMirroredLayout, "[MIRROR-CFG] Missing LayoutDockSide IsMirroredLayout == false");
+        AssertEqual(ShellDockSide.Right, legacy.GetShellDockSide(), "[MIRROR-CFG] Missing LayoutDockSide GetShellDockSide() == Right");
+
+        // Normalization edge cases
+        AssertEqual(SettingsStore.DockSideLeft, SettingsStore.NormalizeLayoutDockSide("left"), "[MIRROR-CFG] Normalize 'left' -> 'Left'");
+        AssertEqual(SettingsStore.DockSideLeft, SettingsStore.NormalizeLayoutDockSide("LEFT"), "[MIRROR-CFG] Normalize 'LEFT' -> 'Left'");
+        AssertEqual(SettingsStore.DockSideLeft, SettingsStore.NormalizeLayoutDockSide("mirrored"), "[MIRROR-CFG] Normalize 'mirrored' -> 'Left'");
+        AssertEqual(SettingsStore.DockSideRight, SettingsStore.NormalizeLayoutDockSide("RIGHT"), "[MIRROR-CFG] Normalize 'RIGHT' -> 'Right'");
+        AssertEqual(SettingsStore.DockSideRight, SettingsStore.NormalizeLayoutDockSide("invalid_val"), "[MIRROR-CFG] Normalize unknown -> 'Right'");
+        AssertEqual(SettingsStore.DockSideRight, SettingsStore.NormalizeLayoutDockSide(""), "[MIRROR-CFG] Normalize empty -> 'Right'");
+
+        // Persist Left and reload
+        string changedCategory = null;
+        legacy.Changed += delegate(SettingsStore st, string cat) { changedCategory = cat; };
+        legacy.ApplyLayoutDockSide(SettingsStore.DockSideLeft, true);
+        AssertEqual("layout", changedCategory, "[MIRROR-CFG] ApplyLayoutDockSide fires Changed('layout')");
+        AssertEqual(SettingsStore.DockSideLeft, legacy.LayoutDockSide, "[MIRROR-CFG] In-memory LayoutDockSide == Left");
+        AssertEqual(true, legacy.IsMirroredLayout, "[MIRROR-CFG] In-memory IsMirroredLayout == true");
+
+        SettingsStore reloadedLeft = SettingsStore.Load(settingsFile);
+        AssertEqual(SettingsStore.DockSideLeft, reloadedLeft.LayoutDockSide, "[MIRROR-CFG] Persisted LayoutDockSide == Left after reload");
+        AssertEqual(true, reloadedLeft.IsMirroredLayout, "[MIRROR-CFG] Persisted IsMirroredLayout == true after reload");
+        AssertEqual(ShellDockSide.Left, reloadedLeft.GetShellDockSide(), "[MIRROR-CFG] Persisted GetShellDockSide() == Left after reload");
+
+        // Persist Right back and reload
+        reloadedLeft.ApplyLayoutDockSide(SettingsStore.DockSideRight, true);
+        SettingsStore reloadedRight = SettingsStore.Load(settingsFile);
+        AssertEqual(SettingsStore.DockSideRight, reloadedRight.LayoutDockSide, "[MIRROR-CFG] Persisted LayoutDockSide == Right after toggle back");
+        AssertEqual(false, reloadedRight.IsMirroredLayout, "[MIRROR-CFG] Persisted IsMirroredLayout == false after toggle back");
+
+        // 2. ShellLayoutController Left/Right bounds math (standard, negative-coord monitor, constrained screen)
+        Rect[] screens = new Rect[]
+        {
+            new Rect(0, 0, 1920, 1040),
+            new Rect(-1920, 0, 1920, 1040)
+        };
+        for (int i = 0; i < screens.Length; i++)
+        {
+            Rect scr = screens[i];
+            double minW, maxW, minH, wsMinW, wsMinH;
+            double margin = ShellLayoutController.ComputeAdaptiveMargin(scr);
+
+            // Right-docked: compact at right edge, expands LEFTWARD keeping right edge locked
+            Rect rCompact = ShellLayoutController.ComputeCompactBounds(scr, 360.0, 0.0, ShellDockSide.Right, out minW, out maxW, out minH);
+            Assert(Math.Abs(rCompact.Right - (scr.Right - margin)) <= 1.0, "[MIRROR-MATH] Screen #" + i + " Right compact docked at right margin");
+            Rect rWs = ShellLayoutController.ComputeWorkspaceBounds(scr, rCompact.Right, ShellDockSide.Right, 1380.0, rCompact.Height, rCompact.Top, rCompact.Height, out wsMinW, out wsMinH);
+            Assert(Math.Abs(rWs.Right - rCompact.Right) <= 1.0 && rWs.Left < rCompact.Left, "[MIRROR-MATH] Screen #" + i + " Right workspace expands LEFTWARD keeping right edge locked");
+
+            // Left-docked (Mirrored): compact at left edge, expands RIGHTWARD keeping left edge locked
+            Rect lCompact = ShellLayoutController.ComputeCompactBounds(scr, 360.0, 0.0, ShellDockSide.Left, out minW, out maxW, out minH);
+            Assert(Math.Abs(lCompact.Left - (scr.Left + margin)) <= 1.0, "[MIRROR-MATH] Screen #" + i + " Left compact docked at left margin");
+            AssertEqual(rCompact.Width, lCompact.Width, "[MIRROR-MATH] Screen #" + i + " Left/Right compact width identical");
+            AssertEqual(rCompact.Height, lCompact.Height, "[MIRROR-MATH] Screen #" + i + " Left/Right compact height identical");
+            Rect lWs = ShellLayoutController.ComputeWorkspaceBounds(scr, lCompact.Left, ShellDockSide.Left, 1380.0, lCompact.Height, lCompact.Top, lCompact.Height, out wsMinW, out wsMinH);
+            Assert(Math.Abs(lWs.Left - lCompact.Left) <= 1.0 && lWs.Right > lCompact.Right, "[MIRROR-MATH] Screen #" + i + " Left workspace expands RIGHTWARD keeping left edge locked");
+            Assert(lWs.Left >= scr.Left && lWs.Right <= scr.Right, "[MIRROR-MATH] Screen #" + i + " Left workspace strictly inside monitor bounds");
+        }
+    }
+
+    private static FrameworkElement FindNamedElement(DependencyObject root, string name)
+    {
+        if (root == null || string.IsNullOrEmpty(name)) return null;
+        FrameworkElement fe = root as FrameworkElement;
+        if (fe != null && string.Equals(fe.Name, name, StringComparison.Ordinal))
+            return fe;
+        int n = VisualTreeHelper.GetChildrenCount(root);
+        for (int i = 0; i < n; i++)
+        {
+            FrameworkElement found = FindNamedElement(VisualTreeHelper.GetChild(root, i), name);
+            if (found != null) return found;
+        }
+        return null;
+    }
+
+    private static ComboBox FindNamedComboBox(DependencyObject root, string name)
+    {
+        return FindNamedElement(root, name) as ComboBox;
+    }
+
+    private static double GetElementX(FrameworkElement el, UIElement relativeTo)
+    {
+        if (el == null || relativeTo == null) return double.NaN;
+        Point p = el.TranslatePoint(new Point(0.0, 0.0), relativeTo);
+        return p.X;
+    }
+
+    private static double GetTranslateX(FrameworkElement el)
+    {
+        if (el == null) return 0.0;
+        TranslateTransform tt = el.RenderTransform as TranslateTransform;
+        if (tt != null) return tt.X;
+        TransformGroup tg = el.RenderTransform as TransformGroup;
+        if (tg != null)
+        {
+            for (int i = 0; i < tg.Children.Count; i++)
+            {
+                TranslateTransform sub = tg.Children[i] as TranslateTransform;
+                if (sub != null) return sub.X;
+            }
+        }
+        return 0.0;
+    }
+
+    private static void SimulateSplitterDrag(GridSplitter splitter, double deltaX)
+    {
+        splitter.RaiseEvent(new DragStartedEventArgs(0.0, 0.0));
+        splitter.RaiseEvent(new DragDeltaEventArgs(deltaX, 0.0));
+        splitter.RaiseEvent(new DragCompletedEventArgs(deltaX, 0.0, false));
+    }
+
+    private static async Task TestLiveAiThinkingAndMirroredLayoutScenarios(Studio studio, Window w)
+    {
+        Rect wa = SystemParameters.WorkArea;
+        double expectedMargin = ShellLayoutController.ComputeAdaptiveMargin(wa);
+
+        // =========================================================================
+        // (a) Active AI Thinking State: NO redundant composer-top "思考中..." pill,
+        //     while inline "正在思考 · 4.8s" card & operation step card stay intact!
+        // =========================================================================
+        studio.ResetAiChat();
+        await Pump(w, 80);
+
+        AiChatEntry userPrompt = new AiChatEntry
+        {
+            Id = "verify_think_user",
+            Role = ChatMessageRole.User,
+            Text = "换一款书型盒"
+        };
+        AiChatEntry liveThinkingEntry = new AiChatEntry
+        {
+            Id = "verify_think_live",
+            Role = ChatMessageRole.Assistant,
+            IsStreaming = true,
+            IsThinkingLive = true,
+            ThinkingDurationMs = 4800,
+            ThinkingContent = "Analyzing HX37 rigid book-style box dimensions: L=240, W=180, H=35, board thickness 2.5mm.\nChecking fold clearance and magnetic flap tolerance before generating preview.",
+            LiveStatusText = "思考中…",
+            Text = ""
+        };
+        liveThinkingEntry.OperationSteps.Add(new AiOperationStep
+        {
+            Id = "verify_step_1",
+            ToolName = "dieline_generate",
+            DisplayLabel = "生成包装刀线预览",
+            IsSuccess = true,
+            DurationMs = 35,
+            ResultSummary = "已生成 HX37 书型盒 240×180×35mm 刀线预览"
+        });
+
+        MethodInfo upsertMethod = typeof(Studio).GetMethod(
+            "UpsertChatEntry",
+            BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public,
+            null,
+            new Type[] { typeof(AiChatEntry) },
+            null);
+        Assert(upsertMethod != null, "[AI-CLEANUP] Studio.UpsertChatEntry accessible for live thinking verification");
+        upsertMethod.Invoke(studio, new object[] { userPrompt });
+        upsertMethod.Invoke(studio, new object[] { liveThinkingEntry });
+        studio.SetAuditAiRunningGlow(true, "思考中…");
+        await Pump(w, 140);
+
+        // 1. Redundant AiRunningStatusBar must NOT exist anywhere in the visual tree
+        Assert(FindNamedElement(w, "AiRunningStatusBar") == null, "[AI-CLEANUP] Redundant AiRunningStatusBar does NOT exist in visual tree");
+
+        // 2. Composer outer stack (parent of composer row) must have ZERO "思考中" text
+        FrameworkElement composerWrap = FindNamedElement(w, "HomeAiComposerWrap");
+        Assert(composerWrap != null, "[AI-CLEANUP] Found HomeAiComposerWrap");
+        DependencyObject composerRow = VisualTreeHelper.GetParent(composerWrap);
+        DependencyObject composerOuter = composerRow != null ? VisualTreeHelper.GetParent(composerRow) : null;
+        string composerAreaText = ExtractText(composerOuter);
+        Assert(!composerAreaText.Contains("思考中") && !composerAreaText.Contains("正在思考"),
+            "[AI-CLEANUP] Zero redundant '思考中' pill text above composer (composerText='" + composerAreaText.Trim() + "')");
+
+        // 3. Inline chat feed MUST render live "正在思考 · 4.8s" thinking card & operation step card!
+        FrameworkElement chatMessagesPanel = FindNamedElement(w, "AiChatMessagesPanel");
+        Assert(chatMessagesPanel != null && chatMessagesPanel.IsVisible, "[AI-CLEANUP] AiChatMessagesPanel visible");
+        string chatFeedText = ExtractText(chatMessagesPanel);
+        Assert(chatFeedText.Contains("正在思考") && chatFeedText.Contains("4.8s"),
+            "[AI-CLEANUP] Chat-inline live '正在思考 · 4.8s' thinking card renders cleanly");
+        Assert(chatFeedText.Contains("HX37 rigid book-style box"),
+            "[AI-CLEANUP] Chat-inline live thinking body text renders cleanly");
+        Assert(chatFeedText.Contains("生成包装刀线预览"),
+            "[AI-CLEANUP] Chat-inline operation step card renders cleanly");
+
+        // 4. Composer Stop button active while thinking, then cleans up cleanly
+        Button sendBtn = FindNamedElement(w, "HomeAiSendBtn") as Button;
+        Assert(sendBtn != null && sendBtn.IsEnabled && sendBtn.ToolTip != null && sendBtn.ToolTip.ToString().Contains("停止"),
+            "[AI-CLEANUP] Composer Stop button stays active during live AI thinking");
+
+        studio.SetAuditAiRunningGlow(false, null);
+        studio.ResetAiChat();
+        await Pump(w, 80);
+
+        // =========================================================================
+        // (b/c) Default (Right) vs Mirrored (Left): Expanded & Collapsed Grid Columns,
+        //       Rail Placement, Splitter Drag Direction, Resize Edge, Drawer Bounds,
+        //       and Live SettingsWindow Sync
+        // =========================================================================
+        Grid mainGrid = w.FindName("MainShellGrid") as Grid;
+        ColumnDefinition drawerCol = w.FindName("WorkspaceDrawerCol") as ColumnDefinition;
+        ColumnDefinition splitterCol = w.FindName("AiSplitterCol") as ColumnDefinition;
+        ColumnDefinition aiCol = w.FindName("AiDockCol") as ColumnDefinition;
+        ColumnDefinition sidebarCol = w.FindName("SidebarCol") as ColumnDefinition;
+        Border drawerFrame = w.FindName("WorkspaceDrawerFrame") as Border;
+        GridSplitter aiSplitter = w.FindName("AiDockSplitter") as GridSplitter;
+        Border aiFrame = w.FindName("AiDockFrame") as Border;
+        Border sidebar = w.FindName("Sidebar") as Border;
+        Grid overlayHost = w.FindName("SidebarOverlayHost") as Grid;
+        Border overlayCard = w.FindName("SidebarOverlayCard") as Border;
+        Border resizeGrip = w.FindName("CompactResizeGrip") as Border;
+        Button navMirrorBtn = w.FindName("NavMirrorLayoutBtn") as Button;
+        Button navThemeBtn = w.FindName("NavThemeBtn") as Button;
+        Button navHelpBtn = w.FindName("NavHelpBtn") as Button;
+        Button navSettingsBtn = w.FindName("NavSettingsBtn") as Button;
+        Button minBtn = w.FindName("Min") as Button;
+        Button maxBtn = w.FindName("Max") as Button;
+        Button closeBtn = w.FindName("Close") as Button;
+        Button drawerCollapseBtn = w.FindName("DrawerCollapseBtn") as Button;
+
+        Assert(mainGrid != null && drawerCol != null && splitterCol != null && aiCol != null && sidebarCol != null,
+            "[MIRROR-UI] Core 4-column shell Grid & ColumnDefinitions present");
+        Assert(navMirrorBtn != null && resizeGrip != null,
+            "[MIRROR-UI] Quick mirror button (NavMirrorLayoutBtn) & CompactResizeGrip present");
+
+        // --- Default (Right) Compact checks ---
+        Assert(studio.IsCompactMode && studio.DockSide == ShellDockSide.Right && !studio.IsMirroredLayout,
+            "[MIRROR-UI] Starts in Default (Right) Compact mode");
+        AssertEqual(Visibility.Visible, resizeGrip.Visibility, "[MIRROR-UI] CompactResizeGrip visible in Default Compact");
+        AssertEqual(HorizontalAlignment.Left, resizeGrip.HorizontalAlignment, "[MIRROR-UI] Default Compact resize grip anchored on LEFT inner edge");
+        Assert(GetElementX(aiFrame, mainGrid) < GetElementX(sidebar, mainGrid),
+            "[MIRROR-UI] Default Compact places AI on Left and Rail on Right");
+
+        // --- Default (Right) Expanded checks + Splitter drag direction ---
+        if (studio.ShellLayout != null)
+            studio.ShellLayout.LastWorkspaceWidth = ShellLayoutController.DefaultWorkspaceWidth;
+        double rightCompactEdge = w.Left + w.ActualWidth;
+        IToolTaskSession dielineSess = studio.OpenOrFocusTool("dieline");
+        await Pump(w, 200);
+        if (w.ActualWidth < 1200.0)
+        {
+            double targetWsW = Math.Min(1380.0, wa.Width - 2.0 * expectedMargin);
+            w.Width = targetWsW;
+            w.Left = Math.Max(wa.Left + expectedMargin, rightCompactEdge - targetWsW);
+            await Pump(w, 120);
+        }
+        Assert(dielineSess != null && !studio.IsCompactMode, "[MIRROR-UI] Opened Dieline tool in Default (Right) Expanded mode");
+        Assert(Math.Abs((w.Left + w.ActualWidth) - rightCompactEdge) <= 3.0, "[MIRROR-UI] Default Right drawer expanded LEFTWARD keeping right edge locked");
+        AssertEqual(Visibility.Collapsed, resizeGrip.Visibility, "[MIRROR-UI] CompactResizeGrip hidden in Expanded Workspace");
+
+        Assert(ReferenceEquals(mainGrid.ColumnDefinitions[0], drawerCol)
+            && ReferenceEquals(mainGrid.ColumnDefinitions[1], splitterCol)
+            && ReferenceEquals(mainGrid.ColumnDefinitions[2], aiCol)
+            && ReferenceEquals(mainGrid.ColumnDefinitions[3], sidebarCol),
+            "[MIRROR-UI] Default Right ColumnDefinitions order == [Workspace, Splitter, AI, Sidebar]");
+        AssertEqual(0, Grid.GetColumn(drawerFrame), "[MIRROR-UI] Default Right WorkspaceDrawerFrame Col == 0");
+        AssertEqual(1, Grid.GetColumn(aiSplitter), "[MIRROR-UI] Default Right AiDockSplitter Col == 1");
+        AssertEqual(2, Grid.GetColumn(aiFrame), "[MIRROR-UI] Default Right AiDockFrame Col == 2");
+        AssertEqual(3, Grid.GetColumn(sidebar), "[MIRROR-UI] Default Right Sidebar Col == 3");
+        AssertEqual(0, Grid.GetColumn(overlayHost), "[MIRROR-UI] Default Right SidebarOverlayHost Col == 0");
+        AssertEqual(HorizontalAlignment.Right, overlayCard.HorizontalAlignment, "[MIRROR-UI] Default Right SidebarOverlayCard aligned Right");
+
+        double rWsX = GetElementX(drawerFrame, mainGrid);
+        double rSplitX = GetElementX(aiSplitter, mainGrid);
+        double rAiX = GetElementX(aiFrame, mainGrid);
+        double rRailX = GetElementX(sidebar, mainGrid);
+        Assert(rWsX < rSplitX && rSplitX < rAiX && rAiX < rRailX,
+            "[MIRROR-UI] Default Right rendered geometry: Workspace(" + rWsX.ToString("0") + ") < Splitter(" + rSplitX.ToString("0") + ") < AI(" + rAiX.ToString("0") + ") < Rail(" + rRailX.ToString("0") + ") W=" + w.ActualWidth.ToString("0"));
+
+        // Splitter drag in Default Right: dragging LEFT (-60) widens AI, dragging RIGHT (+30) narrows AI
+        double aiWBeforeRightDrag = aiCol.ActualWidth;
+        SimulateSplitterDrag(aiSplitter, -60.0);
+        await Pump(w, 80);
+        double aiWAfterWidenRight = aiCol.ActualWidth;
+        Assert(aiWAfterWidenRight >= aiWBeforeRightDrag + 45.0,
+            "[MIRROR-SPLIT] Default Right: dragging splitter LEFT widens AI (" + aiWBeforeRightDrag.ToString("0.#") + " -> " + aiWAfterWidenRight.ToString("0.#") + ")");
+        SimulateSplitterDrag(aiSplitter, 30.0);
+        await Pump(w, 80);
+        Assert(aiCol.ActualWidth <= aiWAfterWidenRight - 20.0,
+            "[MIRROR-SPLIT] Default Right: dragging splitter RIGHT narrows AI (" + aiWAfterWidenRight.ToString("0.#") + " -> " + aiCol.ActualWidth.ToString("0.#") + ")");
+
+        // Double-click splitter resets AiDockWidth to 0
+        aiSplitter.RaiseEvent(new MouseButtonEventArgs(Mouse.PrimaryDevice, 0, MouseButton.Left) { RoutedEvent = Control.MouseDoubleClickEvent });
+        await Pump(w, 80);
+        AssertEqual(0.0, studio.settings.AiDockWidth, "[MIRROR-SPLIT] Default Right: splitter double-click resets AiDockWidth == 0");
+
+        // 340 <-> 540 quick width toggle in Default Right
+        studio.ToggleAiPanelWide();
+        await Pump(w, 80);
+        Assert(studio.IsAiPanelWide() && aiCol.ActualWidth >= 500.0, "[MIRROR-SPLIT] Default Right: ToggleAiPanelWide widened AI to ~540 (" + aiCol.ActualWidth.ToString("0.#") + ")");
+        studio.ToggleAiPanelWide();
+        await Pump(w, 80);
+        Assert(!studio.IsAiPanelWide() && aiCol.ActualWidth <= 360.0, "[MIRROR-SPLIT] Default Right: ToggleAiPanelWide restored AI to ~340 (" + aiCol.ActualWidth.ToString("0.#") + ")");
+
+        // --- Switch to Mirrored (Left) Expanded via quick Rail button click ---
+        double wsLeftBeforeMirror = w.Left;
+        double wsWBeforeMirror = w.ActualWidth;
+        navMirrorBtn.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
+        await Pump(w, 160);
+
+        Assert(studio.IsMirroredLayout && studio.DockSide == ShellDockSide.Left,
+            "[MIRROR-UI] Clicking NavMirrorLayoutBtn switched to Mirrored (Left) layout");
+        AssertEqual(SettingsStore.DockSideLeft, studio.settings.LayoutDockSide,
+            "[MIRROR-UI] SettingsStore persisted LayoutDockSide == Left");
+        Assert(Math.Abs(w.ActualWidth - wsWBeforeMirror) <= 2.0 && Math.Abs(w.Left - wsLeftBeforeMirror) <= 2.0,
+            "[MIRROR-UI] Expanded mirror swap kept outer window position & size steady");
+
+        Assert(ReferenceEquals(mainGrid.ColumnDefinitions[0], sidebarCol)
+            && ReferenceEquals(mainGrid.ColumnDefinitions[1], aiCol)
+            && ReferenceEquals(mainGrid.ColumnDefinitions[2], splitterCol)
+            && ReferenceEquals(mainGrid.ColumnDefinitions[3], drawerCol),
+            "[MIRROR-UI] Mirrored Left ColumnDefinitions order == [Sidebar, AI, Splitter, Workspace]");
+        AssertEqual(0, Grid.GetColumn(sidebar), "[MIRROR-UI] Mirrored Left Sidebar Col == 0");
+        AssertEqual(1, Grid.GetColumn(aiFrame), "[MIRROR-UI] Mirrored Left AiDockFrame Col == 1");
+        AssertEqual(2, Grid.GetColumn(aiSplitter), "[MIRROR-UI] Mirrored Left AiDockSplitter Col == 2");
+        AssertEqual(3, Grid.GetColumn(drawerFrame), "[MIRROR-UI] Mirrored Left WorkspaceDrawerFrame Col == 3");
+        AssertEqual(1, Grid.GetColumn(overlayHost), "[MIRROR-UI] Mirrored Left SidebarOverlayHost Col == 1");
+        AssertEqual(HorizontalAlignment.Left, overlayCard.HorizontalAlignment, "[MIRROR-UI] Mirrored Left SidebarOverlayCard aligned Left");
+
+        double mRailX = GetElementX(sidebar, mainGrid);
+        double mAiX = GetElementX(aiFrame, mainGrid);
+        double mSplitX = GetElementX(aiSplitter, mainGrid);
+        double mWsX = GetElementX(drawerFrame, mainGrid);
+        Assert(mRailX < mAiX && mAiX < mSplitX && mSplitX < mWsX,
+            "[MIRROR-UI] Mirrored Left rendered geometry: Rail(" + mRailX.ToString("0") + ") < AI(" + mAiX.ToString("0") + ") < Splitter(" + mSplitX.ToString("0") + ") < Workspace(" + mWsX.ToString("0") + ")");
+
+        // Utility buttons (Mirror, Theme, Help, Settings) all sit on FAR LEFT rail (< 48 DIP) with Right tooltips
+        Assert(GetElementX(navMirrorBtn, mainGrid) < 48.0
+            && GetElementX(navThemeBtn, mainGrid) < 48.0
+            && GetElementX(navHelpBtn, mainGrid) < 48.0
+            && GetElementX(navSettingsBtn, mainGrid) < 48.0,
+            "[MIRROR-UI] Rail buttons (Mirror, Theme, Help, Settings) rendered on Far Left (< 48 DIP)");
+        AssertEqual(PlacementMode.Right, ToolTipService.GetPlacement(navSettingsBtn),
+            "[MIRROR-UI] Mirrored rail tooltips flip to PlacementMode.Right");
+
+        // Titlebar caption controls stay cleanly on Top-Right without overlapping collapse button
+        double collapseRightX = GetElementX(drawerCollapseBtn, w) + drawerCollapseBtn.ActualWidth;
+        double minX = GetElementX(minBtn, w);
+        double maxX = GetElementX(maxBtn, w);
+        double closeX = GetElementX(closeBtn, w);
+        Assert(collapseRightX <= minX + 1.0 && minX < maxX && maxX < closeX && closeX > w.ActualWidth - 50.0,
+            "[MIRROR-UI] Titlebar caption buttons (-/□/×) remain cleanly ordered on top-right without overlap");
+
+        // Splitter drag in Mirrored Left: dragging RIGHT (+60) widens AI, dragging LEFT (-30) narrows AI!
+        double aiWBeforeMirrorDrag = aiCol.ActualWidth;
+        SimulateSplitterDrag(aiSplitter, 60.0);
+        await Pump(w, 80);
+        double aiWAfterWidenMirror = aiCol.ActualWidth;
+        Assert(aiWAfterWidenMirror >= aiWBeforeMirrorDrag + 45.0,
+            "[MIRROR-SPLIT] Mirrored Left: dragging splitter RIGHT widens AI (" + aiWBeforeMirrorDrag.ToString("0.#") + " -> " + aiWAfterWidenMirror.ToString("0.#") + ")");
+        SimulateSplitterDrag(aiSplitter, -30.0);
+        await Pump(w, 80);
+        Assert(aiCol.ActualWidth <= aiWAfterWidenMirror - 20.0,
+            "[MIRROR-SPLIT] Mirrored Left: dragging splitter LEFT narrows AI (" + aiWAfterWidenMirror.ToString("0.#") + " -> " + aiCol.ActualWidth.ToString("0.#") + ")");
+
+        // Double-click splitter & 340 <-> 540 quick toggle in Mirrored Left
+        aiSplitter.RaiseEvent(new MouseButtonEventArgs(Mouse.PrimaryDevice, 0, MouseButton.Left) { RoutedEvent = Control.MouseDoubleClickEvent });
+        await Pump(w, 80);
+        AssertEqual(0.0, studio.settings.AiDockWidth, "[MIRROR-SPLIT] Mirrored Left: splitter double-click resets AiDockWidth == 0");
+
+        studio.ToggleAiPanelWide();
+        await Pump(w, 80);
+        Assert(studio.IsAiPanelWide() && aiCol.ActualWidth >= 500.0, "[MIRROR-SPLIT] Mirrored Left: ToggleAiPanelWide widened AI to ~540");
+        studio.ToggleAiPanelWide();
+        await Pump(w, 80);
+        Assert(!studio.IsAiPanelWide() && aiCol.ActualWidth <= 360.0, "[MIRROR-SPLIT] Mirrored Left: ToggleAiPanelWide restored AI to ~340");
+
+        // SettingsWindow live sync in both directions
+        studio.OpenSettings(SettingsWindow.SectionAppearance, null);
+        await Pump(w, 140);
+        SettingsWindow sw = studio.ActiveSettingsWindow;
+        Assert(sw != null, "[MIRROR-SETTINGS] SettingsWindow opened");
+        ComboBox dockCombo = FindNamedComboBox(sw, "LayoutDockSideCombo");
+        Assert(dockCombo != null && dockCombo.Items.Count == 2, "[MIRROR-SETTINGS] Found LayoutDockSideCombo with 2 options");
+        ComboBoxItem selItem = dockCombo.SelectedItem as ComboBoxItem;
+        Assert(selItem != null && string.Equals(selItem.Tag as string, SettingsStore.DockSideLeft, StringComparison.OrdinalIgnoreCase),
+            "[MIRROR-SETTINGS] LayoutDockSideCombo reflects current Mirrored Left state");
+
+        // Switch from SettingsWindow -> Right
+        dockCombo.SelectedIndex = 0;
+        await Pump(w, 160);
+        AssertEqual(ShellDockSide.Right, studio.DockSide, "[MIRROR-SETTINGS] Selecting Default Right in Settings live-updated main window");
+        // Switch from SettingsWindow -> Left
+        dockCombo.SelectedIndex = 1;
+        await Pump(w, 160);
+        AssertEqual(ShellDockSide.Left, studio.DockSide, "[MIRROR-SETTINGS] Selecting Mirrored Left in Settings live-updated main window");
+        sw.Close();
+        await Pump(w, 100);
+
+        // --- Collapse to Mirrored (Left) Compact Narrow AI mode ---
+        studio.SelectPage("home");
+        await Pump(w, 180);
+        Assert(studio.IsCompactMode && studio.IsMirroredLayout, "[MIRROR-COMPACT] Retracted into Mirrored Left Compact mode");
+        Assert(Math.Abs(w.ActualWidth - 360.0) <= 2.0, "[MIRROR-COMPACT] Mirrored Compact width == 360");
+        Assert(GetElementX(sidebar, mainGrid) < GetElementX(aiFrame, mainGrid),
+            "[MIRROR-COMPACT] Mirrored Compact places Rail on Left and AI on Right");
+        AssertEqual(Visibility.Visible, resizeGrip.Visibility, "[MIRROR-COMPACT] CompactResizeGrip visible in Mirrored Compact");
+        AssertEqual(HorizontalAlignment.Right, resizeGrip.HorizontalAlignment, "[MIRROR-COMPACT] Mirrored Compact resize grip anchored on RIGHT inner edge");
+
+        // Dock explicitly on left edge and test Left-anchored narrow widen/narrow & rightward drawer expand/collapse
+        studio.SetDockSide(ShellDockSide.Right, false);
+        await Pump(w, 100);
+        studio.SetDockSide(ShellDockSide.Left, false);
+        await Pump(w, 100);
+        Assert(Math.Abs(w.Left - (wa.Left + expectedMargin)) <= 4.0,
+            "[MIRROR-COMPACT] Mirrored Compact docked cleanly at work area LEFT margin (L=" + w.Left.ToString("0.#") + ", target=" + (wa.Left + expectedMargin).ToString("0.#") + ")");
+
+        double leftAnchor = w.Left;
+        studio.ShellLayout.SetCompactWidth(ShellLayoutController.WideCompactWidth, false);
+        await Pump(w, 100);
+        Assert(Math.Abs(w.ActualWidth - ShellLayoutController.WideCompactWidth) <= 2.0
+            && Math.Abs(w.Left - leftAnchor) <= 2.5,
+            "[MIRROR-COMPACT] Mirrored narrow widen (360 -> 580) keeps LEFT edge locked (L=" + w.Left.ToString("0.#") + " vs " + leftAnchor.ToString("0.#") + ")");
+        studio.ShellLayout.SetCompactWidth(ShellLayoutController.DefaultCompactWidth, false);
+        await Pump(w, 100);
+        Assert(Math.Abs(w.ActualWidth - 360.0) <= 2.0 && Math.Abs(w.Left - leftAnchor) <= 2.5,
+            "[MIRROR-COMPACT] Mirrored narrow restore (580 -> 360) keeps LEFT edge locked");
+
+        // Expanding tool in Mirrored Left expands RIGHTWARD keeping LEFT edge locked!
+        studio.OpenOrFocusTool("dieline");
+        await Pump(w, 180);
+        Assert(!studio.IsCompactMode && w.ActualWidth >= 930.0 && Math.Abs(w.Left - leftAnchor) <= 3.0,
+            "[MIRROR-DRAWER] Mirrored Left drawer expands RIGHTWARD keeping LEFT edge locked (L=" + w.Left.ToString("0.#") + ", W=" + w.ActualWidth.ToString("0.#") + ")");
+
+        // Retracting tool in Mirrored Left collapses LEFTWARD keeping LEFT edge locked!
+        studio.SelectPage("home");
+        await Pump(w, 180);
+        Assert(studio.IsCompactMode && Math.Abs(w.ActualWidth - 360.0) <= 2.0 && Math.Abs(w.Left - leftAnchor) <= 3.0,
+            "[MIRROR-DRAWER] Mirrored Left drawer retracts LEFTWARD keeping LEFT edge locked");
+
+        // =========================================================================
+        // (d) Live Switching Animations Enabled (ReduceMotion = false) in BOTH
+        //     Expanded Workspace AND Compact Narrow AI modes (incl. rapid toggle!)
+        // =========================================================================
+        bool prevReduce = studio.settings.ReduceMotion;
+        bool prevShowTaskbar = w.ShowInTaskbar;
+        try
+        {
+            studio.settings.ReduceMotion = false;
+            UiMotion.UserReducedMotion = false;
+
+            // 1. Expanded live animated mirror transition (Left -> Right -> rapid Left -> Right)
+            studio.OpenOrFocusTool("dieline");
+            await Pump(w, 180);
+            Assert(!studio.IsCompactMode && studio.DockSide == ShellDockSide.Left, "[MIRROR-ANIM] Ready for live Expanded animation test");
+
+            int mainChildrenBefore = mainGrid.Children.Count;
+            studio.ToggleMirroredLayout(true); // Left -> Right animated (300ms Quintic + 170ms ghost)
+            await Pump(w, 460);
+            AssertEqual(ShellDockSide.Right, studio.DockSide, "[MIRROR-ANIM] Expanded Left -> Right animated switch completed");
+            AssertEqual(mainChildrenBefore, mainGrid.Children.Count, "[MIRROR-ANIM] Zero leftover ghost overlay in MainShellGrid after animation");
+            Assert(Math.Abs(sidebar.Opacity - 1.0) < 0.01 && Math.Abs(aiFrame.Opacity - 1.0) < 0.01 && Math.Abs(drawerFrame.Opacity - 1.0) < 0.01,
+                "[MIRROR-ANIM] All panels settled at Opacity == 1.0 after animated switch");
+            Assert(Math.Abs(GetTranslateX(sidebar)) < 0.5 && Math.Abs(GetTranslateX(aiFrame)) < 0.5 && Math.Abs(GetTranslateX(drawerFrame)) < 0.5,
+                "[MIRROR-ANIM] All panel TranslateTransform.X settled cleanly at 0 after animated switch");
+
+            // Rapid double-toggle stress test (Right -> Left, then 60ms later Left -> Right)
+            studio.ToggleMirroredLayout(true);
+            await Pump(w, 60);
+            studio.ToggleMirroredLayout(true);
+            await Pump(w, 480);
+            AssertEqual(ShellDockSide.Right, studio.DockSide, "[MIRROR-ANIM] Rapid double-toggle in Expanded mode settled cleanly on Right");
+            AssertEqual(mainChildrenBefore, mainGrid.Children.Count, "[MIRROR-ANIM] Rapid double-toggle left zero leaked ghost overlays");
+            Assert(Math.Abs(sidebar.Opacity - 1.0) < 0.01 && Math.Abs(aiFrame.Opacity - 1.0) < 0.01 && Math.Abs(drawerFrame.Opacity - 1.0) < 0.01,
+                "[MIRROR-ANIM] Rapid double-toggle settled all panel Opacity == 1.0");
+
+            // 2. Narrow Compact live animated glide transition (Right -> Left -> Right)
+            studio.SelectPage("home");
+            await Pump(w, 340);
+            Assert(studio.IsCompactMode, "[MIRROR-ANIM] Returned to Compact for narrow glide animation test");
+
+            studio.ToggleMirroredLayout(true); // Right -> Left
+            await Pump(w, 520);
+            AssertEqual(ShellDockSide.Left, studio.DockSide, "[MIRROR-ANIM] Narrow Compact Right -> Left animated switch completed");
+            Assert(!studio.ShellLayout.IsTransitioning, "[MIRROR-ANIM] Compact Right -> Left transition released cloak & state cleanly");
+            Assert(Math.Abs(w.Left - (wa.Left + expectedMargin)) <= 4.0, "[MIRROR-ANIM] Compact landed cleanly at Left dock margin");
+
+            studio.ToggleMirroredLayout(true); // Left -> Right
+            await Pump(w, 520);
+            AssertEqual(ShellDockSide.Right, studio.DockSide, "[MIRROR-ANIM] Narrow Compact Left -> Right animated switch completed");
+            Assert(!studio.ShellLayout.IsTransitioning, "[MIRROR-ANIM] Compact Left -> Right transition released cloak & state cleanly");
+            Assert(Math.Abs((w.Left + w.ActualWidth) - (wa.Right - expectedMargin)) <= 4.0, "[MIRROR-ANIM] Compact landed cleanly at Right dock margin");
+        }
+        finally
+        {
+            studio.settings.ReduceMotion = prevReduce;
+            UiMotion.UserReducedMotion = prevReduce;
+            w.ShowInTaskbar = prevShowTaskbar;
+        }
+
+        // Clean up Dieline tab & restore Right default for final checks
+        if (dielineSess != null)
+        {
+            studio.CloseTask(dielineSess.TaskId);
+            await Pump(w, 120);
+        }
+        studio.SetDockSide(ShellDockSide.Right, false);
+        await Pump(w, 80);
+    }
+
     // =========================================================================
     // PART 2: Live WPF Studio Window Acceptance Tests (A01-A08, B01-B06, C01/C04)
     // =========================================================================
@@ -1267,6 +1777,9 @@ class Verify10
         }
         await Pump(w, 160);
         Assert(studio.IsCompactMode && Math.Abs(w.ActualWidth - compactW) <= 2.0, "[A04] Closing last tool tab automatically collapsed window back to Compact AI mode");
+
+        // New Verification Suite: AI Thinking Cleanup + Mirrored Layout + Live Animations
+        await TestLiveAiThinkingAndMirroredLayoutScenarios(studio, w);
     }
 
     [STAThread]
@@ -1288,6 +1801,7 @@ class Verify10
             TestC02_SerialEdgeMatrixAndConcurrency();
             TestC03_ProofIntegrityAndReadOnlySource();
             TestA05_MultiMonitorAndConstrainedScreenMath();
+            TestMirrorLayoutPersistenceAndMath();
 
             // Part 2: Live WPF Studio Window with clean isolated config
             string cleanLiveCfg = Path.Combine(_tempRoot, "live_clean_cfg");

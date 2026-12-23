@@ -204,7 +204,218 @@ namespace Toolbox.AI
         {
             string trimmed = (text ?? "").Trim();
             List<AiAttachment> attachments = BuildAttachments(attachmentPaths);
-            return _offlineRouter.Route(trimmed, attachments);
+            Dictionary<string, object> dielineCtx = TryCaptureActiveDielineData();
+            AiRoutePlan plan = _offlineRouter.Route(trimmed, attachments, dielineCtx);
+
+            // When Online AI is enabled, never let offline Help/Navigate/Prefill hijack advisory,
+            // comparative, or nuanced packaging engineering queries that need LLM reasoning.
+            if (plan != null && ShouldUseOnline())
+            {
+                if (plan.NeedsOnlineReasoning || plan.IsAdvisoryQuery)
+                {
+                    plan.Matched = false;
+                    plan.ActionKind = AiRouteActionKind.Chat;
+                    plan.HelpTopicId = "";
+                    plan.OpenTaskTabDirectly = false;
+                    plan.Steps.Clear();
+                }
+                else if (plan.ActionKind == AiRouteActionKind.Help
+                    && string.Equals(plan.HelpTopicId, "dieline", StringComparison.OrdinalIgnoreCase)
+                    && !IsExplicitHelpUiCommand(trimmed))
+                {
+                    plan.Matched = false;
+                    plan.ActionKind = AiRouteActionKind.Chat;
+                    plan.HelpTopicId = "";
+                    plan.OpenTaskTabDirectly = false;
+                    plan.Steps.Clear();
+                }
+            }
+
+            return plan;
+        }
+
+        private static bool IsExplicitHelpUiCommand(string text)
+        {
+            if (string.IsNullOrWhiteSpace(text))
+                return false;
+            string lower = text.Trim().ToLowerInvariant();
+            if (lower == "帮助" || lower == "help" || lower == "快捷键")
+                return true;
+            return lower.Contains("帮助中心")
+                || lower.Contains("打开帮助")
+                || lower.Contains("查看帮助")
+                || lower.Contains("使用说明")
+                || lower.Contains("教程")
+                || lower.Contains("快捷键")
+                || lower.Contains("f1");
+        }
+
+        private Dictionary<string, object> TryCaptureActiveDielineData()
+        {
+            string activeId = ResolveActiveDielineTaskId();
+            if (string.IsNullOrWhiteSpace(activeId) || ResolveTaskSession == null)
+                return null;
+            try
+            {
+                IToolTaskSession sess = ResolveTaskSession(activeId);
+                if (sess == null)
+                    return null;
+                TaskStateSnapshot snap = sess.GetSnapshot();
+                if (snap == null || snap.CustomData == null || snap.CustomData.Count == 0)
+                    return null;
+                return snap.CustomData;
+            }
+            catch
+            {
+                return null;
+            }
+        }
+
+        private static string BuildActiveDielineEngineeringContext(Dictionary<string, object> data, bool supplementOnly)
+        {
+            if (data == null || data.Count == 0)
+                return "";
+
+            StringBuilder sb = new StringBuilder();
+            string code = GetArgString(data, "boxCode");
+            string name = GetArgString(data, "boxName");
+            if (!supplementOnly)
+            {
+                sb.Append("【当前包装刀线状态】");
+                if (!string.IsNullOrEmpty(code) || !string.IsNullOrEmpty(name))
+                    sb.Append(code ?? "").Append(" ").Append(name ?? "");
+                string l = GetArgString(data, "length");
+                string w = GetArgString(data, "width");
+                string h = GetArgString(data, "height");
+                if (!string.IsNullOrEmpty(l) && !string.IsNullOrEmpty(w))
+                {
+                    sb.Append(" · 名义尺寸 ").Append(l).Append("×").Append(w);
+                    if (!string.IsNullOrEmpty(h)) sb.Append("×").Append(h);
+                    sb.Append(" mm");
+                }
+                string thick = GetArgString(data, "thickness", "board");
+                string mat = GetArgString(data, "material");
+                if (!string.IsNullOrEmpty(thick))
+                {
+                    sb.Append(" · 纸厚 ").Append(thick).Append("mm");
+                    if (!string.IsNullOrEmpty(mat)) sb.Append("(").Append(mat).Append(")");
+                }
+            }
+            else
+            {
+                sb.Append("【当前包装刀线工程详情】");
+            }
+
+            int basisVal;
+            object basisObj;
+            if (data.TryGetValue("basis", out basisObj) && basisObj != null && OutputPathGuard.TryConvertInt(basisObj, out basisVal))
+            {
+                string basisName = basisVal == 1 ? "内尺寸" : (basisVal == 2 ? "外尺寸" : "压线中心");
+                sb.Append(" 尺寸基准=").Append(basisName);
+            }
+
+            string inL = GetArgString(data, "effectiveInnerL");
+            string inW = GetArgString(data, "effectiveInnerW");
+            string inH = GetArgString(data, "effectiveInnerH");
+            if (!string.IsNullOrEmpty(inL) && !string.IsNullOrEmpty(inW))
+            {
+                sb.Append(" · 有效内尺寸 ").Append(inL).Append("×").Append(inW);
+                if (!string.IsNullOrEmpty(inH)) sb.Append("×").Append(inH);
+                sb.Append("mm");
+            }
+
+            string outL = GetArgString(data, "effectiveOuterL");
+            string outW = GetArgString(data, "effectiveOuterW");
+            string outH = GetArgString(data, "effectiveOuterH");
+            if (!string.IsNullOrEmpty(outL) && !string.IsNullOrEmpty(outW))
+            {
+                sb.Append(" · 有效外尺寸 ").Append(outL).Append("×").Append(outW);
+                if (!string.IsNullOrEmpty(outH)) sb.Append("×").Append(outH);
+                sb.Append("mm");
+            }
+
+            string sw = GetArgString(data, "sheetW");
+            string sh = GetArgString(data, "sheetH");
+            if (!string.IsNullOrEmpty(sw) && !string.IsNullOrEmpty(sh))
+            {
+                sb.Append(" · 展开 ").Append(sw).Append("×").Append(sh).Append("mm");
+            }
+
+            List<string> applicable = ExtractStringListFromObj(data, "applicableParams", 24);
+            if (applicable.Count > 0)
+            {
+                sb.AppendLine();
+                sb.Append("适用参数：").Append(string.Join(", ", applicable.ToArray()));
+            }
+
+            List<string> structuredWarnLines = ExtractStructuredWarningSummaries(data, 6);
+            if (structuredWarnLines.Count > 0)
+            {
+                sb.AppendLine();
+                sb.Append("工艺诊断：").Append(string.Join("；", structuredWarnLines.ToArray()));
+            }
+            else
+            {
+                List<string> flatWarns = ExtractStringListFromObj(data, "warnings", 6);
+                if (flatWarns.Count > 0)
+                {
+                    sb.AppendLine();
+                    sb.Append("工艺提醒：").Append(string.Join("；", flatWarns.ToArray()));
+                }
+            }
+
+            string res = sb.ToString().Trim();
+            if (supplementOnly && res == "【当前包装刀线工程详情】")
+                return "";
+            return res;
+        }
+
+        private static List<string> ExtractStringListFromObj(Dictionary<string, object> data, string key, int maxItems)
+        {
+            List<string> list = new List<string>();
+            object val;
+            if (data == null || !data.TryGetValue(key, out val) || val == null || val is string)
+                return list;
+            System.Collections.IEnumerable en = val as System.Collections.IEnumerable;
+            if (en == null) return list;
+            foreach (object item in en)
+            {
+                if (item == null) continue;
+                string s = item.ToString().Trim();
+                if (s.Length > 0)
+                {
+                    list.Add(s);
+                    if (list.Count >= maxItems) break;
+                }
+            }
+            return list;
+        }
+
+        private static List<string> ExtractStructuredWarningSummaries(Dictionary<string, object> data, int maxItems)
+        {
+            List<string> list = new List<string>();
+            object val;
+            if (data == null || !data.TryGetValue("structuredWarnings", out val) || val == null)
+                return list;
+            System.Collections.IEnumerable en = val as System.Collections.IEnumerable;
+            if (en == null) return list;
+            foreach (object item in en)
+            {
+                Dictionary<string, object> row = item as Dictionary<string, object>;
+                if (row == null) continue;
+                string msg = GetArgString(row, "message");
+                if (string.IsNullOrWhiteSpace(msg)) continue;
+                string pName = GetArgString(row, "paramName");
+                string sugDisp = GetArgString(row, "suggestedDisplay");
+                bool autoFix = false;
+                TryGetArgBool(row, out autoFix, "autoFixable");
+                string line = msg;
+                if (!string.IsNullOrEmpty(pName) && !string.IsNullOrEmpty(sugDisp))
+                    line += " [建议 " + pName + "=" + sugDisp + (autoFix ? ", 可自动修复" : "") + "]";
+                list.Add(line);
+                if (list.Count >= maxItems) break;
+            }
+            return list;
         }
 
         private string ResolveActiveDielineTaskId()
@@ -539,8 +750,17 @@ namespace Toolbox.AI
                     }
 
                     string fallbackReason = loopResult.ErrorMessage ?? "在线服务不可用";
-                    AiRoutePlan offlineCheck = _offlineRouter.Route(trimmed, attachments);
-                    if (offlineCheck.Matched)
+                    Dictionary<string, object> fallbackDielineCtx = TryCaptureActiveDielineData();
+                    AiRoutePlan offlineCheck = _offlineRouter.Route(trimmed, attachments, fallbackDielineCtx);
+                    bool canSafeFallback = offlineCheck != null
+                        && offlineCheck.Matched
+                        && (
+                            (!offlineCheck.NeedsOnlineReasoning && offlineCheck.Confidence >= 0.75)
+                            || (offlineCheck.IsAdvisoryQuery
+                                && (offlineCheck.Steps == null || offlineCheck.Steps.Count == 0)
+                                && !string.IsNullOrWhiteSpace(offlineCheck.ReplyText))
+                        );
+                    if (canSafeFallback)
                     {
                         lock (_sync)
                         {
@@ -573,7 +793,7 @@ namespace Toolbox.AI
                             UpdateEntry(liveEntry);
                         }
 
-                        await RunOfflinePlanAsync(offlineCheck, ct).ConfigureAwait(false);
+                        await RunOfflinePlanAsync(trimmed, offlineCheck, ct).ConfigureAwait(false);
                         return AiEngineSource.Offline;
                     }
 
@@ -587,8 +807,9 @@ namespace Toolbox.AI
                 }
                 else
                 {
-                    AiRoutePlan plan = _offlineRouter.Route(trimmed, attachments);
-                    await RunOfflinePlanAsync(plan, ct).ConfigureAwait(false);
+                    Dictionary<string, object> offlineDielineCtx = TryCaptureActiveDielineData();
+                    AiRoutePlan plan = _offlineRouter.Route(trimmed, attachments, offlineDielineCtx);
+                    await RunOfflinePlanAsync(trimmed, plan, ct).ConfigureAwait(false);
                     return AiEngineSource.Offline;
                 }
             }
@@ -648,59 +869,80 @@ namespace Toolbox.AI
                 catch { liveWorkspaceContext = ""; }
             }
 
+            // Always supplement textual packaging engineering state (inner/outer dims, applicableParams,
+            // structured warnings) from active dieline session even when screenshot vision is disabled or headless.
+            Dictionary<string, object> activeDielineData = TryCaptureActiveDielineData();
+            if (activeDielineData != null)
+            {
+                bool alreadyHasDielineSummary = !string.IsNullOrWhiteSpace(liveWorkspaceContext)
+                    && liveWorkspaceContext.IndexOf("包装刀线", StringComparison.OrdinalIgnoreCase) >= 0;
+                string engBlock = BuildActiveDielineEngineeringContext(activeDielineData, alreadyHasDielineSummary);
+                if (!string.IsNullOrWhiteSpace(engBlock))
+                {
+                    liveWorkspaceContext = string.IsNullOrWhiteSpace(liveWorkspaceContext)
+                        ? engBlock
+                        : (liveWorkspaceContext.TrimEnd() + Environment.NewLine + engBlock);
+                }
+            }
+
             string systemPrompt = OpenAiClient.BuildSystemPrompt(plugins, attachments, _aliasMap, liveWorkspaceContext);
 
             // Read user-attached image files (PNG/JPG/WEBP/BMP) for multimodal vision if present
             List<KeyValuePair<string, string>> attachedImages = LoadAttachedVisionImages(attachments);
 
-            List<Dictionary<string, object>> historySnapshot;
+            // Build a turn-local transactional copy of conversation history so background mutations
+            // never race with UI/export and failed turns never pollute _conversationHistory!
+            List<Dictionary<string, object>> workingHistory;
             lock (_sync)
             {
-                Dictionary<string, object> sysMsg = new Dictionary<string, object>();
-                sysMsg["role"] = "system";
-                sysMsg["content"] = systemPrompt;
-
-                if (_conversationHistory.Count == 0)
-                {
-                    _conversationHistory.Add(sysMsg);
-                }
-                else
-                {
-                    Dictionary<string, object> first = _conversationHistory[0];
-                    object roleObj;
-                    if (first.TryGetValue("role", out roleObj) && string.Equals(roleObj as string, "system", StringComparison.OrdinalIgnoreCase))
-                        _conversationHistory[0] = sysMsg;
-                    else
-                        _conversationHistory.Insert(0, sysMsg);
-                }
-
-                StringBuilder userContent = new StringBuilder();
-                if (!string.IsNullOrEmpty(userText))
-                    userContent.Append(_aliasMap.RedactText(userText));
-                if (attachments != null && attachments.Count > 0)
-                {
-                    if (userContent.Length > 0)
-                        userContent.AppendLine();
-                    userContent.Append("附带文件别名：");
-                    for (int i = 0; i < attachments.Count; i++)
-                    {
-                        if (i > 0)
-                            userContent.Append(", ");
-                        string alias = _aliasMap.RegisterAttachment(attachments[i]);
-                        string meta = _aliasMap.GetMetadata(alias);
-                        userContent.Append(string.IsNullOrEmpty(meta) ? alias : (alias + " (" + meta + ")"));
-                    }
-                }
-
-                string userTextPayload = userContent.ToString();
-                Dictionary<string, object> userMsg = attachedImages.Count > 0
-                    ? OpenAiClient.BuildMultimodalUserMessage(userTextPayload, attachedImages)
-                    : new Dictionary<string, object> { { "role", "user" }, { "content", userTextPayload } };
-                _conversationHistory.Add(userMsg);
-
-                TrimConversationHistoryLocked(MaxHistoryTurnsToSend);
-                historySnapshot = _conversationHistory;
+                workingHistory = new List<Dictionary<string, object>>(_conversationHistory.Count + 2);
+                for (int i = 0; i < _conversationHistory.Count; i++)
+                    workingHistory.Add(_conversationHistory[i]);
             }
+
+            Dictionary<string, object> sysMsg = new Dictionary<string, object>();
+            sysMsg["role"] = "system";
+            sysMsg["content"] = systemPrompt;
+
+            if (workingHistory.Count == 0)
+            {
+                workingHistory.Add(sysMsg);
+            }
+            else
+            {
+                Dictionary<string, object> first = workingHistory[0];
+                object roleObj;
+                if (first.TryGetValue("role", out roleObj) && string.Equals(roleObj as string, "system", StringComparison.OrdinalIgnoreCase))
+                    workingHistory[0] = sysMsg;
+                else
+                    workingHistory.Insert(0, sysMsg);
+            }
+
+            StringBuilder userContent = new StringBuilder();
+            if (!string.IsNullOrEmpty(userText))
+                userContent.Append(_aliasMap.RedactText(userText));
+            if (attachments != null && attachments.Count > 0)
+            {
+                if (userContent.Length > 0)
+                    userContent.AppendLine();
+                userContent.Append("附带文件别名：");
+                for (int i = 0; i < attachments.Count; i++)
+                {
+                    if (i > 0)
+                        userContent.Append(", ");
+                    string alias = _aliasMap.RegisterAttachment(attachments[i]);
+                    string meta = _aliasMap.GetMetadata(alias);
+                    userContent.Append(string.IsNullOrEmpty(meta) ? alias : (alias + " (" + meta + ")"));
+                }
+            }
+
+            string userTextPayload = userContent.ToString();
+            Dictionary<string, object> userMsg = attachedImages.Count > 0
+                ? OpenAiClient.BuildMultimodalUserMessage(userTextPayload, attachedImages)
+                : new Dictionary<string, object> { { "role", "user" }, { "content", userTextPayload } };
+            workingHistory.Add(userMsg);
+            TrimHistoryList(workingHistory, MaxHistoryTurnsToSend);
+            List<Dictionary<string, object>> historySnapshot = workingHistory;
 
             IList<IAiTool> tools = GetAllAvailableTools();
             string apiKey = "";
@@ -807,7 +1049,20 @@ namespace Toolbox.AI
             }
 
             if (res != null)
+            {
                 res.PrivacyDisclosure = disclosure;
+                if (res.Success || res.PausedForConfirmation || res.WriteToolStarted)
+                {
+                    CompactStoredMultimodalImages(historySnapshot);
+                    TrimHistoryList(historySnapshot, MaxHistoryTurnsToSend);
+                    lock (_sync)
+                    {
+                        _conversationHistory.Clear();
+                        for (int i = 0; i < historySnapshot.Count; i++)
+                            _conversationHistory.Add(historySnapshot[i]);
+                    }
+                }
+            }
             return res;
         }
 
@@ -896,7 +1151,7 @@ namespace Toolbox.AI
             AddRetryableErrorEntry(message, AiEngineSource.Online, retryPrompt, retryAttachments, showSettings);
         }
 
-        private async Task RunOfflinePlanAsync(AiRoutePlan plan, CancellationToken ct)
+        private async Task RunOfflinePlanAsync(string userText, AiRoutePlan plan, CancellationToken ct)
         {
             if (plan == null)
                 return;
@@ -928,8 +1183,12 @@ namespace Toolbox.AI
             }
 
             if (!plan.Matched || plan.Steps == null || plan.Steps.Count == 0)
+            {
+                MirrorOfflineTurnToHistory(userText, plan.ReplyText, null);
                 return;
+            }
 
+            List<string> stepSummaries = new List<string>();
             for (int i = 0; i < plan.Steps.Count; i++)
             {
                 ct.ThrowIfCancellationRequested();
@@ -945,10 +1204,79 @@ namespace Toolbox.AI
                     null,
                     ct).ConfigureAwait(false);
 
+                if (outcome != null && outcome.Result != null)
+                {
+                    stepSummaries.Add(BuildOfflineStepHistorySummary(step.ToolName, outcome.Result));
+                }
+
                 if (outcome.WaitingForConfirmation)
                     break;
                 if (outcome.Result != null && !outcome.Result.Success)
                     break;
+            }
+
+            MirrorOfflineTurnToHistory(userText, plan.ReplyText, stepSummaries);
+        }
+
+        private static string BuildOfflineStepHistorySummary(string toolName, AiToolResult res)
+        {
+            if (res == null)
+                return "";
+            StringBuilder sb = new StringBuilder();
+            sb.Append(toolName).Append(": ").Append(res.Message ?? "");
+            if (res.Data != null && toolName.StartsWith("dieline_", StringComparison.OrdinalIgnoreCase))
+            {
+                string inL = GetArgString(res.Data, "effectiveInnerL");
+                string inW = GetArgString(res.Data, "effectiveInnerW");
+                string inH = GetArgString(res.Data, "effectiveInnerH");
+                if (!string.IsNullOrEmpty(inL) && !string.IsNullOrEmpty(inW))
+                {
+                    sb.Append(" [内尺寸 ").Append(inL).Append("×").Append(inW);
+                    if (!string.IsNullOrEmpty(inH)) sb.Append("×").Append(inH);
+                    sb.Append("mm]");
+                }
+                List<string> warns = ExtractStringListFromObj(res.Data, "warnings", 3);
+                if (warns.Count > 0)
+                {
+                    sb.Append(" [警告: ").Append(string.Join("；", warns.ToArray())).Append("]");
+                }
+            }
+            return sb.ToString();
+        }
+
+        private void MirrorOfflineTurnToHistory(string userText, string replyText, List<string> stepSummaries)
+        {
+            if (string.IsNullOrWhiteSpace(userText))
+                return;
+            StringBuilder assistantSb = new StringBuilder();
+            if (!string.IsNullOrWhiteSpace(replyText))
+                assistantSb.Append(replyText.Trim());
+            if (stepSummaries != null && stepSummaries.Count > 0)
+            {
+                for (int i = 0; i < stepSummaries.Count; i++)
+                {
+                    if (string.IsNullOrWhiteSpace(stepSummaries[i])) continue;
+                    if (assistantSb.Length > 0) assistantSb.AppendLine();
+                    assistantSb.Append(stepSummaries[i].Trim());
+                }
+            }
+            string assistantBody = assistantSb.ToString().Trim();
+            if (string.IsNullOrWhiteSpace(assistantBody))
+                return;
+
+            lock (_sync)
+            {
+                Dictionary<string, object> uMsg = new Dictionary<string, object>();
+                uMsg["role"] = "user";
+                uMsg["content"] = _aliasMap.RedactText(userText.Trim());
+                _conversationHistory.Add(uMsg);
+
+                Dictionary<string, object> aMsg = new Dictionary<string, object>();
+                aMsg["role"] = "assistant";
+                aMsg["content"] = _aliasMap.RedactText(assistantBody);
+                _conversationHistory.Add(aMsg);
+
+                TrimConversationHistoryLocked(MaxHistoryTurnsToSend);
             }
         }
 
@@ -990,8 +1318,8 @@ namespace Toolbox.AI
 
             Dictionary<string, object> safeArgs = OutputPathGuard.CloneDictionary(args);
 
-            // Auto-bind continuous dieline_update calls to the active dieline TaskId when none was passed explicitly.
-            if (string.Equals(tool.Name, "dieline_update", StringComparison.OrdinalIgnoreCase))
+            // Auto-bind active-dieline-targeted calls to the active dieline TaskId when none was passed explicitly.
+            if (IsActiveDielineTargetedTool(tool.Name))
             {
                 string explicitDielineId = GetArgString(safeArgs, "_targetTaskId", "targetTaskId");
                 if (string.IsNullOrWhiteSpace(explicitDielineId))
@@ -1674,6 +2002,9 @@ namespace Toolbox.AI
             if (k == "workspace_open_path") return "打开目标路径";
             if (k == "dieline_generate" || k == "dieline_preview") return "生成包装刀线预览";
             if (k == "dieline_update") return "更新包装刀线参数";
+            if (k == "dieline_inspect") return "检查当前包装刀线与工艺";
+            if (k == "dieline_recommend") return "智能推荐包装盒型";
+            if (k == "dieline_autofix") return "自动修复刀线工艺警告";
             if (k == "dieline_search_boxes") return "检索盒型库";
             if (k == "dieline_export") return "导出包装刀线文件";
             if (k == "serial_configure") return "配置流水码参数";
@@ -1714,18 +2045,42 @@ namespace Toolbox.AI
             return string.Join(" · ", parts.ToArray());
         }
 
+        private static bool IsActiveDielineTargetedTool(string toolName)
+        {
+            if (string.IsNullOrWhiteSpace(toolName))
+                return false;
+            string k = toolName.Trim().ToLowerInvariant();
+            return k == "dieline_update"
+                || k == "dieline_export"
+                || k == "dieline_inspect"
+                || k == "dieline_autofix";
+        }
+
         private void TrimConversationHistoryLocked(int maxUserTurns)
         {
-            if (_conversationHistory.Count <= 3 || maxUserTurns <= 0)
+            TrimHistoryList(_conversationHistory, maxUserTurns);
+        }
+
+        private static void TrimHistoryList(List<Dictionary<string, object>> history, int maxUserTurns)
+        {
+            if (history == null || history.Count <= 3 || maxUserTurns <= 0)
                 return;
 
-            // Count user turns from index 1 onward; never split an assistant(tool_calls)+tool pair!
+            // Keep index 0 if it is the system message; count user turns from startIdx onward without splitting tool pairs.
+            int startIdx = 0;
+            object firstRole;
+            if (history[0] != null && history[0].TryGetValue("role", out firstRole)
+                && string.Equals(firstRole as string, "system", StringComparison.OrdinalIgnoreCase))
+            {
+                startIdx = 1;
+            }
+
             int userStarts = 0;
-            int keepFrom = 1;
-            for (int i = _conversationHistory.Count - 1; i >= 1; i--)
+            int keepFrom = startIdx;
+            for (int i = history.Count - 1; i >= startIdx; i--)
             {
                 object roleObj;
-                if (_conversationHistory[i].TryGetValue("role", out roleObj)
+                if (history[i] != null && history[i].TryGetValue("role", out roleObj)
                     && string.Equals(roleObj as string, "user", StringComparison.OrdinalIgnoreCase))
                 {
                     userStarts++;
@@ -1737,9 +2092,55 @@ namespace Toolbox.AI
                 }
             }
 
-            if (keepFrom > 1)
+            if (keepFrom > startIdx)
             {
-                _conversationHistory.RemoveRange(1, keepFrom - 1);
+                history.RemoveRange(startIdx, keepFrom - startIdx);
+            }
+        }
+
+        private static void CompactStoredMultimodalImages(List<Dictionary<string, object>> history)
+        {
+            if (history == null || history.Count == 0)
+                return;
+            for (int i = 0; i < history.Count; i++)
+            {
+                Dictionary<string, object> msg = history[i];
+                if (msg == null) continue;
+                object contentObj;
+                if (!msg.TryGetValue("content", out contentObj) || contentObj == null || contentObj is string)
+                    continue;
+                System.Collections.IList parts = contentObj as System.Collections.IList;
+                if (parts == null)
+                    continue;
+
+                StringBuilder sb = new StringBuilder();
+                int imageCount = 0;
+                for (int p = 0; p < parts.Count; p++)
+                {
+                    Dictionary<string, object> part = parts[p] as Dictionary<string, object>;
+                    if (part == null) continue;
+                    object typeObj;
+                    string pType = part.TryGetValue("type", out typeObj) && typeObj != null ? typeObj.ToString() : "";
+                    if (string.Equals(pType, "text", StringComparison.OrdinalIgnoreCase))
+                    {
+                        object tObj;
+                        if (part.TryGetValue("text", out tObj) && tObj != null)
+                        {
+                            if (sb.Length > 0) sb.AppendLine();
+                            sb.Append(tObj.ToString());
+                        }
+                    }
+                    else if (string.Equals(pType, "image_url", StringComparison.OrdinalIgnoreCase))
+                    {
+                        imageCount++;
+                    }
+                }
+                if (imageCount > 0)
+                {
+                    if (sb.Length > 0) sb.AppendLine();
+                    sb.Append("[历史轮次已附带 ").Append(imageCount).Append(" 张图片]");
+                    msg["content"] = sb.ToString();
+                }
             }
         }
 

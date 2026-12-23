@@ -53,30 +53,45 @@ namespace Toolbox.Dieline
         public string Name { get; private set; }
         public double ThicknessMm { get; private set; }
         public string DisplayLabel { get; private set; }
+        public string Category { get; private set; }
         public string[] Aliases { get; private set; }
 
         public PaperPreset(string name, double thicknessMm, string displayLabel, params string[] aliases)
+            : this(name, thicknessMm, displayLabel, InferCategory(thicknessMm, name), aliases)
+        {
+        }
+
+        public PaperPreset(string name, double thicknessMm, string displayLabel, string category, params string[] aliases)
         {
             Name = name ?? "";
             ThicknessMm = thicknessMm;
             DisplayLabel = displayLabel ?? name ?? "";
+            Category = string.IsNullOrEmpty(category) ? InferCategory(thicknessMm, name) : category;
             Aliases = aliases ?? new string[0];
+        }
+
+        private static string InferCategory(double thicknessMm, string name)
+        {
+            if (thicknessMm <= 0.001) return "Custom";
+            if (!string.IsNullOrEmpty(name) && name.IndexOf("灰板", StringComparison.OrdinalIgnoreCase) >= 0) return "RigidBoard";
+            if (thicknessMm <= 0.65 || (!string.IsNullOrEmpty(name) && name.IndexOf("对裱", StringComparison.OrdinalIgnoreCase) >= 0)) return "Card";
+            return "Corrugated";
         }
 
         public static readonly PaperPreset[] All = new PaperPreset[]
         {
-            new PaperPreset("自定义", 0.0, "自定义纸厚", "自定义", "custom"),
-            new PaperPreset("白卡", 0.35, "白卡 · 0.35 mm", "白卡", "白卡纸", "白卡纸通用", "铜版纸", "薄卡", "300g", "350g", "单铜"),
-            new PaperPreset("厚卡", 0.5, "厚卡 · 0.5 mm", "厚卡", "厚白卡", "400g", "450g", "金银卡", "牛卡", "牛皮纸"),
-            new PaperPreset("微瓦", 1.0, "微瓦 · 1.0 mm", "微瓦", "F瓦", "F 瓦", "G瓦", "细瓦"),
-            new PaperPreset("350对裱", 1.2, "350对裱 · 1.2 mm", "350对裱", "对裱", "双铜对裱", "卡纸对裱"),
-            new PaperPreset("三层E瓦", 1.5, "三层E瓦 · 1.5 mm", "E瓦", "E 瓦", "e瓦", "E坑", "E楞", "三层E瓦", "瓦楞", "瓦楞纸"),
-            new PaperPreset("三层B瓦", 2.0, "三层B瓦 / 灰板 · 2.0 mm", "三层B瓦", "灰板", "灰板纸", "双灰板", "密度板", "硬纸板", "礼盒灰板"),
-            new PaperPreset("五层瓦2.5", 2.5, "五层瓦 · 2.5 mm", "五层瓦2.5", "五层*瓦2.5", "五层瓦", "BE瓦2.5", "2.5瓦"),
-            new PaperPreset("B瓦/五层3.0", 3.0, "B瓦 / 五层瓦 · 3.0 mm", "B瓦", "B 瓦", "b瓦", "B坑", "B楞", "三层瓦楞", "五层瓦3.0", "五层*瓦3.0"),
-            new PaperPreset("五层瓦3.5", 3.5, "五层瓦 · 3.5 mm", "五层瓦3.5", "五层*瓦3.5", "3.5瓦"),
-            new PaperPreset("C瓦/五层4.0", 4.0, "C瓦 / 五层瓦 · 4.0 mm", "C瓦", "C 瓦", "c瓦", "C坑", "C楞", "五层瓦4.0", "五层*瓦4.0"),
-            new PaperPreset("厚瓦", 5.0, "厚瓦 · 5.0 mm", "厚瓦", "AB瓦", "BC瓦", "BE瓦", "五层瓦楞", "重型瓦楞")
+            new PaperPreset("自定义", 0.0, "自定义纸厚", "Custom", "自定义", "custom"),
+            new PaperPreset("白卡", 0.35, "白卡 · 0.35 mm", "Card", "白卡", "白卡纸", "白卡纸通用", "铜版纸", "薄卡", "250g", "300g", "350g", "单铜", "单铜纸", "白板纸", "灰底白", "灰底白板"),
+            new PaperPreset("厚卡", 0.5, "厚卡 · 0.5 mm", "Card", "厚卡", "厚白卡", "加厚白卡", "400g", "450g", "500g", "金银卡", "牛卡", "牛卡纸", "牛皮纸", "黑卡", "特种纸"),
+            new PaperPreset("微瓦", 1.0, "微瓦 · 1.0 mm", "Corrugated", "微瓦", "F瓦", "F 瓦", "F坑", "F楞", "G瓦", "G坑", "细瓦", "超薄瓦楞"),
+            new PaperPreset("350对裱", 1.2, "350对裱 · 1.2 mm", "Card", "350对裱", "对裱", "对裱卡", "双铜对裱", "卡纸对裱", "双层对裱"),
+            new PaperPreset("三层E瓦", 1.5, "三层E瓦 · 1.5 mm", "Corrugated", "E瓦", "E 瓦", "e瓦", "E坑", "E楞", "三层E瓦", "3层E瓦", "三层瓦", "3层瓦", "单瓦", "细瓦楞", "瓦楞", "瓦楞纸"),
+            new PaperPreset("三层B瓦", 2.0, "三层B瓦 / 灰板 · 2.0 mm", "RigidBoard", "三层B瓦", "灰板", "灰板纸", "双灰板", "双灰", "1200g灰板", "1000g灰板", "工业灰板", "精装灰板", "密度板", "硬纸板", "礼盒灰板"),
+            new PaperPreset("五层瓦2.5", 2.5, "五层瓦 · 2.5 mm", "Corrugated", "五层瓦2.5", "五层*瓦2.5", "五层瓦", "5层瓦", "双瓦", "BE瓦2.5", "BE坑", "BE楞", "2.5瓦"),
+            new PaperPreset("B瓦/五层3.0", 3.0, "B瓦 / 五层瓦 · 3.0 mm", "Corrugated", "B瓦", "B 瓦", "b瓦", "B坑", "B楞", "三层瓦楞", "三层厚瓦", "五层瓦3.0", "五层*瓦3.0"),
+            new PaperPreset("五层瓦3.5", 3.5, "五层瓦 · 3.5 mm", "Corrugated", "五层瓦3.5", "五层*瓦3.5", "3.5瓦", "五层中瓦"),
+            new PaperPreset("C瓦/五层4.0", 4.0, "C瓦 / 五层瓦 · 4.0 mm", "Corrugated", "C瓦", "C 瓦", "c瓦", "C坑", "C楞", "A瓦", "A坑", "A楞", "五层瓦4.0", "五层*瓦4.0"),
+            new PaperPreset("厚瓦", 5.0, "厚瓦 · 5.0 mm", "Corrugated", "厚瓦", "AB瓦", "AB坑", "AB楞", "BC瓦", "BC坑", "BC楞", "BE瓦", "五层瓦楞", "五层加厚", "重型瓦楞")
         };
 
         public static int FindIndexByThickness(double thicknessMm)
@@ -87,6 +102,42 @@ namespace Toolbox.Dieline
                     return i;
             }
             return 0;
+        }
+
+        public static PaperPreset FindNearestPreset(double thicknessMm)
+        {
+            PaperPreset best = All[1];
+            double bestDiff = Math.Abs(best.ThicknessMm - thicknessMm);
+            for (int i = 2; i < All.Length; i++)
+            {
+                double diff = Math.Abs(All[i].ThicknessMm - thicknessMm);
+                if (diff < bestDiff)
+                {
+                    bestDiff = diff;
+                    best = All[i];
+                }
+            }
+            return best;
+        }
+
+        public static PaperPreset StepThicker(double currentMm)
+        {
+            for (int i = 1; i < All.Length; i++)
+            {
+                if (All[i].ThicknessMm > currentMm + 0.02)
+                    return All[i];
+            }
+            return All[All.Length - 1];
+        }
+
+        public static PaperPreset StepThinner(double currentMm)
+        {
+            for (int i = All.Length - 1; i >= 1; i--)
+            {
+                if (All[i].ThicknessMm < currentMm - 0.02)
+                    return All[i];
+            }
+            return All[1];
         }
 
         public static bool TryResolve(string query, out PaperPreset preset)
@@ -615,6 +666,47 @@ namespace Toolbox.Dieline
             if (basis == 2) return "外尺寸";
             return "压线中心";
         }
+
+        public void ComputeDimensionEnvelope(
+            out double innerL, out double innerW, out double innerH,
+            out double centerL, out double centerW, out double centerH,
+            out double outerL, out double outerW, out double outerH)
+        {
+            double t = Math.Max(0.0, Board);
+            double delta = Basis == 1 ? t : (Basis == 2 ? -t : 0.0);
+            centerL = Math.Round(Math.Max(0.0, L + delta), 2);
+            centerW = Math.Round(Math.Max(0.0, W + delta), 2);
+            centerH = Math.Round(Math.Max(0.0, H + delta), 2);
+            innerL = Math.Round(Math.Max(0.0, centerL - t), 2);
+            innerW = Math.Round(Math.Max(0.0, centerW - t), 2);
+            innerH = Math.Round(Math.Max(0.0, centerH - t), 2);
+            outerL = Math.Round(centerL + t, 2);
+            outerW = Math.Round(centerW + t, 2);
+            outerH = Math.Round(centerH + t, 2);
+        }
+
+        public static void ComputeProductBoxDimensions(
+            double prodL, double prodW, double prodH,
+            double clearancePerSideMm,
+            out double boxInnerL, out double boxInnerW, out double boxInnerH)
+        {
+            double pad = Math.Max(0.0, clearancePerSideMm) * 2.0;
+            boxInnerL = Math.Round(Math.Max(10.0, prodL + pad), 2);
+            boxInnerW = Math.Round(Math.Max(10.0, prodW + pad), 2);
+            boxInnerH = Math.Round(Math.Max(10.0, prodH + pad), 2);
+        }
+
+        public static double ResolveMailerBridgeInput(double slotVal, double gapVal, double boardMm, double effH)
+        {
+            bool hasExplicitGap = gapVal > 0 && Math.Abs(gapVal - 0.8) > 0.001;
+            if (hasExplicitGap && gapVal >= boardMm && gapVal < effH * 0.45)
+                return gapVal;
+            if (slotVal >= boardMm && slotVal > 0 && slotVal < effH * 0.45)
+                return slotVal;
+            if (hasExplicitGap)
+                return gapVal;
+            return slotVal;
+        }
     }
 
     // Every path is in millimetres, y down. A part owns one closed perimeter, cutouts and open scores.
@@ -684,11 +776,13 @@ namespace Toolbox.Dieline
         public List<DielineAnnotation> Annotations = new List<DielineAnnotation>();
         public Rect Bounds;
         public Rect Face;
+        public Rect WindowFace;
 
         public DielinePart(string name, double x, double y, double w, double h)
         {
             Name = name;
             Face = new Rect(x, y, w, h);
+            WindowFace = Face;
             Cuts.Add(Edge);
         }
 
@@ -833,6 +927,8 @@ namespace Toolbox.Dieline
             for (int i = 0; i < Annotations.Count; i++)
                 Annotations[i].Offset(v);
             Face.Offset(v);
+            if (!WindowFace.IsEmpty)
+                WindowFace.Offset(v);
             r.Offset(v);
             Bounds = r;
         }
@@ -1645,8 +1741,8 @@ namespace Toolbox.Dieline
             bool easy = id == 201;
 
             // SLQMF mailer variable bindings (0 = auto preserves exact default geometry)
-            double spineGap = s.Gap > 0 && s.Gap >= t && s.Gap < h * 0.45 ? s.Gap : s.Slot;
-            double gap = Math.Max(spineGap, reliefGap > 0 ? Math.Min(Math.Max(2.0, t * 1.5), h * 0.4) : spineGap);
+            double bridgeInput = DielineSpec.ResolveMailerBridgeInput(s.Slot, s.Gap, t, h);
+            double gap = Math.Max(bridgeInput, reliefGap > 0 ? Math.Min(Math.Max(2.0, t * 1.5), h * 0.4) : bridgeInput);
             double foldFlapH = s.FoldFlap > 0 ? s.FoldFlap : (h - Math.Max(t, 0.5));
             double lip = s.TabH > 0 ? s.TabH : Math.Max(1.5, t * 1.5);
             double inset = s.Bevel > 0 ? Math.Min(s.Bevel * 0.35, Math.Min(w * 0.14, h * 0.25)) : Math.Min(w * 0.09, Math.Max(h * 0.12, 2.0));
@@ -1654,7 +1750,7 @@ namespace Toolbox.Dieline
             double ext = b + foldFlapH;
             double tongue = s.TabW > 0 ? s.TabW : w * 0.27;
 
-            Check(s.Slot >= t && s.Slot > 0 && s.Slot < h * 0.45, "折边间距需大于 0、不小于纸厚且小于盒高的 45%");
+            Check(bridgeInput >= t && bridgeInput > 0 && bridgeInput < h * 0.45, "折边间距需大于 0、不小于纸厚且小于盒高的 45%");
             Check(s.FoldFlap == 0 || (s.FoldFlap >= 8 && s.FoldFlap <= h * 1.5), "折边高度需在 8 mm 至盒高 150% 之间");
             Check(s.TabH == 0 || (s.TabH >= 1.0 && s.TabH <= 18.0), "凸A（锁扣凸出高）需在 1 至 18 mm 之间");
             Check(s.TabW == 0 || (s.TabW >= 10.0 && s.TabW <= w * 0.72), "凸B（锁扣凸出宽）需在 10 mm 至盒宽 72% 之间");
@@ -1663,7 +1759,7 @@ namespace Toolbox.Dieline
 
             double y = -h - w, top = y - h;
             double ear = s.SideEar > 0 ? s.SideEar : (s.Ear == 0 ? Math.Min(h * 0.8, w * 0.38) : s.Ear);
-            Check(ear <= w * 0.44 && ear > s.Slot / 2, "侧耳须大于折边间距的一半且不超过盒宽的 44%");
+            Check(ear <= w * 0.44 && ear > bridgeInput / 2, "侧耳须大于折边间距的一半且不超过盒宽的 44%");
             double lidEarW = s.LidEar > 0 ? Math.Min(s.LidEar, Math.Max(h * 1.35, 20)) : h;
             Check(s.LidEar == 0 || (s.LidEar >= 10 && s.LidEar <= h * 1.5), "盖耳宽度需在 10 mm 至盒高 150% 之间");
             Check(s.Bevel == 0 || (s.Bevel >= 2 && s.Bevel <= w * 0.35), "斜距需在 2 mm 至盒宽 35% 之间");
@@ -1672,6 +1768,8 @@ namespace Toolbox.Dieline
             double wg = reliefGap > 0 ? Math.Min(reliefGap, Math.Min(h * 0.14, w * 0.06)) : 0;
             double tab = l * 0.44, recvWidth = tab + 2 * slit;
             DielinePart p = new DielinePart("飞机盒", 0, 0, l, w);
+            if (id != 210 && id != 67 && id != 212)
+                p.WindowFace = new Rect(0, y, l, w);
             if (id == 210) { p.Oval(l / 2, y + w * 0.47, l * 0.46, Math.Min(w * 0.25, l * 0.19)); }
             if (easy)
             {

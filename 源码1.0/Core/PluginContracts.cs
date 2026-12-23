@@ -247,6 +247,104 @@ namespace Toolbox.Core
         Dictionary<string, object> ManageWorkspaceTabs(string action, string pluginKey, string taskId);
     }
 
+    public sealed class DielinePanelZone
+    {
+        public string Key { get; set; }
+        public string Label { get; set; }
+        public double XMm { get; set; }
+        public double YMm { get; set; }
+        public double WidthMm { get; set; }
+        public double HeightMm { get; set; }
+        public string Role { get; set; }
+
+        public DielinePanelZone()
+        {
+            Key = "";
+            Label = "";
+            Role = "";
+        }
+    }
+
+    public sealed class DielineSegmentDto
+    {
+        public double X1 { get; set; }
+        public double Y1 { get; set; }
+        public double X2 { get; set; }
+        public double Y2 { get; set; }
+        public int Layer { get; set; }
+
+        public DielineSegmentDto()
+        {
+        }
+
+        public DielineSegmentDto(double x1, double y1, double x2, double y2, int layer)
+        {
+            X1 = x1;
+            Y1 = y1;
+            X2 = x2;
+            Y2 = y2;
+            Layer = layer;
+        }
+    }
+
+    public sealed class DielineDesignSnapshot
+    {
+        public bool HasDieline { get; set; }
+        public string SourceTabTitle { get; set; }
+        public string SourceTaskId { get; set; }
+        public int BoxId { get; set; }
+        public string BoxCode { get; set; }
+        public string BoxName { get; set; }
+        public string Category { get; set; }
+        public string StyleFamily { get; set; }
+        public double LengthMm { get; set; }
+        public double WidthMm { get; set; }
+        public double HeightMm { get; set; }
+        public double PaperThicknessMm { get; set; }
+        public string PaperName { get; set; }
+        public string SizeBasisName { get; set; }
+        public double FlatWidthMm { get; set; }
+        public double FlatHeightMm { get; set; }
+        public double OffsetXMm { get; set; }
+        public double OffsetYMm { get; set; }
+        public string SpecJson { get; set; }
+        public string Error { get; set; }
+        public List<DielineSegmentDto> Segments { get; set; }
+        public List<DielinePanelZone> PanelZones { get; set; }
+        public byte[] BlueprintPngBytes { get; set; }
+
+        public DielineDesignSnapshot()
+        {
+            SourceTabTitle = "";
+            SourceTaskId = "";
+            BoxCode = "";
+            BoxName = "";
+            Category = "";
+            StyleFamily = "";
+            PaperName = "";
+            SizeBasisName = "";
+            SpecJson = "";
+            Error = "";
+            Segments = new List<DielineSegmentDto>();
+            PanelZones = new List<DielinePanelZone>();
+        }
+
+        public static DielineDesignSnapshot Empty(string error = null)
+        {
+            return new DielineDesignSnapshot
+            {
+                HasDieline = false,
+                Error = error ?? ""
+            };
+        }
+    }
+
+    public interface IDielineDesignBridge
+    {
+        DielineDesignSnapshot CaptureActiveDielineSnapshot(int blueprintMaxEdgePx = 1280);
+        DielineDesignSnapshot LoadDielineFromJson(string json, int blueprintMaxEdgePx = 1280);
+    }
+
     public enum AiToolSafety
     {
         ReadOnly,

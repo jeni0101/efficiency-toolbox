@@ -9,6 +9,10 @@ using System.Text;
 using System.Threading;
 using System.Windows;
 using System.Windows.Threading;
+using Drawing = System.Drawing;
+using Drawing2D = System.Drawing.Drawing2D;
+using DrawingImaging = System.Drawing.Imaging;
+using DrawingText = System.Drawing.Text;
 using Toolbox.Core;
 
 namespace Toolbox.Dieline
@@ -17,7 +21,12 @@ namespace Toolbox.Dieline
     {
         private readonly List<string> _missingFields = new List<string>();
         private readonly List<string> _prefilledFields = new List<string>();
+        private readonly HashSet<string> _explicitParams = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        private readonly List<string> _lastIgnoredParams = new List<string>();
+        private readonly List<string> _lastIgnoredParamDetails = new List<string>();
+        private readonly List<string> _lastAdaptedParams = new List<string>();
         private readonly DielineUserLibrary _userLibrary;
+        private bool _isPristineDefault = true;
 
         private DielineView _view;
         private DielineSpec _spec;
@@ -289,6 +298,9 @@ namespace Toolbox.Dieline
         public string LastExportSummary { get { return _lastExportSummary ?? ""; } internal set { _lastExportSummary = value ?? ""; } }
         public IList<string> MissingFields { get { return _missingFields; } }
         public IList<string> PrefilledFields { get { return _prefilledFields; } }
+        public bool IsPristineDefault { get { return _isPristineDefault; } }
+        public IList<string> LastIgnoredParams { get { return _lastIgnoredParams; } }
+        public IList<string> LastAdaptedParams { get { return _lastAdaptedParams; } }
 
         internal IPluginHost Host { get { return Context.Host; } }
         internal IPluginHostV2 HostV2 { get { return Context.HostV2; } }
@@ -454,6 +466,17 @@ namespace Toolbox.Dieline
 
             _design = target;
             _spec = next;
+            _isPristineDefault = false;
+            _explicitParams.Clear();
+            if (keep)
+            {
+                _explicitParams.Add("L");
+                _explicitParams.Add("W");
+                if (target.SupportsHeight) _explicitParams.Add("H");
+            }
+            _lastIgnoredParams.Clear();
+            _lastIgnoredParamDetails.Clear();
+            _lastAdaptedParams.Clear();
             _activePartIndex = -1;
             _zoom = 1.0;
             _pan = new Vector(0, 0);
@@ -461,6 +484,9 @@ namespace Toolbox.Dieline
             _missingFields.Clear();
             _prefilledFields.Clear();
             _prefillSummary = "";
+
+            if (keep)
+                AdaptDependentParameters(false);
 
             if (recordRecent && _userLibrary != null)
             {
@@ -486,6 +512,11 @@ namespace Toolbox.Dieline
 
             _design = target;
             _spec = copy;
+            _isPristineDefault = false;
+            _explicitParams.Clear();
+            _lastIgnoredParams.Clear();
+            _lastIgnoredParamDetails.Clear();
+            _lastAdaptedParams.Clear();
             _activePartIndex = -1;
             if (resetView)
             {
@@ -934,6 +965,18 @@ namespace Toolbox.Dieline
             {
                 return RunOnUiResult(delegate { return ExecuteAiSearchBoxes(args); });
             }
+            if (cmd == "dieline_recommend" || cmd == "dieline_recommend_boxes")
+            {
+                return RunOnUiResult(delegate { return ExecuteAiRecommendBoxes(args); });
+            }
+            if (cmd == "dieline_inspect" || cmd == "dieline_inspect_state")
+            {
+                return RunOnUiResult(delegate { return ExecuteAiInspect(args); });
+            }
+            if (cmd == "dieline_autofix" || cmd == "dieline_auto_fix")
+            {
+                return RunOnUiResult(delegate { return ExecuteAiAutoFix(args); });
+            }
             if (cmd == "dieline_export")
             {
                 return RunOnUiResult(delegate { return ExecuteAiExport(args); });
@@ -1023,16 +1066,36 @@ namespace Toolbox.Dieline
                 ? (_spec.SizeText + " mm")
                 : (DielineNet.FormatMm(_spec.L) + " × " + DielineNet.FormatMm(_spec.W) + " mm");
             string actionVerb = isUpdate ? "已更新" : "已生成";
-            string msg = actionVerb + " " + _design.Title + "（" + dimText
-                + "，纸厚 " + DielineNet.FormatMm(_spec.Board) + " mm，展开 "
-                + DielineNet.FormatMm(_net.Width) + " × " + DielineNet.FormatMm(_net.Height) + " mm）。";
+            StringBuilder msgSb = new StringBuilder();
+            msgSb.Append(actionVerb).Append(" ").Append(_design.Title).Append("（").Append(dimText)
+                .Append("，").Append(DielineSpec.GetBasisDisplayName(_spec.Basis))
+                .Append("，纸厚 ").Append(DielineNet.FormatMm(_spec.Board)).Append(" mm，展开 ")
+                .Append(DielineNet.FormatMm(_net.Width)).Append(" × ").Append(DielineNet.FormatMm(_net.Height)).Append(" mm）。");
 
+            if (_lastAdaptedParams.Count > 0)
+            {
+                msgSb.Append(" 已自动联动调整：").Append(string.Join("；", _lastAdaptedParams.ToArray())).Append("。");
+            }
+            if (_lastIgnoredParamDetails.Count > 0)
+            {
+                msgSb.Append(" 注意：").Append(string.Join("；", _lastIgnoredParamDetails.ToArray())).Append("。");
+            }
+            if (_checkReport != null && _checkReport.HasWarnings)
+            {
+                List<DielineIssue> warns = _checkReport.Issues.Where(i => i.Severity == DielineIssueSeverity.Warning).ToList();
+                msgSb.Append(" 工艺提醒（").Append(warns.Count).Append(" 项）：");
+                for (int i = 0; i < Math.Min(2, warns.Count); i++)
+                {
+                    if (i > 0) msgSb.Append("；");
+                    msgSb.Append(warns[i].Message);
+                }
+            }
             if (_missingFields.Count > 0)
             {
-                msg += " 当前暂按标准尺寸预览，如需调整可补充：" + string.Join("、", _missingFields.ToArray()) + "。";
+                msgSb.Append(" 当前暂按标准尺寸预览，如需调整可补充：").Append(string.Join("、", _missingFields.ToArray())).Append("。");
             }
 
-            AiToolResult ok = AiToolResult.Ok(msg, data);
+            AiToolResult ok = AiToolResult.Ok(msgSb.ToString(), data);
             ok.NavigateKey = "dieline";
             ok.NavigateLabel = "查看包装刀线";
             ok.TargetTaskId = TaskId;
@@ -1056,6 +1119,16 @@ namespace Toolbox.Dieline
                 limit = Math.Min(140, parsedLimit);
 
             List<DielineDesign> matches = DielineCatalog.Search(query, string.IsNullOrEmpty(category) ? null : category);
+            bool usedSemanticFallback = false;
+            if (matches.Count == 0 && !string.IsNullOrEmpty(query) && string.IsNullOrEmpty(category))
+            {
+                List<DielineRecommendation> recs = DielineCatalog.RecommendFromText(query, null, null, null, Math.Min(10, limit));
+                for (int i = 0; i < recs.Count; i++)
+                {
+                    if (recs[i].Design != null) matches.Add(recs[i].Design);
+                }
+                usedSemanticFallback = matches.Count > 0;
+            }
             if (openLib)
             {
                 OpenLibrary(query, category, "all");
@@ -1064,7 +1137,7 @@ namespace Toolbox.Dieline
             List<object> items = new List<object>();
             StringBuilder sb = new StringBuilder();
             int showCount = Math.Min(matches.Count, limit);
-            sb.Append("共找到 " + matches.Count + " 款匹配盒型");
+            sb.Append(usedSemanticFallback ? "按场景语义推荐了 " : "共找到 ").Append(matches.Count).Append(" 款匹配盒型");
             if (!string.IsNullOrEmpty(query))
                 sb.Append("（关键词：「" + query + "」）");
             sb.Append(openLib ? "，已在包装刀线盒型库中筛选展示：" : "：");
@@ -1072,11 +1145,26 @@ namespace Toolbox.Dieline
             for (int i = 0; i < showCount; i++)
             {
                 DielineDesign d = matches[i];
+                DielineBoxProfile prof = d.Profile;
                 Dictionary<string, object> row = new Dictionary<string, object>();
                 row["id"] = d.Id;
                 row["code"] = d.Code;
                 row["name"] = d.Name;
                 row["group"] = d.Group;
+                row["family"] = d.Family.ToString();
+                row["hintText"] = d.HintText;
+                row["supportsWindow"] = d.SupportsWindow;
+                row["isLockBottom"] = d.IsLockBottomBox;
+                row["isFactoryMailer"] = d.IsFactoryMailer;
+                if (prof != null)
+                {
+                    row["materialClass"] = prof.MaterialClass;
+                    row["recommendedMaterial"] = prof.RecommendedMaterialName;
+                    row["defaultBoardMm"] = prof.DefaultBoardMm;
+                    row["loadRating"] = prof.LoadRating;
+                    row["pros"] = prof.Pros;
+                    row["cons"] = prof.Cons;
+                }
                 items.Add(row);
 
                 if (i < 12)
@@ -1092,11 +1180,185 @@ namespace Toolbox.Dieline
             data["query"] = query;
             data["category"] = category;
             data["count"] = matches.Count;
+            data["semanticFallback"] = usedSemanticFallback;
             data["matches"] = items;
 
             AiToolResult res = AiToolResult.Ok(sb.ToString(), data);
             res.NavigateKey = "dieline";
             res.NavigateLabel = "打开盒型库";
+            res.TargetTaskId = TaskId;
+            return res;
+        }
+
+        private AiToolResult ExecuteAiRecommendBoxes(Dictionary<string, object> args)
+        {
+            DielineRecommendationQuery q = new DielineRecommendationQuery();
+            q.Query = GetArgString(args, "query", "keyword", "requirements", "text") ?? "";
+            q.ProductName = GetArgString(args, "productName", "product") ?? "";
+            q.Scenario = GetArgString(args, "scenario", "usage", "channel") ?? "";
+            q.LoadLevel = GetArgString(args, "loadLevel", "weight", "load") ?? "";
+
+            double dv;
+            if (TryGetArgDouble(args, out dv, "length", "l", "productLength") && dv > 0) q.LengthMm = dv;
+            if (TryGetArgDouble(args, out dv, "width", "w", "productWidth") && dv > 0) q.WidthMm = dv;
+            if (TryGetArgDouble(args, out dv, "height", "h", "productHeight") && dv > 0) q.HeightMm = dv;
+
+            bool bv;
+            if (TryGetArgBool(args, out bv, "requireWindow", "window")) q.RequireWindow = bv;
+            if (TryGetArgBool(args, out bv, "requireHandle", "handle")) q.RequireHandle = bv;
+            if (TryGetArgBool(args, out bv, "requireHanger", "hanger")) q.RequireHanger = bv;
+            if (TryGetArgBool(args, out bv, "requireGlueFree", "glueFree")) q.RequireGlueFree = bv;
+            if (TryGetArgBool(args, out bv, "requireDoubleWall", "doubleWall")) q.RequireDoubleWall = bv;
+            if (TryGetArgBool(args, out bv, "requireTearStrip", "tearStrip")) q.RequireTearStrip = bv;
+            if (TryGetArgBool(args, out bv, "preferRigidGift", "rigidGift")) q.PreferRigidGift = bv;
+
+            string[] exArr = GetArgStringArray(args, "excludedKeywords", "exclude", "avoid");
+            for (int i = 0; i < exArr.Length; i++)
+            {
+                if (!string.IsNullOrWhiteSpace(exArr[i]))
+                    q.ExcludedKeywords.Add(exArr[i]);
+            }
+
+            int limit;
+            if (TryGetArgInt(args, out limit, "limit") && limit > 0)
+                q.Limit = Math.Min(15, limit);
+
+            List<DielineRecommendation> recs = DielineCatalog.Recommend(q);
+            List<object> recList = new List<object>();
+            StringBuilder sb = new StringBuilder();
+            sb.Append("根据需求推荐以下 ").Append(recs.Count).Append(" 款包装盒型：");
+            for (int i = 0; i < recs.Count; i++)
+            {
+                DielineRecommendation r = recs[i];
+                recList.Add(r.ToDictionary());
+                sb.AppendLine();
+                sb.Append((i + 1).ToString(CultureInfo.InvariantCulture)).Append(". ")
+                  .Append(r.Design.Code).Append(" ").Append(r.Design.Name)
+                  .Append("（评分 ").Append(r.Score).Append("，建议纸材：").Append(r.RecommendedMaterial).Append("）");
+                if (r.MatchedReasons.Count > 0)
+                    sb.Append(" — ").Append(string.Join("；", r.MatchedReasons.Take(2).ToArray()));
+            }
+
+            bool openLib = false;
+            if (TryGetArgBool(args, out openLib, "openLibrary") && openLib)
+                OpenLibrary(q.Query, "", "all");
+
+            Dictionary<string, object> data = new Dictionary<string, object>();
+            data["query"] = q.Query;
+            data["count"] = recs.Count;
+            data["recommendations"] = recList;
+            if (recs.Count > 0 && recs[0].Design != null)
+            {
+                data["topBoxCode"] = recs[0].Design.Code;
+                data["topBoxId"] = recs[0].Design.Id;
+                data["topBoxName"] = recs[0].Design.Name;
+            }
+
+            AiToolResult res = AiToolResult.Ok(sb.ToString().TrimEnd(), data);
+            res.NavigateKey = "dieline";
+            res.NavigateLabel = "查看包装刀线";
+            res.TargetTaskId = TaskId;
+            return res;
+        }
+
+        private AiToolResult ExecuteAiInspect(Dictionary<string, object> args)
+        {
+            if (_checkReport == null && _spec != null)
+                _checkReport = DielineCheck.Inspect(_spec, _net);
+
+            Dictionary<string, object> data = BuildResultData();
+            StringBuilder sb = new StringBuilder();
+            sb.Append(BuildLiveUiSummary());
+            if (_spec != null)
+            {
+                double inL, inW, inH, cL, cW, cH, outL, outW, outH;
+                _spec.ComputeDimensionEnvelope(out inL, out inW, out inH, out cL, out cW, out cH, out outL, out outW, out outH);
+                sb.Append("；有效内空约 ").Append(DielineNet.FormatMm(inL)).Append("×").Append(DielineNet.FormatMm(inW));
+                if (_design == null || _design.SupportsHeight) sb.Append("×").Append(DielineNet.FormatMm(inH));
+                sb.Append(" mm，外径约 ").Append(DielineNet.FormatMm(outL)).Append("×").Append(DielineNet.FormatMm(outW));
+                if (_design == null || _design.SupportsHeight) sb.Append("×").Append(DielineNet.FormatMm(outH));
+                sb.Append(" mm");
+            }
+            if (_checkReport != null && _checkReport.HasWarnings)
+            {
+                List<DielineIssue> warns = _checkReport.Issues.Where(i => i.Severity == DielineIssueSeverity.Warning).ToList();
+                sb.AppendLine();
+                sb.Append("工艺检查发现 ").Append(warns.Count).Append(" 项提醒：");
+                for (int i = 0; i < warns.Count; i++)
+                {
+                    sb.AppendLine();
+                    sb.Append("• [").Append(warns[i].Code).Append("] ").Append(warns[i].Message);
+                    if (!string.IsNullOrEmpty(warns[i].ParamName) && !string.IsNullOrEmpty(warns[i].SuggestedDisplay))
+                        sb.Append("（建议 ").Append(warns[i].ParamName).Append(" -> ").Append(warns[i].SuggestedDisplay).Append("）");
+                }
+            }
+            else if (IsValid)
+            {
+                sb.Append("；几何与工艺检查全部通过。");
+            }
+
+            AiToolResult res = AiToolResult.Ok(sb.ToString().TrimEnd(), data);
+            res.NavigateKey = "dieline";
+            res.NavigateLabel = "查看包装刀线";
+            res.TargetTaskId = TaskId;
+            return res;
+        }
+
+        private AiToolResult ExecuteAiAutoFix(Dictionary<string, object> args)
+        {
+            bool includeMaterial = false;
+            bool includeOrientation = false;
+            TryGetArgBool(args, out includeMaterial, "includeMaterial", "fixMaterial");
+            TryGetArgBool(args, out includeOrientation, "includeOrientation", "fixOrientation");
+
+            if (_checkReport == null && _spec != null)
+                _checkReport = DielineCheck.Inspect(_spec, _net);
+
+            int warningsBefore = _checkReport != null ? _checkReport.WarningCount : 0;
+            Dictionary<string, object> patch = _checkReport != null
+                ? _checkReport.BuildAutoFixArgs(includeMaterial, includeOrientation)
+                : new Dictionary<string, object>();
+
+            if (patch.Count == 0)
+            {
+                Dictionary<string, object> noFixData = BuildResultData();
+                noFixData["fixedCount"] = 0;
+                noFixData["warningsBefore"] = warningsBefore;
+                noFixData["warningsAfter"] = warningsBefore;
+                noFixData["appliedFixes"] = new Dictionary<string, object>();
+                string noFixMsg = warningsBefore == 0
+                    ? "当前刀线无工艺警告，无需修复。"
+                    : ("当前有 " + warningsBefore + " 项提醒需要人工确认（如纸材/盒型方向选择），未自动改动。");
+                AiToolResult okNoFix = AiToolResult.Ok(noFixMsg, noFixData);
+                okNoFix.NavigateKey = "dieline";
+                okNoFix.TargetTaskId = TaskId;
+                return okNoFix;
+            }
+
+            ApplyParametersDictionary(patch, true);
+            if (_view != null)
+            {
+                _view.ReloadFromSession(false);
+            }
+
+            int warningsAfter = _checkReport != null ? _checkReport.WarningCount : 0;
+            Dictionary<string, object> data = BuildResultData();
+            data["fixedCount"] = patch.Count;
+            data["warningsBefore"] = warningsBefore;
+            data["warningsAfter"] = warningsAfter;
+            data["appliedFixes"] = new Dictionary<string, object>(patch);
+
+            List<string> fixSummary = new List<string>();
+            foreach (KeyValuePair<string, object> kv in patch)
+                fixSummary.Add(kv.Key + "=" + Convert.ToString(kv.Value, CultureInfo.InvariantCulture));
+
+            string msg = "已自动修复 " + patch.Count + " 项工艺参数（" + string.Join("，", fixSummary.ToArray())
+                + "），工艺警告从 " + warningsBefore + " 项降至 " + warningsAfter + " 项。";
+
+            AiToolResult res = IsValid ? AiToolResult.Ok(msg, data) : AiToolResult.Fail("自动修复后未通过几何校验：" + _lastError);
+            res.Data = data;
+            res.NavigateKey = "dieline";
+            res.NavigateLabel = "查看包装刀线";
             res.TargetTaskId = TaskId;
             return res;
         }
@@ -1141,6 +1403,11 @@ namespace Toolbox.Dieline
             if (args == null)
                 return false;
 
+            _lastIgnoredParams.Clear();
+            _lastIgnoredParamDetails.Clear();
+            _lastAdaptedParams.Clear();
+            _isPristineDefault = false;
+
             bool switchedBox = false;
             DielineDesign resolvedDesign = null;
 
@@ -1176,6 +1443,13 @@ namespace Toolbox.Dieline
                 }
                 _design = resolvedDesign;
                 _spec = next;
+                _explicitParams.Clear();
+                if (keepDims)
+                {
+                    _explicitParams.Add("L");
+                    _explicitParams.Add("W");
+                    if (resolvedDesign.SupportsHeight) _explicitParams.Add("H");
+                }
                 _activePartIndex = -1;
                 switchedBox = true;
                 MarkPrefilled("box");
@@ -1186,43 +1460,151 @@ namespace Toolbox.Dieline
                 }
             }
 
+            if (_design == null)
+                _design = DielineCatalog.Get(_spec != null ? _spec.Id : 1);
+
             double dv;
             int iv;
             bool bv;
+            bool dimsChanged = switchedBox;
+            bool boardChanged = switchedBox;
+            bool explicitWindowSizeSet = false;
 
-            if (TryGetArgDouble(args, out dv, "length", "l") && dv > 0) { _spec.L = dv; MarkPrefilled("L"); }
-            if (TryGetArgDouble(args, out dv, "width", "w") && dv > 0) { _spec.W = dv; MarkPrefilled("W"); }
-            if (TryGetArgDouble(args, out dv, "height", "h") && dv > 0) { _spec.H = dv; MarkPrefilled("H"); }
-
-            // Explicit tubular/lock-bottom face orientation switcher ("standing"/"small", "landscape"/"narrow", "flat"/"large")
-            object orientObj = FindArg(args, "bottomOrientation", "orientation", "lockBottomOrientation", "锁底面朝向");
-            if (orientObj != null && _design != null && _design.IsTubularCarton && _design.SupportsHeight)
+            // 1. Product-driven inner sizing (productLength/Width/Height + clearanceMm -> Basis = 1 Inner)
+            double prodL, prodW, prodH;
+            bool hasProdL = TryGetArgDouble(args, out prodL, "productLength", "prodL") && prodL > 0;
+            bool hasProdW = TryGetArgDouble(args, out prodW, "productWidth", "prodW") && prodW > 0;
+            bool hasProdH = TryGetArgDouble(args, out prodH, "productHeight", "prodH") && prodH > 0;
+            if (hasProdL || hasProdW || hasProdH)
             {
-                int orientMode = ParseTubularOrientationArg(orientObj, -1);
-                if (orientMode >= 0)
+                double clearance = 2.0;
+                double parsedClr;
+                if (TryGetArgDouble(args, out parsedClr, "clearanceMm", "clearance") && parsedClr >= 0)
+                    clearance = parsedClr;
+
+                double pL = hasProdL ? prodL : _spec.L;
+                double pW = hasProdW ? prodW : _spec.W;
+                double pH = hasProdH ? prodH : _spec.H;
+                double boxInL, boxInW, boxInH;
+                DielineSpec.ComputeProductBoxDimensions(pL, pW, pH, clearance, out boxInL, out boxInW, out boxInH);
+                if (hasProdL) { _spec.L = boxInL; MarkPrefilled("L"); _explicitParams.Add("L"); }
+                if (hasProdW) { _spec.W = boxInW; MarkPrefilled("W"); _explicitParams.Add("W"); }
+                if (hasProdH && _design.SupportsHeight) { _spec.H = boxInH; MarkPrefilled("H"); _explicitParams.Add("H"); }
+                _spec.Basis = 1;
+                MarkPrefilled("Basis");
+                _explicitParams.Add("Basis");
+                dimsChanged = true;
+                _lastAdaptedParams.Add("按产品尺寸 + 单边 " + DielineNet.FormatMm(clearance) + " mm 余量设为内尺寸");
+            }
+
+            // 2. Absolute L / W / H
+            if (TryGetArgDouble(args, out dv, "length", "l") && dv > 0)
+            {
+                _spec.L = dv; MarkPrefilled("L"); _explicitParams.Add("L"); dimsChanged = true;
+            }
+            if (TryGetArgDouble(args, out dv, "width", "w") && dv > 0)
+            {
+                _spec.W = dv; MarkPrefilled("W"); _explicitParams.Add("W"); dimsChanged = true;
+            }
+            if (TryGetArgDouble(args, out dv, "height", "h") && dv > 0)
+            {
+                if (_design.SupportsHeight)
                 {
-                    double nL, nW, nH;
-                    DielineSpec.ComputeTubularOrientation(_spec.L, _spec.W, _spec.H, orientMode, out nL, out nW, out nH);
-                    _spec.L = nL;
-                    _spec.W = nW;
-                    _spec.H = nH;
-                    MarkPrefilled("L");
-                    MarkPrefilled("W");
-                    MarkPrefilled("H");
-                    MarkPrefilled("BottomMainPos");
+                    _spec.H = dv; MarkPrefilled("H"); _explicitParams.Add("H"); dimsChanged = true;
+                }
+                else
+                {
+                    RecordIgnoredParam("height", "盒高 H");
+                }
+            }
+
+            // 3. Relative L / W / H deltas & uniform scaling
+            if (TryGetArgDouble(args, out dv, "deltaLength", "dL") && Math.Abs(dv) > 0.0001)
+            {
+                _spec.L = Math.Round(Math.Max(10.0, _spec.L + dv), 2);
+                MarkPrefilled("L"); _explicitParams.Add("L"); dimsChanged = true;
+            }
+            if (TryGetArgDouble(args, out dv, "deltaWidth", "dW") && Math.Abs(dv) > 0.0001)
+            {
+                _spec.W = Math.Round(Math.Max(10.0, _spec.W + dv), 2);
+                MarkPrefilled("W"); _explicitParams.Add("W"); dimsChanged = true;
+            }
+            if (TryGetArgDouble(args, out dv, "deltaHeight", "dH") && Math.Abs(dv) > 0.0001)
+            {
+                if (_design.SupportsHeight)
+                {
+                    _spec.H = Math.Round(Math.Max(10.0, _spec.H + dv), 2);
+                    MarkPrefilled("H"); _explicitParams.Add("H"); dimsChanged = true;
+                }
+                else
+                {
+                    RecordIgnoredParam("deltaHeight", "盒高增量");
+                }
+            }
+
+            double scaleMult = 0;
+            if (TryGetArgDouble(args, out dv, "scaleFactor") && dv > 0)
+            {
+                scaleMult = Math.Max(0.2, Math.Min(5.0, dv));
+            }
+            else if (TryGetArgDouble(args, out dv, "scalePercent") && Math.Abs(dv) > 0.0001)
+            {
+                scaleMult = Math.Max(0.2, Math.Min(5.0, 1.0 + dv / 100.0));
+            }
+            if (scaleMult > 0 && Math.Abs(scaleMult - 1.0) > 0.0001)
+            {
+                _spec.L = Math.Round(Math.Max(10.0, _spec.L * scaleMult), 1);
+                _spec.W = Math.Round(Math.Max(10.0, _spec.W * scaleMult), 1);
+                MarkPrefilled("L"); _explicitParams.Add("L");
+                MarkPrefilled("W"); _explicitParams.Add("W");
+                if (_design.SupportsHeight)
+                {
+                    _spec.H = Math.Round(Math.Max(10.0, _spec.H * scaleMult), 1);
+                    MarkPrefilled("H"); _explicitParams.Add("H");
+                }
+                dimsChanged = true;
+                _lastAdaptedParams.Add("整体缩放 ×" + DielineNet.FormatMm(scaleMult));
+            }
+
+            // 4. Explicit tubular/lock-bottom face orientation switcher ("standing"/"small", "landscape"/"narrow", "flat"/"large")
+            object orientObj = FindArg(args, "bottomOrientation", "orientation", "lockBottomOrientation", "锁底面朝向");
+            if (orientObj != null)
+            {
+                if (_design.IsTubularCarton && _design.SupportsHeight)
+                {
+                    int orientMode = ParseTubularOrientationArg(orientObj, -1);
+                    if (orientMode >= 0)
+                    {
+                        double nL, nW, nH;
+                        DielineSpec.ComputeTubularOrientation(_spec.L, _spec.W, _spec.H, orientMode, out nL, out nW, out nH);
+                        _spec.L = nL;
+                        _spec.W = nW;
+                        _spec.H = nH;
+                        MarkPrefilled("L"); _explicitParams.Add("L");
+                        MarkPrefilled("W"); _explicitParams.Add("W");
+                        MarkPrefilled("H"); _explicitParams.Add("H");
+                        MarkPrefilled("BottomMainPos");
+                        dimsChanged = true;
+                    }
+                }
+                else
+                {
+                    RecordIgnoredParam("bottomOrientation", "锁底/开口面朝向");
                 }
             }
 
             // Guarantee L >= W on boxes that structurally require length >= width (e.g. lock-bottom, carton, bag)
-            if (_design != null && _design.RequiresLengthGeWidth && _spec.L < _spec.W)
+            if (_design.RequiresLengthGeWidth && _spec.L < _spec.W)
             {
                 double tmp = _spec.L;
                 _spec.L = _spec.W;
                 _spec.W = tmp;
                 MarkPrefilled("L");
                 MarkPrefilled("W");
+                dimsChanged = true;
             }
 
+            // 5. Material, absolute thickness, & relative thickness stepping
             string material = GetArgString(args, "material", "stock", "paper");
             if (!string.IsNullOrWhiteSpace(material))
             {
@@ -1230,13 +1612,40 @@ namespace Toolbox.Dieline
                 if (PaperPreset.TryResolve(material, out preset))
                 {
                     _spec.Board = preset.ThicknessMm;
-                    MarkPrefilled("Board");
+                    MarkPrefilled("Board"); _explicitParams.Add("Board"); boardChanged = true;
                 }
             }
             if (TryGetArgDouble(args, out dv, "thickness", "board") && dv >= 0)
             {
                 _spec.Board = dv;
-                MarkPrefilled("Board");
+                MarkPrefilled("Board"); _explicitParams.Add("Board"); boardChanged = true;
+            }
+            object boardStepObj = FindArg(args, "boardStep", "materialStep");
+            if (boardStepObj != null)
+            {
+                int steps = ParseBoardStepArg(boardStepObj);
+                if (steps != 0)
+                {
+                    double cur = _spec.Board;
+                    PaperPreset stepped = null;
+                    int count = Math.Min(6, Math.Abs(steps));
+                    for (int si = 0; si < count; si++)
+                    {
+                        stepped = steps > 0 ? PaperPreset.StepThicker(cur) : PaperPreset.StepThinner(cur);
+                        cur = stepped.ThicknessMm;
+                    }
+                    if (stepped != null)
+                    {
+                        _spec.Board = stepped.ThicknessMm;
+                        MarkPrefilled("Board"); _explicitParams.Add("Board"); boardChanged = true;
+                        _lastAdaptedParams.Add("纸厚调至 " + stepped.Name + "（" + DielineNet.FormatMm(stepped.ThicknessMm) + " mm）");
+                    }
+                }
+            }
+            if (TryGetArgDouble(args, out dv, "deltaThickness") && Math.Abs(dv) > 0.0001)
+            {
+                _spec.Board = Math.Round(Math.Max(0.1, Math.Min(10.0, _spec.Board + dv)), 2);
+                MarkPrefilled("Board"); _explicitParams.Add("Board"); boardChanged = true;
             }
 
             object basisObj = FindArg(args, "basis", "dimensionBasis");
@@ -1244,108 +1653,308 @@ namespace Toolbox.Dieline
             {
                 int bVal = ParseBasisArg(basisObj, _spec.Basis);
                 _spec.Basis = bVal;
-                MarkPrefilled("Basis");
+                MarkPrefilled("Basis"); _explicitParams.Add("Basis"); dimsChanged = true;
             }
 
-            if (TryGetArgDouble(args, out dv, "glue")) { _spec.Glue = dv; MarkPrefilled("Glue"); }
-            if (TryGetArgDouble(args, out dv, "tuck")) { _spec.Tuck = dv; MarkPrefilled("Tuck"); }
-            if (TryGetArgDouble(args, out dv, "ear")) { _spec.Ear = dv; MarkPrefilled("Ear"); }
-            if (TryGetArgDouble(args, out dv, "radius")) { _spec.Radius = dv; MarkPrefilled("Radius"); }
-            if (TryGetArgDouble(args, out dv, "finger")) { _spec.Finger = dv; MarkPrefilled("Finger"); }
-            if (TryGetArgDouble(args, out dv, "gap")) { _spec.Gap = dv; MarkPrefilled("Gap"); }
-            if (TryGetArgDouble(args, out dv, "lid")) { _spec.Lid = dv; MarkPrefilled("Lid"); }
-            if (TryGetArgDouble(args, out dv, "slot")) { _spec.Slot = dv; MarkPrefilled("Slot"); }
-            if (TryGetArgDouble(args, out dv, "wrap")) { _spec.Wrap = dv; MarkPrefilled("Wrap"); }
-            if (TryGetArgDouble(args, out dv, "hole")) { _spec.Hole = dv; MarkPrefilled("Hole"); }
-            if (TryGetArgDouble(args, out dv, "lock")) { _spec.Lock = dv; MarkPrefilled("Lock"); }
-            if (TryGetArgInt(args, out iv, "rows") && iv >= 1 && iv <= 20) { _spec.Rows = iv; MarkPrefilled("Rows"); }
-            if (TryGetArgInt(args, out iv, "cols") && iv >= 1 && iv <= 20) { _spec.Cols = iv; MarkPrefilled("Cols"); }
+            // 6. Structural & craft parameters with strict box-applicability checks
+            bool isMailer = _design.Family == DielineStyleId.Mailer || _design.Family == DielineStyleId.MailerLock || _design.Family == DielineStyleId.Return;
+            bool hasExplicitSlotArg = false;
+            bool hasExplicitGapArg = false;
+
+            if (TryGetArgDouble(args, out dv, "glue"))
+            {
+                if (CheckApplicableOrIgnore("glue", "糊口/糊耳")) { _spec.Glue = dv; MarkPrefilled("Glue"); _explicitParams.Add("Glue"); }
+            }
+            if (TryGetArgDouble(args, out dv, "tuck"))
+            {
+                if (CheckApplicableOrIgnore("tuck", "插口/插舌")) { _spec.Tuck = dv; MarkPrefilled("Tuck"); _explicitParams.Add("Tuck"); }
+            }
+            if (TryGetArgDouble(args, out dv, "ear"))
+            {
+                if (CheckApplicableOrIgnore("ear", "耳朵/防尘翼")) { _spec.Ear = dv; MarkPrefilled("Ear"); _explicitParams.Add("Ear"); }
+            }
+            if (TryGetArgDouble(args, out dv, "radius"))
+            {
+                if (CheckApplicableOrIgnore("radius", "圆角半径")) { _spec.Radius = dv; MarkPrefilled("Radius"); _explicitParams.Add("Radius"); }
+            }
+            if (TryGetArgDouble(args, out dv, "finger"))
+            {
+                if (CheckApplicableOrIgnore("finger", "指扣直径")) { _spec.Finger = dv; MarkPrefilled("Finger"); _explicitParams.Add("Finger"); }
+            }
+            if (TryGetArgDouble(args, out dv, "gap"))
+            {
+                if (CheckApplicableOrIgnore("gap", isMailer ? "背脊/双折间距" : "配合间隙"))
+                {
+                    _spec.Gap = dv; MarkPrefilled("Gap"); _explicitParams.Add("Gap"); hasExplicitGapArg = true;
+                }
+            }
+            if (TryGetArgDouble(args, out dv, "lid"))
+            {
+                if (CheckApplicableOrIgnore("lid", "盖深")) { _spec.Lid = dv; MarkPrefilled("Lid"); _explicitParams.Add("Lid"); }
+            }
+            if (TryGetArgDouble(args, out dv, "slot"))
+            {
+                if (CheckApplicableOrIgnore("slot", isMailer ? "背脊/双折间距" : "槽宽"))
+                {
+                    _spec.Slot = dv; MarkPrefilled("Slot"); _explicitParams.Add("Slot"); hasExplicitSlotArg = true;
+                }
+            }
+            // Unify mailer bridge when caller updates only Gap (背脊) or only Slot (双折间距)
+            if (isMailer)
+            {
+                if (hasExplicitGapArg && !hasExplicitSlotArg && _spec.Gap > 0)
+                {
+                    _spec.Slot = _spec.Gap;
+                    _explicitParams.Add("Slot");
+                }
+                else if (hasExplicitSlotArg && !hasExplicitGapArg && _spec.Slot > 0)
+                {
+                    if (Math.Abs(_spec.Gap - 0.8) > 0.001 || _spec.Gap >= _spec.Board)
+                        _spec.Gap = _spec.Slot;
+                }
+            }
+
+            if (TryGetArgDouble(args, out dv, "wrap"))
+            {
+                if (CheckApplicableOrIgnore("wrap", "包边")) { _spec.Wrap = dv; MarkPrefilled("Wrap"); _explicitParams.Add("Wrap"); }
+            }
+            if (TryGetArgDouble(args, out dv, "hole"))
+            {
+                if (CheckApplicableOrIgnore("hole", "孔宽/提手孔")) { _spec.Hole = dv; MarkPrefilled("Hole"); _explicitParams.Add("Hole"); }
+            }
+            if (TryGetArgDouble(args, out dv, "lock"))
+            {
+                if (CheckApplicableOrIgnore("lock", "锁口")) { _spec.Lock = dv; MarkPrefilled("Lock"); _explicitParams.Add("Lock"); }
+            }
+            if (TryGetArgInt(args, out iv, "rows") && iv >= 1 && iv <= 20)
+            {
+                if (CheckApplicableOrIgnore("rows", "行数")) { _spec.Rows = iv; MarkPrefilled("Rows"); _explicitParams.Add("Rows"); }
+            }
+            if (TryGetArgInt(args, out iv, "cols") && iv >= 1 && iv <= 20)
+            {
+                if (CheckApplicableOrIgnore("cols", "列数")) { _spec.Cols = iv; MarkPrefilled("Cols"); _explicitParams.Add("Cols"); }
+            }
 
             // Production craft controls: water-gap relief, oblong lock slot width, reverse crease
             if (TryGetArgBool(args, out bv, "enableRelief", "relief", "waterGapEnabled"))
             {
-                _spec.EnableRelief = bv;
-                MarkPrefilled("EnableRelief");
+                if (CheckApplicableOrIgnore("enableRelief", "水口开关"))
+                {
+                    _spec.EnableRelief = bv; MarkPrefilled("EnableRelief"); _explicitParams.Add("EnableRelief");
+                }
             }
             if (TryGetArgDouble(args, out dv, "reliefGap", "waterGap") && dv >= 0 && dv <= 8.0)
             {
-                _spec.ReliefGap = dv;
-                if (dv > 0) _spec.EnableRelief = true;
-                MarkPrefilled("ReliefGap");
+                if (CheckApplicableOrIgnore("reliefGap", "水口宽度"))
+                {
+                    _spec.ReliefGap = dv;
+                    if (dv > 0) _spec.EnableRelief = true;
+                    MarkPrefilled("ReliefGap"); _explicitParams.Add("ReliefGap");
+                }
             }
             if (TryGetArgDouble(args, out dv, "slotWidth", "lockSlotWidth") && dv >= 0 && dv <= 12.0)
             {
-                _spec.SlotWidth = dv;
-                MarkPrefilled("SlotWidth");
+                if (CheckApplicableOrIgnore("slotWidth", "实体锁槽宽"))
+                {
+                    _spec.SlotWidth = dv; MarkPrefilled("SlotWidth"); _explicitParams.Add("SlotWidth");
+                }
             }
             if (TryGetArgBool(args, out bv, "enableReverseCrease", "reverseCrease"))
             {
-                _spec.EnableReverseCrease = bv;
-                if (bv) _showReverseCreaseLayer = true;
-                MarkPrefilled("EnableReverseCrease");
+                if (CheckApplicableOrIgnore("enableReverseCrease", "反压线"))
+                {
+                    _spec.EnableReverseCrease = bv;
+                    if (bv) _showReverseCreaseLayer = true;
+                    MarkPrefilled("EnableReverseCrease"); _explicitParams.Add("EnableReverseCrease");
+                }
             }
 
             // SLQMF mailer structural variables
-            if (TryGetArgDouble(args, out dv, "foldFlap", "折边") && dv >= 0) { _spec.FoldFlap = dv; MarkPrefilled("FoldFlap"); }
-            if (TryGetArgDouble(args, out dv, "tabH", "凸A") && dv >= 0) { _spec.TabH = dv; MarkPrefilled("TabH"); }
-            if (TryGetArgDouble(args, out dv, "tabW", "凸B") && dv >= 0) { _spec.TabW = dv; MarkPrefilled("TabW"); }
-            if (TryGetArgDouble(args, out dv, "sideEar", "侧耳") && dv >= 0) { _spec.SideEar = dv; MarkPrefilled("SideEar"); }
-            if (TryGetArgDouble(args, out dv, "lidEar", "盖耳") && dv >= 0) { _spec.LidEar = dv; MarkPrefilled("LidEar"); }
-            if (TryGetArgDouble(args, out dv, "bevel", "斜距") && dv >= 0) { _spec.Bevel = dv; MarkPrefilled("Bevel"); }
+            if (TryGetArgDouble(args, out dv, "foldFlap", "折边") && dv >= 0)
+            {
+                if (CheckApplicableOrIgnore("foldFlap", "折边高度")) { _spec.FoldFlap = dv; MarkPrefilled("FoldFlap"); _explicitParams.Add("FoldFlap"); }
+            }
+            if (TryGetArgDouble(args, out dv, "tabH", "凸A") && dv >= 0)
+            {
+                if (CheckApplicableOrIgnore("tabH", "锁扣凸A")) { _spec.TabH = dv; MarkPrefilled("TabH"); _explicitParams.Add("TabH"); }
+            }
+            if (TryGetArgDouble(args, out dv, "tabW", "凸B") && dv >= 0)
+            {
+                if (CheckApplicableOrIgnore("tabW", "锁扣凸B")) { _spec.TabW = dv; MarkPrefilled("TabW"); _explicitParams.Add("TabW"); }
+            }
+            if (TryGetArgDouble(args, out dv, "sideEar", "侧耳") && dv >= 0)
+            {
+                if (CheckApplicableOrIgnore("sideEar", "侧耳长度")) { _spec.SideEar = dv; MarkPrefilled("SideEar"); _explicitParams.Add("SideEar"); }
+            }
+            if (TryGetArgDouble(args, out dv, "lidEar", "盖耳") && dv >= 0)
+            {
+                if (CheckApplicableOrIgnore("lidEar", "盖耳宽度")) { _spec.LidEar = dv; MarkPrefilled("LidEar"); _explicitParams.Add("LidEar"); }
+            }
+            if (TryGetArgDouble(args, out dv, "bevel", "斜距") && dv >= 0)
+            {
+                if (CheckApplicableOrIgnore("bevel", "斜距")) { _spec.Bevel = dv; MarkPrefilled("Bevel"); _explicitParams.Add("Bevel"); }
+            }
 
             // SLQMF folding carton & snap-lock bottom structural variables
             object topPosObj = FindArg(args, "topPanelPos", "盖子位置");
             if (topPosObj != null)
             {
-                _spec.TopPanelPos = ParsePanelPosArg(topPosObj, _spec.TopPanelPos, "上三", "3");
-                MarkPrefilled("TopPanelPos");
+                if (CheckApplicableOrIgnore("topPanelPos", "盖子位置"))
+                {
+                    _spec.TopPanelPos = ParsePanelPosArg(topPosObj, _spec.TopPanelPos, "上三", "3");
+                    MarkPrefilled("TopPanelPos"); _explicitParams.Add("TopPanelPos");
+                }
             }
             bool flipBottom = false;
-            TryGetArgBool(args, out flipBottom, "flipBottomLock");
+            bool hasFlipBottom = TryGetArgBool(args, out flipBottom, "flipBottomLock") && flipBottom;
             object botPosObj = FindArg(args, "bottomMainPos", "底部大片位置");
-            if (flipBottom)
+            if (hasFlipBottom)
             {
-                _spec.BottomMainPos = (_spec.BottomMainPos == 1) ? 0 : 1;
-                MarkPrefilled("BottomMainPos");
+                if (CheckApplicableOrIgnore("bottomMainPos", "底部大片位置"))
+                {
+                    _spec.BottomMainPos = (_spec.BottomMainPos == 1) ? 0 : 1;
+                    MarkPrefilled("BottomMainPos"); _explicitParams.Add("BottomMainPos");
+                }
             }
             else if (botPosObj != null)
             {
-                _spec.BottomMainPos = ParsePanelPosArg(botPosObj, _spec.BottomMainPos, "下三", "3");
-                MarkPrefilled("BottomMainPos");
+                if (CheckApplicableOrIgnore("bottomMainPos", "底部大片位置"))
+                {
+                    _spec.BottomMainPos = ParsePanelPosArg(botPosObj, _spec.BottomMainPos, "下三", "3");
+                    MarkPrefilled("BottomMainPos"); _explicitParams.Add("BottomMainPos");
+                }
             }
             object dblLockObj = FindArg(args, "bottomDoubleLock", "底部双插");
             if (dblLockObj != null)
             {
-                _spec.BottomDoubleLock = ParseTriStateArg(dblLockObj, _spec.BottomDoubleLock);
-                MarkPrefilled("BottomDoubleLock");
+                if (CheckApplicableOrIgnore("bottomDoubleLock", "底部双插"))
+                {
+                    _spec.BottomDoubleLock = ParseTriStateArg(dblLockObj, _spec.BottomDoubleLock);
+                    MarkPrefilled("BottomDoubleLock"); _explicitParams.Add("BottomDoubleLock");
+                }
             }
-            if (TryGetArgDouble(args, out dv, "lockSlit", "锁口") && dv >= 0) { _spec.LockSlit = dv; MarkPrefilled("LockSlit"); }
-            if (TryGetArgDouble(args, out dv, "footH", "插脚高") && dv >= 0) { _spec.FootH = dv; MarkPrefilled("FootH"); }
-            if (TryGetArgDouble(args, out dv, "footW", "插脚宽") && dv >= 0) { _spec.FootW = dv; MarkPrefilled("FootW"); }
+            if (TryGetArgDouble(args, out dv, "lockSlit", "锁口") && dv >= 0)
+            {
+                if (CheckApplicableOrIgnore("lockSlit", "锁口宽度")) { _spec.LockSlit = dv; MarkPrefilled("LockSlit"); _explicitParams.Add("LockSlit"); }
+            }
+            if (TryGetArgDouble(args, out dv, "footH", "插脚高") && dv >= 0)
+            {
+                if (CheckApplicableOrIgnore("footH", "插脚高")) { _spec.FootH = dv; MarkPrefilled("FootH"); _explicitParams.Add("FootH"); }
+            }
+            if (TryGetArgDouble(args, out dv, "footW", "插脚宽") && dv >= 0)
+            {
+                if (CheckApplicableOrIgnore("footW", "插脚宽")) { _spec.FootW = dv; MarkPrefilled("FootW"); _explicitParams.Add("FootW"); }
+            }
 
+            // 7. Relative craft deltas & qualitative tightness adjustment
+            if (TryGetArgDouble(args, out dv, "deltaReliefGap") && Math.Abs(dv) > 0.0001)
+            {
+                if (CheckApplicableOrIgnore("reliefGap", "水口增量"))
+                {
+                    double nextRg = Math.Round(Math.Max(0.5, Math.Min(8.0, _spec.EffectiveReliefGap + dv)), 2);
+                    _spec.EnableRelief = true;
+                    _spec.ReliefGap = nextRg;
+                    MarkPrefilled("ReliefGap"); _explicitParams.Add("ReliefGap");
+                }
+            }
+            if (TryGetArgDouble(args, out dv, "deltaSlotWidth") && Math.Abs(dv) > 0.0001)
+            {
+                if (CheckApplicableOrIgnore("slotWidth", "锁槽宽增量"))
+                {
+                    _spec.SlotWidth = Math.Round(Math.Max(0.8, Math.Min(12.0, _spec.EffectiveSlotWidth + dv)), 2);
+                    MarkPrefilled("SlotWidth"); _explicitParams.Add("SlotWidth");
+                }
+            }
+            if (TryGetArgDouble(args, out dv, "deltaLid") && Math.Abs(dv) > 0.0001)
+            {
+                if (CheckApplicableOrIgnore("lid", "盖深增量"))
+                {
+                    double curLid = _spec.Lid > 0 ? _spec.Lid : Math.Round(_spec.H * 0.6, 1);
+                    _spec.Lid = Math.Round(Math.Max(5.0, Math.Min(_spec.H, curLid + dv)), 1);
+                    MarkPrefilled("Lid"); _explicitParams.Add("Lid");
+                }
+            }
+            if (TryGetArgDouble(args, out dv, "deltaTuck") && Math.Abs(dv) > 0.0001)
+            {
+                if (CheckApplicableOrIgnore("tuck", "插口增量"))
+                {
+                    _spec.Tuck = Math.Round(Math.Max(4.0, _spec.Tuck + dv), 1);
+                    MarkPrefilled("Tuck"); _explicitParams.Add("Tuck");
+                }
+            }
+            if (TryGetArgDouble(args, out dv, "deltaGlue") && Math.Abs(dv) > 0.0001)
+            {
+                if (CheckApplicableOrIgnore("glue", "糊口增量"))
+                {
+                    _spec.Glue = Math.Round(Math.Max(2.0, _spec.Glue + dv), 1);
+                    MarkPrefilled("Glue"); _explicitParams.Add("Glue");
+                }
+            }
+            string tightness = GetArgString(args, "lockTightness");
+            if (!string.IsNullOrWhiteSpace(tightness))
+            {
+                ApplyLockTightnessAdjustment(tightness.Trim().ToLowerInvariant());
+            }
+
+            // 8. Window parameters (fixed top-lid vs front-face auto sizing!)
             bool hasWinW = TryGetArgDouble(args, out dv, "winW", "windowWidth");
-            if (hasWinW) { _spec.WinW = Math.Max(0, dv); MarkPrefilled("WinW"); }
+            if (hasWinW && CheckApplicableOrIgnore("winW", "窗宽"))
+            {
+                _spec.WinW = Math.Max(0, dv); MarkPrefilled("WinW"); _explicitParams.Add("WinW"); explicitWindowSizeSet = true;
+            }
             bool hasWinH = TryGetArgDouble(args, out dv, "winH", "windowHeight");
-            if (hasWinH) { _spec.WinH = Math.Max(0, dv); MarkPrefilled("WinH"); }
-            if (TryGetArgDouble(args, out dv, "offsetX", "windowOffsetX")) { _spec.OffsetX = dv; MarkPrefilled("OffsetX"); }
-            if (TryGetArgDouble(args, out dv, "offsetY", "windowOffsetY")) { _spec.OffsetY = dv; MarkPrefilled("OffsetY"); }
+            if (hasWinH && CheckApplicableOrIgnore("winH", "窗高"))
+            {
+                _spec.WinH = Math.Max(0, dv); MarkPrefilled("WinH"); _explicitParams.Add("WinH"); explicitWindowSizeSet = true;
+            }
+            if (TryGetArgDouble(args, out dv, "deltaWinW") && Math.Abs(dv) > 0.0001 && CheckApplicableOrIgnore("winW", "窗宽增量"))
+            {
+                _spec.WinW = Math.Round(Math.Max(8.0, (_spec.WinW > 0 ? _spec.WinW : 40.0) + dv), 1);
+                MarkPrefilled("WinW"); _explicitParams.Add("WinW"); explicitWindowSizeSet = true;
+            }
+            if (TryGetArgDouble(args, out dv, "deltaWinH") && Math.Abs(dv) > 0.0001 && CheckApplicableOrIgnore("winH", "窗高增量"))
+            {
+                _spec.WinH = Math.Round(Math.Max(8.0, (_spec.WinH > 0 ? _spec.WinH : 30.0) + dv), 1);
+                MarkPrefilled("WinH"); _explicitParams.Add("WinH"); explicitWindowSizeSet = true;
+            }
+            if (TryGetArgDouble(args, out dv, "offsetX", "windowOffsetX") && CheckApplicableOrIgnore("offsetX", "开窗水平偏移"))
+            {
+                _spec.OffsetX = dv; MarkPrefilled("OffsetX"); _explicitParams.Add("OffsetX");
+            }
+            if (TryGetArgDouble(args, out dv, "offsetY", "windowOffsetY") && CheckApplicableOrIgnore("offsetY", "开窗垂直偏移"))
+            {
+                _spec.OffsetY = dv; MarkPrefilled("OffsetY"); _explicitParams.Add("OffsetY");
+            }
 
             if (TryGetArgBool(args, out bv, "window", "hasWindow"))
             {
-                if (bv && _design.SupportsWindow && _spec.WinW <= 0 && _spec.WinH <= 0)
+                if (bv)
                 {
-                    // Enable a clean, guaranteed-valid centered window cutout automatically
-                    double maxW = Math.Max(16, Math.Round(_spec.L * 0.52, 1));
-                    double maxH = Math.Max(16, Math.Round((_design.SupportsHeight ? _spec.H : _spec.W) * 0.48, 1));
-                    _spec.WinW = Math.Min(maxW, Math.Max(16, _spec.L - 24));
-                    _spec.WinH = Math.Min(maxH, Math.Max(16, (_design.SupportsHeight ? _spec.H : _spec.W) - 24));
-                    MarkPrefilled("WinW");
-                    MarkPrefilled("WinH");
+                    if (CheckApplicableOrIgnore("winW", "开窗") && _spec.WinW <= 0 && _spec.WinH <= 0)
+                    {
+                        double faceW, faceH;
+                        ComputePrimaryWindowFaceSize(out faceW, out faceH);
+                        double border = Math.Max(10.0, Math.Round(_spec.Board * 3.0 + 7.0, 1));
+                        double safeW = Math.Max(8.0, Math.Round(Math.Min(faceW * 0.54, faceW - 2.0 * border), 1));
+                        double safeH = Math.Max(8.0, Math.Round(Math.Min(faceH * 0.50, faceH - 2.0 * border), 1));
+                        if (safeW >= faceW - 2.0) safeW = Math.Round(faceW * 0.5, 1);
+                        if (safeH >= faceH - 2.0) safeH = Math.Round(faceH * 0.5, 1);
+                        _spec.WinW = Math.Max(6.0, safeW);
+                        _spec.WinH = Math.Max(6.0, safeH);
+                        _spec.OffsetX = 0;
+                        _spec.OffsetY = 0;
+                        MarkPrefilled("WinW");
+                        MarkPrefilled("WinH");
+                    }
                 }
-                else if (!bv)
+                else
                 {
                     _spec.WinW = 0;
                     _spec.WinH = 0;
+                    _spec.OffsetX = 0;
+                    _spec.OffsetY = 0;
+                    _explicitParams.Remove("WinW");
+                    _explicitParams.Remove("WinH");
                 }
             }
 
@@ -1353,12 +1962,339 @@ namespace Toolbox.Dieline
             if (custom != null)
             {
                 _spec.Custom = custom;
-                MarkPrefilled("Custom");
+                MarkPrefilled("Custom"); _explicitParams.Add("Custom");
+            }
+
+            // 9. Smart engineering auto-adaptation for non-explicit dependent params on dim/board/box change
+            if (dimsChanged || boardChanged)
+            {
+                AdaptDependentParameters(explicitWindowSizeSet);
             }
 
             _isDirty = true;
             RebuildGeometry(true);
+
+            // 10. Optional closed-loop auto-fix of craft warnings in one call
+            bool doAutoFix = false;
+            if (TryGetArgBool(args, out doAutoFix, "autoFixWarnings") && doAutoFix && IsValid && _checkReport != null && _checkReport.HasWarnings)
+            {
+                Dictionary<string, object> fixPatch = _checkReport.BuildAutoFixArgs(false, false);
+                if (fixPatch.Count > 0)
+                {
+                    foreach (KeyValuePair<string, object> kv in fixPatch)
+                    {
+                        ApplySingleAutoFixKey(kv.Key, kv.Value);
+                    }
+                    RebuildGeometry(true);
+                }
+            }
+
             return switchedBox;
+        }
+
+        private bool CheckApplicableOrIgnore(string canonicalKey, string displayLabel)
+        {
+            if (_design == null || _design.IsParamApplicable(canonicalKey))
+                return true;
+            RecordIgnoredParam(canonicalKey, displayLabel);
+            return false;
+        }
+
+        private void RecordIgnoredParam(string key, string label)
+        {
+            if (!_lastIgnoredParams.Contains(key))
+                _lastIgnoredParams.Add(key);
+            string detail = key + "（" + label + "）不适用于当前盒型 "
+                + (_design != null ? (_design.Code + " " + _design.Name) : "");
+            if (!_lastIgnoredParamDetails.Contains(detail))
+                _lastIgnoredParamDetails.Add(detail);
+        }
+
+        private void ComputePrimaryWindowFaceSize(out double faceW, out double faceH)
+        {
+            double delta = _spec.Basis == 1 ? _spec.Board : (_spec.Basis == 2 ? -_spec.Board : 0.0);
+            double effL = Math.Max(10.0, _spec.L + delta);
+            double effW = Math.Max(10.0, _spec.W + delta);
+            double effH = Math.Max(10.0, _spec.H + delta);
+            faceW = effL;
+            if (_design != null && _design.WindowOnTopLid)
+                faceH = effW;
+            else if (_design != null && !_design.SupportsHeight)
+                faceH = effW;
+            else
+                faceH = effH;
+        }
+
+        private void AdaptDependentParameters(bool explicitWindowSizeSet)
+        {
+            if (_design == null || _spec == null) return;
+
+            double t = Math.Max(0.0, _spec.Board);
+            double delta = _spec.Basis == 1 ? t : (_spec.Basis == 2 ? -t : 0.0);
+            double effL = Math.Max(10.0, _spec.L + delta);
+            double effW = Math.Max(10.0, _spec.W + delta);
+            double effH = Math.Max(10.0, _spec.H + delta);
+            DielineStyleId f = _design.Family;
+            bool isMailer = f == DielineStyleId.Mailer || f == DielineStyleId.MailerLock || f == DielineStyleId.Return;
+            bool isCarton = f == DielineStyleId.Reverse || f == DielineStyleId.Straight || f == DielineStyleId.Lock || f == DielineStyleId.Hanger || f == DielineStyleId.Handle || f == DielineStyleId.Tissue;
+
+            if (isCarton)
+            {
+                if (!_explicitParams.Contains("Glue") && _spec.Glue >= Math.Min(effL, effW) - 1.0)
+                {
+                    double nextG = Math.Round(Math.Max(2.0, Math.Min(15.0, Math.Min(effL, effW) * 0.35)), 1);
+                    if (nextG < Math.Min(effL, effW))
+                    {
+                        _spec.Glue = nextG;
+                        _lastAdaptedParams.Add("糊口自动适配为 " + DielineNet.FormatMm(nextG) + " mm");
+                    }
+                }
+                if (_design.Id != 71 && _design.Id != 72 && f != DielineStyleId.Handle)
+                {
+                    double maxTuck = (_design.IsLockBottomBox ? effH : effH * 0.5) - 1.5;
+                    if (!_explicitParams.Contains("Tuck") && maxTuck >= 4.0 && _spec.Tuck >= maxTuck)
+                    {
+                        double nextTuck = Math.Round(Math.Max(4.0, Math.Min(maxTuck, effH * 0.32)), 1);
+                        _spec.Tuck = nextTuck;
+                        _lastAdaptedParams.Add("插舌自动适配为 " + DielineNet.FormatMm(nextTuck) + " mm");
+                    }
+                    double maxRad = Math.Min(_spec.Tuck, effL * 0.24);
+                    if (!_explicitParams.Contains("Radius") && _spec.Radius > maxRad)
+                    {
+                        _spec.Radius = Math.Round(Math.Max(0.0, maxRad), 1);
+                    }
+                    double maxFinger = Math.Min(effL * 0.72, effH * 0.75) - 1.0;
+                    if (!_explicitParams.Contains("Finger") && _spec.Finger >= maxFinger)
+                    {
+                        _spec.Finger = maxFinger >= 8.0 ? Math.Round(Math.Min(16.0, maxFinger * 0.75), 1) : 0.0;
+                        _lastAdaptedParams.Add("指扣自动适配为 " + DielineNet.FormatMm(_spec.Finger) + " mm");
+                    }
+                    double effLock = _spec.LockSlit > 0 ? _spec.LockSlit : _spec.Lock;
+                    if (!_explicitParams.Contains("Lock") && !_explicitParams.Contains("LockSlit") && effLock >= effL / 3.0 - 0.5)
+                    {
+                        double nextLock = Math.Round(Math.Max(2.0, effL * 0.22), 1);
+                        _spec.Lock = nextLock;
+                        if (_spec.LockSlit > 0) _spec.LockSlit = nextLock;
+                        _lastAdaptedParams.Add("锁口自动适配为 " + DielineNet.FormatMm(nextLock) + " mm");
+                    }
+                    if (!_explicitParams.Contains("Ear") && _spec.Ear > effL * 0.48)
+                    {
+                        _spec.Ear = 0;
+                    }
+                }
+                if (_design.IsSnapLockBottom)
+                {
+                    if (!_explicitParams.Contains("FootW") && _spec.FootW > 0 && (_spec.FootW > effW * 0.48 || _spec.FootW >= effL * 0.40))
+                        _spec.FootW = 0;
+                    if (!_explicitParams.Contains("FootH") && _spec.FootH > 0 && _spec.FootH > effW * 0.42)
+                        _spec.FootH = 0;
+                }
+                if (f == DielineStyleId.Handle && !_explicitParams.Contains("Hole") && _spec.Hole >= effL * 0.76)
+                {
+                    double nextHole = Math.Round(Math.Max(16.0, effL * 0.58), 1);
+                    _spec.Hole = nextHole;
+                    _lastAdaptedParams.Add("提手孔宽自动适配为 " + DielineNet.FormatMm(nextHole) + " mm");
+                }
+                if (f == DielineStyleId.Hanger && !_explicitParams.Contains("Hole") && _spec.Hole >= effL * 0.72)
+                {
+                    double sideFactor = _design.Id == 70 ? 0.24 : ((_design.Id == 74 || _design.Id == 75) ? 0.46 : 0.0);
+                    double maxH = Math.Max(8.0, effL * (1.0 - sideFactor) - 4.0);
+                    _spec.Hole = Math.Round(Math.Min(28.0, maxH * 0.75), 1);
+                }
+            }
+            else if (isMailer)
+            {
+                if (!_explicitParams.Contains("Slot") && !_explicitParams.Contains("Gap"))
+                {
+                    double curBridge = DielineSpec.ResolveMailerBridgeInput(_spec.Slot, _spec.Gap, t, effH);
+                    double minNeed = Math.Max(t, Math.Max(2.0, Math.Round(t * 1.5, 1)));
+                    double maxAllow = Math.Max(t, Math.Round(effH * 0.42, 1));
+                    if (curBridge < t || curBridge < minNeed * 0.9 || curBridge >= effH * 0.44)
+                    {
+                        double nextSlot = Math.Round(Math.Min(maxAllow, minNeed), 1);
+                        if (nextSlot >= t && nextSlot > 0 && nextSlot < effH * 0.45)
+                        {
+                            _spec.Slot = nextSlot;
+                            if (Math.Abs(_spec.Gap - 0.8) > 0.001) _spec.Gap = nextSlot;
+                            _lastAdaptedParams.Add("双折间距自动适配为 " + DielineNet.FormatMm(nextSlot) + " mm");
+                        }
+                    }
+                }
+                if (!_explicitParams.Contains("Tuck") && _spec.Tuck >= effW * 0.43)
+                {
+                    double nextTuck = Math.Round(Math.Max(8.0, effW * 0.30), 1);
+                    _spec.Tuck = nextTuck;
+                    _lastAdaptedParams.Add("插舌自动适配为 " + DielineNet.FormatMm(nextTuck) + " mm");
+                }
+                double maxRad = Math.Min(_spec.Tuck, Math.Min(effH * 0.55, effW * 0.24));
+                if (!_explicitParams.Contains("Radius") && _spec.Radius > maxRad)
+                {
+                    _spec.Radius = Math.Round(Math.Max(0.0, maxRad), 1);
+                }
+                double effSw = _spec.EffectiveSlotWidth;
+                if (!_explicitParams.Contains("Finger") && (_spec.Finger * 0.5 + 2.0 * effSw >= effH * 0.90 || _spec.Finger >= effL * 0.32))
+                {
+                    double maxF = Math.Min(effL * 0.30, (effH * 0.85 - 2.0 * effSw) * 2.0);
+                    _spec.Finger = maxF >= 6.0 ? Math.Round(Math.Min(16.0, maxF), 1) : 0.0;
+                }
+                if (!_explicitParams.Contains("FoldFlap") && _spec.FoldFlap > 0 && _spec.FoldFlap > effH * 1.1) _spec.FoldFlap = 0;
+                if (!_explicitParams.Contains("LidEar") && _spec.LidEar > 0 && _spec.LidEar > effH * 1.1) _spec.LidEar = 0;
+                if (!_explicitParams.Contains("SideEar") && _spec.SideEar > 0 && _spec.SideEar > effW * 0.44) _spec.SideEar = 0;
+                if (!_explicitParams.Contains("TabW") && _spec.TabW > 0 && _spec.TabW > effW * 0.70) _spec.TabW = 0;
+                if (!_explicitParams.Contains("Bevel") && _spec.Bevel > 0 && _spec.Bevel > effW * 0.33) _spec.Bevel = 0;
+                if (_design.Id == 220 && !_explicitParams.Contains("Hole") && _spec.Hole >= effL * 0.65)
+                {
+                    _spec.Hole = Math.Round(Math.Max(40.0, effL * 0.45), 1);
+                }
+            }
+            else if (f == DielineStyleId.Case || f == DielineStyleId.HalfCase)
+            {
+                if (!_explicitParams.Contains("Glue") && _spec.Glue >= Math.Min(effL, effW) - 1.0)
+                    _spec.Glue = Math.Round(Math.Max(2.0, Math.Min(effL, effW) * 0.30), 1);
+                if (!_explicitParams.Contains("Slot") && (_spec.Slot < t || _spec.Slot >= effW / 3.0 - 0.5))
+                {
+                    double nextSlot = Math.Round(Math.Max(Math.Max(2.0, t), Math.Min(effW * 0.25, t * 2.0)), 1);
+                    if (nextSlot < effW / 3.0) _spec.Slot = nextSlot;
+                }
+            }
+            else if (f == DielineStyleId.LidBase || f == DielineStyleId.Book || f == DielineStyleId.Drawer || f == DielineStyleId.Tray || f == DielineStyleId.Display)
+            {
+                if (!_explicitParams.Contains("Glue") && _spec.Glue >= effL * 0.44)
+                {
+                    _spec.Glue = Math.Round(Math.Max(2.0, effL * 0.30), 1);
+                    _lastAdaptedParams.Add("糊耳自动适配为 " + DielineNet.FormatMm(_spec.Glue) + " mm");
+                }
+                if (f == DielineStyleId.LidBase)
+                {
+                    if (!_explicitParams.Contains("Lid") && _spec.Lid > 0 && (_spec.Lid > effH || _spec.Lid < 5.0))
+                        _spec.Lid = 0;
+                    double effLid = _spec.Lid > 0 ? _spec.Lid : effH * 0.6;
+                    if (!_explicitParams.Contains("Finger") && _spec.Finger >= Math.Min(effL * 0.78, effLid * 1.55))
+                        _spec.Finger = Math.Min(effL * 0.7, effLid * 1.4) >= 8.0 ? Math.Round(Math.Min(16.0, effLid * 1.2), 1) : 0.0;
+                }
+                if (f == DielineStyleId.Book && !_explicitParams.Contains("Wrap") && _spec.Wrap >= Math.Min(effL, effW) * 0.45)
+                {
+                    _spec.Wrap = Math.Round(Math.Max(3.0, Math.Min(effL, effW) * 0.30), 1);
+                }
+            }
+            else if (f == DielineStyleId.Bag)
+            {
+                if (!_explicitParams.Contains("Glue") && _spec.Glue >= effW - 1.0)
+                    _spec.Glue = Math.Round(Math.Max(2.0, effW * 0.35), 1);
+                if (!_explicitParams.Contains("Wrap") && _spec.Wrap >= effH * 0.46)
+                    _spec.Wrap = Math.Round(Math.Max(4.0, effH * 0.30), 1);
+            }
+
+            // Auto-adapt active window if dimensions shrank so the old window no longer fits safely!
+            if (!explicitWindowSizeSet && _spec.WinW > 0 && _spec.WinH > 0 && _design.SupportsWindow)
+            {
+                double faceW, faceH;
+                ComputePrimaryWindowFaceSize(out faceW, out faceH);
+                double border = Math.Max(8.0, Math.Round(t * 3.0 + 6.0, 1));
+                double marginX = (faceW - _spec.WinW) * 0.5 - Math.Abs(_spec.OffsetX);
+                double marginY = (faceH - _spec.WinH) * 0.5 - Math.Abs(_spec.OffsetY);
+                if (marginX < 2.0 || marginY < 2.0)
+                {
+                    _spec.OffsetX = 0;
+                    _spec.OffsetY = 0;
+                    double maxW = Math.Round(faceW - 2.0 * border, 1);
+                    double maxH = Math.Round(faceH - 2.0 * border, 1);
+                    if (maxW < 10.0) maxW = Math.Round(faceW - 6.0, 1);
+                    if (maxH < 10.0) maxH = Math.Round(faceH - 6.0, 1);
+                    if (maxW >= 8.0 && maxH >= 8.0)
+                    {
+                        _spec.WinW = Math.Min(_spec.WinW, maxW);
+                        _spec.WinH = Math.Min(_spec.WinH, maxH);
+                        _lastAdaptedParams.Add("尺寸缩小后开窗自动缩放至 " + DielineNet.FormatMm(_spec.WinW) + "×" + DielineNet.FormatMm(_spec.WinH) + " mm");
+                    }
+                    else
+                    {
+                        _spec.WinW = 0;
+                        _spec.WinH = 0;
+                        _lastAdaptedParams.Add("缩放后盒面过小，已自动关闭开窗避免几何冲突");
+                    }
+                }
+            }
+        }
+
+        private void ApplyLockTightnessAdjustment(string mode)
+        {
+            bool tighter = mode.Contains("tight") || mode.Contains("紧");
+            bool looser = mode.Contains("loos") || mode.Contains("松");
+            if (!tighter && !looser) return;
+
+            DielineStyleId f = _design.Family;
+            bool isMailer = f == DielineStyleId.Mailer || f == DielineStyleId.MailerLock || f == DielineStyleId.Return;
+            if (isMailer && _design.HasDoubleWallRollOver)
+            {
+                double curSw = _spec.EffectiveSlotWidth;
+                double minSw = Math.Max(1.2, Math.Round(_spec.Board * 1.15, 2));
+                double nextSw = tighter ? Math.Max(minSw, Math.Round(curSw - 0.4, 2)) : Math.Min(12.0, Math.Round(curSw + 0.5, 2));
+                _spec.SlotWidth = nextSw;
+                MarkPrefilled("SlotWidth"); _explicitParams.Add("SlotWidth");
+                _lastAdaptedParams.Add("实体锁槽宽" + (tighter ? "收紧" : "放宽") + "至 " + DielineNet.FormatMm(nextSw) + " mm");
+            }
+            else if (_design.IsSnapLockBottom)
+            {
+                double curFw = _spec.EffectiveFootW;
+                double maxFw = Math.Max(6.0, Math.Round(_spec.W * 0.45, 1));
+                double nextFw = tighter ? Math.Min(maxFw, Math.Round(curFw * 1.15, 1)) : Math.Max(6.0, Math.Round(curFw * 0.85, 1));
+                _spec.FootW = nextFw;
+                MarkPrefilled("FootW"); _explicitParams.Add("FootW");
+                _lastAdaptedParams.Add("锁底插脚宽" + (tighter ? "加紧" : "放松") + "至 " + DielineNet.FormatMm(nextFw) + " mm");
+            }
+            else if (_design.Id == 39 || _design.Id == 213 || _design.Id == 202 || _design.Id == 37 || _design.Id == 38)
+            {
+                double nextGap = tighter ? Math.Max(0.3, Math.Round(_spec.Gap - 0.2, 2)) : Math.Min(2.5, Math.Round(_spec.Gap + 0.3, 2));
+                _spec.Gap = nextGap;
+                MarkPrefilled("Gap"); _explicitParams.Add("Gap");
+                _lastAdaptedParams.Add("配合间隙" + (tighter ? "收紧" : "放宽") + "至 " + DielineNet.FormatMm(nextGap) + " mm");
+            }
+            else if (_design.IsParamApplicable("lockSlit"))
+            {
+                double curSlit = _spec.EffectiveLockSlit;
+                double maxSlit = Math.Max(4.0, Math.Round(_spec.L * 0.28, 1));
+                double nextSlit = tighter ? Math.Min(maxSlit, Math.Round(curSlit + 2.0, 1)) : Math.Max(4.0, Math.Round(curSlit - 2.0, 1));
+                _spec.LockSlit = nextSlit;
+                _spec.Lock = nextSlit;
+                MarkPrefilled("LockSlit"); _explicitParams.Add("LockSlit");
+                _lastAdaptedParams.Add("锁口" + (tighter ? "加紧" : "放松") + "至 " + DielineNet.FormatMm(nextSlit) + " mm");
+            }
+        }
+
+        private void ApplySingleAutoFixKey(string key, object val)
+        {
+            if (string.IsNullOrEmpty(key) || val == null) return;
+            string k = key.Trim().ToLowerInvariant();
+            double dv;
+            int iv;
+            bool bv;
+            if (k == "enablerelief" && OutputPathGuard.TryConvertBool(val, out bv)) { _spec.EnableRelief = bv; _lastAdaptedParams.Add("自动开启水口"); }
+            else if (k == "reliefgap" && OutputPathGuard.TryConvertDouble(val, out dv)) { _spec.EnableRelief = true; _spec.ReliefGap = dv; _lastAdaptedParams.Add("水口自动修正为 " + DielineNet.FormatMm(dv) + " mm"); }
+            else if (k == "slotwidth" && OutputPathGuard.TryConvertDouble(val, out dv)) { _spec.SlotWidth = dv; _lastAdaptedParams.Add("锁槽宽自动修正为 " + DielineNet.FormatMm(dv) + " mm"); }
+            else if (k == "slot" && OutputPathGuard.TryConvertDouble(val, out dv)) { _spec.Slot = dv; if (Math.Abs(_spec.Gap - 0.8) > 0.001) _spec.Gap = dv; _lastAdaptedParams.Add("双折间距自动修正为 " + DielineNet.FormatMm(dv) + " mm"); }
+            else if (k == "bottomdoublelock" && OutputPathGuard.TryConvertInt(val, out iv)) { _spec.BottomDoubleLock = iv; _lastAdaptedParams.Add("底部双插自动设为是"); }
+            else if (k == "footw" && OutputPathGuard.TryConvertDouble(val, out dv)) { _spec.FootW = dv; _lastAdaptedParams.Add("插脚宽自动修正为 " + DielineNet.FormatMm(dv) + " mm"); }
+            else if (k == "foldflap" && OutputPathGuard.TryConvertDouble(val, out dv)) { _spec.FoldFlap = dv; _lastAdaptedParams.Add("折边自动修正为 " + DielineNet.FormatMm(dv) + " mm"); }
+            else if (k == "lidear" && OutputPathGuard.TryConvertDouble(val, out dv)) { _spec.LidEar = dv; _lastAdaptedParams.Add("盖耳自动修正为 " + DielineNet.FormatMm(dv) + " mm"); }
+            else if (k == "tuck" && OutputPathGuard.TryConvertDouble(val, out dv)) { _spec.Tuck = dv; _lastAdaptedParams.Add("插舌自动修正为 " + DielineNet.FormatMm(dv) + " mm"); }
+            else if (k == "glue" && OutputPathGuard.TryConvertDouble(val, out dv)) { _spec.Glue = dv; _lastAdaptedParams.Add("糊口自动修正为 " + DielineNet.FormatMm(dv) + " mm"); }
+            else if (k == "gap" && OutputPathGuard.TryConvertDouble(val, out dv)) { _spec.Gap = dv; _lastAdaptedParams.Add("配合间隙自动修正为 " + DielineNet.FormatMm(dv) + " mm"); }
+            else if (k == "lid" && OutputPathGuard.TryConvertDouble(val, out dv)) { _spec.Lid = dv; _lastAdaptedParams.Add("盖深自动修正为 " + DielineNet.FormatMm(dv) + " mm"); }
+            else if (k == "hole" && OutputPathGuard.TryConvertDouble(val, out dv)) { _spec.Hole = dv; _lastAdaptedParams.Add("提手孔宽自动修正为 " + DielineNet.FormatMm(dv) + " mm"); }
+            else if (k == "winw" && OutputPathGuard.TryConvertDouble(val, out dv)) { _spec.WinW = dv; _lastAdaptedParams.Add("窗宽自动修正为 " + DielineNet.FormatMm(dv) + " mm"); }
+            else if (k == "winh" && OutputPathGuard.TryConvertDouble(val, out dv)) { _spec.WinH = dv; _lastAdaptedParams.Add("窗高自动修正为 " + DielineNet.FormatMm(dv) + " mm"); }
+        }
+
+        private static int ParseBoardStepArg(object raw)
+        {
+            if (raw == null) return 0;
+            int iv;
+            if (OutputPathGuard.TryConvertInt(raw, out iv)) return iv;
+            string s = Convert.ToString(raw, CultureInfo.InvariantCulture).Trim().ToLowerInvariant();
+            if (s.Contains("thick") || s.Contains("up") || s.Contains("厚") || s == "+") return 1;
+            if (s.Contains("thin") || s.Contains("down") || s.Contains("薄") || s == "-") return -1;
+            return 0;
         }
 
         private void ApplyDefaultsInternal(Dictionary<string, object> defaults, bool notify)
@@ -1435,26 +2371,78 @@ namespace Toolbox.Dieline
             int matIdx = _spec != null ? PaperPreset.FindIndexByThickness(_spec.Board) : 0;
             data["material"] = matIdx > 0 && matIdx < PaperPreset.All.Length ? PaperPreset.All[matIdx].Name : "自定义";
             data["basis"] = _spec != null ? _spec.Basis : 0;
+            data["basisLabel"] = DielineSpec.GetBasisDisplayName(_spec != null ? _spec.Basis : 0);
             data["enableRelief"] = _spec != null ? _spec.EnableRelief : true;
             data["reliefGap"] = _spec != null ? Math.Round(_spec.ReliefGap, 2) : 0.0;
             data["effectiveReliefGap"] = _spec != null ? Math.Round(_spec.EffectiveReliefGap, 2) : 0.0;
             data["slotWidth"] = _spec != null ? Math.Round(_spec.SlotWidth, 2) : 0.0;
             data["effectiveSlotWidth"] = _spec != null ? Math.Round(_spec.EffectiveSlotWidth, 2) : 0.0;
             data["enableReverseCrease"] = _spec != null ? _spec.EnableReverseCrease : false;
+
             if (_spec != null)
             {
-                data["foldFlap"] = Math.Round(_spec.EffectiveFoldFlap, 2);
-                data["tabH"] = Math.Round(_spec.EffectiveTabH, 2);
-                data["tabW"] = Math.Round(_spec.EffectiveTabW, 2);
-                data["sideEar"] = Math.Round(_spec.EffectiveSideEar, 2);
-                data["lidEar"] = Math.Round(_spec.EffectiveLidEar, 2);
-                data["bevel"] = Math.Round(_spec.EffectiveBevel, 2);
-                data["topPanelPos"] = _spec.TopPanelPos;
-                data["bottomMainPos"] = _spec.BottomMainPos;
-                data["bottomDoubleLock"] = _spec.BottomDoubleLock;
-                data["lockSlit"] = Math.Round(_spec.EffectiveLockSlit, 2);
-                data["footH"] = Math.Round(_spec.EffectiveFootH, 2);
-                data["footW"] = Math.Round(_spec.EffectiveFootW, 2);
+                double inL, inW, inH, cL, cW, cH, outL, outW, outH;
+                _spec.ComputeDimensionEnvelope(out inL, out inW, out inH, out cL, out cW, out cH, out outL, out outW, out outH);
+                data["effectiveInnerL"] = inL;
+                data["effectiveInnerW"] = inW;
+                data["effectiveInnerH"] = inH;
+                data["effectiveCenterL"] = cL;
+                data["effectiveCenterW"] = cW;
+                data["effectiveCenterH"] = cH;
+                data["effectiveOuterL"] = outL;
+                data["effectiveOuterW"] = outW;
+                data["effectiveOuterH"] = outH;
+
+                bool isMailer = _design != null && (_design.Family == DielineStyleId.Mailer || _design.Family == DielineStyleId.MailerLock || _design.Family == DielineStyleId.Return);
+                if (isMailer)
+                {
+                    data["slot"] = Math.Round(_spec.Slot, 2);
+                    data["foldFlap"] = Math.Round(_spec.EffectiveFoldFlap, 2);
+                    data["tabH"] = Math.Round(_spec.EffectiveTabH, 2);
+                    data["tabW"] = Math.Round(_spec.EffectiveTabW, 2);
+                    data["sideEar"] = Math.Round(_spec.EffectiveSideEar, 2);
+                    data["lidEar"] = Math.Round(_spec.EffectiveLidEar, 2);
+                    data["bevel"] = Math.Round(_spec.EffectiveBevel, 2);
+                }
+                if (_design != null && _design.SupportsPanelPositions && _design.Id != 71 && _design.Id != 72)
+                {
+                    data["topPanelPos"] = _spec.TopPanelPos;
+                    data["lockSlit"] = Math.Round(_spec.EffectiveLockSlit, 2);
+                }
+                if (_design != null && _design.IsSnapLockBottom)
+                {
+                    data["bottomMainPos"] = _spec.BottomMainPos;
+                    data["bottomDoubleLock"] = _spec.BottomDoubleLock;
+                    data["footH"] = Math.Round(_spec.EffectiveFootH, 2);
+                    data["footW"] = Math.Round(_spec.EffectiveFootW, 2);
+                }
+                if (_design != null && _design.HasGlueFlap)
+                {
+                    data["glue"] = Math.Round(_spec.Glue, 2);
+                }
+                if (_design != null && _design.IsParamApplicable("tuck"))
+                {
+                    data["tuck"] = Math.Round(_spec.Tuck, 2);
+                }
+                if (_design != null && _design.IsParamApplicable("gap") && !isMailer)
+                {
+                    data["gap"] = Math.Round(_spec.Gap, 2);
+                }
+                if (_design != null && _design.IsParamApplicable("lid"))
+                {
+                    data["lid"] = Math.Round(_spec.Lid > 0 ? _spec.Lid : _spec.H * 0.6, 2);
+                }
+                if (_design != null && _design.IsParamApplicable("hole"))
+                {
+                    data["hole"] = Math.Round(_spec.Hole, 2);
+                }
+                if (_design != null && _design.SupportsWindow && _spec.WinW > 0 && _spec.WinH > 0)
+                {
+                    data["winW"] = Math.Round(_spec.WinW, 2);
+                    data["winH"] = Math.Round(_spec.WinH, 2);
+                    data["offsetX"] = Math.Round(_spec.OffsetX, 2);
+                    data["offsetY"] = Math.Round(_spec.OffsetY, 2);
+                }
                 if (_design != null && _design.IsTubularCarton && _design.SupportsHeight)
                 {
                     int oMode = DielineSpec.DetectTubularOrientationMode(_spec.L, _spec.W, _spec.H);
@@ -1463,6 +2451,13 @@ namespace Toolbox.Dieline
                     data["bottomOrientationLabel"] = DielineSpec.GetTubularOrientationLabel(oMode);
                 }
             }
+
+            data["applicableParams"] = _design != null ? new List<string>(_design.GetApplicableParamKeys()) : new List<string>();
+            data["ignoredParams"] = new List<string>(_lastIgnoredParams);
+            data["ignoredParamDetails"] = new List<string>(_lastIgnoredParamDetails);
+            data["adaptedParams"] = new List<string>(_lastAdaptedParams);
+            data["boxProfile"] = _design != null && _design.Profile != null ? _design.Profile.ToDictionary() : new Dictionary<string, object>();
+
             data["valid"] = IsValid;
             if (_net != null)
             {
@@ -1484,6 +2479,8 @@ namespace Toolbox.Dieline
             {
                 data["warnings"] = new List<string>();
             }
+            data["structuredWarnings"] = _checkReport != null ? _checkReport.ToIssueDictionaries(false) : new List<Dictionary<string, object>>();
+            data["autoFixableCount"] = _checkReport != null ? _checkReport.GetAutoFixableIssues().Count : 0;
             data["missingFields"] = new List<string>(_missingFields);
             data["disclaimer"] = DielineCatalog.SamplingDisclaimer;
             return data;
@@ -1514,6 +2511,555 @@ namespace Toolbox.Dieline
             snap["outputRoot"] = OutputRoot ?? "";
             snap["lastOutputDir"] = LastOutputDir ?? "";
             return snap;
+        }
+
+        public DielineDesignSnapshot BuildDesignSnapshot(int blueprintMaxEdgePx = 1280)
+        {
+            if (_spec == null)
+                return DielineDesignSnapshot.Empty("当前包装刀线尚未初始化。");
+            if (!IsValid || _net == null)
+                return DielineDesignSnapshot.Empty(string.IsNullOrEmpty(_lastError) ? "当前包装刀线参数未通过几何校验。" : _lastError);
+
+            return BuildDesignSnapshotCore(_spec, _design, _net, Title, TaskId, blueprintMaxEdgePx);
+        }
+
+        public static DielineDesignSnapshot BuildDesignSnapshotFromSpec(
+            DielineSpec spec,
+            string sourceTabTitle = null,
+            string sourceTaskId = null,
+            int blueprintMaxEdgePx = 1280)
+        {
+            if (spec == null)
+                return DielineDesignSnapshot.Empty("刀线参数对象为空。");
+
+            DielineSpec copy = spec.Clone();
+            DielineDesign design = DielineCatalog.Get(copy.Id);
+            copy.Style = design.Family;
+
+            DielineNet net;
+            string err;
+            if (!DielineNet.TryBuild(copy, out net, out err) || net == null)
+                return DielineDesignSnapshot.Empty(string.IsNullOrWhiteSpace(err) ? "刀线几何构建失败。" : err);
+
+            string title = !string.IsNullOrWhiteSpace(sourceTabTitle) ? sourceTabTitle.Trim() : design.Title;
+            return BuildDesignSnapshotCore(copy, design, net, title, sourceTaskId ?? "", blueprintMaxEdgePx);
+        }
+
+        public static DielineDesignSnapshot BuildDesignSnapshotFromJson(string json, int blueprintMaxEdgePx = 1280)
+        {
+            if (string.IsNullOrWhiteSpace(json))
+                return DielineDesignSnapshot.Empty("刀线 JSON 内容为空。");
+            try
+            {
+                DielineSpec spec = DielineExporter.DeserializeSpecJson(json);
+                DielineDesign design = DielineCatalog.Get(spec.Id);
+                return BuildDesignSnapshotFromSpec(spec, design.Code + " " + design.Name + " (JSON)", "", blueprintMaxEdgePx);
+            }
+            catch (Exception ex)
+            {
+                return DielineDesignSnapshot.Empty("解析刀线 JSON 失败：" + ex.Message);
+            }
+        }
+
+        private static DielineDesignSnapshot BuildDesignSnapshotCore(
+            DielineSpec spec,
+            DielineDesign design,
+            DielineNet net,
+            string sourceTabTitle,
+            string sourceTaskId,
+            int blueprintMaxEdgePx)
+        {
+            DielineDesign effectiveDesign = design ?? DielineCatalog.Get(spec.Id);
+
+            // 1. Compute exact bounding box across all active layer paths
+            double minX = double.PositiveInfinity;
+            double minY = double.PositiveInfinity;
+            double maxX = double.NegativeInfinity;
+            double maxY = double.NegativeInfinity;
+
+            for (int pi = 0; pi < net.Parts.Count; pi++)
+            {
+                DielinePart part = net.Parts[pi];
+                for (int layer = 0; layer < DielineExporter.LayerCount; layer++)
+                {
+                    List<DielinePath> paths = part.GetPaths(layer);
+                    for (int k = 0; k < paths.Count; k++)
+                    {
+                        DielinePath path = paths[k];
+                        for (int j = 0; j < path.Count; j++)
+                        {
+                            Point pt = path[j];
+                            if (pt.X < minX) minX = pt.X;
+                            if (pt.Y < minY) minY = pt.Y;
+                            if (pt.X > maxX) maxX = pt.X;
+                            if (pt.Y > maxY) maxY = pt.Y;
+                        }
+                    }
+                }
+            }
+
+            if (double.IsInfinity(minX) || double.IsInfinity(minY) || maxX <= minX || maxY <= minY)
+            {
+                minX = 0.0;
+                minY = 0.0;
+                maxX = Math.Max(1.0, net.Width);
+                maxY = Math.Max(1.0, net.Height);
+            }
+
+            double offsetX = minX;
+            double offsetY = minY;
+            double flatW = Math.Round(Math.Max(1.0, maxX - minX), 3);
+            double flatH = Math.Round(Math.Max(1.0, maxY - minY), 3);
+
+            // 2. Flatten all 5 vector layers into normalized DielineSegmentDto coordinates (0..flatW, 0..flatH)
+            List<DielineSegmentDto> segments = new List<DielineSegmentDto>();
+            for (int pi = 0; pi < net.Parts.Count; pi++)
+            {
+                DielinePart part = net.Parts[pi];
+                for (int layer = 0; layer < DielineExporter.LayerCount; layer++)
+                {
+                    List<DielinePath> paths = part.GetPaths(layer);
+                    for (int k = 0; k < paths.Count; k++)
+                    {
+                        DielinePath path = paths[k];
+                        if (path == null || path.Count < 2)
+                            continue;
+                        for (int j = 0; j < path.Count - 1; j++)
+                        {
+                            AppendNormalizedSegment(segments, path[j], path[j + 1], offsetX, offsetY, layer);
+                        }
+                        if (path.Closed && path.Count >= 3)
+                        {
+                            AppendNormalizedSegment(segments, path[path.Count - 1], path[0], offsetX, offsetY, layer);
+                        }
+                    }
+                }
+            }
+
+            // 3. Estimate accurate panel zones for packaging artwork placement
+            List<DielinePanelZone> zones = BuildPanelZones(spec, effectiveDesign, net, offsetX, offsetY, flatW, flatH);
+
+            int paperIdx = PaperPreset.FindIndexByThickness(spec.Board);
+            string paperName = paperIdx > 0 ? PaperPreset.All[paperIdx].Name : ("自定义 " + DielineNet.FormatMm(spec.Board) + "mm");
+
+            DielineDesignSnapshot snap = new DielineDesignSnapshot();
+            snap.HasDieline = true;
+            snap.SourceTabTitle = !string.IsNullOrWhiteSpace(sourceTabTitle) ? sourceTabTitle : effectiveDesign.Title;
+            snap.SourceTaskId = sourceTaskId ?? "";
+            snap.BoxId = effectiveDesign.Id;
+            snap.BoxCode = effectiveDesign.Code ?? "";
+            snap.BoxName = effectiveDesign.Name ?? "";
+            snap.Category = effectiveDesign.Group ?? "";
+            snap.StyleFamily = effectiveDesign.Family.ToString();
+            snap.LengthMm = Math.Round(spec.L, 2);
+            snap.WidthMm = Math.Round(spec.W, 2);
+            snap.HeightMm = Math.Round(spec.H, 2);
+            snap.PaperThicknessMm = Math.Round(spec.Board, 2);
+            snap.PaperName = paperName;
+            snap.SizeBasisName = DielineSpec.GetBasisDisplayName(spec.Basis);
+            snap.FlatWidthMm = flatW;
+            snap.FlatHeightMm = flatH;
+            snap.OffsetXMm = Math.Round(offsetX, 3);
+            snap.OffsetYMm = Math.Round(offsetY, 3);
+            snap.SpecJson = DielineExporter.SerializeSpecJson(spec);
+            snap.Segments = segments;
+            snap.PanelZones = zones;
+            snap.BlueprintPngBytes = RenderBlueprintPngBytes(snap, blueprintMaxEdgePx);
+            return snap;
+        }
+
+        private static void AppendNormalizedSegment(
+            List<DielineSegmentDto> list,
+            Point a,
+            Point b,
+            double offsetX,
+            double offsetY,
+            int layer)
+        {
+            double x1 = Math.Round(a.X - offsetX, 4);
+            double y1 = Math.Round(a.Y - offsetY, 4);
+            double x2 = Math.Round(b.X - offsetX, 4);
+            double y2 = Math.Round(b.Y - offsetY, 4);
+            if (Math.Abs(x1) < 0.00005) x1 = 0.0;
+            if (Math.Abs(y1) < 0.00005) y1 = 0.0;
+            if (Math.Abs(x2) < 0.00005) x2 = 0.0;
+            if (Math.Abs(y2) < 0.00005) y2 = 0.0;
+            double dx = x2 - x1;
+            double dy = y2 - y1;
+            if (dx * dx + dy * dy < 0.000001)
+                return;
+            list.Add(new DielineSegmentDto(x1, y1, x2, y2, layer));
+        }
+
+        private static List<DielinePanelZone> BuildPanelZones(
+            DielineSpec spec,
+            DielineDesign design,
+            DielineNet net,
+            double offsetX,
+            double offsetY,
+            double flatW,
+            double flatH)
+        {
+            List<DielinePanelZone> zones = new List<DielinePanelZone>();
+            if (net == null || net.Parts.Count == 0)
+            {
+                AddZoneClamped(zones, "front", "正面", flatW * 0.1, flatH * 0.1, flatW * 0.8, flatH * 0.8, "front", flatW, flatH);
+                return zones;
+            }
+
+            double delta = spec.Basis == 1 ? spec.Board : (spec.Basis == 2 ? -spec.Board : 0.0);
+            double effL = Math.Max(10.0, spec.L + delta);
+            double effW = Math.Max(10.0, spec.W + delta);
+            double effH = Math.Max(10.0, spec.H + delta);
+
+            DielinePart p0 = net.Parts[0];
+            double fx = p0.Face.X - offsetX;
+            double fy = p0.Face.Y - offsetY;
+            double fw = p0.Face.Width;
+            double fh = p0.Face.Height;
+            double bLeft = p0.Bounds.Left - offsetX;
+            double bTop = p0.Bounds.Top - offsetY;
+            double bRight = p0.Bounds.Right - offsetX;
+            double bBottom = p0.Bounds.Bottom - offsetY;
+
+            DielineStyleId fam = design.Family;
+            bool isFactoryMailer = design.Id >= 215 && design.Id <= 222;
+
+            if (fam == DielineStyleId.Mailer || fam == DielineStyleId.MailerLock || fam == DielineStyleId.Return)
+            {
+                if (isFactoryMailer)
+                {
+                    // FactoryMailer: Bottom = Face(0,0,L,W), BackWall = (0,W,L,H), TopLid(Hero Front) = (0,W+H,L,W), FrontTuckWall = (0,W+H+W,L,H)
+                    AddZoneClamped(zones, "front", "主顶盖 · 正面", fx, fy + effW + effH, effL, effW, "front", flatW, flatH);
+                    AddZoneClamped(zones, "bottom", "底面", fx, fy, effL, effW, "bottom", flatW, flatH);
+                    AddZoneClamped(zones, "back", "后侧壁", fx, fy + effW, effL, effH, "back", flatW, flatH);
+                    AddZoneClamped(zones, "top", "前翻盖壁", fx, fy + effW + effH + effW, effL, effH, "flap", flatW, flatH);
+                    AddZoneClamped(zones, "left", "左侧壁", fx - effH, fy, effH, effW, "left", flatW, flatH);
+                    AddZoneClamped(zones, "right", "右侧壁", fx + effL, fy, effH, effW, "right", flatW, flatH);
+                }
+                else
+                {
+                    // Classic Mailer: Lid(Hero Front) sits ABOVE Bottom at y = -H - W
+                    AddZoneClamped(zones, "front", "主顶盖 · 正面", fx, fy - effH - effW, effL, effW, "front", flatW, flatH);
+                    AddZoneClamped(zones, "bottom", "底面", fx, fy, effL, effW, "bottom", flatW, flatH);
+                    AddZoneClamped(zones, "back", "后侧壁", fx, fy - effH, effL, effH, "back", flatW, flatH);
+                    AddZoneClamped(zones, "flap", "前翻盖壁", fx, fy - effH - effW - effH, effL, effH, "flap", flatW, flatH);
+                    AddZoneClamped(zones, "left", "左侧壁", fx - effH, fy, effH, effW, "left", flatW, flatH);
+                    AddZoneClamped(zones, "right", "右侧壁", fx + effL, fy, effH, effW, "right", flatW, flatH);
+                }
+            }
+            else if (fam == DielineStyleId.LidBase && net.Parts.Count >= 2)
+            {
+                DielinePart lidPart = net.Parts[1];
+                double lfx = lidPart.Face.X - offsetX;
+                double lfy = lidPart.Face.Y - offsetY;
+                double lfw = lidPart.Face.Width;
+                double lfh = lidPart.Face.Height;
+                double lidH = spec.Lid > 0 ? spec.Lid : effH * 0.6;
+
+                AddZoneClamped(zones, "front", "上盖主面 · 正面", lfx, lfy, lfw, lfh, "front", flatW, flatH);
+                AddZoneClamped(zones, "top", "上盖前侧边", lfx, lfy + lfh, lfw, lidH, "top", flatW, flatH);
+                AddZoneClamped(zones, "back", "上盖后侧边", lfx, lfy - lidH, lfw, lidH, "back", flatW, flatH);
+                AddZoneClamped(zones, "left", "上盖左侧边", lfx - lidH, lfy, lidH, lfh, "left", flatW, flatH);
+                AddZoneClamped(zones, "right", "上盖右侧边", lfx + lfw, lfy, lidH, lfh, "right", flatW, flatH);
+                AddZoneClamped(zones, "bottom", "底托主面", fx, fy, fw, fh, "bottom", flatW, flatH);
+            }
+            else if (fam == DielineStyleId.Book && net.Parts.Count >= 4)
+            {
+                // Book box parts: 底托, 面板, 书脊, 背板, 外包纸
+                DielinePart coverPart = net.Parts.FirstOrDefault(p => string.Equals(p.Name, "面板", StringComparison.Ordinal));
+                DielinePart spinePart = net.Parts.FirstOrDefault(p => string.Equals(p.Name, "书脊", StringComparison.Ordinal));
+                DielinePart backPart = net.Parts.FirstOrDefault(p => string.Equals(p.Name, "背板", StringComparison.Ordinal));
+                DielinePart wrapPart = net.Parts.FirstOrDefault(p => string.Equals(p.Name, "外包纸", StringComparison.Ordinal));
+
+                if (coverPart != null)
+                    AddZoneClamped(zones, "front", "封面 · 面板", coverPart.Face.X - offsetX, coverPart.Face.Y - offsetY, coverPart.Face.Width, coverPart.Face.Height, "front", flatW, flatH);
+                if (spinePart != null)
+                    AddZoneClamped(zones, "spine", "书脊", spinePart.Face.X - offsetX, spinePart.Face.Y - offsetY, spinePart.Face.Width, spinePart.Face.Height, "spine", flatW, flatH);
+                if (backPart != null)
+                    AddZoneClamped(zones, "back", "封底 · 背板", backPart.Face.X - offsetX, backPart.Face.Y - offsetY, backPart.Face.Width, backPart.Face.Height, "back", flatW, flatH);
+                AddZoneClamped(zones, "bottom", "底托", fx, fy, fw, fh, "bottom", flatW, flatH);
+                if (wrapPart != null)
+                    AddZoneClamped(zones, "wrap", "外包纸展开", wrapPart.Face.X - offsetX, wrapPart.Face.Y - offsetY, wrapPart.Face.Width, wrapPart.Face.Height, "lid", flatW, flatH);
+            }
+            else if (fam == DielineStyleId.Drawer && net.Parts.Count >= 2)
+            {
+                DielinePart sleeve = net.Parts[1];
+                double sfx = sleeve.Face.X - offsetX;
+                double sfy = sleeve.Face.Y - offsetY;
+                double sfw = sleeve.Face.Width;
+                double sfh = sleeve.Face.Height;
+                AddZoneClamped(zones, "front", "外袖套 · 正面", sfx, sfy, sfw, sfh, "front", flatW, flatH);
+                if (sfx + sfw + effH <= sleeve.Bounds.Right - offsetX + 1.0)
+                    AddZoneClamped(zones, "right", "外袖套 · 侧面", sfx + sfw, sfy, effH, sfh, "right", flatW, flatH);
+                if (sfx + sfw + effH + sfw <= sleeve.Bounds.Right - offsetX + 1.0)
+                    AddZoneClamped(zones, "back", "外袖套 · 背面", sfx + sfw + effH, sfy, sfw, sfh, "back", flatW, flatH);
+                AddZoneClamped(zones, "bottom", "内抽屉底托", fx, fy, fw, fh, "bottom", flatW, flatH);
+            }
+            else if (fam == DielineStyleId.Tray)
+            {
+                AddZoneClamped(zones, "front", "底托主面", fx, fy, fw, fh, "front", flatW, flatH);
+                if (fy - bTop >= effH * 0.7)
+                    AddZoneClamped(zones, "top", "上侧壁", fx, fy - effH, fw, effH, "top", flatW, flatH);
+                if (bBottom - (fy + fh) >= effH * 0.7)
+                    AddZoneClamped(zones, "bottom", "下侧壁", fx, fy + fh, fw, effH, "bottom", flatW, flatH);
+                if (fx - bLeft >= effH * 0.7)
+                    AddZoneClamped(zones, "left", "左侧壁", fx - effH, fy, effH, fh, "left", flatW, flatH);
+                if (bRight - (fx + fw) >= effH * 0.7)
+                    AddZoneClamped(zones, "right", "右侧壁", fx + fw, fy, effH, fh, "right", flatW, flatH);
+            }
+            else if (fam == DielineStyleId.Reverse
+                || fam == DielineStyleId.Straight
+                || fam == DielineStyleId.Lock
+                || fam == DielineStyleId.Hanger
+                || fam == DielineStyleId.Case
+                || fam == DielineStyleId.HalfCase
+                || fam == DielineStyleId.Handle
+                || fam == DielineStyleId.Sleeve
+                || fam == DielineStyleId.Band
+                || fam == DielineStyleId.Tissue
+                || fam == DielineStyleId.Display)
+            {
+                // Strip / tubular carton layout: Panel 0 (Front L×H), Panel 1 (Right W×H), Panel 2 (Back L×H), Panel 3 (Left W×H)
+                AddZoneClamped(zones, "front", "正面", fx, fy, fw, fh, "front", flatW, flatH);
+                if (fx + fw + effW <= bRight + 1.5)
+                    AddZoneClamped(zones, "right", "右侧面", fx + fw, fy, effW, fh, "right", flatW, flatH);
+                if (fx + fw + effW + fw <= bRight + 1.5)
+                    AddZoneClamped(zones, "back", "背面", fx + fw + effW, fy, fw, fh, "back", flatW, flatH);
+                if (fx + 2 * fw + 2 * effW <= bRight + 1.5)
+                    AddZoneClamped(zones, "left", "左侧面", fx + 2 * fw + effW, fy, effW, fh, "left", flatW, flatH);
+
+                // Top lid above Panel 0 or Panel 2
+                if (fam != DielineStyleId.Band && fam != DielineStyleId.Sleeve && fy - bTop >= effW * 0.65)
+                {
+                    double topX = (spec.TopPanelPos == 1 && fx + fw + effW + fw <= bRight + 1.5)
+                        ? (fx + fw + effW)
+                        : fx;
+                    AddZoneClamped(zones, "top", "顶盖", topX, fy - effW, fw, effW, "top", flatW, flatH);
+                }
+
+                // Bottom panel below Panel 0 or Panel 2
+                if (fam != DielineStyleId.Band && fam != DielineStyleId.Sleeve && bBottom - (fy + fh) >= effW * 0.55)
+                {
+                    double botDepth = Math.Min(effW, bBottom - (fy + fh));
+                    double botX = (spec.BottomMainPos == 1 && fx + fw + effW + fw <= bRight + 1.5)
+                        ? (fx + fw + effW)
+                        : fx;
+                    AddZoneClamped(zones, "bottom", "底面", botX, fy + fh, fw, botDepth, "bottom", flatW, flatH);
+                }
+            }
+            else
+            {
+                // Generic / Flat / Bag / Custom fallback: expose primary Face of each part
+                for (int pi = 0; pi < net.Parts.Count; pi++)
+                {
+                    DielinePart pt = net.Parts[pi];
+                    string role = pi == 0 ? "front" : (pi == 1 ? "back" : "flap");
+                    string key = pi == 0 ? "front" : ("part_" + pi);
+                    string lbl = !string.IsNullOrWhiteSpace(pt.Name) ? pt.Name : (pi == 0 ? "主视觉面" : ("分件 " + (pi + 1)));
+                    Rect r = (!pt.Face.IsEmpty && pt.Face.Width >= 4.0 && pt.Face.Height >= 4.0) ? pt.Face : pt.Bounds;
+                    AddZoneClamped(zones, key, lbl, r.X - offsetX, r.Y - offsetY, r.Width, r.Height, role, flatW, flatH);
+                }
+            }
+
+            if (zones.Count == 0)
+            {
+                AddZoneClamped(zones, "front", "主视觉面", flatW * 0.08, flatH * 0.08, flatW * 0.84, flatH * 0.84, "front", flatW, flatH);
+            }
+            return zones;
+        }
+
+        private static void AddZoneClamped(
+            List<DielinePanelZone> list,
+            string key,
+            string label,
+            double x,
+            double y,
+            double w,
+            double h,
+            string role,
+            double flatW,
+            double flatH)
+        {
+            if (double.IsNaN(x) || double.IsNaN(y) || double.IsNaN(w) || double.IsNaN(h))
+                return;
+            double left = Math.Max(0.0, Math.Min(flatW, x));
+            double top = Math.Max(0.0, Math.Min(flatH, y));
+            double right = Math.Max(left, Math.Min(flatW, x + w));
+            double bottom = Math.Max(top, Math.Min(flatH, y + h));
+            double cw = Math.Round(right - left, 2);
+            double ch = Math.Round(bottom - top, 2);
+            if (cw < 4.0 || ch < 4.0)
+                return;
+
+            list.Add(new DielinePanelZone
+            {
+                Key = key ?? "",
+                Label = label ?? "",
+                XMm = Math.Round(left, 2),
+                YMm = Math.Round(top, 2),
+                WidthMm = cw,
+                HeightMm = ch,
+                Role = role ?? ""
+            });
+        }
+
+        private static byte[] RenderBlueprintPngBytes(DielineDesignSnapshot snap, int maxEdgePx)
+        {
+            if (snap == null || !snap.HasDieline || snap.FlatWidthMm <= 0.1 || snap.FlatHeightMm <= 0.1)
+                return null;
+
+            try
+            {
+                int targetMax = Math.Max(320, Math.Min(2048, maxEdgePx > 0 ? maxEdgePx : 1280));
+                const float headerH = 44f;
+                const float footerH = 26f;
+                const float pad = 42f;
+
+                double aspect = snap.FlatWidthMm / snap.FlatHeightMm;
+                int availMaxW = targetMax - (int)(pad * 2);
+                int availMaxH = targetMax - (int)(pad * 2 + headerH + footerH);
+                double drawW, drawH;
+                if (aspect >= 1.0)
+                {
+                    drawW = availMaxW;
+                    drawH = drawW / aspect;
+                    if (drawH > availMaxH)
+                    {
+                        drawH = availMaxH;
+                        drawW = drawH * aspect;
+                    }
+                }
+                else
+                {
+                    drawH = availMaxH;
+                    drawW = drawH * aspect;
+                    if (drawW > availMaxW)
+                    {
+                        drawW = availMaxW;
+                        drawH = drawW / aspect;
+                    }
+                }
+
+                int bmpW = Math.Max(360, (int)Math.Ceiling(drawW + pad * 2));
+                int bmpH = Math.Max(280, (int)Math.Ceiling(drawH + pad * 2 + headerH + footerH));
+                double scale = Math.Min(drawW / snap.FlatWidthMm, drawH / snap.FlatHeightMm);
+                float ox = (float)((bmpW - snap.FlatWidthMm * scale) * 0.5);
+                float oy = (float)(headerH + pad + (drawH - snap.FlatHeightMm * scale) * 0.5);
+
+                using (Drawing.Bitmap bmp = new Drawing.Bitmap(bmpW, bmpH, DrawingImaging.PixelFormat.Format32bppArgb))
+                using (Drawing.Graphics g = Drawing.Graphics.FromImage(bmp))
+                {
+                    g.SmoothingMode = Drawing2D.SmoothingMode.AntiAlias;
+                    g.TextRenderingHint = DrawingText.TextRenderingHint.ClearTypeGridFit;
+                    g.Clear(Drawing.Color.White);
+
+                    // Subtle panel zone tint & structural labels so both designers and multimodal AI identify Front/Back/Top/Side
+                    if (snap.PanelZones != null && snap.PanelZones.Count > 0)
+                    {
+                        using (Drawing.SolidBrush frontTint = new Drawing.SolidBrush(Drawing.Color.FromArgb(14, 37, 99, 235)))
+                        using (Drawing.SolidBrush sideTint = new Drawing.SolidBrush(Drawing.Color.FromArgb(7, 15, 23, 42)))
+                        using (Drawing.SolidBrush lblBrush = new Drawing.SolidBrush(Drawing.Color.FromArgb(120, 71, 85, 105)))
+                        using (Drawing.StringFormat sf = new Drawing.StringFormat { Alignment = Drawing.StringAlignment.Center, LineAlignment = Drawing.StringAlignment.Center })
+                        {
+                            for (int i = 0; i < snap.PanelZones.Count; i++)
+                            {
+                                DielinePanelZone z = snap.PanelZones[i];
+                                if (z == null || z.WidthMm <= 0 || z.HeightMm <= 0) continue;
+                                float zx = ox + (float)(z.XMm * scale);
+                                float zy = oy + (float)(z.YMm * scale);
+                                float zw = (float)(z.WidthMm * scale);
+                                float zh = (float)(z.HeightMm * scale);
+                                bool isFront = string.Equals(z.Role, "front", StringComparison.OrdinalIgnoreCase);
+                                g.FillRectangle(isFront ? frontTint : sideTint, zx, zy, zw, zh);
+
+                                if (zw >= 36f && zh >= 20f && !string.IsNullOrWhiteSpace(z.Label))
+                                {
+                                    float fontSize = Math.Max(8f, Math.Min(12.5f, Math.Min(zw * 0.14f, zh * 0.24f)));
+                                    using (Drawing.Font zf = new Drawing.Font("Microsoft YaHei UI", fontSize, isFront ? Drawing.FontStyle.Bold : Drawing.FontStyle.Regular, Drawing.GraphicsUnit.Pixel))
+                                    {
+                                        string txt = isFront ? (z.Label + " (FRONT)") : z.Label;
+                                        g.DrawString(txt, zf, lblBrush, new Drawing.RectangleF(zx + 2f, zy + 2f, zw - 4f, zh - 4f), sf);
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    // Draw all 5 CAD layers (Guide/Glue -> Crease -> ReverseCrease -> Perf -> Cut on top)
+                    int[] drawOrder = new int[] { 3, 1, 4, 2, 0 };
+                    using (Drawing.Pen cutPen = new Drawing.Pen(Drawing.Color.FromArgb(215, 43, 88), 1.85f))
+                    using (Drawing.Pen creasePen = new Drawing.Pen(Drawing.Color.FromArgb(20, 106, 199), 1.35f))
+                    using (Drawing.Pen perfPen = new Drawing.Pen(Drawing.Color.FromArgb(0, 132, 103), 1.35f))
+                    using (Drawing.Pen gluePen = new Drawing.Pen(Drawing.Color.FromArgb(170, 100, 0), 1.2f))
+                    using (Drawing.Pen revPen = new Drawing.Pen(Drawing.Color.FromArgb(147, 51, 234), 1.35f))
+                    {
+                        cutPen.LineJoin = Drawing2D.LineJoin.Round;
+                        creasePen.DashPattern = new float[] { 5f, 3.5f };
+                        perfPen.DashPattern = new float[] { 2.5f, 2f };
+                        gluePen.DashPattern = new float[] { 2f, 3f };
+                        revPen.DashPattern = new float[] { 6f, 2.5f, 1.8f, 2.5f };
+
+                        for (int oi = 0; oi < drawOrder.Length; oi++)
+                        {
+                            int layer = drawOrder[oi];
+                            Drawing.Pen pen = layer == 0 ? cutPen
+                                : (layer == 1 ? creasePen
+                                : (layer == 2 ? perfPen
+                                : (layer == 3 ? gluePen : revPen)));
+
+                            for (int i = 0; i < snap.Segments.Count; i++)
+                            {
+                                DielineSegmentDto seg = snap.Segments[i];
+                                if (seg.Layer != layer) continue;
+                                float x1 = ox + (float)(seg.X1 * scale);
+                                float y1 = oy + (float)(seg.Y1 * scale);
+                                float x2 = ox + (float)(seg.X2 * scale);
+                                float y2 = oy + (float)(seg.Y2 * scale);
+                                g.DrawLine(pen, x1, y1, x2, y2);
+                            }
+                        }
+                    }
+
+                    // Header title & overall dimension callout lines
+                    float netPxW = (float)(snap.FlatWidthMm * scale);
+                    float netPxH = (float)(snap.FlatHeightMm * scale);
+                    using (Drawing.Pen dimPen = new Drawing.Pen(Drawing.Color.FromArgb(148, 163, 184), 1.0f))
+                    using (Drawing.SolidBrush titleBrush = new Drawing.SolidBrush(Drawing.Color.FromArgb(30, 41, 59)))
+                    using (Drawing.SolidBrush dimBrush = new Drawing.SolidBrush(Drawing.Color.FromArgb(71, 85, 105)))
+                    using (Drawing.Font titleFont = new Drawing.Font("Microsoft YaHei UI", 13f, Drawing.FontStyle.Bold, Drawing.GraphicsUnit.Pixel))
+                    using (Drawing.Font dimFont = new Drawing.Font("Microsoft YaHei UI", 10.5f, Drawing.FontStyle.Regular, Drawing.GraphicsUnit.Pixel))
+                    using (Drawing.StringFormat centerSf = new Drawing.StringFormat { Alignment = Drawing.StringAlignment.Center, LineAlignment = Drawing.StringAlignment.Center })
+                    {
+                        string hdr = snap.BoxCode + " " + snap.BoxName + "  ·  "
+                            + DielineNet.FormatMm(snap.LengthMm) + "×" + DielineNet.FormatMm(snap.WidthMm) + "×" + DielineNet.FormatMm(snap.HeightMm) + " mm  ·  "
+                            + snap.PaperName + " (" + DielineNet.FormatMm(snap.PaperThicknessMm) + " mm)";
+                        g.DrawString(hdr, titleFont, titleBrush, new Drawing.RectangleF(12f, 8f, bmpW - 24f, 26f), centerSf);
+
+                        // Top overall flat width callout
+                        float dimY = oy - 16f;
+                        g.DrawLine(dimPen, ox, dimY, ox + netPxW, dimY);
+                        g.DrawLine(dimPen, ox, dimY - 4f, ox, dimY + 4f);
+                        g.DrawLine(dimPen, ox + netPxW, dimY - 4f, ox + netPxW, dimY + 4f);
+                        g.DrawString("展开宽 " + DielineNet.FormatMm(snap.FlatWidthMm) + " mm × 高 " + DielineNet.FormatMm(snap.FlatHeightMm) + " mm",
+                            dimFont, dimBrush, new Drawing.RectangleF(ox, dimY - 16f, netPxW, 15f), centerSf);
+
+                        // Bottom legend
+                        string legend = "红实线 = 刀线 Cut   ·   蓝虚线 = 压痕 Crease   ·   绿虚线 = 易撕 Perf   ·   紫点划线 = 反压线";
+                        g.DrawString(legend, dimFont, dimBrush, new Drawing.RectangleF(12f, bmpH - footerH + 2f, bmpW - 24f, footerH - 4f), centerSf);
+                    }
+
+                    using (MemoryStream ms = new MemoryStream())
+                    {
+                        bmp.Save(ms, DrawingImaging.ImageFormat.Png);
+                        return ms.ToArray();
+                    }
+                }
+            }
+            catch
+            {
+                return null;
+            }
         }
 
         public string BuildLiveUiSummary()
@@ -1553,6 +3099,20 @@ namespace Toolbox.Dieline
                 sb.Append("，盖耳=").Append(DielineNet.FormatMm(_spec.EffectiveLidEar));
                 sb.Append("，斜距=").Append(DielineNet.FormatMm(_spec.EffectiveBevel)).Append("mm");
             }
+            if (_design.SupportsWindow && _spec.WinW > 0 && _spec.WinH > 0)
+            {
+                sb.Append("；开窗=").Append(DielineNet.FormatMm(_spec.WinW)).Append("×").Append(DielineNet.FormatMm(_spec.WinH)).Append("mm");
+            }
+            if (_spec.Board >= 0.5)
+            {
+                double inL, inW, inH, cL, cW, cH, outL, outW, outH;
+                _spec.ComputeDimensionEnvelope(out inL, out inW, out inH, out cL, out cW, out cH, out outL, out outW, out outH);
+                sb.Append("；有效内空 ").Append(DielineNet.FormatMm(inL)).Append("×").Append(DielineNet.FormatMm(inW));
+                if (_design.SupportsHeight) sb.Append("×").Append(DielineNet.FormatMm(inH));
+                sb.Append("mm / 外径 ").Append(DielineNet.FormatMm(outL)).Append("×").Append(DielineNet.FormatMm(outW));
+                if (_design.SupportsHeight) sb.Append("×").Append(DielineNet.FormatMm(outH));
+                sb.Append("mm");
+            }
             if (_net != null)
             {
                 sb.Append("；展开 ").Append(DielineNet.FormatMm(_net.Width)).Append("×").Append(DielineNet.FormatMm(_net.Height)).Append("mm");
@@ -1574,7 +3134,11 @@ namespace Toolbox.Dieline
             }
             if (_checkReport != null && _checkReport.HasWarnings)
             {
-                sb.Append("；").Append(_checkReport.WarningCount).Append("项工艺提醒");
+                List<DielineIssue> warns = _checkReport.Issues.Where(i => i.Severity == DielineIssueSeverity.Warning).ToList();
+                string codes = string.Join(",", warns.Select(w => w.Code).Take(4).ToArray());
+                int fixCnt = _checkReport.GetAutoFixableIssues().Count;
+                sb.Append("；").Append(warns.Count).Append("项工艺提醒[").Append(codes).Append("]");
+                if (fixCnt > 0) sb.Append("(可自动修复").Append(fixCnt).Append("项)");
             }
             return sb.ToString();
         }

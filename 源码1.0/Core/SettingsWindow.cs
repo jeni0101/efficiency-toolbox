@@ -109,6 +109,7 @@ namespace Toolbox.Core
         private string _currentSectionKey = SectionAppearance;
         private string _currentPluginKey = "";
         private bool _syncing;
+        private bool _isApplyingLocalAppearance;
         private bool _suppressCloseConfirm;
 
         private ImportantSettingsDraft _importantDraft;
@@ -139,6 +140,7 @@ namespace Toolbox.Core
 
         public event Action<SettingsStore> SettingsSaved;
         public event Action<string> AppearanceChanged;
+        public event Action<ShellDockSide> LayoutDockSideChanged;
         public event Action<string> OutputRootChanged;
 
         public string CurrentSectionKey { get { return _currentSectionKey; } }
@@ -206,6 +208,7 @@ namespace Toolbox.Core
 
             UiMotion.UserReducedMotion = _settings.ReduceMotion;
             UiTheme.ThemeChanged += OnGlobalThemeChanged;
+            _settings.Changed += OnSettingsStoreChanged;
 
             string startSection = NormalizeSectionKey(initialSectionKey);
             if (!string.IsNullOrWhiteSpace(initialPluginKey))
@@ -469,6 +472,23 @@ namespace Toolbox.Core
             }));
         }
 
+        private void OnSettingsStoreChanged(SettingsStore store, string scope)
+        {
+            if (_isApplyingLocalAppearance || Dispatcher == null || Dispatcher.HasShutdownStarted)
+                return;
+            if (!string.Equals(scope, "layout", StringComparison.OrdinalIgnoreCase)
+                && !string.Equals(scope, "appearance", StringComparison.OrdinalIgnoreCase))
+                return;
+
+            Dispatcher.BeginInvoke(new Action(delegate
+            {
+                if (_isApplyingLocalAppearance)
+                    return;
+                if (_currentSectionKey == SectionAppearance && string.IsNullOrWhiteSpace(GetSearchQuery()))
+                    RenderCurrentPage();
+            }));
+        }
+
         private void OnWindowClosing(object sender, CancelEventArgs e)
         {
             if (!HasUnsavedChanges || _suppressCloseConfirm)
@@ -493,6 +513,8 @@ namespace Toolbox.Core
         private void OnWindowClosed(object sender, EventArgs e)
         {
             UiTheme.ThemeChanged -= OnGlobalThemeChanged;
+            if (_settings != null)
+                _settings.Changed -= OnSettingsStoreChanged;
             CancelPendingConnectionTest();
         }
 
@@ -789,6 +811,46 @@ namespace Toolbox.Core
                 UiFeedback.ToastSuccess("已切换外观主题：" + item.Content.ToString(), this);
             };
             cardStack.Children.Add(BuildSettingRow("主题模式", "支持深色（默认）、浅色与跟随 Windows 系统设置实时联动", themeCombo, true, null));
+
+            ComboBox dockSideCombo = new ComboBox
+            {
+                Name = "LayoutDockSideCombo",
+                Width = 200,
+                Height = 32
+            };
+            AutomationProperties.SetName(dockSideCombo, "界面布局方向");
+            dockSideCombo.Items.Add(new ComboBoxItem { Content = "默认（右侧导航）", Tag = SettingsStore.DockSideRight });
+            dockSideCombo.Items.Add(new ComboBoxItem { Content = "镜像（左侧导航）", Tag = SettingsStore.DockSideLeft });
+            _syncing = true;
+            try
+            {
+                SelectComboByTag(dockSideCombo, _settings.LayoutDockSide);
+            }
+            finally
+            {
+                _syncing = false;
+            }
+            dockSideCombo.SelectionChanged += delegate
+            {
+                if (_syncing) return;
+                ComboBoxItem item = dockSideCombo.SelectedItem as ComboBoxItem;
+                if (item == null || item.Tag == null) return;
+                string sideStr = item.Tag.ToString();
+                ShellDockSide side = ShellLayoutController.ParseDockSide(sideStr);
+                _isApplyingLocalAppearance = true;
+                try
+                {
+                    _settings.ApplyLayoutDockSide(sideStr, true);
+                }
+                finally
+                {
+                    _isApplyingLocalAppearance = false;
+                }
+                RaiseLayoutDockSideChanged(side);
+                RaiseAppearanceChanged("layoutDockSide:" + sideStr);
+                UiFeedback.ToastSuccess(side == ShellDockSide.Left ? "已切换为左侧镜像布局" : "已切换为右侧默认布局", this);
+            };
+            cardStack.Children.Add(BuildSettingRow("界面布局方向", "将工具、插件、帮助中心与设置导航栏及 AI 栏置于右侧（默认）或左侧（镜像），即时平滑切换", dockSideCombo, true, null));
 
             CheckBox reduceToggle = BuildToggleSwitch(_settings.ReduceMotion);
             AutomationProperties.SetName(reduceToggle, "减少动效");
@@ -1960,6 +2022,7 @@ namespace Toolbox.Core
         {
             List<SearchEntry> list = new List<SearchEntry>();
             list.Add(new SearchEntry { Title = "主题模式（深色 / 浅色 / 跟随系统）", CategoryPath = "通用 / 外观", Description = "实时切换深浅主题或跟随 Windows 系统设置", Keywords = "主题 浅色 深色 暗黑 系统 配色 appearance light dark", SectionKey = SectionAppearance });
+            list.Add(new SearchEntry { Title = "界面布局方向（右侧默认 / 左侧镜像）", CategoryPath = "通用 / 外观", Description = "将工具、插件、帮助中心、设置导航栏与 AI 栏切换至右侧或左侧镜像布局", Keywords = "镜像 布局 左侧 右侧 侧栏 导航 切换 方向 mirror left right dock layout", SectionKey = SectionAppearance });
             list.Add(new SearchEntry { Title = "减少动效", CategoryPath = "通用 / 外观", Description = "关闭非必要界面过渡与窗口收展动画", Keywords = "动效 动画 减少 流畅 motion", SectionKey = SectionAppearance });
             list.Add(new SearchEntry { Title = "工作区右栏仅显示图标", CategoryPath = "通用 / 外观", Description = "控制工具工作区右侧导航栏展开偏好", Keywords = "侧栏 右栏 导航 折叠 sidebar", SectionKey = SectionAppearance });
             list.Add(new SearchEntry { Title = "关闭运行中任务前确认", CategoryPath = "通用 / 外观", Description = "任务进行中防误关提示", Keywords = "确认 关闭 忙碌 保护", SectionKey = SectionAppearance });
@@ -2416,15 +2479,27 @@ namespace Toolbox.Core
         {
             if (_currentSectionKey == SectionAppearance)
             {
-                _settings.ApplyAppearanceOption(SettingsStore.ThemeDark, false, true);
-                _settings.SidebarCollapsed = true;
-                _settings.ConfirmOnCloseBusy = true;
-                try { _settings.Save(); } catch { }
+                bool wasMirrored = _settings.IsMirroredLayout;
+                _isApplyingLocalAppearance = true;
+                try
+                {
+                    _settings.ApplyAppearanceOption(SettingsStore.ThemeDark, false, false);
+                    _settings.LayoutDockSide = SettingsStore.DockSideRight;
+                    _settings.SidebarCollapsed = true;
+                    _settings.ConfirmOnCloseBusy = true;
+                    try { _settings.Save(); } catch { }
+                }
+                finally
+                {
+                    _isApplyingLocalAppearance = false;
+                }
                 UiMotion.UserReducedMotion = false;
                 UiTheme.ApplyTheme(true);
                 RaiseAppearanceChanged("reset");
+                if (wasMirrored)
+                    RaiseLayoutDockSideChanged(ShellDockSide.Right);
                 RenderCurrentPage();
-                UiFeedback.ToastSuccess("外观已恢复默认（深色主题，即时生效）", this);
+                UiFeedback.ToastSuccess("外观已恢复默认（深色主题 · 右侧默认布局，即时生效）", this);
                 return;
             }
 
@@ -2824,6 +2899,15 @@ namespace Toolbox.Core
             if (cb != null)
             {
                 try { cb(key); } catch { }
+            }
+        }
+
+        private void RaiseLayoutDockSideChanged(ShellDockSide side)
+        {
+            Action<ShellDockSide> cb = LayoutDockSideChanged;
+            if (cb != null)
+            {
+                try { cb(side); } catch { }
             }
         }
 
