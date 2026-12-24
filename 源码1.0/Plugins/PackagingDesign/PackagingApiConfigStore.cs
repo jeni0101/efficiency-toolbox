@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Security.Cryptography;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Web.Script.Serialization;
 using Toolbox.Core;
 
@@ -34,22 +35,45 @@ namespace Toolbox.PackagingDesign
 
     public sealed class PackagingApiConfigStore
     {
-        public const int CurrentSchemaVersion = 1;
+        public const int CurrentSchemaVersion = 2;
         public const string ConfigFileName = "packaging_design_config.json";
+        public const string DefaultImageModel = "gpt-image-2.6";
         public const int DefaultTimeoutSeconds = 120;
         public const int MinTimeoutSeconds = 15;
         public const int MaxTimeoutSeconds = 600;
 
-        public const string PresetGeminiNative = "GeminiNative";
         public const string PresetOpenAiCompat = "OpenAiCompat";
+        public const string PresetGeminiNative = "GeminiNative";
         public const string PresetDoubaoSeedream = "DoubaoSeedream";
         public const string PresetDashScopeWanx = "DashScopeWanx";
         public const string PresetCustom = "Custom";
 
         private static readonly byte[] DpapiEntropy = Encoding.UTF8.GetBytes("WangStudio.Toolbox10.PackagingDesign.ApiKey.v1");
 
+        private static readonly string[] CoreRelayModels = new string[]
+        {
+            "gpt-image-2.6",
+            "gpt-image-1.5",
+            "gpt-image-1",
+            "gemini-2.5-flash-image",
+            "nano-banana-2",
+            "doubao-seedream-5-0",
+            "flux-2-pro"
+        };
+
         private static readonly PackagingProviderPresetInfo[] Presets = new PackagingProviderPresetInfo[]
         {
+            new PackagingProviderPresetInfo
+            {
+                PresetId = PresetOpenAiCompat,
+                DisplayName = "OpenAI 兼容 / API 中转站（推荐）",
+                Protocol = ImageApiProtocol.OpenAiCompat,
+                DefaultBaseUrl = "https://api.openai.com/v1",
+                DefaultModel = DefaultImageModel,
+                SuggestedModels = CoreRelayModels,
+                Notes = "默认适配 One-API / New-API 等聚合中转站及 OpenAI 官方，默认模型 gpt-image-2.6；自动补全 /v1 且支持 /images/edits、/images/generations 与 /chat/completions 自动回退。",
+                SupportsReferenceImages = true
+            },
             new PackagingProviderPresetInfo
             {
                 PresetId = PresetGeminiNative,
@@ -60,26 +84,11 @@ namespace Toolbox.PackagingDesign
                 SuggestedModels = new string[]
                 {
                     "gemini-2.5-flash-image",
-                    "gemini-2.0-flash-exp-image-generation",
-                    "gemini-3-pro-image-preview"
+                    "nano-banana-2",
+                    "gemini-3-pro-image-preview",
+                    "gemini-2.0-flash-exp-image-generation"
                 },
                 Notes = "原生多图参考生图，支持产品实拍图 + Logo + 风格参考 + 刀线图同步输入（x-goog-api-key 请求头鉴权）。",
-                SupportsReferenceImages = true
-            },
-            new PackagingProviderPresetInfo
-            {
-                PresetId = PresetOpenAiCompat,
-                DisplayName = "OpenAI 官方 / 兼容聚合中转",
-                Protocol = ImageApiProtocol.OpenAiCompat,
-                DefaultBaseUrl = "https://api.openai.com/v1",
-                DefaultModel = "gpt-image-1",
-                SuggestedModels = new string[]
-                {
-                    "gpt-image-1",
-                    "gpt-image-1-mini",
-                    "dall-e-3"
-                },
-                Notes = "支持标准 /images/edits 多图编辑与 /images/generations 文生图；兼容 OneAPI / NewAPI 等中转站（自动兼容 chat 生图回退）。",
                 SupportsReferenceImages = true
             },
             new PackagingProviderPresetInfo
@@ -88,9 +97,10 @@ namespace Toolbox.PackagingDesign
                 DisplayName = "火山方舟 · 豆包 Seedream",
                 Protocol = ImageApiProtocol.DoubaoSeedream,
                 DefaultBaseUrl = "https://ark.cn-beijing.volces.com/api/v3",
-                DefaultModel = "doubao-seedream-4-5-251128",
+                DefaultModel = "doubao-seedream-5-0",
                 SuggestedModels = new string[]
                 {
+                    "doubao-seedream-5-0",
                     "doubao-seedream-4-5-251128",
                     "doubao-seedream-4-0-250828",
                     "doubao-seedream-3-0-t2i-250415"
@@ -121,14 +131,16 @@ namespace Toolbox.PackagingDesign
                 DisplayName = "自定义兼容 API",
                 Protocol = ImageApiProtocol.OpenAiCompat,
                 DefaultBaseUrl = "",
-                DefaultModel = "",
-                SuggestedModels = new string[0],
-                Notes = "自由选择协议类型（Gemini / OpenAI / OpenAI Chat 生图 / 豆包 / 通义万相）并填写自定义 Base URL、模型与密钥。",
+                DefaultModel = DefaultImageModel,
+                SuggestedModels = CoreRelayModels,
+                Notes = "自由选择协议类型（OpenAI 中转自动 / Chat 生图 / Gemini / 豆包 / 通义万相）并自定义任意 Base URL 与模型名。",
                 SupportsReferenceImages = true
             }
         };
 
         private string _filePath;
+        private List<string> _customModels;
+        private SettingsStore _boundHostSettings;
 
         public int SchemaVersion { get; set; }
         public string ProviderPreset { get; set; }
@@ -139,6 +151,20 @@ namespace Toolbox.PackagingDesign
         public bool ReuseMainAiKey { get; set; }
         public int TimeoutSeconds { get; set; }
         public string ExtraHeadersJson { get; set; }
+
+        public List<string> CustomModels
+        {
+            get
+            {
+                if (_customModels == null)
+                    _customModels = new List<string>();
+                return _customModels;
+            }
+            set
+            {
+                _customModels = CleanModelList(value);
+            }
+        }
 
         [ScriptIgnore]
         public string FilePath
@@ -158,6 +184,12 @@ namespace Toolbox.PackagingDesign
 
         [ScriptIgnore]
         public string LoadError { get; private set; }
+
+        [ScriptIgnore]
+        public bool IsHostBacked
+        {
+            get { return _boundHostSettings != null; }
+        }
 
         private static string GetEnvWithFallback(string primaryKey, string fallbackKey)
         {
@@ -195,14 +227,15 @@ namespace Toolbox.PackagingDesign
         {
             _filePath = string.IsNullOrWhiteSpace(filePath) ? DefaultConfigPath : filePath.Trim();
             SchemaVersion = CurrentSchemaVersion;
-            ProviderPreset = PresetGeminiNative;
-            Protocol = ImageApiProtocol.GeminiNative;
-            BaseUrl = "https://generativelanguage.googleapis.com";
-            Model = "gemini-2.5-flash-image";
+            ProviderPreset = PresetOpenAiCompat;
+            Protocol = ImageApiProtocol.OpenAiCompat;
+            BaseUrl = "https://api.openai.com/v1";
+            Model = DefaultImageModel;
             EncryptedApiKey = "";
             ReuseMainAiKey = false;
             TimeoutSeconds = DefaultTimeoutSeconds;
             ExtraHeadersJson = "";
+            _customModels = new List<string>();
             ApiKeyDecryptionFailed = false;
             ApiKeyWarning = "";
             HasLoadError = false;
@@ -233,17 +266,127 @@ namespace Toolbox.PackagingDesign
             return Presets[Presets.Length - 1];
         }
 
+        public static ImageApiProtocol ParseProtocol(string rawProtocol)
+        {
+            if (string.IsNullOrWhiteSpace(rawProtocol))
+                return ImageApiProtocol.OpenAiCompat;
+
+            string p = rawProtocol.Trim();
+            if (string.Equals(p, SettingsStore.ImageProtocolOpenAiChatImage, StringComparison.OrdinalIgnoreCase))
+                return ImageApiProtocol.OpenAiChatImage;
+            if (string.Equals(p, SettingsStore.ImageProtocolGeminiNative, StringComparison.OrdinalIgnoreCase))
+                return ImageApiProtocol.GeminiNative;
+            if (string.Equals(p, SettingsStore.ImageProtocolDoubaoSeedream, StringComparison.OrdinalIgnoreCase))
+                return ImageApiProtocol.DoubaoSeedream;
+            if (string.Equals(p, SettingsStore.ImageProtocolDashScopeWanx, StringComparison.OrdinalIgnoreCase))
+                return ImageApiProtocol.DashScopeWanx;
+            return ImageApiProtocol.OpenAiCompat;
+        }
+
+        public static PackagingApiConfigStore FromHostSettings(SettingsStore hostSettings)
+        {
+            PackagingApiConfigStore store = new PackagingApiConfigStore();
+            if (hostSettings != null)
+                store.SyncFromHostSettings(hostSettings);
+            return store;
+        }
+
+        public void SyncFromHostSettings(SettingsStore hostSettings)
+        {
+            if (hostSettings == null)
+                return;
+
+            _boundHostSettings = hostSettings;
+            ProviderPreset = string.IsNullOrWhiteSpace(hostSettings.ImageProviderPreset)
+                ? PresetOpenAiCompat
+                : hostSettings.ImageProviderPreset.Trim();
+            Protocol = ParseProtocol(hostSettings.ImageApiProtocol);
+            BaseUrl = (hostSettings.ImageBaseUrl ?? "").Trim();
+            Model = string.IsNullOrWhiteSpace(hostSettings.ImageModel)
+                ? DefaultImageModel
+                : hostSettings.ImageModel.Trim();
+            ReuseMainAiKey = hostSettings.ImageReuseMainAiKey;
+            TimeoutSeconds = hostSettings.ImageTimeoutSeconds;
+            CustomModels = hostSettings.ImageCustomModels != null
+                ? new List<string>(hostSettings.ImageCustomModels)
+                : new List<string>();
+            EncryptedApiKey = "";
+            ApiKeyDecryptionFailed = hostSettings.ImageApiKeyDecryptionFailed;
+            ApiKeyWarning = hostSettings.ImageApiKeyWarning ?? "";
+            Normalize();
+        }
+
         public static string GetProtocolDisplayName(ImageApiProtocol protocol)
         {
             switch (protocol)
             {
+                case ImageApiProtocol.OpenAiCompat: return "OpenAI 兼容 / 中转站自动 (/images & /chat)";
+                case ImageApiProtocol.OpenAiChatImage: return "OpenAI Chat 中转生图 (/chat/completions)";
                 case ImageApiProtocol.GeminiNative: return "Gemini 原生生图 (generateContent)";
-                case ImageApiProtocol.OpenAiCompat: return "OpenAI 兼容 (/images/edits & generations)";
                 case ImageApiProtocol.DoubaoSeedream: return "火山方舟 · 豆包 Seedream";
                 case ImageApiProtocol.DashScopeWanx: return "阿里百炼 · 通义万相 (异步/多模态)";
-                case ImageApiProtocol.OpenAiChatImage: return "OpenAI Chat 兼容生图 (/chat/completions)";
-                default: return "OpenAI 兼容";
+                default: return "OpenAI 兼容 / 中转站自动";
             }
+        }
+
+        /// <summary>
+        /// Normalizes any OpenAI-compatible or relay Base URL into a clean versioned root
+        /// (e.g. https://api.relay.com -> https://api.relay.com/v1; strips /images/generations,
+        /// /images/edits, /chat/completions, /models and collapses duplicate /v1/v1 segments).
+        /// </summary>
+        public static string NormalizeRelayBaseUrl(string url)
+        {
+            if (string.IsNullOrWhiteSpace(url))
+                return "";
+
+            string s = url.Trim();
+            int queryIdx = s.IndexOf('?');
+            if (queryIdx > 0)
+                s = s.Substring(0, queryIdx);
+            int hashIdx = s.IndexOf('#');
+            if (hashIdx > 0)
+                s = s.Substring(0, hashIdx);
+
+            s = s.TrimEnd('/');
+            if (s.Length == 0)
+                return "";
+
+            string[] endpointSuffixes = new string[]
+            {
+                "/images/generations",
+                "/images/edits",
+                "/images/variations",
+                "/chat/completions",
+                "/completions",
+                "/responses",
+                "/models"
+            };
+
+            bool stripped = true;
+            while (stripped)
+            {
+                stripped = false;
+                for (int i = 0; i < endpointSuffixes.Length; i++)
+                {
+                    if (s.EndsWith(endpointSuffixes[i], StringComparison.OrdinalIgnoreCase))
+                    {
+                        s = s.Substring(0, s.Length - endpointSuffixes[i].Length).TrimEnd('/');
+                        stripped = true;
+                    }
+                }
+            }
+
+            // Collapse accidental repeated /v1/v1 segments
+            while (s.EndsWith("/v1/v1", StringComparison.OrdinalIgnoreCase))
+            {
+                s = s.Substring(0, s.Length - 3).TrimEnd('/');
+            }
+
+            // Preserve explicit versioned paths (/v1, /v2, /v3, /v4, /v1beta, /v1beta/openai, /compatible-mode/v1)
+            if (Regex.IsMatch(s, @"/v\d+(?:alpha|beta)?(?:/openai)?$", RegexOptions.IgnoreCase))
+                return s;
+
+            return s + "/v1";
         }
 
         public void ApplyPreset(string presetId)
@@ -254,8 +397,89 @@ namespace Toolbox.PackagingDesign
             {
                 Protocol = info.Protocol;
                 BaseUrl = info.DefaultBaseUrl ?? "";
-                Model = info.DefaultModel ?? "";
+                Model = info.DefaultModel ?? DefaultImageModel;
             }
+        }
+
+        public bool AddCustomModel(string modelName)
+        {
+            string clean = (modelName ?? "").Trim();
+            if (string.IsNullOrEmpty(clean))
+                return false;
+
+            if (_customModels == null)
+                _customModels = new List<string>();
+
+            for (int i = 0; i < _customModels.Count; i++)
+            {
+                if (string.Equals(_customModels[i], clean, StringComparison.OrdinalIgnoreCase))
+                    return false;
+            }
+
+            _customModels.Add(clean);
+            return true;
+        }
+
+        public bool RemoveCustomModel(string modelName)
+        {
+            string clean = (modelName ?? "").Trim();
+            if (string.IsNullOrEmpty(clean) || _customModels == null)
+                return false;
+
+            for (int i = 0; i < _customModels.Count; i++)
+            {
+                if (string.Equals(_customModels[i], clean, StringComparison.OrdinalIgnoreCase))
+                {
+                    _customModels.RemoveAt(i);
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        public List<string> GetAllSuggestedModels()
+        {
+            List<string> result = new List<string>();
+            HashSet<string> seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+            bool useCoreFirst = string.Equals(ProviderPreset, PresetOpenAiCompat, StringComparison.OrdinalIgnoreCase)
+                || string.Equals(ProviderPreset, PresetCustom, StringComparison.OrdinalIgnoreCase)
+                || Protocol == ImageApiProtocol.OpenAiCompat
+                || Protocol == ImageApiProtocol.OpenAiChatImage;
+
+            if (useCoreFirst)
+            {
+                for (int i = 0; i < CoreRelayModels.Length; i++)
+                {
+                    if (seen.Add(CoreRelayModels[i]))
+                        result.Add(CoreRelayModels[i]);
+                }
+            }
+            else
+            {
+                PackagingProviderPresetInfo preset = GetPreset(ProviderPreset);
+                if (preset != null && preset.SuggestedModels != null)
+                {
+                    for (int i = 0; i < preset.SuggestedModels.Length; i++)
+                    {
+                        string m = (preset.SuggestedModels[i] ?? "").Trim();
+                        if (!string.IsNullOrEmpty(m) && seen.Add(m))
+                            result.Add(m);
+                    }
+                }
+            }
+
+            if (_customModels != null)
+            {
+                for (int i = 0; i < _customModels.Count; i++)
+                {
+                    string m = (_customModels[i] ?? "").Trim();
+                    if (!string.IsNullOrEmpty(m) && seen.Add(m))
+                        result.Add(m);
+                }
+            }
+
+            return result;
         }
 
         public static string SanitizeApiKey(string rawKey)
@@ -317,6 +541,7 @@ namespace Toolbox.PackagingDesign
 
         public void SetApiKey(string plainApiKey)
         {
+            _boundHostSettings = null;
             ApiKeyDecryptionFailed = false;
             ApiKeyWarning = "";
 
@@ -334,6 +559,7 @@ namespace Toolbox.PackagingDesign
 
         public void ClearApiKey()
         {
+            _boundHostSettings = null;
             EncryptedApiKey = "";
             ApiKeyDecryptionFailed = false;
             ApiKeyWarning = "";
@@ -341,6 +567,14 @@ namespace Toolbox.PackagingDesign
 
         public string GetApiKey()
         {
+            if (_boundHostSettings != null)
+            {
+                string hostOwn = SanitizeApiKey(_boundHostSettings.GetImageApiKey());
+                ApiKeyDecryptionFailed = _boundHostSettings.ImageApiKeyDecryptionFailed;
+                ApiKeyWarning = _boundHostSettings.ImageApiKeyWarning ?? "";
+                return hostOwn;
+            }
+
             if (string.IsNullOrEmpty(EncryptedApiKey))
             {
                 ApiKeyDecryptionFailed = false;
@@ -377,11 +611,16 @@ namespace Toolbox.PackagingDesign
 
         public bool HasOwnApiKey()
         {
+            if (_boundHostSettings != null)
+                return _boundHostSettings.HasOwnImageApiKey();
             return !string.IsNullOrEmpty(GetApiKey());
         }
 
         public string GetMaskedApiKey()
         {
+            if (_boundHostSettings != null)
+                return _boundHostSettings.GetMaskedImageApiKey();
+
             string key = GetApiKey();
             if (string.IsNullOrEmpty(key))
                 return ApiKeyDecryptionFailed ? "密钥解密失败（请重填）" : "";
@@ -392,6 +631,24 @@ namespace Toolbox.PackagingDesign
 
         public string ResolveEffectiveApiKey(SettingsStore hostSettings, out string keySourceLabel)
         {
+            SettingsStore effectiveHost = hostSettings ?? _boundHostSettings;
+
+            if (effectiveHost != null)
+            {
+                string hostSource;
+                string hostImageKey = SanitizeApiKey(effectiveHost.ResolveEffectiveImageApiKey(out hostSource));
+                if (!string.IsNullOrEmpty(hostImageKey))
+                {
+                    keySourceLabel = string.IsNullOrWhiteSpace(hostSource) ? "统一生图密钥" : hostSource;
+                    return hostImageKey;
+                }
+                if (_boundHostSettings != null)
+                {
+                    keySourceLabel = "未配置";
+                    return "";
+                }
+            }
+
             string own = GetApiKey();
             if (!string.IsNullOrEmpty(own))
             {
@@ -399,9 +656,9 @@ namespace Toolbox.PackagingDesign
                 return own;
             }
 
-            if (ReuseMainAiKey && hostSettings != null)
+            if (ReuseMainAiKey && effectiveHost != null)
             {
-                string hostKey = SanitizeApiKey(hostSettings.GetApiKey());
+                string hostKey = SanitizeApiKey(effectiveHost.GetApiKey());
                 if (!string.IsNullOrEmpty(hostKey))
                 {
                     keySourceLabel = "复用主 AI 密钥";
@@ -426,7 +683,7 @@ namespace Toolbox.PackagingDesign
             string url = (BaseUrl ?? "").Trim();
             if (string.IsNullOrEmpty(url))
             {
-                res.AddError("baseUrl", "请填写生图 API 的 Base URL。");
+                res.AddError("baseUrl", "请填写生图 API 的 Base URL（如 https://你的中转域名/v1）。");
             }
             else
             {
@@ -442,7 +699,7 @@ namespace Toolbox.PackagingDesign
 
             string model = (Model ?? "").Trim();
             if (string.IsNullOrEmpty(model))
-                res.AddError("model", "请填写生图模型名称（如 gemini-2.5-flash-image / gpt-image-1）。");
+                res.AddError("model", "请填写生图模型名称（如 gpt-image-2.6 / gemini-2.5-flash-image）。");
 
             if (TimeoutSeconds < MinTimeoutSeconds || TimeoutSeconds > MaxTimeoutSeconds)
                 res.AddError("timeoutSeconds", "请求超时须在 " + MinTimeoutSeconds + " 至 " + MaxTimeoutSeconds + " 秒之间。");
@@ -452,10 +709,25 @@ namespace Toolbox.PackagingDesign
                 string source;
                 string key = ResolveEffectiveApiKey(hostSettings, out source);
                 if (string.IsNullOrEmpty(key))
-                    res.AddError("apiKey", "尚未配置可用的生图 API 密钥，请在【API】页输入独立密钥或勾选复用主 AI 密钥。");
+                    res.AddError("apiKey", "尚未配置可用的生图 API 密钥，请前往「设置 → AI → 生图 API」输入中转站密钥或勾选复用主 AI 密钥。");
             }
 
             return res;
+        }
+
+        private static List<string> CleanModelList(IEnumerable<string> raw)
+        {
+            List<string> list = new List<string>();
+            if (raw == null)
+                return list;
+            HashSet<string> seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (string item in raw)
+            {
+                string clean = (item ?? "").Trim();
+                if (!string.IsNullOrEmpty(clean) && seen.Add(clean))
+                    list.Add(clean);
+            }
+            return list;
         }
 
         private void Normalize()
@@ -463,13 +735,16 @@ namespace Toolbox.PackagingDesign
             if (SchemaVersion <= 0)
                 SchemaVersion = CurrentSchemaVersion;
             if (string.IsNullOrWhiteSpace(ProviderPreset))
-                ProviderPreset = PresetGeminiNative;
+                ProviderPreset = PresetOpenAiCompat;
             if (!Enum.IsDefined(typeof(ImageApiProtocol), Protocol))
                 Protocol = ImageApiProtocol.OpenAiCompat;
             BaseUrl = (BaseUrl ?? "").Trim();
             Model = (Model ?? "").Trim();
+            if (string.IsNullOrEmpty(Model))
+                Model = DefaultImageModel;
             EncryptedApiKey = EncryptedApiKey ?? "";
             ExtraHeadersJson = ExtraHeadersJson ?? "";
+            _customModels = CleanModelList(_customModels);
             if (TimeoutSeconds < MinTimeoutSeconds || TimeoutSeconds > MaxTimeoutSeconds)
                 TimeoutSeconds = DefaultTimeoutSeconds;
         }
@@ -494,7 +769,6 @@ namespace Toolbox.PackagingDesign
                 {
                     loaded.FilePath = targetPath;
                     loaded.Normalize();
-                    // Probe readability once without throwing
                     if (!string.IsNullOrEmpty(loaded.EncryptedApiKey))
                     {
                         string unused = loaded.GetApiKey();
@@ -515,6 +789,7 @@ namespace Toolbox.PackagingDesign
         public void Save()
         {
             Normalize();
+            SchemaVersion = CurrentSchemaVersion;
             string targetPath = string.IsNullOrWhiteSpace(_filePath) ? DefaultConfigPath : _filePath;
             string dir = Path.GetDirectoryName(targetPath);
             if (!string.IsNullOrEmpty(dir) && !Directory.Exists(dir))
@@ -568,6 +843,8 @@ namespace Toolbox.PackagingDesign
             copy.ReuseMainAiKey = ReuseMainAiKey;
             copy.TimeoutSeconds = TimeoutSeconds;
             copy.ExtraHeadersJson = ExtraHeadersJson;
+            copy.CustomModels = _customModels != null ? new List<string>(_customModels) : new List<string>();
+            copy._boundHostSettings = _boundHostSettings;
             return copy;
         }
     }

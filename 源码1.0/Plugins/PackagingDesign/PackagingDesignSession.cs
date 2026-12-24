@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
@@ -14,7 +15,7 @@ namespace Toolbox.PackagingDesign
 {
     /// <summary>
     /// 单个「包装设计」任务标签的完全隔离会话实例。
-    /// 所有刀线快照、包装文案、参考图、生成历史、画布缩放、API 配置草稿与取消令牌均严格按实例隔离，零静态可变状态。
+    /// 所有刀线快照、包装文案、认证图标选择、排版/风格灵感、参考图、生成历史、画布缩放与取消令牌均严格按实例隔离，零静态可变状态。
     /// </summary>
     public sealed class PackagingDesignSession : ToolTaskSessionBase
     {
@@ -26,10 +27,11 @@ namespace Toolbox.PackagingDesign
         private DielineDesignSnapshot _dieline;
         private PackagingBrief _brief;
         private PackagingApiConfigStore _apiConfig;
+        private SettingsStore _subscribedSettings;
 
         private PackagingGenerationMode _viewMode = PackagingGenerationMode.FlatDielineArtwork;
         private bool _showDielineOverlay = true;
-        private string _activeRightTab = "content"; // content | refs | generate | api
+        private string _activeRightTab = "content"; // content | refs | generate
         private bool _isRightPanelOpen = true;
         private bool _isDirty;
 
@@ -64,10 +66,20 @@ namespace Toolbox.PackagingDesign
 
             string defaultCategory = context != null ? context.GetDefaultString("defaultCategory", "earbuds") : "earbuds";
             _brief = PackagingBrief.CreateDefaultForCategory(defaultCategory);
+            _brief.Mode = PackagingGenerationMode.FlatDielineArtwork;
             ApplyDefaultsInternal(context != null ? context.DefaultsSnapshot : null);
             _showDielineOverlay = _brief.ShowDielineOverlayInFlat;
 
-            _apiConfig = PackagingApiConfigStore.Load();
+            SettingsStore hostSettings = Settings;
+            _apiConfig = hostSettings != null
+                ? PackagingApiConfigStore.FromHostSettings(hostSettings)
+                : PackagingApiConfigStore.Load();
+
+            if (hostSettings != null)
+            {
+                _subscribedSettings = hostSettings;
+                _subscribedSettings.Changed += OnHostSettingsChanged;
+            }
 
             // Silently sync currently active dieline if one is already open in the workspace
             TrySyncActiveDieline(true, true);
@@ -99,7 +111,10 @@ namespace Toolbox.PackagingDesign
             get
             {
                 if (_apiConfig == null)
-                    _apiConfig = PackagingApiConfigStore.Load();
+                {
+                    SettingsStore st = Settings;
+                    _apiConfig = st != null ? PackagingApiConfigStore.FromHostSettings(st) : PackagingApiConfigStore.Load();
+                }
                 return _apiConfig;
             }
         }
@@ -144,6 +159,8 @@ namespace Toolbox.PackagingDesign
             set
             {
                 string next = string.IsNullOrWhiteSpace(value) ? "content" : value.Trim().ToLowerInvariant();
+                if (next != "content" && next != "refs" && next != "generate")
+                    next = "generate";
                 if (!string.Equals(_activeRightTab, next, StringComparison.Ordinal))
                 {
                     _activeRightTab = next;
@@ -215,8 +232,47 @@ namespace Toolbox.PackagingDesign
 
         public void ReloadApiConfigFromDisk()
         {
-            _apiConfig = PackagingApiConfigStore.Load();
+            SettingsStore st = Settings;
+            if (st != null)
+            {
+                if (_apiConfig == null)
+                    _apiConfig = PackagingApiConfigStore.FromHostSettings(st);
+                else
+                    _apiConfig.SyncFromHostSettings(st);
+            }
+            else
+            {
+                _apiConfig = PackagingApiConfigStore.Load();
+            }
             RaiseSessionUpdated();
+        }
+
+        public void OpenUnifiedImageApiSettings()
+        {
+            if (HostV2 != null)
+            {
+                HostV2.OpenSettings(SettingsWindow.SectionAiImage);
+                return;
+            }
+            NotifyToast("请在主程序「设置 → AI → 生图 API」中配置生图密钥与模型。", ToastLevel.Info);
+        }
+
+        private void OnHostSettingsChanged(SettingsStore store, string category)
+        {
+            if (IsDisposed)
+                return;
+            if (string.IsNullOrWhiteSpace(category)
+                || string.Equals(category, "ai-image", StringComparison.OrdinalIgnoreCase)
+                || string.Equals(category, "important", StringComparison.OrdinalIgnoreCase)
+                || string.Equals(category, "reset", StringComparison.OrdinalIgnoreCase)
+                || string.Equals(category, "all", StringComparison.OrdinalIgnoreCase))
+            {
+                if (_apiConfig == null)
+                    _apiConfig = PackagingApiConfigStore.FromHostSettings(store);
+                else
+                    _apiConfig.SyncFromHostSettings(store);
+                RaiseSessionUpdated();
+            }
         }
 
         public bool HasEffectiveApiKey()
@@ -405,12 +461,33 @@ namespace Toolbox.PackagingDesign
             RaiseSessionUpdated();
         }
 
+        public void ApplyLayoutTemplate(string layoutKey, bool applyRecommendedStyle)
+        {
+            LayoutTemplatePreset tpl = PackagingPresets.GetLayoutTemplate(layoutKey);
+            if (_brief == null)
+                _brief = new PackagingBrief();
+            _brief.ApplyLayoutTemplatePreset(tpl, applyRecommendedStyle);
+            _isDirty = true;
+            UpdateSubtitleAndStatus();
+            RaiseSessionUpdated();
+        }
+
         public void ApplyVisualStyle(string styleKey, bool syncColors)
         {
             VisualStylePreset style = PackagingPresets.GetVisualStyle(styleKey);
             if (_brief == null)
                 _brief = new PackagingBrief();
-            if (syncColors)
+
+            if (PackagingPresets.IsPromptDriven(style.Key))
+            {
+                _brief.StyleKey = PackagingPresets.PromptDrivenKey;
+                if (syncColors)
+                {
+                    _brief.PrimaryColorHex = "";
+                    _brief.AccentColorHex = "";
+                }
+            }
+            else if (syncColors)
             {
                 _brief.ApplyVisualStylePreset(style);
             }
@@ -418,8 +495,86 @@ namespace Toolbox.PackagingDesign
             {
                 _brief.StyleKey = style.Key;
             }
+
             _isDirty = true;
             RaiseSessionUpdated();
+        }
+
+        public void ToggleCertificationIcon(string iconId)
+        {
+            if (_brief == null || string.IsNullOrWhiteSpace(iconId))
+                return;
+            _brief.ToggleCertification(iconId);
+            _isDirty = true;
+            RaiseSessionUpdated();
+        }
+
+        public void ApplyCertificationPreset(string presetKey)
+        {
+            if (_brief == null)
+                return;
+            CertificationPreset preset = PackagingCertIcons.FindPreset(presetKey);
+            if (preset == null)
+                return;
+            _brief.SetSelectedCertifications(preset.IconIds);
+            _isDirty = true;
+            RaiseSessionUpdated();
+        }
+
+        public void ClearCertifications()
+        {
+            if (_brief == null)
+                return;
+            _brief.SetSelectedCertifications(new string[0]);
+            _isDirty = true;
+            RaiseSessionUpdated();
+        }
+
+        public List<string> GetActiveCertificationCodes()
+        {
+            List<string> codes = new List<string>();
+            if (_brief == null)
+                return codes;
+            List<string> ids = _brief.GetEffectiveCertificationIds();
+            for (int i = 0; i < ids.Count; i++)
+            {
+                CertificationIconInfo info = PackagingCertIcons.FindById(ids[i]);
+                if (info != null && !string.IsNullOrWhiteSpace(info.Code))
+                    codes.Add(info.Code);
+                else if (!string.IsNullOrWhiteSpace(ids[i]))
+                    codes.Add(ids[i].ToUpperInvariant());
+            }
+            return codes;
+        }
+
+        public string GetActiveDesignTitleForCollab()
+        {
+            if (_brief == null)
+                return "包装平面排版";
+            if (!PackagingPresets.IsPromptDriven(_brief.LayoutTemplateKey))
+            {
+                LayoutTemplatePreset tpl = PackagingPresets.GetLayoutTemplate(_brief.LayoutTemplateKey);
+                if (tpl != null && !string.IsNullOrWhiteSpace(tpl.DisplayName))
+                    return tpl.DisplayName;
+            }
+            if (!PackagingPresets.IsPromptDriven(_brief.StyleKey))
+            {
+                VisualStylePreset st = PackagingPresets.GetVisualStyle(_brief.StyleKey);
+                if (st != null && !string.IsNullOrWhiteSpace(st.DisplayName))
+                    return st.DisplayName;
+            }
+            if (!string.IsNullOrWhiteSpace(_brief.CustomPrompt))
+            {
+                string trimmed = _brief.CustomPrompt.Trim();
+                return trimmed.Length > 18 ? (trimmed.Substring(0, 18) + "…") : trimmed;
+            }
+            ProductCategoryPreset cat = PackagingPresets.GetCategory(_brief.CategoryKey);
+            return (cat != null ? cat.ShortChipLabel : "包装") + " · 刀线平面设计";
+        }
+
+        public DesignClarificationResult EvaluateClarifications()
+        {
+            return PackagingImageClient.EvaluateDesignClarifications(_brief, _dieline, _referenceImages);
         }
 
         public ReferenceImageItem AddReferenceImage(string filePath, ReferenceImageRole role)
@@ -429,7 +584,6 @@ namespace Toolbox.PackagingDesign
             if (!ReferenceImageItem.IsSupportedImageFile(filePath))
                 throw new ArgumentException("仅支持 PNG / JPG / JPEG / WEBP / BMP 图片格式。");
 
-            // Avoid exact duplicate path for same role
             for (int i = 0; i < _referenceImages.Count; i++)
             {
                 if (_referenceImages[i].Role == role
@@ -440,16 +594,7 @@ namespace Toolbox.PackagingDesign
             }
 
             ReferenceImageItem item = ReferenceImageItem.FromFile(filePath, role);
-            if (role == ReferenceImageRole.BrandLogo)
-            {
-                // Keep at most 2 logos; if single replacement preferred, append cleanly
-                _referenceImages.Add(item);
-            }
-            else
-            {
-                _referenceImages.Add(item);
-            }
-
+            _referenceImages.Add(item);
             _isDirty = true;
             RaiseSessionUpdated();
             return item;
@@ -522,20 +667,12 @@ namespace Toolbox.PackagingDesign
         public string BuildAutoPrompt()
         {
             List<ReferenceImageItem> refs = BuildEffectiveRequestReferences();
-            PackagingGenerationMode mode = _brief != null ? _brief.Mode : PackagingGenerationMode.Studio3DMockup;
+            PackagingGenerationMode mode = _brief != null ? _brief.Mode : PackagingGenerationMode.FlatDielineArtwork;
             return PackagingImageClient.BuildPackagingPrompt(_brief, _dieline, mode, refs);
-        }
-
-        public string GetEffectivePrompt()
-        {
-            if (_brief != null && !string.IsNullOrWhiteSpace(_brief.CustomPrompt))
-                return _brief.CustomPrompt.Trim();
-            return BuildAutoPrompt();
         }
 
         public FlatArtworkRenderResult RenderOfflineFlatPreview(bool recordInGallery, bool silent)
         {
-            // If no dieline synced yet, try syncing active dieline passively first
             if (!HasDieline)
             {
                 IDielineDesignBridge bridge = ResolveDielineBridge();
@@ -589,12 +726,11 @@ namespace Toolbox.PackagingDesign
                 rec.Width = render.PixelWidth;
                 rec.Height = render.PixelHeight;
                 rec.ElapsedMs = sw.ElapsedMilliseconds;
-                rec.ProviderName = "本地离线排版引擎";
+                rec.ProviderName = "本地工业排版引擎";
                 rec.ModelName = HasDieline ? (_dieline.BoxCode ?? "刀线排版") : "标准包装版面";
-                rec.PromptUsed = "离线刀线平面排版 · " + (_brief != null ? (_brief.ProductName ?? "") : "");
+                rec.PromptUsed = "2D 刀线平面稿 · " + (_brief != null ? (_brief.ProductName ?? "") : "");
                 rec.ImageBytes = activeBytes;
 
-                // Keep gallery crisp: replace latest consecutive offline preview if identical session had just refreshed, or append up to 24
                 if (_gallery.Count > 0 && _gallery[0].IsOfflineLayout && string.IsNullOrEmpty(_gallery[0].FilePath))
                 {
                     _gallery[0] = rec;
@@ -707,7 +843,7 @@ namespace Toolbox.PackagingDesign
                 return null;
             }
 
-            // Studio3DMockup mode
+            // Secondary 3D mode
             PackagingDesignResult target3d = null;
             if (_selectedResult != null && _selectedResult.Mode == PackagingGenerationMode.Studio3DMockup)
             {
@@ -846,7 +982,7 @@ namespace Toolbox.PackagingDesign
             return false;
         }
 
-        public async Task<ImageGenerationResponse> GenerateAiAsync(Action<string> progress, CancellationToken externalCt)
+        public async Task<ImageGenerationResponse> GenerateAiAsync(Action<string> progress, CancellationToken externalCt, string promptOverride = null)
         {
             if (_isGenerating)
                 return new ImageGenerationResponse { Success = false, ErrorMessage = "当前任务正在生成中，请稍候或先停止当前生成。" };
@@ -870,7 +1006,7 @@ namespace Toolbox.PackagingDesign
 
             _activeCts = ownCts;
             _isGenerating = true;
-            _busyMessage = "正在准备生图提示词与参考图…";
+            _busyMessage = "4 位 AI 设计师协同绘制中…";
             RunState = TaskRunState.Running;
             StatusText = _busyMessage;
             RaiseSessionUpdated();
@@ -888,7 +1024,7 @@ namespace Toolbox.PackagingDesign
                 req.Dieline = dielineSnapshot;
                 req.ReferenceImages = refsSnapshot;
                 req.Mode = briefSnapshot.Mode;
-                req.PromptOverride = string.IsNullOrWhiteSpace(briefSnapshot.CustomPrompt) ? "" : briefSnapshot.CustomPrompt.Trim();
+                req.PromptOverride = !string.IsNullOrWhiteSpace(promptOverride) ? promptOverride.Trim() : "";
                 req.AspectRatio = briefSnapshot.AspectRatio;
                 req.OutputSize = briefSnapshot.OutputSize;
                 req.VariantCount = briefSnapshot.GetClampedVariantCount();
@@ -928,7 +1064,6 @@ namespace Toolbox.PackagingDesign
                     return response;
                 }
 
-                // Materialize results & persist outputs cleanly
                 string conflictPolicy = Settings != null && !string.IsNullOrWhiteSpace(Settings.ConflictPolicy)
                     ? Settings.ConflictPolicy
                     : SettingsStore.ConflictAutoSuffix;
@@ -1032,7 +1167,7 @@ namespace Toolbox.PackagingDesign
                 }
 
                 RunState = TaskRunState.Completed;
-                StatusText = "已生成 " + created.Count + " 张" + (briefSnapshot.Mode == PackagingGenerationMode.Studio3DMockup ? "3D 效果图" : "刀线平面稿");
+                StatusText = "已生成 " + created.Count + " 张" + (briefSnapshot.Mode == PackagingGenerationMode.FlatDielineArtwork ? "刀线平面稿" : "包装预览图");
                 return response;
             }
             catch (OperationCanceledException)
@@ -1073,6 +1208,17 @@ namespace Toolbox.PackagingDesign
             {
                 PackagingImageClient client = new PackagingImageClient();
                 return await client.TestConnectionAsync(cfg, hostSettings, ct).ConfigureAwait(false);
+            }, ct).ConfigureAwait(false);
+        }
+
+        public async Task<ModelListResult> FetchApiModelsAsync(PackagingApiConfigStore candidate, CancellationToken ct)
+        {
+            PackagingApiConfigStore cfg = candidate != null ? candidate.Clone() : ApiConfig.Clone();
+            SettingsStore hostSettings = Settings;
+            return await Task.Run(async delegate
+            {
+                PackagingImageClient client = new PackagingImageClient();
+                return await client.FetchModelsAsync(cfg, hostSettings, ct).ConfigureAwait(false);
             }, ct).ConfigureAwait(false);
         }
 
@@ -1119,7 +1265,7 @@ namespace Toolbox.PackagingDesign
             if (target == null && _gallery.Count > 0)
                 target = _gallery[0];
             if (target == null)
-                throw new InvalidOperationException("当前暂无可导出的效果图。");
+                throw new InvalidOperationException("当前暂无可导出的设计图。");
 
             string conflictPolicy = Settings != null && !string.IsNullOrWhiteSpace(Settings.ConflictPolicy)
                 ? Settings.ConflictPolicy
@@ -1137,7 +1283,7 @@ namespace Toolbox.PackagingDesign
                     target.FilePath = res.PreviewPngPath;
                 RecordRecentExportSafe(res);
             }
-            StatusText = "已导出当前效果图";
+            StatusText = "已导出当前设计图";
             RaiseSessionUpdated();
             return res;
         }
@@ -1241,15 +1387,17 @@ namespace Toolbox.PackagingDesign
         {
             Dictionary<string, object> d = new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase);
             d["defaultCategory"] = _brief != null ? (_brief.CategoryKey ?? "earbuds") : "earbuds";
-            d["defaultStyle"] = _brief != null ? (_brief.StyleKey ?? "tech_white") : "tech_white";
-            d["defaultAngle"] = _brief != null ? (_brief.AngleKey ?? "angle_45") : "angle_45";
-            d["defaultMode"] = (_brief != null && _brief.Mode == PackagingGenerationMode.FlatDielineArtwork) ? "flat" : "3d";
+            d["defaultLayoutTemplate"] = _brief != null ? (_brief.LayoutTemplateKey ?? PackagingPresets.PromptDrivenKey) : PackagingPresets.PromptDrivenKey;
+            d["defaultStyle"] = _brief != null ? (_brief.StyleKey ?? PackagingPresets.PromptDrivenKey) : PackagingPresets.PromptDrivenKey;
+            d["defaultMode"] = (_brief != null && _brief.Mode == PackagingGenerationMode.Studio3DMockup) ? "3d" : "flat";
             d["defaultAspectRatio"] = _brief != null ? (_brief.AspectRatio ?? "1:1") : "1:1";
             d["defaultOutputSize"] = _brief != null ? (_brief.OutputSize ?? "1024x1024") : "1024x1024";
             d["defaultVariantCount"] = _brief != null ? _brief.GetClampedVariantCount() : 1;
             d["autoAttachDielineRef"] = _brief == null || _brief.AttachDielineBlueprintAsRef;
             d["showDielineOverlay"] = _showDielineOverlay;
-            d["includeComplianceIcons"] = _brief == null || _brief.IncludeComplianceIcons;
+            d["defaultCertifications"] = _brief != null && _brief.SelectedCertificationIds != null
+                ? string.Join(",", _brief.SelectedCertificationIds.ToArray())
+                : "ce,fcc,rohs,weee,bluetooth";
             return d;
         }
 
@@ -1269,19 +1417,29 @@ namespace Toolbox.PackagingDesign
             if (!string.IsNullOrWhiteSpace(cat))
                 _brief.ApplyCategoryPreset(PackagingPresets.GetCategory(cat), true);
 
+            string layout = GetDictString(defaults, "defaultLayoutTemplate");
+            if (!string.IsNullOrWhiteSpace(layout))
+                _brief.LayoutTemplateKey = PackagingPresets.GetLayoutTemplate(layout).Key;
+
             string style = GetDictString(defaults, "defaultStyle");
             if (!string.IsNullOrWhiteSpace(style))
-                _brief.ApplyVisualStylePreset(PackagingPresets.GetVisualStyle(style));
-
-            string angle = GetDictString(defaults, "defaultAngle");
-            if (!string.IsNullOrWhiteSpace(angle))
-                _brief.AngleKey = PackagingPresets.GetRenderAngle(angle).Key;
+            {
+                VisualStylePreset st = PackagingPresets.GetVisualStyle(style);
+                if (PackagingPresets.IsPromptDriven(st.Key))
+                    _brief.StyleKey = PackagingPresets.PromptDrivenKey;
+                else
+                    _brief.ApplyVisualStylePreset(st);
+            }
 
             string mode = GetDictString(defaults, "defaultMode");
-            if (string.Equals(mode, "flat", StringComparison.OrdinalIgnoreCase))
-                _brief.Mode = PackagingGenerationMode.FlatDielineArtwork;
-            else if (string.Equals(mode, "3d", StringComparison.OrdinalIgnoreCase))
+            if (string.Equals(mode, "3d", StringComparison.OrdinalIgnoreCase))
                 _brief.Mode = PackagingGenerationMode.Studio3DMockup;
+            else if (string.Equals(mode, "flat", StringComparison.OrdinalIgnoreCase))
+                _brief.Mode = PackagingGenerationMode.FlatDielineArtwork;
+
+            string certs = GetDictString(defaults, "defaultCertifications");
+            if (certs != null)
+                _brief.SetSelectedCertificationsFromCsv(certs);
 
             string ar = GetDictString(defaults, "defaultAspectRatio");
             if (!string.IsNullOrWhiteSpace(ar))
@@ -1345,13 +1503,9 @@ namespace Toolbox.PackagingDesign
                 return ToolPrefillResult.Ok("");
 
             if (payload.Parameters != null)
-            {
                 ApplyConfigureParameters(payload.Parameters);
-            }
             if (payload.AttachedFiles != null && payload.AttachedFiles.Length > 0)
-            {
                 AcceptFiles(payload.AttachedFiles);
-            }
             RaiseSessionUpdated();
             return ToolPrefillResult.Ok("已应用包装设计预填参数。");
         }
@@ -1369,9 +1523,53 @@ namespace Toolbox.PackagingDesign
                 _brief.ApplyCategoryPreset(preset, !hasExplicitName);
             }
 
+            string layout = GetDictString(args, "layout_template", "layoutTemplate", "layoutTemplateKey", "layout");
+            if (!string.IsNullOrWhiteSpace(layout))
+                _brief.ApplyLayoutTemplatePreset(PackagingPresets.GetLayoutTemplate(layout), false);
+
             string style = GetDictString(args, "style", "styleKey", "visualStyle");
             if (!string.IsNullOrWhiteSpace(style))
-                _brief.ApplyVisualStylePreset(PackagingPresets.GetVisualStyle(style));
+            {
+                VisualStylePreset st = PackagingPresets.GetVisualStyle(style);
+                if (PackagingPresets.IsPromptDriven(st.Key))
+                    _brief.StyleKey = PackagingPresets.PromptDrivenKey;
+                else
+                    _brief.ApplyVisualStylePreset(st);
+            }
+
+            string certPreset = GetDictString(args, "certificationPreset", "certPreset");
+            if (!string.IsNullOrWhiteSpace(certPreset))
+            {
+                CertificationPreset cp = PackagingCertIcons.FindPreset(certPreset);
+                if (cp != null)
+                    _brief.SetSelectedCertifications(cp.IconIds);
+            }
+
+            object certsObj = FindDictValue(args, "certifications", "certificationIds", "selectedCertificationIds", "certs");
+            if (certsObj != null)
+            {
+                string certStr = certsObj as string;
+                if (certStr != null)
+                {
+                    _brief.SetSelectedCertificationsFromCsv(certStr);
+                }
+                else
+                {
+                    IEnumerable en = certsObj as IEnumerable;
+                    if (en != null)
+                    {
+                        List<string> ids = new List<string>();
+                        foreach (object item in en)
+                        {
+                            if (item == null) continue;
+                            string s = Convert.ToString(item, CultureInfo.InvariantCulture);
+                            if (!string.IsNullOrWhiteSpace(s))
+                                ids.Add(s.Trim());
+                        }
+                        _brief.SetSelectedCertifications(ids);
+                    }
+                }
+            }
 
             string productName = GetDictString(args, "productName", "name");
             if (productName != null) _brief.ProductName = productName.Trim();
@@ -1392,10 +1590,10 @@ namespace Toolbox.PackagingDesign
             if (specSummary != null) _brief.SpecSummary = specSummary.Trim();
 
             string primaryHex = GetDictString(args, "primaryColorHex", "primaryColor");
-            if (!string.IsNullOrWhiteSpace(primaryHex)) _brief.PrimaryColorHex = primaryHex.Trim();
+            if (primaryHex != null) _brief.PrimaryColorHex = primaryHex.Trim();
 
             string accentHex = GetDictString(args, "accentColorHex", "accentColor");
-            if (!string.IsNullOrWhiteSpace(accentHex)) _brief.AccentColorHex = accentHex.Trim();
+            if (accentHex != null) _brief.AccentColorHex = accentHex.Trim();
 
             string angle = GetDictString(args, "angle", "angleKey", "renderAngle");
             if (!string.IsNullOrWhiteSpace(angle))
@@ -1407,7 +1605,7 @@ namespace Toolbox.PackagingDesign
                 string m = mode.Trim().ToLowerInvariant();
                 if (m == "flat" || m == "2d" || m == "flatdielineartwork" || m.IndexOf("平面", StringComparison.Ordinal) >= 0)
                     _brief.Mode = PackagingGenerationMode.FlatDielineArtwork;
-                else if (m == "3d" || m == "mockup" || m == "studio3dmockup" || m.IndexOf("立体", StringComparison.Ordinal) >= 0 || m.IndexOf("效果", StringComparison.Ordinal) >= 0)
+                else if (m == "3d" || m == "mockup" || m == "studio3dmockup" || m.IndexOf("立体", StringComparison.Ordinal) >= 0)
                     _brief.Mode = PackagingGenerationMode.Studio3DMockup;
             }
 
@@ -1421,7 +1619,7 @@ namespace Toolbox.PackagingDesign
             if (TryGetDictInt(args, "variantCount", out vc) && vc >= 1 && vc <= 4)
                 _brief.VariantCount = vc;
 
-            string customPrompt = GetDictString(args, "customPrompt", "prompt");
+            string customPrompt = GetDictString(args, "customPrompt", "prompt", "designPrompt");
             if (customPrompt != null) _brief.CustomPrompt = customPrompt.Trim();
 
             bool bv;
@@ -1435,7 +1633,6 @@ namespace Toolbox.PackagingDesign
                 _showDielineOverlay = bv;
             }
 
-            // Optional reference image paths
             string logoPath = GetDictString(args, "logoPath", "brandLogoPath");
             if (!string.IsNullOrWhiteSpace(logoPath) && File.Exists(logoPath))
             {
@@ -1480,9 +1677,10 @@ namespace Toolbox.PackagingDesign
                 snap.CustomData["category"] = _brief.CategoryKey ?? "";
                 snap.CustomData["productName"] = _brief.ProductName ?? "";
                 snap.CustomData["brandName"] = _brief.BrandName ?? "";
-                snap.CustomData["style"] = _brief.StyleKey ?? "";
+                snap.CustomData["layoutTemplate"] = _brief.LayoutTemplateKey ?? PackagingPresets.PromptDrivenKey;
+                snap.CustomData["style"] = _brief.StyleKey ?? PackagingPresets.PromptDrivenKey;
+                snap.CustomData["certifications"] = _brief.GetEffectiveCertificationIds();
                 snap.CustomData["mode"] = _brief.Mode.ToString();
-                snap.CustomData["angle"] = _brief.AngleKey ?? "";
             }
             snap.CustomData["viewMode"] = _viewMode.ToString();
             snap.CustomData["referenceImageCount"] = _referenceImages.Count;
@@ -1516,6 +1714,11 @@ namespace Toolbox.PackagingDesign
         protected override void DisposeManaged()
         {
             CancelWork();
+            if (_subscribedSettings != null)
+            {
+                _subscribedSettings.Changed -= OnHostSettingsChanged;
+                _subscribedSettings = null;
+            }
             if (_view != null)
             {
                 _view.DetachFromSession();
@@ -1604,7 +1807,7 @@ namespace Toolbox.PackagingDesign
                 r.PluginKey = PackagingDesignPlugin.PluginKeyName;
                 r.PluginName = "包装设计";
                 r.IconGeoKey = "IconGeoPackDesign";
-                r.Title = !string.IsNullOrWhiteSpace(_brief.ProductName) ? _brief.ProductName : "包装设计效果图";
+                r.Title = !string.IsNullOrWhiteSpace(_brief.ProductName) ? _brief.ProductName : "包装平面设计";
                 r.Subtitle = rec.ModeDisplayName + (HasDieline ? (" · " + FormatDielineBadgeText()) : "");
                 r.OutputDir = LastOutputDir ?? "";
                 if (!string.IsNullOrWhiteSpace(rec.FilePath))
@@ -1653,7 +1856,7 @@ namespace Toolbox.PackagingDesign
             RaiseStateChanged();
         }
 
-        private static string GetDictString(Dictionary<string, object> dict, params string[] keys)
+        private static object FindDictValue(Dictionary<string, object> dict, params string[] keys)
         {
             if (dict == null || keys == null)
                 return null;
@@ -1662,14 +1865,22 @@ namespace Toolbox.PackagingDesign
                 string k = keys[i];
                 object val;
                 if (dict.TryGetValue(k, out val) && val != null)
-                    return Convert.ToString(val, CultureInfo.InvariantCulture);
+                    return val;
                 foreach (KeyValuePair<string, object> kv in dict)
                 {
                     if (string.Equals(kv.Key, k, StringComparison.OrdinalIgnoreCase) && kv.Value != null)
-                        return Convert.ToString(kv.Value, CultureInfo.InvariantCulture);
+                        return kv.Value;
                 }
             }
             return null;
+        }
+
+        private static string GetDictString(Dictionary<string, object> dict, params string[] keys)
+        {
+            object val = FindDictValue(dict, keys);
+            if (val == null)
+                return null;
+            return Convert.ToString(val, CultureInfo.InvariantCulture);
         }
 
         private static bool TryGetDictInt(Dictionary<string, object> dict, string key, out int value)

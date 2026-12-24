@@ -32,6 +32,28 @@ namespace Toolbox.PackagingDesign
         OpenAiChatImage = 4
     }
 
+    public sealed class LayoutTemplatePreset
+    {
+        public string Key { get; set; }
+        public string DisplayName { get; set; }
+        public string Tag { get; set; }
+        public string Description { get; set; }
+        public string RecommendedStyleKey { get; set; }
+        public string PromptDirectionZh { get; set; }
+        public string PromptDirectionEn { get; set; }
+
+        public LayoutTemplatePreset()
+        {
+            Key = "swiss_minimal";
+            DisplayName = "极简瑞士网格";
+            Tag = "Apple 感";
+            Description = "";
+            RecommendedStyleKey = "tech_white";
+            PromptDirectionZh = "";
+            PromptDirectionEn = "";
+        }
+    }
+
     public sealed class ProductCategoryPreset
     {
         public string Key { get; set; }
@@ -45,9 +67,11 @@ namespace Toolbox.PackagingDesign
         public string DefaultSellingPoints { get; set; }
         public string DefaultSpecSummary { get; set; }
         public string DefaultStyleKey { get; set; }
+        public string DefaultLayoutTemplateKey { get; set; }
         public string DefaultPrimaryColorHex { get; set; }
         public string DefaultAccentColorHex { get; set; }
         public bool DefaultIncludeComplianceIcons { get; set; }
+        public string[] DefaultCertificationIds { get; set; }
         public string LayoutHint { get; set; }
         public string PromptKeywordsZh { get; set; }
         public string PromptKeywordsEn { get; set; }
@@ -65,9 +89,11 @@ namespace Toolbox.PackagingDesign
             DefaultSellingPoints = "";
             DefaultSpecSummary = "";
             DefaultStyleKey = "tech_white";
-            DefaultPrimaryColorHex = "#F4F6F9";
+            DefaultLayoutTemplateKey = "swiss_minimal";
+            DefaultPrimaryColorHex = "#F5F7FA";
             DefaultAccentColorHex = "#2563EB";
             DefaultIncludeComplianceIcons = true;
+            DefaultCertificationIds = new string[] { "ce", "fcc", "rohs", "recycle" };
             LayoutHint = "";
             PromptKeywordsZh = "";
             PromptKeywordsEn = "";
@@ -126,6 +152,14 @@ namespace Toolbox.PackagingDesign
 
     public static class PackagingPresets
     {
+        public const string PromptDrivenKey = "prompt_driven";
+
+        public static bool IsPromptDriven(string key)
+        {
+            return string.IsNullOrWhiteSpace(key)
+                || string.Equals(key.Trim(), PromptDrivenKey, StringComparison.OrdinalIgnoreCase);
+        }
+
         public static readonly string[] AspectRatios = new string[]
         {
             "1:1",
@@ -144,8 +178,97 @@ namespace Toolbox.PackagingDesign
             "2048x2048"
         };
 
+        public static readonly LayoutTemplatePreset[] LayoutTemplates = new LayoutTemplatePreset[]
+        {
+            new LayoutTemplatePreset
+            {
+                Key = PromptDrivenKey,
+                DisplayName = "跟随提示词（自由）",
+                Tag = "推荐",
+                Description = "不套用固定版式框架，完全由你的设计提示词自由决定构图、色彩与创意风格",
+                RecommendedStyleKey = PromptDrivenKey,
+                PromptDirectionZh = "完全跟随用户提示词自由构图，不做僵化版式限制",
+                PromptDirectionEn = "Freely guided by the user's creative prompt without rigid preset layout constraints"
+            },
+            new LayoutTemplatePreset
+            {
+                Key = "swiss_minimal",
+                DisplayName = "极简瑞士网格",
+                Tag = "Apple 感",
+                Description = "大面积纯净呼吸留白、0.5px 极细分割线与清晰主产品视觉重心，呈现旗舰级克制美学",
+                RecommendedStyleKey = "tech_white",
+                PromptDirectionZh = "极简瑞士网格旗舰版式（Apple / Dieter Rams 级克制美学）：至少 45% 纯净呼吸留白，左上角克制品牌字标，中央高光精修产品主视觉配柔和投影，左下非对称主标题与紧凑副标，背面工整双栏规格表与合规认证栏",
+                PromptDirectionEn = "Apple / Swiss International Typographic Style grid: generous 45%+ negative space, crisp 0.5pt hairline rules, restrained top-left brand lockup, spotless centered product hero with soft studio contact shadow, clean asymmetric lower display title, structured 2-column back specification grid and aligned compliance footer"
+            },
+            new LayoutTemplatePreset
+            {
+                Key = "modern_tech",
+                DisplayName = "现代科技机能",
+                Tag = "Anker/罗技感",
+                Description = "斜切几何色带搭配图标化参数胶囊与结构化参数矩阵，功能卖点一眼清晰可读",
+                RecommendedStyleKey = "tech_white",
+                PromptDirectionZh = "现代消费电子机能版式（Anker / Logitech 零售货架标杆）：清晰斜切几何色带与精准色块分区，正面排布 2–3 枚极简功能参数胶囊徽章，侧面清晰型号标贴，背面分栏参数矩阵表格与高辨识条码合规区",
+                PromptDirectionEn = "Modern consumer-tech retail grid (Anker / Logitech flagship standard): crisp geometric accent band, modular spec pill badges highlighting core performance numbers, purposeful side-panel badge stack, structured spec matrix table and crisp compliance footer on back"
+            },
+            new LayoutTemplatePreset
+            {
+                Key = "gaming_cyber",
+                DisplayName = "暗黑电竞机能",
+                Tag = "雷蛇感",
+                Description = "深曜石哑光黑底叠加精密瞄准角标、微弱光晕聚光灯与霓虹细线，硬核外设冲击力",
+                RecommendedStyleKey = "gaming_dark",
+                PromptDirectionZh = "暗黑电竞机能外设版式（Razer / ROG 旗舰外设美学）：哑光黑卡暗纹点阵背景、四角精密战术瞄准线标、产品主体后方克制霓虹轮廓聚光灯、高对比无衬线粗体型号与性能参数条",
+                PromptDirectionEn = "Stealth esports peripheral layout (Razer / ROG flagship aesthetic): matte obsidian surface with subtle micro-dot technical texture, sharp corner targeting ticks, focused luminous rim halo behind product hero, high-contrast bold display typography and clean spec stat bars"
+            },
+            new LayoutTemplatePreset
+            {
+                Key = "matte_luxury",
+                DisplayName = "轻奢杂志质感",
+                Tag = "B&O 感",
+                Description = "温润炭灰/香槟金双细线礼盒画框、宽字距居中编辑排版，如博物馆级精装礼盒",
+                RecommendedStyleKey = "matte_luxury",
+                PromptDirectionZh = "轻奢杂志级精装礼盒版式（Bang & Olufsen / Aesop 审美）：温润特种触感纸肌理、克制双细线烫金画框、宽字距优雅居中编辑排版与极大呼吸留白，杜绝廉价促销堆砌",
+                PromptDirectionEn = "Editorial luxury rigid-box layout (Bang & Olufsen / boutique flagship feel): warm tactile charcoal or sandstone specialty paper, ultra-fine metallic foil double-hairline frame, wide-tracked centered editorial typography, gallery-like breathing room"
+            },
+            new LayoutTemplatePreset
+            {
+                Key = "industrial_grid",
+                DisplayName = "工业点阵设计",
+                Tag = "Nothing 感",
+                Description = "精密工程坐标刻度、微点阵底纹、01/02/03 编号参数导引与等宽工程字标",
+                RecommendedStyleKey = "tech_white",
+                PromptDirectionZh = "现代工业工程点阵版式（Nothing / Teenage Engineering 工业美学）：精密毫米坐标刻度、极细点阵底纹、01 / 02 / 03 序号参数导引线、等宽机械字体标题与克制高对比色块",
+                PromptDirectionEn = "Industrial dot-matrix engineering layout (Nothing / Teenage Engineering aesthetic): precision Swiss coordinate ticks, subtle micro dot-matrix pattern, numbered technical callouts (01 / 02 / 03), monospaced engineering header and stark high-contrast accent block"
+            },
+            new LayoutTemplatePreset
+            {
+                Key = "eco_kraft",
+                DisplayName = "自然环保牛皮",
+                Tag = "无印风",
+                Description = "原浆牛皮纸温润纤维肌理与单/双色大豆油墨克制排版，突出环保纸材与可持续标识",
+                RecommendedStyleKey = "kraft_eco",
+                PromptDirectionZh = "自然环保可持续版式（MUJI / 环保工业风）：真实原浆牛皮卡纸肌理、克制单色或双色深炭大豆油墨排版、清晰线性产品示意图、醒目 FSC 与环保可回收符号区",
+                PromptDirectionEn = "Natural sustainable kraft layout (MUJI / eco-industrial minimalism): tactile unbleached recycled kraft board tone, restrained 1-ink or 2-ink deep charcoal soy-ink typography, clean technical linework and prominent eco/recycling certification marks"
+            }
+        };
+
         public static readonly VisualStylePreset[] VisualStyles = new VisualStylePreset[]
         {
+            new VisualStylePreset
+            {
+                Key = PromptDrivenKey,
+                DisplayName = "跟随提示词（自由）",
+                Description = "不锁死固定配色与视觉套路，由提示词自然决定色调、材质肌理与氛围",
+                PrimaryColorHex = "#F5F7FA",
+                SecondaryColorHex = "#E8EDF4",
+                AccentColorHex = "#2563EB",
+                TextPrimaryHex = "#111827",
+                TextMutedHex = "#5A6577",
+                IsDarkCanvas = false,
+                FinishDescription = "跟随提示词自由发挥纸张材质与印刷工艺",
+                PromptStyleZh = "",
+                PromptStyleEn = ""
+            },
             new VisualStylePreset
             {
                 Key = "tech_white",
@@ -283,18 +406,20 @@ namespace Toolbox.PackagingDesign
                 ShortChipLabel = "蓝牙耳机",
                 Aliases = new string[] { "耳机", "TWS", "头戴耳机", "无线耳机", "降噪耳机", "earphone", "headphone" },
                 DefaultBrandName = "AEROAUDIO",
-                DefaultProductName = "AirPulse Pro 主动降噪蓝牙耳机",
+                DefaultProductName = "AirPulse Pro",
                 DefaultModelCode = "AP-520",
-                DefaultTagline = "48dB 旗舰深度降噪 · 空间音频无损聆听",
-                DefaultSellingPoints = "48dB 混合主动降噪，静享纯净音场\n12mm 镀钛动圈单元，Hi-Res 金标音质\n蓝牙 5.4 超低延迟，双设备无缝切换\n38 小时复合续航，支持快充 10 分钟听歌 3 小时",
-                DefaultSpecSummary = "型号：AP-520 | 蓝牙版本：BT 5.4 | 充电接口：USB-C | 输入：5V⎓500mA | 净重：46g",
+                DefaultTagline = "48dB 旗舰自适应降噪 · 空间音频真无线耳机",
+                DefaultSellingPoints = "48dB 混合主动降噪\nHi-Res 金标无损音质\n蓝牙 5.4 双设备瞬连\n38 小时复合超长续航",
+                DefaultSpecSummary = "型号：AP-520 | 蓝牙：BT 5.4 | 驱动：12mm 镀钛动圈 | 接口：USB-C | 续航：38h",
                 DefaultStyleKey = "tech_white",
+                DefaultLayoutTemplateKey = "swiss_minimal",
                 DefaultPrimaryColorHex = "#F5F7FA",
                 DefaultAccentColorHex = "#2563EB",
                 DefaultIncludeComplianceIcons = true,
-                LayoutHint = "正面居中悬浮呈现充电仓与双耳精修主图，左上角品牌标识，顶部简洁型号标签，下方主标题与卖点图标条；背面排列核心卖点、参数表、合规认证图标与条码。",
-                PromptKeywordsZh = "蓝牙耳机 / TWS 无线降噪耳机消费电子精品彩盒，干净精密音频硬件视觉风格",
-                PromptKeywordsEn = "True Wireless Stereo (TWS) ANC Bluetooth earbuds consumer electronics retail box, precision acoustic hardware branding"
+                DefaultCertificationIds = new string[] { "ce", "fcc", "rohs", "weee", "bluetooth" },
+                LayoutHint = "正面采用瑞士极简网格大留白：左上克制品牌标、居中悬浮精修充电仓与双耳、左下利落型号与标语；背面双栏参数表配标准合规认证与条码。",
+                PromptKeywordsZh = "蓝牙耳机 / TWS 无线降噪耳机消费电子旗舰彩盒，精密声学工业设计语言",
+                PromptKeywordsEn = "True Wireless Stereo (TWS) ANC Bluetooth earbuds flagship consumer electronics retail box, precision acoustic industrial branding"
             },
             new ProductCategoryPreset
             {
@@ -303,18 +428,20 @@ namespace Toolbox.PackagingDesign
                 ShortChipLabel = "鼠标",
                 Aliases = new string[] { "电竞鼠标", "无线鼠标", "办公鼠标", "游戏鼠标", "gaming mouse" },
                 DefaultBrandName = "VORTEXGEAR",
-                DefaultProductName = "ShadowStrike X1 轻量化三模电竞鼠标",
+                DefaultProductName = "ShadowStrike X1",
                 DefaultModelCode = "VS-X1 PRO",
-                DefaultTagline = "49g 极致轻量化 · 原生 8K 无线回报率",
-                DefaultSellingPoints = "49g 无孔轻量化对称机身，久握不累\n旗舰 PAW3950 光学传感器，30000 DPI 精准追踪\n原生 8KHz 无线低延迟，三模全平台连接\n光学微动 9000 万次清脆手感，90 小时持久续航",
-                DefaultSpecSummary = "型号：VS-X1 PRO | 连接：2.4G / 蓝牙 / 有线 | 传感器：PAW3950 | 尺寸：119×62×38mm | 重量：49g",
+                DefaultTagline = "49g 超轻量化 · 原生 8K 无线电竞鼠标",
+                DefaultSellingPoints = "49g 无孔超轻机身\nPAW3950 旗舰传感器\n原生 8KHz 无线低延迟\n90 小时三模持久续航",
+                DefaultSpecSummary = "型号：VS-X1 PRO | 传感器：PAW3950 (30000 DPI) | 连接：2.4G/BT/有线 | 重量：49g",
                 DefaultStyleKey = "gaming_dark",
+                DefaultLayoutTemplateKey = "gaming_cyber",
                 DefaultPrimaryColorHex = "#121622",
                 DefaultAccentColorHex = "#00E5FF",
                 DefaultIncludeComplianceIcons = true,
-                LayoutHint = "正面居中斜角特写展示鼠标流线机身与底部流光氛围，醒目 DPI/8K/49g 核心参数角标，侧面突出三模连接与传感器型号，背面完整参数与合规条码区。",
-                PromptKeywordsZh = "轻量化电竞/无线鼠标外设包装盒，锐利性能参数标识与高级工业质感",
-                PromptKeywordsEn = "Ultralight wireless esports gaming mouse retail box, dynamic hardware silhouette, crisp performance spec badges"
+                DefaultCertificationIds = new string[] { "ce", "fcc", "rohs", "weee", "bluetooth" },
+                LayoutHint = "正面暗黑哑光底配克制光环聚光与流线鼠标主视觉，利落 49g / 8K 参数徽章；侧面垂直型号与卖点；背面网格参数矩阵与认证条码区。",
+                PromptKeywordsZh = "超轻量化无线电竞鼠标旗舰包装盒，高辨识硬件轮廓与精密性能指标排版",
+                PromptKeywordsEn = "Ultralight wireless esports gaming mouse flagship retail box, sculpted hardware silhouette, crisp performance spec badges"
             },
             new ProductCategoryPreset
             {
@@ -323,18 +450,20 @@ namespace Toolbox.PackagingDesign
                 ShortChipLabel = "键盘",
                 Aliases = new string[] { "机械键盘", "无线键盘", "客制化键盘", "电竞键盘", "mechanical keyboard" },
                 DefaultBrandName = "KEYCRAFT",
-                DefaultProductName = "K75 Pro Gasket 客制化三模机械键盘",
+                DefaultProductName = "K75 Pro",
                 DefaultModelCode = "KC-K75P",
-                DefaultTagline = "75% 配列 CNC 铝坨坨 · 全键热插拔 HiFi 麻将音",
-                DefaultSellingPoints = "CNC 阳极氧化铝合金机身，五层消音 Gasket 结构\n全键轴座热插拔，出厂精润线性轴体\n有线 / 2.4G / 蓝牙 5.3 三模连接，Mac/Win 一键切换\n8000mAh 大容量电池，1680 万色南向 RGB 律动背光",
-                DefaultSpecSummary = "型号：KC-K75P | 配列：82 键 75% | 轴体：精润线性轴 | 电池：8000mAh | 接口：Type-C",
+                DefaultTagline = "75% CNC 铝坨坨 · Gasket 三模客制化机械键盘",
+                DefaultSellingPoints = "CNC 阳极氧化铝合金机身\n五层消音 Gasket 软弹结构\n全键热插拔 · 三模无线\n8000mAh 超长续航 RGB",
+                DefaultSpecSummary = "型号：KC-K75P | 配列：82键 75% | 连接：有线/2.4G/BT5.3 | 电池：8000mAh | 接口：USB-C",
                 DefaultStyleKey = "gaming_dark",
+                DefaultLayoutTemplateKey = "industrial_grid",
                 DefaultPrimaryColorHex = "#171B26",
                 DefaultAccentColorHex = "#7C5CFF",
                 DefaultIncludeComplianceIcons = true,
-                LayoutHint = "横版宽幅正面完整展示键盘俯视/微斜视角与键帽配色层次，右侧或下方配 75% 配列图标与核心卖点胶囊，侧面标注轴体颜色与三模参数。",
-                PromptKeywordsZh = "机械键盘 / 客制化无线键盘长条形精品包装盒，清晰键帽排布与发烧外设设计语言",
-                PromptKeywordsEn = "Custom Gasket mechanical wireless keyboard wide retail box packaging, clean architectural keycap showcase and enthusiast peripheral graphics"
+                DefaultCertificationIds = new string[] { "ce", "fcc", "rohs", "weee", "bluetooth" },
+                LayoutHint = "横版宽幅正面完整呈现键盘极简俯视/微斜轮廓，搭配工业点阵编号标引与 75% 配列字标；侧面标注轴体规格；背面清晰参数表与认证条码。",
+                PromptKeywordsZh = "客制化 Gasket 机械键盘长条形精品包装盒，精准工业点阵与键帽视觉语言",
+                PromptKeywordsEn = "Custom CNC Gasket mechanical wireless keyboard wide retail box, refined industrial grid typography and keycap showcase"
             },
             new ProductCategoryPreset
             {
@@ -343,18 +472,20 @@ namespace Toolbox.PackagingDesign
                 ShortChipLabel = "充电器",
                 Aliases = new string[] { "充电宝", "移动电源", "氮化镓", "快充头", "充电器", "GaN", "charger" },
                 DefaultBrandName = "VOLTCORE",
-                DefaultProductName = "GaN 100W 氮化镓多口疾速快充充电宝",
+                DefaultProductName = "GaN Prime 100W",
                 DefaultModelCode = "VC-100G",
-                DefaultTagline = "20000mAh 可上飞机 · 双向 100W 笔记本疾速快充",
-                DefaultSellingPoints = "单口最高 100W PD3.1 快充，30 分钟充笔电 55%\n20000mAh 车规级电芯，符合民航携带标准\nTFT 智能彩屏实时数显功率与剩余电量\n九重温控安全防护，智能分配三口快充",
-                DefaultSpecSummary = "型号：VC-100G | 额定容量：20000mAh (74Wh) | USB-C1：100W Max | 协议：PD3.1/PPS/QC4+",
+                DefaultTagline = "20000mAh 双向 100W · 氮化镓笔电疾速快充",
+                DefaultSellingPoints = "单口 100W PD3.1 闪充\n20000mAh 符合民航标准\nTFT 智显实时功率\n九重温控安全防护",
+                DefaultSpecSummary = "型号：VC-100G | 额定能量：74Wh | USB-C1：100W Max | 协议：PD3.1/PPS/QC4+",
                 DefaultStyleKey = "tech_white",
+                DefaultLayoutTemplateKey = "modern_tech",
                 DefaultPrimaryColorHex = "#F3F6FA",
                 DefaultAccentColorHex = "#0EA5E9",
                 DefaultIncludeComplianceIcons = true,
-                LayoutHint = "正面突出 100W / 20000mAh 醒目数字视觉徽章与产品金属质感主图，底部清晰标注快充接口图标，背面包含完整电芯参数、民航图标与 3C/CE 合规认证。",
-                PromptKeywordsZh = "氮化镓快充充电器 / 移动电源包装盒，高辨识度功率数字排版与安全科技感",
-                PromptKeywordsEn = "100W GaN fast charger / power bank consumer tech packaging box, bold wattage badge typography, clean safety-certified electronics layout"
+                DefaultCertificationIds = new string[] { "ccc", "ce", "fcc", "rohs", "weee", "usbc" },
+                LayoutHint = "现代机能版式：正面突出 100W 醒目数字主标与金属质感机身，底部紧凑快充胶囊；背面含完整电芯参数表、3C/CE 合规图标与条码。",
+                PromptKeywordsZh = "100W 氮化镓快充头 / 移动电源消费电子包装盒，清晰功率数字排版与安全科技感",
+                PromptKeywordsEn = "100W GaN fast charger / power bank consumer electronics packaging box, bold wattage badge typography, clean certified tech layout"
             },
             new ProductCategoryPreset
             {
@@ -363,18 +494,20 @@ namespace Toolbox.PackagingDesign
                 ShortChipLabel = "穿戴",
                 Aliases = new string[] { "智能手表", "手表", "手环", "运动手表", "smartwatch", "watch" },
                 DefaultBrandName = "CHRONOFIT",
-                DefaultProductName = "PulseWatch Ultra 钛金属智能运动手表",
+                DefaultProductName = "PulseWatch Ultra",
                 DefaultModelCode = "CW-U2",
-                DefaultTagline = "AMOLED 蓝宝石高亮屏 · 双频五星 GPS · 14 天超长续航",
-                DefaultSellingPoints = "1.43 英寸高刷 AMOLED 视网膜屏，户外强光清晰可见\n全天候心率 / 血氧 / 睡眠与压力科学监测\n双频 L1+L5 独立 GPS，150+ 专业运动模式\n5ATM 专业防水，最长 14 天典型续航",
-                DefaultSpecSummary = "型号：CW-U2 | 屏幕：1.43\" AMOLED | 防水：5ATM | 连接：BT 5.3 + 双频 GPS | 充电：磁吸快充",
+                DefaultTagline = "钛金属表壳 · 双频五星 GPS · 14 天超长续航",
+                DefaultSellingPoints = "1.43\" 蓝宝石高亮 AMOLED\n全天候心率血氧科学监测\n双频 L1+L5 独立 GPS\n5ATM 专业防水 14 天续航",
+                DefaultSpecSummary = "型号：CW-U2 | 屏幕：1.43\" AMOLED | 防水：5ATM | 连接：BT 5.3 + 双频 GPS",
                 DefaultStyleKey = "matte_luxury",
+                DefaultLayoutTemplateKey = "matte_luxury",
                 DefaultPrimaryColorHex = "#1E1D22",
                 DefaultAccentColorHex = "#C8A464",
                 DefaultIncludeComplianceIcons = true,
-                LayoutHint = "正面居中呈现手表表盘高亮特写与精致表带剪影，四周大幅留白与细线框修饰，顶部小巧烫金品牌标，背面排列健康监测图标与规格参数。",
-                PromptKeywordsZh = "智能手表 / 运动手环高级极简礼盒包装，表盘光影特写与精工腕表级版面",
-                PromptKeywordsEn = "Smartwatch / fitness wearable luxury minimal box packaging, precision timepiece dial hero shot, refined tactile matte finish"
+                DefaultCertificationIds = new string[] { "ce", "fcc", "rohs", "weee", "bluetooth" },
+                LayoutHint = "轻奢精装表盒版式：正面深炭底双细金框、居中高亮表盘主视觉、宽字距品牌标；背面优雅参数清单与精密合规标识。",
+                PromptKeywordsZh = "钛金属智能手表高端极简礼盒包装，腕表级光影特写与克制轻奢版面",
+                PromptKeywordsEn = "Titanium smartwatch luxury minimal box packaging, precision timepiece dial hero shot, refined tactile matte editorial finish"
             },
             new ProductCategoryPreset
             {
@@ -382,19 +515,21 @@ namespace Toolbox.PackagingDesign
                 DisplayName = "美妆个护 / 礼盒",
                 ShortChipLabel = "美妆",
                 Aliases = new string[] { "美妆", "护肤", "化妆品", "香水", "礼盒", "个护", "cosmetics", "skincare" },
-                DefaultBrandName = "LUMINA BOTANICA",
-                DefaultProductName = "鎏光植萃修护精华礼盒",
+                DefaultBrandName = "LUMINA",
+                DefaultProductName = "鎏光植萃修护精华",
                 DefaultModelCode = "LB-088",
-                DefaultTagline = "三重天然植萃精粹 · 唤醒肌肤透亮光泽",
-                DefaultSellingPoints = "高纯度多重植萃活性成分，温和深层修护屏障\n轻盈水感微囊质地，一抹沁润速吸收不黏腻\n无酒精无香精敏感肌友好配方，皮肤科测试通过\n环保可回收精装礼盒，附赠仪式感开箱衬纸",
-                DefaultSpecSummary = "净含量：50mL / 1.69 fl.oz | 适用肤质：多种肤质 | 保质期：36 个月 | 产地：中国",
+                DefaultTagline = "三重天然植萃精粹 · 轻盈沁润修护屏障",
+                DefaultSellingPoints = "多重高纯天然植萃活性\n水感微囊质地一抹吸收\n无酒精无香精敏感肌友好\nFSC 环保精装触感礼盒",
+                DefaultSpecSummary = "净含量：50mL / 1.69 fl.oz | 保质期：36 个月 | 肤质：多种肤质适用",
                 DefaultStyleKey = "matte_luxury",
+                DefaultLayoutTemplateKey = "matte_luxury",
                 DefaultPrimaryColorHex = "#F7F2EC",
                 DefaultAccentColorHex = "#B88B58",
-                DefaultIncludeComplianceIcons = false,
-                LayoutHint = "正面采用高端化妆品编辑杂志式居中构图，纤细衬线体/雅致字体排布品牌与净含量，搭配微金线框与产品瓶身柔光渲染；背面排版成分说明、使用方法与环保标志。",
-                PromptKeywordsZh = "高端美妆护肤品 / 精装礼盒包装设计，高级特种纸触感、优雅留白与精致烫金排版",
-                PromptKeywordsEn = "Luxury cosmetics skincare gift box packaging design, tactile specialty paper, editorial fine serif and sans typography, delicate gold foil accents"
+                DefaultIncludeComplianceIcons = true,
+                DefaultCertificationIds = new string[] { "recycle", "fsc", "keep_dry" },
+                LayoutHint = "高端化妆品编辑式居中版面，细金线礼盒边框与大留白，优雅排布品牌与净含量；背面排版成分说明、环保 FSC 标志与条码。",
+                PromptKeywordsZh = "高端美妆护肤品精装礼盒包装设计，特种触感纸、克制编辑留白与精致烫金排版",
+                PromptKeywordsEn = "Luxury cosmetics skincare gift box packaging design, tactile specialty paper, editorial fine typography, delicate champagne gold foil accents"
             },
             new ProductCategoryPreset
             {
@@ -402,19 +537,21 @@ namespace Toolbox.PackagingDesign
                 DisplayName = "食品茶饮",
                 ShortChipLabel = "食品",
                 Aliases = new string[] { "食品", "茶叶", "茶饮", "咖啡", "零食", "糕点", "tea", "coffee", "snack" },
-                DefaultBrandName = "山岚茶事 · SHANLAN",
-                DefaultProductName = "明前高山云雾龙井礼盒装",
+                DefaultBrandName = "山岚茶事",
+                DefaultProductName = "明前高山云雾龙井",
                 DefaultModelCode = "SL-T108",
-                DefaultTagline = "海拔 800 米生态茶园 · 传统古法手工炒制",
-                DefaultSellingPoints = "精选早春明前嫩芽，鲜爽甘醇兰花豆香持久\n独立充氮锁鲜小泡袋，随时冲泡如初春新茶\n原产地生态直采，农残零检出安心品鉴\n雅致东方美学礼盒，自饮馈赠皆宜",
+                DefaultTagline = "800m 生态茶园 · 传统古法手工炒制",
+                DefaultSellingPoints = "明前早春嫩芽鲜爽甘醇\n充氮独立锁鲜小泡袋\n原产地直采农残零检出\n东方雅致环保茶礼盒",
                 DefaultSpecSummary = "净含量：150g（5g×30泡） | 配料：新鲜绿茶芽叶 | 储藏：阴凉干燥避光 | 保质期：18 个月",
                 DefaultStyleKey = "fresh_guochao",
+                DefaultLayoutTemplateKey = "eco_kraft",
                 DefaultPrimaryColorHex = "#F2F5F0",
                 DefaultAccentColorHex = "#2A7B64",
-                DefaultIncludeComplianceIcons = false,
-                LayoutHint = "正面以雅致东方构图展示产品主题插画或实拍罐身，竖/横混排品牌印章与品名，底部清晰标注净含量；背面排版营养成分/配料表、冲泡指南与食品条码。",
-                PromptKeywordsZh = "精品茶饮 / 食品礼盒包装，清新自然新中式视觉与雅致工艺质感",
-                PromptKeywordsEn = "Artisanal gourmet tea and food gift box packaging, fresh botanical neo-Chinese aesthetic, refined clean label typography and natural tactile paper"
+                DefaultIncludeComplianceIcons = true,
+                DefaultCertificationIds = new string[] { "recycle", "fsc", "keep_dry" },
+                LayoutHint = "现代东方留白构图，正面克制品牌印章、产品主视觉与净含量；背面清晰配料表、防潮环保标志与标准条码。",
+                PromptKeywordsZh = "精品茶饮 / 食品礼盒包装，清新自然当代东方美学与环保纸材触感",
+                PromptKeywordsEn = "Artisanal gourmet tea and food gift box packaging, fresh contemporary botanical aesthetic, refined clean typography and tactile eco paper"
             },
             new ProductCategoryPreset
             {
@@ -423,20 +560,56 @@ namespace Toolbox.PackagingDesign
                 ShortChipLabel = "自定义",
                 Aliases = new string[] { "通用", "数码", "自定义", "其他", "general", "custom" },
                 DefaultBrandName = "STUDIO LAB",
-                DefaultProductName = "智能桌面效率主机 Pro",
+                DefaultProductName = "DeskCore Pro",
                 DefaultModelCode = "SL-100",
                 DefaultTagline = "极简工业美学 · 高效桌面生产力伴侣",
-                DefaultSellingPoints = "航空级精密工艺机身，兼顾耐用与轻盈质感\n即插即用多平台兼容，稳定可靠低功耗运行\n人性化细节设计，提升日常工作与生活效率",
-                DefaultSpecSummary = "型号：SL-100 | 材质：ABS + 铝合金 | 包装清单：主机 ×1、数据线 ×1、说明书 ×1",
+                DefaultSellingPoints = "航空级 CNC 精密工艺\n即插即用全平台兼容\n低功耗静音稳定运行",
+                DefaultSpecSummary = "型号：SL-100 | 材质：铝合金 + ABS | 清单：主机 ×1、USB-C 线 ×1、说明书 ×1",
                 DefaultStyleKey = "tech_white",
+                DefaultLayoutTemplateKey = "swiss_minimal",
                 DefaultPrimaryColorHex = "#F5F7FA",
                 DefaultAccentColorHex = "#2563EB",
                 DefaultIncludeComplianceIcons = true,
-                LayoutHint = "正面居中突出产品主视觉图与清晰品牌/产品名层级，两侧延续主色与型号规范，背面条理化排版卖点列表、包装清单与条码合规块。",
-                PromptKeywordsZh = "现代精品零售商业包装盒，平衡的网格视觉排版与专业印刷级品质",
-                PromptKeywordsEn = "Modern commercial retail packaging box design, balanced studio grid layout, print-ready graphic hierarchy and tactile finish"
+                DefaultCertificationIds = new string[] { "ce", "fcc", "rohs", "recycle" },
+                LayoutHint = "瑞士极简商业网格：正面主视觉居中、品牌型号克制对齐；背面条理化卖点、包装清单与合规条码区。",
+                PromptKeywordsZh = "现代旗舰商业消费品包装盒，瑞士网格视觉层次与印刷级精工质感",
+                PromptKeywordsEn = "Modern flagship commercial retail packaging box, Swiss grid visual hierarchy, print-ready graphic precision and matte studio finish"
             }
         };
+
+        public static LayoutTemplatePreset GetLayoutTemplate(string keyOrName)
+        {
+            if (string.IsNullOrWhiteSpace(keyOrName))
+                return LayoutTemplates[0];
+            string q = keyOrName.Trim();
+            if (q.IndexOf("自由", StringComparison.OrdinalIgnoreCase) >= 0
+                || q.IndexOf("跟随", StringComparison.OrdinalIgnoreCase) >= 0
+                || string.Equals(q, "auto", StringComparison.OrdinalIgnoreCase))
+            {
+                return LayoutTemplates[0];
+            }
+            for (int i = 0; i < LayoutTemplates.Length; i++)
+            {
+                LayoutTemplatePreset t = LayoutTemplates[i];
+                if (string.Equals(t.Key, q, StringComparison.OrdinalIgnoreCase)
+                    || string.Equals(t.DisplayName, q, StringComparison.OrdinalIgnoreCase)
+                    || string.Equals(t.Tag, q, StringComparison.OrdinalIgnoreCase))
+                {
+                    return t;
+                }
+            }
+            for (int i = 0; i < LayoutTemplates.Length; i++)
+            {
+                LayoutTemplatePreset t = LayoutTemplates[i];
+                if (t.DisplayName.IndexOf(q, StringComparison.OrdinalIgnoreCase) >= 0
+                    || q.IndexOf(t.DisplayName, StringComparison.OrdinalIgnoreCase) >= 0
+                    || t.Key.IndexOf(q, StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    return t;
+                }
+            }
+            return LayoutTemplates[0];
+        }
 
         public static ProductCategoryPreset GetCategory(string keyOrName)
         {
@@ -476,6 +649,12 @@ namespace Toolbox.PackagingDesign
             if (string.IsNullOrWhiteSpace(keyOrName))
                 return VisualStyles[0];
             string q = keyOrName.Trim();
+            if (q.IndexOf("自由", StringComparison.OrdinalIgnoreCase) >= 0
+                || q.IndexOf("跟随", StringComparison.OrdinalIgnoreCase) >= 0
+                || string.Equals(q, "auto", StringComparison.OrdinalIgnoreCase))
+            {
+                return VisualStyles[0];
+            }
             for (int i = 0; i < VisualStyles.Length; i++)
             {
                 VisualStylePreset s = VisualStyles[i];
@@ -795,8 +974,11 @@ namespace Toolbox.PackagingDesign
 
     public sealed class PackagingBrief
     {
+        private List<string> _selectedCertificationIds;
+
         public string CategoryKey { get; set; }
         public string StyleKey { get; set; }
+        public string LayoutTemplateKey { get; set; }
         public string AngleKey { get; set; }
         public PackagingGenerationMode Mode { get; set; }
         public string BrandName { get; set; }
@@ -815,25 +997,41 @@ namespace Toolbox.PackagingDesign
         public string OutputSize { get; set; }
         public int VariantCount { get; set; }
 
+        public List<string> SelectedCertificationIds
+        {
+            get
+            {
+                if (_selectedCertificationIds == null)
+                    _selectedCertificationIds = new List<string>();
+                return _selectedCertificationIds;
+            }
+            set
+            {
+                _selectedCertificationIds = NormalizeCertificationList(value);
+            }
+        }
+
         public PackagingBrief()
         {
             CategoryKey = "earbuds";
-            StyleKey = "tech_white";
+            StyleKey = PackagingPresets.PromptDrivenKey;
+            LayoutTemplateKey = PackagingPresets.PromptDrivenKey;
             AngleKey = "angle_45";
-            Mode = PackagingGenerationMode.Studio3DMockup;
+            Mode = PackagingGenerationMode.FlatDielineArtwork;
             BrandName = "";
             ProductName = "";
             ModelCode = "";
             Tagline = "";
             SellingPoints = "";
             SpecSummary = "";
-            PrimaryColorHex = "#F5F7FA";
-            AccentColorHex = "#2563EB";
+            PrimaryColorHex = "";
+            AccentColorHex = "";
             IncludeComplianceIcons = true;
+            _selectedCertificationIds = new List<string> { "ce", "fcc", "rohs", "weee", "bluetooth" };
             AttachDielineBlueprintAsRef = true;
             ShowDielineOverlayInFlat = true;
             CustomPrompt = "";
-            AspectRatio = "1:1";
+            AspectRatio = "自动匹配刀线";
             OutputSize = "1024x1024";
             VariantCount = 1;
         }
@@ -864,14 +1062,19 @@ namespace Toolbox.PackagingDesign
                 SellingPoints = preset.DefaultSellingPoints ?? "";
             if (overwriteNonEmpty || string.IsNullOrWhiteSpace(SpecSummary))
                 SpecSummary = preset.DefaultSpecSummary ?? "";
-            if (overwriteNonEmpty || string.IsNullOrWhiteSpace(StyleKey))
-                StyleKey = preset.DefaultStyleKey ?? "tech_white";
-            if (overwriteNonEmpty || string.IsNullOrWhiteSpace(PrimaryColorHex))
-                PrimaryColorHex = preset.DefaultPrimaryColorHex ?? "#F5F7FA";
-            if (overwriteNonEmpty || string.IsNullOrWhiteSpace(AccentColorHex))
-                AccentColorHex = preset.DefaultAccentColorHex ?? "#2563EB";
+            if (string.IsNullOrWhiteSpace(StyleKey))
+                StyleKey = PackagingPresets.PromptDrivenKey;
+            if (string.IsNullOrWhiteSpace(LayoutTemplateKey))
+                LayoutTemplateKey = PackagingPresets.PromptDrivenKey;
             if (overwriteNonEmpty)
+            {
                 IncludeComplianceIcons = preset.DefaultIncludeComplianceIcons;
+                SetSelectedCertifications(preset.DefaultCertificationIds);
+            }
+            else if (_selectedCertificationIds == null || _selectedCertificationIds.Count == 0)
+            {
+                SetSelectedCertifications(preset.DefaultCertificationIds);
+            }
         }
 
         public void ApplyVisualStylePreset(VisualStylePreset style)
@@ -879,8 +1082,127 @@ namespace Toolbox.PackagingDesign
             if (style == null)
                 return;
             StyleKey = style.Key;
-            PrimaryColorHex = style.PrimaryColorHex;
-            AccentColorHex = style.AccentColorHex;
+            if (PackagingPresets.IsPromptDriven(style.Key))
+            {
+                PrimaryColorHex = "";
+                AccentColorHex = "";
+            }
+            else
+            {
+                PrimaryColorHex = style.PrimaryColorHex;
+                AccentColorHex = style.AccentColorHex;
+            }
+        }
+
+        public void ApplyLayoutTemplatePreset(LayoutTemplatePreset template, bool applyRecommendedStyle = false)
+        {
+            if (template == null)
+                return;
+            LayoutTemplateKey = template.Key;
+            if (applyRecommendedStyle && !string.IsNullOrWhiteSpace(template.RecommendedStyleKey))
+                ApplyVisualStylePreset(PackagingPresets.GetVisualStyle(template.RecommendedStyleKey));
+        }
+
+        public void SetSelectedCertifications(IEnumerable<string> ids)
+        {
+            _selectedCertificationIds = NormalizeCertificationList(ids);
+            IncludeComplianceIcons = _selectedCertificationIds.Count > 0;
+        }
+
+        public void SetSelectedCertificationsFromCsv(string csv)
+        {
+            if (string.IsNullOrWhiteSpace(csv))
+            {
+                _selectedCertificationIds = new List<string>();
+                IncludeComplianceIcons = false;
+                return;
+            }
+            string[] parts = csv.Split(new char[] { ',', '，', ';', '；', '|', ' ', '\t', '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries);
+            SetSelectedCertifications(parts);
+        }
+
+        public bool HasCertification(string iconId)
+        {
+            string norm = NormalizeSingleCertificationId(iconId);
+            if (string.IsNullOrEmpty(norm) || _selectedCertificationIds == null)
+                return false;
+            for (int i = 0; i < _selectedCertificationIds.Count; i++)
+            {
+                if (string.Equals(_selectedCertificationIds[i], norm, StringComparison.OrdinalIgnoreCase))
+                    return true;
+            }
+            return false;
+        }
+
+        public bool ToggleCertification(string iconId)
+        {
+            string norm = NormalizeSingleCertificationId(iconId);
+            if (string.IsNullOrEmpty(norm))
+                return false;
+            if (_selectedCertificationIds == null)
+                _selectedCertificationIds = new List<string>();
+
+            for (int i = 0; i < _selectedCertificationIds.Count; i++)
+            {
+                if (string.Equals(_selectedCertificationIds[i], norm, StringComparison.OrdinalIgnoreCase))
+                {
+                    _selectedCertificationIds.RemoveAt(i);
+                    IncludeComplianceIcons = _selectedCertificationIds.Count > 0;
+                    return false;
+                }
+            }
+
+            _selectedCertificationIds.Add(norm);
+            IncludeComplianceIcons = true;
+            return true;
+        }
+
+        public List<string> GetEffectiveCertificationIds()
+        {
+            if (!IncludeComplianceIcons)
+                return new List<string>();
+            if (_selectedCertificationIds == null)
+                return new List<string>();
+            return new List<string>(_selectedCertificationIds);
+        }
+
+        public static string NormalizeSingleCertificationId(string raw)
+        {
+            if (string.IsNullOrWhiteSpace(raw))
+                return "";
+            string s = raw.Trim().ToLowerInvariant().Replace("-", "").Replace(" ", "").Replace("_", "");
+            if (s == "ce") return "ce";
+            if (s == "fcc") return "fcc";
+            if (s == "rohs") return "rohs";
+            if (s == "ccc" || s == "3c") return "ccc";
+            if (s == "ukca") return "ukca";
+            if (s == "weee" || s == "trash" || s == "nobin" || s == "环保禁弃") return "weee";
+            if (s == "bluetooth" || s == "bt" || s == "蓝牙") return "bluetooth";
+            if (s == "usbc" || s == "typec") return "usbc";
+            if (s == "hires" || s == "hiresaudio") return "hires";
+            if (s == "recycle" || s == "recyclable" || s == "可回收") return "recycle";
+            if (s == "keepdry" || s == "dry" || s == "umbrella" || s == "怕雨" || s == "防潮") return "keep_dry";
+            if (s == "fragile" || s == "易碎") return "fragile";
+            if (s == "thissideup" || s == "thiswayup" || s == "up" || s == "此面向上") return "this_side_up";
+            if (s == "pse") return "pse";
+            if (s == "kc") return "kc";
+            if (s == "fsc") return "fsc";
+            return raw.Trim().ToLowerInvariant();
+        }
+
+        private static List<string> NormalizeCertificationList(IEnumerable<string> rawIds)
+        {
+            List<string> list = new List<string>();
+            if (rawIds == null)
+                return list;
+            HashSet<string> seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (string raw in rawIds)
+            {
+                string norm = NormalizeSingleCertificationId(raw);
+                if (!string.IsNullOrEmpty(norm) && seen.Add(norm))
+                    list.Add(norm);
+            }
+            return list;
         }
 
         public List<string> GetSellingPointLines()
@@ -910,7 +1232,8 @@ namespace Toolbox.PackagingDesign
         {
             PackagingBrief copy = new PackagingBrief();
             copy.CategoryKey = CategoryKey ?? "earbuds";
-            copy.StyleKey = StyleKey ?? "tech_white";
+            copy.StyleKey = string.IsNullOrWhiteSpace(StyleKey) ? PackagingPresets.PromptDrivenKey : StyleKey;
+            copy.LayoutTemplateKey = string.IsNullOrWhiteSpace(LayoutTemplateKey) ? PackagingPresets.PromptDrivenKey : LayoutTemplateKey;
             copy.AngleKey = AngleKey ?? "angle_45";
             copy.Mode = Mode;
             copy.BrandName = BrandName ?? "";
@@ -919,16 +1242,35 @@ namespace Toolbox.PackagingDesign
             copy.Tagline = Tagline ?? "";
             copy.SellingPoints = SellingPoints ?? "";
             copy.SpecSummary = SpecSummary ?? "";
-            copy.PrimaryColorHex = PrimaryColorHex ?? "#F5F7FA";
-            copy.AccentColorHex = AccentColorHex ?? "#2563EB";
+            copy.PrimaryColorHex = PrimaryColorHex ?? "";
+            copy.AccentColorHex = AccentColorHex ?? "";
             copy.IncludeComplianceIcons = IncludeComplianceIcons;
+            copy.SelectedCertificationIds = _selectedCertificationIds != null ? new List<string>(_selectedCertificationIds) : new List<string>();
             copy.AttachDielineBlueprintAsRef = AttachDielineBlueprintAsRef;
             copy.ShowDielineOverlayInFlat = ShowDielineOverlayInFlat;
             copy.CustomPrompt = CustomPrompt ?? "";
-            copy.AspectRatio = AspectRatio ?? "1:1";
+            copy.AspectRatio = AspectRatio ?? "自动匹配刀线";
             copy.OutputSize = OutputSize ?? "1024x1024";
             copy.VariantCount = GetClampedVariantCount();
             return copy;
+        }
+    }
+
+    public sealed class DesignClarificationResult
+    {
+        public bool NeedsClarification { get; set; }
+        public List<string> Questions { get; set; }
+        public List<string> MissingHints { get; set; }
+        public string Summary { get; set; }
+        public List<string> SuggestedPrompts { get; set; }
+
+        public DesignClarificationResult()
+        {
+            NeedsClarification = false;
+            Questions = new List<string>();
+            MissingHints = new List<string>();
+            Summary = "";
+            SuggestedPrompts = new List<string>();
         }
     }
 
@@ -986,7 +1328,7 @@ namespace Toolbox.PackagingDesign
         {
             Id = Guid.NewGuid().ToString("N").Substring(0, 12);
             TimestampUtc = DateTime.UtcNow.ToString("O", CultureInfo.InvariantCulture);
-            Mode = PackagingGenerationMode.Studio3DMockup;
+            Mode = PackagingGenerationMode.FlatDielineArtwork;
             IsOfflineLayout = false;
             FilePath = "";
             CleanFilePath = "";

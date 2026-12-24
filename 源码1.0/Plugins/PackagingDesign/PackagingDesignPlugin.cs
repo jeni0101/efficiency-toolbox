@@ -12,8 +12,9 @@ using Toolbox.Core;
 namespace Toolbox.PackagingDesign
 {
     /// <summary>
-    /// 提效工具箱 1.0 外部热插拔插件：「包装设计」(Plugins\PackagingDesignPlugin.dll)。
-    /// 同步「包装刀线」结构，提供离线 2D 刀线平面排版、多参考图管理、独立 DPAPI 生图 API 配置及 AI 3D/平面效果图生成。
+    /// 提效工具箱外部热插拔插件：「包装设计」(Plugins\PackagingDesignPlugin.dll)。
+    /// 同步「包装刀线」结构，以用户自由提示词为主导，集成 16 枚标准矢量认证图标图库、Figma 极简多光标协同绘制画板、
+    /// 离线 2D 刀线平面排版及统一「设置 → AI → 生图 API」（默认 gpt-image-2.6）生图能力。
     /// </summary>
     public sealed class PackagingDesignPlugin : ToolPluginBase
     {
@@ -30,20 +31,20 @@ namespace Toolbox.PackagingDesign
                 Key = PluginKeyName,
                 Name = "包装设计",
                 Category = PluginCategory.Packaging,
-                Summary = "同步当前包装刀线，零费用生成 2D 刀线平面稿，并支持多参考图与自定义生图 API 生成 AI 3D 立体效果图",
+                Summary = "同步当前包装刀线，以自由提示词与 16 枚标准矢量认证图标打造 2D 刀线平面设计稿，支持多光标协同画板与中转站自定义生图模型（默认 gpt-image-2.6）",
                 IconGeoKey = "IconGeoPackDesign",
                 EmptyIconGeoKey = "IconGeoPackDesign",
-                EmptyHintText = "点击「同步当前刀线」或拖入产品实拍图 / 刀线 .json 开始包装设计",
+                EmptyHintText = "点击「同步当前刀线」或拖入产品实拍图 / 刀线 .json 开始 2D 平面包装设计",
                 HelpTopicId = HelpTopicOverviewId,
                 Shortcut = "",
                 Keywords = new string[]
                 {
-                    "包装设计", "包装效果图", "3D包装", "立体效果图", "平面设计", "刀线贴图",
-                    "盒面设计", "生图", "mockup", "packaging", "蓝牙耳机", "鼠标", "键盘"
+                    "包装设计", "平面设计", "刀线贴图", "盒面设计", "认证图标", "CE", "FCC", "RoHS",
+                    "生图", "gpt-image-2.6", "packaging", "蓝牙耳机", "鼠标", "键盘"
                 },
                 SupportedExtensions = new string[] { ".png", ".jpg", ".jpeg", ".webp", ".json" },
                 Order = 42,
-                Version = "1.1.0",
+                Version = "1.2.0",
                 IsExternal = true,
                 SupportsMultiInstance = true,
                 HasSettingsPage = true
@@ -89,11 +90,27 @@ namespace Toolbox.PackagingDesign
                 Key = "defaultCategory",
                 Label = "默认产品品类",
                 Group = "包装内容默认",
-                Description = "新建包装设计标签时的默认产品品类与示例文案",
+                Description = "新建包装设计标签时的默认产品品类与参考文案",
                 Kind = PluginSettingKind.Choice,
                 DefaultValue = "earbuds",
                 RequiresManualSave = true,
                 Options = catOpts
+            });
+
+            List<PluginSettingOption> layoutOpts = new List<PluginSettingOption>();
+            for (int i = 0; i < PackagingPresets.LayoutTemplates.Length; i++)
+                layoutOpts.Add(new PluginSettingOption(PackagingPresets.LayoutTemplates[i].Key, PackagingPresets.LayoutTemplates[i].DisplayName));
+
+            list.Add(new PluginSettingSchema
+            {
+                Key = "defaultLayoutTemplate",
+                Label = "默认排版结构灵感",
+                Group = "包装内容默认",
+                Description = "默认「跟随提示词（自由）」，避免生硬锁定模板",
+                Kind = PluginSettingKind.Choice,
+                DefaultValue = PackagingPresets.PromptDrivenKey,
+                RequiresManualSave = true,
+                Options = layoutOpts
             });
 
             List<PluginSettingOption> styleOpts = new List<PluginSettingOption>();
@@ -103,29 +120,24 @@ namespace Toolbox.PackagingDesign
             list.Add(new PluginSettingSchema
             {
                 Key = "defaultStyle",
-                Label = "默认视觉风格",
+                Label = "默认视觉氛围灵感",
                 Group = "包装内容默认",
-                Description = "新建任务时默认选中的包装配色与工艺风格",
+                Description = "默认「跟随提示词（自由）」，由你的提示词自由发挥风格与配色",
                 Kind = PluginSettingKind.Choice,
-                DefaultValue = "tech_white",
+                DefaultValue = PackagingPresets.PromptDrivenKey,
                 RequiresManualSave = true,
                 Options = styleOpts
             });
 
-            List<PluginSettingOption> angleOpts = new List<PluginSettingOption>();
-            for (int i = 0; i < PackagingPresets.RenderAngles.Length; i++)
-                angleOpts.Add(new PluginSettingOption(PackagingPresets.RenderAngles[i].Key, PackagingPresets.RenderAngles[i].DisplayName));
-
             list.Add(new PluginSettingSchema
             {
-                Key = "defaultAngle",
-                Label = "默认 3D 棚拍视角",
-                Group = "AI 生成默认",
-                Description = "AI 生成 3D 立体效果图时的默认构图角度",
-                Kind = PluginSettingKind.Choice,
-                DefaultValue = "angle_45",
-                RequiresManualSave = true,
-                Options = angleOpts
+                Key = "defaultCertifications",
+                Label = "默认勾选认证标识",
+                Group = "认证图标默认",
+                Description = "英文逗号分隔（如 ce,fcc,rohs,weee,bluetooth 或 ccc,usbc,recycle）",
+                Kind = PluginSettingKind.Text,
+                DefaultValue = "ce,fcc,rohs,weee,bluetooth",
+                RequiresManualSave = true
             });
 
             list.Add(new PluginSettingSchema
@@ -133,14 +145,14 @@ namespace Toolbox.PackagingDesign
                 Key = "defaultMode",
                 Label = "默认生成模式",
                 Group = "AI 生成默认",
-                Description = "新建任务时默认选中的 AI 生成模式",
+                Description = "默认专注 2D 刀线平面设计稿",
                 Kind = PluginSettingKind.Choice,
-                DefaultValue = "3d",
+                DefaultValue = "flat",
                 RequiresManualSave = true,
                 Options = new List<PluginSettingOption>
                 {
-                    new PluginSettingOption("3d", "3D 立体效果图"),
-                    new PluginSettingOption("flat", "刀线平面美术稿")
+                    new PluginSettingOption("flat", "刀线平面设计稿（默认）"),
+                    new PluginSettingOption("3d", "3D 预览（次要）")
                 }
             });
 
@@ -213,17 +225,6 @@ namespace Toolbox.PackagingDesign
                 RequiresManualSave = true
             });
 
-            list.Add(new PluginSettingSchema
-            {
-                Key = "includeComplianceIcons",
-                Label = "默认附带背面合规标识与条码占位",
-                Group = "预览与参考",
-                Description = "离线 2D 平面稿排版时在背面自动生成 CE / RoHS 与条码占位块",
-                Kind = PluginSettingKind.CheckBox,
-                DefaultValue = true,
-                RequiresManualSave = true
-            });
-
             return list;
         }
 
@@ -250,18 +251,18 @@ namespace Toolbox.PackagingDesign
             {
                 TopicId = HelpTopicOverviewId,
                 Category = "包装设计",
-                Title = "包装设计：刀线同步、参考图、自定义 API 与 2D/3D 效果图导出",
-                Summary = "直接衔接「包装刀线」结果，零 API 费用离线生成 2D 刀线平面排版，或接入自定义生图 API 生成商业级 3D 包装效果图。",
+                Title = "包装设计：自由提示词、矢量认证图标库、多光标协同画板与中转站 API",
+                Summary = "无缝衔接「包装刀线」结果，以自由提示词为核心主导 2D 刀线平面设计，内置 16 枚标准矢量认证图标与中转站默认 gpt-image-2.6 接入。",
                 Steps = new List<string>
                 {
-                    "1. 同步刀线：先在「包装刀线」中画好盒型（如 HX1 / HX37 / N15），再在「包装设计」顶部点击「同步当前刀线」，或直接拖入导出的刀线 .json 文件。",
-                    "2. 编辑内容与离线预览：在右侧【内容】页选择产品品类（蓝牙耳机、鼠标、键盘、充电器、穿戴、美妆、食品等），编辑产品名/卖点/风格/配色后点击「刷新平面预览」，无需 API 即可即时预览刀线内 2D 平面排版。",
-                    "3. 添加参考图：在【参考图】页上传或拖入多张产品实拍图、品牌 Logo 与风格参考图，并保持「自动附带当前刀线结构图作为参考」开启。",
-                    "4. 配置自定义生图 API：切换至【API】页，选择预设（Google Gemini / Nano Banana、OpenAI 兼容/中转站、火山方舟豆包 Seedream、阿里百炼通义万相或自定义），填写 Base URL、模型与 API Key（Windows DPAPI 本地加密保存，或勾选复用主 AI 密钥），点击「测试连接」并保存。",
-                    "5. 生成与导出：在【生成】页选择「3D 立体效果图」或「刀线平面美术稿」与棚拍视角，点击底部「AI 生成包装效果图」；完成后在画布下方一键导出 2D 平面稿 PNG + 1:1 mm 矢量刀线贴图 SVG，或导出当前 3D 效果图。"
+                    "1. 同步刀线：先在「包装刀线」中画好盒型（如 HX1 / HX37 / N15），再在「包装设计」顶部点击「同步当前刀线」，或拖入 .json 刀线文件。",
+                    "2. 自由输入设计提示词与文案：在右侧【内容】页顶部输入你想要的风格、构图与色调（排版与风格预设默认「跟随提示词」，不会生硬限制创意），按需修改产品名/卖点/规格。",
+                    "3. 勾选矢量认证图标：在「认证与包装标识图库」中一键套用「国内数码 / 欧美出海 / 日韩出海 / 物流防护 / 旗舰音频」或自由点选 16 枚标准矢量图标（CE/FCC/RoHS/CCC/UKCA/WEEE/蓝牙/USB-C/Hi-Res 等），导出 1:1 毫米 SVG 时保持真矢量路径。",
+                    "4. 配置生图 API：点击「设置 → AI → 生图 API」（或在【生成】页点「前往设置配置」），默认即「OpenAI 兼容 / API 中转站」+「gpt-image-2.6」；粘贴中转域名、点击「拉取可用模型」或「+ 存为常用」自定义模型名，填入 API Key（Windows DPAPI 本地加密）并测试保存。",
+                    "5. 协同绘制与导出：点击「刷新平面预览」或「AI 生成刀线平面稿」时，画板实时播放 4 位 AI 设计师多光标协同绘制动效；完成后一键导出高清 PNG 与 1:1 毫米矢量刀线认证贴图 SVG。"
                 },
-                ExampleTitle = "与 AI 助手联动指令示例",
-                ExampleContent = "「帮我把当前蓝牙耳机刀线同步到包装设计，设计一套暗黑电竞风格文案并出 2D 平面预览」\n「给当前包装盒生成一张 45° 立体棚拍 3D 包装效果图」",
+                ExampleTitle = "与 AI 助手联动（不明确时会先向你确认）",
+                ExampleContent = "「帮我给当前蓝牙耳机刀线设计一套高端雾面黑带细金线的平面包装，背面加上 CE、FCC、RoHS、WEEE 和蓝牙标识」",
                 RelatedTopicIds = new List<string> { HelpTopicIds.Dieline, HelpTopicIds.SettingsPlugins, HelpTopicIds.TabsSplit }
             });
             return list;
@@ -273,7 +274,7 @@ namespace Toolbox.PackagingDesign
 
             tools.Add(new PackDesignDelegateAiTool(
                 "packdesign_sync_dieline",
-                "将当前活动「包装刀线」标签中的盒型、尺寸、展开路径与结构蓝图同步到「包装设计」标签（也支持传入本地刀线 .json 路径或 specJson），并自动刷新 2D 刀线平面预览。",
+                "将当前活动「包装刀线」标签同步到「包装设计」（或加载本地 .json），返回同步结果以及当前设计是否缺少明确创意/认证信息的澄清建议（needs_clarification / clarifying_questions）。若用户需求含糊（如仅说「帮我设计这个包装」），请先依据 clarifying_questions 简短追问用户。",
                 "{\"type\":\"object\",\"properties\":{"
                     + "\"jsonPath\":{\"type\":\"string\",\"description\":\"可选，本地刀线 .json 参数文件路径；留空则同步当前打开的包装刀线标签\"},"
                     + "\"specJson\":{\"type\":\"string\",\"description\":\"可选，直接传入刀线参数 JSON 字符串\"},"
@@ -285,24 +286,26 @@ namespace Toolbox.PackagingDesign
 
             tools.Add(new PackDesignDelegateAiTool(
                 "packdesign_configure",
-                "配置「包装设计」的产品品类（蓝牙耳机/鼠标/键盘/充电器/穿戴/美妆/食品/自定义）、产品名称、型号、品牌、标语、卖点、规格、视觉风格、配色 Hex、生成模式与参考图路径，并可选立即刷新 2D 平面预览。",
+                "配置「包装设计」的自由设计提示词（customPrompt，最高优先级）、产品品类、文案、可选排版灵感（layout_template，默认 prompt_driven）、可选视觉氛围（style，默认 prompt_driven）、认证图标列表（certifications，支持 16 枚标准码如 ce/fcc/rohs/ccc/ukca/weee/bluetooth/usbc/hires/recycle/keep_dry/fragile/this_side_up/pse/kc/fsc）及参考图，并返回 needs_clarification / clarifying_questions 供不确定时追问用户。",
                 "{\"type\":\"object\",\"properties\":{"
-                    + "\"category\":{\"type\":\"string\",\"description\":\"产品品类，如 蓝牙耳机 / 鼠标 / 键盘 / 充电器 / 穿戴 / 美妆 / 食品 / 自定义 或英文 key (earbuds/mouse/keyboard/powerbank/wearable/beauty/food/custom)\"},"
+                    + "\"customPrompt\":{\"type\":\"string\",\"description\":\"用户自由描述的包装视觉、构图、色调、材质提示词（核心最高优先级）\"},"
+                    + "\"category\":{\"type\":\"string\",\"description\":\"产品品类，如 蓝牙耳机 / 鼠标 / 键盘 / 充电器 / 穿戴 / 美妆 / 食品 / 自定义\"},"
                     + "\"productName\":{\"type\":\"string\",\"description\":\"产品名称\"},"
                     + "\"modelCode\":{\"type\":\"string\",\"description\":\"型号 / SKU\"},"
                     + "\"brandName\":{\"type\":\"string\",\"description\":\"品牌名称\"},"
                     + "\"tagline\":{\"type\":\"string\",\"description\":\"主标语 / 副标题\"},"
                     + "\"sellingPoints\":{\"type\":\"string\",\"description\":\"核心卖点（换行或分号分隔）\"},"
                     + "\"specSummary\":{\"type\":\"string\",\"description\":\"底部规格参数文案\"},"
-                    + "\"style\":{\"type\":\"string\",\"description\":\"视觉风格：极简科技白 / 暗黑电竞光效 / 质感哑光轻奢 / 活力潮玩撞色 / 环保牛皮工业风 / 清新自然国潮\"},"
-                    + "\"primaryColorHex\":{\"type\":\"string\",\"description\":\"主背景色 Hex，例如 #121622\"},"
-                    + "\"accentColorHex\":{\"type\":\"string\",\"description\":\"点缀色 Hex，例如 #00E5FF\"},"
-                    + "\"mode\":{\"type\":\"string\",\"description\":\"生成模式：3d（3D 立体效果图）或 flat（刀线平面美术稿）\"},"
-                    + "\"angle\":{\"type\":\"string\",\"description\":\"3D 棚拍角度：angle_45 / front_hero / open_box / desk_scene\"},"
+                    + "\"layout_template\":{\"type\":\"string\",\"description\":\"可选排版结构灵感：prompt_driven（默认跟随提示词） / swiss_minimal / modern_tech / gaming_cyber / matte_luxury / industrial_grid / eco_kraft\"},"
+                    + "\"style\":{\"type\":\"string\",\"description\":\"可选视觉氛围灵感：prompt_driven（默认跟随提示词） / tech_white / gaming_dark / matte_luxury / vibrant_pop / kraft_eco / fresh_guochao\"},"
+                    + "\"certifications\":{\"type\":\"array\",\"items\":{\"type\":\"string\"},\"description\":\"勾选的认证与包装标识代码列表（也可传逗号分隔字符串），如 [\\\"ce\\\",\\\"fcc\\\",\\\"rohs\\\",\\\"weee\\\",\\\"bluetooth\\\"]\"},"
+                    + "\"certificationPreset\":{\"type\":\"string\",\"description\":\"可选认证预设快捷组：cn_digital / eu_us_export / jp_kr_export / logistics_basic / audio_flagship\"},"
+                    + "\"primaryColorHex\":{\"type\":\"string\",\"description\":\"可选主背景色 Hex（留空则跟随提示词）\"},"
+                    + "\"accentColorHex\":{\"type\":\"string\",\"description\":\"可选点缀色 Hex（留空则跟随提示词）\"},"
+                    + "\"mode\":{\"type\":\"string\",\"description\":\"生成模式：flat（2D 刀线平面设计稿，默认）或 3d（次要预览）\"},"
                     + "\"aspectRatio\":{\"type\":\"string\",\"description\":\"画面比例，如 1:1 / 4:3 / 3:4 / 16:9 / 自动匹配刀线\"},"
                     + "\"outputSize\":{\"type\":\"string\",\"description\":\"输出分辨率，如 1024x1024 / 1536x1024\"},"
                     + "\"variantCount\":{\"type\":\"integer\",\"description\":\"生成张数（1-4）\"},"
-                    + "\"customPrompt\":{\"type\":\"string\",\"description\":\"可选自定义提示词\"},"
                     + "\"productPhotoPath\":{\"type\":\"string\",\"description\":\"可选产品实拍图文件路径\"},"
                     + "\"logoPath\":{\"type\":\"string\",\"description\":\"可选品牌 Logo 图片路径\"},"
                     + "\"styleRefPath\":{\"type\":\"string\",\"description\":\"可选风格参考图路径\"},"
@@ -315,7 +318,7 @@ namespace Toolbox.PackagingDesign
 
             tools.Add(new PackDesignDelegateAiTool(
                 "packdesign_render_flat",
-                "在当前同步的包装刀线结构内即时离线生成 2D 包装平面排版预览（无需生图 API 密钥），可选导出高清 PNG 与 1:1 毫米刀线矢量贴图 SVG。",
+                "在当前同步的包装刀线结构内即时离线渲染高质感 2D 包装平面排版预览（含已勾选的矢量认证图标与条码，零 API 费用），可选导出 PNG 与含矢量认证图标的 1:1 毫米刀线 SVG。",
                 "{\"type\":\"object\",\"properties\":{"
                     + "\"showDielineOverlay\":{\"type\":\"boolean\",\"description\":\"预览图是否叠加显示裁切线与压痕线（默认 true）\"},"
                     + "\"autoSyncDieline\":{\"type\":\"boolean\",\"description\":\"若尚未同步刀线是否先尝试同步当前活动刀线（默认 true）\"},"
@@ -327,16 +330,16 @@ namespace Toolbox.PackagingDesign
 
             tools.Add(new PackDesignDelegateAiTool(
                 "packdesign_generate_image",
-                "调用用户已配置的生图 API（Gemini / OpenAI 兼容 / 火山豆包 Seedream / 阿里通义万相 / 自定义），结合当前刀线结构图与参考图生成 AI 3D 包装效果图或刀线平面美术稿；若尚未配置密钥则明确引导至【API】页。",
+                "调用用户在「设置 → AI → 生图 API」中配置的生图接口（默认 OpenAI 兼容中转站 + gpt-image-2.6，支持自定义模型），以用户提示词为核心主导生成 2D 刀线平面包装设计稿（默认 flat）。若用户需求过于模糊（needs_clarification=true 且未传 force=true），将返回 clarifying_questions 提示先向用户确认，避免盲目扣费生图；若未配置密钥则引导至「设置 → AI → 生图 API」。",
                 "{\"type\":\"object\",\"properties\":{"
-                    + "\"mode\":{\"type\":\"string\",\"description\":\"生成模式：3d（3D 立体效果图，默认）或 flat（刀线平面美术稿）\"},"
-                    + "\"angle\":{\"type\":\"string\",\"description\":\"3D 棚拍视角：angle_45 / front_hero / open_box / desk_scene\"},"
-                    + "\"prompt\":{\"type\":\"string\",\"description\":\"可选覆盖或补充的提示词\"},"
+                    + "\"prompt\":{\"type\":\"string\",\"description\":\"可选覆盖或补充的自由设计提示词（核心最高优先级）\"},"
+                    + "\"mode\":{\"type\":\"string\",\"description\":\"生成模式：flat（2D 刀线平面设计稿，默认）或 3d（次要预览）\"},"
                     + "\"aspectRatio\":{\"type\":\"string\",\"description\":\"可选画面比例，如 1:1 / 4:3 / 3:4 / 自动匹配刀线\"},"
                     + "\"outputSize\":{\"type\":\"string\",\"description\":\"可选输出分辨率，如 1024x1024\"},"
                     + "\"variantCount\":{\"type\":\"integer\",\"description\":\"可选生成张数 1-4\"},"
                     + "\"attachDielineRef\":{\"type\":\"boolean\",\"description\":\"是否附带当前刀线结构图作为参考（默认 true）\"},"
-                    + "\"autoSyncDieline\":{\"type\":\"boolean\",\"description\":\"若尚未同步刀线是否自动同步活动刀线（默认 true）\"}"
+                    + "\"autoSyncDieline\":{\"type\":\"boolean\",\"description\":\"若尚未同步刀线是否自动同步活动刀线（默认 true）\"},"
+                    + "\"force\":{\"type\":\"boolean\",\"description\":\"即使缺少部分偏好信息也直接开始生图（默认 false）\"}"
                     + "}}",
                 AiToolSafety.AutoRun,
                 PluginKeyName,
@@ -381,6 +384,8 @@ namespace Toolbox.PackagingDesign
                 + (sess.Dieline.PanelZones != null ? sess.Dieline.PanelZones.Count : 0) + " 个面区）"
                 + (renderFlat ? "，并已刷新 2D 刀线平面预览。" : "。");
 
+            AppendClarificationAdvice(sess, data, ref msg);
+
             AiToolResult res = AiToolResult.Ok(msg, data);
             res.TargetTaskId = sess.TaskId;
             res.NavigateKey = PluginKeyName;
@@ -404,7 +409,6 @@ namespace Toolbox.PackagingDesign
 
                 sess.ApplyConfigureParameters(args);
 
-                // Also accept array of reference image paths if passed
                 string[] extraRefs = GetArgStringArray(args, "referenceImagePaths", "referenceImages");
                 for (int i = 0; i < extraRefs.Length; i++)
                 {
@@ -427,12 +431,17 @@ namespace Toolbox.PackagingDesign
 
             Dictionary<string, object> data = BuildSessionSummaryData(sess);
             ProductCategoryPreset cat = PackagingPresets.GetCategory(sess.Brief.CategoryKey);
-            VisualStylePreset st = PackagingPresets.GetVisualStyle(sess.Brief.StyleKey);
+            LayoutTemplatePreset tpl = PackagingPresets.GetLayoutTemplate(sess.Brief.LayoutTemplateKey);
+            string certCodes = PackagingCertIcons.FormatShortCodes(sess.Brief.GetEffectiveCertificationIds());
+
             string msg = "已更新「包装设计」参数：" + cat.DisplayName
                 + " · " + (string.IsNullOrWhiteSpace(sess.Brief.ProductName) ? "未命名产品" : sess.Brief.ProductName)
-                + " · 风格「" + st.DisplayName + "」"
-                + (sess.HasDieline ? (" · 已关联刀线 " + sess.FormatDielineBadgeText()) : " · 尚未同步刀线")
+                + " · 排版「" + tpl.DisplayName + "」"
+                + (string.IsNullOrEmpty(certCodes) ? "" : (" · 认证[" + certCodes + "]"))
+                + (sess.HasDieline ? (" · 刀线 " + sess.FormatDielineBadgeText()) : " · 尚未同步刀线")
                 + (renderFlat ? "，已刷新 2D 平面排版预览。" : "。");
+
+            AppendClarificationAdvice(sess, data, ref msg);
 
             AiToolResult res = AiToolResult.Ok(msg, data);
             res.TargetTaskId = sess.TaskId;
@@ -517,7 +526,9 @@ namespace Toolbox.PackagingDesign
                 return AiToolResult.Fail("无法创建或打开「包装设计」任务标签。");
 
             bool autoSync = GetArgBool(args, true, "autoSyncDieline");
+            bool force = GetArgBool(args, false, "force");
 
+            DesignClarificationResult clarification = null;
             bool hasApiKey = RunOnUi(delegate
             {
                 if (autoSync && !sess.HasDieline)
@@ -527,29 +538,45 @@ namespace Toolbox.PackagingDesign
                 if (HasArg(args, "attachDielineRef"))
                     sess.Brief.AttachDielineBlueprintAsRef = GetArgBool(args, true, "attachDielineRef");
 
+                clarification = sess.EvaluateClarifications();
                 sess.ReloadApiConfigFromDisk();
+                sess.ActiveRightTab = "generate";
                 if (!sess.HasEffectiveApiKey())
                 {
-                    sess.ActiveRightTab = "api";
                     return false;
                 }
-                sess.ActiveRightTab = "generate";
                 return true;
             });
 
             if (!hasApiKey)
             {
                 AiToolResult needKey = AiToolResult.Fail(
-                    "尚未配置生图 API 密钥，无法调用 AI 生图。已为您定位到「包装设计 → 【API】」面板：请填写您的自定义生图 API Key（支持 Google Gemini / Nano Banana、OpenAI 兼容/中转站、火山方舟豆包 Seedream、阿里百炼通义万相或自定义接口），或勾选「无独立密钥时复用主 AI 密钥」后重试。在此之前，也可先使用离线 2D 刀线平面预览功能。");
+                    "尚未配置生图 API 密钥。请打开「设置 → AI → 生图 API」（默认已预置「OpenAI 兼容 / API 中转站」与「gpt-image-2.6」），填入您的中转 API Key 或勾选复用主 AI 密钥保存后再试；也可直接点击【生成】页的「前往设置配置」按钮。");
                 needKey.TargetTaskId = sess.TaskId;
                 needKey.NavigateKey = PluginKeyName;
-                needKey.NavigateLabel = "前往配置生图 API";
+                needKey.NavigateLabel = "前往设置 → AI → 生图 API";
                 needKey.Data["needsApiKey"] = true;
+                needKey.Data["settingsSection"] = SettingsWindow.SectionAiImage;
+                ApplyClarificationFieldsToData(clarification, needKey.Data);
                 return needKey;
             }
 
+            // If user gave a vague request without creative prompt and didn't pass force=true, ask concise clarifying questions instead of blindly spending image credits
+            if (!force && clarification != null && clarification.NeedsClarification && string.IsNullOrWhiteSpace(sess.Brief.CustomPrompt))
+            {
+                Dictionary<string, object> qData = BuildSessionSummaryData(sess);
+                ApplyClarificationFieldsToData(clarification, qData);
+                string qMsg = "在调用生图模型前，先向您确认以下几个关键设计方向（也可以直接告诉我偏好，我马上生成）：\n"
+                    + string.Join("\n", clarification.Questions.ToArray());
+                AiToolResult askRes = AiToolResult.Ok(qMsg, qData);
+                askRes.TargetTaskId = sess.TaskId;
+                askRes.NavigateKey = PluginKeyName;
+                askRes.NavigateLabel = "打开包装设计";
+                return askRes;
+            }
+
             if (progress != null)
-                progress("正在调用生图 API 生成包装效果图…");
+                progress("4 位 AI 设计师协同绘制中，正在调用生图 API…");
 
             ImageGenerationResponse resp = AwaitOnHost(
                 delegate { return sess.GenerateAiAsync(progress, ct); },
@@ -557,7 +584,7 @@ namespace Toolbox.PackagingDesign
 
             if (resp == null || !resp.Success)
             {
-                AiToolResult fail = AiToolResult.Fail("AI 生成包装效果图失败：" + (resp != null && !string.IsNullOrWhiteSpace(resp.ErrorMessage) ? resp.ErrorMessage : "未知错误"));
+                AiToolResult fail = AiToolResult.Fail("AI 生成包装设计图失败：" + (resp != null && !string.IsNullOrWhiteSpace(resp.ErrorMessage) ? resp.ErrorMessage : "未知错误"));
                 fail.TargetTaskId = sess.TaskId;
                 fail.NavigateKey = PluginKeyName;
                 fail.NavigateLabel = "查看包装设计";
@@ -570,12 +597,13 @@ namespace Toolbox.PackagingDesign
             data["elapsedMs"] = resp.ElapsedMs;
             data["generatedCount"] = resp.Images != null ? resp.Images.Count : 0;
             data["promptUsed"] = resp.PromptUsed ?? "";
+            ApplyClarificationFieldsToData(clarification, data);
 
-            string modeLabel = sess.Brief.Mode == PackagingGenerationMode.Studio3DMockup ? "3D 立体效果图" : "刀线平面美术稿";
+            string modeLabel = sess.Brief.Mode == PackagingGenerationMode.FlatDielineArtwork ? "2D 刀线平面设计稿" : "包装预览图";
             string msg = string.Format(
                 CultureInfo.InvariantCulture,
-                "已使用 {0}（{1}）成功生成 {2} 张包装{3}（耗时 {4:0.1}s）。",
-                resp.ProviderName ?? "自定义 API",
+                "已使用 {0}（{1}）成功生成 {2} 张{3}（耗时 {4:0.1}s）。",
+                resp.ProviderName ?? "中转站 API",
                 resp.ModelName ?? "",
                 resp.Images != null ? resp.Images.Count : 0,
                 modeLabel,
@@ -584,7 +612,7 @@ namespace Toolbox.PackagingDesign
             AiToolResult okRes = AiToolResult.Ok(msg, data);
             okRes.TargetTaskId = sess.TaskId;
             okRes.NavigateKey = PluginKeyName;
-            okRes.NavigateLabel = "查看包装效果图";
+            okRes.NavigateLabel = "查看包装设计";
             okRes.OutputFolder = sess.LastOutputDir ?? "";
 
             RunOnUi(delegate
@@ -598,6 +626,32 @@ namespace Toolbox.PackagingDesign
             });
 
             return okRes;
+        }
+
+        private void AppendClarificationAdvice(PackagingDesignSession sess, Dictionary<string, object> data, ref string msg)
+        {
+            DesignClarificationResult clar = RunOnUi(delegate { return sess.EvaluateClarifications(); });
+            ApplyClarificationFieldsToData(clar, data);
+            if (clar != null && clar.NeedsClarification && clar.Questions != null && clar.Questions.Count > 0)
+            {
+                msg += "\n建议先向用户确认：\n- " + string.Join("\n- ", clar.Questions.ToArray());
+            }
+        }
+
+        private static void ApplyClarificationFieldsToData(DesignClarificationResult clar, Dictionary<string, object> data)
+        {
+            if (data == null)
+                return;
+            if (clar == null)
+            {
+                data["needs_clarification"] = false;
+                data["clarifying_questions"] = new List<string>();
+                return;
+            }
+            data["needs_clarification"] = clar.NeedsClarification;
+            data["clarifying_questions"] = clar.Questions ?? new List<string>();
+            data["missing_hints"] = clar.MissingHints ?? new List<string>();
+            data["suggested_prompts"] = clar.SuggestedPrompts ?? new List<string>();
         }
 
         private PackagingDesignSession ResolveSession(Dictionary<string, object> args, bool createIfMissing)
@@ -664,11 +718,15 @@ namespace Toolbox.PackagingDesign
                 data["productName"] = sess.Brief.ProductName ?? "";
                 data["modelCode"] = sess.Brief.ModelCode ?? "";
                 data["brandName"] = sess.Brief.BrandName ?? "";
-                data["style"] = sess.Brief.StyleKey ?? "";
+                data["layout_template"] = sess.Brief.LayoutTemplateKey ?? PackagingPresets.PromptDrivenKey;
+                data["style"] = sess.Brief.StyleKey ?? PackagingPresets.PromptDrivenKey;
+                data["certifications"] = sess.Brief.GetEffectiveCertificationIds();
+                data["customPrompt"] = sess.Brief.CustomPrompt ?? "";
                 data["mode"] = sess.Brief.Mode.ToString();
                 data["referenceCount"] = sess.ReferenceImages.Count;
                 data["galleryCount"] = sess.Gallery.Count;
                 data["hasEffectiveApiKey"] = sess.HasEffectiveApiKey();
+                data["apiModel"] = sess.ApiConfig.Model ?? PackagingApiConfigStore.DefaultImageModel;
             });
             return data;
         }

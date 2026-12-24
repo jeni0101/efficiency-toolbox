@@ -29,6 +29,7 @@ $testExe = Join-Path $outDir 'PackagingDesignTest.exe'
     "/reference:$WpfDir/WindowsBase.dll" `
     /reference:System.Xaml.dll `
     /reference:System.Core.dll `
+    /reference:System.Xml.dll `
     /reference:System.Drawing.dll `
     /reference:System.Net.Http.dll `
     /reference:System.Web.Extensions.dll `

@@ -878,9 +878,9 @@ namespace Toolbox.Core
                         "若开启包装校验 OCR 时提示加载失败，请确认本机已安装 Microsoft Visual C++ 2015–2022 x64 运行库。"
                     ),
                     new HelpDetailSection(
-                        "右侧窄窗收展、多任务与版本配置迁移",
-                        "1.0 正式版默认启动为靠右悬浮的精简 AI 伴随窗，点击或指令打开任意工具时，AI 对话区继续常驻右侧，工具工作区从左侧抽屉式平滑拉出；点击收起抽屉、按 Ctrl+1 或关闭最后一个工具标签时自动收起左侧抽屉，后台任务与工作状态完整保留。",
-                        "首次从旧版（7.0、6.0 Flash、5.0 或 4.8）升级启动时会自动保留一份原样备份（如 settings.7.0.backup.json），再迁移到 1.0 独立配置目录。"
+                        "右侧窄窗收展、镜像布局与版本配置迁移",
+                        "提效工具箱 " + ToolboxIdentity.EditionLabel + " 默认启动为靠右悬浮的精简 AI 伴随窗，并支持一键切换至左侧镜像布局；打开任意工具时 AI 对话区常驻一侧、工作区平滑抽屉展开，收起抽屉时后台任务与状态完整保留。",
+                        "1.x 版本共享独立配置目录（%LocalAppData%\\WangStudio\\Toolbox10\\），升级自动保留全部配置、加密 API Key 与自定义库；首次从旧版（7.0、6.0 Flash、5.0 或 4.8）升级启动时会自动原样备份并迁移。"
                     )
                 },
                 RelatedTopicIds = new List<string> { TopicHomeAi, TopicTabsSplit, TopicEnvAndCli }
@@ -1519,7 +1519,7 @@ namespace Toolbox.Core
                 {
                     new HelpDetailSection(
                         "配置存储与版本备份迁移",
-                        "1.0 正式版配置独立存储在 %LocalAppData%\\WangStudio\\Toolbox10\\settings.json，与历史版本完全隔离。",
+                        "提效工具箱 " + ToolboxIdentity.EditionLabel + " 配置独立存储在 %LocalAppData%\\WangStudio\\Toolbox10\\settings.json（1.x 版本平滑共享升级不丢配置），与历史版本完全隔离。",
                         "首次检测到旧版配置（优先 7.0，其次 6.0 Flash / 5.0 / 4.8）时，会先原样备份（如 settings.7.0.backup.json），再校验并原子迁移主题、路径、偏好与加密 API Key。"
                     ),
                     new HelpDetailSection(
@@ -1536,7 +1536,7 @@ namespace Toolbox.Core
                 CategoryId = "settings",
                 CategoryTitle = "设置与插件",
                 Title = "外部插件热插拔与开发规范",
-                Summary = "安装第三方插件 DLL、异常自动隔离与 1.0 统一视觉规范检查。",
+                Summary = "安装第三方插件 DLL、异常自动隔离与统一视觉规范检查。",
                 Order = 20,
                 Keywords = new List<string> { "插件", "扩展", "dll", "热插拔", "规范", "sample", "检查脚本" },
                 Steps = new List<string>

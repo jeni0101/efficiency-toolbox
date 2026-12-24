@@ -855,8 +855,8 @@ namespace Toolbox.Plugins
 
             tools.Add(new DelegateAiTool(
                 "workspace_open_settings_or_help",
-                "直接打开软件的「设置」窗口（可指定分区或插件设置页）或内置离线「帮助中心」（可定位具体工具专题）。",
-                "{\"type\":\"object\",\"properties\":{\"target\":{\"type\":\"string\",\"description\":\"settings（设置窗口）或 help（帮助中心）\"},\"sectionKey\":{\"type\":\"string\",\"description\":\"设置分区：appearance / files / shortcuts / ai-connection / ai-policy / plugins / about\"},\"pluginKey\":{\"type\":\"string\",\"description\":\"插件设置子页 key：art / sn / proof / dieline\"},\"topicId\":{\"type\":\"string\",\"description\":\"帮助专题 ID：quickstart / home / art / sn / proof / dieline / shortcuts\"}},\"required\":[\"target\"]}",
+                "直接打开软件的「设置」窗口（可指定分区如 ai-image 生图 API 或插件设置页）或内置离线「帮助中心」（可定位具体工具专题）。",
+                "{\"type\":\"object\",\"properties\":{\"target\":{\"type\":\"string\",\"description\":\"settings（设置窗口）或 help（帮助中心）\"},\"sectionKey\":{\"type\":\"string\",\"description\":\"设置分区：appearance / files / shortcuts / ai-connection / ai-image / ai-policy / plugins / about\"},\"pluginKey\":{\"type\":\"string\",\"description\":\"插件设置子页 key：art / sn / proof / dieline\"},\"topicId\":{\"type\":\"string\",\"description\":\"帮助专题 ID：quickstart / home / art / sn / proof / dieline / shortcuts\"}},\"required\":[\"target\"]}",
                 AiToolSafety.AutoRun,
                 "home",
                 null,
@@ -998,7 +998,7 @@ namespace Toolbox.Plugins
                 Keywords = new string[] { "pdf", "键位", "logo", "文版", "提取", "矢量", "svg", "png", "丝印" },
                 SupportedExtensions = new string[] { ".pdf" },
                 Order = 10,
-                Version = "1.1.0",
+                Version = "1.2.0",
                 IsExternal = false,
                 SupportsMultiInstance = true,
                 HasSettingsPage = true
@@ -1339,7 +1339,7 @@ namespace Toolbox.Plugins
                 Keywords = new string[] { "条码", "流水码", "序列号", "code128", "ean", "itf", "刀线", "upc" },
                 SupportedExtensions = new string[0],
                 Order = 20,
-                Version = "1.1.0",
+                Version = "1.2.0",
                 IsExternal = false,
                 SupportsMultiInstance = true,
                 HasSettingsPage = true
@@ -1802,7 +1802,7 @@ namespace Toolbox.Plugins
                 Keywords = new string[] { "校验", "比对", "对比", "包装", "ai", "pdf", "ocr", "差异", "新版", "旧版" },
                 SupportedExtensions = new string[] { ".pdf", ".ai" },
                 Order = 30,
-                Version = "1.1.0",
+                Version = "1.2.0",
                 IsExternal = false,
                 SupportsMultiInstance = true,
                 HasSettingsPage = true
@@ -2269,7 +2269,7 @@ namespace Toolbox.Plugins
                 },
                 SupportedExtensions = new string[] { ".json" },
                 Order = 40,
-                Version = "1.1.0",
+                Version = "1.2.0",
                 IsExternal = false,
                 SupportsMultiInstance = true,
                 HasSettingsPage = true

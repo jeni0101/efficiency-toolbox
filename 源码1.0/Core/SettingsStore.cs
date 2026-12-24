@@ -1,9 +1,11 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Security.Cryptography;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Web.Script.Serialization;
 using System.Windows;
 using Microsoft.Win32;
@@ -40,6 +42,32 @@ namespace Toolbox.Core
         }
     }
 
+    public sealed class ImageApiSettingsDraft
+    {
+        public string ImageProviderPreset { get; set; }
+        public string ImageApiProtocol { get; set; }
+        public string ImageBaseUrl { get; set; }
+        public string ImageModel { get; set; }
+        public bool UpdateImageApiKey { get; set; }
+        public string PlainImageApiKey { get; set; }
+        public bool ImageReuseMainAiKey { get; set; }
+        public int ImageTimeoutSeconds { get; set; }
+        public List<string> ImageCustomModels { get; set; }
+
+        public ImageApiSettingsDraft()
+        {
+            ImageProviderPreset = SettingsStore.ImagePresetOpenAiCompat;
+            ImageApiProtocol = SettingsStore.ImageProtocolOpenAiCompat;
+            ImageBaseUrl = SettingsStore.DefaultImageBaseUrl;
+            ImageModel = SettingsStore.DefaultImageModel;
+            UpdateImageApiKey = false;
+            PlainImageApiKey = "";
+            ImageReuseMainAiKey = false;
+            ImageTimeoutSeconds = SettingsStore.DefaultImageTimeoutSeconds;
+            ImageCustomModels = new List<string>();
+        }
+    }
+
     public sealed class SettingsStore
     {
         public const string ModeConfirmBeforeWrite = "ConfirmBeforeWrite";
@@ -63,6 +91,25 @@ namespace Toolbox.Core
         public const int DefaultAiMaxToolRounds = 16;
         public const int MinAiMaxToolRounds = 1;
         public const int MaxAiMaxToolRounds = 32;
+
+        // Unified Image / Relay API Constants
+        public const string ImagePresetOpenAiCompat = "OpenAiCompat";
+        public const string ImagePresetGeminiNative = "GeminiNative";
+        public const string ImagePresetDoubaoSeedream = "DoubaoSeedream";
+        public const string ImagePresetDashScopeWanx = "DashScopeWanx";
+        public const string ImagePresetCustom = "Custom";
+
+        public const string ImageProtocolOpenAiCompat = "OpenAiCompat";
+        public const string ImageProtocolOpenAiChatImage = "OpenAiChatImage";
+        public const string ImageProtocolGeminiNative = "GeminiNative";
+        public const string ImageProtocolDoubaoSeedream = "DoubaoSeedream";
+        public const string ImageProtocolDashScopeWanx = "DashScopeWanx";
+
+        public const string DefaultImageModel = "gpt-image-2.6";
+        public const string DefaultImageBaseUrl = "https://api.openai.com/v1";
+        public const int DefaultImageTimeoutSeconds = 120;
+        public const int MinImageTimeoutSeconds = 15;
+        public const int MaxImageTimeoutSeconds = 600;
 
         public const string EnvSettingsPath = "TOOLBOX_SETTINGS_PATH";
         public const string EnvConfigDir = "TOOLBOX_CONFIG_DIR";
@@ -88,6 +135,45 @@ namespace Toolbox.Core
         private static readonly byte[] LegacyDpapiEntropy50 = Encoding.UTF8.GetBytes("WangStudio.Toolbox50.ApiKey.v1");
         private static readonly byte[] LegacyDpapiEntropy48 = Encoding.UTF8.GetBytes("WangStudio.Toolbox48.ApiKey.v1");
 
+        // Dedicated DPAPI entropy for unified Image API key + legacy packaging plugin migration entropy
+        private static readonly byte[] ImageApiDpapiEntropy = Encoding.UTF8.GetBytes("WangStudio.Toolbox10.ImageApi.ApiKey.v1");
+        private static readonly byte[] LegacyPackagingDpapiEntropy = Encoding.UTF8.GetBytes("WangStudio.Toolbox10.PackagingDesign.ApiKey.v1");
+
+        private static readonly string[] CoreRelayImageModels = new string[]
+        {
+            "gpt-image-2.6",
+            "gpt-image-1.5",
+            "gpt-image-1",
+            "gemini-2.5-flash-image",
+            "nano-banana-2",
+            "doubao-seedream-5-0",
+            "flux-2-pro"
+        };
+
+        private static readonly string[] GeminiSuggestedImageModels = new string[]
+        {
+            "gemini-2.5-flash-image",
+            "nano-banana-2",
+            "gemini-3-pro-image-preview",
+            "gemini-2.0-flash-exp-image-generation"
+        };
+
+        private static readonly string[] DoubaoSuggestedImageModels = new string[]
+        {
+            "doubao-seedream-5-0",
+            "doubao-seedream-4-5-251128",
+            "doubao-seedream-4-0-250828",
+            "doubao-seedream-3-0-t2i-250415"
+        };
+
+        private static readonly string[] DashScopeSuggestedImageModels = new string[]
+        {
+            "wan2.6-image",
+            "wanx2.1-t2i-turbo",
+            "wanx2.1-t2i-plus",
+            "wanx2.1-imageedit"
+        };
+
         private static readonly string[] PresetNames = new string[]
         {
             "DeepSeek",
@@ -101,9 +187,11 @@ namespace Toolbox.Core
 
         private string _filePath;
         private bool _decryptedWithLegacyEntropy;
+        private bool _imageDecryptedWithLegacyEntropy;
         private string _themeMode;
         private bool _isDarkTheme;
         private string _layoutDockSide;
+        private List<string> _imageCustomModels;
 
         public event Action<SettingsStore, string> Changed;
 
@@ -123,6 +211,30 @@ namespace Toolbox.Core
         public bool AiAllowWorkspaceVision { get; set; }
         public string DefaultOutputRoot { get; set; }
         public string ConflictPolicy { get; set; }
+
+        // Unified Image / Relay API Configuration
+        public string ImageProviderPreset { get; set; }
+        public string ImageApiProtocol { get; set; }
+        public string ImageBaseUrl { get; set; }
+        public string ImageModel { get; set; }
+        public string ImageEncryptedApiKey { get; set; }
+        public bool ImageReuseMainAiKey { get; set; }
+        public int ImageTimeoutSeconds { get; set; }
+        public bool ImageLegacyConfigMigrated { get; set; }
+
+        public List<string> ImageCustomModels
+        {
+            get
+            {
+                if (_imageCustomModels == null)
+                    _imageCustomModels = new List<string>();
+                return _imageCustomModels;
+            }
+            set
+            {
+                _imageCustomModels = CleanImageModelList(value);
+            }
+        }
 
         // General / Instant-Apply Options
         public string ThemeMode
@@ -218,6 +330,12 @@ namespace Toolbox.Core
 
         [ScriptIgnore]
         public string ApiKeyWarning { get; private set; }
+
+        [ScriptIgnore]
+        public bool ImageApiKeyDecryptionFailed { get; private set; }
+
+        [ScriptIgnore]
+        public string ImageApiKeyWarning { get; private set; }
 
         private static string GetEnvWithFallback(string primaryKey, string fallbackKey)
         {
@@ -367,6 +485,17 @@ namespace Toolbox.Core
             IsUsingFallbackDefaults = false;
             ApiKeyDecryptionFailed = false;
             ApiKeyWarning = "";
+            ImageProviderPreset = ImagePresetOpenAiCompat;
+            ImageApiProtocol = ImageProtocolOpenAiCompat;
+            ImageBaseUrl = DefaultImageBaseUrl;
+            ImageModel = DefaultImageModel;
+            ImageEncryptedApiKey = "";
+            ImageReuseMainAiKey = false;
+            ImageTimeoutSeconds = DefaultImageTimeoutSeconds;
+            ImageLegacyConfigMigrated = false;
+            _imageCustomModels = new List<string>();
+            ImageApiKeyDecryptionFailed = false;
+            ImageApiKeyWarning = "";
         }
 
         public static string[] GetPresetNames()
@@ -541,6 +670,775 @@ namespace Toolbox.Core
         public bool HasApiKey()
         {
             return !string.IsNullOrEmpty(GetApiKey());
+        }
+
+        // ---------------- Unified Image / Relay API Helpers ----------------
+
+        public static string NormalizeImageProviderPreset(string presetId)
+        {
+            if (string.IsNullOrWhiteSpace(presetId))
+                return ImagePresetOpenAiCompat;
+            string q = presetId.Trim();
+            if (string.Equals(q, ImagePresetOpenAiCompat, StringComparison.OrdinalIgnoreCase)
+                || q.IndexOf("OpenAI 兼容", StringComparison.OrdinalIgnoreCase) >= 0
+                || q.IndexOf("中转", StringComparison.OrdinalIgnoreCase) >= 0)
+                return ImagePresetOpenAiCompat;
+            if (string.Equals(q, ImagePresetGeminiNative, StringComparison.OrdinalIgnoreCase)
+                || q.IndexOf("Gemini", StringComparison.OrdinalIgnoreCase) >= 0
+                || q.IndexOf("Nano Banana", StringComparison.OrdinalIgnoreCase) >= 0)
+                return ImagePresetGeminiNative;
+            if (string.Equals(q, ImagePresetDoubaoSeedream, StringComparison.OrdinalIgnoreCase)
+                || q.IndexOf("Seedream", StringComparison.OrdinalIgnoreCase) >= 0
+                || q.IndexOf("豆包", StringComparison.OrdinalIgnoreCase) >= 0
+                || q.IndexOf("火山", StringComparison.OrdinalIgnoreCase) >= 0)
+                return ImagePresetDoubaoSeedream;
+            if (string.Equals(q, ImagePresetDashScopeWanx, StringComparison.OrdinalIgnoreCase)
+                || q.IndexOf("万相", StringComparison.OrdinalIgnoreCase) >= 0
+                || q.IndexOf("百炼", StringComparison.OrdinalIgnoreCase) >= 0
+                || q.IndexOf("Wanx", StringComparison.OrdinalIgnoreCase) >= 0)
+                return ImagePresetDashScopeWanx;
+            if (string.Equals(q, ImagePresetCustom, StringComparison.OrdinalIgnoreCase)
+                || q.IndexOf("自定义", StringComparison.OrdinalIgnoreCase) >= 0)
+                return ImagePresetCustom;
+            return ImagePresetOpenAiCompat;
+        }
+
+        public static string NormalizeImageApiProtocol(string protocol)
+        {
+            if (string.IsNullOrWhiteSpace(protocol))
+                return ImageProtocolOpenAiCompat;
+            string q = protocol.Trim();
+            if (string.Equals(q, ImageProtocolOpenAiCompat, StringComparison.OrdinalIgnoreCase))
+                return ImageProtocolOpenAiCompat;
+            if (string.Equals(q, ImageProtocolOpenAiChatImage, StringComparison.OrdinalIgnoreCase))
+                return ImageProtocolOpenAiChatImage;
+            if (string.Equals(q, ImageProtocolGeminiNative, StringComparison.OrdinalIgnoreCase))
+                return ImageProtocolGeminiNative;
+            if (string.Equals(q, ImageProtocolDoubaoSeedream, StringComparison.OrdinalIgnoreCase))
+                return ImageProtocolDoubaoSeedream;
+            if (string.Equals(q, ImageProtocolDashScopeWanx, StringComparison.OrdinalIgnoreCase))
+                return ImageProtocolDashScopeWanx;
+            return ImageProtocolOpenAiCompat;
+        }
+
+        public static bool TryGetImagePresetDefaults(
+            string presetId,
+            out string protocol,
+            out string baseUrl,
+            out string model,
+            out string displayName,
+            out string notes)
+        {
+            string norm = NormalizeImageProviderPreset(presetId);
+            if (string.Equals(norm, ImagePresetGeminiNative, StringComparison.OrdinalIgnoreCase))
+            {
+                protocol = ImageProtocolGeminiNative;
+                baseUrl = "https://generativelanguage.googleapis.com";
+                model = "gemini-2.5-flash-image";
+                displayName = "Google Gemini 原生生图 (Nano Banana)";
+                notes = "原生多图参考生图，支持产品实拍图 + Logo + 风格参考 + 刀线图同步输入（x-goog-api-key 请求头鉴权）。";
+                return true;
+            }
+            if (string.Equals(norm, ImagePresetDoubaoSeedream, StringComparison.OrdinalIgnoreCase))
+            {
+                protocol = ImageProtocolDoubaoSeedream;
+                baseUrl = "https://ark.cn-beijing.volces.com/api/v3";
+                model = "doubao-seedream-5-0";
+                displayName = "火山方舟 · 豆包 Seedream";
+                notes = "国内直连速度快、中文包装文字还原度高；支持单图及多参考图直出高清效果图。";
+                return true;
+            }
+            if (string.Equals(norm, ImagePresetDashScopeWanx, StringComparison.OrdinalIgnoreCase))
+            {
+                protocol = ImageProtocolDashScopeWanx;
+                baseUrl = "https://dashscope.aliyuncs.com";
+                model = "wan2.6-image";
+                displayName = "阿里百炼 · 通义万相";
+                notes = "支持通义万相异步/同步任务提交与状态轮询，原生支持中文提示词与多模态参考图生成。";
+                return true;
+            }
+            if (string.Equals(norm, ImagePresetCustom, StringComparison.OrdinalIgnoreCase))
+            {
+                protocol = ImageProtocolOpenAiCompat;
+                baseUrl = "";
+                model = DefaultImageModel;
+                displayName = "自定义";
+                notes = "自由选择协议类型（OpenAI 中转自动 / Chat 生图 / Gemini / 豆包 / 通义万相）并自定义任意 Base URL 与模型名。";
+                return true;
+            }
+
+            protocol = ImageProtocolOpenAiCompat;
+            baseUrl = DefaultImageBaseUrl;
+            model = DefaultImageModel;
+            displayName = "OpenAI 兼容 / API 中转站（推荐）";
+            notes = "默认适配 One-API / New-API 等聚合中转站及 OpenAI 官方，默认模型 gpt-image-2.6；自动补全 /v1 且支持 /images 与 /chat 自动回退。";
+            return true;
+        }
+
+        public static string[] GetImagePresetSuggestedModels(string presetId)
+        {
+            string norm = NormalizeImageProviderPreset(presetId);
+            string[] src;
+            if (string.Equals(norm, ImagePresetGeminiNative, StringComparison.OrdinalIgnoreCase))
+                src = GeminiSuggestedImageModels;
+            else if (string.Equals(norm, ImagePresetDoubaoSeedream, StringComparison.OrdinalIgnoreCase))
+                src = DoubaoSuggestedImageModels;
+            else if (string.Equals(norm, ImagePresetDashScopeWanx, StringComparison.OrdinalIgnoreCase))
+                src = DashScopeSuggestedImageModels;
+            else
+                src = CoreRelayImageModels;
+
+            string[] copy = new string[src.Length];
+            Array.Copy(src, copy, src.Length);
+            return copy;
+        }
+
+        public static string NormalizeImageRelayBaseUrl(string url)
+        {
+            if (string.IsNullOrWhiteSpace(url))
+                return "";
+
+            string s = url.Trim();
+            int queryIdx = s.IndexOf('?');
+            if (queryIdx > 0)
+                s = s.Substring(0, queryIdx);
+            int hashIdx = s.IndexOf('#');
+            if (hashIdx > 0)
+                s = s.Substring(0, hashIdx);
+
+            s = s.TrimEnd('/');
+            if (s.Length == 0)
+                return "";
+
+            string[] endpointSuffixes = new string[]
+            {
+                "/images/generations",
+                "/images/edits",
+                "/images/variations",
+                "/chat/completions",
+                "/completions",
+                "/responses",
+                "/models"
+            };
+
+            bool stripped = true;
+            while (stripped)
+            {
+                stripped = false;
+                for (int i = 0; i < endpointSuffixes.Length; i++)
+                {
+                    if (s.EndsWith(endpointSuffixes[i], StringComparison.OrdinalIgnoreCase))
+                    {
+                        s = s.Substring(0, s.Length - endpointSuffixes[i].Length).TrimEnd('/');
+                        stripped = true;
+                    }
+                }
+            }
+
+            while (s.EndsWith("/v1/v1", StringComparison.OrdinalIgnoreCase))
+            {
+                s = s.Substring(0, s.Length - 3).TrimEnd('/');
+            }
+
+            if (Regex.IsMatch(s, @"/v\d+(?:alpha|beta)?(?:/openai)?$", RegexOptions.IgnoreCase))
+                return s;
+
+            return s + "/v1";
+        }
+
+        public static string SanitizeImageApiKey(string rawKey)
+        {
+            if (string.IsNullOrWhiteSpace(rawKey))
+                return "";
+
+            StringBuilder sb = new StringBuilder(rawKey.Length);
+            for (int i = 0; i < rawKey.Length; i++)
+            {
+                char ch = rawKey[i];
+                if (ch == '\r' || ch == '\n'
+                    || ch == '\uFEFF' || ch == '\u200B' || ch == '\u200C'
+                    || ch == '\u200D' || ch == '\u200E' || ch == '\u200F')
+                {
+                    continue;
+                }
+                if (ch == '\u00A0' || ch == '\u3000')
+                    ch = ' ';
+                sb.Append(ch);
+            }
+
+            string s = sb.ToString().Trim();
+            bool stripped = true;
+            while (stripped && s.Length > 0)
+            {
+                stripped = false;
+                if (s.Length >= 2)
+                {
+                    char first = s[0];
+                    char last = s[s.Length - 1];
+                    if ((first == '"' && last == '"')
+                        || (first == '\'' && last == '\'')
+                        || (first == '`' && last == '`')
+                        || (first == '\u201C' && last == '\u201D')
+                        || (first == '\u2018' && last == '\u2019'))
+                    {
+                        s = s.Substring(1, s.Length - 2).Trim();
+                        stripped = true;
+                        continue;
+                    }
+                }
+                if (s.StartsWith("Authorization:", StringComparison.OrdinalIgnoreCase))
+                {
+                    s = s.Substring("Authorization:".Length).Trim();
+                    stripped = true;
+                    continue;
+                }
+                if (s.StartsWith("Bearer ", StringComparison.OrdinalIgnoreCase)
+                    || s.StartsWith("Bearer\t", StringComparison.OrdinalIgnoreCase))
+                {
+                    s = s.Substring(6).Trim();
+                    stripped = true;
+                }
+            }
+
+            return s;
+        }
+
+        public void SetImageApiKey(string plainKey)
+        {
+            _imageDecryptedWithLegacyEntropy = false;
+            ImageApiKeyDecryptionFailed = false;
+            ImageApiKeyWarning = "";
+
+            string clean = SanitizeImageApiKey(plainKey);
+            if (string.IsNullOrEmpty(clean))
+            {
+                ImageEncryptedApiKey = "";
+                return;
+            }
+
+            byte[] raw = Encoding.UTF8.GetBytes(clean);
+            byte[] protectedBytes = ProtectedData.Protect(raw, ImageApiDpapiEntropy, DataProtectionScope.CurrentUser);
+            ImageEncryptedApiKey = Convert.ToBase64String(protectedBytes);
+        }
+
+        public void ClearImageApiKey()
+        {
+            _imageDecryptedWithLegacyEntropy = false;
+            ImageEncryptedApiKey = "";
+            ImageApiKeyDecryptionFailed = false;
+            ImageApiKeyWarning = "";
+        }
+
+        public string GetImageApiKey()
+        {
+            if (string.IsNullOrEmpty(ImageEncryptedApiKey))
+            {
+                _imageDecryptedWithLegacyEntropy = false;
+                ImageApiKeyDecryptionFailed = false;
+                ImageApiKeyWarning = "";
+                return "";
+            }
+
+            byte[] protectedBytes;
+            try
+            {
+                protectedBytes = Convert.FromBase64String(ImageEncryptedApiKey);
+            }
+            catch
+            {
+                ImageApiKeyDecryptionFailed = true;
+                ImageApiKeyWarning = "已保存的生图 API 密钥格式损坏，请在「设置 → AI → 生图 API」中重新输入并保存。";
+                return "";
+            }
+
+            try
+            {
+                byte[] raw = ProtectedData.Unprotect(protectedBytes, ImageApiDpapiEntropy, DataProtectionScope.CurrentUser);
+                _imageDecryptedWithLegacyEntropy = false;
+                ImageApiKeyDecryptionFailed = false;
+                ImageApiKeyWarning = "";
+                return Encoding.UTF8.GetString(raw);
+            }
+            catch
+            {
+            }
+
+            try
+            {
+                byte[] legacyRaw = ProtectedData.Unprotect(protectedBytes, LegacyPackagingDpapiEntropy, DataProtectionScope.CurrentUser);
+                _imageDecryptedWithLegacyEntropy = true;
+                ImageApiKeyDecryptionFailed = false;
+                ImageApiKeyWarning = "";
+                return Encoding.UTF8.GetString(legacyRaw);
+            }
+            catch
+            {
+                ImageApiKeyDecryptionFailed = true;
+                ImageApiKeyWarning = "已保存的生图 API 密钥无法在当前 Windows 用户下解密，请在「设置 → AI → 生图 API」中重新输入并保存。";
+                return "";
+            }
+        }
+
+        public bool CheckImageApiKeyReadability()
+        {
+            if (string.IsNullOrEmpty(ImageEncryptedApiKey))
+            {
+                ImageApiKeyDecryptionFailed = false;
+                ImageApiKeyWarning = "";
+                return true;
+            }
+            string unused = GetImageApiKey();
+            return !ImageApiKeyDecryptionFailed && !string.IsNullOrEmpty(unused);
+        }
+
+        public bool HasOwnImageApiKey()
+        {
+            return !string.IsNullOrEmpty(GetImageApiKey());
+        }
+
+        public string GetMaskedImageApiKey()
+        {
+            string key = GetImageApiKey();
+            if (string.IsNullOrEmpty(key))
+                return ImageApiKeyDecryptionFailed ? "密钥解密失败（请重填）" : "";
+            if (key.Length <= 8)
+                return "••••••••";
+            return key.Substring(0, 4) + "••••••" + key.Substring(key.Length - 4);
+        }
+
+        public string ResolveEffectiveImageApiKey(out string sourceLabel)
+        {
+            string own = GetImageApiKey();
+            if (!string.IsNullOrEmpty(own))
+            {
+                sourceLabel = "独立生图密钥";
+                return own;
+            }
+
+            if (ImageReuseMainAiKey)
+            {
+                string hostKey = SanitizeImageApiKey(GetApiKey());
+                if (!string.IsNullOrEmpty(hostKey))
+                {
+                    sourceLabel = "复用主 AI 密钥";
+                    return hostKey;
+                }
+            }
+
+            sourceLabel = "未配置";
+            return "";
+        }
+
+        public bool HasEffectiveImageApiKey()
+        {
+            string unused;
+            return !string.IsNullOrEmpty(ResolveEffectiveImageApiKey(out unused));
+        }
+
+        public bool AddImageCustomModel(string modelName)
+        {
+            string clean = (modelName ?? "").Trim();
+            if (string.IsNullOrEmpty(clean))
+                return false;
+
+            if (_imageCustomModels == null)
+                _imageCustomModels = new List<string>();
+
+            for (int i = 0; i < _imageCustomModels.Count; i++)
+            {
+                if (string.Equals(_imageCustomModels[i], clean, StringComparison.OrdinalIgnoreCase))
+                    return false;
+            }
+
+            _imageCustomModels.Add(clean);
+            return true;
+        }
+
+        public bool RemoveImageCustomModel(string modelName)
+        {
+            string clean = (modelName ?? "").Trim();
+            if (string.IsNullOrEmpty(clean) || _imageCustomModels == null)
+                return false;
+
+            for (int i = 0; i < _imageCustomModels.Count; i++)
+            {
+                if (string.Equals(_imageCustomModels[i], clean, StringComparison.OrdinalIgnoreCase))
+                {
+                    _imageCustomModels.RemoveAt(i);
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        public List<string> GetAllSuggestedImageModels()
+        {
+            List<string> result = new List<string>();
+            HashSet<string> seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+            string normPreset = NormalizeImageProviderPreset(ImageProviderPreset);
+            string normProto = NormalizeImageApiProtocol(ImageApiProtocol);
+            bool useCoreFirst = string.Equals(normPreset, ImagePresetOpenAiCompat, StringComparison.OrdinalIgnoreCase)
+                || string.Equals(normPreset, ImagePresetCustom, StringComparison.OrdinalIgnoreCase)
+                || string.Equals(normProto, ImageProtocolOpenAiCompat, StringComparison.OrdinalIgnoreCase)
+                || string.Equals(normProto, ImageProtocolOpenAiChatImage, StringComparison.OrdinalIgnoreCase);
+
+            string[] baseList = useCoreFirst ? CoreRelayImageModels : GetImagePresetSuggestedModels(normPreset);
+            for (int i = 0; i < baseList.Length; i++)
+            {
+                string m = (baseList[i] ?? "").Trim();
+                if (!string.IsNullOrEmpty(m) && seen.Add(m))
+                    result.Add(m);
+            }
+
+            if (_imageCustomModels != null)
+            {
+                for (int i = 0; i < _imageCustomModels.Count; i++)
+                {
+                    string m = (_imageCustomModels[i] ?? "").Trim();
+                    if (!string.IsNullOrEmpty(m) && seen.Add(m))
+                        result.Add(m);
+                }
+            }
+
+            return result;
+        }
+
+        public void ApplyImageProviderPreset(string presetId)
+        {
+            string norm = NormalizeImageProviderPreset(presetId);
+            ImageProviderPreset = norm;
+            if (!string.Equals(norm, ImagePresetCustom, StringComparison.OrdinalIgnoreCase))
+            {
+                string proto, url, model, disp, notes;
+                if (TryGetImagePresetDefaults(norm, out proto, out url, out model, out disp, out notes))
+                {
+                    ImageApiProtocol = proto;
+                    ImageBaseUrl = url ?? "";
+                    ImageModel = string.IsNullOrWhiteSpace(model) ? DefaultImageModel : model;
+                }
+            }
+        }
+
+        public void ResetImageApiDefaults()
+        {
+            ImageProviderPreset = ImagePresetOpenAiCompat;
+            ImageApiProtocol = ImageProtocolOpenAiCompat;
+            ImageBaseUrl = DefaultImageBaseUrl;
+            ImageModel = DefaultImageModel;
+            ClearImageApiKey();
+            ImageReuseMainAiKey = false;
+            ImageTimeoutSeconds = DefaultImageTimeoutSeconds;
+            _imageCustomModels = new List<string>();
+        }
+
+        public ImageApiSettingsDraft CreateImageApiDraft()
+        {
+            ImageApiSettingsDraft draft = new ImageApiSettingsDraft();
+            draft.ImageProviderPreset = NormalizeImageProviderPreset(ImageProviderPreset);
+            draft.ImageApiProtocol = NormalizeImageApiProtocol(ImageApiProtocol);
+            draft.ImageBaseUrl = ImageBaseUrl ?? DefaultImageBaseUrl;
+            draft.ImageModel = string.IsNullOrWhiteSpace(ImageModel) ? DefaultImageModel : ImageModel;
+            draft.UpdateImageApiKey = false;
+            draft.PlainImageApiKey = "";
+            draft.ImageReuseMainAiKey = ImageReuseMainAiKey;
+            draft.ImageTimeoutSeconds = (ImageTimeoutSeconds >= MinImageTimeoutSeconds && ImageTimeoutSeconds <= MaxImageTimeoutSeconds)
+                ? ImageTimeoutSeconds
+                : DefaultImageTimeoutSeconds;
+            draft.ImageCustomModels = _imageCustomModels != null ? new List<string>(_imageCustomModels) : new List<string>();
+            return draft;
+        }
+
+        public SettingsValidationResult ValidateImageApiSettings(bool requireApiKey = false)
+        {
+            return ValidateImageApiDraft(CreateImageApiDraft(), requireApiKey);
+        }
+
+        public SettingsValidationResult ValidateImageApiDraft(ImageApiSettingsDraft draft, bool requireApiKey = false)
+        {
+            SettingsValidationResult res = new SettingsValidationResult();
+            if (draft == null)
+            {
+                res.AddError("imageApiDraft", "生图 API 配置对象不能为空。");
+                return res;
+            }
+
+            string url = (draft.ImageBaseUrl ?? "").Trim();
+            if (string.IsNullOrEmpty(url))
+            {
+                res.AddError("imageBaseUrl", "请填写生图 API 的 Base URL（例如 https://你的中转域名/v1）。");
+            }
+            else
+            {
+                Uri uri;
+                bool uriOk = Uri.TryCreate(url, UriKind.Absolute, out uri)
+                    && uri != null
+                    && (string.Equals(uri.Scheme, Uri.UriSchemeHttp, StringComparison.OrdinalIgnoreCase)
+                        || string.Equals(uri.Scheme, Uri.UriSchemeHttps, StringComparison.OrdinalIgnoreCase))
+                    && !string.IsNullOrWhiteSpace(uri.Host);
+                if (!uriOk)
+                    res.AddError("imageBaseUrl", "生图 API Base URL 须为有效的 http:// 或 https:// 地址。");
+            }
+
+            string model = (draft.ImageModel ?? "").Trim();
+            if (string.IsNullOrEmpty(model))
+                res.AddError("imageModel", "请填写生图模型名称（例如 gpt-image-2.6）。");
+
+            if (draft.ImageTimeoutSeconds < MinImageTimeoutSeconds || draft.ImageTimeoutSeconds > MaxImageTimeoutSeconds)
+                res.AddError("imageTimeoutSeconds", "生图请求超时须在 " + MinImageTimeoutSeconds + " 至 " + MaxImageTimeoutSeconds + " 秒之间。");
+
+            if (requireApiKey)
+            {
+                string key = draft.UpdateImageApiKey
+                    ? SanitizeImageApiKey(draft.PlainImageApiKey)
+                    : GetImageApiKey();
+                if (string.IsNullOrEmpty(key) && draft.ImageReuseMainAiKey)
+                    key = SanitizeImageApiKey(GetApiKey());
+                if (string.IsNullOrEmpty(key))
+                    res.AddError("imageApiKey", "尚未配置可用的生图 API 密钥，请在「设置 → AI → 生图 API」中输入独立密钥或勾选复用主 AI 密钥。");
+            }
+
+            return res;
+        }
+
+        public bool TryApplyImageApiSettings(
+            ImageApiSettingsDraft draft,
+            out SettingsValidationResult validation,
+            bool saveImmediately = true)
+        {
+            validation = ValidateImageApiDraft(draft, false);
+            if (!validation.IsValid)
+                return false;
+
+            ImageProviderPreset = NormalizeImageProviderPreset(draft.ImageProviderPreset);
+            ImageApiProtocol = NormalizeImageApiProtocol(draft.ImageApiProtocol);
+            ImageBaseUrl = (draft.ImageBaseUrl ?? "").Trim();
+            ImageModel = (draft.ImageModel ?? "").Trim();
+            if (string.IsNullOrEmpty(ImageModel))
+                ImageModel = DefaultImageModel;
+            if (draft.UpdateImageApiKey)
+            {
+                SetImageApiKey(draft.PlainImageApiKey ?? "");
+                ImageLegacyConfigMigrated = true;
+            }
+            ImageReuseMainAiKey = draft.ImageReuseMainAiKey;
+            ImageTimeoutSeconds = draft.ImageTimeoutSeconds;
+            if (draft.ImageCustomModels != null)
+                _imageCustomModels = CleanImageModelList(draft.ImageCustomModels);
+
+            if (saveImmediately)
+                Save();
+
+            RaiseChanged("ai-image");
+            return true;
+        }
+
+        public void SaveImageApiSettings(bool saveImmediately = true)
+        {
+            Normalize();
+            if (saveImmediately)
+                Save();
+            RaiseChanged("ai-image");
+        }
+
+        private static List<string> CleanImageModelList(IEnumerable<string> raw)
+        {
+            List<string> list = new List<string>();
+            if (raw == null)
+                return list;
+            HashSet<string> seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (string item in raw)
+            {
+                string clean = (item ?? "").Trim();
+                if (!string.IsNullOrEmpty(clean) && seen.Add(clean))
+                    list.Add(clean);
+            }
+            return list;
+        }
+
+        private static string MapLegacyPackagingProtocol(object rawVal)
+        {
+            if (rawVal == null)
+                return "";
+
+            int enumInt;
+            if (OutputPathGuard.TryConvertInt(rawVal, out enumInt))
+            {
+                // Matches Toolbox.PackagingDesign.ImageApiProtocol enum values:
+                // 0 = GeminiNative, 1 = OpenAiCompat, 2 = DoubaoSeedream, 3 = DashScopeWanx, 4 = OpenAiChatImage
+                switch (enumInt)
+                {
+                    case 0: return ImageProtocolGeminiNative;
+                    case 1: return ImageProtocolOpenAiCompat;
+                    case 2: return ImageProtocolDoubaoSeedream;
+                    case 3: return ImageProtocolDashScopeWanx;
+                    case 4: return ImageProtocolOpenAiChatImage;
+                    default: return ImageProtocolOpenAiCompat;
+                }
+            }
+
+            string s = Convert.ToString(rawVal, CultureInfo.InvariantCulture);
+            return string.IsNullOrWhiteSpace(s) ? "" : NormalizeImageApiProtocol(s);
+        }
+
+        private static bool TryDecryptLegacyPackagingApiKey(string encryptedBase64, out string plainKey)
+        {
+            plainKey = "";
+            if (string.IsNullOrWhiteSpace(encryptedBase64))
+                return false;
+            try
+            {
+                byte[] protectedBytes = Convert.FromBase64String(encryptedBase64.Trim());
+                byte[] raw = ProtectedData.Unprotect(protectedBytes, LegacyPackagingDpapiEntropy, DataProtectionScope.CurrentUser);
+                plainKey = SanitizeImageApiKey(Encoding.UTF8.GetString(raw));
+                return !string.IsNullOrEmpty(plainKey);
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        private bool TryMigrateLegacyPackagingImageConfig(string settingsFilePath)
+        {
+            if (ImageLegacyConfigMigrated)
+                return false;
+            if (!string.IsNullOrEmpty(ImageEncryptedApiKey))
+                return false;
+            if (string.IsNullOrWhiteSpace(settingsFilePath))
+                return false;
+
+            try
+            {
+                string dir = Path.GetDirectoryName(settingsFilePath);
+                if (string.IsNullOrEmpty(dir))
+                    return false;
+                string legacyPath = Path.Combine(dir, "packaging_design_config.json");
+                if (!File.Exists(legacyPath))
+                    return false;
+
+                string json = File.ReadAllText(legacyPath, Encoding.UTF8);
+                if (string.IsNullOrWhiteSpace(json))
+                    return false;
+
+                JavaScriptSerializer serializer = CreateSerializer();
+                Dictionary<string, object> root = serializer.Deserialize<Dictionary<string, object>>(json);
+                if (root == null || root.Count == 0)
+                    return false;
+
+                bool migratedAny = false;
+                bool hostAtDefaults = string.Equals(ImageProviderPreset, ImagePresetOpenAiCompat, StringComparison.OrdinalIgnoreCase)
+                    && string.Equals(ImageApiProtocol, ImageProtocolOpenAiCompat, StringComparison.OrdinalIgnoreCase)
+                    && string.Equals((ImageBaseUrl ?? "").Trim(), DefaultImageBaseUrl, StringComparison.OrdinalIgnoreCase)
+                    && string.Equals((ImageModel ?? "").Trim(), DefaultImageModel, StringComparison.OrdinalIgnoreCase)
+                    && !ImageReuseMainAiKey
+                    && (_imageCustomModels == null || _imageCustomModels.Count == 0);
+
+                object rawVal;
+                if (hostAtDefaults)
+                {
+                    if (TryGetIgnoreCase(root, "ProviderPreset", out rawVal) && rawVal != null)
+                    {
+                        string presetStr = Convert.ToString(rawVal, CultureInfo.InvariantCulture);
+                        if (!string.IsNullOrWhiteSpace(presetStr))
+                        {
+                            ImageProviderPreset = NormalizeImageProviderPreset(presetStr);
+                            migratedAny = true;
+                        }
+                    }
+
+                    if (TryGetIgnoreCase(root, "Protocol", out rawVal) && rawVal != null)
+                    {
+                        string mappedProto = MapLegacyPackagingProtocol(rawVal);
+                        if (!string.IsNullOrEmpty(mappedProto))
+                        {
+                            ImageApiProtocol = mappedProto;
+                            migratedAny = true;
+                        }
+                    }
+
+                    if (TryGetIgnoreCase(root, "BaseUrl", out rawVal) && rawVal != null)
+                    {
+                        string urlStr = (Convert.ToString(rawVal, CultureInfo.InvariantCulture) ?? "").Trim();
+                        if (!string.IsNullOrEmpty(urlStr))
+                        {
+                            ImageBaseUrl = urlStr;
+                            migratedAny = true;
+                        }
+                    }
+
+                    if (TryGetIgnoreCase(root, "Model", out rawVal) && rawVal != null)
+                    {
+                        string modelStr = (Convert.ToString(rawVal, CultureInfo.InvariantCulture) ?? "").Trim();
+                        if (!string.IsNullOrEmpty(modelStr))
+                        {
+                            ImageModel = modelStr;
+                            migratedAny = true;
+                        }
+                    }
+
+                    if (TryGetIgnoreCase(root, "ReuseMainAiKey", out rawVal) && rawVal != null)
+                    {
+                        bool reuse;
+                        if (OutputPathGuard.TryConvertBool(rawVal, out reuse))
+                        {
+                            ImageReuseMainAiKey = reuse;
+                            migratedAny = true;
+                        }
+                    }
+
+                    if (TryGetIgnoreCase(root, "TimeoutSeconds", out rawVal) && rawVal != null)
+                    {
+                        int ts;
+                        if (OutputPathGuard.TryConvertInt(rawVal, out ts)
+                            && ts >= MinImageTimeoutSeconds && ts <= MaxImageTimeoutSeconds)
+                        {
+                            ImageTimeoutSeconds = ts;
+                            migratedAny = true;
+                        }
+                    }
+
+                    if (TryGetIgnoreCase(root, "CustomModels", out rawVal) && rawVal != null)
+                    {
+                        IEnumerable listObj = rawVal as IEnumerable;
+                        if (listObj != null && !(rawVal is string))
+                        {
+                            foreach (object item in listObj)
+                            {
+                                if (item == null) continue;
+                                string m = Convert.ToString(item, CultureInfo.InvariantCulture);
+                                if (AddImageCustomModel(m))
+                                    migratedAny = true;
+                            }
+                        }
+                    }
+                }
+
+                if (TryGetIgnoreCase(root, "EncryptedApiKey", out rawVal) && rawVal != null)
+                {
+                    string legacyEnc = (Convert.ToString(rawVal, CultureInfo.InvariantCulture) ?? "").Trim();
+                    if (!string.IsNullOrEmpty(legacyEnc))
+                    {
+                        string decryptedPlain;
+                        if (TryDecryptLegacyPackagingApiKey(legacyEnc, out decryptedPlain) && !string.IsNullOrEmpty(decryptedPlain))
+                        {
+                            SetImageApiKey(decryptedPlain);
+                            migratedAny = true;
+                        }
+                    }
+                }
+
+                if (migratedAny)
+                {
+                    ImageLegacyConfigMigrated = true;
+                    Normalize();
+                }
+                return migratedAny;
+            }
+            catch
+            {
+                return false;
+            }
         }
 
         public bool IsAutoExecute()
@@ -1571,6 +2469,17 @@ namespace Toolbox.Core
             copy.IsUsingFallbackDefaults = IsUsingFallbackDefaults;
             copy.ApiKeyDecryptionFailed = ApiKeyDecryptionFailed;
             copy.ApiKeyWarning = ApiKeyWarning ?? "";
+            copy.ImageProviderPreset = ImageProviderPreset;
+            copy.ImageApiProtocol = ImageApiProtocol;
+            copy.ImageBaseUrl = ImageBaseUrl;
+            copy.ImageModel = ImageModel;
+            copy.ImageEncryptedApiKey = ImageEncryptedApiKey;
+            copy.ImageReuseMainAiKey = ImageReuseMainAiKey;
+            copy.ImageTimeoutSeconds = ImageTimeoutSeconds;
+            copy.ImageLegacyConfigMigrated = ImageLegacyConfigMigrated;
+            copy.ImageCustomModels = _imageCustomModels != null ? new List<string>(_imageCustomModels) : new List<string>();
+            copy.ImageApiKeyDecryptionFailed = ImageApiKeyDecryptionFailed;
+            copy.ImageApiKeyWarning = ImageApiKeyWarning ?? "";
             copy.PluginDefaults = new Dictionary<string, Dictionary<string, object>>(StringComparer.OrdinalIgnoreCase);
             if (PluginDefaults != null)
             {
@@ -1676,7 +2585,9 @@ namespace Toolbox.Core
                 return MigrateFromLegacy(target, legacy48Path, "4.8", backup48);
             }
 
-            return new SettingsStore(target);
+            SettingsStore clean = new SettingsStore(target);
+            clean.TryMigrateLegacyPackagingImageConfig(target);
+            return clean;
         }
 
         private static SettingsStore MigrateFromLegacy(
@@ -1740,6 +2651,8 @@ namespace Toolbox.Core
 
             migrated.Normalize();
             migrated.CheckApiKeyReadability();
+            migrated.TryMigrateLegacyPackagingImageConfig(target);
+            migrated.CheckImageApiKeyReadability();
 
             // Step 4: Write temp file and atomically replace target
             try
@@ -1765,7 +2678,10 @@ namespace Toolbox.Core
             SettingsStore defaults = new SettingsStore(target);
 
             if (!File.Exists(target))
+            {
+                defaults.TryMigrateLegacyPackagingImageConfig(target);
                 return defaults;
+            }
 
             SettingsStore loaded;
             string errorReason;
@@ -1780,6 +2696,12 @@ namespace Toolbox.Core
             loaded.FilePath = target;
             loaded.Normalize();
             loaded.CheckApiKeyReadability();
+            if (loaded.TryMigrateLegacyPackagingImageConfig(target))
+            {
+                try { loaded.Save(target); }
+                catch { }
+            }
+            loaded.CheckImageApiKeyReadability();
             return loaded;
         }
 
@@ -1916,11 +2838,18 @@ namespace Toolbox.Core
 
         private void UpgradeLegacyApiKeyIfNeeded()
         {
-            if (string.IsNullOrEmpty(EncryptedApiKey))
-                return;
-            string plain = GetApiKey();
-            if (_decryptedWithLegacyEntropy && !string.IsNullOrEmpty(plain))
-                SetApiKey(plain);
+            if (!string.IsNullOrEmpty(EncryptedApiKey))
+            {
+                string plain = GetApiKey();
+                if (_decryptedWithLegacyEntropy && !string.IsNullOrEmpty(plain))
+                    SetApiKey(plain);
+            }
+            if (!string.IsNullOrEmpty(ImageEncryptedApiKey))
+            {
+                string imgPlain = GetImageApiKey();
+                if (_imageDecryptedWithLegacyEntropy && !string.IsNullOrEmpty(imgPlain))
+                    SetImageApiKey(imgPlain);
+            }
         }
 
         private static double NormalizeCompactWidth(double width)
@@ -2027,6 +2956,23 @@ namespace Toolbox.Core
                 MigrationError = "";
             if (ApiKeyWarning == null)
                 ApiKeyWarning = "";
+            ImageProviderPreset = NormalizeImageProviderPreset(ImageProviderPreset);
+            ImageApiProtocol = NormalizeImageApiProtocol(ImageApiProtocol);
+            if (ImageBaseUrl == null)
+                ImageBaseUrl = DefaultImageBaseUrl;
+            else
+                ImageBaseUrl = ImageBaseUrl.Trim();
+            if (string.IsNullOrWhiteSpace(ImageModel))
+                ImageModel = DefaultImageModel;
+            else
+                ImageModel = ImageModel.Trim();
+            if (ImageEncryptedApiKey == null)
+                ImageEncryptedApiKey = "";
+            if (ImageTimeoutSeconds < MinImageTimeoutSeconds || ImageTimeoutSeconds > MaxImageTimeoutSeconds)
+                ImageTimeoutSeconds = DefaultImageTimeoutSeconds;
+            _imageCustomModels = CleanImageModelList(_imageCustomModels);
+            if (ImageApiKeyWarning == null)
+                ImageApiKeyWarning = "";
         }
 
         private void RaiseChanged(string scope)
