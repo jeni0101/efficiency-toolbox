@@ -1,0 +1,1828 @@
+{
+  "industry_id": "I19",
+  "industry_name": "母婴童趣与潮玩文创",
+  "industry_name_en": "Baby, Kids, Designer Toys & Cultural Stationery",
+  "sector": "大健康宠物文创与珠宝配饰",
+  "plugin_category_mapping": "toy_culture",
+  "sample_count": 50,
+  "industry_aesthetic_dna": {
+    "dominant_styles": [
+      "盲盒拆箱剧场感（Blind-Box Unboxing Theater）",
+      "北欧柔和蒙氏教育风（Soft Montessori Minimal）",
+      "日系纸艺极简文具美学（Japanese Craft Stationery）",
+      "博物馆文博国潮转译（Museum Heritage Modern）",
+      "二次游戏化循环再生盒（Circular Playable Pack）",
+      "高识别系统化母婴矩阵（Systemic Baby Care Grid）"
+    ],
+    "signature_palettes": [
+      {
+        "name": "蒙氏原木奶油暖调",
+        "ground": "#F7F3EC",
+        "secondary": "#E0C9A6",
+        "accent": "#4E7A66",
+        "ink": "#25221E",
+        "usage_ratio": "60/22/10/8"
+      },
+      {
+        "name": "潮玩高对比幻彩糖果",
+        "ground": "#1E1F29",
+        "secondary": "#FF6B8B",
+        "accent": "#4CE0B3",
+        "ink": "#F8F9FA",
+        "usage_ratio": "48/26/18/8"
+      },
+      {
+        "name": "故宫文博朱砂玄金",
+        "ground": "#7D2322",
+        "secondary": "#F2E9D8",
+        "accent": "#C9A159",
+        "ink": "#1F1815",
+        "usage_ratio": "50/30/12/8"
+      },
+      {
+        "name": "日式无印本白牛皮",
+        "ground": "#EAE4D8",
+        "secondary": "#FFFFFF",
+        "accent": "#7A2021",
+        "ink": "#242220",
+        "usage_ratio": "62/22/8/8"
+      },
+      {
+        "name": "童趣柔和粉雾天蓝",
+        "ground": "#EDF4F7",
+        "secondary": "#F4D6C8",
+        "accent": "#3B6B8C",
+        "ink": "#1F262C",
+        "usage_ratio": "58/22/12/8"
+      }
+    ],
+    "typography_system": {
+      "cjk_display": "童趣圆润定制字或文博雅宋/篆书重构（潮玩强调定制膨胀图形字，文创强调人文宋体与现代楷书）",
+      "latin_display": "积木几何体/ playful人文体/极简日系无衬线（Futura/Avenir/定制IP英文标/Helvetica Neue）",
+      "body": "高清晰度适龄/材质说明无衬线（思源黑体 Regular / Inter）",
+      "scale_ratio": "1.618 / 1.75",
+      "tracking_rule": "盲盒IP主标紧凑张扬 -0.02em，文具与母婴参数留白宽松 +0.04em，博物馆典藏标题可拉宽 +0.12em"
+    },
+    "grid_and_whitespace": {
+      "recommended_grid": "盲盒采用角色舞台居中+隐藏款侧栏；母婴采用适龄阶段严格网格；文具采用黄金留白腰封结构",
+      "margin_pct": 11,
+      "whitespace_pct_range": "35%-68%",
+      "focal_area_pct": 38
+    },
+    "box_structures": [
+      "易撕防窥盲盒纸盒 + 铝箔密闭内袋 + 角色收藏身份卡",
+      "可变形为桌面陈列底座/涂色玩具/收纳屋的模压纸浆盒",
+      "磁吸书本式博物馆文创多层开箱礼盒",
+      "按月龄分段颜色编码订阅式玩具盒（Play Kit）",
+      "减塑裸装纸腰封/牛皮纸护角文具展示盒",
+      "积木大尺寸彩印防震展示瓦楞箱"
+    ],
+    "craft_finishes": [
+      "植绒/磨砂/镭射银卡/局部光油触感对比（潮玩标配）",
+      "100%再生模压纸浆无塑环保内衬（儿童玩具趋势）",
+      "压凹盲打、烫哑金与特种棉麻纹理纸（文创书品）",
+      "圆角安全模切与食品级无毒水性油墨（母婴必选）",
+      "隐形撕拉条防二次封装防伪工艺（盲盒刚需）"
+    ],
+    "compliance_icons": [
+      "适龄标识（0-3岁/3+/14+收藏级）与窒息警告图标",
+      "CE/ASTM/3C儿童玩具安全认证与无毒环保标",
+      "母婴A类婴幼儿纺织/PPSU食品接触级图标",
+      "盲盒系列概率公示框与防伪刮码查询区",
+      "FSC森林认证与无塑可回收标志"
+    ],
+    "anti_patterns": [
+      "母婴玩具堆砌刺眼荧光原色塑料感与杂乱卡通拼贴",
+      "尖锐纸盒边缘与难以拆除的塑胶扎带威胁儿童安全",
+      "盲盒缺乏防拆易撕拉链引发“二次挑盒”信任危机",
+      "博物馆文创生硬贴上文物大图缺乏当代设计转译",
+      "文具包装过度多层透明塑封违背环保极简趋势"
+    ],
+    "prompt_keywords_zh": [
+      "潮玩盲盒开箱剧场",
+      "北欧蒙氏柔和木色",
+      "日系纸感极简文具",
+      "文博国潮现代转译",
+      "再生纸浆可玩底座",
+      "适龄分段色块编码",
+      "植绒镭射触感对比",
+      "无塑安全圆角纸盒",
+      "收藏级身份卡结构",
+      "温柔低饱和母婴美学"
+    ],
+    "prompt_keywords_en": [
+      "blind box unboxing theater",
+      "soft Montessori wood palette",
+      "Japanese craft stationery minimalism",
+      "museum heritage modern rebrand",
+      "molded pulp playable base",
+      "age-stage color-coded kit",
+      "flock and holo tactile contrast",
+      "plastic-free rounded safety carton",
+      "collectible ID card insert",
+      "muted pastel baby care system"
+    ]
+  },
+  "samples": [
+    {
+      "id": "I19-001",
+      "rank": 1,
+      "project_name": "BOTITO Eco-Guardian Toy & Pulp Packaging",
+      "brand": "BOTITO",
+      "studio_or_designer": "Tridimage",
+      "source_platform": "Pentawards",
+      "year_or_award": "2025 People's Choice Award & Sustainability",
+      "region": "Argentina",
+      "box_structure": "100%再生纸浆模压垃圾桶造型盒（兼玩具底座与收纳道具）",
+      "style_archetype": "循环再生游戏化包装",
+      "palette": {
+        "ground_hex": "#C8B8A2",
+        "secondary_hex": "#3B7A57",
+        "accent_hex": "#F07838",
+        "ink_hex": "#1F1B17",
+        "ratio": "56/24/12/8"
+      },
+      "typography": {
+        "hierarchy": "俏皮生态卫士字标 → 环保转化故事图标 → 简洁适龄标",
+        "font_style": "圆润几何无衬线",
+        "scale_ratio": 1.6
+      },
+      "layout": {
+        "grid_type": "立体角色底座集成布局",
+        "whitespace_pct": 48,
+        "focal_pct": 34,
+        "margin_pct": 11
+      },
+      "hero_visual": "以塑料垃圾再造的环保玩具外包本身即是一只纸浆桶，直接变成玩耍道具与收纳座",
+      "craft_materials": ["100%再生模压纸浆", "零塑料结构", "大豆环保油墨"],
+      "aesthetic_takeaway": "让“不丢弃包装”成为环保教育的第一课，完美统一产品理念与结构",
+      "anti_pattern_avoided": "避免环保玩具反而被包裹在大量一次性透明PVC吸塑壳中"
+    },
+    {
+      "id": "I19-002",
+      "rank": 2,
+      "project_name": "CUTE CURE Children's Health Toy Kit",
+      "brand": "CUTE CURE",
+      "studio_or_designer": "Pentawards Featured Studio",
+      "source_platform": "Pentawards",
+      "year_or_award": "2023 Pentawards Winners Gallery",
+      "region": "Global",
+      "box_structure": "可转化为纸偶摆件与涂色画板的儿童药盒",
+      "style_archetype": "艺术疗愈互动童趣",
+      "palette": {
+        "ground_hex": "#FAF6F0",
+        "secondary_hex": "#F29C6B",
+        "accent_hex": "#5BA89B",
+        "ink_hex": "#242220",
+        "ratio": "54/24/14/8"
+      },
+      "typography": {
+        "hierarchy": "温暖鼓励标题 → 超级英雄角色插画 → 安全剂量区",
+        "font_style": "友善人文圆体",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "互动涂色折页网格",
+        "whitespace_pct": 44,
+        "focal_pct": 36,
+        "margin_pct": 10
+      },
+      "hero_visual": "可将空盒二次折叠涂鸦成房间装饰纸偶，把吃药恐惧转化为治愈游戏",
+      "craft_materials": ["可涂色未涂布卡纸", "无毒大豆油墨", "环保复用结构"],
+      "aesthetic_takeaway": "用艺术疗愈与二次手工生命力彻底改写儿童对医疗用品的抗拒心理",
+      "anti_pattern_avoided": "避免冰冷临床儿童药盒或吓人注射器图标"
+    },
+    {
+      "id": "I19-003",
+      "rank": 3,
+      "project_name": "Sunbloc Kids UV Adventure Kit",
+      "brand": "Sunbloc",
+      "studio_or_designer": "École Intuit Lab",
+      "source_platform": "Pentawards",
+      "year_or_award": "2025 Student Gold Winner",
+      "region": "France / Global",
+      "box_structure": "探险工具箱式防晒盒 + 互动UV感温纹身贴",
+      "style_archetype": "冒险游戏化儿童护理",
+      "palette": {
+        "ground_hex": "#FFE8B8",
+        "secondary_hex": "#1B6B93",
+        "accent_hex": "#FF6A3D",
+        "ink_hex": "#1B2228",
+        "ratio": "48/26/18/8"
+      },
+      "typography": {
+        "hierarchy": "阳光活力大标 → 探险护盾徽章 → UV提示图标",
+        "font_style": "动感粗体几何无衬线",
+        "scale_ratio": 1.68
+      },
+      "layout": {
+        "grid_type": "探险徽章勋章式排版",
+        "whitespace_pct": 40,
+        "focal_pct": 38,
+        "margin_pct": 10
+      },
+      "hero_visual": "将儿童防晒变身为“阳光护盾探险装备”，附带紫外线变色趣味贴纸",
+      "craft_materials": ["防水再生卡盒", "UV感温互动贴", "安全圆角模切"],
+      "aesthetic_takeaway": "将枯燥健康习惯包装为充满荣誉感的户外游戏装备",
+      "anti_pattern_avoided": "避免平庸海滩宝宝照片缺乏儿童主动使用意愿"
+    },
+    {
+      "id": "I19-004",
+      "rank": 4,
+      "project_name": "Lovevery Stage-Based Play Kit Boxes",
+      "brand": "Lovevery",
+      "studio_or_designer": "Pentagram (Emily Oberman)",
+      "source_platform": "Pentagram / The Dieline",
+      "year_or_award": "2022-2024 早教订阅标杆",
+      "region": "USA",
+      "box_structure": "按月龄颜色编码牛皮纸翻盖早教订阅箱 + 分格内托",
+      "style_archetype": "蒙氏色彩秩序美学",
+      "palette": {
+        "ground_hex": "#FAF6F0",
+        "secondary_hex": "#3B8C75",
+        "accent_hex": "#E07A47",
+        "ink_hex": "#21211F",
+        "ratio": "56/24/12/8"
+      },
+      "typography": {
+        "hierarchy": "明朗几何月龄标签 → The Inspector主题名 → 专家指南卡片",
+        "font_style": "现代亲和人文无衬线",
+        "scale_ratio": 1.6
+      },
+      "layout": {
+        "grid_type": "秩序分段色彩色带网格",
+        "whitespace_pct": 48,
+        "focal_pct": 32,
+        "margin_pct": 12
+      },
+      "hero_visual": "以高辨识低噪点的大自然色块按0-36个月精确划分每个成长阶段",
+      "craft_materials": ["100%FSC再生瓦楞箱", "无塑纸浆分格托", "水性环保油墨"],
+      "aesthetic_takeaway": "把海量育儿早教焦虑转化为清晰、温暖、极具审美秩序感的成长里程碑",
+      "anti_pattern_avoided": "避免传统早教玩具高饱和荧光红黄塑料轰炸客厅"
+    },
+    {
+      "id": "I19-005",
+      "rank": 5,
+      "project_name": "Babycare 母婴品牌与全品类包装系统升级",
+      "brand": "Babycare",
+      "studio_or_designer": "智力有限工作室",
+      "source_platform": "ZCOOL 站酷精选",
+      "year_or_award": "2022-2024 站酷高热度升级案例",
+      "region": "China",
+      "box_structure": "统一网格全品类纸尿裤提袋/棉柔巾抽盒/湿巾包/喂养盒",
+      "style_archetype": "克制大牌系统化母婴",
+      "palette": {
+        "ground_hex": "#F7F5F2",
+        "secondary_hex": "#5E7B8C",
+        "accent_hex": "#D98A6C",
+        "ink_hex": "#212529",
+        "ratio": "60/22/10/8"
+      },
+      "typography": {
+        "hierarchy": "统一清晰品牌标 → 科学参数胶囊标 → 温和场景说明",
+        "font_style": "极简几何无衬线",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "跨品类严格数据化规则网格",
+        "whitespace_pct": 52,
+        "focal_pct": 28,
+        "margin_pct": 12
+      },
+      "hero_visual": "平衡科技安全信任感与父母情感温度，建立横跨数百SKU的大牌统一秩序",
+      "craft_materials": ["哑光柔软膜材", "FSC环保母婴纸盒", "无荧光剂认证"],
+      "aesthetic_takeaway": "中国新消费母婴迈入成熟期的标志是克制、系统化、摆脱幼态讨好",
+      "anti_pattern_avoided": "避免不同品类各自拼贴卡通动物丧失统一高端感"
+    },
+    {
+      "id": "I19-006",
+      "rank": 6,
+      "project_name": "Coterie Luxury Diaper & Care Rebrand",
+      "brand": "Coterie",
+      "studio_or_designer": "Garrett Elizabeth Office (G.E.O.)",
+      "source_platform": "The Brand Identity / The Dieline",
+      "year_or_award": "2023-2024 奢品母婴标杆",
+      "region": "USA",
+      "box_structure": "极简奶油白纸尿裤抽箱 + 哑光质感提袋",
+      "style_archetype": "静奢温柔高级母婴",
+      "palette": {
+        "ground_hex": "#F5F1EB",
+        "secondary_hex": "#C9BFA9",
+        "accent_hex": "#2C2E2B",
+        "ink_hex": "#1B1C1A",
+        "ratio": "66/20/8/6"
+      },
+      "typography": {
+        "hierarchy": "优雅高对比衬线标 → 细腻透气数值 → 极简尺码圈",
+        "font_style": "高雅现代过渡衬线",
+        "scale_ratio": 1.6
+      },
+      "layout": {
+        "grid_type": "时尚杂志极简居中留白",
+        "whitespace_pct": 62,
+        "focal_pct": 22,
+        "margin_pct": 15
+      },
+      "hero_visual": "像奢华羊绒礼盒般温润素净的纸尿裤包装彻底重构育儿日常审美",
+      "craft_materials": ["哑光未涂布纸箱", "低饱和软触膜", "极简烫黑微标"],
+      "aesthetic_takeaway": "将原本最功能琐碎的刚需日耗品升维为体面、温暖、减压的静奢单品",
+      "anti_pattern_avoided": "避免传统纸尿裤满版大眼睛婴儿写真与夸张吸水闪电箭头"
+    },
+    {
+      "id": "I19-007",
+      "rank": 7,
+      "project_name": "BORRN PPSU Feeding Bottle Packaging",
+      "brand": "BORRN",
+      "studio_or_designer": "BORRN Industrial Design Team",
+      "source_platform": "Topawards Asia",
+      "year_or_award": "Topawards Asia Winner",
+      "region": "UK / China",
+      "box_structure": "高净度一体成型无毒奶瓶展示硬盒",
+      "style_archetype": "纯净建筑安全母婴",
+      "palette": {
+        "ground_hex": "#FFFFFF",
+        "secondary_hex": "#E6E4E0",
+        "accent_hex": "#2A2A2A",
+        "ink_hex": "#181818",
+        "ratio": "66/20/8/6"
+      },
+      "typography": {
+        "hierarchy": "极简宽字距英文标 → 清晰防胀气标识 → 精密毫升刻标",
+        "font_style": "极简几何无衬线",
+        "scale_ratio": 1.52
+      },
+      "layout": {
+        "grid_type": "建筑秩序黄金留白",
+        "whitespace_pct": 64,
+        "focal_pct": 22,
+        "margin_pct": 15
+      },
+      "hero_visual": "以卫生密封的建筑级留白与柔和材质传达母婴入口产品的绝对纯净",
+      "craft_materials": ["FSC高级哑光白卡", "无缝折盒工艺", "微凹防滑纹"],
+      "aesthetic_takeaway": "入口级婴幼儿器具的最高审美是“纤尘不染的物理安全感”",
+      "anti_pattern_avoided": "避免廉价大红大粉奶瓶包装产生廉价塑料联想"
+    },
+    {
+      "id": "I19-008",
+      "rank": 8,
+      "project_name": "Pop Mart LABUBU / Skullpanda 盲盒结构系统",
+      "brand": "泡泡玛特 (POP MART)",
+      "studio_or_designer": "POP MART In-house & Kasing Lung等合作艺术家",
+      "source_platform": "ZCOOL 站酷 / 全球潮玩标杆",
+      "year_or_award": "2023-2025 全球现象级潮玩",
+      "region": "China",
+      "box_structure": "防伪撕拉条盲盒彩盒 + 铝箔密闭袋 + 收藏身份卡 + 端盒展架",
+      "style_archetype": "潮玩盲盒开箱剧场",
+      "palette": {
+        "ground_hex": "#242129",
+        "secondary_hex": "#E8B4BC",
+        "accent_hex": "#6BC4B8",
+        "ink_hex": "#F8F6F2",
+        "ratio": "48/26/18/8"
+      },
+      "typography": {
+        "hierarchy": "强艺术化IP定制字标 → 侧面全系角色图鉴 → 隐藏款剪影",
+        "font_style": "艺术手绘/定制立体展示字",
+        "scale_ratio": 1.75
+      },
+      "layout": {
+        "grid_type": "舞台聚光灯角色居中+侧面图鉴栏",
+        "whitespace_pct": 35,
+        "focal_pct": 44,
+        "margin_pct": 8
+      },
+      "hero_visual": "侧面12款+1隐藏款图鉴矩阵点燃集齐欲望，植绒与镭射工艺强化收藏质感",
+      "craft_materials": ["特种逆向UV哑光盒", "局部镭射烫银", "铝箔防透光内袋", "厚卡收藏身份证"],
+      "aesthetic_takeaway": "把外盒侧面变成“欲望图鉴”，通过触感工艺和撕拉防伪完整闭环情绪体验",
+      "anti_pattern_avoided": "避免普通透明开窗提前泄密丧失“拆盲盒心跳感”"
+    },
+    {
+      "id": "I19-009",
+      "rank": 9,
+      "project_name": "LEGO Botanical / Architecture Collectors Box",
+      "brand": "LEGO (乐高)",
+      "studio_or_designer": "LEGO Agency In-house (Billund)",
+      "source_platform": "Red Dot / Global Retail Icon",
+      "year_or_award": "2022-2024 成人收藏级标杆",
+      "region": "Denmark",
+      "box_structure": "全黑底典藏级瓦楞展示礼盒 + 纸基零件袋",
+      "style_archetype": "黑金静奢成人积木",
+      "palette": {
+        "ground_hex": "#121212",
+        "secondary_hex": "#2B2B2B",
+        "accent_hex": "#E3000B",
+        "ink_hex": "#FFFFFF",
+        "ratio": "64/20/8/8"
+      },
+      "typography": {
+        "hierarchy": "经典红色方块标 → 极简18+收藏标 → 底部颗粒数/尺寸条",
+        "font_style": "清晰北欧无衬线",
+        "scale_ratio": 1.65
+      },
+      "layout": {
+        "grid_type": "博物馆展柜黑暗聚光布局",
+        "whitespace_pct": 52,
+        "focal_pct": 32,
+        "margin_pct": 12
+      },
+      "hero_visual": "深邃纯黑底衬让花艺/建筑积木像卢浮宫展品般散发成人艺术雕塑质感",
+      "craft_materials": ["FSC再生黑底彩印瓦楞", "可持续纸质零件内袋", "精准局部光油"],
+      "aesthetic_takeaway": "通过“纯黑博物馆展柜逻辑”成功将儿童玩具升维为成年人家装收藏品",
+      "anti_pattern_avoided": "避免成年收藏线沿用杂乱卡通背景与大红大黄爆炸字"
+    },
+    {
+      "id": "I19-010",
+      "rank": 10,
+      "project_name": "Petit Planet Hyundai Kids Retail Identity",
+      "brand": "Hyundai Department Store (Petit Planet)",
+      "studio_or_designer": "Studio fnt",
+      "source_platform": "BP&O",
+      "year_or_award": "BP&O Featured Identity",
+      "region": "South Korea",
+      "box_structure": "几何积木拼接购物袋与儿童出版/文具礼盒",
+      "style_archetype": "韩系现代几何童趣",
+      "palette": {
+        "ground_hex": "#FAF8F4",
+        "secondary_hex": "#2B5B84",
+        "accent_hex": "#F06449",
+        "ink_hex": "#1B1E22",
+        "ratio": "56/22/14/8"
+      },
+      "typography": {
+        "hierarchy": "几何星球组合标 → 清晰功能引导色 → 现代无衬线",
+        "font_style": "瑞士几何无衬线",
+        "scale_ratio": 1.6
+      },
+      "layout": {
+        "grid_type": "模块化几何积木栅格",
+        "whitespace_pct": 50,
+        "focal_pct": 30,
+        "margin_pct": 12
+      },
+      "hero_visual": "运用充满弹性与建筑秩序的基本几何体构建跨空间、玩具、书店视觉系统",
+      "craft_materials": ["未涂布FSC彩卡", "环保大豆油墨", "绳结提手纸袋"],
+      "aesthetic_takeaway": "优秀儿童美学从不低幼化，而是兼具成年人审美尊严与孩童想象力",
+      "anti_pattern_avoided": "避免幼稚廉价手绘涂鸦破坏高端百货空间格调"
+    },
+    {
+      "id": "I19-011",
+      "rank": 11,
+      "project_name": "Kid O Architectural Toy Packaging",
+      "brand": "Kid O",
+      "studio_or_designer": "Studio Lin",
+      "source_platform": "BP&O",
+      "year_or_award": "BP&O Classic Toy Identity",
+      "region": "USA",
+      "box_structure": "纯白半开放模具展示箱 + 色彩侧边条",
+      "style_archetype": "包豪斯现代几何玩具",
+      "palette": {
+        "ground_hex": "#FFFFFF",
+        "secondary_hex": "#E03A3E",
+        "accent_hex": "#2B74B8",
+        "ink_hex": "#1F1F1F",
+        "ratio": "62/16/14/8"
+      },
+      "typography": {
+        "hierarchy": "极简圆角无衬线标 → 产品本体直观外露 → 简洁适龄圈",
+        "font_style": "现代几何无衬线",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "白框博物馆陈列网格",
+        "whitespace_pct": 60,
+        "focal_pct": 28,
+        "margin_pct": 13
+      },
+      "hero_visual": "干净利落的纯白边框把高设计感原色包豪斯玩具直接作为视觉主角",
+      "craft_materials": ["厚磅环保白卡", "无反光哑光膜", "卡扣环保内托"],
+      "aesthetic_takeaway": "当玩具本身拥有极佳工业造型时，包装只需退后做最精致的画框",
+      "anti_pattern_avoided": "避免花哨背景图案吞没玩具本身的几何雕塑感"
+    },
+    {
+      "id": "I19-012",
+      "rank": 12,
+      "project_name": "MUJI 无印良品再生纸文具裸装系统",
+      "brand": "MUJI (无印良品)",
+      "studio_or_designer": "MUJI Advisory Board / In-house",
+      "source_platform": "Good Design Award (G-Mark)",
+      "year_or_award": "G-Mark Long Life Design Icon",
+      "region": "Japan",
+      "box_structure": "未漂白再生纸腰封 + 极简透明挂袋",
+      "style_archetype": "日式虚空极简减法",
+      "palette": {
+        "ground_hex": "#E6DFD2",
+        "secondary_hex": "#FFFFFF",
+        "accent_hex": "#7D2024",
+        "ink_hex": "#262320",
+        "ratio": "66/20/6/8"
+      },
+      "typography": {
+        "hierarchy": "极简红标或无标 → 清晰规格尺寸数字 → 日英微字说明",
+        "font_style": "极简中性黑体",
+        "scale_ratio": 1.4
+      },
+      "layout": {
+        "grid_type": "零装饰信息对齐栅格",
+        "whitespace_pct": 64,
+        "focal_pct": 20,
+        "margin_pct": 15
+      },
+      "hero_visual": "直接呈现纸浆纤维本色与极致精准的纸张克重/行距规格标识",
+      "craft_materials": ["100%未漂白再生浆", "无多余塑封", "单黑油墨印制"],
+      "aesthetic_takeaway": "通过“足够好”的克制哲学剔除一切溢价装饰，成就跨越时代的文具经典",
+      "anti_pattern_avoided": "避免繁琐塑料外壳与过度包装浪费"
+    },
+    {
+      "id": "I19-013",
+      "rank": 13,
+      "project_name": "KOKUYO 国誉再生纸与透明机械文具线",
+      "brand": "KOKUYO (国誉)",
+      "studio_or_designer": "KOKUYO Design Team",
+      "source_platform": "Good Design Award / Kokuyo Design Award",
+      "year_or_award": "Good Design Award Multi-Winner",
+      "region": "Japan",
+      "box_structure": "环保纸卡裸挂 + 可视内部精工机械结构",
+      "style_archetype": "日式精工环保功能",
+      "palette": {
+        "ground_hex": "#F4F5F6",
+        "secondary_hex": "#DCE2E6",
+        "accent_hex": "#246B9E",
+        "ink_hex": "#1B1E22",
+        "ratio": "62/20/10/8"
+      },
+      "typography": {
+        "hierarchy": "清爽科技黑体标 → 机械原理简化图 → 环保认证角标",
+        "font_style": "精密日系黑体",
+        "scale_ratio": 1.48
+      },
+      "layout": {
+        "grid_type": "工程图解对称栅格",
+        "whitespace_pct": 54,
+        "focal_pct": 28,
+        "margin_pct": 12
+      },
+      "hero_visual": "用极简纸质背卡突出透明外壳下的订书机/修正带精密力学结构",
+      "craft_materials": ["FSC未涂布卡纸", "减塑纸质卡扣", "单色功能图标"],
+      "aesthetic_takeaway": "透明机制可视化与环保减塑纸卡完美平衡工程美感与可持续责任",
+      "anti_pattern_avoided": "避免厚重不可回收PVC双面吸塑壳"
+    },
+    {
+      "id": "I19-014",
+      "rank": 14,
+      "project_name": "Midori MD Paper 极简书写本包装",
+      "brand": "Midori (Designphil)",
+      "studio_or_designer": "Designphil Design Studio",
+      "source_platform": "Good Design Award (G-Mark)",
+      "year_or_award": "Good Design Award Long Life",
+      "region": "Japan",
+      "box_structure": "透明硫酸纸半透护封 + 极简压纹纸标",
+      "style_archetype": "纸品本源极致禅意",
+      "palette": {
+        "ground_hex": "#FBF8F1",
+        "secondary_hex": "#ECE5D5",
+        "accent_hex": "#A89A82",
+        "ink_hex": "#3B3630",
+        "ratio": "68/20/6/6"
+      },
+      "typography": {
+        "hierarchy": "极简压凸MD字标 → 纸张格纹微图 → 几乎隐形的参数",
+        "font_style": "克制现代无衬线",
+        "scale_ratio": 1.42
+      },
+      "layout": {
+        "grid_type": "呼吸感黄金偏心留白",
+        "whitespace_pct": 68,
+        "focal_pct": 18,
+        "margin_pct": 16
+      },
+      "hero_visual": "一层若隐若现的半透明硫酸纸护封将纸张本源温润质感推至极致",
+      "craft_materials": ["MD原浆奶油纸", "半透明硫酸纸护套", "微细盲压凹"],
+      "aesthetic_takeaway": "对纸张触感拥有绝对自信的文具，仅需一层薄雾硫酸纸便自带神圣感",
+      "anti_pattern_avoided": "避免花哨封面插画抢夺纯粹书写的心理静谧感"
+    },
+    {
+      "id": "I19-015",
+      "rank": 15,
+      "project_name": "Hobonichi Techo 年度手帐书盒",
+      "brand": "Hobonichi (几乎日)",
+      "studio_or_designer": "Hobonichi In-house",
+      "source_platform": "Good Design Award / 文具殿堂",
+      "year_or_award": "2022-2025 全球手帐标杆",
+      "region": "Japan",
+      "box_structure": "年份印章硬质天地盒 + 年度语录内衬纸",
+      "style_archetype": "人文日记时光礼盒",
+      "palette": {
+        "ground_hex": "#F4EFE6",
+        "secondary_hex": "#2B5B78",
+        "accent_hex": "#E05A47",
+        "ink_hex": "#24221F",
+        "ratio": "56/24/12/8"
+      },
+      "typography": {
+        "hierarchy": "超大号年度数字(2025) → 温和问候语 → 巴川纸标识",
+        "font_style": "人文衬线 + 清晰数字体",
+        "scale_ratio": 1.7
+      },
+      "layout": {
+        "grid_type": "年历封面秩序构图",
+        "whitespace_pct": 52,
+        "focal_pct": 30,
+        "margin_pct": 13
+      },
+      "hero_visual": "每年更换的温暖年度色与盒底惊喜小诗，把买手帐变成迎接新年的仪式",
+      "craft_materials": ["特种棉感天地盒", "每年专色印刷", "随盒附赠语录卡"],
+      "aesthetic_takeaway": "年份编号与内盒隐秘祝福语让功能文具承载厚重的情感时光记忆",
+      "anti_pattern_avoided": "避免冰冷办公耗材白盒毫无生活温度"
+    },
+    {
+      "id": "I19-016",
+      "rank": 16,
+      "project_name": "Traveler's Factory 复古棉布袋与牛皮纸盒",
+      "brand": "Traveler's Company",
+      "studio_or_designer": "Designphil Creative Team",
+      "source_platform": "Topawards Asia / 文具美学经典",
+      "year_or_award": "2022-2024 旅行文具图腾",
+      "region": "Japan",
+      "box_structure": "原色牛皮纸翻盖盒 + 印章帆布收纳束口袋",
+      "style_archetype": "复古旅人手作印记",
+      "palette": {
+        "ground_hex": "#5C4033",
+        "secondary_hex": "#D8C6A8",
+        "accent_hex": "#2E4A3E",
+        "ink_hex": "#1F1814",
+        "ratio": "50/32/10/8"
+      },
+      "typography": {
+        "hierarchy": "复古邮戳式品牌标 → 手绘旅行徽章 → 经典棉纸说明书",
+        "font_style": "复古打字机与印章衬线",
+        "scale_ratio": 1.5
+      },
+      "layout": {
+        "grid_type": "旅行手记邮戳自由布局",
+        "whitespace_pct": 46,
+        "focal_pct": 32,
+        "margin_pct": 12
+      },
+      "hero_visual": "复古火车票式腰封与棉质束口袋营造即刻启程的浪漫旅行情绪",
+      "craft_materials": ["泰国清迈手工牛皮感", "原棉丝印束口袋", "粗纹再生牛皮纸"],
+      "aesthetic_takeaway": "通过包装材质的做旧与布袋复用提前建立“伴随一生的旅伴”心智",
+      "anti_pattern_avoided": "避免过度光鲜亮丽的工业塑封破坏岁月痕迹美学"
+    },
+    {
+      "id": "I19-017",
+      "rank": 17,
+      "project_name": "Lamy Safari 建筑感镂空条纹钢笔盒",
+      "brand": "LAMY (凌美)",
+      "studio_or_designer": "LAMY Design Team (Heidelberg)",
+      "source_platform": "iF / Red Dot Design Classic",
+      "year_or_award": "Classic German Packaging Icon",
+      "region": "Germany",
+      "box_structure": "建筑感横向瓦楞镂空窗长条折盒",
+      "style_archetype": "包豪斯工业几何秩序",
+      "palette": {
+        "ground_hex": "#2E3033",
+        "secondary_hex": "#E8E8E6",
+        "accent_hex": "#D92B2B",
+        "ink_hex": "#FFFFFF",
+        "ratio": "54/28/10/8"
+      },
+      "typography": {
+        "hierarchy": "极简大写LAMY标 → 平行镂空窗口 → 笔尖规格微标",
+        "font_style": "德系标准无衬线",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "精密等距平行条纹网格",
+        "whitespace_pct": 52,
+        "focal_pct": 28,
+        "margin_pct": 12
+      },
+      "hero_visual": "标志性平行镂空槽既直观展露笔杆颜色与笔夹形态又形成强大结构识别",
+      "craft_materials": ["哑光灰黑硬卡", "精密激光模切镂空", "无胶折口结构"],
+      "aesthetic_takeaway": "德系功能主义的极致——用镂空折槽同时解决防滚、展示、识别三大问题",
+      "anti_pattern_avoided": "避免廉价透明塑料盖配绒布假奢华笔盒"
+    },
+    {
+      "id": "I19-018",
+      "rank": 18,
+      "project_name": "Moleskine Classic Banded Notebook Pack",
+      "brand": "Moleskine",
+      "studio_or_designer": "Moleskine Brand Studio",
+      "source_platform": "Global Design Classic",
+      "year_or_award": "2022-2024 文化笔记本标杆",
+      "region": "Italy",
+      "box_structure": "极简黑色圆角硬面本配功能纸腰封",
+      "style_archetype": "文学复古人文腰封",
+      "palette": {
+        "ground_hex": "#1B1B1B",
+        "secondary_hex": "#F5F2EB",
+        "accent_hex": "#C8A460",
+        "ink_hex": "#191919",
+        "ratio": "60/26/6/8"
+      },
+      "typography": {
+        "hierarchy": "经典无衬线品牌标 → 腰封内侧彩蛋尺子/故事 → 简洁页码规格",
+        "font_style": "经典人文无衬线",
+        "scale_ratio": 1.5
+      },
+      "layout": {
+        "grid_type": "黄金腰封分割布局",
+        "whitespace_pct": 58,
+        "focal_pct": 24,
+        "margin_pct": 14
+      },
+      "hero_visual": "经典圆角黑皮本与可翻作小工具或故事卡片的窄腰封建立文学传奇记忆",
+      "craft_materials": ["圆角压纹油布封面", "FSC可回收纸腰封", "哑光盲压凹"],
+      "aesthetic_takeaway": "把不可避免的说明书压缩为充满仪式感、值得留存的可拆纸腰封",
+      "anti_pattern_avoided": "避免全塑封膜隔绝消费者触摸本子封面的质感"
+    },
+    {
+      "id": "I19-019",
+      "rank": 19,
+      "project_name": "Penco General Stores Retro Tin & Box",
+      "brand": "Penco (Hightide)",
+      "studio_or_designer": "Hightide Design Studio",
+      "source_platform": "Japanese Stationery Icon",
+      "year_or_award": "2022-2024 复古文具标杆",
+      "region": "Japan",
+      "box_structure": "美式复古马口铁收纳笔盒 + 暖黄条纹纸卡",
+      "style_archetype": "美式日化复古工装",
+      "palette": {
+        "ground_hex": "#F5E8C8",
+        "secondary_hex": "#1F3B5C",
+        "accent_hex": "#C83E2B",
+        "ink_hex": "#1D1B18",
+        "ratio": "48/26/18/8"
+      },
+      "typography": {
+        "hierarchy": "粗体复古工业英文 → 规格序号标签 → 条纹边框",
+        "font_style": "复古工业无衬线 + 粗衬线",
+        "scale_ratio": 1.65
+      },
+      "layout": {
+        "grid_type": "复古杂货铺铭牌布局",
+        "whitespace_pct": 38,
+        "focal_pct": 38,
+        "margin_pct": 9
+      },
+      "hero_visual": "重现上世纪美式杂货铺文具货架的温暖做旧感与浓烈怀旧色泽",
+      "craft_materials": ["哑光马口铁盒", "旧化米黄牛皮卡", "复古套色印刷"],
+      "aesthetic_takeaway": "复古实用铁盒自身拥有强大桌面陈列欲，包装即长期收纳容器",
+      "anti_pattern_avoided": "避免毫无灵魂的现代办公文具纯白塑料袋"
+    },
+    {
+      "id": "I19-020",
+      "rank": 20,
+      "project_name": "Liewood Scandinavian Kids Care Boxes",
+      "brand": "Liewood",
+      "studio_or_designer": "Liewood Copenhagen In-house",
+      "source_platform": "Nordic Design / Retail Benchmark",
+      "year_or_award": "2022-2024 北欧童趣标杆",
+      "region": "Denmark",
+      "box_structure": "柔和莫兰迪动物线条彩印再生纸盒",
+      "style_archetype": "丹麦极简动物线稿",
+      "palette": {
+        "ground_hex": "#F5F0E8",
+        "secondary_hex": "#D4A373",
+        "accent_hex": "#7D9B93",
+        "ink_hex": "#2B2825",
+        "ratio": "60/20/12/8"
+      },
+      "typography": {
+        "hierarchy": "纤细宽距Liewood标 → 极简小熊/小兔线描 → 柔和副标",
+        "font_style": "极简人文无衬线",
+        "scale_ratio": 1.48
+      },
+      "layout": {
+        "grid_type": "北欧大留白居中线稿",
+        "whitespace_pct": 60,
+        "focal_pct": 24,
+        "margin_pct": 14
+      },
+      "hero_visual": "只用三四笔温柔线条勾勒出的小熊、猫咪面孔瞬间击中年轻父母的心",
+      "craft_materials": ["FSC未涂布回收纸盒", "安全水性印色", "哑光无膜"],
+      "aesthetic_takeaway": "用克制到极致的动物线条与大地粉雾色营造高级耐看的北欧童年美学",
+      "anti_pattern_avoided": "避免夸张荧光色彩刺激婴幼儿视觉与破坏家居氛围"
+    },
+    {
+      "id": "I19-021",
+      "rank": 21,
+      "project_name": "Béaba French Baby Feeding Appliances Box",
+      "brand": "Béaba",
+      "studio_or_designer": "Béaba Industrial Design",
+      "source_platform": "European Baby Benchmark",
+      "year_or_award": "2022-2024 法式轻奢母婴",
+      "region": "France",
+      "box_structure": "哑光雾感家电礼盒 + 柔和色彩产品照",
+      "style_archetype": "法式轻雅育儿家电",
+      "palette": {
+        "ground_hex": "#F6F5F2",
+        "secondary_hex": "#9CB0B5",
+        "accent_hex": "#D69E8E",
+        "ink_hex": "#26282A",
+        "ratio": "60/22/10/8"
+      },
+      "typography": {
+        "hierarchy": "优雅法式无衬线标 → 温和功能词 → 极简图标栏",
+        "font_style": "法式现代无衬线",
+        "scale_ratio": 1.52
+      },
+      "layout": {
+        "grid_type": "洁净家电居中排版",
+        "whitespace_pct": 56,
+        "focal_pct": 28,
+        "margin_pct": 13
+      },
+      "hero_visual": "雾灰蓝与柔粉陶搭配极简留白让辅食机像高端厨电般优雅体面",
+      "craft_materials": ["厚磅瓦楞礼盒", "环保纸浆护槽", "柔和哑光覆膜"],
+      "aesthetic_takeaway": "让母婴电器跳出“儿童塑料感”，无缝融入现代法式厨房美学",
+      "anti_pattern_avoided": "避免满版婴儿笑脸照片与繁琐文字说明挤占画面"
+    },
+    {
+      "id": "I19-022",
+      "rank": 22,
+      "project_name": "Munchkin Eco Paperboard Retail Refresh",
+      "brand": "Munchkin",
+      "studio_or_designer": "Munchkin Packaging Engineering",
+      "source_platform": "Dieline / Sustainability Press",
+      "year_or_award": "2023-2024 减塑商超升级",
+      "region": "USA",
+      "box_structure": "全纸基模切开窗吊卡（去PVC泡壳）",
+      "style_archetype": "清澈减塑实用母婴",
+      "palette": {
+        "ground_hex": "#FFFFFF",
+        "secondary_hex": "#2684C6",
+        "accent_hex": "#F5B82E",
+        "ink_hex": "#1B2229",
+        "ratio": "56/24/12/8"
+      },
+      "typography": {
+        "hierarchy": "亲切圆润主标 → 清晰防漏/阶段标识 → 环保树苗徽标",
+        "font_style": "亲和圆角无衬线",
+        "scale_ratio": 1.58
+      },
+      "layout": {
+        "grid_type": "商超高效识别吊卡栅格",
+        "whitespace_pct": 46,
+        "focal_pct": 34,
+        "margin_pct": 10
+      },
+      "hero_visual": "用巧妙纸扣代替难剪伤手的透明塑料热封壳实现商超环保大转型",
+      "craft_materials": ["100%FSC可回收纸卡", "零PVC环保固定扣", "大豆油墨"],
+      "aesthetic_takeaway": "商超大众母婴同样能通过减塑易开结构赢回父母好感与环保口碑",
+      "anti_pattern_avoided": "避免必须用剪刀费力剪开的危险硬塑料吸塑壳"
+    },
+    {
+      "id": "I19-023",
+      "rank": 23,
+      "project_name": "Huggies Global Portfolio Refresh",
+      "brand": "Huggies (好奇 / Kimberly-Clark)",
+      "studio_or_designer": "Pearlfisher / JKR (Historic Partners)",
+      "source_platform": "The Dieline / Global CPG",
+      "year_or_award": "2022-2024 全球母婴经典",
+      "region": "USA / Global",
+      "box_structure": "拥抱轮廓感大容量便携提手包装袋",
+      "style_archetype": "温暖拥抱大众亲和",
+      "palette": {
+        "ground_hex": "#FFFFFF",
+        "secondary_hex": "#E02B20",
+        "accent_hex": "#F0A890",
+        "ink_hex": "#1F2124",
+        "ratio": "52/24/16/8"
+      },
+      "typography": {
+        "hierarchy": "经典红色暖心字标 → 大号尺码数字 → 柔和拥抱曲线",
+        "font_style": "圆润友善无衬线",
+        "scale_ratio": 1.65
+      },
+      "layout": {
+        "grid_type": "强弧线拥抱动势布局",
+        "whitespace_pct": 42,
+        "focal_pct": 36,
+        "margin_pct": 10
+      },
+      "hero_visual": "用温柔包覆感的弧线视觉符号强化“像妈妈怀抱一样安全柔软”品牌核心",
+      "craft_materials": ["高韧性PE提手袋", "易撕锯齿开口", "清晰尺码色彩条"],
+      "aesthetic_takeaway": "大型快消母婴需将庞杂功能诉求凝结为“拥抱”一个温情视觉母题",
+      "anti_pattern_avoided": "避免冰冷数字科技化削弱母婴情感温度"
+    },
+    {
+      "id": "I19-024",
+      "rank": 24,
+      "project_name": "故宫文创节令典藏礼盒系列",
+      "brand": "故宫文创",
+      "studio_or_designer": "故宫文创合作设计团队",
+      "source_platform": "ZCOOL 站酷 / 国内设计大奖",
+      "year_or_award": "2022-2024 文博国潮标杆",
+      "region": "China",
+      "box_structure": "书本磁吸多层立体纸雕礼盒",
+      "style_archetype": "宫廷美学立体纸艺",
+      "palette": {
+        "ground_hex": "#7E2020",
+        "secondary_hex": "#F5ECD8",
+        "accent_hex": "#C8A054",
+        "ink_hex": "#211916",
+        "ratio": "52/28/12/8"
+      },
+      "typography": {
+        "hierarchy": "典雅馆藏书法题签 → 精致纹样窗框 → 现代典藏说明",
+        "font_style": "传统楷书题签 + 雅宋",
+        "scale_ratio": 1.62
+      },
+      "layout": {
+        "grid_type": "中轴对称宫门开阖布局",
+        "whitespace_pct": 44,
+        "focal_pct": 34,
+        "margin_pct": 12
+      },
+      "hero_visual": "翻开如推开朱红宫门，呈现多层镂空立体纸雕亭台与馆藏配色",
+      "craft_materials": ["红棉特种纸", "精密激光纸雕", "烫哑金击凸"],
+      "aesthetic_takeaway": "以建筑开阖仪式感重构文物元素，将静态纪念品升级为沉浸东方礼盒",
+      "anti_pattern_avoided": "避免生硬印刷馆藏照片贴纸显得廉价游客风"
+    },
+    {
+      "id": "I19-025",
+      "rank": 25,
+      "project_name": "国家博物馆文创雅致礼盒",
+      "brand": "国博衍艺 (中国国家博物馆)",
+      "studio_or_designer": "国博衍艺设计团队",
+      "source_platform": "ZCOOL 站酷 / 文博大奖",
+      "year_or_award": "2022-2024 文博设计典范",
+      "region": "China",
+      "box_structure": "文物轮廓模切窗套盒 + 典藏卡片",
+      "style_archetype": "端庄典雅当代文博",
+      "palette": {
+        "ground_hex": "#1B2E38",
+        "secondary_hex": "#EFE9DC",
+        "accent_hex": "#C29B5C",
+        "ink_hex": "#1C1A17",
+        "ratio": "54/26/12/8"
+      },
+      "typography": {
+        "hierarchy": "凝练金石篆字标 → 现代细宋体标题 → 文物出处小注",
+        "font_style": "金石篆意 + 现代雅宋",
+        "scale_ratio": 1.58
+      },
+      "layout": {
+        "grid_type": "中式框景留白对称",
+        "whitespace_pct": 52,
+        "focal_pct": 28,
+        "margin_pct": 13
+      },
+      "hero_visual": "以沉稳釉色与克制轮廓窗致敬青铜/瓷器器型美学",
+      "craft_materials": ["染色肌理特种纸", "精致烫古金", "EVA/纸塑精托"],
+      "aesthetic_takeaway": "高品位文博设计贵在“取其神韵与器型比例”而非满版复刻繁复纹饰",
+      "anti_pattern_avoided": "避免过于喧闹俗气的红黄满版龙纹堆叠"
+    },
+    {
+      "id": "I19-026",
+      "rank": 26,
+      "project_name": "三星堆古蜀神韵盲盒文创包装",
+      "brand": "三星堆博物馆文创",
+      "studio_or_designer": "合作潮玩文创设计团队",
+      "source_platform": "ZCOOL 站酷 / 网红文创",
+      "year_or_award": "2022-2024 现象级文博潮玩",
+      "region": "China",
+      "box_structure": "青铜纹理盲盒彩盒 + 挖掘体验卡",
+      "style_archetype": "神秘古蜀赛博国潮",
+      "palette": {
+        "ground_hex": "#2B4A42",
+        "secondary_hex": "#C9A154",
+        "accent_hex": "#D95D39",
+        "ink_hex": "#F4F0E6",
+        "ratio": "52/24/16/8"
+      },
+      "typography": {
+        "hierarchy": "几何重构神树/面具符号 → 潮流撞色副标 → 图鉴框",
+        "font_style": "几何现代汉字 + 古风符号",
+        "scale_ratio": 1.68
+      },
+      "layout": {
+        "grid_type": "图腾居中强视觉舞台",
+        "whitespace_pct": 38,
+        "focal_pct": 40,
+        "margin_pct": 10
+      },
+      "hero_visual": "青铜铜绿肌理碰撞现代潮流波普字体让三千年文物焕发酷炫社交魅力",
+      "craft_materials": ["铜绿仿古压纹卡", "烫哑金古蜀纹", "易撕盲盒口"],
+      "aesthetic_takeaway": "把厚重严肃考古文物通过幽默萌酷盲盒语言成功破圈至Z世代",
+      "anti_pattern_avoided": "避免枯燥灰暗科普展板式包装"
+    },
+    {
+      "id": "I19-027",
+      "rank": 27,
+      "project_name": "敦煌研究院飞天色彩文创礼盒",
+      "brand": "敦煌文创",
+      "studio_or_designer": "合作国风美学工作室",
+      "source_platform": "ZCOOL 站酷 / 包装获奖案例",
+      "year_or_award": "2022-2024 国风色彩经典",
+      "region": "China",
+      "box_structure": "飘带弧线抽拉书盒 + 矿彩丝巾/文具内衬",
+      "style_archetype": "敦煌矿彩流动美学",
+      "palette": {
+        "ground_hex": "#E8D9C5",
+        "secondary_hex": "#2E6A6E",
+        "accent_hex": "#C8523A",
+        "ink_hex": "#261E19",
+        "ratio": "50/24/18/8"
+      },
+      "typography": {
+        "hierarchy": "飞天飘逸书法名 → 石青石绿矿彩渐变 → 典雅说明",
+        "font_style": "飘逸人文宋体",
+        "scale_ratio": 1.58
+      },
+      "layout": {
+        "grid_type": "飘带流动曲线构图",
+        "whitespace_pct": 46,
+        "focal_pct": 32,
+        "margin_pct": 12
+      },
+      "hero_visual": "直接提取敦煌壁画石青、石绿、朱砂、土黄天然矿物色系构建浪漫流动感",
+      "craft_materials": ["仿壁画砂感特种纸", "细腻多专色印刷", "局部烫金"],
+      "aesthetic_takeaway": "天然矿物壁画色系本身具有极高辨识度与跨越时空的东方高级感",
+      "anti_pattern_avoided": "避免高荧光电脑PS渐变破坏古典矿彩斑驳温润质感"
+    },
+    {
+      "id": "I19-028",
+      "rank": 28,
+      "project_name": "九口山观念笔记本极简纸套",
+      "brand": "九口山",
+      "studio_or_designer": "九口山内部设计团队",
+      "source_platform": "ZCOOL 站酷精选 / 独立纸品标杆",
+      "year_or_award": "2022-2024 本土文艺纸品代表",
+      "region": "China",
+      "box_structure": "可拆折页观念腰封 + 原色特种纸封面",
+      "style_archetype": "独立出版文艺实验",
+      "palette": {
+        "ground_hex": "#F1ECE3",
+        "secondary_hex": "#2B2D30",
+        "accent_hex": "#C84B31",
+        "ink_hex": "#1B1B1B",
+        "ratio": "62/20/10/8"
+      },
+      "typography": {
+        "hierarchy": "大胆观念短句/年份 → 精密装帧参数 → 极简出版码",
+        "font_style": "现代宋体与粗黑混排",
+        "scale_ratio": 1.6
+      },
+      "layout": {
+        "grid_type": "先锋杂志不对称栅格",
+        "whitespace_pct": 56,
+        "focal_pct": 26,
+        "margin_pct": 13
+      },
+      "hero_visual": "以裸脊锁线书工艺和锋利人文短句将普通笔记本提升为独立艺术出版物",
+      "craft_materials": ["未涂布艺术棉纸", "裸脊线装工艺", "特色孔版印刷质感"],
+      "aesthetic_takeaway": "纸品文创的灵魂在于装帧触感与引发共鸣的精神态度表达",
+      "anti_pattern_avoided": "避免俗套小清新碎花封面失去品牌独立思考锋芒"
+    },
+    {
+      "id": "I19-029",
+      "rank": 29,
+      "project_name": "晨光 M&G 跨界国风文具大师礼盒",
+      "brand": "晨光文具 (M&G)",
+      "studio_or_designer": "晨光设计中心 & 跨界艺术家",
+      "source_platform": "ZCOOL 站酷 / 国内零售",
+      "year_or_award": "2022-2024 国民文具升级",
+      "region": "China",
+      "box_structure": "抽屉/书本式笔具套装展示礼盒",
+      "style_archetype": "国民文具国风礼赠",
+      "palette": {
+        "ground_hex": "#F4EFE6",
+        "secondary_hex": "#284B63",
+        "accent_hex": "#D94E3B",
+        "ink_hex": "#1E2226",
+        "ratio": "52/24/16/8"
+      },
+      "typography": {
+        "hierarchy": "国风主题题签 → 清晰笔尖规格 → 联名标识",
+        "font_style": "现代国风宋体 + 清晰黑体",
+        "scale_ratio": 1.58
+      },
+      "layout": {
+        "grid_type": "陈列式书匣内托网格",
+        "whitespace_pct": 44,
+        "focal_pct": 34,
+        "margin_pct": 11
+      },
+      "hero_visual": "借助博物与书法跨界将几元钱的书写笔升级为百元级高质感礼物盒",
+      "craft_materials": ["哑光特种硬盒", "模切笔槽纸内衬", "局部烫金"],
+      "aesthetic_takeaway": "大众文具通过礼盒化、IP化与纸槽秩序感成功拓展节日礼赠高毛利场景",
+      "anti_pattern_avoided": "避免廉价大号透明塑料吸塑挂卡破坏礼品格调"
+    },
+    {
+      "id": "I19-030",
+      "rank": 30,
+      "project_name": "得力 Deli 极简文具设计系列包装",
+      "brand": "得力 (Deli)",
+      "studio_or_designer": "得力工业设计中心",
+      "source_platform": "iF / Red Dot Design Award",
+      "year_or_award": "iF / Red Dot 多次获奖",
+      "region": "China",
+      "box_structure": "纯净秩序白卡折叠盒 + 极简参数角标",
+      "style_archetype": "高效办公现代极简",
+      "palette": {
+        "ground_hex": "#FFFFFF",
+        "secondary_hex": "#E6E9ED",
+        "accent_hex": "#1B4B91",
+        "ink_hex": "#181C21",
+        "ratio": "64/20/10/6"
+      },
+      "typography": {
+        "hierarchy": "锐利几何品牌标 → 清晰型号数字 → 极简图标说明",
+        "font_style": "现代理性无衬线",
+        "scale_ratio": 1.5
+      },
+      "layout": {
+        "grid_type": "工具级瑞士信息网格",
+        "whitespace_pct": 56,
+        "focal_pct": 26,
+        "margin_pct": 12
+      },
+      "hero_visual": "摒弃早期五金杂乱感，用极简几何秩序树立专业办公工具新形象",
+      "craft_materials": ["高白度FSC白卡", "清晰局部开窗", "哑光覆膜"],
+      "aesthetic_takeaway": "国民办公巨头走向高端化的捷径是回归工具级克制清晰的信息秩序",
+      "anti_pattern_avoided": "避免密密麻麻参数卖点贴满正面导致视觉疲劳"
+    },
+    {
+      "id": "I19-031",
+      "rank": 31,
+      "project_name": "言仓东方禅意生活文创礼盒",
+      "brand": "言仓",
+      "studio_or_designer": "言仓设计团队",
+      "source_platform": "ZCOOL 站酷 / 国内生活美学",
+      "year_or_award": "2022-2024 东方生活美学",
+      "region": "China",
+      "box_structure": "素雅原浆纸盒 + 绳系折页典藏笺",
+      "style_archetype": "当代文人素雅禅意",
+      "palette": {
+        "ground_hex": "#EFECE5",
+        "secondary_hex": "#5C6358",
+        "accent_hex": "#9E4F3E",
+        "ink_hex": "#242422",
+        "ratio": "62/20/10/8"
+      },
+      "typography": {
+        "hierarchy": "竖排人文书法小字 → 朱砂小印章 → 素净留白",
+        "font_style": "克制现代楷体/宋体",
+        "scale_ratio": 1.48
+      },
+      "layout": {
+        "grid_type": "东方留白题跋构图",
+        "whitespace_pct": 64,
+        "focal_pct": 20,
+        "margin_pct": 15
+      },
+      "hero_visual": "一枚克制朱红闲章落款于大面积肌理宣纸感盒面传达宋明清雅美学",
+      "craft_materials": ["宣纹特种纸", "棉线手系结构", "凹印朱砂专色"],
+      "aesthetic_takeaway": "东方文创的最高境界是“留白生韵”，给使用者留下想象与呼吸空间",
+      "anti_pattern_avoided": "避免满版水墨晕染电脑笔刷显俗套"
+    },
+    {
+      "id": "I19-032",
+      "rank": 32,
+      "project_name": "TOP TOY 全球潮玩集合积木盲盒",
+      "brand": "TOP TOY",
+      "studio_or_designer": "TOP TOY Design Studio",
+      "source_platform": "ZCOOL 站酷 / 国内潮玩零售",
+      "year_or_award": "2022-2024 潮玩集合标杆",
+      "region": "China",
+      "box_structure": "高彩橱窗透明展示盲盒 + 大师积木方箱",
+      "style_archetype": "高能潮流街区视觉",
+      "palette": {
+        "ground_hex": "#1B1B1F",
+        "secondary_hex": "#FFE100",
+        "accent_hex": "#FF4769",
+        "ink_hex": "#FFFFFF",
+        "ratio": "50/24/18/8"
+      },
+      "typography": {
+        "hierarchy": "强烈街头无衬线标 → 清晰颗粒数/尺寸 → 系列撞色条",
+        "font_style": "高张力街头粗黑",
+        "scale_ratio": 1.72
+      },
+      "layout": {
+        "grid_type": "货架强冲撞色带网格",
+        "whitespace_pct": 36,
+        "focal_pct": 42,
+        "margin_pct": 9
+      },
+      "hero_visual": "明黄黑潮酷撞色阵墙在购物中心远距形成强烈视觉磁场",
+      "craft_materials": ["加厚灰底白卡", "局部逆向光油", "防拆锯齿口"],
+      "aesthetic_takeaway": "潮玩集合店自有IP靠强烈高饱和货架色块建立年轻打卡场域",
+      "anti_pattern_avoided": "避免柔和寡淡色彩在热闹潮流商圈丧失存在感"
+    },
+    {
+      "id": "I19-033",
+      "rank": 33,
+      "project_name": "52TOYS 猛兽匣变形机甲收藏盒",
+      "brand": "52TOYS",
+      "studio_or_designer": "52TOYS In-house Design",
+      "source_platform": "ZCOOL 站酷 / 潮玩机甲标杆",
+      "year_or_award": "2022-2024 原创IP代表",
+      "region": "China",
+      "box_structure": "标准5cm立方透明收纳展示匣 + 机甲折盒",
+      "style_archetype": "硬核工业机甲规范",
+      "palette": {
+        "ground_hex": "#1C2128",
+        "secondary_hex": "#3B4656",
+        "accent_hex": "#FF6B2B",
+        "ink_hex": "#F0F4F8",
+        "ratio": "54/26/12/8"
+      },
+      "typography": {
+        "hierarchy": "工业代号编号(BB-01) → 机甲三视图线稿 → 参数条",
+        "font_style": "等宽机甲工业字",
+        "scale_ratio": 1.62
+      },
+      "layout": {
+        "grid_type": "军工图纸参数网格",
+        "whitespace_pct": 42,
+        "focal_pct": 36,
+        "margin_pct": 10
+      },
+      "hero_visual": "精密统一的立方体收纳匣配合军工编码强化男生桌面堆叠收藏快感",
+      "craft_materials": ["高透PC展示匣", "局部UV机甲卡盒", "金属铭牌质感"],
+      "aesthetic_takeaway": "“统一模数收纳尺寸”极大刺激收藏家持续复购与模块化拼搭欲望",
+      "anti_pattern_avoided": "避免尺寸参差不齐难以在收藏柜整齐摆放"
+    },
+    {
+      "id": "I19-034",
+      "rank": 34,
+      "project_name": "寻找独角兽 FARMER BOB 艺术潮玩礼盒",
+      "brand": "寻找独角兽 (Finding Unicorn)",
+      "studio_or_designer": "Finding Unicorn & 签约艺术家",
+      "source_platform": "ZCOOL 站酷 / 潮玩艺术标杆",
+      "year_or_award": "2022-2024 高端艺术潮玩",
+      "region": "China",
+      "box_structure": "艺术雕塑收藏硬盒 + 限号鉴藏证书",
+      "style_archetype": "画廊级限量雕塑感",
+      "palette": {
+        "ground_hex": "#F3EFE8",
+        "secondary_hex": "#2B3A42",
+        "accent_hex": "#D96B43",
+        "ink_hex": "#1B1E20",
+        "ratio": "54/24/14/8"
+      },
+      "typography": {
+        "hierarchy": "艺术手写签名 → 限量编号钢印 → 画廊风说明卡",
+        "font_style": "现代人文衬线 + 艺术签名",
+        "scale_ratio": 1.58
+      },
+      "layout": {
+        "grid_type": "画廊海报居中留白",
+        "whitespace_pct": 52,
+        "focal_pct": 30,
+        "margin_pct": 13
+      },
+      "hero_visual": "附带独立限量编号卡与画廊质感特种纸套盒，提升潮流艺术品收藏价值",
+      "craft_materials": ["艺术纹理特种纸", "高密EVA保护内衬", "金属编号鉴藏卡"],
+      "aesthetic_takeaway": "限量编号与艺术鉴藏卡把工业潮玩成功锚定在“轻收藏艺术品”价格带",
+      "anti_pattern_avoided": "避免高价大娃采用普通百货塑料玩具挂盒"
+    },
+    {
+      "id": "I19-035",
+      "rank": 35,
+      "project_name": "锦鲤拿趣影视IP剧集衍生盲盒",
+      "brand": "锦鲤拿趣 (Koi Enjoy)",
+      "studio_or_designer": "阿里影业锦鲤拿趣设计团队",
+      "source_platform": "ZCOOL 站酷 / 泛娱乐潮玩",
+      "year_or_award": "2022-2024 影视潮玩代表",
+      "region": "China",
+      "box_structure": "剧集场景氛围彩印盲盒 + 经典台词卡",
+      "style_archetype": "戏剧场景氛围叙事",
+      "palette": {
+        "ground_hex": "#2C1E26",
+        "secondary_hex": "#E8B968",
+        "accent_hex": "#C84B52",
+        "ink_hex": "#F8F3EC",
+        "ratio": "50/26/16/8"
+      },
+      "typography": {
+        "hierarchy": "剧集主题书艺字 → 角色金句卡片 → 系列图标",
+        "font_style": "情绪化定制剧名标",
+        "scale_ratio": 1.65
+      },
+      "layout": {
+        "grid_type": "电影海报剧照式构图",
+        "whitespace_pct": 38,
+        "focal_pct": 40,
+        "margin_pct": 10
+      },
+      "hero_visual": "还原热门剧集高光名场面色调与附赠台词书签卡片激发剧粉情怀",
+      "craft_materials": ["哑光珠光卡盒", "烫金剧集标识", "定制台词收藏卡"],
+      "aesthetic_takeaway": "影视IP包装核心是“唤醒追剧瞬间情绪记忆”的氛围色彩与台词彩蛋",
+      "anti_pattern_avoided": "避免直接粗暴抠图真人明星大头贴破坏潮玩美学"
+    },
+    {
+      "id": "I19-036",
+      "rank": 36,
+      "project_name": "Midi Play Studio Playful Brand System",
+      "brand": "Midi Play Studio",
+      "studio_or_designer": "BP&O Featured Studio",
+      "source_platform": "BP&O",
+      "year_or_award": "BP&O Collection Highlight",
+      "region": "Europe",
+      "box_structure": "明朗色彩拼接儿童益智教具礼盒",
+      "style_archetype": "节奏律动几何童趣",
+      "palette": {
+        "ground_hex": "#FAF6EE",
+        "secondary_hex": "#E86A4E",
+        "accent_hex": "#3B7A8C",
+        "ink_hex": "#1D2022",
+        "ratio": "52/24/16/8"
+      },
+      "typography": {
+        "hierarchy": "跳动高低错落字标 → 抽象几何符号 → 清晰功能注",
+        "font_style": "定制圆角动感无衬线",
+        "scale_ratio": 1.62
+      },
+      "layout": {
+        "grid_type": "音乐律动错落栅格",
+        "whitespace_pct": 46,
+        "focal_pct": 34,
+        "margin_pct": 11
+      },
+      "hero_visual": "如同五线谱音符般跳跃排布的几何色块传达探索与游戏乐趣",
+      "craft_materials": ["环保白卡盒", "植物专色油墨", "圆角安全折页"],
+      "aesthetic_takeaway": "字标本身的高低律动即能在不画卡通人物的前提下传递满满童趣",
+      "anti_pattern_avoided": "避免依赖版权不明的泛滥卡通形象"
+    },
+    {
+      "id": "I19-037",
+      "rank": 37,
+      "project_name": "Faber-Castell Polychromos Artist Tin",
+      "brand": "Faber-Castell (辉柏嘉)",
+      "studio_or_designer": "Faber-Castell Design Team",
+      "source_platform": "Global Stationery Classic",
+      "year_or_award": "2022-2024 殿堂级美术文具",
+      "region": "Germany",
+      "box_structure": "经典森林绿金属铰链铁盒 + 双层精密卡槽",
+      "style_archetype": "百年德系美术典藏",
+      "palette": {
+        "ground_hex": "#1B4332",
+        "secondary_hex": "#D8C9A3",
+        "accent_hex": "#C83E2B",
+        "ink_hex": "#F5F2EB",
+        "ratio": "56/24/12/8"
+      },
+      "typography": {
+        "hierarchy": "骑士对决典雅盾徽 → 衬线产品名 → 120色精标",
+        "font_style": "德系古典衬线体",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "古典徽章中轴对称",
+        "whitespace_pct": 46,
+        "focal_pct": 32,
+        "margin_pct": 12
+      },
+      "hero_visual": "百年不变的森林绿烤漆铁盒与打开瞬间彩虹色阶陈列带来的极致治愈感",
+      "craft_materials": ["烤漆马口铁盒", "精密塑/纸分色槽", "烫金徽章"],
+      "aesthetic_takeaway": "文具礼盒的终极视觉高潮是“打开瞬间秩序井然的色阶阵列”",
+      "anti_pattern_avoided": "避免廉价软质PVC拉链袋导致铅笔断芯杂乱"
+    },
+    {
+      "id": "I19-038",
+      "rank": 38,
+      "project_name": "Kaweco Sport Nostalgic Metal Tin",
+      "brand": "Kaweco",
+      "studio_or_designer": "Kaweco Nuremberg Studio",
+      "source_platform": "Red Dot / Classic Stationery",
+      "year_or_award": "2022-2024 复古口袋笔标杆",
+      "region": "Germany",
+      "box_structure": "复古压凸袖珍马口铁礼盒 + 纸套封签",
+      "style_archetype": "十九世纪精密文具复古",
+      "palette": {
+        "ground_hex": "#EAE6DF",
+        "secondary_hex": "#1E2226",
+        "accent_hex": "#9E7C48",
+        "ink_hex": "#191B1E",
+        "ratio": "58/22/12/8"
+      },
+      "typography": {
+        "hierarchy": "复古冲压立体字标 → 1883年份铭记 → 德语小注",
+        "font_style": "古典装饰衬线体",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "对称古典铭牌浮雕",
+        "whitespace_pct": 50,
+        "focal_pct": 30,
+        "margin_pct": 12
+      },
+      "hero_visual": "巴掌大小的浮雕金属盒既防压又极适合被文具迷当做随身小物件盒复用",
+      "craft_materials": ["立体冲压铝铁盒", "复古纸袖腰封", "植绒笔槽"],
+      "aesthetic_takeaway": "极高复用率的精致袖珍铁盒让拆箱后的包装留在用户桌面持续露面",
+      "anti_pattern_avoided": "避免臃肿浪费空间的大型塑胶礼盒"
+    },
+    {
+      "id": "I19-039",
+      "rank": 39,
+      "project_name": "Jellycat Soft Toy Gift Bag & Dust Pouch",
+      "brand": "Jellycat",
+      "studio_or_designer": "Jellycat London Design Team",
+      "source_platform": "Global Gift Retail Phenomenon",
+      "year_or_award": "2022-2025 治愈毛绒礼赠现象",
+      "region": "UK",
+      "box_structure": "标志蓝白防尘棉布束口袋 + 幽默故事吊牌",
+      "style_archetype": "英伦治愈幽默礼赠",
+      "palette": {
+        "ground_hex": "#FFFFFF",
+        "secondary_hex": "#4E8DB8",
+        "accent_hex": "#2B2D30",
+        "ink_hex": "#1C2126",
+        "ratio": "62/22/8/8"
+      },
+      "typography": {
+        "hierarchy": "可爱戴帽果冻猫标 → 拟人角色性格卡 → 温情洗护注",
+        "font_style": "圆润英伦人文体",
+        "scale_ratio": 1.52
+      },
+      "layout": {
+        "grid_type": "居中温柔标志+极简留白",
+        "whitespace_pct": 62,
+        "focal_pct": 24,
+        "margin_pct": 14
+      },
+      "hero_visual": "柔软棉布袋配“领养证书”感故事吊牌把毛绒玩具变成跨年龄情感陪伴",
+      "craft_materials": ["蓝色抽绳棉布防尘袋", "圆角特种纸吊牌", "无多余塑料盒"],
+      "aesthetic_takeaway": "放弃僵硬纸盒改用可摸到柔软毛绒的棉布袋，放大了即时拥抱冲动",
+      "anti_pattern_avoided": "避免硬纸箱隔绝毛绒治愈触感"
+    },
+    {
+      "id": "I19-040",
+      "rank": 40,
+      "project_name": "Playmobil / Eco Play Paperboard Box",
+      "brand": "European Toy Industry",
+      "studio_or_designer": "Kids Agency (Pentawards Best Newcomer 2024)",
+      "source_platform": "Pentawards",
+      "year_or_award": "2024 Best Newcomer Agency",
+      "region": "Spain",
+      "box_structure": "无塑互动瓦楞游戏箱（盒盖内印棋盘与拼图）",
+      "style_archetype": "互动环保桌游美学",
+      "palette": {
+        "ground_hex": "#F5EFE6",
+        "secondary_hex": "#2A6B8F",
+        "accent_hex": "#E86A3E",
+        "ink_hex": "#1E2226",
+        "ratio": "52/24/16/8"
+      },
+      "typography": {
+        "hierarchy": "俏皮互动主标 → 内盖规则图解 → 环保认证标",
+        "font_style": "活力人文无衬线",
+        "scale_ratio": 1.6
+      },
+      "layout": {
+        "grid_type": "展开棋盘几何网格",
+        "whitespace_pct": 44,
+        "focal_pct": 36,
+        "margin_pct": 10
+      },
+      "hero_visual": "将快递瓦楞盒内侧变身为跳棋盘与解谜游戏场延长纸箱寿命",
+      "craft_materials": ["FSC可回收瓦楞", "无塑结构内扣", "水性环保油墨"],
+      "aesthetic_takeaway": "零额外物料成本的内盖印刷即能创造极具传播力的亲子互动彩蛋",
+      "anti_pattern_avoided": "避免快递盒拆完瞬间沦为无用垃圾"
+    },
+    {
+      "id": "I19-041",
+      "rank": 41,
+      "project_name": "STABILO Boss Pastel Highlighter Pack",
+      "brand": "STABILO (思笔乐)",
+      "studio_or_designer": "STABILO Design Team",
+      "source_platform": "Red Dot / Retail Classic",
+      "year_or_award": "2022-2024 网红马卡龙文具",
+      "region": "Germany",
+      "box_structure": "透明环保卡纸托展示套装",
+      "style_archetype": "马卡龙柔和秩序美学",
+      "palette": {
+        "ground_hex": "#F7F5F2",
+        "secondary_hex": "#C8D9C5",
+        "accent_hex": "#E8B4BC",
+        "ink_hex": "#232528",
+        "ratio": "52/22/18/8"
+      },
+      "typography": {
+        "hierarchy": "经典德系无衬线标 → 柔和色阶排列展示 → 笔尖毫米图标",
+        "font_style": "现代几何无衬线",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "彩虹渐变阶梯陈列",
+        "whitespace_pct": 48,
+        "focal_pct": 34,
+        "margin_pct": 10
+      },
+      "hero_visual": "摒弃刺眼荧光色，用柔和马卡龙粉彩笔杆排列本身构成最治愈的封面",
+      "craft_materials": ["环保再生PET卡罩", "FSC纸卡底座", "简洁黑白标"],
+      "aesthetic_takeaway": "色彩情绪创新（从刺眼荧光到护眼莫兰迪）能直接激活老品类二次爆发",
+      "anti_pattern_avoided": "避免传统文具刺眼荧光黄绿带来廉价学生用品感"
+    },
+    {
+      "id": "I19-042",
+      "rank": 42,
+      "project_name": "Panton / Pentel Orenz Nero 精密铅笔盒",
+      "brand": "Pentel (派通)",
+      "studio_or_designer": "Pentel Design Center",
+      "source_platform": "Good Design Award (G-Mark)",
+      "year_or_award": "G-Mark Featured",
+      "region": "Japan",
+      "box_structure": "哑光炭黑精密翻盖硬盒",
+      "style_archetype": "精密黑色机械美学",
+      "palette": {
+        "ground_hex": "#18191B",
+        "secondary_hex": "#34373D",
+        "accent_hex": "#C0C5CE",
+        "ink_hex": "#F5F6F7",
+        "ratio": "64/22/8/6"
+      },
+      "typography": {
+        "hierarchy": "纤细等宽型号(0.2/0.3) → 银色剖面线稿 → 极简日文",
+        "font_style": "精密工业无衬线",
+        "scale_ratio": 1.5
+      },
+      "layout": {
+        "grid_type": "工程剖面图居中排版",
+        "whitespace_pct": 58,
+        "focal_pct": 26,
+        "margin_pct": 14
+      },
+      "hero_visual": "纯黑硬质盒面以极细银墨线稿勾勒不断芯内部机械结构",
+      "craft_materials": ["黑卡特种纸", "局部哑银烫印", "精密防震槽"],
+      "aesthetic_takeaway": "让一支自动铅笔散发出如精密瑞士计时器般的硬核收藏尊严",
+      "anti_pattern_avoided": "避免高端工具笔仍采用廉价塑料袋挂装"
+    },
+    {
+      "id": "I19-043",
+      "rank": 43,
+      "project_name": "Stokke Tripp Trapp 成长椅环保运输盒",
+      "brand": "Stokke",
+      "studio_or_designer": "Stokke Scandinavian Design",
+      "source_platform": "Red Dot / Nordic Baby Classic",
+      "year_or_award": "2022-2024 高端母婴经典",
+      "region": "Norway",
+      "box_structure": "扁平环保原浆瓦楞大件盒 + 清晰步骤图",
+      "style_archetype": "北欧极简环保实用",
+      "palette": {
+        "ground_hex": "#E3DACB",
+        "secondary_hex": "#2B2D2F",
+        "accent_hex": "#C85A32",
+        "ink_hex": "#1E1F20",
+        "ratio": "62/22/8/8"
+      },
+      "typography": {
+        "hierarchy": "北欧粗体品牌标 → 椅身经典侧面轮廓 → 极简组装码",
+        "font_style": "北欧现代无衬线",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "平板家具秩序线条构图",
+        "whitespace_pct": 58,
+        "focal_pct": 26,
+        "margin_pct": 13
+      },
+      "hero_visual": "像“与孩子一同成长的设计经典”家具般以简洁单线轮廓呈现传世质感",
+      "craft_materials": ["高强再生原浆瓦楞", "零泡沫全纸缓冲", "单黑油墨印"],
+      "aesthetic_takeaway": "大件母婴家具用扁平低碳纸箱传递环保与北欧耐用传世价值",
+      "anti_pattern_avoided": "避免满箱泡沫碎片造成新生儿家庭清理负担"
+    },
+    {
+      "id": "I19-044",
+      "rank": 44,
+      "project_name": "Ergobaby Omni Eco Baby Carrier Box",
+      "brand": "Ergobaby",
+      "studio_or_designer": "Ergobaby Design Studio",
+      "source_platform": "Global Baby Gear Benchmark",
+      "year_or_award": "2022-2024 人体工学母婴",
+      "region": "USA",
+      "box_structure": "简洁手提展示彩箱 + 人体工学阶段图",
+      "style_archetype": "安心亲肤工学图解",
+      "palette": {
+        "ground_hex": "#F7F5F2",
+        "secondary_hex": "#5C7C8A",
+        "accent_hex": "#D4886A",
+        "ink_hex": "#232528",
+        "ratio": "56/24/12/8"
+      },
+      "typography": {
+        "hierarchy": "清晰背戴阶段数字 → 权威护脊认证标 → 柔和材质说明",
+        "font_style": "温暖现代无衬线",
+        "scale_ratio": 1.52
+      },
+      "layout": {
+        "grid_type": "清晰分步使用指引栅格",
+        "whitespace_pct": 48,
+        "focal_pct": 32,
+        "margin_pct": 12
+      },
+      "hero_visual": "清晰的M型护脊坐姿图标与温柔莫兰迪色消除新手父母使用焦虑",
+      "craft_materials": ["FSC手提纸盒", "无毒油墨印刷", "再生纸说明卡"],
+      "aesthetic_takeaway": "母婴工学品用精准清晰的图标替代长篇说明提升购买安全感",
+      "anti_pattern_avoided": "避免背法图示复杂难懂引起退货顾虑"
+    },
+    {
+      "id": "I19-045",
+      "rank": 45,
+      "project_name": "ZCOOL 站酷精选：生肖文创剪纸立体台历盒",
+      "brand": "独立文创工作室（站酷案例）",
+      "studio_or_designer": "ZCOOL 精选纸艺设计团队",
+      "source_platform": "ZCOOL 站酷精选",
+      "year_or_award": "2023-2024 站酷人气文创",
+      "region": "China",
+      "box_structure": "撕页即成3D纸雕摆件的礼盒台历",
+      "style_archetype": "现代纸雕节令惊喜",
+      "palette": {
+        "ground_hex": "#F8F3EC",
+        "secondary_hex": "#C83B32",
+        "accent_hex": "#D4AF5A",
+        "ink_hex": "#261E1A",
+        "ratio": "50/28/14/8"
+      },
+      "typography": {
+        "hierarchy": "年度生肖篆艺大字 → 清晰日历格 → 隐藏彩蛋提示",
+        "font_style": "现代宋体配金石篆体",
+        "scale_ratio": 1.65
+      },
+      "layout": {
+        "grid_type": "立体层叠透视窗构图",
+        "whitespace_pct": 42,
+        "focal_pct": 38,
+        "margin_pct": 10
+      },
+      "hero_visual": "伴随每日撕去一页便签逐渐浮现出一座完整的3D激光雕刻古建/神兽",
+      "craft_materials": ["高精度激光模切纸", "亚克力防尘展罩", "红金特种外盒"],
+      "aesthetic_takeaway": "把“时间的流逝”可视化为一件每日生长的桌面纸雕艺术品",
+      "anti_pattern_avoided": "避免一次性过年俗气挂历用完即扔"
+    },
+    {
+      "id": "I19-046",
+      "rank": 46,
+      "project_name": "ZCOOL 站酷精选：国风儿童积木益智礼盒",
+      "brand": "国内新锐儿童木玩（站酷案例）",
+      "studio_or_designer": "ZCOOL 精选独立品牌工作室",
+      "source_platform": "ZCOOL 站酷精选",
+      "year_or_award": "2023-2024 站酷推荐",
+      "region": "China",
+      "box_structure": "榫卯灵感木盒/厚瓦楞提手箱",
+      "style_archetype": "东方木趣现代童玩",
+      "palette": {
+        "ground_hex": "#F4EFE5",
+        "secondary_hex": "#3B6B5C",
+        "accent_hex": "#D96A42",
+        "ink_hex": "#24211D",
+        "ratio": "56/22/14/8"
+      },
+      "typography": {
+        "hierarchy": "童趣黑体大标 → 榫卯拼搭图标 → 安全适龄标识",
+        "font_style": "温暖圆润中文字体",
+        "scale_ratio": 1.58
+      },
+      "layout": {
+        "grid_type": "积木方块节奏网格",
+        "whitespace_pct": 48,
+        "focal_pct": 32,
+        "margin_pct": 12
+      },
+      "hero_visual": "融入传统古建斗拱榫卯结构的柔和低饱和配色儿童积木盒",
+      "craft_materials": ["原木色FSC厚瓦楞", "棉绳提手", "安全无毒水性漆"],
+      "aesthetic_takeaway": "东方美学启蒙无需说教，化入温润木块拼搭与柔和色系即自然浸润",
+      "anti_pattern_avoided": "避免高饱和刺眼红黄绿塑料积木盒子"
+    },
+    {
+      "id": "I19-047",
+      "rank": 47,
+      "project_name": "Sony / PlayStation Kids Tech Packaging",
+      "brand": "Japanese Toy & Culture Concept",
+      "studio_or_designer": "Japanese Craft Packaging Studio",
+      "source_platform": "WorldStar / Topawards Asia",
+      "year_or_award": "WorldStar Paper Capsule Highlight",
+      "region": "Japan",
+      "box_structure": "100%纸质扭蛋球壳（替代塑料扭蛋）",
+      "style_archetype": "零塑扭蛋结构革新",
+      "palette": {
+        "ground_hex": "#EDE6D8",
+        "secondary_hex": "#D94E3B",
+        "accent_hex": "#2B5B8C",
+        "ink_hex": "#211E1A",
+        "ratio": "58/22/12/8"
+      },
+      "typography": {
+        "hierarchy": "鲜明IP徽标 → 纸质开启箭头 → 环保标语",
+        "font_style": "清晰日系圆体",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "球面极简分界线",
+        "whitespace_pct": 54,
+        "focal_pct": 28,
+        "margin_pct": 12
+      },
+      "hero_visual": "用精密模压再生纸浆球壳完全替代产生巨量废塑的传统透明塑料扭蛋壳",
+      "craft_materials": ["模压再生纸球壳", "纸封条锁扣", "无塑环保印墨"],
+      "aesthetic_takeaway": "在极高消耗量的扭蛋/盲盒品类中用材料革新打造强大环保口碑",
+      "anti_pattern_avoided": "避免单次拧开即丢弃的透明PS硬塑料球壳"
+    },
+    {
+      "id": "I19-048",
+      "rank": 48,
+      "project_name": "Fisher-Price Retro Reissue Toy Boxes",
+      "brand": "Fisher-Price (费雪)",
+      "studio_or_designer": "Mattel In-house Design",
+      "source_platform": "The Dieline / Classic Toy",
+      "year_or_award": "2022-2024 复古怀旧典藏",
+      "region": "USA",
+      "box_structure": "复古1970年代配色半开放展示盒",
+      "style_archetype": "美式复古童真怀旧",
+      "palette": {
+        "ground_hex": "#F8F3E8",
+        "secondary_hex": "#E32636",
+        "accent_hex": "#F5C42E",
+        "ink_hex": "#1B1E22",
+        "ratio": "50/24/18/8"
+      },
+      "typography": {
+        "hierarchy": "经典波浪红标 → 复古粗黑标题 → 怀旧边框",
+        "font_style": "复古几何展示无衬线",
+        "scale_ratio": 1.68
+      },
+      "layout": {
+        "grid_type": "经典美式海报对称框",
+        "whitespace_pct": 40,
+        "focal_pct": 38,
+        "margin_pct": 9
+      },
+      "hero_visual": "唤醒父母自身童年记忆的经典红黄波浪复古包装击中跨代际情感共鸣",
+      "craft_materials": ["哑光复古卡纸盒", "安全开窗展示", "无毒大豆油墨"],
+      "aesthetic_takeaway": "打动买单者（年轻父母）的最强情感开关往往是他们自己的童年记忆",
+      "anti_pattern_avoided": "避免过度现代冷冰冰科技感丧失经典玩具亲和力"
+    },
+    {
+      "id": "I19-049",
+      "rank": 49,
+      "project_name": "Bearbrick Medicom Toy Collector Box",
+      "brand": "BE@RBRICK (Medicom Toy)",
+      "studio_or_designer": "Medicom Toy Japan",
+      "source_platform": "Global Art Toy Icon",
+      "year_or_award": "2022-2024 殿堂级潮流积木熊",
+      "region": "Japan",
+      "box_structure": "大开窗全展示厚磅典藏硬盒 + 全息防伪标",
+      "style_archetype": "联名潮流画布极简",
+      "palette": {
+        "ground_hex": "#161618",
+        "secondary_hex": "#FFFFFF",
+        "accent_hex": "#C8A460",
+        "ink_hex": "#F5F5F5",
+        "ratio": "58/24/10/8"
+      },
+      "typography": {
+        "hierarchy": "标志@符号字标 → 400%/1000%比例大字 → 艺术家联名铭牌",
+        "font_style": "硬朗工业无衬线",
+        "scale_ratio": 1.7
+      },
+      "layout": {
+        "grid_type": "比例窗口居中陈列",
+        "whitespace_pct": 48,
+        "focal_pct": 34,
+        "margin_pct": 11
+      },
+      "hero_visual": "严格统一比例规格与全息防伪贴纸成为全球奢侈品与艺术家联名标准画布",
+      "craft_materials": ["加厚硬质礼盒", "PET防尘展示窗", "全息镭射防伪标"],
+      "aesthetic_takeaway": "极简标准化规格包装反而能最大化托举每一次跨界联名的艺术张力",
+      "anti_pattern_avoided": "避免包装过度喧宾夺主抢夺联名艺术家本体设计"
+    },
+    {
+      "id": "I19-050",
+      "rank": 50,
+      "project_name": "Pentagram / Studio fnt Inspired Stationery Box",
+      "brand": "Contemporary Cultural Stationery",
+      "studio_or_designer": "East Asian Independent Studio",
+      "source_platform": "Topawards Asia / Behance",
+      "year_or_award": "2023-2024 Cultural Craft Feature",
+      "region": "Japan / China",
+      "box_structure": "无胶折纸结构文创铅笔与橡皮组合盒",
+      "style_archetype": "折纸结构零胶环保",
+      "palette": {
+        "ground_hex": "#EDE9E0",
+        "secondary_hex": "#3B4A54",
+        "accent_hex": "#D96A42",
+        "ink_hex": "#1E2022",
+        "ratio": "62/20/10/8"
+      },
+      "typography": {
+        "hierarchy": "精炼双语主标 → 折痕引导微标 → 环保纸标",
+        "font_style": "极简人文无衬线",
+        "scale_ratio": 1.48
+      },
+      "layout": {
+        "grid_type": "折线秩序几何栅格",
+        "whitespace_pct": 58,
+        "focal_pct": 24,
+        "margin_pct": 14
+      },
+      "hero_visual": "一整张特种卡纸通过精准压痕一折成型无需一滴胶水锁住全套文具",
+      "craft_materials": ["FSC棉质卡纸", "无胶精密折纸结构", "双色专色压印"],
+      "aesthetic_takeaway": "一纸成型的结构智慧是文创与纸品包装最高雅的技艺宣言",
+      "anti_pattern_avoided": "避免过度胶粘复合包装拆解困难且无法平整回收"
+    }
+  ]
+}

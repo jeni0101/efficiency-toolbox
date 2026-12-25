@@ -1,0 +1,2096 @@
+{
+  "industry_id": "I01",
+  "industry_name": "音频与真无线耳机",
+  "industry_name_en": "Audio & True Wireless Earbuds",
+  "sector": "消费电子与科技硬件",
+  "plugin_category_mapping": "earbuds",
+  "sample_count": 50,
+  "industry_aesthetic_dna": {
+    "dominant_styles": [
+      "精密极简科技风",
+      "北欧家居声学风",
+      "无塑环保纸塑原色风",
+      "透明工程与点阵美学",
+      "复古模拟声学与黑胶美学",
+      "潮流运动声学风",
+      "Hi-Fi 专业监听工具风"
+    ],
+    "signature_palettes": [
+      {
+        "name": "纯净实验室白",
+        "ground": "#F5F5F2",
+        "secondary": "#E2E2DD",
+        "accent": "#111111",
+        "ink": "#1C1C1E",
+        "usage_ratio": "70:18:7:5"
+      },
+      {
+        "name": "声学暗夜石墨",
+        "ground": "#141416",
+        "secondary": "#26272B",
+        "accent": "#C8A96E",
+        "ink": "#F2F1EC",
+        "usage_ratio": "68:20:5:7"
+      },
+      {
+        "name": "竹蔗原浆环保色",
+        "ground": "#DDD4C4",
+        "secondary": "#BFB39E",
+        "accent": "#2E3A2F",
+        "ink": "#25211C",
+        "usage_ratio": "72:16:6:6"
+      },
+      {
+        "name": "工业信号橙点缀",
+        "ground": "#EBEAE6",
+        "secondary": "#222222",
+        "accent": "#FF4F00",
+        "ink": "#181818",
+        "usage_ratio": "68:20:6:6"
+      },
+      {
+        "name": "透明工程单色点阵",
+        "ground": "#FAFAFA",
+        "secondary": "#D4D4D8",
+        "accent": "#E11D48",
+        "ink": "#09090B",
+        "usage_ratio": "74:14:4:8"
+      }
+    ],
+    "typography_system": {
+      "cjk_display": "思源黑体 Bold / 苹方-简 中黑 / 汉仪旗黑（几何克制、避免毛笔花体）",
+      "latin_display": "Neue Haas Grotesk / Inter / Helvetica Neue / Ndot 点阵体（工程感）",
+      "body": "Inter Regular / SF Pro Text / 思源黑体 Regular",
+      "scale_ratio": "1 : 0.42 : 0.24（型号主标题 : 声学卖点 : 合规参数）",
+      "tracking_rule": "拉丁全大写副标 +0.06em 至 +0.14em；主型号 -0.02em；中文标题 0em 至 +0.04em"
+    },
+    "grid_and_whitespace": {
+      "recommended_grid": "3x3 居中锚点网格 / 瑞士 12 列不对称模块网格",
+      "margin_pct": 9,
+      "whitespace_pct_range": [
+        45,
+        72
+      ],
+      "focal_area_pct": 34
+    },
+    "box_structures": [
+      "精密阻尼天地盖硬盒（AirPods 基准）",
+      "无塑一体模压竹蔗纸浆盒（Sony OBM 基准）",
+      "撕拉纸条免覆膜抽拉封套盒",
+      "侧翻磁吸精装书型盒（Hi-Fi / 监听旗舰）",
+      "圆筒礼帽式/声学柱体纸筒（Topawards / LG Sound360）",
+      "模切镂空复古网罩窗口盒（Roberts Beacon）",
+      "一体折叠自锁瓦楞盒（无胶水无塑结构）",
+      "透明亚克力悬浮展示外仓（联名/潮牌限定）"
+    ],
+    "craft_finishes": [
+      "无膜触感特种纸 + 局部光油 UV（凸显产品高光曲线）",
+      "干压/湿压竹蔗与再生纸浆模塑内托",
+      "精细盲压击凸/压凹（模拟声波纹或产品轮廓）",
+      "哑金/哑银/低卤电化铝冷烫",
+      "大豆油墨/水性单色油墨直印",
+      "FSC 认证未漂白原生牛皮/棉纤维纸",
+      "精密模切音孔/盲文触觉导引",
+      "可降解纸质防篡改撕拉封口条"
+    ],
+    "compliance_icons": [
+      "Bluetooth 蓝牙认证标识",
+      "Hi-Res Audio / Hi-Res Wireless 金标（如适用）",
+      "CE / FCC / RoHS / WEEE 回收图标",
+      "FSC 环保纸张认证标识",
+      "IPX4–IPX8 防尘防水等级标",
+      "Qi / MagSafe / USB-C 充电标识",
+      "SRRC / 3C / 电池回收分类标",
+      "LDAC / aptX Adaptive / Dolby Atmos 音频解码标"
+    ],
+    "anti_patterns": [
+      "正面堆砌超过 4 个以上参数徽章与促销炸裂贴",
+      "使用廉价亮面覆膜 + PVC 吸塑透明托盘产生反光塑料感",
+      "高饱和荧光彩虹渐变底色与廉价霓虹发光特效",
+      "产品主图占比超过 70% 导致画面窒息无呼吸留白",
+      "未对齐的斜切贴纸、混乱混用 3 种以上字体家族",
+      "忽略阻尼开箱节奏，内托过紧需抠挖或附件散乱无分层",
+      "使用虚假 3D 金属假浮雕阴影替代真实光影与工艺压纹"
+    ],
+    "prompt_keywords_zh": [
+      "极简消费电子耳机包装",
+      "无塑环保竹蔗纸浆盒",
+      "哑光特种纸触感",
+      "精密阻尼天地盖",
+      "居中产品主视觉",
+      "大面积克制留白",
+      "局部光油UV突出产品高光",
+      "瑞士网格严谨排版",
+      "声学盲压波纹肌理",
+      "柔和影棚顶侧光",
+      "工业级精确公差",
+      "无胶水免塑撕拉封条"
+    ],
+    "prompt_keywords_en": [
+      "minimalist TWS earbuds packaging",
+      "plastic-free molded bamboo pulp box",
+      "matte uncoated FSC paperboard",
+      "precision friction-fit rigid lid-and-base box",
+      "centered hero product photography",
+      "generous negative space",
+      "spot UV glossy product silhouette",
+      "Swiss grid technical typography",
+      "subtle debossed acoustic wave texture",
+      "soft diffused studio lighting",
+      "tight industrial tolerances",
+      "tear-strip paper seal eco unboxing"
+    ]
+  },
+  "samples": [
+    {
+      "id": "I01-001",
+      "rank": 1,
+      "project_name": "Sony WF-1000XM4 Original Blended Material Packaging",
+      "brand": "Sony",
+      "studio_or_designer": "Sony Creative Center",
+      "source_platform": "iF Design Award / Pentawards",
+      "year_or_award": "2022 iF Gold Award & Pentawards Gold",
+      "region": "日本",
+      "box_structure": "无塑一体纸浆模塑卡扣方盒 + 纸质封腰",
+      "style_archetype": "无塑环保纸塑原色风",
+      "palette": {
+        "ground_hex": "#DCD3C2",
+        "secondary_hex": "#B7AB97",
+        "accent_hex": "#1B1B1B",
+        "ink_hex": "#211E1B",
+        "ratio": "72:16:6:6"
+      },
+      "typography": {
+        "hierarchy": "左上小标SONY / 居中型号WF-1000XM4 / 底部简述",
+        "font_style": "人文无衬线体（SST）",
+        "scale_ratio": "1:0.55:0.32"
+      },
+      "layout": {
+        "grid_type": "非对称顶部留白+中央封腰锚定",
+        "whitespace_pct": 62,
+        "focal_pct": 30,
+        "margin_pct": 8
+      },
+      "hero_visual": "原色竹蔗再生纸浆盒身表面仅以黑色细字与腰封展示真实耳塞线稿/实拍，凸显自然纤维颗粒质感",
+      "craft_materials": [
+        "竹子+甘蔗+再生纸混合纤维(OBM)",
+        "无塑纸腰封",
+        "大豆油墨印刷",
+        "干压成型凹凸纹理"
+      ],
+      "aesthetic_takeaway": "用原生纤维质感直接替代昂贵覆膜，让“环保减塑”本身成为奢华科技感的第一眼语言。",
+      "anti_pattern_avoided": "彻底摒弃白色亮面卡纸+PVC吸塑内托与繁杂降噪参数堆砌。"
+    },
+    {
+      "id": "I01-002",
+      "rank": 2,
+      "project_name": "Xiaomi Mi Earphones Explore Bone Conduction Packaging",
+      "brand": "Xiaomi",
+      "studio_or_designer": "Xiaomi Design Studio",
+      "source_platform": "Pentawards",
+      "year_or_award": "2023 Pentawards Platinum",
+      "region": "中国",
+      "box_structure": "贴合骨传导异形轮廓的自然纤维模塑一体壳",
+      "style_archetype": "无塑环保纸塑原色风",
+      "palette": {
+        "ground_hex": "#E3DED4",
+        "secondary_hex": "#C5BEB1",
+        "accent_hex": "#2A2B2E",
+        "ink_hex": "#1E1F21",
+        "ratio": "75:15:5:5"
+      },
+      "typography": {
+        "hierarchy": "极简压凹标识+功能标签贴纸",
+        "font_style": "几何无衬线体（MiSans）",
+        "scale_ratio": "1:0.45:0.25"
+      },
+      "layout": {
+        "grid_type": "仿生轮廓跟随布局",
+        "whitespace_pct": 68,
+        "focal_pct": 28,
+        "margin_pct": 7
+      },
+      "hero_visual": "摒弃传统方盒，以高频模压天然纤维直接包裹骨传导耳机曲线，外壳即产品轮廓雕塑",
+      "craft_materials": [
+        "天然植物纤维模塑",
+        "高频焊接压合工艺",
+        "无胶水一体结构",
+        "盲压字标"
+      ],
+      "aesthetic_takeaway": "从几何盒体进化到“顺应产品形态的有机纤维壳”，极大压缩体积并创造记忆点。",
+      "anti_pattern_avoided": "避免了异形运动耳机在巨大方盒中依赖厚泡沫填充造成的空间浪费。"
+    },
+    {
+      "id": "I01-003",
+      "rank": 3,
+      "project_name": "Sony h.ear Series Packaging",
+      "brand": "Sony",
+      "studio_or_designer": "Sony Creative Center",
+      "source_platform": "Pentawards",
+      "year_or_award": "Pentawards Gold",
+      "region": "日本",
+      "box_structure": "彩色双层嵌套斜切展示硬盒",
+      "style_archetype": "潮流时尚色彩声学风",
+      "palette": {
+        "ground_hex": "#2B6F77",
+        "secondary_hex": "#1E4E54",
+        "accent_hex": "#F5F5F5",
+        "ink_hex": "#FFFFFF",
+        "ratio": "65:20:10:5"
+      },
+      "typography": {
+        "hierarchy": "单色极简产品名 / 底部 Hi-Res 金标",
+        "font_style": "现代无衬线体",
+        "scale_ratio": "1:0.42:0.28"
+      },
+      "layout": {
+        "grid_type": "单一色块浸入式中心构图",
+        "whitespace_pct": 54,
+        "focal_pct": 38,
+        "margin_pct": 9
+      },
+      "hero_visual": "盒体与耳机本体严格同色系（如翠绿/朱红/炭黑），产品浮现于哑光纯色背景中形成强烈时装感",
+      "craft_materials": [
+        "同色染色哑光特种纸",
+        "局部哑光UV",
+        "精密折纸内托",
+        "金属感微烫"
+      ],
+      "aesthetic_takeaway": "通过“单色全浸润（Monochromatic）”策略把音频硬件提升至时尚配饰维度。",
+      "anti_pattern_avoided": "避免传统黑底配彩虹声波特效与夸大重低音爆炸图标。"
+    },
+    {
+      "id": "I01-004",
+      "rank": 4,
+      "project_name": "Nothing Ear (2) / Ear (a) Transparent Series Packaging",
+      "brand": "Nothing",
+      "studio_or_designer": "Nothing London Design Studio",
+      "source_platform": "iF Design Award / Red Dot",
+      "year_or_award": "2023-2024 Red Dot & iF Winner",
+      "region": "英国",
+      "box_structure": "超扁平撕拉式一次性纸盒 + 精密卡扣纸内托",
+      "style_archetype": "透明工程与点阵美学",
+      "palette": {
+        "ground_hex": "#F6F6F6",
+        "secondary_hex": "#18181B",
+        "accent_hex": "#E02424",
+        "ink_hex": "#111111",
+        "ratio": "72:18:4:6"
+      },
+      "typography": {
+        "hierarchy": "Ndot 点阵型号 / 微型等宽规格注释",
+        "font_style": "点阵字体 + 等宽无衬线",
+        "scale_ratio": "1:0.40:0.22"
+      },
+      "layout": {
+        "grid_type": "工程制图网格与严格边对齐",
+        "whitespace_pct": 58,
+        "focal_pct": 34,
+        "margin_pct": 8
+      },
+      "hero_visual": "纯白盒面大幅展现透明耳机充电仓微距结构与红色左右耳标点，形成标志性视觉锤",
+      "craft_materials": [
+        "FSC认证哑光白卡",
+        "一次性纸质撕拉条",
+        "局部UV高光还原透明壳",
+        "无胶折纸卡槽"
+      ],
+      "aesthetic_takeaway": "用点阵字体与红点坐标构建高度统一的“诚实工程美学”，零冗余色彩却极度醒目。",
+      "anti_pattern_avoided": "避免廉价暗黑赛博朋克紫蓝霓虹光污染。"
+    },
+    {
+      "id": "I01-005",
+      "rank": 5,
+      "project_name": "Apple AirPods Pro (2nd Generation) Packaging",
+      "brand": "Apple",
+      "studio_or_designer": "Apple Industrial Design Group",
+      "source_platform": "Behance / Industry Benchmark",
+      "year_or_award": "2022 行业标杆基准案例",
+      "region": "美国",
+      "box_structure": "高精密阻尼天地盖硬盒 + 纸质撕拉封条",
+      "style_archetype": "精密极简科技风",
+      "palette": {
+        "ground_hex": "#FAFAFA",
+        "secondary_hex": "#E6E6E8",
+        "accent_hex": "#1D1D1F",
+        "ink_hex": "#1D1D1F",
+        "ratio": "78:14:4:4"
+      },
+      "typography": {
+        "hierarchy": "侧面居中型号 / 正面零文字纯产品浮雕",
+        "font_style": "SF Pro Display",
+        "scale_ratio": "1:0.48:0.28"
+      },
+      "layout": {
+        "grid_type": "绝对居中单焦点网格",
+        "whitespace_pct": 66,
+        "focal_pct": 32,
+        "margin_pct": 12
+      },
+      "hero_visual": "正面无任何品牌Logo与参数，仅保留1:1比例压凸耳机与充电盒俯视实拍，极致克制",
+      "craft_materials": [
+        "高密灰板裱超白触感纸",
+        "高精度凹凸压纹",
+        "全模压纸纤维内托",
+        "无塑外撕封条"
+      ],
+      "aesthetic_takeaway": "当产品识别度足够高时，删掉正面所有文字与营销词，让精确压凸轮廓与开盖阻尼说话。",
+      "anti_pattern_avoided": "拒绝多余塑封膜、正面卖点罗列与廉价泡沫海绵内胆。"
+    },
+    {
+      "id": "I01-006",
+      "rank": 6,
+      "project_name": "Apple AirPods Max Flat Architectural Packaging",
+      "brand": "Apple",
+      "studio_or_designer": "Apple Industrial Design Group",
+      "source_platform": "The Dieline / Industry Benchmark",
+      "year_or_award": "2020-2024 行业标杆基准案例",
+      "region": "美国",
+      "box_structure": "宽扁型精密阻尼天地盖 + 双槽模压纸壳护罩",
+      "style_archetype": "精密极简科技风",
+      "palette": {
+        "ground_hex": "#F7F7F5",
+        "secondary_hex": "#D8DBE0",
+        "accent_hex": "#4E5B6B",
+        "ink_hex": "#1D1D1F",
+        "ratio": "74:16:6:4"
+      },
+      "typography": {
+        "hierarchy": "侧面极简大字 / 正面纯图形",
+        "font_style": "SF Pro Display",
+        "scale_ratio": "1:0.45:0.25"
+      },
+      "layout": {
+        "grid_type": "水平展平居中构图",
+        "whitespace_pct": 56,
+        "focal_pct": 40,
+        "margin_pct": 10
+      },
+      "hero_visual": "展示旋转平放的阳极氧化铝耳罩与编织网罩顶弓，色彩随硬件SKU精准切换",
+      "craft_materials": [
+        "重磅刚性纸板",
+        "定制模压纸纤维防刮护盖",
+        "局部微压凸",
+        "纸质易拉封条"
+      ],
+      "aesthetic_takeaway": "用宽扁比例最大化陈列优雅度，保护重金属耳罩同时全程保持零塑料感。",
+      "anti_pattern_avoided": "避免臃肿立方体大箱和透明PVC前窗的反光廉价感。"
+    },
+    {
+      "id": "I01-007",
+      "rank": 7,
+      "project_name": "Earshots Wireless Sports Headphones Eco Packaging",
+      "brand": "Earshots",
+      "studio_or_designer": "Think Packaging & Porter Packaging",
+      "source_platform": "Pentawards",
+      "year_or_award": "2023 Pentawards Winner",
+      "region": "新西兰",
+      "box_structure": "全牛皮纸自锁折叠外盒 + 模块化纸插内构",
+      "style_archetype": "无塑环保纸塑原色风",
+      "palette": {
+        "ground_hex": "#C8A984",
+        "secondary_hex": "#1E1E1E",
+        "accent_hex": "#E84A27",
+        "ink_hex": "#181614",
+        "ratio": "68:20:6:6"
+      },
+      "typography": {
+        "hierarchy": "粗体运动无衬线标题 + 清晰结构图示",
+        "font_style": "几何紧缩无衬线体",
+        "scale_ratio": "1:0.50:0.30"
+      },
+      "layout": {
+        "grid_type": "斜向动势线与功能区块网格",
+        "whitespace_pct": 46,
+        "focal_pct": 36,
+        "margin_pct": 8
+      },
+      "hero_visual": "原生未漂白牛皮纸外盒配合高对比黑色线条产品轮廓与植物油墨印刷",
+      "craft_materials": [
+        "FSC认证原生牛皮卡纸",
+        "植物基油墨",
+        "零塑料自锁纸内衬",
+        "无胶水插舌结构"
+      ],
+      "aesthetic_takeaway": "在硬核户外运动场景中，用粗犷牛皮纸与精确机械折纸兼顾防护与环保态度。",
+      "anti_pattern_avoided": "避免廉价热封吸塑挂卡和不可回收的泡沫缓冲。"
+    },
+    {
+      "id": "I01-008",
+      "rank": 8,
+      "project_name": "Bose x US Open SoundLink Speaker Packaging",
+      "brand": "Bose",
+      "studio_or_designer": "Twelve",
+      "source_platform": "Pentawards",
+      "year_or_award": "Pentawards Shortlist / Winner",
+      "region": "美国",
+      "box_structure": "定制植绒质感网球造型限量礼盒",
+      "style_archetype": "跨界概念叙事风",
+      "palette": {
+        "ground_hex": "#C7E03C",
+        "secondary_hex": "#FFFFFF",
+        "accent_hex": "#15326B",
+        "ink_hex": "#111A2C",
+        "ratio": "70:14:10:6"
+      },
+      "typography": {
+        "hierarchy": "联名双标居中 / 赛事年份副标",
+        "font_style": "经典运动无衬线",
+        "scale_ratio": "1:0.52:0.28"
+      },
+      "layout": {
+        "grid_type": "球体弧线对称构图",
+        "whitespace_pct": 50,
+        "focal_pct": 40,
+        "margin_pct": 8
+      },
+      "hero_visual": "荧光黄绿植绒外衣与白色缝线完全复刻美网网球触感，打开呈现限定音箱",
+      "craft_materials": [
+        "特种植绒覆面纸",
+        "白线压凸工艺",
+        "定制模压内胆",
+        "赛事专色印刷"
+      ],
+      "aesthetic_takeaway": "跨界联名包装的最高境界是“触觉即IP”，让消费者手触盒面瞬间联想到场景。",
+      "anti_pattern_avoided": "避免仅在普通黑盒上生硬贴一个联名Logo贴纸。"
+    },
+    {
+      "id": "I01-009",
+      "rank": 9,
+      "project_name": "Sonos Ace Headphones Sustainable Packaging",
+      "brand": "Sonos",
+      "studio_or_designer": "Sonos Industrial Design Team",
+      "source_platform": "The Dieline",
+      "year_or_award": "2024 The Dieline Featured",
+      "region": "美国",
+      "box_structure": "100%纸质抽屉护套盒 + 模压再生纸浆底座",
+      "style_archetype": "北欧家居声学风",
+      "palette": {
+        "ground_hex": "#ECEAE4",
+        "secondary_hex": "#D0CCC4",
+        "accent_hex": "#141414",
+        "ink_hex": "#1A1A1A",
+        "ratio": "72:16:6:6"
+      },
+      "typography": {
+        "hierarchy": "居中宽字距SONOS / 左下小号Ace",
+        "font_style": "新无衬线几何体",
+        "scale_ratio": "1:0.42:0.24"
+      },
+      "layout": {
+        "grid_type": "瑞士极简水平中轴网格",
+        "whitespace_pct": 64,
+        "focal_pct": 30,
+        "margin_pct": 10
+      },
+      "hero_visual": "温暖浅灰米白纸面配精密微阴影耳机侧视图，传递安静松弛的居家聆听气质",
+      "craft_materials": [
+        "FSC认证再生灰板纸",
+        "无塑料纤维提手与锁扣",
+        "大豆基油墨",
+        "织物收纳包一体内嵌"
+      ],
+      "aesthetic_takeaway": "延续Sonos标志性的静奢家居语境，让头戴耳机包装像一本艺术画册一样耐看。",
+      "anti_pattern_avoided": "避免喧宾夺主的大面积卖点文字与亮面覆膜。"
+    },
+    {
+      "id": "I01-010",
+      "rank": 10,
+      "project_name": "Sonos Move Outdoor Smart Speaker Packaging",
+      "brand": "Sonos",
+      "studio_or_designer": "Sonos Design Team",
+      "source_platform": "iF Design Award",
+      "year_or_award": "iF Design Award Winner",
+      "region": "美国",
+      "box_structure": "94%纸基双卡扣锁闭提箱式包装 + 复用棉麻袋",
+      "style_archetype": "北欧家居声学风",
+      "palette": {
+        "ground_hex": "#E2DFD9",
+        "secondary_hex": "#2A2A2A",
+        "accent_hex": "#6E7670",
+        "ink_hex": "#1D1D1D",
+        "ratio": "70:18:6:6"
+      },
+      "typography": {
+        "hierarchy": "品牌横跨全幅 / 极简操作图标内盖",
+        "font_style": "定制无衬线",
+        "scale_ratio": "1:0.45:0.25"
+      },
+      "layout": {
+        "grid_type": "建筑感对称构图",
+        "whitespace_pct": 58,
+        "focal_pct": 32,
+        "margin_pct": 9
+      },
+      "hero_visual": "以可重复使用的定制布袋取代一次性塑料罩，外盒两侧采用无金属专利锁扣",
+      "craft_materials": [
+        "83%消费后再生纸浆",
+        "高强瓦楞外壳",
+        "专利锁扣结构",
+        "复用织物防尘袋"
+      ],
+      "aesthetic_takeaway": "将包装从“拆完即扔”转为“带出门的防护系统”，实现仪式感与可持续双赢。",
+      "anti_pattern_avoided": "避免一次性塑料袋缠绕和难撕的封箱胶带。"
+    },
+    {
+      "id": "I01-011",
+      "rank": 11,
+      "project_name": "Sonos Play:5 Seamless Unboxing Packaging",
+      "brand": "Sonos",
+      "studio_or_designer": "Sonos Design Team",
+      "source_platform": "iF Design Award",
+      "year_or_award": "iF Design Award Winner",
+      "region": "美国",
+      "box_structure": "隐藏式缓冲锁扣立式开箱礼盒",
+      "style_archetype": "北欧家居声学风",
+      "palette": {
+        "ground_hex": "#181818",
+        "secondary_hex": "#303030",
+        "accent_hex": "#FFFFFF",
+        "ink_hex": "#F4F4F4",
+        "ratio": "68:20:7:5"
+      },
+      "typography": {
+        "hierarchy": "纯白无衬线品牌标 / 零杂讯背板",
+        "font_style": "几何无衬线",
+        "scale_ratio": "1:0.44:0.22"
+      },
+      "layout": {
+        "grid_type": "舞台聚光灯中心构图",
+        "whitespace_pct": 60,
+        "focal_pct": 34,
+        "margin_pct": 10
+      },
+      "hero_visual": "双侧滑锁打开瞬间盒体如剧院幕布般退开，将音箱正面完整呈现在隐藏缓冲底座之上",
+      "craft_materials": [
+        "重磅单黑卡纸",
+        "暗藏式模压纸浆缓冲",
+        "专利插销锁具",
+        "柔雾防刮油墨"
+      ],
+      "aesthetic_takeaway": "编排“动作脚本”是高端音响开箱的精髓——消费者拉动滑扣时即是高光时刻。",
+      "anti_pattern_avoided": "避免让用户倒扣摇晃大件音箱才能从箱内取出。"
+    },
+    {
+      "id": "I01-012",
+      "rank": 12,
+      "project_name": "Roberts Beacon Bluetooth Speaker Packaging",
+      "brand": "Roberts Radio",
+      "studio_or_designer": "Outfly",
+      "source_platform": "Red Dot / iF Design Award",
+      "year_or_award": "Red Dot & iF Design Award Winner",
+      "region": "英国",
+      "box_structure": "模切复古格栅窗口式瓦楞展示盒",
+      "style_archetype": "复古模拟声学与黑胶美学",
+      "palette": {
+        "ground_hex": "#D2C6B2",
+        "secondary_hex": "#2B2D2F",
+        "accent_hex": "#C85A32",
+        "ink_hex": "#1C1A17",
+        "ratio": "66:20:8:6"
+      },
+      "typography": {
+        "hierarchy": "经典英伦衬线/无衬线混排徽标",
+        "font_style": "英伦复古衬线+现代无衬线",
+        "scale_ratio": "1:0.50:0.28"
+      },
+      "layout": {
+        "grid_type": "网格镂空几何对称构图",
+        "whitespace_pct": 48,
+        "focal_pct": 40,
+        "margin_pct": 8
+      },
+      "hero_visual": "多层瓦楞纸板通过精密刀模切出经典英伦收音机网罩轮廓，透出内部音箱织物原色",
+      "craft_materials": [
+        "100%可回收多层瓦楞纸",
+        "无塑料镂空模切",
+        "植物油墨",
+        "原生纸卡扣"
+      ],
+      "aesthetic_takeaway": "不用透明塑料开窗也能“看见产品”，用网罩镂空呼应品牌七十年复古声学基因。",
+      "anti_pattern_avoided": "避免使用PET透明窗口破坏纸盒单一材质可回收属性。"
+    },
+    {
+      "id": "I01-013",
+      "rank": 13,
+      "project_name": "Happy Plugs Music-Note Earbuds Packaging",
+      "brand": "Happy Plugs",
+      "studio_or_designer": "Happy Plugs Design Team",
+      "source_platform": "Pentawards",
+      "year_or_award": "Pentawards Silver",
+      "region": "瑞典",
+      "box_structure": "音符造型透明开窗扁平挂卡盒",
+      "style_archetype": "潮流时尚色彩声学风",
+      "palette": {
+        "ground_hex": "#FFFFFF",
+        "secondary_hex": "#E9ECEF",
+        "accent_hex": "#D4A373",
+        "ink_hex": "#111111",
+        "ratio": "72:14:8:6"
+      },
+      "typography": {
+        "hierarchy": "顶部极细字标 / 底部留白产品名",
+        "font_style": "极简北欧无衬线",
+        "scale_ratio": "1:0.42:0.26"
+      },
+      "layout": {
+        "grid_type": "视觉双关居中构图",
+        "whitespace_pct": 60,
+        "focal_pct": 34,
+        "margin_pct": 9
+      },
+      "hero_visual": "将耳机与缠绕线缆直接排布成八分音符形态镶嵌于极简白底之中，一眼传达音乐时尚属性",
+      "craft_materials": [
+        "高挺度白卡",
+        "定制音符卡槽模切",
+        "哑光覆膜",
+        "精致悬挂孔"
+      ],
+      "aesthetic_takeaway": "利用产品自身形态制造视觉双关，无需任何插画修饰就能在零售货架上瞬间锁睛。",
+      "anti_pattern_avoided": "避免复杂背景插画抢走耳机色彩与造型的注意力。"
+    },
+    {
+      "id": "I01-014",
+      "rank": 14,
+      "project_name": "Audio-Technica ATH-R70xa Professional Headphones Packaging",
+      "brand": "Audio-Technica",
+      "studio_or_designer": "Audio-Technica Design Team",
+      "source_platform": "Japan Packaging Contest",
+      "year_or_award": "2025 日本包装竞赛 电气/机器包装部门赏",
+      "region": "日本",
+      "box_structure": "全纸基渐进显露式翻盖硬盒",
+      "style_archetype": "Hi-Fi 专业监听工具风",
+      "palette": {
+        "ground_hex": "#1B1B1D",
+        "secondary_hex": "#2E2F33",
+        "accent_hex": "#A8A8AD",
+        "ink_hex": "#F2F2F2",
+        "ratio": "70:18:6:6"
+      },
+      "typography": {
+        "hierarchy": "左上型号ATH-R70xa / 右下技术标识",
+        "font_style": "工业冷静无衬线体",
+        "scale_ratio": "1:0.46:0.24"
+      },
+      "layout": {
+        "grid_type": "日式严密比例对齐网格",
+        "whitespace_pct": 54,
+        "focal_pct": 36,
+        "margin_pct": 8
+      },
+      "hero_visual": "极少零件的纯纸折卡结构在开启瞬间令开放式监听耳机本体缓步浮现，兼具精密与环保",
+      "craft_materials": [
+        "全纸基精密模切瓦楞",
+        "零塑料内托",
+        "防潮哑面涂层",
+        "单色丝印"
+      ],
+      "aesthetic_takeaway": "监听级产品追求零浮夸，通过精准折纸机关把开箱的克制仪式感做到极致。",
+      "anti_pattern_avoided": "避免厚重EVA黑色发泡海绵带来的工业废料与刺鼻气味。"
+    },
+    {
+      "id": "I01-015",
+      "rank": 15,
+      "project_name": "SAL Headphone Hat-Box Lifestyle Packaging",
+      "brand": "SAL / amadana",
+      "studio_or_designer": "amadana corp.",
+      "source_platform": "Topawards Asia",
+      "year_or_award": "Topawards Asia Winner",
+      "region": "日本",
+      "box_structure": "圆形礼帽式硬质天地盖纸盒",
+      "style_archetype": "北欧家居声学风",
+      "palette": {
+        "ground_hex": "#EAE5DC",
+        "secondary_hex": "#C8BFAF",
+        "accent_hex": "#2B2927",
+        "ink_hex": "#1E1C1A",
+        "ratio": "74:14:6:6"
+      },
+      "typography": {
+        "hierarchy": "盒顶极简压印 / 侧面环绕细字",
+        "font_style": "优雅现代无衬线",
+        "scale_ratio": "1:0.40:0.22"
+      },
+      "layout": {
+        "grid_type": "同心圆放射极简构图",
+        "whitespace_pct": 70,
+        "focal_pct": 24,
+        "margin_pct": 12
+      },
+      "hero_visual": "彻底打破数码矩形盒范式，以高级时装帽盒容器重构头戴耳机的家居陈列属性",
+      "craft_materials": [
+        "圆筒裱糊特种棉纸",
+        "烫黑/盲压微标",
+        "纸绳提手",
+        "柔和内衬托圈"
+      ],
+      "aesthetic_takeaway": "借用高定时装与家居礼盒的盒型原型，把3C产品转化为值得摆在客厅的装饰器皿。",
+      "anti_pattern_avoided": "避免冷冰冰的电子卖场吊卡和满屏科技参数表。"
+    },
+    {
+      "id": "I01-016",
+      "rank": 16,
+      "project_name": "Yamaha Instrument & Audio Entry Packaging",
+      "brand": "Yamaha",
+      "studio_or_designer": "Yamaha Design Laboratory",
+      "source_platform": "Pentawards",
+      "year_or_award": "Pentawards Gold",
+      "region": "日本",
+      "box_structure": "模块化结构折叠牛皮纸音箱/音频盒",
+      "style_archetype": "无塑环保纸塑原色风",
+      "palette": {
+        "ground_hex": "#D5C0A2",
+        "secondary_hex": "#232323",
+        "accent_hex": "#4B2E83",
+        "ink_hex": "#1C1A17",
+        "ratio": "70:18:6:6"
+      },
+      "typography": {
+        "hierarchy": "大号音律几何图形 / 角落精致品牌标",
+        "font_style": "现代几何无衬线",
+        "scale_ratio": "1:0.50:0.26"
+      },
+      "layout": {
+        "grid_type": "乐谱比例横向分栏网格",
+        "whitespace_pct": 52,
+        "focal_pct": 38,
+        "margin_pct": 8
+      },
+      "hero_visual": "通过大幅单色线条几何构图暗示声波与琴弦韵律，内部无多余塑材稳固承重",
+      "craft_materials": [
+        "高强未漂白瓦楞纸板",
+        "单色环保水性墨",
+        "免胶卡扣结构",
+        "纸基缓冲垫"
+      ],
+      "aesthetic_takeaway": "用克制的单色几何律动传达百年声学世家气质，同时极大降低跨国物流碳足迹。",
+      "anti_pattern_avoided": "避免入门音频设备常见的高饱和促销大字报封面。"
+    },
+    {
+      "id": "I01-017",
+      "rank": 17,
+      "project_name": "Cleer Arena Sustainable Speaker Packaging",
+      "brand": "Cleer",
+      "studio_or_designer": "Cleer Design Team",
+      "source_platform": "iF Design Award",
+      "year_or_award": "iF Design Award Winner",
+      "region": "美国/中国",
+      "box_structure": "无塑再生叶纤维外箱 + 蘑菇菌丝缓冲内托",
+      "style_archetype": "无塑环保纸塑原色风",
+      "palette": {
+        "ground_hex": "#C9BBA6",
+        "secondary_hex": "#3B4A3F",
+        "accent_hex": "#E3A857",
+        "ink_hex": "#20221E",
+        "ratio": "68:20:6:6"
+      },
+      "typography": {
+        "hierarchy": "大号清晰导引字 / 盲文触觉标记 + QR码",
+        "font_style": "无障碍高可读无衬线",
+        "scale_ratio": "1:0.52:0.30"
+      },
+      "layout": {
+        "grid_type": "信息分层功能网格",
+        "whitespace_pct": 50,
+        "focal_pct": 35,
+        "margin_pct": 8
+      },
+      "hero_visual": "为8公斤重户外音响采用可降解菌丝体缓冲与盲文开箱导引，彻底取消纸质厚说明书",
+      "craft_materials": [
+        "回收树叶纸板",
+        "蘑菇菌丝体缓冲(Mycelium)",
+        "盲文压凸导引",
+        "二维码电子手册"
+      ],
+      "aesthetic_takeaway": "大件重型音频也能做到100%无塑并兼顾无障碍包容设计，是未来硬件包装样本。",
+      "anti_pattern_avoided": "避免大体积EPS白色泡沫碎屑散落与冗长多语言废纸手册。"
+    },
+    {
+      "id": "I01-018",
+      "rank": 18,
+      "project_name": "Sennheiser CX300 Eco Packaging",
+      "brand": "Sennheiser",
+      "studio_or_designer": "Sennheiser Design Team",
+      "source_platform": "iF Design Award",
+      "year_or_award": "iF Design Award Winner",
+      "region": "德国",
+      "box_structure": "无胶无塑100%瓦楞纸一体化插锁盒",
+      "style_archetype": "无塑环保纸塑原色风",
+      "palette": {
+        "ground_hex": "#C9B89D",
+        "secondary_hex": "#2B2B2B",
+        "accent_hex": "#0082C8",
+        "ink_hex": "#1A1917",
+        "ratio": "72:16:6:6"
+      },
+      "typography": {
+        "hierarchy": "左上品牌标 / 右侧德国工程细线条图标",
+        "font_style": "严谨德系无衬线体",
+        "scale_ratio": "1:0.46:0.24"
+      },
+      "layout": {
+        "grid_type": "德系模块化比例网格",
+        "whitespace_pct": 58,
+        "focal_pct": 32,
+        "margin_pct": 8
+      },
+      "hero_visual": "78%再生纸单材折构，免分离直接回收，保留经典森海蓝微点缀识别",
+      "craft_materials": [
+        "78%再生牛皮瓦楞纸",
+        "零胶水零塑料",
+        "水性双色印刷",
+        "一体折叠缓冲槽"
+      ],
+      "aesthetic_takeaway": "用德系结构力学取代胶水和吸塑，让用户拆完无需二次垃圾分类即可整体回收。",
+      "anti_pattern_avoided": "避免传统有线耳机热压吸塑壳割手且难拆的痛点。"
+    },
+    {
+      "id": "I01-019",
+      "rank": 19,
+      "project_name": "Sennheiser Gaming Line Floating Packaging",
+      "brand": "Sennheiser",
+      "studio_or_designer": "Sennheiser Design Team",
+      "source_platform": "iF Design Award",
+      "year_or_award": "iF Design Award Winner",
+      "region": "德国",
+      "box_structure": "透明悬浮框架 + 硬纸板斜切护壳",
+      "style_archetype": "精密极简科技风",
+      "palette": {
+        "ground_hex": "#16181C",
+        "secondary_hex": "#2A2E35",
+        "accent_hex": "#0096D6",
+        "ink_hex": "#F0F2F5",
+        "ratio": "65:22:8:5"
+      },
+      "typography": {
+        "hierarchy": "顶部系列标识 / 侧边垂直型号",
+        "font_style": "硬朗技术无衬线",
+        "scale_ratio": "1:0.48:0.26"
+      },
+      "layout": {
+        "grid_type": "悬浮景深中心构图",
+        "whitespace_pct": 46,
+        "focal_pct": 44,
+        "margin_pct": 7
+      },
+      "hero_visual": "利用PET透明内架与纸板斜切模切让耳机呈现失重悬浮于暗箱内的视觉奇观",
+      "craft_materials": [
+        "特种黑卡模切",
+        "高透PET悬浮架",
+        "局部哑油对比",
+        "磁吸翻盖"
+      ],
+      "aesthetic_takeaway": "零售端既展示真机轮廓又不显廉价的关键在于克制的暗箱框架与精准留距。",
+      "anti_pattern_avoided": "避免密闭廉价吸塑挂卡让高端耳机显得像地摊配件。"
+    },
+    {
+      "id": "I01-020",
+      "rank": 20,
+      "project_name": "AKG N-Series Book-Style Dual-Stage Packaging",
+      "brand": "AKG",
+      "studio_or_designer": "Harman Design Team",
+      "source_platform": "iF Design Award",
+      "year_or_award": "iF Design Award Winner",
+      "region": "奥地利",
+      "box_structure": "双层书型磁吸翻盖精装盒",
+      "style_archetype": "Hi-Fi 专业监听工具风",
+      "palette": {
+        "ground_hex": "#1F1F21",
+        "secondary_hex": "#D8D4CC",
+        "accent_hex": "#C8A46B",
+        "ink_hex": "#F5F3EE",
+        "ratio": "64:24:6:6"
+      },
+      "typography": {
+        "hierarchy": "封面极简AKG字标 / 内页叙事排版",
+        "font_style": "几何现代无衬线",
+        "scale_ratio": "1:0.45:0.24"
+      },
+      "layout": {
+        "grid_type": "双stage阅读动线网格",
+        "whitespace_pct": 54,
+        "focal_pct": 36,
+        "margin_pct": 9
+      },
+      "hero_visual": "外封提供清晰零售窗口与参数导览，翻开内盒呈现原始纸感书册级耳机陈列",
+      "craft_materials": [
+        "原浆质感内盒",
+        "哑黑特种纸外封",
+        "局部烫金/烫铜",
+        "隐藏磁吸书页"
+      ],
+      "aesthetic_takeaway": "分离“货架信息沟通”与“开箱情绪仪式”双层体验，兼顾零售转化与品牌质感。",
+      "anti_pattern_avoided": "避免把所有密密麻麻参数印在开箱核心内盒破坏静谧感。"
+    },
+    {
+      "id": "I01-021",
+      "rank": 21,
+      "project_name": "LG Sound360 Cylindrical Paper Speaker Packaging",
+      "brand": "LG",
+      "studio_or_designer": "LG Electronics Design Team",
+      "source_platform": "iF Design Award",
+      "year_or_award": "iF Design Award Winner",
+      "region": "韩国",
+      "box_structure": "同构圆筒纸管包装 + 分层配件隔舱",
+      "style_archetype": "精密极简科技风",
+      "palette": {
+        "ground_hex": "#F1F1EE",
+        "secondary_hex": "#C9CAC6",
+        "accent_hex": "#A50034",
+        "ink_hex": "#1C1C1E",
+        "ratio": "72:18:4:6"
+      },
+      "typography": {
+        "hierarchy": "环绕圆筒细字 / 顶盖居中标",
+        "font_style": "洁净几何无衬线",
+        "scale_ratio": "1:0.44:0.25"
+      },
+      "layout": {
+        "grid_type": "360度连续环绕圆柱网格",
+        "whitespace_pct": 62,
+        "focal_pct": 30,
+        "margin_pct": 8
+      },
+      "hero_visual": "纸筒造型完全映射360度全向发声圆柱音箱形态，底部巧设空间隔层收纳线缆",
+      "craft_materials": [
+        "高密螺旋卷制纸筒",
+        "模压纸盖阻尼拟合",
+        "微浮雕品牌印",
+        "无塑内隔板"
+      ],
+      "aesthetic_takeaway": "包装形态与声学特征“同构”（圆柱对全向发声），无需解释即可感知产品卖点。",
+      "anti_pattern_avoided": "避免圆柱体产品装入方盒产生的四角死角填充浪费。"
+    },
+    {
+      "id": "I01-022",
+      "rank": 22,
+      "project_name": "Harman Kardon Esquire Mini Horizontal Slide Packaging",
+      "brand": "Harman Kardon",
+      "studio_or_designer": "Harman Design Team",
+      "source_platform": "iF Design Award",
+      "year_or_award": "iF Design Award Winner",
+      "region": "美国",
+      "box_structure": "水平抽拉式360度精装滑盒",
+      "style_archetype": "高端商务静奢声学风",
+      "palette": {
+        "ground_hex": "#1A1B1F",
+        "secondary_hex": "#2E3138",
+        "accent_hex": "#C9B087",
+        "ink_hex": "#F4F4F2",
+        "ratio": "68:20:6:6"
+      },
+      "typography": {
+        "hierarchy": "斜体经典harman/kardon标 / 极简留白",
+        "font_style": "现代人文无衬线斜体",
+        "scale_ratio": "1:0.42:0.24"
+      },
+      "layout": {
+        "grid_type": "黄金比例水平滑动中轴",
+        "whitespace_pct": 60,
+        "focal_pct": 32,
+        "margin_pct": 10
+      },
+      "hero_visual": "横向平稳滑出内屉时皮质与金属音箱本体徐徐展现，配合无视觉干扰的纯暗背景",
+      "craft_materials": [
+        "细纹触感黑卡",
+        "哑光香槟金烫印",
+        "精密阻尼滑轨纸套",
+        "绒面触感纸托"
+      ],
+      "aesthetic_takeaway": "精巧的水平阻尼抽拉动作让便携商务音箱拥有名表级拆封礼遇。",
+      "anti_pattern_avoided": "避免喧哗的低音冲击波插画与过多卖点图标。"
+    },
+    {
+      "id": "I01-023",
+      "rank": 23,
+      "project_name": "JBL Go 4 Eco FSC Portable Speaker Packaging",
+      "brand": "JBL",
+      "studio_or_designer": "Harman Design Team",
+      "source_platform": "iF Design Award",
+      "year_or_award": "2024 iF Design Award Winner",
+      "region": "美国",
+      "box_structure": "FSC单纸卡扣挂盒 + 透明小视窗",
+      "style_archetype": "潮流运动声学风",
+      "palette": {
+        "ground_hex": "#F5F5F3",
+        "secondary_hex": "#1A1A1A",
+        "accent_hex": "#FF4D1A",
+        "ink_hex": "#141414",
+        "ratio": "64:18:12:6"
+      },
+      "typography": {
+        "hierarchy": "醒目橙色JBL方标 / 左侧产品实拍",
+        "font_style": "粗体运动几何无衬线",
+        "scale_ratio": "1:0.50:0.28"
+      },
+      "layout": {
+        "grid_type": "动感网格与角落色块锚定",
+        "whitespace_pct": 46,
+        "focal_pct": 42,
+        "margin_pct": 7
+      },
+      "hero_visual": "经典JBL橙色块与大豆油墨实拍机身色彩共振，清晰传递IP67户外防水与轻巧感",
+      "craft_materials": [
+        "FSC认证再生纸盒",
+        "大豆油墨印刷",
+        "单色环保内衬",
+        "极简撕口"
+      ],
+      "aesthetic_takeaway": "在大众快消价格带保持超高品牌色识别度，同时成功落地大豆油墨与FSC环保转型。",
+      "anti_pattern_avoided": "避免整面大面积深黑底高耗墨印刷及不可降解塑壳。"
+    },
+    {
+      "id": "I01-024",
+      "rank": 24,
+      "project_name": "Panasonic EAH-T700 Stereo Headphones Packaging",
+      "brand": "Panasonic",
+      "studio_or_designer": "Panasonic Design Team",
+      "source_platform": "iF Design Award",
+      "year_or_award": "iF Design Award Winner",
+      "region": "日本",
+      "box_structure": "精密双层阶梯展示硬盒",
+      "style_archetype": "Hi-Fi 专业监听工具风",
+      "palette": {
+        "ground_hex": "#141416",
+        "secondary_hex": "#28282C",
+        "accent_hex": "#D4AF37",
+        "ink_hex": "#EAEAE6",
+        "ratio": "72:18:4:6"
+      },
+      "typography": {
+        "hierarchy": "左上细标 / 正面大图金属拉丝耳罩",
+        "font_style": "冷峻日系无衬线",
+        "scale_ratio": "1:0.44:0.24"
+      },
+      "layout": {
+        "grid_type": "暗场光影斜向焦点布局",
+        "whitespace_pct": 54,
+        "focal_pct": 38,
+        "margin_pct": 9
+      },
+      "hero_visual": "利用暗调微光突出铝合金耳罩切削工艺与Hi-Res金标，彰显日系旗舰声学庄重感",
+      "craft_materials": [
+        "黑芯刚性裱糊盒",
+        "丝感哑膜",
+        "金属银/金微烫",
+        "定制天鹅绒内衬"
+      ],
+      "aesthetic_takeaway": "旗舰Hi-Fi的暗调克制感来自于“暗部有层次”，而非死黑一片配大红大金。",
+      "anti_pattern_avoided": "避免过度夸张的闪电、焰火声浪特效。"
+    },
+    {
+      "id": "I01-025",
+      "rank": 25,
+      "project_name": "Panasonic Note Earphones Packaging",
+      "brand": "Panasonic",
+      "studio_or_designer": "Scholz & Friends",
+      "source_platform": "Packaging of the World",
+      "year_or_award": "Packaging of the World Featured",
+      "region": "德国/日本",
+      "box_structure": "透视窗音符线缆排布卡盒",
+      "style_archetype": "跨界概念叙事风",
+      "palette": {
+        "ground_hex": "#F8F8F8",
+        "secondary_hex": "#E4E4E7",
+        "accent_hex": "#18181B",
+        "ink_hex": "#18181B",
+        "ratio": "76:14:5:5"
+      },
+      "typography": {
+        "hierarchy": "极简底部Panasonic标识",
+        "font_style": "标准几何无衬线",
+        "scale_ratio": "1:0.40:0.24"
+      },
+      "layout": {
+        "grid_type": "黄金比例单符号居中",
+        "whitespace_pct": 70,
+        "focal_pct": 25,
+        "margin_pct": 10
+      },
+      "hero_visual": "巧妙引导耳机线缆盘曲成五线谱音符形状，让纯白包装极具会心一笑的设计巧思",
+      "craft_materials": [
+        "高克重白卡",
+        "精密线缆定位凹槽",
+        "透明PET薄窗",
+        "极简丝印"
+      ],
+      "aesthetic_takeaway": "最聪明的设计几乎零新增印刷成本——只重组产品摆放轨迹就能诞生经典案例。",
+      "anti_pattern_avoided": "避免堆砌花哨背景音乐符矢量插画。"
+    },
+    {
+      "id": "I01-026",
+      "rank": 26,
+      "project_name": "AIAIAI Modular Headphones Scandinavian Packaging",
+      "brand": "AIAIAI",
+      "studio_or_designer": "Muggie Ramadani",
+      "source_platform": "Packaging of the World",
+      "year_or_award": "Packaging of the World Featured",
+      "region": "丹麦",
+      "box_structure": "模块化零件独立抽屉/铝箔袋组合箱",
+      "style_archetype": "北欧家居声学风",
+      "palette": {
+        "ground_hex": "#1C1C1C",
+        "secondary_hex": "#DCDCD8",
+        "accent_hex": "#F2F2F0",
+        "ink_hex": "#FFFFFF",
+        "ratio": "66:22:6:6"
+      },
+      "typography": {
+        "hierarchy": "瑞士网格编号（S01/E02/H03）/ 等宽字体",
+        "font_style": "新格罗特斯克等宽混排",
+        "scale_ratio": "1:0.46:0.24"
+      },
+      "layout": {
+        "grid_type": "工业模块化BOM表格网格",
+        "whitespace_pct": 52,
+        "focal_pct": 36,
+        "margin_pct": 8
+      },
+      "hero_visual": "将头梁、单元、耳垫与线材各自封装为带技术编号的哑光模块包，像组装精密仪器",
+      "craft_materials": [
+        "回收牛皮与哑光黑卡",
+        "可重封防静电质感袋",
+        "单色丝印模块编号",
+        "无胶折卡"
+      ],
+      "aesthetic_takeaway": "把“模块化环保可换零件”的核心卖点转化为充满DJ工具美学的分装体验。",
+      "anti_pattern_avoided": "避免把模块化组件混杂装在廉价透明自封塑料袋里。"
+    },
+    {
+      "id": "I01-027",
+      "rank": 27,
+      "project_name": "Fairbuds XL Modular Zero-Plastic Headphones Packaging",
+      "brand": "Fairphone",
+      "studio_or_designer": "Fairphone Design Team",
+      "source_platform": "iF Design Award",
+      "year_or_award": "2024 iF Design Award Winner",
+      "region": "荷兰",
+      "box_structure": "零塑料折叠再生灰板礼盒 + 模块插槽",
+      "style_archetype": "无塑环保纸塑原色风",
+      "palette": {
+        "ground_hex": "#E3DED4",
+        "secondary_hex": "#333A34",
+        "accent_hex": "#2E7D5B",
+        "ink_hex": "#1D211E",
+        "ratio": "68:18:8:6"
+      },
+      "typography": {
+        "hierarchy": "清晰的模块化拆解线稿 + 环保承诺",
+        "font_style": "人文无衬线体",
+        "scale_ratio": "1:0.48:0.26"
+      },
+      "layout": {
+        "grid_type": "爆炸图教学网格",
+        "whitespace_pct": 54,
+        "focal_pct": 34,
+        "margin_pct": 8
+      },
+      "hero_visual": "内盖直接印刷耳机零件替换寿命地图，鼓励用户修理而非弃置",
+      "craft_materials": [
+        "100%再生FSC纸板",
+        "零塑料结构",
+        "大豆油墨单/双色",
+        "无覆膜触感原浆"
+      ],
+      "aesthetic_takeaway": "把“可持续价值观”做成直观有趣的开箱说明书，强化品牌道德护城河。",
+      "anti_pattern_avoided": "避免口号式环保标语而内部仍隐藏泡沫棉与PVC罩。"
+    },
+    {
+      "id": "I01-028",
+      "rank": 28,
+      "project_name": "oraimo SpaceBuds Pro & SpacePods Packaging",
+      "brand": "oraimo",
+      "studio_or_designer": "oraimo Design Studio",
+      "source_platform": "Red Dot / iF / A' Design Award",
+      "year_or_award": "Red Dot & iF Design Award Winner",
+      "region": "中国",
+      "box_structure": "环保纸浆精装滑盖礼盒",
+      "style_archetype": "精密极简科技风",
+      "palette": {
+        "ground_hex": "#16181A",
+        "secondary_hex": "#2D3136",
+        "accent_hex": "#7CC02D",
+        "ink_hex": "#F3F5F2",
+        "ratio": "68:20:6:6"
+      },
+      "typography": {
+        "hierarchy": "左上微标 / 居中产品线稿+烫银",
+        "font_style": "未来感几何无衬线",
+        "scale_ratio": "1:0.44:0.24"
+      },
+      "layout": {
+        "grid_type": "居中对称太空舱构图",
+        "whitespace_pct": 56,
+        "focal_pct": 34,
+        "margin_pct": 9
+      },
+      "hero_visual": "以宇宙飞船舱门式抽拉开启呼应Space命名，内托采用环保纸塑精密贴合充电盒",
+      "craft_materials": [
+        "FSC认证再生纸卡",
+        "精密环保纸浆内托",
+        "局部UV与击凸",
+        "品牌绿微点缀"
+      ],
+      "aesthetic_takeaway": "面向年轻新兴市场同样可用极简结构+一丝高辨识品牌绿打造国际奖项级质感。",
+      "anti_pattern_avoided": "避免出海廉价3C常见的荧光大字卖点满屏排版。"
+    },
+    {
+      "id": "I01-029",
+      "rank": 29,
+      "project_name": "Honor FlyPods Minimalist Pull-Out Packaging",
+      "brand": "Honor",
+      "studio_or_designer": "Honor Design Team",
+      "source_platform": "iF Design Award",
+      "year_or_award": "iF Design Award Winner",
+      "region": "中国",
+      "box_structure": "极简滑盖抽拉式双层礼盒",
+      "style_archetype": "精密极简科技风",
+      "palette": {
+        "ground_hex": "#F4F5F7",
+        "secondary_hex": "#D8DCE2",
+        "accent_hex": "#0A9ED8",
+        "ink_hex": "#1C1E22",
+        "ratio": "74:16:5:5"
+      },
+      "typography": {
+        "hierarchy": "垂直居中极细产品名 / 无冗余参数",
+        "font_style": "简洁几何无衬线",
+        "scale_ratio": "1:0.42:0.24"
+      },
+      "layout": {
+        "grid_type": "竖向黄金分割极简网格",
+        "whitespace_pct": 66,
+        "focal_pct": 28,
+        "margin_pct": 10
+      },
+      "hero_visual": "通过“Less is more”理念与多重表面肌理工艺（哑油+微压纹），打造轻盈滑动开箱手感",
+      "craft_materials": [
+        "高阶触感白卡",
+        "复合工艺压纹+局部光油",
+        "精密纸卡槽",
+        "防滑阻尼封套"
+      ],
+      "aesthetic_takeaway": "哪怕是最基础的抽拉盒，只要精确调校阻尼系数和表面光泽对比，便能呈现高级感。",
+      "anti_pattern_avoided": "避免廉价高光覆膜与过多的卖点贴纸遮盖纯白留白。"
+    },
+    {
+      "id": "I01-030",
+      "rank": 30,
+      "project_name": "Xiaomi Mi Quad Driver / Hailuo In-Ear Headphone Packaging",
+      "brand": "Xiaomi",
+      "studio_or_designer": "Xiaomi / 1MORE Design Team",
+      "source_platform": "A' Design Award",
+      "year_or_award": "A' Packaging Design Award Winner",
+      "region": "中国",
+      "box_structure": "嵌入式真机直展透明面盖硬盒",
+      "style_archetype": "精密极简科技风",
+      "palette": {
+        "ground_hex": "#F2F2EF",
+        "secondary_hex": "#2B2B2D",
+        "accent_hex": "#8F9296",
+        "ink_hex": "#1D1D1F",
+        "ratio": "72:16:6:6"
+      },
+      "typography": {
+        "hierarchy": "极简小标 / 底部声学结构透视图",
+        "font_style": "无衬线工程体",
+        "scale_ratio": "1:0.42:0.22"
+      },
+      "layout": {
+        "grid_type": "博物馆陈列柜居中网格",
+        "whitespace_pct": 64,
+        "focal_pct": 30,
+        "margin_pct": 9
+      },
+      "hero_visual": "不用印刷渲染图，直接将精密金属CNC腔体嵌于模压纸座中央展示真实材质反光",
+      "craft_materials": [
+        "硬质哑光白卡盒",
+        "高精度模压纸座",
+        "低反射透明罩",
+        "内嵌线材卷绕卡"
+      ],
+      "aesthetic_takeaway": "对工艺自信的金属耳机，最有力量的封面就是真机本身而非二次印刷图。",
+      "anti_pattern_avoided": "避免粗暴盘成一团的塑料扎带耳机线。"
+    },
+    {
+      "id": "I01-031",
+      "rank": 31,
+      "project_name": "EFM Waterproof Bluetooth Speaker Tubular Packaging",
+      "brand": "EFM",
+      "studio_or_designer": "Dessein",
+      "source_platform": "Packaging of the World / World Brand Design Society",
+      "year_or_award": "WBDS & POTW Featured",
+      "region": "澳大利亚",
+      "box_structure": "硬质圆柱形纸筒旅行包装",
+      "style_archetype": "潮流运动声学风",
+      "palette": {
+        "ground_hex": "#1B2838",
+        "secondary_hex": "#33475B",
+        "accent_hex": "#D8A96B",
+        "ink_hex": "#F4F1EA",
+        "ratio": "64:22:8:6"
+      },
+      "typography": {
+        "hierarchy": "竖排探险徽章标 / 环绕IP防水图标",
+        "font_style": "粗犷无衬线 + 旅人印章",
+        "scale_ratio": "1:0.48:0.26"
+      },
+      "layout": {
+        "grid_type": "圆柱环绕叙事网格",
+        "whitespace_pct": 48,
+        "focal_pct": 36,
+        "margin_pct": 8
+      },
+      "hero_visual": "纸筒兼具货运保护与陈列筒功能，哑光深海蓝底配合烫金指南针符号传达户外探索基因",
+      "craft_materials": [
+        "加厚牛皮螺旋纸筒",
+        "哑光特种包纸",
+        "古铜/哑金烫印",
+        "防撞端盖"
+      ],
+      "aesthetic_takeaway": "让“防水便携”的场景故事直接长在圆柱筒身上，使包装兼作露营收纳筒。",
+      "anti_pattern_avoided": "避免用普通四方电子盒包装户外筒形蓝牙音箱。"
+    },
+    {
+      "id": "I01-032",
+      "rank": 32,
+      "project_name": "Bicu Wireless Headphones Retail Packaging",
+      "brand": "Bicu",
+      "studio_or_designer": "Armatoste",
+      "source_platform": "Packaging of the World / World Brand Design Society",
+      "year_or_award": "WBDS & POTW Featured",
+      "region": "墨西哥",
+      "box_structure": "高辨识色块插舌卡盒系列",
+      "style_archetype": "潮流时尚色彩声学风",
+      "palette": {
+        "ground_hex": "#FF5B3A",
+        "secondary_hex": "#1A1A1A",
+        "accent_hex": "#F8F3E8",
+        "ink_hex": "#141414",
+        "ratio": "60:22:12:6"
+      },
+      "typography": {
+        "hierarchy": "超大号粗黑玩味字标 / 底部型号条",
+        "font_style": "几何夸张粗黑无衬线",
+        "scale_ratio": "1:0.55:0.28"
+      },
+      "layout": {
+        "grid_type": "海报级色块切分网格",
+        "whitespace_pct": 45,
+        "focal_pct": 40,
+        "margin_pct": 7
+      },
+      "hero_visual": "4款年轻配色SKU并排陈列组成高冲击力潮玩视觉墙，兼具强辨识货架统御力",
+      "craft_materials": [
+        "高挺度环保白卡",
+        "专色Pantone满版印刷",
+        "哑光耐磨油",
+        "简约纸内托"
+      ],
+      "aesthetic_takeaway": "多SKU年轻耳机系列可通过大胆专色色块+统一粗体版式制造强烈品牌家族感。",
+      "anti_pattern_avoided": "避免每个SKU风格各自为政缺乏货架连贯识别。"
+    },
+    {
+      "id": "I01-033",
+      "rank": 33,
+      "project_name": "Status Audio Brand Identity & Headphone Packaging",
+      "brand": "Status Audio",
+      "studio_or_designer": "Ryan Paonessa",
+      "source_platform": "A' Design Award",
+      "year_or_award": "A' Design Award Winner",
+      "region": "美国",
+      "box_structure": "纯色极简天地盖硬盒 + 声波内衬",
+      "style_archetype": "Hi-Fi 专业监听工具风",
+      "palette": {
+        "ground_hex": "#F4F3EF",
+        "secondary_hex": "#222224",
+        "accent_hex": "#7D7F82",
+        "ink_hex": "#161618",
+        "ratio": "72:18:5:5"
+      },
+      "typography": {
+        "hierarchy": "去logo化极简型号 / 细线声波图形",
+        "font_style": "瑞士新格罗特斯克体",
+        "scale_ratio": "1:0.42:0.24"
+      },
+      "layout": {
+        "grid_type": "极简声波横向韵律网格",
+        "whitespace_pct": 66,
+        "focal_pct": 28,
+        "margin_pct": 10
+      },
+      "hero_visual": "延续品牌“无多余Logo”哲学，仅用精密声波等高线图案与纯白哑面盒身构建高端DTC质感",
+      "craft_materials": [
+        "未涂布美术特种纸",
+        "细腻压凹声波纹",
+        "单黑油墨丝印",
+        "EVA/纸浆双选防震托"
+      ],
+      "aesthetic_takeaway": "直面发烧友的DTC品牌可以用极度克制的无Logo美学赢取专业信任。",
+      "anti_pattern_avoided": "避免明星代言人肖像大图占据封面削弱专业声学属性。"
+    },
+    {
+      "id": "I01-034",
+      "rank": 34,
+      "project_name": "Shure AONIC Headphones & Mic Packaging Refresh",
+      "brand": "Shure",
+      "studio_or_designer": "MiresBall",
+      "source_platform": "Pentawards / Behance",
+      "year_or_award": "Studio Case Study (Agency Featured)",
+      "region": "美国",
+      "box_structure": "阶梯翻盖专业硬件礼盒 + 便携硬壳包",
+      "style_archetype": "Hi-Fi 专业监听工具风",
+      "palette": {
+        "ground_hex": "#1B1D1B",
+        "secondary_hex": "#2E312E",
+        "accent_hex": "#B2D235",
+        "ink_hex": "#F4F5F2",
+        "ratio": "68:20:6:6"
+      },
+      "typography": {
+        "hierarchy": "左下经典Shure绿线徽标 / 大号产品特写",
+        "font_style": "硬核工程无衬线体",
+        "scale_ratio": "1:0.48:0.26"
+      },
+      "layout": {
+        "grid_type": "建筑对角切割视觉网格",
+        "whitespace_pct": 48,
+        "focal_pct": 42,
+        "margin_pct": 8
+      },
+      "hero_visual": "深灰哑面底衬托专业动铁/头戴细节，标志性舒尔荧光黄绿仅作细线点缀提振活力",
+      "craft_materials": [
+        "哑光灰黑硬纸板",
+        "局部UV亮面对比",
+        "定制拉链收纳包内嵌",
+        "专色绿丝印"
+      ],
+      "aesthetic_takeaway": "专业百年录音棚品牌向消费端进化时，将传承色收敛为“5%精准点缀”即可脱胎换骨。",
+      "anti_pattern_avoided": "避免全盒大面积荧光绿导致廉价游戏配件感。"
+    },
+    {
+      "id": "I01-035",
+      "rank": 35,
+      "project_name": "Uandksound Smart Series Headphones Packaging",
+      "brand": "Uandksound",
+      "studio_or_designer": "Miguel Díez Estudio de Diseño",
+      "source_platform": "World Brand Design Society",
+      "year_or_award": "WBDS Featured",
+      "region": "英国/西班牙",
+      "box_structure": "高定磁吸翻盖礼盒",
+      "style_archetype": "高端商务静奢声学风",
+      "palette": {
+        "ground_hex": "#121316",
+        "secondary_hex": "#25272E",
+        "accent_hex": "#C5A059",
+        "ink_hex": "#F1EFEA",
+        "ratio": "70:18:6:6"
+      },
+      "typography": {
+        "hierarchy": "宽字距极简烫金主标 / 精致副标",
+        "font_style": "现代几何衬线/无衬线配对",
+        "scale_ratio": "1:0.40:0.22"
+      },
+      "layout": {
+        "grid_type": "黄金比例居中留白网格",
+        "whitespace_pct": 64,
+        "focal_pct": 28,
+        "margin_pct": 11
+      },
+      "hero_visual": "如高定腕表礼盒般低奢沉静，几何抽象声波金线横贯盒面",
+      "craft_materials": [
+        "特种触感黑棉纸",
+        "精密哑金烫印",
+        "磁吸翻盖硬壳",
+        "高密度定制内衬"
+      ],
+      "aesthetic_takeaway": "小众高端定制音频用“克制留白+细腻触感纸”就能超越大厂流水线塑料感。",
+      "anti_pattern_avoided": "避免廉价高光黑底加刺眼亮黄金满框花边。"
+    },
+    {
+      "id": "I01-036",
+      "rank": 36,
+      "project_name": "Teenage Engineering OP-1 Field Paperfoam Packaging",
+      "brand": "Teenage Engineering",
+      "studio_or_designer": "Teenage Engineering & Paperfoam",
+      "source_platform": "The Dieline / Design Milk",
+      "year_or_award": "2022 行业先锋环保包装案例",
+      "region": "瑞典",
+      "box_structure": "三层定制淀粉植物纤维 Paperfoam 压模托盘 + 极简封腰",
+      "style_archetype": "精密极简科技风",
+      "palette": {
+        "ground_hex": "#EFECE6",
+        "secondary_hex": "#D5D1C8",
+        "accent_hex": "#FF5C00",
+        "ink_hex": "#181818",
+        "ratio": "74:16:4:6"
+      },
+      "typography": {
+        "hierarchy": "全小写等宽工程标注 / 工业编号",
+        "font_style": "等宽技术体（Monospace）",
+        "scale_ratio": "1:0.45:0.24"
+      },
+      "layout": {
+        "grid_type": "严格等距工业蓝图网格",
+        "whitespace_pct": 62,
+        "focal_pct": 30,
+        "margin_pct": 8
+      },
+      "hero_visual": "米白可降解植物淀粉模塑盒如精密机械工具托盘，以单根极简纸封腰锁紧",
+      "craft_materials": [
+        "Paperfoam淀粉植物纤维模塑",
+        "无塑环保封腰",
+        "单色丝印技术字",
+        "100%可生物降解"
+      ],
+      "aesthetic_takeaway": "把博朗/Dieter Rams工业理性推向极致的环保包装——零多余线条，每处凹槽皆有功能。",
+      "anti_pattern_avoided": "避免过度包装礼盒与亮面彩色外箱覆膜。"
+    },
+    {
+      "id": "I01-037",
+      "rank": 37,
+      "project_name": "Bang & Olufsen Beoplay H95 / H100 Luxury Audio Case Box",
+      "brand": "Bang & Olufsen",
+      "studio_or_designer": "Bang & Olufsen Design Team",
+      "source_platform": "Red Dot / Behance",
+      "year_or_award": "2020-2024 行业奢华声学标杆",
+      "region": "丹麦",
+      "box_structure": "外纸套 + 阳极氧化铝/皮革便携箱嵌套礼盒",
+      "style_archetype": "北欧家居声学风",
+      "palette": {
+        "ground_hex": "#EAE5DD",
+        "secondary_hex": "#9E8D7B",
+        "accent_hex": "#1B1B1B",
+        "ink_hex": "#211F1C",
+        "ratio": "68:20:6:6"
+      },
+      "typography": {
+        "hierarchy": "左上极简B&O / 居中大字距型号",
+        "font_style": "北欧定制优雅无衬线",
+        "scale_ratio": "1:0.42:0.22"
+      },
+      "layout": {
+        "grid_type": "雕塑感留白对称网格",
+        "whitespace_pct": 65,
+        "focal_pct": 28,
+        "margin_pct": 11
+      },
+      "hero_visual": "温暖石灰米色纸套内藏定制铝制或皮质硬箱，形成“拆开礼盒即获传家器物”体验",
+      "craft_materials": [
+        "FSC棉感特种纸套",
+        "微压凹字标",
+        "永久复用金属/皮革旅行箱",
+        "编织线缆独立小盒"
+      ],
+      "aesthetic_takeaway": "顶级定价的底气在于让包装配件本身具备长周期使用寿命和雕塑级材质美感。",
+      "anti_pattern_avoided": "避免高价旗舰仍使用一次性廉价硬卡内衬与粗劣塑胶袋。"
+    },
+    {
+      "id": "I01-038",
+      "rank": 38,
+      "project_name": "Marshall Major V / Emberton Iconic Heritage Packaging",
+      "brand": "Marshall",
+      "studio_or_designer": "Marshall Group Design Team",
+      "source_platform": "Behance / Industry Benchmark",
+      "year_or_award": "2023-2024 行业摇滚声学标杆",
+      "region": "瑞典/英国",
+      "box_structure": "哑黑硬质天地盖 + 内部手绘乐理/配件分层",
+      "style_archetype": "复古模拟声学与黑胶美学",
+      "palette": {
+        "ground_hex": "#141414",
+        "secondary_hex": "#2B2B2B",
+        "accent_hex": "#D4AF37",
+        "ink_hex": "#F4F2EC",
+        "ratio": "70:18:6:6"
+      },
+      "typography": {
+        "hierarchy": "经典手写体Marshall标 / 粗体复古副标",
+        "font_style": "摇滚手写脚本体 + 工业无衬线",
+        "scale_ratio": "1:0.46:0.25"
+      },
+      "layout": {
+        "grid_type": "摇滚黑胶唱片封套比例",
+        "whitespace_pct": 48,
+        "focal_pct": 40,
+        "margin_pct": 8
+      },
+      "hero_visual": "以荔枝纹暗黑质感和黄铜旋钮特写还原经典吉他音箱灵魂，辨识度贯穿全系",
+      "craft_materials": [
+        "皮纹压花哑黑特种纸",
+        "局部高光UV还原荔枝皮",
+        "黄铜金微烫",
+        "纸基环保内托"
+      ],
+      "aesthetic_takeaway": "将经典物理器物的材质记忆（荔枝皮+黄铜+手写标）精准平移到纸盒触感之上。",
+      "anti_pattern_avoided": "避免丢失摇滚传承随意使用科技渐变蓝紫视觉。"
+    },
+    {
+      "id": "I01-039",
+      "rank": 39,
+      "project_name": "Bowers & Wilkins Px8 Flagship Packaging",
+      "brand": "Bowers & Wilkins",
+      "studio_or_designer": "B&W Design Team",
+      "source_platform": "Behance / Industry Benchmark",
+      "year_or_award": "2022-2024 行业英伦声学标杆",
+      "region": "英国",
+      "box_structure": "厚重套封硬盒 + 织物编织硬质收纳盒内嵌",
+      "style_archetype": "高端商务静奢声学风",
+      "palette": {
+        "ground_hex": "#F1EFEA",
+        "secondary_hex": "#33312E",
+        "accent_hex": "#B48D64",
+        "ink_hex": "#1C1A18",
+        "ratio": "72:16:6:6"
+      },
+      "typography": {
+        "hierarchy": "极简顶部B&W字标 / 正中精密斜侧图",
+        "font_style": "英伦优雅无衬线",
+        "scale_ratio": "1:0.40:0.22"
+      },
+      "layout": {
+        "grid_type": "画廊装裱居中网格",
+        "whitespace_pct": 66,
+        "focal_pct": 28,
+        "margin_pct": 11
+      },
+      "hero_visual": "纯白暖灰纸面配压铸铝与纳帕皮革耳机实拍，传递克制的英国绅士Hi-Fi格调",
+      "craft_materials": [
+        "哑光棉浆特种纸",
+        "精准局部UV光泽对比",
+        "亚麻纹理便携包",
+        "压凹LOGO"
+      ],
+      "aesthetic_takeaway": "以接近画册留白比例展示金属与皮革微距光泽，不怒自威地建立旗舰身价。",
+      "anti_pattern_avoided": "避免满屏堆砌发烧术语频响曲线与轰炸式卖点贴纸。"
+    },
+    {
+      "id": "I01-040",
+      "rank": 40,
+      "project_name": "Dyson Zone Air-Purifying Headphones Structural Packaging",
+      "brand": "Dyson",
+      "studio_or_designer": "Dyson Design & Packaging Engineering",
+      "source_platform": "Industry Benchmark / Packaging Digest",
+      "year_or_award": "2023 工程结构标杆案例",
+      "region": "英国",
+      "box_structure": "多层重型模块化瓦楞硬箱 + 精密防震分区",
+      "style_archetype": "精密极简科技风",
+      "palette": {
+        "ground_hex": "#1D1F23",
+        "secondary_hex": "#D8DADE",
+        "accent_hex": "#1F6FEB",
+        "ink_hex": "#F5F6F8",
+        "ratio": "64:24:6:6"
+      },
+      "typography": {
+        "hierarchy": "左上极简dyson / 右侧产品爆炸式视角",
+        "font_style": "Futura系几何无衬线",
+        "scale_ratio": "1:0.44:0.24"
+      },
+      "layout": {
+        "grid_type": "工程陈列分解网格",
+        "whitespace_pct": 48,
+        "focal_pct": 40,
+        "margin_pct": 9
+      },
+      "hero_visual": "将主机、净化面罩、滤芯、充电线与收纳包以精密分层秩序固定于全纸结构箱中",
+      "craft_materials": [
+        "重磅高强瓦楞纸板",
+        "精密模压纤维防震托",
+        "哑光特种包纸",
+        "分件编号纸封"
+      ],
+      "aesthetic_takeaway": "面对超高配件数硬件，清晰的模块化陈列秩序本身就能大幅降低用户认知焦虑。",
+      "anti_pattern_avoided": "避免配件袋杂乱堆积在底部导致首次开箱混乱。"
+    },
+    {
+      "id": "I01-041",
+      "rank": 41,
+      "project_name": "KEF LSX II / Mu7 Acoustic Packaging",
+      "brand": "KEF",
+      "studio_or_designer": "KEF & Ross Lovegrove Collaborations",
+      "source_platform": "Red Dot / Behance",
+      "year_or_award": "2022-2024 设计标杆案例",
+      "region": "英国/中国香港",
+      "box_structure": "雕塑感套筒硬盒 + 同色系品牌印纹",
+      "style_archetype": "北欧家居声学风",
+      "palette": {
+        "ground_hex": "#EAEAE6",
+        "secondary_hex": "#1A1A1A",
+        "accent_hex": "#D6402B",
+        "ink_hex": "#1C1C1E",
+        "ratio": "72:18:4:6"
+      },
+      "typography": {
+        "hierarchy": "清晰Uni-Q声学线稿 / 左下KEF印记",
+        "font_style": "简洁现代无衬线",
+        "scale_ratio": "1:0.44:0.24"
+      },
+      "layout": {
+        "grid_type": "对称同心声场构图",
+        "whitespace_pct": 64,
+        "focal_pct": 30,
+        "margin_pct": 10
+      },
+      "hero_visual": "将标志性同轴共点单元抽象为极简几何线纹压印于素雅纸面",
+      "craft_materials": [
+        "环保再生灰板纸",
+        "哑光特种面纸",
+        "同心圆盲压工艺",
+        "模压纸浆托盘"
+      ],
+      "aesthetic_takeaway": "提炼产品最具辨识度的声学元件（Uni-Q同轴单元）作为全系包装暗纹，极富品牌深度。",
+      "anti_pattern_avoided": "避免使用通用矢量声波图敷衍核心专利特征。"
+    },
+    {
+      "id": "I01-042",
+      "rank": 42,
+      "project_name": "Devialet Gemini II / Mania Acoustic Packaging",
+      "brand": "Devialet",
+      "studio_or_designer": "Devialet Design Studio",
+      "source_platform": "Behance / Luxury Packaging",
+      "year_or_award": "2023-2024 法式轻奢声学标杆",
+      "region": "法国",
+      "box_structure": "高精密哑白/哑黑翻盖礼盒 + 中心浮雕凹槽",
+      "style_archetype": "高端商务静奢声学风",
+      "palette": {
+        "ground_hex": "#F3F2EE",
+        "secondary_hex": "#161616",
+        "accent_hex": "#C8A464",
+        "ink_hex": "#121212",
+        "ratio": "72:16:6:6"
+      },
+      "typography": {
+        "hierarchy": "宽字距法式大写标识 / 无冗余英文",
+        "font_style": "定制高冷无衬线",
+        "scale_ratio": "1:0.38:0.20"
+      },
+      "layout": {
+        "grid_type": "珠宝首饰盒居中构图",
+        "whitespace_pct": 68,
+        "focal_pct": 24,
+        "margin_pct": 12
+      },
+      "hero_visual": "如巴黎高定香水与珠宝盒般的洁净雕塑感，盒盖精准契合耳塞仓圆润曲线",
+      "craft_materials": [
+        "高密棉浆特种纸",
+        "细腻哑金微烫",
+        "精密模压纸浆内胆",
+        "丝带提拉取物舌"
+      ],
+      "aesthetic_takeaway": "将法国奢侈品包装的克制留白与声学硬件精准结合，放大“值得收藏的声学珠宝”心智。",
+      "anti_pattern_avoided": "避免厚重卖场风格与繁冗参数标签破坏轻奢感。"
+    },
+    {
+      "id": "I01-043",
+      "rank": 43,
+      "project_name": "Shokz OpenFit / OpenRun Pro Sports Audio Packaging",
+      "brand": "Shokz (韶音)",
+      "studio_or_designer": "Shokz Brand & Design Center",
+      "source_platform": "Red Dot / ZCOOL 站酷",
+      "year_or_award": "2023-2024 行业运动声学标杆",
+      "region": "中国",
+      "box_structure": "侧翻磁吸抽拉盒 + 极简运动场景封套",
+      "style_archetype": "潮流运动声学风",
+      "palette": {
+        "ground_hex": "#F4F5F6",
+        "secondary_hex": "#1C2127",
+        "accent_hex": "#FF5A1F",
+        "ink_hex": "#141619",
+        "ratio": "68:18:8:6"
+      },
+      "typography": {
+        "hierarchy": "左上SHOKZ / 居中开放式耳挂主图",
+        "font_style": "速度感现代无衬线",
+        "scale_ratio": "1:0.46:0.25"
+      },
+      "layout": {
+        "grid_type": "黄金比例斜向动势锚点",
+        "whitespace_pct": 54,
+        "focal_pct": 36,
+        "margin_pct": 9
+      },
+      "hero_visual": "清晰突出不入耳开放式耳挂结构与轻盈质感，活力橙仅在品牌线与内衬抽拉舌出现",
+      "craft_materials": [
+        "FSC认证哑光白卡",
+        "局部UV亮面耳挂",
+        "环保纸塑托盘",
+        "纸质易拉封"
+      ],
+      "aesthetic_takeaway": "面向马拉松与户外人群时，用干净高光+克制品牌橙打造专业运动科技感而非喧哗风。",
+      "anti_pattern_avoided": "避免满版汗水飞溅特效与密密麻麻IP防水卖点贴标。"
+    },
+    {
+      "id": "I01-044",
+      "rank": 44,
+      "project_name": "Edifier STAX SPIRIT S3 / S5 Planar Headphones Packaging",
+      "brand": "Edifier (漫步者)",
+      "studio_or_designer": "Edifier Design Team",
+      "source_platform": "Red Dot / ZCOOL 站酷",
+      "year_or_award": "Red Dot Winner / 站酷精选",
+      "region": "中国",
+      "box_structure": "双开门礼盒式硬箱 + 绒感平板振膜展示窗",
+      "style_archetype": "Hi-Fi 专业监听工具风",
+      "palette": {
+        "ground_hex": "#151618",
+        "secondary_hex": "#2A2C30",
+        "accent_hex": "#BFA16C",
+        "ink_hex": "#F0EFEA",
+        "ratio": "70:18:6:6"
+      },
+      "typography": {
+        "hierarchy": "STAX SPIRIT烫金字标 / 底部Hi-Res金标",
+        "font_style": "典雅几何无衬线",
+        "scale_ratio": "1:0.42:0.24"
+      },
+      "layout": {
+        "grid_type": "居中庄重对称礼盒网格",
+        "whitespace_pct": 58,
+        "focal_pct": 32,
+        "margin_pct": 10
+      },
+      "hero_visual": "暗灰黑纹理纸盒配微烫香槟金平板单元徽记，展现国货音频冲击旗舰Hi-Fi的稳重格局",
+      "craft_materials": [
+        "黑芯压纹特种纸",
+        "低亮度香槟金烫印",
+        "精密绒面/纸塑内胆",
+        "双副耳垫分层收纳盒"
+      ],
+      "aesthetic_takeaway": "把双材质耳垫等专业配件分层收纳成独立小抽屉，极大提升发烧友拆箱满意度。",
+      "anti_pattern_avoided": "避免廉价大红大金俗气礼盒感和杂乱的中文参数墙。"
+    },
+    {
+      "id": "I01-045",
+      "rank": 45,
+      "project_name": "Moondrop Blessing 3 / Aria 2 Anime-Fi Packaging",
+      "brand": "Moondrop (水月雨)",
+      "studio_or_designer": "Moondrop Visual Studio",
+      "source_platform": "ZCOOL 站酷 / Community Iconic",
+      "year_or_award": "2023-2024 圈层标志性包装",
+      "region": "中国",
+      "box_structure": "精装抽套式插画封套 + 内部极简银黑硬盒",
+      "style_archetype": "潮流时尚色彩声学风",
+      "palette": {
+        "ground_hex": "#F1F0EE",
+        "secondary_hex": "#2A2F45",
+        "accent_hex": "#6E82B8",
+        "ink_hex": "#1B1E2B",
+        "ratio": "58:24:12:6"
+      },
+      "typography": {
+        "hierarchy": "右上日英诗意副标 / 底部精密声学曲线",
+        "font_style": "纤细衬线体 + 工程等宽字",
+        "scale_ratio": "1:0.44:0.22"
+      },
+      "layout": {
+        "grid_type": "轻杂志封面式插画+留白网格",
+        "whitespace_pct": 46,
+        "focal_pct": 44,
+        "margin_pct": 8
+      },
+      "hero_visual": "外封采用高质量二次元艺术立绘制造极高社交传播力，拆开内盒切换为冷静精密Hi-Fi腔体陈列",
+      "craft_materials": [
+        "艺术哑光铜版套封",
+        "局部逆向UV",
+        "精密硬盒内箱",
+        "附赠压纹收藏卡片"
+      ],
+      "aesthetic_takeaway": "外封承担圈层情绪价值，内盒回归专业仪器尊严，实现情感共鸣与声学信任双闭环。",
+      "anti_pattern_avoided": "避免粗制滥造的低幼卡通风直接铺满所有结构件。"
+    },
+    {
+      "id": "I01-046",
+      "rank": 46,
+      "project_name": "FiiO FT5 / M23 Hi-Fi Audio Packaging",
+      "brand": "FiiO (飞傲)",
+      "studio_or_designer": "FiiO Industrial Design Team",
+      "source_platform": "Good Design / ZCOOL 站酷",
+      "year_or_award": "2023-2024 Hi-Fi圈层标杆",
+      "region": "中国",
+      "box_structure": "镭射幻彩封套 + 高密硬质黑盒 + 真皮收纳包",
+      "style_archetype": "Hi-Fi 专业监听工具风",
+      "palette": {
+        "ground_hex": "#181A1F",
+        "secondary_hex": "#30343E",
+        "accent_hex": "#63C5DA",
+        "ink_hex": "#F2F4F7",
+        "ratio": "68:20:6:6"
+      },
+      "typography": {
+        "hierarchy": "左上FIIO新标 / 居中产品线稿+激光银",
+        "font_style": "硬朗科技无衬线",
+        "scale_ratio": "1:0.46:0.24"
+      },
+      "layout": {
+        "grid_type": "硬核仪器对称网格",
+        "whitespace_pct": 54,
+        "focal_pct": 36,
+        "margin_pct": 8
+      },
+      "hero_visual": "暗灰底上以细微镭射箔线条描绘声波与振膜轮廓，内部标配丰富转接头与独立收纳盒",
+      "craft_materials": [
+        "哑光黑特种纸",
+        "克制镭射银线烫",
+        "高密eva/绒布内衬",
+        "独立配件分层盒"
+      ],
+      "aesthetic_takeaway": "将极客发烧友最看重的“全套精密配件仪式感”规整进严丝合缝的抽屉网格中。",
+      "anti_pattern_avoided": "避免大面积五颜六色廉价全息镭射膜反光刺眼。"
+    },
+    {
+      "id": "I01-047",
+      "rank": 47,
+      "project_name": "CMF by Nothing Buds Orderly Geometric Packaging",
+      "brand": "CMF by Nothing",
+      "studio_or_designer": "Nothing London Design Studio",
+      "source_platform": "iF Design Award",
+      "year_or_award": "2024 iF Design Award Winner",
+      "region": "英国",
+      "box_structure": "扁平正方型直插纸盒 + 极简挂孔",
+      "style_archetype": "工业信号橙点缀风",
+      "palette": {
+        "ground_hex": "#F4F4F2",
+        "secondary_hex": "#1A1A1A",
+        "accent_hex": "#FF5500",
+        "ink_hex": "#141414",
+        "ratio": "68:16:10:6"
+      },
+      "typography": {
+        "hierarchy": "几何秩序点阵标 / 清晰右下型号",
+        "font_style": "Ndot + 几何无衬线",
+        "scale_ratio": "1:0.44:0.24"
+      },
+      "layout": {
+        "grid_type": "严格正方形三分法几何网格",
+        "whitespace_pct": 58,
+        "focal_pct": 34,
+        "margin_pct": 8
+      },
+      "hero_visual": "用标志性高纯工业橙与哑光浅灰正方盒形成极致秩序感，平价产品亦具美术馆陈列气质",
+      "craft_materials": [
+        "FSC认证哑光纸卡",
+        "零塑料折叠内槽",
+        "专色荧光橙局部印",
+        "纸质易撕封"
+      ],
+      "aesthetic_takeaway": "亲民定价线最聪明的做法不是降级设计，而是用更纯粹的几何秩序+标志单色提效。",
+      "anti_pattern_avoided": "避免入门TWS常见的廉价亮面黑盒与粗大字体营销口号。"
+    },
+    {
+      "id": "I01-048",
+      "rank": 48,
+      "project_name": "Huawei FreeBuds Pro / FreeClip Minimalist Packaging",
+      "brand": "Huawei",
+      "studio_or_designer": "Huawei Design Center",
+      "source_platform": "ZCOOL 站酷 / Industry Benchmark",
+      "year_or_award": "2023-2024 行业旗舰标杆",
+      "region": "中国",
+      "box_structure": "高精密哑白阻尼天地盖硬盒",
+      "style_archetype": "精密极简科技风",
+      "palette": {
+        "ground_hex": "#F7F7F7",
+        "secondary_hex": "#E1E2E5",
+        "accent_hex": "#C7A46A",
+        "ink_hex": "#1A1A1C",
+        "ratio": "76:14:4:6"
+      },
+      "typography": {
+        "hierarchy": "顶部小标 / 居中烫金字标 / 底部微标",
+        "font_style": "HarmonyOS Sans",
+        "scale_ratio": "1:0.42:0.22"
+      },
+      "layout": {
+        "grid_type": "严密中轴居中网格",
+        "whitespace_pct": 66,
+        "focal_pct": 28,
+        "margin_pct": 11
+      },
+      "hero_visual": "干净纯白盒面仅保留1:1真实光影耳夹耳机与极细金色型号，传递珠宝级穿戴音频定位",
+      "craft_materials": [
+        "高密灰板裱细纹白卡",
+        "精密微压凸",
+        "模压纸纤维环保内托",
+        "纸质撕拉封"
+      ],
+      "aesthetic_takeaway": "对于C形耳夹等创新形态产品，干净无干扰的1:1正面俯拍最能迅速完成形态教育。",
+      "anti_pattern_avoided": "避免复杂场景图背景干扰新形态耳机的轮廓辨识。"
+    },
+    {
+      "id": "I01-049",
+      "rank": 49,
+      "project_name": "Zestix Multi-SKU Audio Packaging System",
+      "brand": "Zestix",
+      "studio_or_designer": "Zestix Brand Studio",
+      "source_platform": "Packaging of the World",
+      "year_or_award": "Packaging of the World Featured",
+      "region": "国际",
+      "box_structure": "系列化统一视窗硬纸盒系统",
+      "style_archetype": "精密极简科技风",
+      "palette": {
+        "ground_hex": "#1B1E23",
+        "secondary_hex": "#ECEEF1",
+        "accent_hex": "#00A3FF",
+        "ink_hex": "#FFFFFF",
+        "ratio": "62:24:8:6"
+      },
+      "typography": {
+        "hierarchy": "模块化性能图标条 / 大号清晰型号",
+        "font_style": "科技几何无衬线",
+        "scale_ratio": "1:0.48:0.26"
+      },
+      "layout": {
+        "grid_type": "跨SKU矩阵规范网格",
+        "whitespace_pct": 48,
+        "focal_pct": 38,
+        "margin_pct": 7
+      },
+      "hero_visual": "覆盖耳机、充电宝与音箱的统一性能图标矩阵系统，在商超货架建立极强家族阵列感",
+      "craft_materials": [
+        "哑光覆膜卡纸",
+        "局部光油UV产品",
+        "专色蓝识别带",
+        "标准零售挂钩"
+      ],
+      "aesthetic_takeaway": "多品类3C品牌最需要的是“可扩展的跨SKU网格规范”，确保货架远视距统一识别。",
+      "anti_pattern_avoided": "避免耳机、音箱、充电线各用一套毫无关联的包装模板。"
+    },
+    {
+      "id": "I01-050",
+      "rank": 50,
+      "project_name": "Elecom Bund Nuance-Color Earphones Packaging",
+      "brand": "Elecom",
+      "studio_or_designer": "Elecom Design Team",
+      "source_platform": "Good Design Award (G-Mark)",
+      "year_or_award": "Good Design Award Winner",
+      "region": "日本",
+      "box_structure": "一体莫兰迪色开窗时尚挂盒",
+      "style_archetype": "潮流时尚色彩声学风",
+      "palette": {
+        "ground_hex": "#D8C9C3",
+        "secondary_hex": "#EAE3DF",
+        "accent_hex": "#6E5A54",
+        "ink_hex": "#2F2623",
+        "ratio": "68:20:6:6"
+      },
+      "typography": {
+        "hierarchy": "纤细极简英文字标 / 温柔中文补充",
+        "font_style": "轻盈人文无衬线",
+        "scale_ratio": "1:0.42:0.24"
+      },
+      "layout": {
+        "grid_type": "柔和留白居中挂卡网格",
+        "whitespace_pct": 60,
+        "focal_pct": 32,
+        "margin_pct": 9
+      },
+      "hero_visual": "低饱和莫兰迪藕粉/雾灰配色与耳机外壳完全统一，将亲民价位耳机塑造成美妆级配饰",
+      "craft_materials": [
+        "低饱和专色白卡",
+        "柔和哑面保护油",
+        "环保纸基悬挂结构",
+        "圆角柔化切口"
+      ],
+      "aesthetic_takeaway": "用美妆与生活杂货的低饱和色盘破局传统黑灰3C卖场，精准击中年轻女性与通勤族。",
+      "anti_pattern_avoided": "避免百元级耳机常见的高反光红黑塑料感吊卡。"
+    }
+  ]
+}

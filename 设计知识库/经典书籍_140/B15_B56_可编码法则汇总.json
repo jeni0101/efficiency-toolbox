@@ -1,0 +1,1008 @@
+{
+  "schema_version": "1.0.0",
+  "group_id": "B15_B56",
+  "group_name": "版式排印、网格系统、信息视觉与日本/华语平面设计经典（42书）",
+  "source_books_jsonl": "B15_B56_版式排印与网格42书.jsonl",
+  "book_id_range": "B15..B56",
+  "book_count": 42,
+  "rule_count": 68,
+  "category_counts": {
+    "tracking": 10,
+    "vertical_chinese": 8,
+    "bleed_type": 7,
+    "grid_proportion": 10,
+    "info_chart": 8,
+    "visual_jump_rate": 9,
+    "negative_space": 8,
+    "ui_hierarchy": 8
+  },
+  "codable_rules": [
+    {
+      "rule_id": "TYPO-TRK-001",
+      "source_book_id": "B17",
+      "category": "tracking",
+      "name": "全大写英文标题字距强制补偿",
+      "metric": "uppercase_tracking_em",
+      "threshold": {
+        "min": 0.06,
+        "recommended": 0.1,
+        "max": 0.15
+      },
+      "condition": "text.is_latin and text.is_all_caps and text.length <= 40",
+      "severity": "error",
+      "action": "将全大写英文短标/副标 tracking 设为 +0.06em 至 +0.15em，避免字偶粘连成黑块。"
+    },
+    {
+      "rule_id": "TYPO-TRK-002",
+      "source_book_id": "B23",
+      "category": "tracking",
+      "name": "小字号正文严禁负字距",
+      "metric": "body_small_tracking_em",
+      "threshold": {
+        "min": 0.0,
+        "recommended": 0.02,
+        "max": 0.05
+      },
+      "condition": "text.size_pt <= 12",
+      "severity": "error",
+      "action": "小字号正文（尤其柔印/塑料软膜 ≤7pt 说明文字）tracking ≥ 0.00em，推荐 +0.02~+0.04em 抗扩墨。"
+    },
+    {
+      "rule_id": "TYPO-TRK-003",
+      "source_book_id": "B25",
+      "category": "tracking",
+      "name": "西文小写正文禁止过度拉宽字距",
+      "metric": "lowercase_body_tracking_em",
+      "threshold": {
+        "min": -0.01,
+        "recommended": 0.0,
+        "max": 0.02
+      },
+      "condition": "text.is_latin and text.is_body_paragraph",
+      "severity": "warning",
+      "action": "保持西文小写正文自然字距（-0.01~+0.02em），避免词形轮廓被打散。"
+    },
+    {
+      "rule_id": "TYPO-TRK-004",
+      "source_book_id": "B22",
+      "category": "tracking",
+      "name": "超大展示标题紧凑收拢字距",
+      "metric": "display_title_tracking_em",
+      "threshold": {
+        "min": -0.04,
+        "recommended": -0.02,
+        "max": 0.0
+      },
+      "condition": "text.size_pt >= 36 and text.is_latin and not text.is_all_caps",
+      "severity": "info",
+      "action": "36pt 以上拉丁混排主标题微收字距 -0.01~-0.03em，提升视觉凝聚力。"
+    },
+    {
+      "rule_id": "TYPO-TRK-005",
+      "source_book_id": "B29",
+      "category": "tracking",
+      "name": "实验性先锋超宽字距边界约束",
+      "metric": "experimental_display_tracking_em",
+      "threshold": {
+        "min": 0.2,
+        "recommended": 0.4,
+        "max": 0.8
+      },
+      "condition": "text.role == 'decorative_tagline' and text.char_count <= 18",
+      "severity": "info",
+      "action": "仅允许 ≤18 字符的装饰/品牌口号短语拉宽字距至 +0.20~+0.80em，禁止应用于多行正文。"
+    },
+    {
+      "rule_id": "TYPO-TRK-006",
+      "source_book_id": "B50",
+      "category": "tracking",
+      "name": "中西文及数字混排交界微间距",
+      "metric": "cjk_latin_gap_em",
+      "threshold": {
+        "min": 0.18,
+        "recommended": 0.25,
+        "max": 0.3
+      },
+      "condition": "has_adjacent_cjk_and_latin_or_digit",
+      "severity": "warning",
+      "action": "在汉字与西文/数字边界自动插入 1/4 em（0.20–0.25em）微间距，消除紧贴拥挤感。"
+    },
+    {
+      "rule_id": "TYPO-TRK-007",
+      "source_book_id": "B50",
+      "category": "tracking",
+      "name": "中西文混排视觉等高缩放比",
+      "metric": "latin_to_cjk_scale_ratio",
+      "threshold": {
+        "min": 1.04,
+        "recommended": 1.08,
+        "max": 1.14
+      },
+      "condition": "is_mixed_cjk_latin_run",
+      "severity": "info",
+      "action": "将混排西文字号相对中文字号微调放大至 1.05–1.12× 并光学对齐基线。"
+    },
+    {
+      "rule_id": "TYPO-TRK-008",
+      "source_book_id": "B28",
+      "category": "tracking",
+      "name": "两端对齐词距与字距安全区间",
+      "metric": "justified_word_spacing_pct",
+      "threshold": {
+        "min": 80,
+        "recommended": 100,
+        "max": 133
+      },
+      "condition": "text.align == 'justify'",
+      "severity": "warning",
+      "action": "两端对齐时将词距锁定在 80%–133%，字距微调限 -2%~+3%，超限则切换左对齐。"
+    },
+    {
+      "rule_id": "TYPO-TRK-009",
+      "source_book_id": "B34",
+      "category": "tracking",
+      "name": "大字标负空间面积均衡度",
+      "metric": "inter_letter_white_area_cv",
+      "threshold": {
+        "max": 0.15
+      },
+      "condition": "text.role == 'brand_wordmark' or text.size_pt >= 48",
+      "severity": "warning",
+      "action": "对斜画/敞口字偶（AV/VA/LT/To）执行字偶紧缩，控制字母间负空间变异系数 ≤15%。"
+    },
+    {
+      "rule_id": "TYPO-TRK-010",
+      "source_book_id": "B33",
+      "category": "tracking",
+      "name": "严禁非等比横向压扁字体",
+      "metric": "horizontal_scale_pct",
+      "threshold": {
+        "min": 95,
+        "recommended": 100,
+        "max": 105
+      },
+      "condition": "all_text_elements",
+      "severity": "error",
+      "action": "禁止将字体横向缩放低于 95% 或高于 105%；狭长包装请直接调用原生 Condensed 字重。"
+    },
+    {
+      "rule_id": "TYPO-VRT-001",
+      "source_book_id": "B41",
+      "category": "vertical_chinese",
+      "name": "竖排中文行距放大阈值",
+      "metric": "vertical_cjk_leading_ratio",
+      "threshold": {
+        "min": 1.6,
+        "recommended": 1.8,
+        "max": 2.2
+      },
+      "condition": "text.writing_mode == 'vertical-rl' and text.is_cjk",
+      "severity": "error",
+      "action": "竖排中文必须使用比横排更宽松的行距（1.60–2.20×），防止纵行粘连混淆。"
+    },
+    {
+      "rule_id": "TYPO-VRT-002",
+      "source_book_id": "B41",
+      "category": "vertical_chinese",
+      "name": "竖排中文单列舒适字数上限",
+      "metric": "vertical_cjk_column_chars",
+      "threshold": {
+        "min": 8,
+        "recommended": 18,
+        "max": 28
+      },
+      "condition": "text.writing_mode == 'vertical-rl' and text.is_body_paragraph",
+      "severity": "warning",
+      "action": "竖排单列控制在 18–28 字以内，超长内容自动拆分为多列并右起向左排列。"
+    },
+    {
+      "rule_id": "TYPO-VRT-003",
+      "source_book_id": "B41",
+      "category": "vertical_chinese",
+      "name": "竖排标点挤压与位置修正",
+      "metric": "vertical_punctuation_variant",
+      "threshold": {
+        "required_fullwidth_vertical": true
+      },
+      "condition": "text.writing_mode == 'vertical-rl'",
+      "severity": "error",
+      "action": "竖排必须启用竖排专用标点字形（如直引号、右上角句号），禁止横排居中标点错位。"
+    },
+    {
+      "rule_id": "TYPO-VRT-004",
+      "source_book_id": "B53",
+      "category": "vertical_chinese",
+      "name": "竖排古韵诗意副标字距拉宽",
+      "metric": "vertical_poetic_tracking_em",
+      "threshold": {
+        "min": 0.05,
+        "recommended": 0.08,
+        "max": 0.15
+      },
+      "condition": "text.writing_mode == 'vertical-rl' and text.role in ('subtitle','poem')",
+      "severity": "info",
+      "action": "竖排茶叶/国风副标适当拉开字距 +0.05~+0.15em，营造舒缓雅致的呼吸节奏。"
+    },
+    {
+      "rule_id": "TYPO-VRT-005",
+      "source_book_id": "B43",
+      "category": "vertical_chinese",
+      "name": "竖排汉字视觉中轴对齐误差",
+      "metric": "vertical_center_offset_pct",
+      "threshold": {
+        "max": 2.0
+      },
+      "condition": "text.writing_mode == 'vertical-rl' and text.role == 'brand_wordmark'",
+      "severity": "warning",
+      "action": "手工校准竖排标准字（如“一/口/十”）视觉重心偏移 ≤2%，避免字列蛇形扭曲。"
+    },
+    {
+      "rule_id": "TYPO-VRT-006",
+      "source_book_id": "B54",
+      "category": "vertical_chinese",
+      "name": "横排中文典籍呼吸行距",
+      "metric": "horizontal_cjk_leading_ratio",
+      "threshold": {
+        "min": 1.5,
+        "recommended": 1.65,
+        "max": 1.85
+      },
+      "condition": "text.writing_mode == 'horizontal-tb' and text.is_cjk and text.is_body_paragraph",
+      "severity": "warning",
+      "action": "中文正文行距比锁定在 1.50–1.85 区间，保证块状汉字的通透呼吸通道。"
+    },
+    {
+      "rule_id": "TYPO-VRT-007",
+      "source_book_id": "B53",
+      "category": "vertical_chinese",
+      "name": "竖排落款印章视觉面积上限",
+      "metric": "seal_area_ratio_pct",
+      "threshold": {
+        "min": 0.5,
+        "recommended": 2.0,
+        "max": 4.0
+      },
+      "condition": "has_traditional_seal_element",
+      "severity": "warning",
+      "action": "朱文/白文压角印章面积控制在版面 0.5%–4.0%，仅作重心平衡与点睛。"
+    },
+    {
+      "rule_id": "TYPO-VRT-008",
+      "source_book_id": "B41",
+      "category": "vertical_chinese",
+      "name": "竖排混排短数字纵中横处理",
+      "metric": "tate_chu_yoko_max_digits",
+      "threshold": {
+        "max": 2
+      },
+      "condition": "text.writing_mode == 'vertical-rl' and text.contains_digits",
+      "severity": "info",
+      "action": "1–2 位数字（如“12月”“08”）采用纵中横横排嵌于竖列，≥3 位数字顺时针旋转 90°。"
+    },
+    {
+      "rule_id": "TYPO-BLD-001",
+      "source_book_id": "B24",
+      "category": "bleed_type",
+      "name": "装饰性出血大字裁切深度比例",
+      "metric": "bleed_type_crop_ratio_pct",
+      "threshold": {
+        "min": 10,
+        "recommended": 22,
+        "max": 35
+      },
+      "condition": "text.role == 'bleed_background_display'",
+      "severity": "warning",
+      "action": "出血裁切装饰字被刀线裁掉比例宜在 10%–35%，既体现破界张力又保留可识别字形骨架。"
+    },
+    {
+      "rule_id": "TYPO-BLD-002",
+      "source_book_id": "B27",
+      "category": "bleed_type",
+      "name": "功能关键文字安全边距（包装印前）",
+      "metric": "critical_text_safe_margin_mm",
+      "threshold": {
+        "min": 3.0,
+        "recommended": 5.0
+      },
+      "condition": "medium == 'print_packaging' and text.is_critical",
+      "severity": "error",
+      "action": "品牌名、品名、净含量、条码与法规文字距裁切刀线/折线安全边距 ≥3mm（推荐 ≥5mm）。"
+    },
+    {
+      "rule_id": "TYPO-BLD-003",
+      "source_book_id": "B18",
+      "category": "bleed_type",
+      "name": "出血背景字与前景文字对比度分离",
+      "metric": "bleed_bg_to_fg_contrast",
+      "threshold": {
+        "min": 4.5
+      },
+      "condition": "has_foreground_text_over_bleed_type",
+      "severity": "error",
+      "action": "前景关键文字覆盖在出血底纹字上时，两者明度对比度必须 ≥4.5:1（推荐底纹字压低至 6%–15% 不透明度）。"
+    },
+    {
+      "rule_id": "TYPO-BLD-004",
+      "source_book_id": "B24",
+      "category": "bleed_type",
+      "name": "满版底纹/色块印前出血延展量",
+      "metric": "print_bleed_extension_mm",
+      "threshold": {
+        "min": 3.0,
+        "recommended": 3.0,
+        "max": 5.0
+      },
+      "condition": "element.touches_trim_edge and medium == 'print_packaging'",
+      "severity": "error",
+      "action": "所有触及刀线的出血色块与出血字矢量须向外延展 3mm（瓦楞大箱 5mm），严防露白边。"
+    },
+    {
+      "rule_id": "TYPO-BLD-005",
+      "source_book_id": "B55",
+      "category": "bleed_type",
+      "name": "禁止关键信息跨折线或出血裁切",
+      "metric": "critical_text_intersects_crease",
+      "threshold": {
+        "allowed": false
+      },
+      "condition": "text.is_critical",
+      "severity": "error",
+      "action": "品名、成分表、生产日期与二维码严禁跨越包装压痕线/中缝/刀线。"
+    },
+    {
+      "rule_id": "TYPO-BLD-006",
+      "source_book_id": "B24",
+      "category": "bleed_type",
+      "name": "出血字最小可识别笔画特征保留",
+      "metric": "bleed_type_visible_stem_ratio",
+      "threshold": {
+        "min": 0.65
+      },
+      "condition": "text.role == 'bleed_background_display'",
+      "severity": "info",
+      "action": "裁切后仍须保留每个关键字符 ≥65% 的主体结构，防止被误读成无意义杂色块。"
+    },
+    {
+      "rule_id": "TYPO-BLD-007",
+      "source_book_id": "B42",
+      "category": "bleed_type",
+      "name": "模切开窗内衬套位公差安全距",
+      "metric": "diecut_window_margin_mm",
+      "threshold": {
+        "min": 2.5,
+        "recommended": 4.0
+      },
+      "condition": "has_diecut_window",
+      "severity": "warning",
+      "action": "围绕包装模切开窗排布的文字与描边框距窗缘 ≥2.5mm（推荐 4mm），容忍模切误差。"
+    },
+    {
+      "rule_id": "TYPO-GRD-001",
+      "source_book_id": "B16",
+      "category": "grid_proportion",
+      "name": "DIN √2 标准比例画幅锚定",
+      "metric": "aspect_ratio_din_sqrt2_tol",
+      "threshold": {
+        "target": 1.414,
+        "tolerance_pct": 5.0
+      },
+      "condition": "layout.style in ('swiss','modern_industrial','manual')",
+      "severity": "info",
+      "action": "画幅/内贴标长宽比优选 √2（1:1.414），确保多尺寸等比缩放不失调。"
+    },
+    {
+      "rule_id": "TYPO-GRD-002",
+      "source_book_id": "B17",
+      "category": "grid_proportion",
+      "name": "经典 2:3:4:6 不等宽边距比例",
+      "metric": "margin_ratio_inner_top_outer_bottom",
+      "threshold": {
+        "ratio": [
+          2,
+          3,
+          4,
+          6
+        ],
+        "tolerance_pct": 12.0
+      },
+      "condition": "layout.style in ('editorial','luxury_book_box','classic')",
+      "severity": "info",
+      "action": "书型礼盒与精装说明卡遵循内:天:外:地 ≈ 2:3:4:6，天窄地宽托举视觉重心。"
+    },
+    {
+      "rule_id": "TYPO-GRD-003",
+      "source_book_id": "B20",
+      "category": "grid_proportion",
+      "name": "黄金分割焦点锚点容差",
+      "metric": "focal_anchor_golden_offset_pct",
+      "threshold": {
+        "targets": [
+          0.382,
+          0.618
+        ],
+        "tolerance_pct": 3.5
+      },
+      "condition": "layout.has_primary_focal",
+      "severity": "info",
+      "action": "主标识或核心视觉焦点优先吸附至 0.382 / 0.618 黄金分割线（误差 ≤3.5%）。"
+    },
+    {
+      "rule_id": "TYPO-GRD-004",
+      "source_book_id": "B26",
+      "category": "grid_proportion",
+      "name": "网格元素边界吸附合规率",
+      "metric": "grid_compliance_ratio",
+      "threshold": {
+        "min": 0.8,
+        "recommended": 0.9
+      },
+      "condition": "layout.has_grid",
+      "severity": "warning",
+      "action": "版面 ≥80% 的文本与图形左缘/底缘须吸附至明确网格线，避免“骑线漂移”。"
+    },
+    {
+      "rule_id": "TYPO-GRD-005",
+      "source_book_id": "B26",
+      "category": "grid_proportion",
+      "name": "槽距与行高/栏宽联动约束",
+      "metric": "gutter_to_column_width_ratio",
+      "threshold": {
+        "min": 0.1,
+        "recommended": 0.14,
+        "max": 0.2
+      },
+      "condition": "layout.columns >= 2",
+      "severity": "info",
+      "action": "水平槽距维持在单栏宽的 10%–20%，垂直槽距锁定为正文行高的整数倍（1× 或 2×）。"
+    },
+    {
+      "rule_id": "TYPO-GRD-006",
+      "source_book_id": "B21",
+      "category": "grid_proportion",
+      "name": "多栏复合模数整除原则",
+      "metric": "lcm_compatible_units",
+      "threshold": {
+        "allowed_divisors": [
+          2,
+          3,
+          4,
+          6
+        ]
+      },
+      "condition": "layout.is_multi_sku_system",
+      "severity": "info",
+      "action": "品牌系列包装采用可同时整除 2/3/4/6 栏的复合模数单元网格，适配全尺寸 SKU。"
+    },
+    {
+      "rule_id": "TYPO-GRD-007",
+      "source_book_id": "B19",
+      "category": "grid_proportion",
+      "name": "构图系统混用数量上限",
+      "metric": "active_composition_systems_count",
+      "threshold": {
+        "max": 2
+      },
+      "condition": "all_layouts",
+      "severity": "warning",
+      "action": "单版面最多允许 1 个主导构图系统 + 1 个辅助系统（如 Grid + Axial），严禁 3 套以上混战。"
+    },
+    {
+      "rule_id": "TYPO-GRD-008",
+      "source_book_id": "B27",
+      "category": "grid_proportion",
+      "name": "多面包装展开水平基准带连续性",
+      "metric": "horizon_band_delta_mm",
+      "threshold": {
+        "max": 1.0
+      },
+      "condition": "medium == 'print_packaging' and layout.panel_count >= 2",
+      "severity": "warning",
+      "action": "正-侧-背相邻展面的主腰线/品名基线垂直高度误差 ≤1mm，确保货架连贯陈列。"
+    },
+    {
+      "rule_id": "TYPO-GRD-009",
+      "source_book_id": "B30",
+      "category": "grid_proportion",
+      "name": "圆弧与尖角光学过冲补偿",
+      "metric": "optical_overshoot_pct",
+      "threshold": {
+        "min": 1.5,
+        "recommended": 2.2,
+        "max": 3.0
+      },
+      "condition": "element.is_custom_wordmark_or_icon",
+      "severity": "info",
+      "action": "定制字标圆弧（O/C/S）与尖角（A/V）超出基准线/字高线 1.5%–3.0%，校正光学矮小错觉。"
+    },
+    {
+      "rule_id": "TYPO-GRD-010",
+      "source_book_id": "B31",
+      "category": "grid_proportion",
+      "name": "功能图标组描边与画布比例统一",
+      "metric": "icon_stroke_to_canvas_ratio",
+      "threshold": {
+        "min": 0.06,
+        "recommended": 0.08,
+        "max": 0.1
+      },
+      "condition": "element.role == 'functional_icon_set'",
+      "severity": "warning",
+      "action": "同组包装功能图标（防潮/回收/保质期）统一正方形网格，描边线宽占边长 6%–10%。"
+    },
+    {
+      "rule_id": "TYPO-CHT-001",
+      "source_book_id": "B36",
+      "category": "info_chart",
+      "name": "数据墨水比下限（剔除图表垃圾）",
+      "metric": "data_ink_ratio",
+      "threshold": {
+        "min": 0.7,
+        "recommended": 0.85
+      },
+      "condition": "element.is_data_chart",
+      "severity": "warning",
+      "action": "移除 3D 立体阴影、粗边框与重底纹，确保用于呈现真实数据的墨水/像素占比 ≥70%。"
+    },
+    {
+      "rule_id": "TYPO-CHT-002",
+      "source_book_id": "B36",
+      "category": "info_chart",
+      "name": "测谎因子诚实比例区间",
+      "metric": "lie_factor",
+      "threshold": {
+        "min": 0.95,
+        "recommended": 1.0,
+        "max": 1.05
+      },
+      "condition": "element.is_data_chart",
+      "severity": "error",
+      "action": "严禁截断零轴或非等比缩放放大差异，图形视觉变化与真实数值变化比锁定 [0.95, 1.05]。"
+    },
+    {
+      "rule_id": "TYPO-CHT-003",
+      "source_book_id": "B37",
+      "category": "info_chart",
+      "name": "微小多图尺度严格统一",
+      "metric": "small_multiples_scale_variance",
+      "threshold": {
+        "max": 0.0
+      },
+      "condition": "chart.type == 'small_multiples'",
+      "severity": "error",
+      "action": "同组 3–12 个并列微图表必须锁定 100% 一致的坐标上下限与图形尺寸。"
+    },
+    {
+      "rule_id": "TYPO-CHT-004",
+      "source_book_id": "B39",
+      "category": "info_chart",
+      "name": "图表高饱和强调色面积预算",
+      "metric": "chart_accent_area_pct",
+      "threshold": {
+        "max": 15.0,
+        "recommended": 10.0
+      },
+      "condition": "element.is_data_chart",
+      "severity": "warning",
+      "action": "85% 以上背景数据退至中性灰，仅用 1 种强调色高亮 1 个关键结论（面积 ≤15%）。"
+    },
+    {
+      "rule_id": "TYPO-CHT-005",
+      "source_book_id": "B28",
+      "category": "info_chart",
+      "name": "营养表与数据列强制等宽数字",
+      "metric": "uses_tabular_nums",
+      "threshold": {
+        "required": true
+      },
+      "condition": "element.is_numeric_table",
+      "severity": "error",
+      "action": "配料表、营养成分表及价格表强制启用 tabular-nums（等宽对齐数字）并右对齐小数点。"
+    },
+    {
+      "rule_id": "TYPO-CHT-006",
+      "source_book_id": "B36",
+      "category": "info_chart",
+      "name": "辅助网格线浅灰弱化约束",
+      "metric": "chart_gridline_black_pct",
+      "threshold": {
+        "max": 10.0,
+        "recommended": 6.0
+      },
+      "condition": "chart.has_gridlines",
+      "severity": "info",
+      "action": "图表背景网格线透明度或黑度 ≤10%，线宽 ≤0.5pt，避免抢夺数据主体视线。"
+    },
+    {
+      "rule_id": "TYPO-CHT-007",
+      "source_book_id": "B38",
+      "category": "info_chart",
+      "name": "KPI 关键数字与标签字号比",
+      "metric": "kpi_to_label_scale_ratio",
+      "threshold": {
+        "min": 2.5,
+        "recommended": 3.0,
+        "max": 4.0
+      },
+      "condition": "element.role == 'kpi_callout'",
+      "severity": "info",
+      "action": "营养卖点/仪表盘关键数字与解释标签字号比拉至 2.5–4.0×，3 秒内直达结论。"
+    },
+    {
+      "rule_id": "TYPO-CHT-008",
+      "source_book_id": "B36",
+      "category": "info_chart",
+      "name": "直接标注替代孤立图例",
+      "metric": "prefers_direct_labeling",
+      "threshold": {
+        "max_series_for_direct_label": 5
+      },
+      "condition": "element.is_data_chart and chart.series_count <= 5",
+      "severity": "info",
+      "action": "数据系列 ≤5 条时直接将标签贴在曲线/柱体末端，降低眼球往返图例的认知成本。"
+    },
+    {
+      "rule_id": "TYPO-JMP-001",
+      "source_book_id": "B51",
+      "category": "visual_jump_rate",
+      "name": "高奢/极简风格视觉跳跃率区间",
+      "metric": "jump_rate_luxury",
+      "threshold": {
+        "min": 1.5,
+        "recommended": 1.9,
+        "max": 2.4
+      },
+      "condition": "brand.tier in ('luxury','minimalist','editorial')",
+      "severity": "info",
+      "action": "高奢与书刊包装主标题/正文字号比控制在 1.5–2.4×，保持克制优雅的阶层感。"
+    },
+    {
+      "rule_id": "TYPO-JMP-002",
+      "source_book_id": "B51",
+      "category": "visual_jump_rate",
+      "name": "快消/促销风格高跳跃率区间",
+      "metric": "jump_rate_fmcg_promo",
+      "threshold": {
+        "min": 3.0,
+        "recommended": 4.2,
+        "max": 6.0
+      },
+      "condition": "brand.tier in ('fmcg_snack','promo','pop')",
+      "severity": "info",
+      "action": "零食与促销包装主标/正文高度比拉大至 3.0–6.0×，引爆货架第一眼冲击。"
+    },
+    {
+      "rule_id": "TYPO-JMP-003",
+      "source_book_id": "B22",
+      "category": "visual_jump_rate",
+      "name": "相邻信息层级最小字号断层",
+      "metric": "adjacent_tier_scale_min",
+      "threshold": {
+        "min": 1.25,
+        "recommended": 1.5
+      },
+      "condition": "layout.tier_count >= 2",
+      "severity": "warning",
+      "action": "相邻两个重要层级字号比至少 ≥1.25×（推荐 1.50×），消除主次暧昧不清的“1.1× 伪层级”。"
+    },
+    {
+      "rule_id": "TYPO-JMP-004",
+      "source_book_id": "B23",
+      "category": "visual_jump_rate",
+      "name": "同屏字重对比最小跨度",
+      "metric": "font_weight_contrast_step",
+      "threshold": {
+        "min": 200,
+        "recommended": 300
+      },
+      "condition": "uses_weight_for_hierarchy",
+      "severity": "warning",
+      "action": "依赖字重区分层级时至少跨 2 档（如 400 Regular 配 700 Bold，避开 400 配 500）。"
+    },
+    {
+      "rule_id": "TYPO-JMP-005",
+      "source_book_id": "B15",
+      "category": "visual_jump_rate",
+      "name": "单版面核心字体家族数量上限",
+      "metric": "font_family_count",
+      "threshold": {
+        "min": 1,
+        "recommended": 2,
+        "max": 3
+      },
+      "condition": "all_layouts",
+      "severity": "error",
+      "action": "单版面字体家族严格控制在 1–2 套（极限 3 套，如中文主标+中文正文+西文辅助）。"
+    },
+    {
+      "rule_id": "TYPO-JMP-006",
+      "source_book_id": "B44",
+      "category": "visual_jump_rate",
+      "name": "主展面品名字高最小占比",
+      "metric": "product_name_height_pct",
+      "threshold": {
+        "min": 10.0,
+        "recommended": 14.0,
+        "max": 22.0
+      },
+      "condition": "medium == 'print_packaging' and panel.is_front",
+      "severity": "warning",
+      "action": "快消包装正面品名高度宜占主展面高度的 10%–22%，保证 1.5–3 米货架秒读。"
+    },
+    {
+      "rule_id": "TYPO-JMP-007",
+      "source_book_id": "B32",
+      "category": "visual_jump_rate",
+      "name": "高对比衬线体最小正文字号",
+      "metric": "high_contrast_serif_min_pt",
+      "threshold": {
+        "min": 10.0,
+        "recommended": 12.0
+      },
+      "condition": "font.stroke_contrast_ratio >= 3.5",
+      "severity": "error",
+      "action": "高对比扩张体（如 Didone/Bodoni）最小字号 ≥10pt，防止细横画在印刷中折断丢失。"
+    },
+    {
+      "rule_id": "TYPO-JMP-008",
+      "source_book_id": "B15",
+      "category": "visual_jump_rate",
+      "name": "舒适阅读单行字符长度范围",
+      "metric": "measure_cpl_latin",
+      "threshold": {
+        "min": 45,
+        "recommended": 55,
+        "max": 70
+      },
+      "condition": "text.is_body_paragraph and text.is_latin",
+      "severity": "warning",
+      "action": "拉丁正文单行控制在 45–70 字符（等效中文 22–34 字），禁止通栏超长文本墙。"
+    },
+    {
+      "rule_id": "TYPO-JMP-009",
+      "source_book_id": "B45",
+      "category": "visual_jump_rate",
+      "name": "正面主视觉焦点唯一性约束",
+      "metric": "primary_focal_count",
+      "threshold": {
+        "min": 1,
+        "max": 1
+      },
+      "condition": "panel.is_front",
+      "severity": "warning",
+      "action": "贯彻“One Icon Rule”：主展面只允许 1 个最高权重视觉焦点，其余卖点降阶收拢。"
+    },
+    {
+      "rule_id": "TYPO-NSP-001",
+      "source_book_id": "B15",
+      "category": "negative_space",
+      "name": "现代理性排版留白率基线",
+      "metric": "whitespace_ratio_pct",
+      "threshold": {
+        "min": 35.0,
+        "recommended": 45.0,
+        "max": 60.0
+      },
+      "condition": "layout.style in ('swiss','modern','clean_ui')",
+      "severity": "warning",
+      "action": "常规现代排版与工具 UI 留白面积建议保持在 35%–60%，营造清爽呼吸感。"
+    },
+    {
+      "rule_id": "TYPO-NSP-002",
+      "source_book_id": "B40",
+      "category": "negative_space",
+      "name": "东方高奢极简高阶留白率",
+      "metric": "luxury_whitespace_ratio_pct",
+      "threshold": {
+        "min": 55.0,
+        "recommended": 68.0,
+        "max": 82.0
+      },
+      "condition": "brand.tier in ('zen_luxury','fine_tea','high_skincare')",
+      "severity": "info",
+      "action": "极简高端包装留白占比达 55%–82%，以大面积材质肌理承托微小精致标识。"
+    },
+    {
+      "rule_id": "TYPO-NSP-003",
+      "source_book_id": "B51",
+      "category": "negative_space",
+      "name": "格式塔组间与组内间距比",
+      "metric": "proximity_gap_ratio_out_over_in",
+      "threshold": {
+        "min": 2.0,
+        "recommended": 2.5
+      },
+      "condition": "layout.has_grouped_elements",
+      "severity": "error",
+      "action": "组间空白 g_out 与组内空白 g_in 比值必须 ≥2.0（推荐 ≥2.5），彻底消除阅读错行归属。"
+    },
+    {
+      "rule_id": "TYPO-NSP-004",
+      "source_book_id": "B49",
+      "category": "negative_space",
+      "name": "双关图底反转面积平衡区间",
+      "metric": "figure_ground_ratio",
+      "threshold": {
+        "min": 0.45,
+        "recommended": 0.5,
+        "max": 0.55
+      },
+      "condition": "graphic.type == 'figure_ground_illusion'",
+      "severity": "info",
+      "action": "正负形双关创意中前景与背景面积比控制在 45:55 至 55:45，触发瞬间反转惊喜。"
+    },
+    {
+      "rule_id": "TYPO-NSP-005",
+      "source_book_id": "B27",
+      "category": "negative_space",
+      "name": "图文面积黄金配比",
+      "metric": "hero_visual_area_ratio_pct",
+      "threshold": {
+        "min": 40.0,
+        "recommended": 55.0,
+        "max": 65.0
+      },
+      "condition": "layout.has_hero_image",
+      "severity": "info",
+      "action": "主体配图占版心面积 40%–65% 最具视觉吸引力，避免多张等大碎图瓜分视线。"
+    },
+    {
+      "rule_id": "TYPO-NSP-006",
+      "source_book_id": "B40",
+      "category": "negative_space",
+      "name": "极简正面文字行数上限",
+      "metric": "front_panel_text_lines_max",
+      "threshold": {
+        "max": 3,
+        "recommended": 2
+      },
+      "condition": "brand.tier in ('zen_luxury','minimalist') and panel.is_front",
+      "severity": "info",
+      "action": "极简高端主展面核心文字块 ≤3 行（品牌名/品名/净含量），法规参数全部收归背面。"
+    },
+    {
+      "rule_id": "TYPO-NSP-007",
+      "source_book_id": "B18",
+      "category": "negative_space",
+      "name": "黑白高对比结构面积比",
+      "metric": "dark_to_light_area_ratio",
+      "threshold": {
+        "min": 0.3,
+        "recommended": 0.4,
+        "max": 0.5
+      },
+      "condition": "layout.style == 'monochrome_geometric'",
+      "severity": "info",
+      "action": "黑白点线面极简构图中深色实体占画布 30%–50%，形成锐利鲜明的远距识别力。"
+    },
+    {
+      "rule_id": "TYPO-NSP-008",
+      "source_book_id": "B47",
+      "category": "negative_space",
+      "name": "几何色块三色面积分配律",
+      "metric": "triadic_color_area_split",
+      "threshold": {
+        "dominant_pct": 60,
+        "secondary_pct": 30,
+        "accent_pct": 10
+      },
+      "condition": "layout.color_count == 3",
+      "severity": "info",
+      "action": "三色构成遵循主 60% / 辅 30% / 点缀 10% 基准，杜绝三色均分造成主次冲突。"
+    },
+    {
+      "rule_id": "TYPO-UIH-001",
+      "source_book_id": "B24",
+      "category": "ui_hierarchy",
+      "name": "叠层透明组件最小文字对比度",
+      "metric": "wcag_contrast_ratio",
+      "threshold": {
+        "min": 4.5,
+        "large_text_min": 3.0
+      },
+      "condition": "medium == 'digital_ui' and element.is_text",
+      "severity": "error",
+      "action": "UI 正文与背景对比度 ≥4.5:1（大字 ≥3.0:1），半透明卡片叠层须实时核验背景透出后的最差对比度。"
+    },
+    {
+      "rule_id": "TYPO-UIH-002",
+      "source_book_id": "B27",
+      "category": "ui_hierarchy",
+      "name": "数字界面容器安全内边距基准",
+      "metric": "ui_safe_padding_px",
+      "threshold": {
+        "min": 16,
+        "recommended": 20,
+        "max": 24
+      },
+      "condition": "medium == 'digital_ui' and element.is_panel_or_card",
+      "severity": "warning",
+      "action": "面板与卡片容器内边距至少 16px（推荐 20–24px），拒绝文字贴边拥挤。"
+    },
+    {
+      "rule_id": "TYPO-UIH-003",
+      "source_book_id": "B45",
+      "category": "ui_hierarchy",
+      "name": "单分组高频操作选项数上限",
+      "metric": "ui_action_group_count",
+      "threshold": {
+        "min": 3,
+        "recommended": 5,
+        "max": 7
+      },
+      "condition": "medium == 'digital_ui' and element.is_toolbar_or_group",
+      "severity": "warning",
+      "action": "工具栏/弹窗单组平铺选项限制在 3–7 项，其余 80% 低频高级参数折叠收起。"
+    },
+    {
+      "rule_id": "TYPO-UIH-004",
+      "source_book_id": "B39",
+      "category": "ui_hierarchy",
+      "name": "仪表盘语义状态色克制使用",
+      "metric": "ui_semantic_highlight_ratio_pct",
+      "threshold": {
+        "max": 15.0
+      },
+      "condition": "medium == 'digital_ui' and view.is_dashboard",
+      "severity": "warning",
+      "action": "正常态元素保持中性低对比灰，仅对警告/异常/主操作 CTA 施以高饱和语义色（面积 ≤15%）。"
+    },
+    {
+      "rule_id": "TYPO-UIH-005",
+      "source_book_id": "B31",
+      "category": "ui_hierarchy",
+      "name": "UI 功能图标最小渲染像素",
+      "metric": "ui_icon_min_size_px",
+      "threshold": {
+        "min": 16,
+        "recommended": 24
+      },
+      "condition": "medium == 'digital_ui' and element.is_icon",
+      "severity": "warning",
+      "action": "核心可识别 UI 图标 ≥24×24px（纯指示符号极限 ≥16×16px），内留安全边距 ≥12.5%。"
+    },
+    {
+      "rule_id": "TYPO-UIH-006",
+      "source_book_id": "B21",
+      "category": "ui_hierarchy",
+      "name": "UI 字阶系统严格倍数递增",
+      "metric": "ui_type_scale_ratio",
+      "threshold": {
+        "allowed": [
+          1.125,
+          1.2,
+          1.25,
+          1.333
+        ]
+      },
+      "condition": "medium == 'digital_ui'",
+      "severity": "info",
+      "action": "数字界面采用 1.200（Minor Third）或 1.250（Major Third）字阶参数化生成 H1–Caption。"
+    },
+    {
+      "rule_id": "TYPO-UIH-007",
+      "source_book_id": "B24",
+      "category": "ui_hierarchy",
+      "name": "UI 叠层嵌套层级上限",
+      "metric": "ui_transparent_layer_depth",
+      "threshold": {
+        "max": 3
+      },
+      "condition": "medium == 'digital_ui' and element.has_backdrop_or_alpha",
+      "severity": "warning",
+      "action": "卡片与浮层嵌套不超过 3 层，杜绝“套娃阴影卡片汤（Card Soup）”压低信噪比。"
+    },
+    {
+      "rule_id": "TYPO-UIH-008",
+      "source_book_id": "B23",
+      "category": "ui_hierarchy",
+      "name": "UI 小字号禁用超细字重",
+      "metric": "ui_small_text_min_weight",
+      "threshold": {
+        "min": 400
+      },
+      "condition": "medium == 'digital_ui' and text.size_px <= 14",
+      "severity": "error",
+      "action": "14px 及以下界面正文/标签字重必须 ≥400（Regular），严禁使用 Thin(100)/Light(300) 发虚。"
+    }
+  ]
+}

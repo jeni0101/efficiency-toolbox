@@ -637,6 +637,22 @@ namespace Toolbox.AI
         }
     }
 
+    public sealed class AiQuickOption
+    {
+        public string Label { get; set; }
+        public string ReplyText { get; set; }
+        public string Detail { get; set; }
+        public bool IsPrimary { get; set; }
+
+        public AiQuickOption()
+        {
+            Label = "";
+            ReplyText = "";
+            Detail = "";
+            IsPrimary = false;
+        }
+    }
+
     public sealed class AiChatEntry
     {
         public string Id { get; set; }
@@ -677,6 +693,7 @@ namespace Toolbox.AI
         public string NavigateKey { get; set; }
         public string OutputFolder { get; set; }
         public string ReportPath { get; set; }
+        public List<AiQuickOption> QuickOptions { get; set; }
 
         public AiChatEntry()
         {
@@ -710,6 +727,7 @@ namespace Toolbox.AI
             NavigateKey = "";
             OutputFolder = "";
             ReportPath = "";
+            QuickOptions = new List<AiQuickOption>();
         }
     }
 

@@ -885,7 +885,11 @@ namespace Toolbox.AI
                 }
             }
 
+            IList<IAiTool> availableTools = GetAllAvailableTools();
             string systemPrompt = OpenAiClient.BuildSystemPrompt(plugins, attachments, _aliasMap, liveWorkspaceContext);
+            string packGuidance = BuildPackagingPipelineGuidance(availableTools);
+            if (!string.IsNullOrWhiteSpace(packGuidance))
+                systemPrompt = systemPrompt + Environment.NewLine + Environment.NewLine + packGuidance;
 
             // Read user-attached image files (PNG/JPG/WEBP/BMP) for multimodal vision if present
             List<KeyValuePair<string, string>> attachedImages = LoadAttachedVisionImages(attachments);
@@ -954,6 +958,7 @@ namespace Toolbox.AI
             StringBuilder liveThinkSb = new StringBuilder();
             StringBuilder liveTextSb = new StringBuilder();
             bool clearTextOnNextContent = false;
+            List<AiQuickOption> pendingQuickOptions = new List<AiQuickOption>();
 
             OpenAiStreamCallbacks callbacks = new OpenAiStreamCallbacks();
             callbacks.OnRoundStarted = delegate(int round)
@@ -1018,7 +1023,7 @@ namespace Toolbox.AI
                 _settings.Model,
                 historySnapshot,
                 tools,
-                delegate(AiToolCall call, CancellationToken token)
+                async delegate(AiToolCall call, CancellationToken token)
                 {
                     lock (streamSync)
                     {
@@ -1030,7 +1035,9 @@ namespace Toolbox.AI
                         }
                         liveEntry.IsThinkingLive = false;
                     }
-                    return DispatchToolAsync(call.Name, call.Arguments, call.Id, AiEngineSource.Online, liveEntry, token);
+                    AiToolDispatchOutcome dispatch = await DispatchToolAsync(call.Name, call.Arguments, call.Id, AiEngineSource.Online, liveEntry, token).ConfigureAwait(false);
+                    CollectPendingQuickOptions(call.Name, dispatch, pendingQuickOptions, streamSync);
+                    return dispatch;
                 },
                 callbacks,
                 _aliasMap,
@@ -1046,6 +1053,10 @@ namespace Toolbox.AI
                 }
                 if (accumulatedThinkMs > liveEntry.ThinkingDurationMs)
                     liveEntry.ThinkingDurationMs = accumulatedThinkMs;
+                if (res != null && res.Success && pendingQuickOptions.Count > 0)
+                {
+                    liveEntry.QuickOptions = new List<AiQuickOption>(pendingQuickOptions);
+                }
             }
 
             if (res != null)
@@ -2017,7 +2028,314 @@ namespace Toolbox.AI
             if (k == "proof_set_files") return "设置包装校验文件";
             if (k == "proof_run_compare") return "运行包装设计稿校验";
             if (k == "proof_get_result") return "获取包装校验结果";
+            if (k == "packdesign_analyze_brief") return "深度分析包装设计需求";
+            if (k == "packdesign_retouch_product") return "AI 精修客户产品图";
+            if (k == "packdesign_optimize_and_outline") return "位图优化排版并转为曲线";
+            if (k == "packdesign_inquire_brief") return "分析包装需求并拟定方案";
+            if (k == "packdesign_sync_dieline") return "同步当前包装刀线";
+            if (k == "packdesign_configure") return "配置包装视觉与文案";
+            if (k == "packdesign_render_flat") return "渲染包装 2D 平面稿";
+            if (k == "packdesign_generate_image") return "生成 AI 包装平面位图";
             return "执行 " + toolName;
+        }
+
+        /// <summary>
+        /// Builds authoritative 4-stage AI-first bitmap-to-curves packaging design workflow guidance
+        /// whenever the PackagingDesign plugin tools are loaded.
+        /// </summary>
+        public static string BuildPackagingPipelineGuidance(IList<IAiTool> tools)
+        {
+            if (tools == null || tools.Count == 0)
+                return "";
+
+            bool hasPackDesign = false;
+            for (int i = 0; i < tools.Count; i++)
+            {
+                if (tools[i] != null && tools[i].Name != null
+                    && tools[i].Name.StartsWith("packdesign_", StringComparison.OrdinalIgnoreCase))
+                {
+                    hasPackDesign = true;
+                    break;
+                }
+            }
+            if (!hasPackDesign)
+                return "";
+
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine("【包装设计 4 阶段 AI 位图转曲硬规范（中转站生图优先 · 彻底摒弃简陋矢量占位）】");
+            sb.AppendLine("1. **阶段 1 · 需求深度分析与不确定就问 (`packdesign_sync_dieline` + `packdesign_analyze_brief`)**：");
+            sb.AppendLine("   - 收到包装设计指令后，先同步刀线并调用 `packdesign_analyze_brief` 全面检查：品牌/产品文案是否为占位示例、是否上传了需要精修的产品实拍图、视觉风格与色调是否明确、核心卖点/目标市场/认证标识是否齐全。");
+            sb.AppendLine("   - **严格「不懂就问」澄清门禁**：当 `needs_clarification = true`（或 `packdesign_generate_image` 返回 `blocked_before_generation = true`）且用户未明确要求「按推荐方案直接做」时，必须在对话中直接抛出 2–4 条简洁、直击要害的问题等待用户确认（附 3 套差异化方案按钮），**绝对禁止跳过澄清擅自传 `force=true` 或生成占位稿**！");
+            sb.AppendLine("2. **阶段 2 · 中转站生图模型精修客户产品图 + 自动透明抠底 (`packdesign_retouch_product`)**：");
+            sb.AppendLine("   - 需求明确后，若检测到客户上传了产品实拍图（`has_uploaded_product_photo = true` 且 `needs_product_retouch = true`），优先调用 `packdesign_retouch_product` 通过中转站生图模型进行商业棚拍精修并自动抠除纯白杂底转为平滑透明 Alpha 通道 PNG，确保产品自然融入任意深/浅包装盒面。");
+            sb.AppendLine("3. **阶段 3 · 生成商业级包装平面设计位图 (`packdesign_configure` + `packdesign_generate_image`)**：");
+            sb.AppendLine("   - 先调用 `packdesign_configure`（`briefConfirmed = true`，写入完整文案、卖点、规格、认证与清晰创意提示词），随即调用 `packdesign_generate_image`（`mode = \"flat\"`）由中转站生图模型结合精修产品图与刀线比例生成商业级高清包装平面位图（自动联动 6 面协调底纹、高对比背面参数表/认证图标/圆角条码）。");
+            sb.AppendLine("4. **阶段 4 · 2D 显著性/视觉分析 + 位图图形矢量化 + 100% 转曲 (`packdesign_optimize_and_outline`)**：");
+            sb.AppendLine("   - 自动对位图进行 2D 8×12 显著性主体定位与内嵌文字检测（在线时结合 AI Vision 复核），避开主体与已内嵌标题；同时将品牌 Logo 与位图主图形轮廓通过 Marching Squares + 贝塞尔曲线矢量化到 `VectorizedMotifs` 图层，并将全部文字、边框、EAN-13 条码与认证图标 100% 转为真矢量 `<path>` 曲线（零 `<text>` 节点）导出 SVG + PNG。");
+            return sb.ToString().TrimEnd();
+        }
+
+        private static void CollectPendingQuickOptions(
+            string toolName,
+            AiToolDispatchOutcome dispatch,
+            List<AiQuickOption> pendingQuickOptions,
+            object syncObj)
+        {
+            if (pendingQuickOptions == null || string.IsNullOrWhiteSpace(toolName))
+                return;
+            if (!toolName.StartsWith("packdesign_", StringComparison.OrdinalIgnoreCase))
+                return;
+            if (dispatch == null || dispatch.Result == null || dispatch.Result.Data == null)
+                return;
+
+            Dictionary<string, object> data = dispatch.Result.Data;
+            bool needsClarification = false;
+            TryGetArgBool(data, out needsClarification, "needs_clarification", "needsClarification");
+
+            bool isCompletedOutput = (string.Equals(toolName, "packdesign_generate_image", StringComparison.OrdinalIgnoreCase)
+                    || string.Equals(toolName, "packdesign_optimize_and_outline", StringComparison.OrdinalIgnoreCase))
+                && dispatch.Result.Success
+                && !needsClarification
+                && ((dispatch.Result.PreviewPaths != null && dispatch.Result.PreviewPaths.Count > 0)
+                    || data.ContainsKey("curved_svg_path"));
+            if (isCompletedOutput)
+            {
+                lock (syncObj)
+                {
+                    pendingQuickOptions.Clear();
+                }
+                return;
+            }
+
+            List<AiQuickOption> extracted = ExtractQuickOptionsFromPackData(data, needsClarification);
+            if (extracted.Count > 0)
+            {
+                lock (syncObj)
+                {
+                    pendingQuickOptions.Clear();
+                    for (int i = 0; i < extracted.Count && i < 4; i++)
+                        pendingQuickOptions.Add(extracted[i]);
+                }
+            }
+        }
+
+        private static List<AiQuickOption> ExtractQuickOptionsFromPackData(
+            Dictionary<string, object> data,
+            bool needsClarification)
+        {
+            List<AiQuickOption> options = new List<AiQuickOption>();
+            if (data == null)
+                return options;
+
+            object rawOptions = null;
+            foreach (KeyValuePair<string, object> kv in data)
+            {
+                if (string.Equals(kv.Key, "design_options", StringComparison.OrdinalIgnoreCase)
+                    || string.Equals(kv.Key, "designOptions", StringComparison.OrdinalIgnoreCase))
+                {
+                    rawOptions = kv.Value;
+                    break;
+                }
+            }
+
+            bool hasPrimary = false;
+            if (rawOptions != null && !(rawOptions is string))
+            {
+                System.Collections.IEnumerable seq = rawOptions as System.Collections.IEnumerable;
+                if (seq != null)
+                {
+                    foreach (object item in seq)
+                    {
+                        if (options.Count >= 3)
+                            break;
+                        AiQuickOption parsed = ParseQuickOptionItem(item);
+                        if (parsed != null)
+                        {
+                            if (parsed.IsPrimary)
+                                hasPrimary = true;
+                            options.Add(parsed);
+                        }
+                    }
+                }
+            }
+
+            if (options.Count > 0)
+            {
+                if (options.Count < 4)
+                {
+                    AiQuickOption directOpt = new AiQuickOption();
+                    directOpt.Label = "按推荐方案直接 AI 生成";
+                    directOpt.ReplyText = "请按推荐方案（briefConfirmed=true）完成包装参数配置，并直接调用 AI 生成主封面与刀线合版效果图。";
+                    directOpt.Detail = "采用推荐的创意方向，立即配置并调用图像引擎生成主封面与 CAD 精准合版";
+                    directOpt.IsPrimary = !hasPrimary;
+                    options.Add(directOpt);
+                }
+                return options;
+            }
+
+            if (needsClarification)
+            {
+                AiQuickOption optA = new AiQuickOption();
+                optA.Label = "方案A · 极致纯色留白";
+                optA.ReplyText = "我选择「方案A · 极致纯色留白」（textureMode=pure_flat，layoutDirection=minimal_frameless，briefConfirmed=true），大面积纯净无纹留白突出主体，请帮我配置并生成效果图。";
+                optA.Detail = "大面积纯净留白，无暗纹无边框，突出产品主体与克制排版";
+                optA.IsPrimary = false;
+                options.Add(optA);
+
+                AiQuickOption optB = new AiQuickOption();
+                optB.Label = "方案B · 跨面撞色海报";
+                optB.ReplyText = "我选择「方案B · 跨面撞色海报」（textureMode=pure_flat，layoutDirection=color_block_360，briefConfirmed=true），强识别度现代色块与卖点层级，请帮我配置并生成效果图。";
+                optB.Detail = "现代撞色色块与高冲击力卖点构图，适合货架与电商展示";
+                optB.IsPrimary = false;
+                options.Add(optB);
+
+                AiQuickOption optC = new AiQuickOption();
+                optC.Label = "方案C · 高定材质暗纹";
+                optC.ReplyText = "我选择「方案C · 高定材质暗纹」（textureMode=craft_pattern，layoutDirection=luxury_plaque，briefConfirmed=true），搭配克制工艺暗纹与礼盒铭牌构图，请帮我配置并生成效果图。";
+                optC.Detail = "克制触感纸感/暗纹与礼盒铭牌结构，适合精品礼盒定位";
+                optC.IsPrimary = false;
+                options.Add(optC);
+
+                AiQuickOption optDirect = new AiQuickOption();
+                optDirect.Label = "按推荐方案直接 AI 生成";
+                optDirect.ReplyText = "请按最适合当前产品与行业的推荐方案（briefConfirmed=true）完成配置，并直接调用 AI 生成主封面与刀线合版效果图。";
+                optDirect.Detail = "跳过细节追问，直接采用推荐方向生成主视觉与刀线合版";
+                optDirect.IsPrimary = true;
+                options.Add(optDirect);
+            }
+
+            return options;
+        }
+
+        private static AiQuickOption ParseQuickOptionItem(object item)
+        {
+            if (item == null)
+                return null;
+
+            string label = ReadOptionFieldString(item, "label", "title", "name");
+            string subtitle = ReadOptionFieldString(item, "subtitle", "summary", "description");
+            string promptSnippet = ReadOptionFieldString(item, "promptSnippet", "prompt_snippet");
+            string textureMode = ReadOptionFieldString(item, "textureMode", "texture_mode");
+            string layoutDirection = ReadOptionFieldString(item, "layoutDirection", "layout_direction");
+            string replyText = ReadOptionFieldString(item, "replyText", "reply_text");
+            string detail = ReadOptionFieldString(item, "detail");
+            bool isPrimary = ReadOptionFieldBool(item, "isPrimary", "is_primary");
+
+            if (string.IsNullOrWhiteSpace(label) && string.IsNullOrWhiteSpace(replyText))
+                return null;
+
+            if (string.IsNullOrWhiteSpace(label))
+                label = replyText.Trim();
+            else
+                label = label.Trim();
+
+            if (label.Length > 34)
+                label = label.Substring(0, 32).Trim() + "…";
+
+            if (string.IsNullOrWhiteSpace(replyText))
+            {
+                StringBuilder sb = new StringBuilder();
+                sb.Append("我选择「").Append(label).Append("」方案");
+                if (!string.IsNullOrWhiteSpace(subtitle))
+                    sb.Append("（").Append(subtitle.Trim()).Append("）");
+                sb.Append("。请按该方向配置包装参数（briefConfirmed=true");
+                if (!string.IsNullOrWhiteSpace(textureMode))
+                    sb.Append("，textureMode=").Append(textureMode.Trim());
+                if (!string.IsNullOrWhiteSpace(layoutDirection))
+                    sb.Append("，layoutDirection=").Append(layoutDirection.Trim());
+                sb.Append("）");
+                if (!string.IsNullOrWhiteSpace(promptSnippet))
+                    sb.Append("，创意提示：").Append(promptSnippet.Trim());
+                sb.Append("，并立即为我生成包装效果图。");
+                replyText = sb.ToString();
+            }
+            else
+            {
+                replyText = replyText.Trim();
+            }
+
+            if (string.IsNullOrWhiteSpace(detail))
+            {
+                if (!string.IsNullOrWhiteSpace(subtitle) && !string.IsNullOrWhiteSpace(promptSnippet))
+                    detail = subtitle.Trim() + "\n" + promptSnippet.Trim();
+                else if (!string.IsNullOrWhiteSpace(subtitle))
+                    detail = subtitle.Trim();
+                else if (!string.IsNullOrWhiteSpace(promptSnippet))
+                    detail = promptSnippet.Trim();
+                else
+                    detail = replyText;
+            }
+            else
+            {
+                detail = detail.Trim();
+            }
+
+            AiQuickOption opt = new AiQuickOption();
+            opt.Label = label;
+            opt.ReplyText = replyText;
+            opt.Detail = detail;
+            opt.IsPrimary = isPrimary;
+            return opt;
+        }
+
+        private static object ReadOptionFieldRaw(object item, params string[] keys)
+        {
+            if (item == null || keys == null || keys.Length == 0)
+                return null;
+
+            System.Collections.IDictionary dict = item as System.Collections.IDictionary;
+            if (dict != null)
+            {
+                for (int i = 0; i < keys.Length; i++)
+                {
+                    string target = keys[i];
+                    foreach (System.Collections.DictionaryEntry de in dict)
+                    {
+                        string k = de.Key != null ? de.Key.ToString() : "";
+                        if (string.Equals(k, target, StringComparison.OrdinalIgnoreCase) && de.Value != null)
+                            return de.Value;
+                    }
+                }
+                return null;
+            }
+
+            Type t = item.GetType();
+            for (int i = 0; i < keys.Length; i++)
+            {
+                System.Reflection.PropertyInfo prop = t.GetProperty(
+                    keys[i],
+                    System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.IgnoreCase);
+                if (prop != null && prop.CanRead)
+                {
+                    try
+                    {
+                        object v = prop.GetValue(item, null);
+                        if (v != null)
+                            return v;
+                    }
+                    catch
+                    {
+                    }
+                }
+            }
+            return null;
+        }
+
+        private static string ReadOptionFieldString(object item, params string[] keys)
+        {
+            object raw = ReadOptionFieldRaw(item, keys);
+            if (raw == null)
+                return "";
+            return Convert.ToString(raw, CultureInfo.InvariantCulture) ?? "";
+        }
+
+        private static bool ReadOptionFieldBool(object item, params string[] keys)
+        {
+            object raw = ReadOptionFieldRaw(item, keys);
+            if (raw == null)
+                return false;
+            bool b;
+            return OutputPathGuard.TryConvertBool(raw, out b) && b;
         }
 
         private static string FormatToolArgsSummary(Dictionary<string, object> args)

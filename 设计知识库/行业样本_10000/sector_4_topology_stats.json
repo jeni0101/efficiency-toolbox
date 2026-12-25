@@ -1,0 +1,503 @@
+{
+  "sector": "sector_4",
+  "industries_covered": [
+    "I16",
+    "I17",
+    "I18",
+    "I19",
+    "I20"
+  ],
+  "total_samples": 2500,
+  "validation_passed": true,
+  "per_industry": {
+    "I16": {
+      "sample_count": 500,
+      "unique_ids": 500,
+      "unique_brand_sku_pairs": 500,
+      "placeholder_hits": 0,
+      "composition_means": {
+        "whitespace_pct": 41.92,
+        "hero_mass_pct": 42.29,
+        "type_mass_pct": 15.79,
+        "margin_pct": 9.88,
+        "aspect_w_h": 0.725
+      },
+      "layout_topology": {
+        "craft_stamp_woodcut": 97,
+        "quiet_luxury_emboss": 65,
+        "oriental_scroll_plaque": 62,
+        "split_color_poster": 50,
+        "monogram_pattern_frame": 48,
+        "swiss_poster_grid": 40,
+        "apothecary_label_grid": 36,
+        "flavor_series_matrix": 29,
+        "bauhaus_modular_poster": 27,
+        "window_cutout_theater": 26,
+        "editorial_bleed_type": 16,
+        "cyber_tech_blueprint": 4
+      },
+      "typo_lockup": {
+        "serif_contrast_editorial": 121,
+        "condensed_allcaps_tracked": 69,
+        "oversized_display_bleed": 65,
+        "vertical_cjk_seal": 62,
+        "calligraphy_badge": 56,
+        "stacked_bilingual_block": 47,
+        "giant_numeral_anchor": 41,
+        "tabular_mono_data": 39
+      },
+      "hero_mechanism": {
+        "bespoke_illustration": 123,
+        "monogram_emblem": 91,
+        "material_texture_emboss": 59,
+        "color_block_geometry": 59,
+        "photo_studio": 54,
+        "data_infographic_spec": 42,
+        "super_typography": 41,
+        "guilloche_pattern": 31
+      },
+      "panel_continuity": {
+        "wrap_band_360": 165,
+        "framed_back_spec": 146,
+        "inner_lid_story": 92,
+        "subbox_flavor_color_code": 53,
+        "spine_index_code": 23,
+        "diecut_sleeve_reveal": 20,
+        "bleed_edge_type": 1
+      },
+      "price_tier": {
+        "premium": 164,
+        "masstige": 138,
+        "mass": 100,
+        "luxury": 85,
+        "collectible": 13
+      },
+      "channel": {
+        "retail_shelf": 258,
+        "boutique_gift": 191,
+        "dtc_unboxing": 30,
+        "ecommerce": 21
+      },
+      "sub_segments": {
+        "辣椒酱与复合调味": 87,
+        "特级初榨橄榄油与风味油": 78,
+        "日式高汤酱油与发酵调味": 78,
+        "海盐与单源香料": 71,
+        "精酿罐头与佐餐蘸酱": 63,
+        "精品稻米与手工意面": 60,
+        "单源蜂蜜与蜂产品": 38,
+        "东方滋补干货与节令食礼": 25
+      },
+      "top_regions": {
+        "China": 121,
+        "USA": 75,
+        "Japan": 62,
+        "Italy": 50,
+        "Spain": 29,
+        "France": 18,
+        "UK": 14,
+        "Portugal": 9
+      }
+    },
+    "I17": {
+      "sample_count": 500,
+      "unique_ids": 500,
+      "unique_brand_sku_pairs": 500,
+      "placeholder_hits": 0,
+      "composition_means": {
+        "whitespace_pct": 43.2,
+        "hero_mass_pct": 39.34,
+        "type_mass_pct": 17.47,
+        "margin_pct": 9.5,
+        "aspect_w_h": 0.726
+      },
+      "layout_topology": {
+        "apothecary_label_grid": 94,
+        "swiss_poster_grid": 86,
+        "split_color_poster": 67,
+        "quiet_luxury_emboss": 55,
+        "flavor_series_matrix": 38,
+        "cyber_tech_blueprint": 31,
+        "oriental_scroll_plaque": 27,
+        "bauhaus_modular_poster": 27,
+        "craft_stamp_woodcut": 23,
+        "monogram_pattern_frame": 23,
+        "editorial_bleed_type": 18,
+        "window_cutout_theater": 11
+      },
+      "typo_lockup": {
+        "serif_contrast_editorial": 88,
+        "tabular_mono_data": 88,
+        "oversized_display_bleed": 85,
+        "giant_numeral_anchor": 80,
+        "condensed_allcaps_tracked": 71,
+        "stacked_bilingual_block": 44,
+        "vertical_cjk_seal": 27,
+        "calligraphy_badge": 17
+      },
+      "hero_mechanism": {
+        "data_infographic_spec": 133,
+        "color_block_geometry": 113,
+        "super_typography": 80,
+        "bespoke_illustration": 66,
+        "monogram_emblem": 60,
+        "photo_studio": 19,
+        "material_texture_emboss": 17,
+        "guilloche_pattern": 12
+      },
+      "panel_continuity": {
+        "framed_back_spec": 178,
+        "subbox_flavor_color_code": 113,
+        "wrap_band_360": 104,
+        "inner_lid_story": 66,
+        "spine_index_code": 30,
+        "diecut_sleeve_reveal": 9
+      },
+      "price_tier": {
+        "masstige": 159,
+        "premium": 155,
+        "mass": 104,
+        "luxury": 73,
+        "collectible": 9
+      },
+      "channel": {
+        "retail_shelf": 318,
+        "dtc_unboxing": 103,
+        "boutique_gift": 43,
+        "ecommerce": 36
+      },
+      "sub_segments": {
+        "综合维生素与DTC每日营养": 137,
+        "OTC常备药与急救护理": 85,
+        "功能软糖与情绪营养": 74,
+        "益生菌与肠道健康": 68,
+        "口服美容与东方滋补": 51,
+        "汉方草本与精准营养": 48,
+        "细胞抗衰与长寿科学": 37
+      },
+      "top_regions": {
+        "USA": 212,
+        "China": 89,
+        "Japan": 60,
+        "Australia": 25,
+        "UK": 21,
+        "South Korea": 10,
+        "Germany": 7,
+        "New Zealand": 6
+      }
+    },
+    "I18": {
+      "sample_count": 500,
+      "unique_ids": 500,
+      "unique_brand_sku_pairs": 500,
+      "placeholder_hits": 0,
+      "composition_means": {
+        "whitespace_pct": 38.06,
+        "hero_mass_pct": 44.58,
+        "type_mass_pct": 17.36,
+        "margin_pct": 9.05,
+        "aspect_w_h": 0.838
+      },
+      "layout_topology": {
+        "split_color_poster": 90,
+        "swiss_poster_grid": 88,
+        "craft_stamp_woodcut": 75,
+        "apothecary_label_grid": 46,
+        "quiet_luxury_emboss": 46,
+        "flavor_series_matrix": 28,
+        "bauhaus_modular_poster": 26,
+        "editorial_bleed_type": 25,
+        "monogram_pattern_frame": 24,
+        "window_cutout_theater": 21,
+        "cyber_tech_blueprint": 19,
+        "oriental_scroll_plaque": 12
+      },
+      "typo_lockup": {
+        "condensed_allcaps_tracked": 144,
+        "oversized_display_bleed": 124,
+        "serif_contrast_editorial": 123,
+        "stacked_bilingual_block": 37,
+        "giant_numeral_anchor": 34,
+        "tabular_mono_data": 25,
+        "vertical_cjk_seal": 9,
+        "calligraphy_badge": 4
+      },
+      "hero_mechanism": {
+        "bespoke_illustration": 159,
+        "photo_studio": 110,
+        "data_infographic_spec": 109,
+        "super_typography": 57,
+        "color_block_geometry": 44,
+        "monogram_emblem": 14,
+        "material_texture_emboss": 6,
+        "guilloche_pattern": 1
+      },
+      "panel_continuity": {
+        "framed_back_spec": 189,
+        "subbox_flavor_color_code": 157,
+        "inner_lid_story": 70,
+        "spine_index_code": 44,
+        "wrap_band_360": 31,
+        "diecut_sleeve_reveal": 9
+      },
+      "price_tier": {
+        "premium": 269,
+        "masstige": 108,
+        "luxury": 76,
+        "mass": 47
+      },
+      "channel": {
+        "retail_shelf": 332,
+        "ecommerce": 92,
+        "dtc_unboxing": 67,
+        "boutique_gift": 9
+      },
+      "sub_segments": {
+        "猫咪主粮与湿粮罐头": 138,
+        "鲜食生骨肉与低温烘焙": 92,
+        "犬类主粮与全价营养": 90,
+        "猫砂清洁与智能宠物硬件": 73,
+        "宠物零食与冻干肉条": 59,
+        "宠物营养保健与护理": 48
+      },
+      "top_regions": {
+        "USA": 204,
+        "China": 134,
+        "Canada": 43,
+        "Japan": 20,
+        "France": 19,
+        "UK": 17,
+        "New Zealand": 17,
+        "Belgium": 7
+      }
+    },
+    "I19": {
+      "sample_count": 500,
+      "unique_ids": 500,
+      "unique_brand_sku_pairs": 500,
+      "placeholder_hits": 0,
+      "composition_means": {
+        "whitespace_pct": 39.99,
+        "hero_mass_pct": 43.49,
+        "type_mass_pct": 16.53,
+        "margin_pct": 9.38,
+        "aspect_w_h": 0.9
+      },
+      "layout_topology": {
+        "quiet_luxury_emboss": 75,
+        "swiss_poster_grid": 75,
+        "split_color_poster": 63,
+        "window_cutout_theater": 46,
+        "oriental_scroll_plaque": 43,
+        "craft_stamp_woodcut": 40,
+        "bauhaus_modular_poster": 39,
+        "editorial_bleed_type": 37,
+        "cyber_tech_blueprint": 31,
+        "monogram_pattern_frame": 27,
+        "flavor_series_matrix": 15,
+        "apothecary_label_grid": 9
+      },
+      "typo_lockup": {
+        "condensed_allcaps_tracked": 135,
+        "serif_contrast_editorial": 94,
+        "oversized_display_bleed": 84,
+        "giant_numeral_anchor": 80,
+        "vertical_cjk_seal": 47,
+        "tabular_mono_data": 23,
+        "stacked_bilingual_block": 23,
+        "calligraphy_badge": 14
+      },
+      "hero_mechanism": {
+        "bespoke_illustration": 162,
+        "color_block_geometry": 86,
+        "photo_studio": 69,
+        "super_typography": 58,
+        "material_texture_emboss": 49,
+        "monogram_emblem": 38,
+        "data_infographic_spec": 24,
+        "guilloche_pattern": 14
+      },
+      "panel_continuity": {
+        "inner_lid_story": 195,
+        "framed_back_spec": 91,
+        "subbox_flavor_color_code": 89,
+        "spine_index_code": 83,
+        "wrap_band_360": 23,
+        "diecut_sleeve_reveal": 19
+      },
+      "price_tier": {
+        "premium": 205,
+        "masstige": 155,
+        "luxury": 76,
+        "mass": 40,
+        "collectible": 24
+      },
+      "channel": {
+        "retail_shelf": 246,
+        "boutique_gift": 146,
+        "ecommerce": 68,
+        "dtc_unboxing": 40
+      },
+      "sub_segments": {
+        "精密文具与手帐纸品": 118,
+        "益智积木与设计师玩具": 114,
+        "潮玩盲盒与收藏手办": 104,
+        "母婴哺育与婴童护理": 103,
+        "博物馆文创与东方纸品": 61
+      },
+      "top_regions": {
+        "China": 148,
+        "Japan": 103,
+        "USA": 80,
+        "Germany": 35,
+        "Denmark": 23,
+        "France": 16,
+        "UK": 15,
+        "UK / China": 9
+      }
+    },
+    "I20": {
+      "sample_count": 500,
+      "unique_ids": 500,
+      "unique_brand_sku_pairs": 500,
+      "placeholder_hits": 0,
+      "composition_means": {
+        "whitespace_pct": 55.89,
+        "hero_mass_pct": 30.97,
+        "type_mass_pct": 13.13,
+        "margin_pct": 13.21,
+        "aspect_w_h": 1.079
+      },
+      "layout_topology": {
+        "quiet_luxury_emboss": 247,
+        "monogram_pattern_frame": 53,
+        "oriental_scroll_plaque": 45,
+        "swiss_poster_grid": 42,
+        "cyber_tech_blueprint": 31,
+        "craft_stamp_woodcut": 28,
+        "split_color_poster": 22,
+        "bauhaus_modular_poster": 18,
+        "window_cutout_theater": 8,
+        "editorial_bleed_type": 3,
+        "apothecary_label_grid": 2,
+        "flavor_series_matrix": 1
+      },
+      "typo_lockup": {
+        "condensed_allcaps_tracked": 203,
+        "serif_contrast_editorial": 189,
+        "vertical_cjk_seal": 37,
+        "oversized_display_bleed": 23,
+        "calligraphy_badge": 21,
+        "tabular_mono_data": 15,
+        "stacked_bilingual_block": 7,
+        "giant_numeral_anchor": 5
+      },
+      "hero_mechanism": {
+        "monogram_emblem": 211,
+        "material_texture_emboss": 129,
+        "super_typography": 54,
+        "color_block_geometry": 46,
+        "guilloche_pattern": 36,
+        "data_infographic_spec": 12,
+        "bespoke_illustration": 10,
+        "photo_studio": 2
+      },
+      "panel_continuity": {
+        "inner_lid_story": 437,
+        "diecut_sleeve_reveal": 25,
+        "framed_back_spec": 18,
+        "wrap_band_360": 18,
+        "spine_index_code": 2
+      },
+      "price_tier": {
+        "luxury": 195,
+        "collectible": 148,
+        "premium": 94,
+        "masstige": 60,
+        "mass": 3
+      },
+      "channel": {
+        "boutique_gift": 361,
+        "retail_shelf": 93,
+        "dtc_unboxing": 36,
+        "ecommerce": 10
+      },
+      "sub_segments": {
+        "高级珠宝与轻奢首饰": 151,
+        "时尚皮具丝巾与配饰": 124,
+        "高级腕表与收藏时计": 110,
+        "东方黄金玉石与珍珠": 60,
+        "设计师眼镜与太阳镜": 55
+      },
+      "top_regions": {
+        "France": 86,
+        "Switzerland": 73,
+        "China": 71,
+        "USA": 54,
+        "Japan": 39,
+        "Italy": 39,
+        "UK": 22,
+        "Hong Kong, China": 21
+      }
+    }
+  },
+  "combined_distribution": {
+    "layout_topology": {
+      "quiet_luxury_emboss": 488,
+      "swiss_poster_grid": 331,
+      "split_color_poster": 292,
+      "craft_stamp_woodcut": 263,
+      "oriental_scroll_plaque": 189,
+      "apothecary_label_grid": 187,
+      "monogram_pattern_frame": 175,
+      "bauhaus_modular_poster": 137,
+      "cyber_tech_blueprint": 116,
+      "window_cutout_theater": 112,
+      "flavor_series_matrix": 111,
+      "editorial_bleed_type": 99
+    },
+    "typo_lockup": {
+      "condensed_allcaps_tracked": 622,
+      "serif_contrast_editorial": 615,
+      "oversized_display_bleed": 381,
+      "giant_numeral_anchor": 240,
+      "tabular_mono_data": 190,
+      "vertical_cjk_seal": 182,
+      "stacked_bilingual_block": 158,
+      "calligraphy_badge": 112
+    },
+    "hero_mechanism": {
+      "bespoke_illustration": 520,
+      "monogram_emblem": 414,
+      "color_block_geometry": 348,
+      "data_infographic_spec": 320,
+      "super_typography": 290,
+      "material_texture_emboss": 260,
+      "photo_studio": 254,
+      "guilloche_pattern": 94
+    },
+    "panel_continuity": {
+      "inner_lid_story": 860,
+      "framed_back_spec": 622,
+      "subbox_flavor_color_code": 412,
+      "wrap_band_360": 341,
+      "spine_index_code": 182,
+      "diecut_sleeve_reveal": 82,
+      "bleed_edge_type": 1
+    },
+    "price_tier": {
+      "premium": 887,
+      "masstige": 620,
+      "luxury": 505,
+      "mass": 294,
+      "collectible": 194
+    },
+    "channel": {
+      "retail_shelf": 1247,
+      "boutique_gift": 750,
+      "dtc_unboxing": 276,
+      "ecommerce": 227
+    }
+  },
+  "error_count": 0
+}

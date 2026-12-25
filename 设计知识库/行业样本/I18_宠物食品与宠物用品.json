@@ -1,0 +1,1828 @@
+{
+  "industry_id": "I18",
+  "industry_name": "宠物食品与宠物用品",
+  "industry_name_en": "Pet Food, Treats & Pet Care Supplies",
+  "sector": "大健康宠物文创与珠宝配饰",
+  "plugin_category_mapping": "pet",
+  "sample_count": 50,
+  "industry_aesthetic_dna": {
+    "dominant_styles": [
+      "拟人化精品生活美食（Human-Grade Gourmet）",
+      "双边情感幽默插画（Narrative Illustration）",
+      "冷静克制猫系极简（Calm Feline Minimalism）",
+      "犬类视觉科学配色（Canine-Spectrum Color）",
+      "鲜肉烘焙透明成分党（Transparent Ingredient）",
+      "可玩复用二次纸箱（Playable Upcycled Box）"
+    ],
+    "signature_palettes": [
+      {
+        "name": "冷静猫系雾灰暖白",
+        "ground": "#F2F0EC",
+        "secondary": "#C9C5BD",
+        "accent": "#2E3236",
+        "ink": "#181A1C",
+        "usage_ratio": "64/20/10/6"
+      },
+      {
+        "name": "人食级鲜粮暖米陶土",
+        "ground": "#F6EFE4",
+        "secondary": "#D97C54",
+        "accent": "#2F5B48",
+        "ink": "#211D19",
+        "usage_ratio": "56/22/14/8"
+      },
+      {
+        "name": "犬类视觉友好的钴蓝明黄",
+        "ground": "#1E4D8C",
+        "secondary": "#F2C94C",
+        "accent": "#FFFFFF",
+        "ink": "#13233A",
+        "usage_ratio": "54/24/14/8"
+      },
+      {
+        "name": "自然生骨肉冷链墨绿",
+        "ground": "#1F3B32",
+        "secondary": "#E5DFD3",
+        "accent": "#B84232",
+        "ink": "#F6F4EE",
+        "usage_ratio": "52/28/12/8"
+      },
+      {
+        "name": "潮流波普果趣撞色",
+        "ground": "#FFF5E4",
+        "secondary": "#E94E66",
+        "accent": "#3DA35D",
+        "ink": "#241D1D",
+        "usage_ratio": "52/24/16/8"
+      }
+    ],
+    "typography_system": {
+      "cjk_display": "厚重几何黑体与亲和手绘标题结合（思源黑体 Bold、定制拟人圆体、突出含肉率数字）",
+      "latin_display": "俏皮个性衬线或粗壮几何无衬线（Cooper/Fraunces类复古暖体、ITC Avant Garde、定制趣味字标）",
+      "body": "高清晰度配方表格无衬线（Inter / 思源黑体 Regular）",
+      "scale_ratio": "1.618 / 1.5",
+      "tracking_rule": "配方百分比（如92%鲜肉/0谷物）紧密加粗放大，英文品牌字标可适当微宽 +0.03em 呈现家居品格"
+    },
+    "grid_and_whitespace": {
+      "recommended_grid": "双分区情感插画+底部数据栏，或现代杂志居中克制栅格",
+      "margin_pct": 11,
+      "whitespace_pct_range": "36%-62%",
+      "focal_area_pct": 35
+    },
+    "box_structures": [
+      "八边封平底哑光拉链主粮袋（Flat-Bottom Pouch）",
+      "可变形为猫抓板/猫屋的二次利用瓦楞快递箱",
+      "人食级冷链生鲜定量砖袋与环保保温箱",
+      "麦片盒式风干粮倾倒纸盒（Cereal-Style Carton）",
+      "铝制拉环湿粮主食罐与拼色波浪展示托盘",
+      "提手式可回收单材质猫砂袋/桶"
+    ],
+    "craft_finishes": [
+      "哑光触感拉链袋配透明爪印/颗粒观察窗",
+      "单材质可回收PE/Mono-material环保膜",
+      "防油牛皮纸本色印刷配大豆油墨",
+      "高对比专色丝网与微压凹罐体标签",
+      "易撕锁鲜拉链与透气单向排气阀"
+    ],
+    "compliance_icons": [
+      "AAFCO/FEDIAF全价营养达标标识",
+      "无谷/鲜肉含量/低温烘焙极简图标",
+      "每日喂食克重按体重阶梯图表",
+      "犬猫适用阶段与颗粒尺寸1:1示意图",
+      "粗蛋白/粗脂肪/牛磺酸保证值标准框"
+    ],
+    "anti_patterns": [
+      "廉价图库宠物啃大骨头摆拍与刺眼荧光绿紫渐变",
+      "动物原料血腥或过度粗犷的生肉写实喷溅图",
+      "忽略多SKU风味色差导致猫狗主粮/幼成粮难以区分",
+      "袋口缺乏密封拉链与防潮锁鲜结构影响复购",
+      "宠物家居快递箱印满廉价广告难以融入现代客厅"
+    ],
+    "prompt_keywords_zh": [
+      "人食级宠物美食",
+      "冷静猫系极简",
+      "宠物与人情感插画",
+      "鲜肉成分党大字",
+      "犬类视觉蓝黄配色",
+      "二次利用猫抓板箱",
+      "八边封哑光锁鲜袋",
+      "麦片盒风干粮",
+      "手绘暖心叙事",
+      "无谷天然牛皮纸"
+    ],
+    "prompt_keywords_en": [
+      "human-grade pet gourmet",
+      "calm feline minimalism",
+      "humorous pet-owner illustration",
+      "canine-spectrum blue yellow",
+      "upcycled cat house shipping box",
+      "flat-bottom matte pouch",
+      "ingredient transparency bold type",
+      "cereal-box air-dried food",
+      "mono-material recyclable bag",
+      "artisanal butcher typography"
+    ]
+  },
+  "samples": [
+    {
+      "id": "I18-001",
+      "rank": 1,
+      "project_name": "Half & Half Dual-Identity Pet Food",
+      "brand": "Half & Half (Suziria Brands)",
+      "studio_or_designer": "Dozen Agency",
+      "source_platform": "Pentawards",
+      "year_or_award": "2024 Pentawards Gold Winner",
+      "region": "Ukraine",
+      "box_structure": "哑光平底主粮袋 + 湿粮餐包系列",
+      "style_archetype": "双边情感幽默插画",
+      "palette": {
+        "ground_hex": "#2B5B8E",
+        "secondary_hex": "#F0C44B",
+        "accent_hex": "#E26D4F",
+        "ink_hex": "#FFFFFF",
+        "ratio": "52/26/14/8"
+      },
+      "typography": {
+        "hierarchy": "人手与兽爪阴阳融合Logo → 趣味场景标题 → 清晰营养图标",
+        "font_style": "亲和几何无衬线",
+        "scale_ratio": 1.6
+      },
+      "layout": {
+        "grid_type": "全幅叙事插画+底部规范栏",
+        "whitespace_pct": 38,
+        "focal_pct": 40,
+        "margin_pct": 10
+      },
+      "hero_visual": "摒弃摆拍，绘制猫霸占笔记本、大狗求抱抱的人宠日常幽默插画；犬粮采用狗狗可见蓝黄色谱",
+      "craft_materials": ["哑光环保柔印袋", "单材质可回收膜", "清晰拉链封口"],
+      "aesthetic_takeaway": "基于犬类色觉科学做色彩分区，并用情感共鸣彻底超越普通宠物摄影",
+      "anti_pattern_avoided": "避免千篇一律的图库猫狗大头照与生硬宠物骨头图标"
+    },
+    {
+      "id": "I18-002",
+      "rank": 2,
+      "project_name": "Voli Voli Two-Way Love Pet Food Rebrand",
+      "brand": "Voli Voli",
+      "studio_or_designer": "Fabular",
+      "source_platform": "Pentawards / Red Dot",
+      "year_or_award": "Pentawards Gold & Red Dot Winner",
+      "region": "Croatia",
+      "box_structure": "立式锁鲜主粮大袋 + 零食小包",
+      "style_archetype": "故事驱动明快插画",
+      "palette": {
+        "ground_hex": "#F7F3EB",
+        "secondary_hex": "#D94E3E",
+        "accent_hex": "#2E7056",
+        "ink_hex": "#1F1B18",
+        "ratio": "52/24/16/8"
+      },
+      "typography": {
+        "hierarchy": "叠字爱意Voli Voli → 真实宠主故事小标 → 清晰肉源栏",
+        "font_style": "温暖圆润定制无衬线",
+        "scale_ratio": 1.62
+      },
+      "layout": {
+        "grid_type": "故事绘本满版边框构图",
+        "whitespace_pct": 40,
+        "focal_pct": 38,
+        "margin_pct": 10
+      },
+      "hero_visual": "源自真实宠主双向爱意故事的鲜活角色插画",
+      "craft_materials": ["哑光复合锁鲜袋", "高保真专色印刷", "便携提手扣"],
+      "aesthetic_takeaway": "用真实双向爱意叙事把宠物食品从饲料品升级为家庭情感载体",
+      "anti_pattern_avoided": "避免冰冷工业饲料感与无温度的营养词堆砌"
+    },
+    {
+      "id": "I18-003",
+      "rank": 3,
+      "project_name": "HiRaw! Artisan BARF Raw Food Rebrand",
+      "brand": "HiRaw!",
+      "studio_or_designer": "M — N Associates",
+      "source_platform": "Dieline Awards / ADC Awards",
+      "year_or_award": "Dieline Bronze & ADC Winner",
+      "region": "Vietnam",
+      "box_structure": "欧式冷链立式生骨肉餐盒 + 保温外卖袋",
+      "style_archetype": "人食级冷链生鲜美学",
+      "palette": {
+        "ground_hex": "#F5F2EC",
+        "secondary_hex": "#C83E2E",
+        "accent_hex": "#243F34",
+        "ink_hex": "#1A1816",
+        "ratio": "56/22/14/8"
+      },
+      "typography": {
+        "hierarchy": "锐利惊叹号字标 → 鲜肉部位标识 → 精密冷链参数",
+        "font_style": "欧式粗衬线 + 瑞士无衬线",
+        "scale_ratio": 1.68
+      },
+      "layout": {
+        "grid_type": "精品肉铺标签秩序栅格",
+        "whitespace_pct": 48,
+        "focal_pct": 30,
+        "margin_pct": 11
+      },
+      "hero_visual": "用高级欧式精品肉铺（Artisan Butcher）洁净美学彻底去除了生骨肉的血腥恐惧",
+      "craft_materials": ["可回收冷链PP托盒", "防水哑光封口膜", "隔热牛皮提袋"],
+      "aesthetic_takeaway": "把容易引起视觉不适的生肉宠粮提升为高级米其林冷链食材质感",
+      "anti_pattern_avoided": "避免鲜血淋漓的生肉照片吓退家庭消费者"
+    },
+    {
+      "id": "I18-004",
+      "rank": 4,
+      "project_name": "UFUFU FOOD Handmade Dog Food",
+      "brand": "UFUFU FOOD",
+      "studio_or_designer": "Dejimagraph",
+      "source_platform": "Pentawards",
+      "year_or_award": "Pentawards Silver Winner",
+      "region": "Japan",
+      "box_structure": "日式手作定量纸套 + 独立密封餐袋",
+      "style_archetype": "日式温润手作治愈",
+      "palette": {
+        "ground_hex": "#F9F5EE",
+        "secondary_hex": "#E6A962",
+        "accent_hex": "#4D6A59",
+        "ink_hex": "#2B2621",
+        "ratio": "60/20/12/8"
+      },
+      "typography": {
+        "hierarchy": "拟声开心字标UFUFU → 柔和手写风副标 → 简洁日文配方",
+        "font_style": "日式圆润人文体",
+        "scale_ratio": 1.5
+      },
+      "layout": {
+        "grid_type": "日式留白微笑居中布局",
+        "whitespace_pct": 56,
+        "focal_pct": 26,
+        "margin_pct": 14
+      },
+      "hero_visual": "围绕狗狗开饭时的幸福笑声拟音打造充满人情味的简约线条与留白",
+      "craft_materials": ["未涂布和风感纸套", "防潮铝箔内袋", "单色柔印"],
+      "aesthetic_takeaway": "日式轻盈叙事将宠物喂养时刻转化为温暖的居家小确幸",
+      "anti_pattern_avoided": "避免过度厚重欧美商业风忽略亚洲小体型犬主人细腻情感"
+    },
+    {
+      "id": "I18-005",
+      "rank": 5,
+      "project_name": "pidan 品牌视觉与主粮用品升级",
+      "brand": "pidan (彼诞)",
+      "studio_or_designer": "黑封面设计 (A Black Cover Design)",
+      "source_platform": "Red Dot / iF / Good Design Award",
+      "year_or_award": "Red Dot / iF / G-Mark 多项大奖",
+      "region": "China",
+      "box_structure": "极简黑白纯色平底袋 + 模压猫砂/用品硬盒",
+      "style_archetype": "冷静克制猫系极简",
+      "palette": {
+        "ground_hex": "#FFFFFF",
+        "secondary_hex": "#E8E8E6",
+        "accent_hex": "#1B1B1B",
+        "ink_hex": "#111111",
+        "ratio": "66/20/8/6"
+      },
+      "typography": {
+        "hierarchy": "冷静小写pidan标 → 清晰序号信息 → 严格层级成分表",
+        "font_style": "极简现代几何无衬线",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "瑞士极简信息层级网格",
+        "whitespace_pct": 62,
+        "focal_pct": 22,
+        "margin_pct": 14
+      },
+      "hero_visual": "极致克制的纯色块与如设计画册般冷静克制的信息排布",
+      "craft_materials": ["哑光单色调包装袋", "无涂层原纸箱", "极细单色丝印"],
+      "aesthetic_takeaway": "“更聚焦、更冷静”的克制美学完美契合猫咪独立优雅的生活态度",
+      "anti_pattern_avoided": "避免廉价喧闹的宠物店霓虹色彩与讨好感过度的卖萌贴纸"
+    },
+    {
+      "id": "I18-006",
+      "rank": 6,
+      "project_name": "The Farmer's Dog Fresh Subscription Box",
+      "brand": "The Farmer's Dog",
+      "studio_or_designer": "Pentagram (Paula Scher) & Lumi",
+      "source_platform": "The Dieline / Pentagram",
+      "year_or_award": "2022-2024 鲜粮订阅标杆",
+      "region": "USA",
+      "box_structure": "可溶解玉米淀粉保温快递箱 + 按狗命名透明冷链砖包",
+      "style_archetype": "美式农场新鲜直供",
+      "palette": {
+        "ground_hex": "#D9663B",
+        "secondary_hex": "#FAF6F0",
+        "accent_hex": "#2B4C3F",
+        "ink_hex": "#1D1B18",
+        "ratio": "50/32/10/8"
+      },
+      "typography": {
+        "hierarchy": "亲切农场主手写标 → 狗狗专属姓名 → 清晰喂食量线",
+        "font_style": "温暖手工无衬线",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "直白手写农场箱面布局",
+        "whitespace_pct": 46,
+        "focal_pct": 32,
+        "margin_pct": 11
+      },
+      "hero_visual": "印有温暖陶土橙色与“这才是狗狗真正的食物”的鲜食冷链箱与玉米淀粉环保棉",
+      "craft_materials": ["可水溶玉米淀粉保温衬", "可回收冷链透明砖", "FSC牛皮纸箱"],
+      "aesthetic_takeaway": "开箱瞬间的环保可溶解保温衬直接印证“对狗狗与地球都安全”",
+      "anti_pattern_avoided": "避免冷链泡沫箱带来的白色污染与工业冻货感"
+    },
+    {
+      "id": "I18-007",
+      "rank": 7,
+      "project_name": "Wild One Retail Packaging Rebrand",
+      "brand": "Wild One",
+      "studio_or_designer": "Alexandra Morton",
+      "source_platform": "The Dieline / Retail Design",
+      "year_or_award": "2023 Target/Petco Rollout",
+      "region": "USA",
+      "box_structure": "可持续瓦楞开窗挂卡盒 + 极简中性配件盒",
+      "style_archetype": "都市家居配饰极简",
+      "palette": {
+        "ground_hex": "#EDE8DF",
+        "secondary_hex": "#B5C2B7",
+        "accent_hex": "#2A2B2E",
+        "ink_hex": "#1F1F21",
+        "ratio": "60/22/10/8"
+      },
+      "typography": {
+        "hierarchy": "简洁无衬线品牌标 → 呼应产品轮廓线条 → 尺寸指引",
+        "font_style": "干净几何无衬线",
+        "scale_ratio": 1.5
+      },
+      "layout": {
+        "grid_type": "线面秩序对称栅格",
+        "whitespace_pct": 54,
+        "focal_pct": 28,
+        "margin_pct": 12
+      },
+      "hero_visual": "极简弧形开窗与低饱和色卡精准呼应牵引绳、胸背与食盆的圆润线条",
+      "craft_materials": ["100%可持续卡纸板", "零塑模切挂钩", "植物基哑光印制"],
+      "aesthetic_takeaway": "将宠物出行装备包装成如同苹果配件或设计师家居品般的陈列美感",
+      "anti_pattern_avoided": "避免透明热缩泡壳塑封难以拆解且显廉价"
+    },
+    {
+      "id": "I18-008",
+      "rank": 8,
+      "project_name": "Cat Person Complete Brand & Box System",
+      "brand": "Cat Person",
+      "studio_or_designer": "Mythology / Chris Granneberg / SLATE",
+      "source_platform": "Packaging of the World / The Dieline",
+      "year_or_award": "2022-2024 猫咪品牌经典",
+      "region": "USA",
+      "box_structure": "可转化为猫屋/玩具的运输箱 + 易掀湿粮碗",
+      "style_archetype": "几何建筑玩趣猫派",
+      "palette": {
+        "ground_hex": "#2B3242",
+        "secondary_hex": "#F2EDE4",
+        "accent_hex": "#E2835B",
+        "ink_hex": "#1D222B",
+        "ratio": "50/32/10/8"
+      },
+      "typography": {
+        "hierarchy": "俏皮Cat Person标识 → 清晰营养词 → 趣味开箱指引",
+        "font_style": "现代几何圆角无衬线",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "几何色块拼贴栅格",
+        "whitespace_pct": 48,
+        "focal_pct": 30,
+        "margin_pct": 12
+      },
+      "hero_visual": "快递外箱拆封后沿着预切虚线即刻变身为猫咪最爱的纸箱躲避屋",
+      "craft_materials": ["双层环保瓦楞纸", "预压虚线玩具模切", "轻便易撕湿粮盒"],
+      "aesthetic_takeaway": "深谙“猫永远更爱快递箱”的洞察，让二次复用自带社交晒图裂变属性",
+      "anti_pattern_avoided": "避免一次性塑料气泡膜包裹猫粮造成拆完即弃"
+    },
+    {
+      "id": "I18-009",
+      "rank": 9,
+      "project_name": "Ollie Fresh Dog Food Rebrand",
+      "brand": "Ollie",
+      "studio_or_designer": "Strand Studio (Lacey Waterman)",
+      "source_platform": "The Brand Identity / ArtCenter",
+      "year_or_award": "2022-2023 Major Rebrand",
+      "region": "USA",
+      "box_structure": "骨头暖白色保鲜盒 + 烘焙颗粒密封袋",
+      "style_archetype": "俏皮暖白复古现代",
+      "palette": {
+        "ground_hex": "#F7F1E5",
+        "secondary_hex": "#D84E2C",
+        "accent_hex": "#2B5E4E",
+        "ink_hex": "#231E1A",
+        "ratio": "58/22/12/8"
+      },
+      "typography": {
+        "hierarchy": "暗藏餐勺负空间的定制Ollie标 → 活力口味大字 → 营养数据",
+        "font_style": "定制复古膨胀无衬线",
+        "scale_ratio": 1.65
+      },
+      "layout": {
+        "grid_type": "波普拱门边框构图",
+        "whitespace_pct": 46,
+        "focal_pct": 34,
+        "margin_pct": 11
+      },
+      "hero_visual": "Logo负空间巧藏一柄喂食勺，骨头暖白色与明快肉源色彩构成鲜明识别",
+      "craft_materials": ["可回收阻隔软袋", "定制保温纸盒", "附赠量勺系统"],
+      "aesthetic_takeaway": "品牌符号中植入功能暗喻（餐勺）令日常喂养记忆点倍增",
+      "anti_pattern_avoided": "避免死板对称动物剪影毫无辨识记忆点"
+    },
+    {
+      "id": "I18-010",
+      "rank": 10,
+      "project_name": "Smalls Cat Food Identity & Packaging",
+      "brand": "Smalls",
+      "studio_or_designer": "Little Troop (Noemie Le Coz)",
+      "source_platform": "The Brand Identity / Behance",
+      "year_or_award": "2022-2024 独立宠粮标杆",
+      "region": "USA",
+      "box_structure": "柔和粉彩冷链冻干包 + 插画快递箱",
+      "style_archetype": "叛逆猫咪独立杂志风",
+      "palette": {
+        "ground_hex": "#F8D96B",
+        "secondary_hex": "#1B2E4B",
+        "accent_hex": "#EC705B",
+        "ink_hex": "#162030",
+        "ratio": "48/28/16/8"
+      },
+      "typography": {
+        "hierarchy": "复古俏皮手写体 → 直白口味名(Bird/Fish) → 幽默吐槽语",
+        "font_style": "手绘人文衬线 + 无衬线",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "独立zine杂志自由排版",
+        "whitespace_pct": 40,
+        "focal_pct": 36,
+        "margin_pct": 10
+      },
+      "hero_visual": "用“Bird/Fish”极简直白命名与搞怪手绘猫咪插画打破猫粮假大空营销",
+      "craft_materials": ["哑光环保冷链袋", "大豆油墨印刷瓦楞箱", "趣味贴纸"],
+      "aesthetic_takeaway": "以猫咪傲娇冷幽默口吻构建年轻猫奴极具共鸣感的品牌人格",
+      "anti_pattern_avoided": "避免“皇家珍馐海洋盛宴”等过于浮夸虚假的命名"
+    },
+    {
+      "id": "I18-011",
+      "rank": 11,
+      "project_name": "Spot & Tango UnKibble Rebrand",
+      "brand": "Spot & Tango",
+      "studio_or_designer": "Day Job",
+      "source_platform": "The Brand Identity / Inc.",
+      "year_or_award": "2023-2024 宠粮升级标杆",
+      "region": "USA",
+      "box_structure": "定制鲜明拼色直立软袋 + 环保快递箱",
+      "style_archetype": "美式活力复古拼色",
+      "palette": {
+        "ground_hex": "#FFF9F0",
+        "secondary_hex": "#286140",
+        "accent_hex": "#F28B30",
+        "ink_hex": "#1D211E",
+        "ratio": "52/24/16/8"
+      },
+      "typography": {
+        "hierarchy": "张扬手写体主标 → 清晰UnKibble品类词 → 食材圆徽标",
+        "font_style": "复古动感无衬线",
+        "scale_ratio": 1.68
+      },
+      "layout": {
+        "grid_type": "明快几何拼块栅格",
+        "whitespace_pct": 44,
+        "focal_pct": 34,
+        "margin_pct": 10
+      },
+      "hero_visual": "以高识别森林绿与阳光橙色带突出“非膨化天然颗粒”卖点",
+      "craft_materials": ["哑光自封袋", "环保大豆油墨", "可回收快递盒"],
+      "aesthetic_takeaway": "鲜明品类重塑词（UnKibble）辅以清爽复古色彩建立高溢价新赛道",
+      "anti_pattern_avoided": "避免晦暗棕色膨化狗粮袋显得廉价陈旧"
+    },
+    {
+      "id": "I18-012",
+      "rank": 12,
+      "project_name": "Sundays for Dogs Cereal-Style Box",
+      "brand": "Sundays for Dogs",
+      "studio_or_designer": "Sundays In-house / Founding Team",
+      "source_platform": "Packaging World / The Dieline",
+      "year_or_award": "2022-2024 品类破局包装",
+      "region": "USA",
+      "box_structure": "经典早餐麦片盒式风干粮硬纸箱 + 内置防潮袋",
+      "style_archetype": "早餐麦片轻松幽默风",
+      "palette": {
+        "ground_hex": "#F9E7D2",
+        "secondary_hex": "#E26A3E",
+        "accent_hex": "#2B5E8C",
+        "ink_hex": "#211D1A",
+        "ratio": "52/24/16/8"
+      },
+      "typography": {
+        "hierarchy": "阳光复古麦片字标 → 醒目牛肉/鸡肉口味 → 轻松喂养副标",
+        "font_style": "美式复古圆润衬线",
+        "scale_ratio": 1.65
+      },
+      "layout": {
+        "grid_type": "经典谷物盒上下对称栅格",
+        "whitespace_pct": 42,
+        "focal_pct": 36,
+        "margin_pct": 10
+      },
+      "hero_visual": "打破巨型塑料袋常规，用人类厨房“周日早餐麦片盒”形态承载风干狗粮",
+      "craft_materials": ["FSC硬质折叠麦片纸盒", "可回收拉链内袋", "哑光温暖印色"],
+      "aesthetic_takeaway": "跨品类借用“人类早餐盒”记忆结构，一秒传达方便健康与家庭温度",
+      "anti_pattern_avoided": "避免沉重难以倾倒的15公斤塑料编制主粮袋"
+    },
+    {
+      "id": "I18-013",
+      "rank": 13,
+      "project_name": "Cat Litter Tofu & Crushed Bentonite",
+      "brand": "Chinese Pet Care Brand",
+      "studio_or_designer": "Topawards Asia Featured Studio",
+      "source_platform": "Topawards Asia",
+      "year_or_award": "Topawards Asia Winner",
+      "region": "China",
+      "box_structure": "功能提手式立式猫砂袋 + 清晰功能色块",
+      "style_archetype": "猫咪肢体幽默图解派",
+      "palette": {
+        "ground_hex": "#F2F1EC",
+        "secondary_hex": "#3B5949",
+        "accent_hex": "#D98A4E",
+        "ink_hex": "#1F211F",
+        "ratio": "56/24/12/8"
+      },
+      "typography": {
+        "hierarchy": "幽默猫咪腿爪图解 → 清晰配方比例(豆腐/膨润土) → 提手引导",
+        "font_style": "现代简洁无衬线",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "图形叙事功能分栏",
+        "whitespace_pct": 48,
+        "focal_pct": 32,
+        "margin_pct": 11
+      },
+      "hero_visual": "用富有情绪张力的猫爪与蹲姿腿部插画妙趣传达猫砂脚感与结团力",
+      "craft_materials": ["厚壁耐用PE环保袋", "加强防勒手提孔", "哑光油墨"],
+      "aesthetic_takeaway": "将难以雅观表达的猫砂排泄场景转化为可爱高级的肢体幽默符号",
+      "anti_pattern_avoided": "避免直白猫砂盆排泄写实照片影响家居美观"
+    },
+    {
+      "id": "I18-014",
+      "rank": 14,
+      "project_name": "Margo&Me Artisanal Butcher Dog Food",
+      "brand": "Margo&Me",
+      "studio_or_designer": "Studio Unbound",
+      "source_platform": "Pentawards",
+      "year_or_award": "Pentawards Featured Winner",
+      "region": "UK",
+      "box_structure": "手工肉铺格纹平底主粮袋 + 罐装鲜食",
+      "style_archetype": "英伦肉铺皮毛纹样风",
+      "palette": {
+        "ground_hex": "#F3EDE2",
+        "secondary_hex": "#2A2421",
+        "accent_hex": "#B84231",
+        "ink_hex": "#1A1715",
+        "ratio": "52/24/16/8"
+      },
+      "typography": {
+        "hierarchy": "定制手工衬线字标 → 鲜肉品级徽标 → 清晰的成分表格",
+        "font_style": "英伦复古衬线体",
+        "scale_ratio": 1.62
+      },
+      "layout": {
+        "grid_type": "手工皮毛纹边框+中央铭牌",
+        "whitespace_pct": 42,
+        "focal_pct": 36,
+        "margin_pct": 10
+      },
+      "hero_visual": "融合英伦精品肉铺包装线索与抽象犬类毛发纹理图案",
+      "craft_materials": ["触感牛皮复合纸", "局部压纹图案", "防潮密封拉链"],
+      "aesthetic_takeaway": "用定制动物毛发抽象纹理替代直白犬只照片，赋予高级时尚感",
+      "anti_pattern_avoided": "避免廉价超市狗粮满版印花与粗俗字效"
+    },
+    {
+      "id": "I18-015",
+      "rank": 15,
+      "project_name": "GO! & NOW Fresh Petcurean Nutrition",
+      "brand": "Petcurean (GO! / NOW Fresh)",
+      "studio_or_designer": "Subplot Design Inc.",
+      "source_platform": "Pentawards",
+      "year_or_award": "Pentawards Gold & Bronze Winner",
+      "region": "Canada",
+      "box_structure": "多SKU立体平底大袋 + 易开魔术贴拉链",
+      "style_archetype": "清新北欧食材图表派",
+      "palette": {
+        "ground_hex": "#FFFFFF",
+        "secondary_hex": "#4E8D47",
+        "accent_hex": "#F08C2E",
+        "ink_hex": "#1C2420",
+        "ratio": "52/24/16/8"
+      },
+      "typography": {
+        "hierarchy": "大号动态品牌标 → 食材色彩矩阵 → 简洁营养徽标",
+        "font_style": "现代几何无衬线",
+        "scale_ratio": 1.6
+      },
+      "layout": {
+        "grid_type": "清晰色块导航网格",
+        "whitespace_pct": 46,
+        "focal_pct": 32,
+        "margin_pct": 10
+      },
+      "hero_visual": "以高纯度新鲜蔬果肉源摄影与清新白底形成国际顶级货架秩序",
+      "craft_materials": ["高阻隔可回收软袋", "魔术贴密封拉链", "哑光局部亮油"],
+      "aesthetic_takeaway": "让“新鲜现做”通过通透白底与饱满食材色阶瞬间直击眼球",
+      "anti_pattern_avoided": "避免灰暗杂乱的宠粮营养表格堆满主展示面"
+    },
+    {
+      "id": "I18-016",
+      "rank": 16,
+      "project_name": "ASPECT Dog Food Architectural Packaging",
+      "brand": "ASPECT",
+      "studio_or_designer": "Izvorka Jurić",
+      "source_platform": "Pentawards",
+      "year_or_award": "Pentawards Bronze Winner",
+      "region": "Croatia",
+      "box_structure": "几何折面纸感主粮袋",
+      "style_archetype": "几何建筑理性科学",
+      "palette": {
+        "ground_hex": "#E8E6E1",
+        "secondary_hex": "#1F2A36",
+        "accent_hex": "#C86D48",
+        "ink_hex": "#16191D",
+        "ratio": "58/24/10/8"
+      },
+      "typography": {
+        "hierarchy": "建筑感大写标 → 营养维度比例条 → 精准配方表",
+        "font_style": "精密新格罗特无衬线",
+        "scale_ratio": 1.62
+      },
+      "layout": {
+        "grid_type": "斜向几何切片网格",
+        "whitespace_pct": 50,
+        "focal_pct": 30,
+        "margin_pct": 12
+      },
+      "hero_visual": "用几何折面与冷静色阶隐喻从多维度均衡守护犬只健康",
+      "craft_materials": ["哑光纸感复合袋", "精密专色套印", "易拉封口"],
+      "aesthetic_takeaway": "将宠物处方/功能粮做出瑞士建筑书刊般高级理性的识别感",
+      "anti_pattern_avoided": "避免医院处方粮枯燥乏味的白蓝塑料感"
+    },
+    {
+      "id": "I18-017",
+      "rank": 17,
+      "project_name": "Edgard & Cooper Natural Dog Treats",
+      "brand": "Edgard & Cooper",
+      "studio_or_designer": "Only Now Studio",
+      "source_platform": "Pentawards / WBDS",
+      "year_or_award": "Pentawards Shortlist / Sustainability Leader",
+      "region": "Belgium",
+      "box_structure": "FSC植物基可回收纸袋 + 铝制主食盒",
+      "style_archetype": "水彩手绘自然欢愉",
+      "palette": {
+        "ground_hex": "#FAF6EE",
+        "secondary_hex": "#D94A4A",
+        "accent_hex": "#4E9A6E",
+        "ink_hex": "#1F2421",
+        "ratio": "52/24/16/8"
+      },
+      "typography": {
+        "hierarchy": "手写活力主标 → 明快鲜肉与水果插画 → 100%环保徽标",
+        "font_style": "友好人文手写无衬线",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "自由活泼手绘拼贴",
+        "whitespace_pct": 44,
+        "focal_pct": 36,
+        "margin_pct": 10
+      },
+      "hero_visual": "100%植物基可堆肥纸袋印满活泼奔跑的手绘狗狗与新鲜浆果",
+      "craft_materials": ["100%FSC植物纸袋", "水性油墨印刷", "无塑环保涂层"],
+      "aesthetic_takeaway": "从材质到笔触全面贯彻“自然开心且对地球零负担”",
+      "anti_pattern_avoided": "避免传统狗零食塑料铝箔复合材料不可降解"
+    },
+    {
+      "id": "I18-018",
+      "rank": 18,
+      "project_name": "Charlie's Choice Private Label Pet Food",
+      "brand": "Charlie's Choice",
+      "studio_or_designer": "Quatre Mains",
+      "source_platform": "Pentawards",
+      "year_or_award": "2024 Pentawards Bronze Winner",
+      "region": "Belgium",
+      "box_structure": "鲜明色编码自有品牌立袋 + 湿粮托盒",
+      "style_archetype": "清爽现代商超美学",
+      "palette": {
+        "ground_hex": "#F8F6F2",
+        "secondary_hex": "#286F87",
+        "accent_hex": "#EE8A3E",
+        "ink_hex": "#1D2226",
+        "ratio": "54/24/14/8"
+      },
+      "typography": {
+        "hierarchy": "清爽衬线字标 → 明确犬猫阶段标识 → 清晰营养表",
+        "font_style": "现代亲和无衬线",
+        "scale_ratio": 1.58
+      },
+      "layout": {
+        "grid_type": "严格商超视觉层级栅格",
+        "whitespace_pct": 46,
+        "focal_pct": 32,
+        "margin_pct": 10
+      },
+      "hero_visual": "为商超自有品牌注入堪比独立精品品牌的色彩秩序与情感亲和力",
+      "craft_materials": ["可回收哑光袋", "清晰味型色带", "防潮自封口"],
+      "aesthetic_takeaway": "自有品牌宠粮靠克制的版式与高清晰区分度打破“便宜没设计”魔咒",
+      "anti_pattern_avoided": "避免商超自有品牌廉价拥挤的排版与灰暗画质"
+    },
+    {
+      "id": "I18-019",
+      "rank": 19,
+      "project_name": "Devoted Pet Food Repositioning",
+      "brand": "Devoted Pet Food",
+      "studio_or_designer": "Pencil Studio",
+      "source_platform": "World Brand Design Society",
+      "year_or_award": "WBDS Featured Winner",
+      "region": "UK",
+      "box_structure": "深邃哑光平底主粮袋",
+      "style_archetype": "现代自然忠诚典雅",
+      "palette": {
+        "ground_hex": "#212D28",
+        "secondary_hex": "#E8E1D3",
+        "accent_hex": "#C88A4B",
+        "ink_hex": "#F4F0E8",
+        "ratio": "56/24/12/8"
+      },
+      "typography": {
+        "hierarchy": "优雅现代衬线品牌标 → 谷物零添加角标 → 清晰肉源栏",
+        "font_style": "精致现代衬线体",
+        "scale_ratio": 1.6
+      },
+      "layout": {
+        "grid_type": "居中对称自然铭牌",
+        "whitespace_pct": 48,
+        "focal_pct": 30,
+        "margin_pct": 12
+      },
+      "hero_visual": "以深森林绿与温润铜色拉升面向年轻高净值养宠人的忠诚品质感",
+      "craft_materials": ["哑光触感复合袋", "金属铜色专色印", "自封拉链"],
+      "aesthetic_takeaway": "用深邃自然森林调性成功完成高端宠粮向年轻人审美的转型",
+      "anti_pattern_avoided": "避免过于幼稚卡通化削弱高价配方粮的专业说服力"
+    },
+    {
+      "id": "I18-020",
+      "rank": 20,
+      "project_name": "Favly Pet Food Silver Award Packaging",
+      "brand": "Favly",
+      "studio_or_designer": "Woldeb Design Agency",
+      "source_platform": "A' Design Award",
+      "year_or_award": "A' Design Award Silver Winner",
+      "region": "Europe",
+      "box_structure": "八边封哑光立袋 + 局部质感开窗",
+      "style_archetype": "明快几何现代风",
+      "palette": {
+        "ground_hex": "#FFFFFF",
+        "secondary_hex": "#24577A",
+        "accent_hex": "#F2994A",
+        "ink_hex": "#1B1E22",
+        "ratio": "54/24/14/8"
+      },
+      "typography": {
+        "hierarchy": "清晰几何主标 → 肉源色带 → 图标化卖点栏",
+        "font_style": "锐利几何无衬线",
+        "scale_ratio": 1.6
+      },
+      "layout": {
+        "grid_type": "双区几何分割布局",
+        "whitespace_pct": 46,
+        "focal_pct": 32,
+        "margin_pct": 11
+      },
+      "hero_visual": "八边封硬挺袋型配合干净几何色块与简约宠物剪影建立货架秩序",
+      "craft_materials": ["八边封哑光膜", "高阻隔铝层", "易拉密封条"],
+      "aesthetic_takeaway": "清晰的品类与营养分区让多口味系列排面极具视觉冲击力",
+      "anti_pattern_avoided": "避免过度繁琐花边与低辨识度字体"
+    },
+    {
+      "id": "I18-021",
+      "rank": 21,
+      "project_name": "Leonimal Freelaundry Pro Pet Hair Ball",
+      "brand": "Leonimal",
+      "studio_or_designer": "Leonimal Design Team",
+      "source_platform": "Topawards Asia",
+      "year_or_award": "Topawards Asia Winner",
+      "region": "Japan",
+      "box_structure": "透明可视环保吊盒/袋 + 立体硅胶球体",
+      "style_archetype": "日式功能美学生活化",
+      "palette": {
+        "ground_hex": "#F5F4F0",
+        "secondary_hex": "#E39B38",
+        "accent_hex": "#2A2B2E",
+        "ink_hex": "#1F2022",
+        "ratio": "60/20/12/8"
+      },
+      "typography": {
+        "hierarchy": "极简日英标题 → 直观使用图示 → 材质特征注",
+        "font_style": "日式干净黑体",
+        "scale_ratio": 1.5
+      },
+      "layout": {
+        "grid_type": "日式秩序说明图解栅格",
+        "whitespace_pct": 54,
+        "focal_pct": 28,
+        "margin_pct": 12
+      },
+      "hero_visual": "将除宠毛洗衣球本身的趣味材质纹理直接透出作为封面核心图形",
+      "craft_materials": ["可回收透明窗盒", "哑光未涂布纸", "双色简约印"],
+      "aesthetic_takeaway": "“把痛点解决方案直接做成桌面装饰级日用品”的日式包装典范",
+      "anti_pattern_avoided": "避免传统五金清洁品粗糙大红大蓝塑料背卡"
+    },
+    {
+      "id": "I18-022",
+      "rank": 22,
+      "project_name": "未卡 Vetreska 樱桃/西瓜宠物生活方式包装",
+      "brand": "未卡 (Vetreska)",
+      "studio_or_designer": "Vetreska In-house Industrial & Graphic Team",
+      "source_platform": "ZCOOL 站酷 / Interzoo",
+      "year_or_award": "2022-2024 网红潮宠标杆",
+      "region": "China",
+      "box_structure": "高饱和波普彩印瓦楞礼盒 + 透明提手窗",
+      "style_archetype": "波普水果奇趣美学",
+      "palette": {
+        "ground_hex": "#FFF2EA",
+        "secondary_hex": "#E03C53",
+        "accent_hex": "#43995B",
+        "ink_hex": "#231B1C",
+        "ratio": "50/26/16/8"
+      },
+      "typography": {
+        "hierarchy": "活力几何英文标 → 拟人化产品昵称 → 趣味开箱贴",
+        "font_style": "圆润波普无衬线",
+        "scale_ratio": 1.65
+      },
+      "layout": {
+        "grid_type": "波普海报式满版撞色",
+        "whitespace_pct": 36,
+        "focal_pct": 42,
+        "margin_pct": 8
+      },
+      "hero_visual": "从人类水果甜品中提炼樱桃、西瓜造型与高饱和糖果色调俘获Z世代",
+      "craft_materials": ["高彩瓦楞礼盒", "局部UV亮膜", "模切果型提手"],
+      "aesthetic_takeaway": "让宠物猫抓板、猫砂盆成为客厅中自带打卡属性的潮流波普艺术品",
+      "anti_pattern_avoided": "避免传统宠物用品沉闷灰褐塑料与工业物流箱外观"
+    },
+    {
+      "id": "I18-023",
+      "rank": 23,
+      "project_name": "鲜朗低温烘焙猫狗粮锁鲜包装",
+      "brand": "鲜朗",
+      "studio_or_designer": "鲜朗品牌设计团队",
+      "source_platform": "ZCOOL 站酷 / 国内宠粮标杆",
+      "year_or_award": "2022-2024 烘焙粮销量头部",
+      "region": "China",
+      "box_structure": "哑光质感八边封袋 + 清晰工艺指标栏",
+      "style_archetype": "纯净工艺透明成分党",
+      "palette": {
+        "ground_hex": "#F8F6F2",
+        "secondary_hex": "#D4883C",
+        "accent_hex": "#2A453B",
+        "ink_hex": "#1E1F1D",
+        "ratio": "58/22/12/8"
+      },
+      "typography": {
+        "hierarchy": "醒目鲜肉百分比 → 低温烘焙工艺字 → 简约颗粒图示",
+        "font_style": "干净现代黑体",
+        "scale_ratio": 1.62
+      },
+      "layout": {
+        "grid_type": "理性成分党左右分栏",
+        "whitespace_pct": 48,
+        "focal_pct": 30,
+        "margin_pct": 11
+      },
+      "hero_visual": "以素雅哑光米白与温润肉色直观突出“鲜肉投料+低温不油腻”",
+      "craft_materials": ["哑光触感八边封", "单向排气锁鲜阀", "防油密封拉链"],
+      "aesthetic_takeaway": "用克制洁净的工艺视觉直接回应国内成分党“拒绝油腻黑下巴”痛点",
+      "anti_pattern_avoided": "避免油腻亮面塑料袋与满版杂乱促销贴纸"
+    },
+    {
+      "id": "I18-024",
+      "rank": 24,
+      "project_name": "诚实一口硬核成分党主粮袋",
+      "brand": "诚实一口",
+      "studio_or_designer": "诚实一口内部品牌设计",
+      "source_platform": "ZCOOL 站酷 / 新消费案例",
+      "year_or_award": "2022-2024 成分党标杆",
+      "region": "China",
+      "box_structure": "硬核黑/白撞色平底自封袋",
+      "style_archetype": "硬核数据直白极简",
+      "palette": {
+        "ground_hex": "#1C1E22",
+        "secondary_hex": "#FFFFFF",
+        "accent_hex": "#E04A2E",
+        "ink_hex": "#F5F5F5",
+        "ratio": "54/26/12/8"
+      },
+      "typography": {
+        "hierarchy": "超大号配方代号(P40/N33) → 高蛋白数字 → 直白原料清单",
+        "font_style": "高冲击工业无衬线",
+        "scale_ratio": 1.78
+      },
+      "layout": {
+        "grid_type": "瑞士工业数据表格",
+        "whitespace_pct": 46,
+        "focal_pct": 34,
+        "margin_pct": 10
+      },
+      "hero_visual": "用如蛋白粉桶般的代号（P40）直接把核心粗蛋白数值变成视觉超级符号",
+      "craft_materials": ["高阻隔哑光袋", "加宽易封拉链", "高对比专色印"],
+      "aesthetic_takeaway": "将复杂配比凝练为“P40”极客编码，实现成分党心智一秒锚定",
+      "anti_pattern_avoided": "避免花哨可爱猫猫插画模糊“硬核诚实配方”差异化"
+    },
+    {
+      "id": "I18-025",
+      "rank": 25,
+      "project_name": "麦富迪 BARF 霸弗生骨肉主粮系列",
+      "brand": "麦富迪 (Myfoodie)",
+      "studio_or_designer": "麦富迪设计团队 & 合作机构",
+      "source_platform": "ZCOOL 站酷 / 国内头部",
+      "year_or_award": "2023-2024 高端线爆款",
+      "region": "China",
+      "box_structure": "立体硬挺拉链大袋 + 冻干独立小罐",
+      "style_archetype": "野性科学自然营养",
+      "palette": {
+        "ground_hex": "#1B2420",
+        "secondary_hex": "#E5DDD0",
+        "accent_hex": "#D49B3E",
+        "ink_hex": "#F6F3EC",
+        "ratio": "52/26/14/8"
+      },
+      "typography": {
+        "hierarchy": "霸气BARF英文大标 → 95%动物原料数字 → 科学溯源栏",
+        "font_style": "硬朗现代黑体 + 衬线副标",
+        "scale_ratio": 1.7
+      },
+      "layout": {
+        "grid_type": "上下对称野性高端框格",
+        "whitespace_pct": 42,
+        "focal_pct": 36,
+        "margin_pct": 10
+      },
+      "hero_visual": "深林暗绿与琥珀金配搭犬猫天性野性插画突出BARF生骨肉科学理念",
+      "craft_materials": ["高质感哑光复合袋", "烫哑金徽标", "透气锁鲜气阀"],
+      "aesthetic_takeaway": "成功在国产大众头部品牌中切出高质感、高溢价的科学高端副线",
+      "anti_pattern_avoided": "避免高端系列沿用廉价超市红黄塑料风"
+    },
+    {
+      "id": "I18-026",
+      "rank": 26,
+      "project_name": "伯纳天纯经典无谷天然粮升级",
+      "brand": "伯纳天纯 (Pure & Natural)",
+      "studio_or_designer": "品牌合作视觉设计工作室",
+      "source_platform": "ZCOOL 站酷 / 商业案例",
+      "year_or_award": "2022-2023 视觉年轻化升级",
+      "region": "China",
+      "box_structure": "多系列配色立式平底大袋",
+      "style_archetype": "自然生态细腻插画",
+      "palette": {
+        "ground_hex": "#F4F1EA",
+        "secondary_hex": "#3B7056",
+        "accent_hex": "#D96B43",
+        "ink_hex": "#21201E",
+        "ratio": "54/24/14/8"
+      },
+      "typography": {
+        "hierarchy": "清晰肉源系列名 → 优雅动物插画区 → 营养保证栏",
+        "font_style": "现代人文黑体",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "经典上下三分插画栅格",
+        "whitespace_pct": 44,
+        "focal_pct": 34,
+        "margin_pct": 10
+      },
+      "hero_visual": "以细腻生动的自然栖息地动物插画替代早期厚重冰冷的写实产品图",
+      "craft_materials": ["哑光防潮大袋", "加强拉链密封", "柔和专色油墨"],
+      "aesthetic_takeaway": "成熟专业宠粮通过插画美学迭代无缝衔接Z世代养宠审美",
+      "anti_pattern_avoided": "避免老牌宠物粮过度强调兽医冷冰冰质感失去情感温度"
+    },
+    {
+      "id": "I18-027",
+      "rank": 27,
+      "project_name": "高爷家益生菌鲜蒸猫粮包装",
+      "brand": "高爷家",
+      "studio_or_designer": "高爷家品牌团队",
+      "source_platform": "ZCOOL 站酷 / 新消费案例",
+      "year_or_award": "2022-2024 明星猫粮",
+      "region": "China",
+      "box_structure": "质朴哑光直立自封袋",
+      "style_archetype": "质朴亲切科学养猫",
+      "palette": {
+        "ground_hex": "#F5EFE6",
+        "secondary_hex": "#3B5998",
+        "accent_hex": "#E07A38",
+        "ink_hex": "#242220",
+        "ratio": "56/22/14/8"
+      },
+      "typography": {
+        "hierarchy": "醒目品牌IP字标 → 鲜蒸/益生菌卖点框 → 清晰喂食表",
+        "font_style": "厚重亲和无衬线",
+        "scale_ratio": 1.6
+      },
+      "layout": {
+        "grid_type": "模块清晰电商展示栅格",
+        "whitespace_pct": 46,
+        "focal_pct": 32,
+        "margin_pct": 10
+      },
+      "hero_visual": "干净温暖米白底搭配清晰益生菌数值与呆萌猫咪IP印记",
+      "craft_materials": ["哑光防潮拉链袋", "锁鲜内镀铝", "大豆油墨"],
+      "aesthetic_takeaway": "亲切感与专业数据并存，在小红书及直播间画面中具备极强信任识别",
+      "anti_pattern_avoided": "避免过于浮夸炫技反而让人怀疑实际营养配方诚意"
+    },
+    {
+      "id": "I18-028",
+      "rank": 28,
+      "project_name": "小佩 PETKIT 智能宠物用品极简箱",
+      "brand": "小佩 (PETKIT)",
+      "studio_or_designer": "PETKIT Industrial Design Team",
+      "source_platform": "Red Dot / iF Design Award",
+      "year_or_award": "Red Dot / iF 多项产品与包装奖",
+      "region": "China",
+      "box_structure": "家电级极简白卡模切瓦楞彩箱",
+      "style_archetype": "科技家电纯粹极简",
+      "palette": {
+        "ground_hex": "#FAFAFA",
+        "secondary_hex": "#E4E7EA",
+        "accent_hex": "#2E75B6",
+        "ink_hex": "#1B1E22",
+        "ratio": "64/20/10/6"
+      },
+      "typography": {
+        "hierarchy": "几何PETKIT字标 → 纯净产品轮廓线稿 → 清晰参数",
+        "font_style": "科技感几何无衬线",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "苹果式数码家电居中布局",
+        "whitespace_pct": 58,
+        "focal_pct": 26,
+        "margin_pct": 14
+      },
+      "hero_visual": "大幅度留白白底衬托高精渲染智能喂食器/猫砂盆建立智能家居格调",
+      "craft_materials": ["加厚E坑白面瓦楞", "纸塑/模塑防震内托", "极简哑光覆膜"],
+      "aesthetic_takeaway": "用消费电子极简箱体语言彻底拉开智能宠物硬件与低端塑料配件的差距",
+      "anti_pattern_avoided": "避免智能硬件外箱挤满杂乱宠物大头照与廉价功能气泡"
+    },
+    {
+      "id": "I18-029",
+      "rank": 29,
+      "project_name": "卫仕宠物营养品专业瓶盒体系",
+      "brand": "卫仕 (Nourse)",
+      "studio_or_designer": "卫仕品牌设计团队",
+      "source_platform": "ZCOOL 站酷 / 国内营养标杆",
+      "year_or_award": "2022-2024 营养品视觉升级",
+      "region": "China",
+      "box_structure": "防潮医药级白色圆瓶 + 色彩编号外盒",
+      "style_archetype": "临床专业宠物药房",
+      "palette": {
+        "ground_hex": "#FFFFFF",
+        "secondary_hex": "#1E5AA8",
+        "accent_hex": "#E88B2E",
+        "ink_hex": "#1A1E24",
+        "ratio": "58/22/12/8"
+      },
+      "typography": {
+        "hierarchy": "清晰数字编号(如化毛/益生菌) → 宠物类别角标 → 用量表",
+        "font_style": "严谨清晰无衬线",
+        "scale_ratio": 1.58
+      },
+      "layout": {
+        "grid_type": "药典秩序左右分栏",
+        "whitespace_pct": 48,
+        "focal_pct": 30,
+        "margin_pct": 12
+      },
+      "hero_visual": "如人用临床维生素般纯净克制的编号色条区分毛发、肠胃、关节需求",
+      "craft_materials": ["防潮HDPE医用白瓶", "童锁压旋盖", "哑光白卡折盒"],
+      "aesthetic_takeaway": "宠物保健品借鉴人用临床维生素审美能最快速赢得高客单信任",
+      "anti_pattern_avoided": "避免宠物保健品做出廉价兽药散剂感"
+    },
+    {
+      "id": "I18-030",
+      "rank": 30,
+      "project_name": "比瑞吉天然宠粮全系包装升级",
+      "brand": "比瑞吉 (Bridge)",
+      "studio_or_designer": "比瑞吉设计 & 外部顾问",
+      "source_platform": "ZCOOL 站酷 / 行业升级",
+      "year_or_award": "2022-2023 品牌年轻化",
+      "region": "China",
+      "box_structure": "立式平底防潮大袋 + 清晰阶段色标",
+      "style_archetype": "北欧自然清爽色块",
+      "palette": {
+        "ground_hex": "#F8F7F3",
+        "secondary_hex": "#2A6B8F",
+        "accent_hex": "#8AB84A",
+        "ink_hex": "#1E2220",
+        "ratio": "56/22/14/8"
+      },
+      "typography": {
+        "hierarchy": "清晰品牌标 → 自然北欧风图标 → 规范配方参数",
+        "font_style": "简洁现代无衬线",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "现代货架分层网格",
+        "whitespace_pct": 46,
+        "focal_pct": 32,
+        "margin_pct": 11
+      },
+      "hero_visual": "清爽自然草本绿与湖蓝区分不同肉源及幼成猫犬阶段",
+      "craft_materials": ["哑光环保柔印膜", "加强自封拉链", "清晰条形码排布"],
+      "aesthetic_takeaway": "经典品牌焕新重点在于砍掉视觉冗余，让核心卖点更透气清晰",
+      "anti_pattern_avoided": "避免老包装文字拥堵导致年轻线上消费者直接划走"
+    },
+    {
+      "id": "I18-031",
+      "rank": 31,
+      "project_name": "Jinx Modern Dog Wellness Retail Redesign",
+      "brand": "Jinx",
+      "studio_or_designer": "Equator Design",
+      "source_platform": "The Dieline / Retail Press",
+      "year_or_award": "2023-2024 Retail Scale-Up",
+      "region": "USA",
+      "box_structure": "鲜明色块主粮袋 + 零食拉链袋",
+      "style_archetype": "现代活力商超美学",
+      "palette": {
+        "ground_hex": "#F79B34",
+        "secondary_hex": "#1F3F33",
+        "accent_hex": "#FFFFFF",
+        "ink_hex": "#1B1E1D",
+        "ratio": "50/24/18/8"
+      },
+      "typography": {
+        "hierarchy": "厚重活力Jinx字标 → 高辨识口味条 → 明确食材圆图",
+        "font_style": "粗体现代无衬线",
+        "scale_ratio": 1.65
+      },
+      "layout": {
+        "grid_type": "高饱和货架色块分区",
+        "whitespace_pct": 40,
+        "focal_pct": 38,
+        "margin_pct": 10
+      },
+      "hero_visual": "高明度暖橙与深绿撞色从沃尔玛货架海量深棕袋子中强力跳脱",
+      "craft_materials": ["高阻隔哑光大袋", "防潮自封口", "专色印刷"],
+      "aesthetic_takeaway": "DTC品牌进入大众零售商超必须通过高明度色块矩阵强化远距识别",
+      "anti_pattern_avoided": "避免极度寡淡白底在拥挤线下货架彻底隐身"
+    },
+    {
+      "id": "I18-032",
+      "rank": 32,
+      "project_name": "Open Farm Sustainable Pet Nutrition",
+      "brand": "Open Farm",
+      "studio_or_designer": "Pulp+Wire & Open Farm Team",
+      "source_platform": "The Dieline / Packaging Press",
+      "year_or_award": "2022-2024 可持续宠粮标杆",
+      "region": "Canada",
+      "box_structure": "TerraCycle可回收碳中和袋 + 鲜炖纸盒砖",
+      "style_archetype": "透明农场溯源环保",
+      "palette": {
+        "ground_hex": "#F4F1E8",
+        "secondary_hex": "#2A6B5C",
+        "accent_hex": "#C97D42",
+        "ink_hex": "#1D2220",
+        "ratio": "56/24/12/8"
+      },
+      "typography": {
+        "hierarchy": "清晰农场溯源印章 → 人道认证图标 → 透明批号框",
+        "font_style": "人文几何无衬线",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "信息透明卡片栅格",
+        "whitespace_pct": 48,
+        "focal_pct": 30,
+        "margin_pct": 11
+      },
+      "hero_visual": "印有清晰溯源批次码与“100%人道养殖”认证徽标的清澈农场视觉",
+      "craft_materials": ["100%可回收TerraCycle袋", "FSC利乐砖湿粮盒", "水性油墨"],
+      "aesthetic_takeaway": "将供应链伦理（人道养殖与零浪费）变成最打动高净值宠主的核心视觉",
+      "anti_pattern_avoided": "避免空洞的“绿色环保”口号缺乏真实认证图标与批次号"
+    },
+    {
+      "id": "I18-033",
+      "rank": 33,
+      "project_name": "Fable Minimalist Pet Home Gear Boxes",
+      "brand": "Fable",
+      "studio_or_designer": "Fable Industrial & Brand Team",
+      "source_platform": "Architectural Digest / The Dieline",
+      "year_or_award": "2022-2024 现代家居宠品",
+      "region": "USA",
+      "box_structure": "原色瓦楞极简家具箱 + 极简纸套",
+      "style_archetype": "建筑家居极简融合",
+      "palette": {
+        "ground_hex": "#EAE5DC",
+        "secondary_hex": "#3B4A42",
+        "accent_hex": "#9E7B5A",
+        "ink_hex": "#211E1B",
+        "ratio": "64/20/8/8"
+      },
+      "typography": {
+        "hierarchy": "优雅衬线Fable标 → 极细单线家具轮廓 → 极简尺寸表",
+        "font_style": "纤细现代衬线",
+        "scale_ratio": 1.5
+      },
+      "layout": {
+        "grid_type": "画册级极简居中排版",
+        "whitespace_pct": 62,
+        "focal_pct": 22,
+        "margin_pct": 15
+      },
+      "hero_visual": "把狗笼与宠物慢食碗包装成如同北欧设计家具般的克制空间单品",
+      "craft_materials": ["原色FSC厚瓦楞", "单黑油墨精细印", "纸浆保护角"],
+      "aesthetic_takeaway": "宠物用品设计趋势是“融入主人家居审美而非破坏客厅调性”",
+      "anti_pattern_avoided": "避免刺眼荧光塑料与粗糙物流牛皮胶带"
+    },
+    {
+      "id": "I18-034",
+      "rank": 34,
+      "project_name": "BarkBox Monthly Themed Unboxing",
+      "brand": "BarkBox",
+      "studio_or_designer": "Bark In-house / Andrea Cáceres / RRD",
+      "source_platform": "The Dieline / Packaging Press",
+      "year_or_award": "2022-2024 订阅拆箱经典",
+      "region": "USA",
+      "box_structure": "每月主题全彩印刷瓦楞订阅箱 + 玩具故事吊牌",
+      "style_archetype": "月度剧场主题插画",
+      "palette": {
+        "ground_hex": "#1B6B93",
+        "secondary_hex": "#FFE162",
+        "accent_hex": "#F05454",
+        "ink_hex": "#1B1E22",
+        "ratio": "48/26/18/8"
+      },
+      "typography": {
+        "hierarchy": "每期主题手绘大标 → 内盖幽默欢迎语 → 趣味玩具名",
+        "font_style": "多变卡通手绘展示体",
+        "scale_ratio": 1.7
+      },
+      "layout": {
+        "grid_type": "全沉浸内外彩印盒面",
+        "whitespace_pct": 36,
+        "focal_pct": 44,
+        "margin_pct": 8
+      },
+      "hero_visual": "打开盒盖即呈现完全不同的主题漫画世界，制造狗狗与主人的共同拆箱狂欢",
+      "craft_materials": ["内外双面彩印瓦楞箱", "无胶自锁底", "FSC故事吊牌"],
+      "aesthetic_takeaway": "订阅制核心壁垒在于把每月收快递变成值得拍短视频的家庭拆箱派对",
+      "anti_pattern_avoided": "避免单调重复的空白牛皮快递盒丧失订阅惊喜感"
+    },
+    {
+      "id": "I18-035",
+      "rank": 35,
+      "project_name": "Whisker Litter-Robot Eco Industrial Box",
+      "brand": "Whisker (Litter-Robot)",
+      "studio_or_designer": "Whisker Industrial Design Team",
+      "source_platform": "Good Design / CES Showcase",
+      "year_or_award": "2023-2024 智能宠品标杆",
+      "region": "USA",
+      "box_structure": "大尺寸易提拉扣双层瓦楞重型智能箱",
+      "style_archetype": "精密家电环保秩序",
+      "palette": {
+        "ground_hex": "#D8C9B4",
+        "secondary_hex": "#1C242B",
+        "accent_hex": "#4B8BBE",
+        "ink_hex": "#181C20",
+        "ratio": "58/24/10/8"
+      },
+      "typography": {
+        "hierarchy": "清爽科技字标 → 精确产品线稿 → 搬运开箱指引",
+        "font_style": "精密几何无衬线",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "重型工业开箱步骤网格",
+        "whitespace_pct": 52,
+        "focal_pct": 28,
+        "margin_pct": 12
+      },
+      "hero_visual": "原色环保瓦楞上印制清晰搬运抬起图示与简约单线科技轮廓",
+      "craft_materials": ["高强双瓦楞原浆箱", "模塑纸托替代大块泡沫", "双色简约印"],
+      "aesthetic_takeaway": "重型智能宠物家电的包装核心在于“单人免摔省力拆箱结构”",
+      "anti_pattern_avoided": "避免重达十余公斤需用美工刀倒扣倾倒的糟糕体验"
+    },
+    {
+      "id": "I18-036",
+      "rank": 36,
+      "project_name": "Because Animals Cultured Pet Nutrition",
+      "brand": "Because Animals",
+      "studio_or_designer": "Because Animals Brand Team",
+      "source_platform": "Sustainable CPG / Press",
+      "year_or_award": "2022-2024 未来细胞宠粮",
+      "region": "USA",
+      "box_structure": "小众科技感再生立袋 + 简约信息标",
+      "style_archetype": "前沿生物伦理极简",
+      "palette": {
+        "ground_hex": "#F1F3EE",
+        "secondary_hex": "#2E5A4C",
+        "accent_hex": "#D96B43",
+        "ink_hex": "#19211D",
+        "ratio": "58/22/12/8"
+      },
+      "typography": {
+        "hierarchy": "科学伦理声明标 → 细胞培育简图 → 碳足迹对比栏",
+        "font_style": "理性几何无衬线",
+        "scale_ratio": 1.52
+      },
+      "layout": {
+        "grid_type": "信息可视化对比栅格",
+        "whitespace_pct": 50,
+        "focal_pct": 30,
+        "margin_pct": 12
+      },
+      "hero_visual": "用清爽的碳减排数值对比与温和插画消除消费者对“培育肉”的陌生感",
+      "craft_materials": ["可回收再生材料袋", "大豆油墨印刷", "简约撕口"],
+      "aesthetic_takeaway": "前沿科技食品需借助“温暖人道叙事+直观环保数据”消解技术距离感",
+      "anti_pattern_avoided": "避免冰冷科幻实验室培养皿图片引起食欲排斥"
+    },
+    {
+      "id": "I18-037",
+      "rank": 37,
+      "project_name": "Kelly & Co's Freeze-Dried Pet Nutrition",
+      "brand": "Kelly & Co's",
+      "studio_or_designer": "Kelly & Co's Brand Studio",
+      "source_platform": "World Branding Awards (Animalis)",
+      "year_or_award": "World Branding Awards Winner",
+      "region": "Thailand",
+      "box_structure": "高清食材展示哑光自封立袋 + 冻干小桶",
+      "style_archetype": "国际精品冻干清新",
+      "palette": {
+        "ground_hex": "#FAF8F4",
+        "secondary_hex": "#2E5B48",
+        "accent_hex": "#E39B3B",
+        "ink_hex": "#20221F",
+        "ratio": "56/24/12/8"
+      },
+      "typography": {
+        "hierarchy": "清晰英文品名 → 冻干原切徽标 → 规范营养指标",
+        "font_style": "人文几何无衬线",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "清新对称货架布局",
+        "whitespace_pct": 48,
+        "focal_pct": 32,
+        "margin_pct": 11
+      },
+      "hero_visual": "干净白底突出如人类冻干水果般酥脆纯净的肉块形态",
+      "craft_materials": ["高阻隔铝塑哑光袋", "透窗展示肉块", "易密封拉链"],
+      "aesthetic_takeaway": "冻干品类用“通透观察窗+洁净白底”直观证明无淀粉掺假",
+      "anti_pattern_avoided": "避免全封闭不透明包装导致消费者怀疑冻干碎末率"
+    },
+    {
+      "id": "I18-038",
+      "rank": 38,
+      "project_name": "Bok Dok Pet Treats Brand Packaging",
+      "brand": "Bok Dok",
+      "studio_or_designer": "Bok Dok Design Team",
+      "source_platform": "World Branding Awards (Animalis)",
+      "year_or_award": "World Branding Awards Winner",
+      "region": "Thailand",
+      "box_structure": "明亮亲和大容量自封零食袋",
+      "style_archetype": "东南亚明快大众欢愉",
+      "palette": {
+        "ground_hex": "#FFFFFF",
+        "secondary_hex": "#F5A623",
+        "accent_hex": "#1B6B93",
+        "ink_hex": "#1D2024",
+        "ratio": "50/26/16/8"
+      },
+      "typography": {
+        "hierarchy": "俏皮双词Logo → 鲜明肉味色条 → 简洁犬只图标",
+        "font_style": "厚重圆体无衬线",
+        "scale_ratio": 1.62
+      },
+      "layout": {
+        "grid_type": "高对比快消货架网格",
+        "whitespace_pct": 40,
+        "focal_pct": 38,
+        "margin_pct": 9
+      },
+      "hero_visual": "极具辨识度的橙蓝双色分区实现大众商超货架秒级识别",
+      "craft_materials": ["耐用PET复合袋", "拉链密封条", "清晰营养表"],
+      "aesthetic_takeaway": "大众零食赛道用高对比明快配色兼顾性价比信任与趣味度",
+      "anti_pattern_avoided": "避免灰暗廉价袋面缺乏家庭欢快感"
+    },
+    {
+      "id": "I18-039",
+      "rank": 39,
+      "project_name": "Royal Canin Precision Nutrition Matrix",
+      "brand": "Royal Canin (皇家)",
+      "studio_or_designer": "Royal Canin Global Design",
+      "source_platform": "Global Packaging Benchmark",
+      "year_or_award": "2022-2024 专业宠粮矩阵标杆",
+      "region": "France",
+      "box_structure": "极简白底几何色条全品种专业主粮袋",
+      "style_archetype": "法式科学兽医矩阵",
+      "palette": {
+        "ground_hex": "#FFFFFF",
+        "secondary_hex": "#E2001A",
+        "accent_hex": "#4B6F99",
+        "ink_hex": "#1E2226",
+        "ratio": "62/18/12/8"
+      },
+      "typography": {
+        "hierarchy": "清晰皇冠品牌标 → 大号精准品种/功效词 → 颗粒尺寸图",
+        "font_style": "理性几何无衬线",
+        "scale_ratio": 1.6
+      },
+      "layout": {
+        "grid_type": "严格品种分层网格",
+        "whitespace_pct": 54,
+        "focal_pct": 28,
+        "margin_pct": 12
+      },
+      "hero_visual": "横跨数百个SKU依然严丝合缝的“极简白底+红标+精准品种色带”系统",
+      "craft_materials": ["高阻隔气调充氮袋", "清晰魔术贴封口", "1:1颗粒原大印图"],
+      "aesthetic_takeaway": "海量精准细分SKU必须依靠铁律般的色彩与信息网格维持权威秩序",
+      "anti_pattern_avoided": "避免不同犬猫品种包装风格割裂丧失专业体系感"
+    },
+    {
+      "id": "I18-040",
+      "rank": 40,
+      "project_name": "Bozita Swedish Pet Food Redesign",
+      "brand": "Bozita",
+      "studio_or_designer": "Nordic Design Agency",
+      "source_platform": "Packaging of the World",
+      "year_or_award": "Featured Nordic Packaging",
+      "region": "Sweden",
+      "box_structure": "环保FSC利乐佳湿粮纸盒 + 北欧哑光干粮袋",
+      "style_archetype": "北欧极简纯净食材",
+      "palette": {
+        "ground_hex": "#F2F4F5",
+        "secondary_hex": "#1F3F5E",
+        "accent_hex": "#D94A38",
+        "ink_hex": "#1A1E22",
+        "ratio": "56/24/12/8"
+      },
+      "typography": {
+        "hierarchy": "北欧粗体字标 → 瑞典纯净产地标 → 口味色块",
+        "font_style": "北欧现代无衬线",
+        "scale_ratio": 1.58
+      },
+      "layout": {
+        "grid_type": "清爽对称双区网格",
+        "whitespace_pct": 50,
+        "focal_pct": 30,
+        "margin_pct": 12
+      },
+      "hero_visual": "采用环保可压扁回收利乐湿粮盒大幅减少金属罐运输碳排",
+      "craft_materials": ["Tetra Recart纸基湿粮盒", "FSC森林认证纸", "水性印刷"],
+      "aesthetic_takeaway": "用纸基利乐盒替代马口铁罐，在视觉与环保上同时实现差异化突围",
+      "anti_pattern_avoided": "避免沉重易划伤手的金属罐拉环"
+    },
+    {
+      "id": "I18-041",
+      "rank": 41,
+      "project_name": "Lambi & Papagi Tiered Pet Food System",
+      "brand": "Lambi / Papagi",
+      "studio_or_designer": "Featured Studio",
+      "source_platform": "Packaging of the World",
+      "year_or_award": "2023-2024 Portfolio Highlight",
+      "region": "Europe",
+      "box_structure": "阶梯定价区分主粮袋（大众/处方双线）",
+      "style_archetype": "层次清晰品类架构",
+      "palette": {
+        "ground_hex": "#FAF6F0",
+        "secondary_hex": "#3B7A57",
+        "accent_hex": "#E06D44",
+        "ink_hex": "#1F211E",
+        "ratio": "56/24/12/8"
+      },
+      "typography": {
+        "hierarchy": "家族主标 → 功能线角标 → 清晰动物轮廓",
+        "font_style": "人文现代无衬线",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "分层视觉架构栅格",
+        "whitespace_pct": 46,
+        "focal_pct": 32,
+        "margin_pct": 11
+      },
+      "hero_visual": "以一致主识别符号配合不同色彩及插画密度精准划分大众与高端线",
+      "craft_materials": ["哑光柔印立袋", "可回收拉链", "差异化纸感底纹"],
+      "aesthetic_takeaway": "多价格带子品牌通过统一骨骼与差异材质实现清晰消费者自选",
+      "anti_pattern_avoided": "避免高端线与低价线视觉过于接近拉低品牌溢价"
+    },
+    {
+      "id": "I18-042",
+      "rank": 42,
+      "project_name": "Dental Chew Mouth Window Dispensing Box",
+      "brand": "Featured Concept",
+      "studio_or_designer": "Packaging Concept Studio",
+      "source_platform": "Packly / Packaging of the World",
+      "year_or_award": "2023 Viral Concept",
+      "region": "Europe",
+      "box_structure": "狗嘴造型模切透明窗洁齿骨抽取盒",
+      "style_archetype": "互动视觉巧思幽默",
+      "palette": {
+        "ground_hex": "#FFF4E0",
+        "secondary_hex": "#2A6B8F",
+        "accent_hex": "#E85D4A",
+        "ink_hex": "#1F1D1B",
+        "ratio": "54/24/14/8"
+      },
+      "typography": {
+        "hierarchy": "趣味洁齿标题 → 狗嘴开窗主视觉 → 数量图标",
+        "font_style": "俏皮圆润无衬线",
+        "scale_ratio": 1.6
+      },
+      "layout": {
+        "grid_type": "视觉双关居中构图",
+        "whitespace_pct": 46,
+        "focal_pct": 36,
+        "margin_pct": 10
+      },
+      "hero_visual": "盒子内排列整齐的白色洁齿骨透过狗嘴造型模切窗恰好变成狗狗闪亮白牙",
+      "craft_materials": ["FSC白卡折盒", "PET再生透明窗", "大豆油墨"],
+      "aesthetic_takeaway": "结构开窗与产品物理形态形成绝妙双关，不用一句广告语即自证功效",
+      "anti_pattern_avoided": "避免平庸矩形开窗浪费结构互动创意机会"
+    },
+    {
+      "id": "I18-043",
+      "rank": 43,
+      "project_name": "Portable Treat Tube Collapsible Bowl Pack",
+      "brand": "Featured Concept",
+      "studio_or_designer": "Global Structural Studio",
+      "source_platform": "Packly / Dieline Feature",
+      "year_or_award": "2023 Structural Highlight",
+      "region": "Europe",
+      "box_structure": "外出便携零食圆筒盖兼折叠食碗结构",
+      "style_archetype": "户外实用一物两用",
+      "palette": {
+        "ground_hex": "#E8EFEA",
+        "secondary_hex": "#2E5A4C",
+        "accent_hex": "#F08C2E",
+        "ink_hex": "#1D2220",
+        "ratio": "56/24/12/8"
+      },
+      "typography": {
+        "hierarchy": "户外清晰主标 → 展开碗示意图标 → 简洁净重",
+        "font_style": "硬朗户外无衬线",
+        "scale_ratio": 1.5
+      },
+      "layout": {
+        "grid_type": "功能说明导向网格",
+        "whitespace_pct": 50,
+        "focal_pct": 30,
+        "margin_pct": 11
+      },
+      "hero_visual": "筒盖取下即可展开为外出遛狗喂水/喂零食便携碗",
+      "craft_materials": ["防水纸基圆筒", "食品级可折叠硅胶/PP盖", "棉质挂绳"],
+      "aesthetic_takeaway": "解决户外遛狗多带一个碗的繁琐，以实用结构延长包装生命周期",
+      "anti_pattern_avoided": "避免普通一次性零食桶吃完即成垃圾"
+    },
+    {
+      "id": "I18-044",
+      "rank": 44,
+      "project_name": "Sitting Cat Kitchen Sponge Display Pack",
+      "brand": "Marna",
+      "studio_or_designer": "Marna Design Team",
+      "source_platform": "Topawards Asia",
+      "year_or_award": "Topawards Asia Winner",
+      "region": "Japan",
+      "box_structure": "坐姿猫咪轮廓裸露式纸卡背托",
+      "style_archetype": "日式萌系极简剪影",
+      "palette": {
+        "ground_hex": "#F7F4EE",
+        "secondary_hex": "#2B2D30",
+        "accent_hex": "#D99559",
+        "ink_hex": "#1E1F20",
+        "ratio": "60/22/10/8"
+      },
+      "typography": {
+        "hierarchy": "柔和日文副标 → 极简线框标签 → 产品轮廓主视觉",
+        "font_style": "极简日式无衬线",
+        "scale_ratio": 1.45
+      },
+      "layout": {
+        "grid_type": "剪影留白居中构图",
+        "whitespace_pct": 60,
+        "focal_pct": 26,
+        "margin_pct": 14
+      },
+      "hero_visual": "用极简纸腰封抱住猫咪形状海绵，把产品轮廓本身变成货架最吸睛萌点",
+      "craft_materials": ["原色再生卡纸腰封", "减塑无全包壳", "单色丝印"],
+      "aesthetic_takeaway": "极致减塑且最大化产品本身形态亲和力，让人一眼爱上想带回家",
+      "anti_pattern_avoided": "避免全封闭透明塑料吸塑壳遮蔽柔软触感"
+    },
+    {
+      "id": "I18-045",
+      "rank": 45,
+      "project_name": "Orijen Biologically Appropriate Bag",
+      "brand": "Orijen (渴望)",
+      "studio_or_designer": "Champion Petfoods Brand Team",
+      "source_platform": "Global Pet Retail Benchmark",
+      "year_or_award": "2022-2024 高端宠粮经典",
+      "region": "Canada",
+      "box_structure": "哑光深邃大袋 + 经典盾牌徽标",
+      "style_archetype": "原始野性高端徽章",
+      "palette": {
+        "ground_hex": "#1C1A19",
+        "secondary_hex": "#C8A460",
+        "accent_hex": "#8B2626",
+        "ink_hex": "#F5F2EC",
+        "ratio": "56/22/14/8"
+      },
+      "typography": {
+        "hierarchy": "粗衬线权威品牌名 → 85/15/0营养比例大字 → 产地印章",
+        "font_style": "厚重典雅衬线体",
+        "scale_ratio": 1.68
+      },
+      "layout": {
+        "grid_type": "严谨居中盾徽布局",
+        "whitespace_pct": 44,
+        "focal_pct": 34,
+        "margin_pct": 11
+      },
+      "hero_visual": "以“85/15/0”生物学肉果比数字组合构筑顶级无谷宠粮行业标杆语言",
+      "craft_materials": ["哑光高阻隔大袋", "烫哑金细节", "厚实防潮拉链"],
+      "aesthetic_takeaway": "极简数字公式（85/15/0）成为高端宠粮品类最强大的心智认知护城河",
+      "anti_pattern_avoided": "避免臃肿杂乱的英文营养宣称段落"
+    },
+    {
+      "id": "I18-046",
+      "rank": 46,
+      "project_name": "Acana Wholesome Regional Grain-Free",
+      "brand": "Acana (爱肯拿)",
+      "studio_or_designer": "Champion Petfoods Design",
+      "source_platform": "Global Retail Benchmark",
+      "year_or_award": "2022-2024 经典系列",
+      "region": "Canada",
+      "box_structure": "自然食材摄影哑光平底大袋",
+      "style_archetype": "农场天然鲜材风",
+      "palette": {
+        "ground_hex": "#F4F0E8",
+        "secondary_hex": "#2A586C",
+        "accent_hex": "#B84735",
+        "ink_hex": "#1D201E",
+        "ratio": "52/24/16/8"
+      },
+      "typography": {
+        "hierarchy": "简洁无衬线大标 → 清晰的农场食材比例 → 适用阶段标",
+        "font_style": "现代几何无衬线",
+        "scale_ratio": 1.58
+      },
+      "layout": {
+        "grid_type": "色带区隔自然排版",
+        "whitespace_pct": 44,
+        "focal_pct": 34,
+        "margin_pct": 10
+      },
+      "hero_visual": "鲜明地区食材主题色彩（海洋蓝/牧场红/农场绿）建立直观口味选购",
+      "craft_materials": ["哑光复合软袋", "单向透气阀", "防潮自封条"],
+      "aesthetic_takeaway": "用自然地域色阶体系帮助主人快速匹配宠物的肉源轮换需求",
+      "anti_pattern_avoided": "避免全系列黑灰同质化导致无法区分口味"
+    },
+    {
+      "id": "I18-047",
+      "rank": 47,
+      "project_name": "ZCOOL 站酷精选：国风猫粮茶饮式礼盒",
+      "brand": "独立新锐国潮宠粮（站酷案例）",
+      "studio_or_designer": "ZCOOL 精选独立品牌工作室",
+      "source_platform": "ZCOOL 站酷精选",
+      "year_or_award": "2023-2024 站酷推荐包装",
+      "region": "China",
+      "box_structure": "新中式提手方盒 + 独立锁鲜小袋",
+      "style_archetype": "新中式东方瑞猫插画",
+      "palette": {
+        "ground_hex": "#F2ECE0",
+        "secondary_hex": "#2E5448",
+        "accent_hex": "#C8533D",
+        "ink_hex": "#211E1A",
+        "ratio": "54/24/14/8"
+      },
+      "typography": {
+        "hierarchy": "书法韵味品名 → 工笔瑞猫插画 → 现代参数栏",
+        "font_style": "现代宋体配书法题字",
+        "scale_ratio": 1.6
+      },
+      "layout": {
+        "grid_type": "中式画卷竖构图",
+        "whitespace_pct": 48,
+        "focal_pct": 32,
+        "margin_pct": 12
+      },
+      "hero_visual": "融合工笔线描灵猫与宋代雅致青绿山水营造极具礼品感的东方宠粮",
+      "craft_materials": ["特种棉感卡纸", "局部烫金", "独立小克重铝箔袋"],
+      "aesthetic_takeaway": "把新中式国潮美学注入宠物试吃礼盒与年货礼赠赛道带来高溢价",
+      "anti_pattern_avoided": "避免生硬堆砌过时剪纸红金元素显土气"
+    },
+    {
+      "id": "I18-048",
+      "rank": 48,
+      "project_name": "ZCOOL 站酷精选：功能性冻干猫条盒",
+      "brand": "独立宠物零食品牌（站酷案例）",
+      "studio_or_designer": "ZCOOL 精选包装设计师",
+      "source_platform": "ZCOOL 站酷精选",
+      "year_or_award": "2023-2024 站酷热门",
+      "region": "China",
+      "box_structure": "抽取式桌面彩绘纸盒 + 独立猫条",
+      "style_archetype": "扁平几何活力潮趣",
+      "palette": {
+        "ground_hex": "#FFF9EE",
+        "secondary_hex": "#4B9E82",
+        "accent_hex": "#FF7557",
+        "ink_hex": "#1F2022",
+        "ratio": "50/26/16/8"
+      },
+      "typography": {
+        "hierarchy": "粗体夸张拟声词 → 功效小标签 → 数量大字",
+        "font_style": "粗体波普无衬线",
+        "scale_ratio": 1.65
+      },
+      "layout": {
+        "grid_type": "趣味弹窗卡片栅格",
+        "whitespace_pct": 40,
+        "focal_pct": 38,
+        "margin_pct": 9
+      },
+      "hero_visual": "类似抽纸盒的斜口抽取结构让猫奴单手即抽一条猫条奖励爱宠",
+      "craft_materials": ["白卡抽拉展示盒", "易撕哑光猫条膜", "鲜艳专色印"],
+      "aesthetic_takeaway": "包装结构直击“猫咪扒腿急着吃、主人单手不好撕”的真实场景痛点",
+      "anti_pattern_avoided": "避免猫条散装堆在塑料袋里难以收纳和定量抽取"
+    },
+    {
+      "id": "I18-049",
+      "rank": 49,
+      "project_name": "Mono-Material Recyclable Pet Food Bag",
+      "brand": "Global Sustainable Initiative",
+      "studio_or_designer": "European Circular Design Partners",
+      "source_platform": "Pentawards / Packaging Insights",
+      "year_or_award": "2024 Sustainable Packaging Focus",
+      "region": "Europe",
+      "box_structure": "单一PE材质全可回收大袋 + 极简少墨印刷",
+      "style_archetype": "低碳单材质环保极简",
+      "palette": {
+        "ground_hex": "#E7E1D6",
+        "secondary_hex": "#3B5E4A",
+        "accent_hex": "#1E221F",
+        "ink_hex": "#1B1E1B",
+        "ratio": "64/20/8/8"
+      },
+      "typography": {
+        "hierarchy": "清晰回收循环标 → 单色大号品类词 → 减碳说明",
+        "font_style": "瑞士清晰无衬线",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "极简减墨左对齐栅格",
+        "whitespace_pct": 58,
+        "focal_pct": 24,
+        "margin_pct": 13
+      },
+      "hero_visual": "大面积保留原材底色，仅使用极低油墨覆盖率实现真正闭环回收",
+      "craft_materials": ["100%单材质PE膜", "环保低覆盖水性墨", "单材质PE拉链"],
+      "aesthetic_takeaway": "“少即是多”在可持续宠粮包装上既是高级美学更是真实减碳工艺",
+      "anti_pattern_avoided": "避免多材质铝塑复合大袋无法回收制造长期环境垃圾"
+    },
+    {
+      "id": "I18-050",
+      "rank": 50,
+      "project_name": "Suiyo-bi no Neko Inspired Cat Goods",
+      "brand": "Yo-Ho Brewing / Cat Lifestyle Crossover",
+      "studio_or_designer": "Japanese Packaging Studio",
+      "source_platform": "Topawards Asia / Japan Design",
+      "year_or_award": "Topawards Asia Archive",
+      "region": "Japan",
+      "box_structure": "轻盈扁平插画礼盒 + 周边联名罐",
+      "style_archetype": "日式童话拟人轻雅",
+      "palette": {
+        "ground_hex": "#DCE8EE",
+        "secondary_hex": "#FFFFFF",
+        "accent_hex": "#2B3F52",
+        "ink_hex": "#1E2730",
+        "ratio": "56/26/10/8"
+      },
+      "typography": {
+        "hierarchy": "优雅手绘猫咪头像 → 柔和叙事副标 → 细腻日文排版",
+        "font_style": "轻盈日式明朝体",
+        "scale_ratio": 1.5
+      },
+      "layout": {
+        "grid_type": "中心角色留白构图",
+        "whitespace_pct": 58,
+        "focal_pct": 26,
+        "margin_pct": 14
+      },
+      "hero_visual": "雾蓝底色衬托淡定眯眼猫咪插画传达每周三放松陪伴情绪价值",
+      "craft_materials": ["哑光环保卡纸", "精致局部烫银", "无塑纸托"],
+      "aesthetic_takeaway": "跨界生活美学猫系包装证明“松弛情绪价值”超越冰冷功能参数",
+      "anti_pattern_avoided": "避免夸张高饱和卖萌眼睛产生廉价感"
+    }
+  ]
+}

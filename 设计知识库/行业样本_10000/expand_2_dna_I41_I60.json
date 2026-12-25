@@ -1,0 +1,3450 @@
+{
+  "schema_version": "expand_v1",
+  "group": "he-expand-2",
+  "range": "I41-I60",
+  "total_industries": 20,
+  "samples_per_industry": 100,
+  "total_samples": 2000,
+  "industries": [
+    {
+      "industry_id": "I41",
+      "category_key": "wine_champagne",
+      "display_name": "葡萄酒与起泡香槟",
+      "display_name_en": "Wine & Sparkling Champagne",
+      "legacy_bucket": "custom",
+      "mapped_system_key": "quiet_luxury",
+      "preferred_topology": "quiet_luxury_emboss",
+      "preferred_typo_lockup": "serif_contrast_editorial",
+      "preferred_hero_mechanism": "monogram_emblem",
+      "preferred_motif": "monogram_emblem",
+      "palette_a": [
+        "#F4F0E8",
+        "#3B3530",
+        "#B89A67",
+        "#1C1A18"
+      ],
+      "palette_b": [
+        "#1B2A22",
+        "#2D4236",
+        "#C8A96A",
+        "#F2EDE2"
+      ],
+      "whitespace_range": [
+        26,
+        64
+      ],
+      "margin_pct": 8.7,
+      "type_scale": 1.618,
+      "max_tac": 260,
+      "matsuda": "V",
+      "default_substrate": "uncoated_offset",
+      "kobayashi_mood_key": "classic",
+      "recommended_grid": "法式酒标黄金中轴对称+庄园徽章分层网格",
+      "typography_cjk": "思源宋体 SemiBold / 方正清刻本悦宋",
+      "typography_latin": "Didot / Garamond Premier / Bodoni 72",
+      "tracking_rule": "拉丁全大写衬线 +0.16em~+0.24em，年份与产区字距收敛至 +0.06em",
+      "dominant_styles": [
+        "静奢棉纹压印",
+        "庄园版画典藏",
+        "现代几何自然酒",
+        "盲文/编号实验室酒标"
+      ],
+      "box_structures": [
+        "重型酒瓶+单支天地盖",
+        "双支木箱翻盖礼盒",
+        "香槟防震纸浆礼壳",
+        "铝箔压纹圆筒罐",
+        "斜开展示书型盒"
+      ],
+      "craft_finishes": [
+        "特种棉纹酒标纸+无色击凸",
+        "哑香槟金烫印+微浮雕",
+        "葡萄渣再生纸+大豆油墨",
+        "火漆封口+编号钢印"
+      ],
+      "compliance_icons": [
+        "法定产区AOC/DOCG徽标",
+        "有机/生物动力认证",
+        "净含量与酒精度",
+        "孕妇慎饮标识"
+      ],
+      "anti_patterns": [
+        "荧光高饱和廉价渐变",
+        "杂乱多字体无主次堆砌",
+        "塑料感强的高光覆膜",
+        "过度装饰遮挡年份产区"
+      ],
+      "match_keywords": [
+        "葡萄酒",
+        "红酒",
+        "白葡萄酒",
+        "起泡酒",
+        "香槟",
+        "自然酒",
+        "wine",
+        "champagne",
+        "sparkling",
+        "prosecco",
+        "bordeaux",
+        "burgundy"
+      ],
+      "prompt_keywords_zh": [
+        "静奢酒标",
+        "棉纹特种纸",
+        "哑金烫印",
+        "庄园版画",
+        "年份锚点",
+        "呼吸留白"
+      ],
+      "prompt_keywords_en": [
+        "quiet luxury wine label",
+        "cotton textured paper",
+        "matte gold foil",
+        "vineyard engraving",
+        "vintage year anchor",
+        "editorial whitespace"
+      ],
+      "sub_box_title_pool": [
+        "年份风土典藏",
+        "单一园珍酿",
+        "手工二次发酵",
+        "橡木桶陈酿",
+        "冰桶侍酒礼遇",
+        "酒庄限量编号"
+      ],
+      "sub_box_subtitle_pool": [
+        "SINGLE VINEYARD RESERVE",
+        "MÉTHODE CHAMPENOISE",
+        "GRAND CRU SELECTION",
+        "LIMITED HARVEST EDITION",
+        "CELLAR ARCHIVE SERIES",
+        "TERROIR EXPRESSION"
+      ],
+      "clarification_questions": [
+        "酒款定位更偏法式传统庄园静奢，还是新兴自然酒的先锋几何海报风？",
+        "外包装是否需要承载冰桶防水耐冷湿标签或双支送礼结构？"
+      ],
+      "suggested_prompts": [
+        "勃艮第黑皮诺单一园红酒礼盒，米白棉纹纸+极细哑金线条与年份大字锚点，留白60%",
+        "起泡香槟双支书型礼盒，深墨绿满底配香槟金烫印徽章与盲压纹路",
+        "有机自然酒轻量化瓶身与再生葡萄渣纸标，撞色块面配手绘风土简笔插画"
+      ],
+      "top_topology_stats": {
+        "sample_count": 100,
+        "top_topologies": {
+          "quiet_luxury_emboss": 28,
+          "craft_stamp_woodcut": 18,
+          "apothecary_label_grid": 14,
+          "editorial_bleed_type": 12,
+          "monogram_pattern_frame": 10,
+          "split_color_poster": 8,
+          "swiss_poster_grid": 6,
+          "flavor_series_matrix": 4
+        },
+        "top_typo_lockups": {
+          "serif_contrast_editorial": 30,
+          "condensed_allcaps_tracked": 20,
+          "giant_numeral_anchor": 16,
+          "tabular_mono_data": 12,
+          "calligraphy_badge": 10,
+          "oversized_display_bleed": 6,
+          "stacked_bilingual_block": 6
+        },
+        "top_hero_mechanisms": {
+          "monogram_emblem": 24,
+          "material_texture_emboss": 22,
+          "bespoke_illustration": 16,
+          "super_typography": 14,
+          "guilloche_pattern": 10,
+          "color_block_geometry": 8,
+          "data_infographic_spec": 6
+        },
+        "panel_continuity": {
+          "wrap_band_360": 26,
+          "framed_back_spec": 24,
+          "inner_lid_story": 18,
+          "spine_index_code": 14,
+          "diecut_sleeve_reveal": 10,
+          "bleed_edge_type": 8
+        },
+        "price_tier_distribution": {
+          "premium": 36,
+          "luxury": 28,
+          "collectible": 20,
+          "masstige": 12,
+          "mass": 4
+        },
+        "dark_ground_pct": 38.0,
+        "avg_whitespace_pct": 46.4,
+        "avg_hero_mass_pct": 33.67,
+        "avg_type_mass_pct": 19.93,
+        "avg_margin_pct": 8.67,
+        "unique_brands": 25
+      }
+    },
+    {
+      "industry_id": "I42",
+      "category_key": "sake_umeshu",
+      "display_name": "日式清酒梅酒与东方果酒",
+      "display_name_en": "Japanese Sake, Umeshu & Eastern Fruit Wine",
+      "legacy_bucket": "custom",
+      "mapped_system_key": "neo_chinese_luxury",
+      "preferred_topology": "oriental_scroll_plaque",
+      "preferred_typo_lockup": "vertical_cjk_seal",
+      "preferred_hero_mechanism": "bespoke_illustration",
+      "preferred_motif": "calligraphy_badge",
+      "palette_a": [
+        "#F8F6F1",
+        "#C62828",
+        "#2B2B2B",
+        "#1A1A1A"
+      ],
+      "palette_b": [
+        "#F4EFE6",
+        "#A47B46",
+        "#3E2F23",
+        "#1C1612"
+      ],
+      "whitespace_range": [
+        30,
+        64
+      ],
+      "margin_pct": 9.4,
+      "type_scale": 1.618,
+      "max_tac": 250,
+      "matsuda": "i",
+      "default_substrate": "uncoated_offset",
+      "kobayashi_mood_key": "quiet_luxury",
+      "recommended_grid": "和纸竖排题字+右/左下朱印锚点东方留白网格",
+      "typography_cjk": "游明朝 / 思源宋体 Regular / 书道行楷",
+      "typography_latin": "Optima / Gill Sans Light / Futura Light",
+      "tracking_rule": "竖排汉字行距 1.55~1.8，英文字标小字号全大写 +0.20em 居底",
+      "dominant_styles": [
+        "和纸极简留白",
+        "浮世绘/锦鲤几何",
+        "琥珀药瓶复古",
+        "木桶手造工艺风"
+      ],
+      "box_structures": [
+        "桐木抽盖礼盒",
+        "和纸折盒护套",
+        "天地盖内嵌纸托",
+        "单支细长酒筒",
+        "双支品饮套盒"
+      ],
+      "craft_finishes": [
+        "越前和纸+热感变色Pachika",
+        "素色压凹+朱红落款印",
+        "烫哑银/古铜箔",
+        "麻绳捆扎+手写编号签"
+      ],
+      "compliance_icons": [
+        "精米步合百分比",
+        "日本酒度与酸度标",
+        "冷饮/常温/温酒图标",
+        "未成年人禁酒标"
+      ],
+      "anti_patterns": [
+        "廉价旅游纪念风大红大绿",
+        "塞满日式樱花扇子陈词滥调",
+        "刺眼高光塑封膜",
+        "英文与日文无比例冲突"
+      ],
+      "match_keywords": [
+        "清酒",
+        "纯米大吟酿",
+        "梅酒",
+        "果酒",
+        "柚子酒",
+        "米酒",
+        "黄酒",
+        "sake",
+        "umeshu",
+        "junmai",
+        "daiginjo",
+        "yuzu"
+      ],
+      "prompt_keywords_zh": [
+        "和纸留白",
+        "精米步合数据",
+        "竖排书法",
+        "朱印锚点",
+        "桐木礼盒",
+        "温润克制"
+      ],
+      "prompt_keywords_en": [
+        "washi paper minimalism",
+        "vertical calligraphy label",
+        "vermilion seal stamp",
+        "sake rice polishing spec",
+        "paulownia wood box",
+        "tactile quiet Japanese design"
+      ],
+      "sub_box_title_pool": [
+        "纯米大吟酿",
+        "精米步合铭酿",
+        "古酒琥珀熟陈",
+        "南高梅原酒",
+        "季节限定生酒",
+        "酒造手工木桶"
+      ],
+      "sub_box_subtitle_pool": [
+        "JUNMAI DAIGINJO",
+        "HANDCRAFTED BREWERY",
+        "AGED PLUM LIQUEUR",
+        "SEASONAL LIMITED RELEASE",
+        "NATURAL FERMENTATION",
+        "WOODEN BARREL RESERVE"
+      ],
+      "clarification_questions": [
+        "偏日式和纸极简（Topawards风），还是新中式东方果酒的明快插画风？",
+        "标签是否需要突出精米步合、产区水系、酿造米种等参数矩阵？"
+      ],
+      "suggested_prompts": [
+        "纯米大吟酿单支和纸礼盒，纯白棉感纸留白65%，极简朱红几何锦鲤线条与竖排题字",
+        "年份陈酿梅酒琥珀玻璃瓶外盒，药房标签网格配精米/年份等宽字体参数表",
+        "东方青梅柚子果酒双支抽屉盒，柔和青绿插画配哑光素白内衬与开启故事卡"
+      ],
+      "top_topology_stats": {
+        "sample_count": 100,
+        "top_topologies": {
+          "oriental_scroll_plaque": 28,
+          "quiet_luxury_emboss": 22,
+          "apothecary_label_grid": 16,
+          "craft_stamp_woodcut": 14,
+          "window_cutout_theater": 8,
+          "swiss_poster_grid": 6,
+          "split_color_poster": 6
+        },
+        "top_typo_lockups": {
+          "vertical_cjk_seal": 32,
+          "calligraphy_badge": 20,
+          "tabular_mono_data": 16,
+          "serif_contrast_editorial": 12,
+          "giant_numeral_anchor": 10,
+          "condensed_allcaps_tracked": 10
+        },
+        "top_hero_mechanisms": {
+          "bespoke_illustration": 24,
+          "material_texture_emboss": 22,
+          "super_typography": 18,
+          "data_infographic_spec": 14,
+          "monogram_emblem": 12,
+          "color_block_geometry": 10
+        },
+        "panel_continuity": {
+          "diecut_sleeve_reveal": 24,
+          "wrap_band_360": 22,
+          "inner_lid_story": 20,
+          "framed_back_spec": 18,
+          "spine_index_code": 10,
+          "bleed_edge_type": 6
+        },
+        "price_tier_distribution": {
+          "premium": 36,
+          "masstige": 24,
+          "luxury": 20,
+          "mass": 12,
+          "collectible": 8
+        },
+        "dark_ground_pct": 13.0,
+        "avg_whitespace_pct": 49.64,
+        "avg_hero_mass_pct": 32.38,
+        "avg_type_mass_pct": 17.98,
+        "avg_margin_pct": 9.36,
+        "unique_brands": 25
+      }
+    },
+    {
+      "industry_id": "I43",
+      "category_key": "craft_beer_seltzer",
+      "display_name": "精酿啤酒与硬苏打",
+      "display_name_en": "Craft Beer & Hard Seltzer",
+      "legacy_bucket": "custom",
+      "mapped_system_key": "bauhaus_pop",
+      "preferred_topology": "flavor_series_matrix",
+      "preferred_typo_lockup": "oversized_display_bleed",
+      "preferred_hero_mechanism": "bespoke_illustration",
+      "preferred_motif": "bespoke_illustration",
+      "palette_a": [
+        "#FF4D2A",
+        "#1C2430",
+        "#FFD43B",
+        "#FFFDF7"
+      ],
+      "palette_b": [
+        "#111827",
+        "#374151",
+        "#F59E0B",
+        "#F9FAFB"
+      ],
+      "whitespace_range": [
+        28,
+        46
+      ],
+      "margin_pct": 7.7,
+      "type_scale": 1.414,
+      "max_tac": 300,
+      "matsuda": "Y",
+      "default_substrate": "coated_fbb",
+      "kobayashi_mood_key": "dynamic",
+      "recommended_grid": "360°易拉罐环绕插画+强撞色酒标色带",
+      "typography_cjk": "锐字真言体 / 思源黑体 Heavy / 复古像素字体",
+      "typography_latin": "Druk Condensed / Helvetica Neue Black / Cooper Black",
+      "tracking_rule": "超粗无衬线标题负字距 -0.02em，IBU/ABV酒精度参数等宽对齐",
+      "dominant_styles": [
+        "360°波普插画",
+        "瑞士撞色色块",
+        "硬苏打极简汽水",
+        "复古酿造印章"
+      ],
+      "box_structures": [
+        "330ml/473ml铝罐四联纸环",
+        "六联提手开窗彩箱",
+        "十二罐混合品鉴箱",
+        "无塑料纤维卡扣托",
+        "精酿玻璃瓶四支礼盒"
+      ],
+      "craft_finishes": [
+        "哑光触感铝罐覆膜",
+        "局部闪光银油墨",
+        "粗糙牛皮纸酒标+压凹",
+        "热缩珠光膜+凸起触感UV"
+      ],
+      "compliance_icons": [
+        "ABV酒精度",
+        "IBU苦度指数",
+        "OG原麦汁浓度",
+        "铝罐回收图标"
+      ],
+      "anti_patterns": [
+        "千篇一律麦穗啤酒杯写实图",
+        "暗沉浑浊导致货架隐身",
+        "信息字号过小无法辨识风味",
+        "过度塑料四联环"
+      ],
+      "match_keywords": [
+        "精酿",
+        "啤酒",
+        "IPA",
+        "世涛",
+        "白啤",
+        "硬苏打",
+        "果啤",
+        "craft beer",
+        "ipa",
+        "stout",
+        "lager",
+        "hard seltzer",
+        "cider"
+      ],
+      "prompt_keywords_zh": [
+        "360环绕插画",
+        "风味色系矩阵",
+        "IBU参数徽章",
+        "高饱和撞色",
+        "铝罐哑光触感",
+        "货架爆发力"
+      ],
+      "prompt_keywords_en": [
+        "360 wrap can illustration",
+        "bold color blocking craft beer",
+        "ABV IBU typographic badge",
+        "matte aluminum finish",
+        "plastic-free multipack",
+        "shelf impact"
+      ],
+      "sub_box_title_pool": [
+        "浑浊双倍IPA",
+        "风味硬苏打",
+        "过桶世涛典藏",
+        "小麦白啤畅饮",
+        "季节酒花限量",
+        "六联探索礼箱"
+      ],
+      "sub_box_subtitle_pool": [
+        "HAZY DOUBLE IPA",
+        "HARD SELTZER SERIES",
+        "BARREL AGED STOUT",
+        "LIMITED HOP DROP",
+        "UNFILTERED WHEAT",
+        "DISCOVERY 6-PACK"
+      ],
+      "clarification_questions": [
+        "目标客群偏向硬核精酿玩家（重插画与酒花参数），还是年轻露营硬苏打（清爽撞色）？",
+        "需要单罐标签展开图，还是四联/六联无塑料纸提盒视觉？"
+      ],
+      "suggested_prompts": [
+        "热带风味浑浊IPA四联无塑料纸提箱，电光黄配深群青撞色几何块面，巨大IPA字母出血",
+        "低卡柚子味硬苏打易拉罐，纯白哑光满底配单色水墨果粒插画与极细数据表",
+        "过桶帝国世涛限定礼盒，黑金复古酿造钢印与木刻版画风格标签"
+      ],
+      "top_topology_stats": {
+        "sample_count": 100,
+        "top_topologies": {
+          "flavor_series_matrix": 24,
+          "split_color_poster": 20,
+          "bauhaus_modular_poster": 16,
+          "craft_stamp_woodcut": 14,
+          "editorial_bleed_type": 12,
+          "swiss_poster_grid": 8,
+          "window_cutout_theater": 6
+        },
+        "top_typo_lockups": {
+          "oversized_display_bleed": 28,
+          "giant_numeral_anchor": 20,
+          "condensed_allcaps_tracked": 18,
+          "tabular_mono_data": 14,
+          "stacked_bilingual_block": 12,
+          "calligraphy_badge": 8
+        },
+        "top_hero_mechanisms": {
+          "bespoke_illustration": 32,
+          "color_block_geometry": 24,
+          "super_typography": 22,
+          "data_infographic_spec": 12,
+          "guilloche_pattern": 6,
+          "monogram_emblem": 4
+        },
+        "panel_continuity": {
+          "wrap_band_360": 34,
+          "subbox_flavor_color_code": 26,
+          "bleed_edge_type": 18,
+          "diecut_sleeve_reveal": 10,
+          "framed_back_spec": 8,
+          "spine_index_code": 4
+        },
+        "price_tier_distribution": {
+          "premium": 40,
+          "masstige": 40,
+          "mass": 16,
+          "luxury": 4
+        },
+        "dark_ground_pct": 50.0,
+        "avg_whitespace_pct": 36.24,
+        "avg_hero_mass_pct": 39.88,
+        "avg_type_mass_pct": 23.88,
+        "avg_margin_pct": 7.7,
+        "unique_brands": 25
+      }
+    },
+    {
+      "industry_id": "I44",
+      "category_key": "nonalc_spirits_mixers",
+      "display_name": "无醇烈酒与调酒基液",
+      "display_name_en": "Non-Alcoholic Spirits & Cocktail Mixers",
+      "legacy_bucket": "custom",
+      "mapped_system_key": "editorial_beauty",
+      "preferred_topology": "apothecary_label_grid",
+      "preferred_typo_lockup": "serif_contrast_editorial",
+      "preferred_hero_mechanism": "bespoke_illustration",
+      "preferred_motif": "bespoke_illustration",
+      "palette_a": [
+        "#F5F1E8",
+        "#2B4A3B",
+        "#B8734B",
+        "#1A211D"
+      ],
+      "palette_b": [
+        "#E03E2D",
+        "#F7F1E3",
+        "#1A1A1A",
+        "#FBF8F1"
+      ],
+      "whitespace_range": [
+        28,
+        63
+      ],
+      "margin_pct": 8.4,
+      "type_scale": 1.414,
+      "max_tac": 260,
+      "matsuda": "L",
+      "default_substrate": "uncoated_offset",
+      "kobayashi_mood_key": "modern",
+      "recommended_grid": "复古植物药典标签+精雕铜版插画网格",
+      "typography_cjk": "思源宋体 Medium / 站酷小薇LOGO体",
+      "typography_latin": "Caslon / Baskerville / Monument Extended",
+      "tracking_rule": "拉丁全大写衬线 +0.18em，植物配方编号采用等宽小字",
+      "dominant_styles": [
+        "17世纪植物药典风",
+        "超现实情绪植物",
+        "极简建筑几何瓶",
+        "复古意大利开胃酒海报"
+      ],
+      "box_structures": [
+        "重型定制玻璃瓶+纸筒",
+        "单支抽屉式礼盒",
+        "双支调酒礼遇箱",
+        "四联便携玻璃罐",
+        "盲压棉纸酒标盒"
+      ],
+      "craft_finishes": [
+        "铜箔蚀刻压纹",
+        "天然软木木顶瓶塞",
+        "植物纤维再生纸标",
+        "哑光渐变雾面喷涂"
+      ],
+      "compliance_icons": [
+        "0.0% ABV无醇标",
+        "零糖/低卡热量图标",
+        "天然植物萃取标识",
+        "素食友好Vegan认证"
+      ],
+      "anti_patterns": [
+        "像廉价儿童果汁或汽水",
+        "满屏水果溅射写实图",
+        "缺乏调酒仪式感与成人质感",
+        "过多霓虹渐变廉价赛博风"
+      ],
+      "match_keywords": [
+        "无醇",
+        "零度烈酒",
+        "调酒基液",
+        "汤力水",
+        "苦精",
+        "开胃酒",
+        "non-alcoholic",
+        "zero proof",
+        "botanical spirit",
+        "aperitif",
+        "mixer",
+        "tonic"
+      ],
+      "prompt_keywords_zh": [
+        "植物药典风",
+        "铜版植物蚀刻",
+        "0.0%无醇标",
+        "重型玻璃质感",
+        "情绪色调",
+        "成人调酒美学"
+      ],
+      "prompt_keywords_en": [
+        "apothecary botanical label",
+        "copper foil botanical etching",
+        "non-alcoholic 0.0% badge",
+        "heavy glass vessel",
+        "mood-led color palette",
+        "adult mixology aesthetic"
+      ],
+      "sub_box_title_pool": [
+        "植物蒸馏无醇",
+        "午后微苦开胃",
+        "草本情绪基液",
+        "经典调酒汤力",
+        "零度金酒礼盒",
+        "居家吧台套组"
+      ],
+      "sub_box_subtitle_pool": [
+        "DISTILLED NON-ALCOHOLIC",
+        "BOTANICAL APERITIF",
+        "ZERO PROOF SPIRIT",
+        "PREMIUM CRAFT MIXER",
+        "ADAPTOGENIC BLEND",
+        "HOME BAR EDITION"
+      ],
+      "clarification_questions": [
+        "调酒基液偏向复古草本药典风（Seedlip/Æcorn），还是先锋艺术情绪风（Ghia/Senser）？",
+        "需要突出 0.0% ABV 无醇卖点还是草本适应原/功能成分表？"
+      ],
+      "suggested_prompts": [
+        "植物蒸馏无醇烈酒单支圆筒礼盒，奶油白棉纸配古铜烫金植物蚀刻与0.0%徽章",
+        "地中海苦橙无醇开胃酒礼盒，明快番茄红撞米白复古海报字体与弧形标签",
+        "功能草本调酒基液四联装，深午夜蓝底配超现实植物渐变插画与成分参数栏"
+      ],
+      "top_topology_stats": {
+        "sample_count": 100,
+        "top_topologies": {
+          "apothecary_label_grid": 28,
+          "quiet_luxury_emboss": 18,
+          "split_color_poster": 16,
+          "editorial_bleed_type": 12,
+          "craft_stamp_woodcut": 10,
+          "swiss_poster_grid": 8,
+          "monogram_pattern_frame": 8
+        },
+        "top_typo_lockups": {
+          "serif_contrast_editorial": 28,
+          "condensed_allcaps_tracked": 22,
+          "tabular_mono_data": 18,
+          "giant_numeral_anchor": 14,
+          "stacked_bilingual_block": 10,
+          "oversized_display_bleed": 8
+        },
+        "top_hero_mechanisms": {
+          "bespoke_illustration": 30,
+          "monogram_emblem": 18,
+          "super_typography": 16,
+          "color_block_geometry": 14,
+          "guilloche_pattern": 12,
+          "data_infographic_spec": 10
+        },
+        "panel_continuity": {
+          "framed_back_spec": 28,
+          "wrap_band_360": 24,
+          "diecut_sleeve_reveal": 18,
+          "inner_lid_story": 16,
+          "spine_index_code": 10,
+          "bleed_edge_type": 4
+        },
+        "price_tier_distribution": {
+          "premium": 44,
+          "masstige": 40,
+          "luxury": 12,
+          "mass": 4
+        },
+        "dark_ground_pct": 38.0,
+        "avg_whitespace_pct": 43.38,
+        "avg_hero_mass_pct": 34.31,
+        "avg_type_mass_pct": 22.31,
+        "avg_margin_pct": 8.36,
+        "unique_brands": 25
+      }
+    },
+    {
+      "industry_id": "I45",
+      "category_key": "matcha_herbal_tea",
+      "display_name": "抹茶粉与东方草本养生茶",
+      "display_name_en": "Matcha Powder & Oriental Herbal Wellness Tea",
+      "legacy_bucket": "tea",
+      "mapped_system_key": "neo_chinese_luxury",
+      "preferred_topology": "swiss_poster_grid",
+      "preferred_typo_lockup": "condensed_allcaps_tracked",
+      "preferred_hero_mechanism": "color_block_geometry",
+      "preferred_motif": "color_block_geometry",
+      "palette_a": [
+        "#F5F4EF",
+        "#3D6B48",
+        "#A5BE7D",
+        "#1E2820"
+      ],
+      "palette_b": [
+        "#EAE6DA",
+        "#5C6F56",
+        "#C89B63",
+        "#232621"
+      ],
+      "whitespace_range": [
+        32,
+        64
+      ],
+      "margin_pct": 8.7,
+      "type_scale": 1.618,
+      "max_tac": 250,
+      "matsuda": "i",
+      "default_substrate": "uncoated_offset",
+      "kobayashi_mood_key": "quiet_luxury",
+      "recommended_grid": "功能情绪色块编码+极简马口铁茶罐网格",
+      "typography_cjk": "思源黑体 Light / 思源宋体 Regular",
+      "typography_latin": "Suisse Int'l / Neue Haas Grotesk / Inter",
+      "tracking_rule": "拉丁功能词全大写 +0.16em，中文品类标题克制留白",
+      "dominant_styles": [
+        "抹茶实验室极简",
+        "情绪功能色块编码",
+        "东方本草复古图谱",
+        "茶筅入门仪式套盒"
+      ],
+      "box_structures": [
+        "遮光马口铁圆罐",
+        "无漂白牛皮纸拉链袋",
+        "纸浆内托茶具礼盒",
+        "抽屉式茶包日历盒",
+        "铝箔独立条装外盒"
+      ],
+      "craft_finishes": [
+        "哑光触感铁罐直印",
+        "未漂白竹浆纸+大豆墨",
+        "素色盲压叶脉纹理",
+        "细线烫哑绿/香槟金"
+      ],
+      "compliance_icons": [
+        "遮光防潮铝箔标",
+        "有机JAS/USDA认证",
+        "采摘季节与海拔",
+        "无咖啡因草本标识"
+      ],
+      "anti_patterns": [
+        "刺眼荧光绿塑料袋",
+        "廉价中老年保健品排版",
+        "过度复杂山水画遮挡品名",
+        "缺乏采摘等级区分"
+      ],
+      "match_keywords": [
+        "抹茶",
+        "草本茶",
+        "养生茶",
+        "花草茶",
+        "宇治",
+        "茶粉",
+        "药食同源",
+        "matcha",
+        "herbal tea",
+        "wellness tea",
+        "chamomile",
+        "tisane"
+      ],
+      "prompt_keywords_zh": [
+        "情绪色块编码",
+        "遮光马口铁罐",
+        "本草图谱插画",
+        "宇治/东方茶韵",
+        "竹浆再生纸",
+        "茶道仪式感"
+      ],
+      "prompt_keywords_en": [
+        "mood color coding tea",
+        "matte UV-shield tin canister",
+        "vintage herbal botanical atlas",
+        "minimalist matcha starter kit",
+        "unbleached bamboo paper",
+        "calm ritual unboxing"
+      ],
+      "sub_box_title_pool": [
+        "宇治御用抹茶",
+        "本草安神饮",
+        "四季养生茶方",
+        "晨醒元气绿茶",
+        "晚安无因草本",
+        "茶筅仪式入门盒"
+      ],
+      "sub_box_subtitle_pool": [
+        "CEREMONIAL GRADE MATCHA",
+        "ORIENTAL HERBAL BLEND",
+        "MINDFUL WELLNESS TEA",
+        "ORGANIC SHADE GROWN",
+        "CAFFEINE FREE TISANE",
+        "RITUAL STARTER KIT"
+      ],
+      "clarification_questions": [
+        "更偏现代功能色块极简（Niko Neko/Susumuya），还是东方复古本草药典风（{tabel}）？",
+        "需要单罐抹茶铁罐包装，还是包含茶筅/茶勺的仪式礼盒？"
+      ],
+      "suggested_prompts": [
+        "仪式级宇治抹茶遮光马口铁罐，雾面奶白与苔藓绿拼色，瑞士无衬线字标与采摘编号",
+        "东方草本安神茶抽屉礼盒，七色情绪色卡对应茶包，再生竹浆纸配植物细线插画",
+        "晚安无因花草茶立袋，深靛蓝底配复古本草图鉴铜版线稿与冲泡温度时钟图"
+      ],
+      "top_topology_stats": {
+        "sample_count": 100,
+        "top_topologies": {
+          "swiss_poster_grid": 24,
+          "flavor_series_matrix": 22,
+          "apothecary_label_grid": 18,
+          "quiet_luxury_emboss": 14,
+          "oriental_scroll_plaque": 10,
+          "window_cutout_theater": 6,
+          "bauhaus_modular_poster": 6
+        },
+        "top_typo_lockups": {
+          "condensed_allcaps_tracked": 24,
+          "tabular_mono_data": 20,
+          "stacked_bilingual_block": 18,
+          "serif_contrast_editorial": 14,
+          "vertical_cjk_seal": 14,
+          "giant_numeral_anchor": 10
+        },
+        "top_hero_mechanisms": {
+          "color_block_geometry": 26,
+          "bespoke_illustration": 22,
+          "super_typography": 16,
+          "material_texture_emboss": 14,
+          "data_infographic_spec": 14,
+          "monogram_emblem": 8
+        },
+        "panel_continuity": {
+          "subbox_flavor_color_code": 28,
+          "framed_back_spec": 22,
+          "inner_lid_story": 20,
+          "diecut_sleeve_reveal": 14,
+          "wrap_band_360": 10,
+          "spine_index_code": 6
+        },
+        "price_tier_distribution": {
+          "premium": 44,
+          "masstige": 24,
+          "luxury": 20,
+          "mass": 12
+        },
+        "dark_ground_pct": 12.0,
+        "avg_whitespace_pct": 45.22,
+        "avg_hero_mass_pct": 34.5,
+        "avg_type_mass_pct": 20.28,
+        "avg_margin_pct": 8.66,
+        "unique_brands": 25
+      }
+    },
+    {
+      "industry_id": "I46",
+      "category_key": "drip_coldbrew_coffee",
+      "display_name": "挂耳冻干与冷萃浓缩咖啡液",
+      "display_name_en": "Drip Bag, Freeze-Dried & Cold Brew Coffee Concentrates",
+      "legacy_bucket": "custom",
+      "mapped_system_key": "swiss_flagship",
+      "preferred_topology": "flavor_series_matrix",
+      "preferred_typo_lockup": "giant_numeral_anchor",
+      "preferred_hero_mechanism": "color_block_geometry",
+      "preferred_motif": "color_block_geometry",
+      "palette_a": [
+        "#F5F3EF",
+        "#1F1F1F",
+        "#E07A3D",
+        "#151515"
+      ],
+      "palette_b": [
+        "#1D1E22",
+        "#353942",
+        "#68A8B8",
+        "#F4F3EF"
+      ],
+      "whitespace_range": [
+        29,
+        61
+      ],
+      "margin_pct": 7.9,
+      "type_scale": 1.414,
+      "max_tac": 280,
+      "matsuda": "V",
+      "default_substrate": "coated_fbb",
+      "kobayashi_mood_key": "modern",
+      "recommended_grid": "瑞士烘焙数字色块+产地风味参数表",
+      "typography_cjk": "思源黑体 Medium / 汉仪旗黑",
+      "typography_latin": "Space Grotesk / DIN Pro / Neue Haas Grotesk",
+      "tracking_rule": "数字编号与烘焙度参数等宽对齐，产区名称全大写 +0.12em",
+      "dominant_styles": [
+        "数字序号冻干盲盒",
+        "瑞士风味参数网格",
+        "日式手绘挂耳诗意",
+        "即饮冷萃极简罐"
+      ],
+      "box_structures": [
+        "微型冻干小罐礼盒",
+        "挂耳抽取式竖盒",
+        "冷萃浓缩液排装盒",
+        "铝罐即饮冷萃四联",
+        "拉链防潮单品袋"
+      ],
+      "craft_finishes": [
+        "哑光触感纸盒+烫黑/银",
+        "PP磨砂小杯渐变色盖",
+        "单向排气阀特种纸袋",
+        "刀模半圆手撕抽取口"
+      ],
+      "compliance_icons": [
+        "烘焙度刻度条1-6",
+        "产区海拔与处理法",
+        "冷热双泡冲煮图标",
+        "保质期与氮气锁鲜"
+      ],
+      "anti_patterns": [
+        "油腻咖啡豆喷溅写实图",
+        "深棕一片毫无辨识层次",
+        "烘焙度与风味说明藏在背面",
+        "小包装塑料感刺眼反光"
+      ],
+      "match_keywords": [
+        "挂耳",
+        "冻干咖啡",
+        "冷萃",
+        "咖啡液",
+        "浓缩咖啡",
+        "速溶精品",
+        "drip bag",
+        "freeze dried coffee",
+        "cold brew",
+        "espresso concentrate"
+      ],
+      "prompt_keywords_zh": [
+        "数字锚点小罐",
+        "烘焙度色阶",
+        "挂耳抽盒结构",
+        "风味轮图标",
+        "瑞士信息网格",
+        "便携露营咖啡"
+      ],
+      "prompt_keywords_en": [
+        "numbered mini coffee pod",
+        "roast degree color scale",
+        "pull-out drip bag dispenser",
+        "flavor wheel icon",
+        "Swiss origin spec grid",
+        "specialty cold brew bottle"
+      ],
+      "sub_box_title_pool": [
+        "数字风味冻干",
+        "单一产区挂耳",
+        "冷萃浓缩原液",
+        "超级风味探索",
+        "露营便携组合",
+        "浅烘果酸精选"
+      ],
+      "sub_box_subtitle_pool": [
+        "SINGLE ORIGIN DRIP BAG",
+        "FREEZE DRIED NUMBERS",
+        "COLD BREW CONCENTRATE",
+        "SUPER FLAVOR DISCOVERY",
+        "ROAST SCALE 1 TO 6",
+        "POUR OVER RITUAL"
+      ],
+      "clarification_questions": [
+        "需要突出 1–6 数字烘焙色阶矩阵（三顿半风），还是产区手绘插画叙事（Tsubame风）？",
+        "包装形态是挂耳竖向抽取盒、微型冻干小罐集合，还是冷萃液条装排盒？"
+      ],
+      "suggested_prompts": [
+        "精品冻干咖啡12颗礼盒，白底极简瑞士网格配1-6渐变烘焙度色块与超大编号",
+        "埃塞俄比亚挂耳咖啡抽取竖盒，暖白棉纹纸配单色飞燕插画与风味轮图标",
+        "冷萃浓缩咖啡液便携排盒，深炭黑哑光配冰蓝细带与冷水冲泡比例图表"
+      ],
+      "top_topology_stats": {
+        "sample_count": 100,
+        "top_topologies": {
+          "flavor_series_matrix": 26,
+          "swiss_poster_grid": 24,
+          "bauhaus_modular_poster": 14,
+          "window_cutout_theater": 12,
+          "editorial_bleed_type": 10,
+          "apothecary_label_grid": 8,
+          "quiet_luxury_emboss": 6
+        },
+        "top_typo_lockups": {
+          "giant_numeral_anchor": 28,
+          "tabular_mono_data": 22,
+          "condensed_allcaps_tracked": 18,
+          "stacked_bilingual_block": 16,
+          "oversized_display_bleed": 10,
+          "serif_contrast_editorial": 6
+        },
+        "top_hero_mechanisms": {
+          "color_block_geometry": 28,
+          "data_infographic_spec": 22,
+          "super_typography": 20,
+          "bespoke_illustration": 16,
+          "photo_studio": 8,
+          "monogram_emblem": 6
+        },
+        "panel_continuity": {
+          "subbox_flavor_color_code": 30,
+          "framed_back_spec": 22,
+          "diecut_sleeve_reveal": 18,
+          "inner_lid_story": 14,
+          "spine_index_code": 10,
+          "wrap_band_360": 6
+        },
+        "price_tier_distribution": {
+          "premium": 44,
+          "masstige": 36,
+          "mass": 12,
+          "luxury": 8
+        },
+        "dark_ground_pct": 25.0,
+        "avg_whitespace_pct": 39.67,
+        "avg_hero_mass_pct": 37.09,
+        "avg_type_mass_pct": 23.24,
+        "avg_margin_pct": 7.92,
+        "unique_brands": 25
+      }
+    },
+    {
+      "industry_id": "I47",
+      "category_key": "plant_milk_dairy",
+      "display_name": "植物奶燕麦奶与乳制品",
+      "display_name_en": "Plant-Based Milk, Oat Milk & Dairy",
+      "legacy_bucket": "custom",
+      "mapped_system_key": "bauhaus_pop",
+      "preferred_topology": "editorial_bleed_type",
+      "preferred_typo_lockup": "oversized_display_bleed",
+      "preferred_hero_mechanism": "super_typography",
+      "preferred_motif": "super_typography",
+      "palette_a": [
+        "#E3E6E8",
+        "#1A1A1A",
+        "#5B8FB9",
+        "#121212"
+      ],
+      "palette_b": [
+        "#F5EFE6",
+        "#D97736",
+        "#2A3B4C",
+        "#1E1A16"
+      ],
+      "whitespace_range": [
+        27,
+        47
+      ],
+      "margin_pct": 7.3,
+      "type_scale": 1.414,
+      "max_tac": 290,
+      "matsuda": "T",
+      "default_substrate": "coated_fbb",
+      "kobayashi_mood_key": "modern",
+      "recommended_grid": "超大反常规排印+四面满版叙事利乐砖网格",
+      "typography_cjk": "思源黑体 Bold / 站酷快乐体 / 汉仪中黑",
+      "typography_latin": "Oatly Display / Helvetica Bold / Cooper Std",
+      "tracking_rule": "巨大口号式标题紧字距，侧面采用杂志栏排叙事文字块",
+      "dominant_styles": [
+        "反套路宣言排版",
+        "冷幽默极简撞色",
+        "牧场纯净北欧风",
+        "原色牛皮利乐砖"
+      ],
+      "box_structures": [
+        "1L无菌利乐钻/砖",
+        "250ml便携利乐包提箱",
+        "低温屋顶纸盒Gable Top",
+        "PET磨砂圆瓶",
+        "玻璃瓶鲜奶回收箱"
+      ],
+      "craft_finishes": [
+        "未漂白原木色纸浆利乐",
+        "哑光水性油墨直印",
+        "凸感触觉清漆",
+        "大口径植物基旋盖"
+      ],
+      "compliance_icons": [
+        "植物基100% Vegan",
+        "乳糖不耐受友好标",
+        "0蔗糖/高蛋白图标",
+        "FSC森林认证利乐标"
+      ],
+      "anti_patterns": [
+        "千篇一律蓝天白云奶牛照",
+        "过度堆砌健康焦虑徽章",
+        "廉价糖水配色缺乏食欲",
+        "侧面空白浪费叙事空间"
+      ],
+      "match_keywords": [
+        "燕麦奶",
+        "植物奶",
+        "豆奶",
+        "巴旦木奶",
+        "鲜奶",
+        "酸奶",
+        "牛乳",
+        "oat milk",
+        "plant milk",
+        "dairy",
+        "almond milk",
+        "barista"
+      ],
+      "prompt_keywords_zh": [
+        "反套路宣言体",
+        "利乐砖四面叙事",
+        "原色牛皮纸浆",
+        "冷幽默极简",
+        "高蛋白咖啡大师",
+        "北欧牧场纯净"
+      ],
+      "prompt_keywords_en": [
+        "manifesto typography milk carton",
+        "deadpan minimalist oat milk",
+        "unbleached Tetra Pak Craft",
+        "barista edition color band",
+        "dairy alternative shelf pop",
+        "FSC eco carton"
+      ],
+      "sub_box_title_pool": [
+        "咖啡大师燕麦奶",
+        "零蔗糖巴旦木奶",
+        "有机牧场鲜牛乳",
+        "高钙厚椰乳",
+        "浓缩植物拿铁底",
+        "家庭六联分享箱"
+      ],
+      "sub_box_subtitle_pool": [
+        "BARISTA EDITION OAT",
+        "100% PLANT BASED",
+        "NO MILK NO SOY",
+        "ORGANIC PASTURE DAIRY",
+        "ZERO ADDED SUGAR",
+        "CARBON NEUTRAL CARTON"
+      ],
+      "clarification_questions": [
+        "品牌调性更接近 Oatly 的反套路宣言排版，还是 Boring/Oatbedient 的冷幽默极简风？",
+        "主要容器是 1L 常温利乐砖，还是冷藏屋顶纸盒/便携瓶装？"
+      ],
+      "suggested_prompts": [
+        "咖啡大师燕麦奶1L利乐砖，灰米底配巨大手绘感黑色宣言文字与侧面杂志式故事栏",
+        "冷幽默极简燕麦奶包装，浅天蓝满底配居中超简洁黑字与原色燕麦徽章",
+        "有机牧场低温鲜奶屋顶纸盒，纯白留白65%配北欧细线牧场插画与日期钢印"
+      ],
+      "top_topology_stats": {
+        "sample_count": 100,
+        "top_topologies": {
+          "editorial_bleed_type": 26,
+          "split_color_poster": 22,
+          "flavor_series_matrix": 18,
+          "swiss_poster_grid": 14,
+          "bauhaus_modular_poster": 10,
+          "window_cutout_theater": 6,
+          "craft_stamp_woodcut": 4
+        },
+        "top_typo_lockups": {
+          "oversized_display_bleed": 30,
+          "stacked_bilingual_block": 20,
+          "condensed_allcaps_tracked": 18,
+          "tabular_mono_data": 14,
+          "giant_numeral_anchor": 12,
+          "serif_contrast_editorial": 6
+        },
+        "top_hero_mechanisms": {
+          "super_typography": 34,
+          "color_block_geometry": 24,
+          "bespoke_illustration": 22,
+          "data_infographic_spec": 10,
+          "photo_studio": 6,
+          "monogram_emblem": 4
+        },
+        "panel_continuity": {
+          "wrap_band_360": 26,
+          "bleed_edge_type": 24,
+          "framed_back_spec": 22,
+          "subbox_flavor_color_code": 18,
+          "spine_index_code": 10
+        },
+        "price_tier_distribution": {
+          "masstige": 52,
+          "premium": 24,
+          "mass": 24
+        },
+        "dark_ground_pct": 0.0,
+        "avg_whitespace_pct": 34.51,
+        "avg_hero_mass_pct": 38.53,
+        "avg_type_mass_pct": 26.96,
+        "avg_margin_pct": 7.27,
+        "unique_brands": 25
+      }
+    },
+    {
+      "industry_id": "I48",
+      "category_key": "honey_propolis_syrup",
+      "display_name": "蜂蜜蜂胶与天然糖浆",
+      "display_name_en": "Honey, Propolis & Natural Syrups",
+      "legacy_bucket": "custom",
+      "mapped_system_key": "craft_organic",
+      "preferred_topology": "monogram_pattern_frame",
+      "preferred_typo_lockup": "giant_numeral_anchor",
+      "preferred_hero_mechanism": "guilloche_pattern",
+      "preferred_motif": "guilloche_pattern",
+      "palette_a": [
+        "#F5EFE4",
+        "#C89B3C",
+        "#2B2118",
+        "#1A140E"
+      ],
+      "palette_b": [
+        "#1D2B22",
+        "#354F3E",
+        "#D6AF59",
+        "#F7F3E9"
+      ],
+      "whitespace_range": [
+        33,
+        64
+      ],
+      "margin_pct": 8.8,
+      "type_scale": 1.414,
+      "max_tac": 250,
+      "matsuda": "V",
+      "default_substrate": "uncoated_kraft",
+      "kobayashi_mood_key": "classic",
+      "recommended_grid": "蜂巢六边形几何网格+琥珀药房标签",
+      "typography_cjk": "思源宋体 Medium / 方正榜书楷",
+      "typography_latin": "Playfair Display / Brandon Grotesque / Garamond",
+      "tracking_rule": "拉丁全大写衬线 +0.16em，UMF/MGO活性数值放大居中作锚点",
+      "dominant_styles": [
+        "蜂巢仿生结构",
+        "UMF数据药典风",
+        "天然木箱农庄风",
+        "水晶切面礼瓶风"
+      ],
+      "box_structures": [
+        "六边形瓦楞蜂巢套",
+        "松木蜂箱抽盖礼盒",
+        "滴管琥珀玻璃药瓶",
+        "重型棱面玻璃礼瓶",
+        "便携蜂蜜条抽拉盒"
+      ],
+      "craft_finishes": [
+        "原色瓦楞蜂巢纸垫",
+        "哑金蜂巢线纹烫印",
+        "手工封口蜜蜡印章",
+        "天然软木/实木盖"
+      ],
+      "compliance_icons": [
+        "UMF/MGO活性分级",
+        "单花种花源图标",
+        "原生态未过滤Raw标",
+        "蜂农产地GPS坐标"
+      ],
+      "anti_patterns": [
+        "廉价卡通小蜜蜂满版贴纸",
+        "刺眼塑料挤压熊瓶",
+        "亮黄配死黑过于工业警示感",
+        "信息杂乱掩盖琥珀蜜色"
+      ],
+      "match_keywords": [
+        "蜂蜜",
+        "麦卢卡",
+        "蜂胶",
+        "枫糖浆",
+        "天然糖浆",
+        "百花蜜",
+        "honey",
+        "manuka",
+        "propolis",
+        "maple syrup",
+        "agave"
+      ],
+      "prompt_keywords_zh": [
+        "蜂巢六边形仿生",
+        "UMF/MGO活性大字",
+        "琥珀滴管药瓶",
+        "原木蜂箱礼盒",
+        "哑金细线烫印",
+        "单花种产地标"
+      ],
+      "prompt_keywords_en": [
+        "honeycomb die-cut structure",
+        "UMF MGO numeric anchor",
+        "amber glass propolis dropper",
+        "wooden bee-box gift",
+        "matte gold foil hexagon",
+        "raw monofloral label"
+      ],
+      "sub_box_title_pool": [
+        "麦卢卡UMF珍藏",
+        "单花种原巢蜜",
+        "蜂胶滴剂精华",
+        "有机枫糖浆礼瓶",
+        "随身蜂蜜便携条",
+        "木箱蜂场典藏"
+      ],
+      "sub_box_subtitle_pool": [
+        "RAW MONOFLORAL HONEY",
+        "UMF ACTIVE MANUKA",
+        "PROPOLIS EXTRACT",
+        "PURE MAPLE SYRUP",
+        "ARTISAN APIARY RESERVE",
+        "BEEHIVE HERITAGE BOX"
+      ],
+      "clarification_questions": [
+        "产品偏新西兰麦卢卡 UMF 功效数据风，还是精品农庄蜂巢礼盒风？",
+        "是否需要露出玻璃瓶琥珀蜜液色泽的模切窗结构？"
+      ],
+      "suggested_prompts": [
+        "新西兰麦卢卡蜂蜜UMF20+礼盒，深墨绿配哑金蜂巢细线，超大20+数字居中作锚点",
+        "蜂胶原液滴管琥珀玻璃瓶外盒，奶油白药房标签网格配精雕植物花纹与批号",
+        "加拿大有机枫糖浆扁方玻璃瓶，原木瓶塞配极简红枫压凹棉纹纸标与产区坐标"
+      ],
+      "top_topology_stats": {
+        "sample_count": 100,
+        "top_topologies": {
+          "monogram_pattern_frame": 22,
+          "quiet_luxury_emboss": 20,
+          "apothecary_label_grid": 18,
+          "window_cutout_theater": 16,
+          "craft_stamp_woodcut": 12,
+          "swiss_poster_grid": 8,
+          "editorial_bleed_type": 4
+        },
+        "top_typo_lockups": {
+          "giant_numeral_anchor": 24,
+          "serif_contrast_editorial": 24,
+          "condensed_allcaps_tracked": 18,
+          "tabular_mono_data": 16,
+          "stacked_bilingual_block": 10,
+          "calligraphy_badge": 8
+        },
+        "top_hero_mechanisms": {
+          "guilloche_pattern": 24,
+          "material_texture_emboss": 22,
+          "bespoke_illustration": 18,
+          "monogram_emblem": 16,
+          "data_infographic_spec": 12,
+          "color_block_geometry": 8
+        },
+        "panel_continuity": {
+          "diecut_sleeve_reveal": 24,
+          "framed_back_spec": 22,
+          "inner_lid_story": 20,
+          "wrap_band_360": 18,
+          "subbox_flavor_color_code": 10,
+          "spine_index_code": 6
+        },
+        "price_tier_distribution": {
+          "masstige": 32,
+          "premium": 28,
+          "luxury": 28,
+          "mass": 12
+        },
+        "dark_ground_pct": 38.0,
+        "avg_whitespace_pct": 45.28,
+        "avg_hero_mass_pct": 35.93,
+        "avg_type_mass_pct": 18.79,
+        "avg_margin_pct": 8.83,
+        "unique_brands": 25
+      }
+    },
+    {
+      "industry_id": "I49",
+      "category_key": "olive_camellia_oil",
+      "display_name": "橄榄油山茶油与风味食用油",
+      "display_name_en": "Olive Oil, Camellia Oil & Infused Culinary Oils",
+      "legacy_bucket": "custom",
+      "mapped_system_key": "quiet_luxury",
+      "preferred_topology": "quiet_luxury_emboss",
+      "preferred_typo_lockup": "serif_contrast_editorial",
+      "preferred_hero_mechanism": "material_texture_emboss",
+      "preferred_motif": "material_texture_emboss",
+      "palette_a": [
+        "#F5F3EE",
+        "#4A614B",
+        "#C89B54",
+        "#1E241E"
+      ],
+      "palette_b": [
+        "#EAE5DA",
+        "#1E4B6E",
+        "#D9A84E",
+        "#122638"
+      ],
+      "whitespace_range": [
+        29,
+        62
+      ],
+      "margin_pct": 9.2,
+      "type_scale": 1.618,
+      "max_tac": 250,
+      "matsuda": "V",
+      "default_substrate": "uncoated_offset",
+      "kobayashi_mood_key": "quiet_luxury",
+      "recommended_grid": "艺术品级留白瓶标+压榨年份/酸度数据栏",
+      "typography_cjk": "思源宋体 Light / 方正聚珍新仿",
+      "typography_latin": "Bodoni Moda / Neue Montreal / Garamond",
+      "tracking_rule": "拉丁产区名全大写 +0.18em，酸度与采摘日期采用等宽数字",
+      "dominant_styles": [
+        "地中海陶瓷器皿风",
+        "东方古树山茶极简",
+        "现代波普艺术油瓶",
+        "防晒避光马口铁罐"
+      ],
+      "box_structures": [
+        "深色避光玻璃瓶+纸筒",
+        "艺术釉面陶瓷油瓶",
+        "矩形防漏马口铁罐",
+        "双支品鉴天地盖盒",
+        "木托斜倾展示礼盒"
+      ],
+      "craft_finishes": [
+        "陶瓷素釉哑光质感",
+        "棉纸双层模切叠标",
+        "烫古铜/哑金叶纹",
+        "天然防滴硅胶木塞"
+      ],
+      "compliance_icons": [
+        "冷榨Extra Virgin标",
+        "酸度值<0.2%数据",
+        "DOP/PDO地理标志",
+        "避光阴凉储存图标"
+      ],
+      "anti_patterns": [
+        "廉价超市大桶透明塑胶感",
+        "毫无设计感的黄绿橄榄贴图",
+        "文字密集像工业润滑油",
+        "缺乏餐桌陈列美感"
+      ],
+      "match_keywords": [
+        "橄榄油",
+        "山茶油",
+        "茶籽油",
+        "亚麻籽油",
+        "松露油",
+        "食用油",
+        "olive oil",
+        "camellia oil",
+        "extra virgin",
+        "culinary oil",
+        "truffle oil"
+      ],
+      "prompt_keywords_zh": [
+        "可留用陶瓷瓶",
+        "冷榨酸度数据",
+        "古树山茶纹样",
+        "避光马口铁罐",
+        "地中海色块",
+        "餐桌艺术品"
+      ],
+      "prompt_keywords_en": [
+        "reusable ceramic oil bottle",
+        "cold pressed acidity spec",
+        "camellia heritage engraving",
+        "UV-shield rectangular tin",
+        "Mediterranean color palette",
+        "tabletop art object"
+      ],
+      "sub_box_title_pool": [
+        "初榨特级橄榄油",
+        "千年古树山茶油",
+        "松露风味淋拌油",
+        "早摘限量铁罐装",
+        "双支主厨礼盒",
+        "冷榨营养油品鉴"
+      ],
+      "sub_box_subtitle_pool": [
+        "EXTRA VIRGIN OLIVE OIL",
+        "COLD PRESSED CAMELLIA",
+        "EARLY HARVEST RESERVE",
+        "SINGLE ESTATE PRESS",
+        "ARTISAN CULINARY OIL",
+        "ACIDITY BELOW 0.2%"
+      ],
+      "clarification_questions": [
+        "偏欧洲地中海陶瓷/波普餐桌艺术风，还是东方古树山茶油的素雅礼盒风？",
+        "主要容器是深色避光玻璃瓶、陶瓷罐，还是方形马口铁油罐？"
+      ],
+      "suggested_prompts": [
+        "希腊早摘特级初榨橄榄油陶瓷瓶礼盒，哑光米白釉面配极细天蓝线条与压榨酸度数字",
+        "古树有机山茶油双支天地盖礼盒，暖白棉纹纸配盲压山茶花瓣浮雕与哑金年份标",
+        "意大利风味松露油方形马口铁罐，复古衬线双栏网格配墨绿底色与铜版植物线稿"
+      ],
+      "top_topology_stats": {
+        "sample_count": 100,
+        "top_topologies": {
+          "quiet_luxury_emboss": 26,
+          "apothecary_label_grid": 18,
+          "swiss_poster_grid": 14,
+          "oriental_scroll_plaque": 12,
+          "split_color_poster": 10,
+          "monogram_pattern_frame": 10,
+          "craft_stamp_woodcut": 10
+        },
+        "top_typo_lockups": {
+          "serif_contrast_editorial": 28,
+          "condensed_allcaps_tracked": 20,
+          "tabular_mono_data": 18,
+          "giant_numeral_anchor": 14,
+          "oversized_display_bleed": 10,
+          "vertical_cjk_seal": 10
+        },
+        "top_hero_mechanisms": {
+          "material_texture_emboss": 26,
+          "bespoke_illustration": 20,
+          "monogram_emblem": 16,
+          "super_typography": 14,
+          "color_block_geometry": 14,
+          "data_infographic_spec": 10
+        },
+        "panel_continuity": {
+          "wrap_band_360": 26,
+          "framed_back_spec": 24,
+          "inner_lid_story": 18,
+          "diecut_sleeve_reveal": 14,
+          "spine_index_code": 10,
+          "bleed_edge_type": 8
+        },
+        "price_tier_distribution": {
+          "luxury": 32,
+          "premium": 32,
+          "masstige": 20,
+          "mass": 12,
+          "collectible": 4
+        },
+        "dark_ground_pct": 25.0,
+        "avg_whitespace_pct": 48.59,
+        "avg_hero_mass_pct": 33.06,
+        "avg_type_mass_pct": 18.35,
+        "avg_margin_pct": 9.2,
+        "unique_brands": 25
+      }
+    },
+    {
+      "industry_id": "I50",
+      "category_key": "chili_sauce_condiments",
+      "display_name": "辣椒酱复合调味与蘸料",
+      "display_name_en": "Chili Sauce, Compound Seasonings & Dips",
+      "legacy_bucket": "custom",
+      "mapped_system_key": "bauhaus_pop",
+      "preferred_topology": "split_color_poster",
+      "preferred_typo_lockup": "oversized_display_bleed",
+      "preferred_hero_mechanism": "bespoke_illustration",
+      "preferred_motif": "bespoke_illustration",
+      "palette_a": [
+        "#D92D20",
+        "#FDF2F0",
+        "#F7B500",
+        "#1C1412"
+      ],
+      "palette_b": [
+        "#161616",
+        "#2E2926",
+        "#D4A359",
+        "#F7F3EA"
+      ],
+      "whitespace_range": [
+        26,
+        49
+      ],
+      "margin_pct": 7.6,
+      "type_scale": 1.414,
+      "max_tac": 300,
+      "matsuda": "Y",
+      "default_substrate": "coated_fbb",
+      "kobayashi_mood_key": "dynamic",
+      "recommended_grid": "辣度等级刻度条+高饱和食欲红橙撞色",
+      "typography_cjk": "锐字真言体 / 方正粗黑 / 手写书法题字",
+      "typography_latin": "Druk Wide / Helvetica Neue Bold / Clarendon",
+      "tracking_rule": "辣度与风味主标题紧字距，配料产地采用复古双线边框",
+      "dominant_styles": [
+        "新派潮流辣酱",
+        "复古匠造蘸料",
+        "辣度仪表盘极简",
+        "便携单次蘸料条"
+      ],
+      "box_structures": [
+        "透明宽口玻璃罐",
+        "陶瓷泡菜/辣酱坛",
+        "单次撕拉蘸料条盒",
+        "尖嘴挤压调味瓶",
+        "风味四联品鉴礼盒"
+      ],
+      "craft_finishes": [
+        "防水耐油珠光纸标",
+        "哑光黑盖配烫金印",
+        "手工防伪纸封条",
+        "局部UV辣椒油亮感"
+      ],
+      "compliance_icons": [
+        "辣度火苗1-5级",
+        "0防腐剂/非转基因",
+        "冷拌/热炒场景标",
+        "净含量与开封冷藏"
+      ],
+      "anti_patterns": [
+        "油腻脏乱的辣椒实拍拼贴",
+        "像廉价快餐店外卖调料包",
+        "字迹模糊看不清辣度等级",
+        "瓶身标签极易渗油脱落"
+      ],
+      "match_keywords": [
+        "辣椒酱",
+        "辣油",
+        "油泼辣子",
+        "蘸料",
+        "调味料",
+        "复合调味",
+        "火锅底料",
+        "chili oil",
+        "chili crisp",
+        "hot sauce",
+        "condiment",
+        "dip",
+        "seasoning"
+      ],
+      "prompt_keywords_zh": [
+        "透明显露红油",
+        "辣度火苗刻度",
+        "潮流复古双线框",
+        "防油防水哑标",
+        "四联品鉴礼盒",
+        "单次蘸料条"
+      ],
+      "prompt_keywords_en": [
+        "visible chili crisp jar",
+        "spice level heat scale",
+        "retro bold condiment label",
+        "oil-resistant matte label",
+        "tasting flight 4-pack",
+        "single-serve sauce stick"
+      ],
+      "sub_box_title_pool": [
+        "香脆油泼辣子",
+        "慢熬发酵辣酱",
+        "主厨复合蘸料",
+        "四味探索礼盒",
+        "便携蘸料条盒",
+        "限定超辣典藏"
+      ],
+      "sub_box_subtitle_pool": [
+        "SICHUAN CHILI CRISP",
+        "SMALL BATCH HOT SAUCE",
+        "ARTISAN FERMENTED DIP",
+        "SPICE LEVEL 1 TO 5",
+        "CHEF COMPOUND BLEND",
+        "TASTING FLIGHT BOX"
+      ],
+      "clarification_questions": [
+        "偏潮酷新消费辣酱（Fly By Jing/TruFF），还是传统手工发酵陶坛风？",
+        "需要突出透明罐内辣椒籽颗粒感，还是四联探索礼盒外观？"
+      ],
+      "suggested_prompts": [
+        "四川油泼辣子宽口透明玻璃罐，明快正红配暖黄复古波普字标与辣度火苗1-5刻度条",
+        "黑松露辣椒酱重型棱面玻璃瓶，纯黑哑光底配烫香槟金徽章与双栏配料参数",
+        "复合烤肉蘸料便携条状盒，高对比橘黑模块化色块配清晰撕拉口与场景图标"
+      ],
+      "top_topology_stats": {
+        "sample_count": 100,
+        "top_topologies": {
+          "split_color_poster": 24,
+          "flavor_series_matrix": 22,
+          "craft_stamp_woodcut": 16,
+          "editorial_bleed_type": 12,
+          "window_cutout_theater": 10,
+          "swiss_poster_grid": 8,
+          "bauhaus_modular_poster": 8
+        },
+        "top_typo_lockups": {
+          "oversized_display_bleed": 26,
+          "stacked_bilingual_block": 20,
+          "condensed_allcaps_tracked": 18,
+          "giant_numeral_anchor": 14,
+          "calligraphy_badge": 12,
+          "tabular_mono_data": 10
+        },
+        "top_hero_mechanisms": {
+          "bespoke_illustration": 26,
+          "color_block_geometry": 24,
+          "super_typography": 22,
+          "photo_studio": 12,
+          "data_infographic_spec": 10,
+          "monogram_emblem": 6
+        },
+        "panel_continuity": {
+          "subbox_flavor_color_code": 28,
+          "wrap_band_360": 26,
+          "framed_back_spec": 18,
+          "bleed_edge_type": 14,
+          "diecut_sleeve_reveal": 8,
+          "inner_lid_story": 6
+        },
+        "price_tier_distribution": {
+          "premium": 32,
+          "masstige": 32,
+          "mass": 28,
+          "luxury": 8
+        },
+        "dark_ground_pct": 50.0,
+        "avg_whitespace_pct": 35.39,
+        "avg_hero_mass_pct": 40.27,
+        "avg_type_mass_pct": 24.34,
+        "avg_margin_pct": 7.64,
+        "unique_brands": 25
+      }
+    },
+    {
+      "industry_id": "I51",
+      "category_key": "artisan_pasta_ramen",
+      "display_name": "意面拉面与高端速食面",
+      "display_name_en": "Artisan Pasta, Ramen & Premium Instant Noodles",
+      "legacy_bucket": "custom",
+      "mapped_system_key": "editorial_beauty",
+      "preferred_topology": "window_cutout_theater",
+      "preferred_typo_lockup": "oversized_display_bleed",
+      "preferred_hero_mechanism": "bespoke_illustration",
+      "preferred_motif": "color_block_geometry",
+      "palette_a": [
+        "#F7F3EA",
+        "#1E3A8A",
+        "#D97736",
+        "#161B26"
+      ],
+      "palette_b": [
+        "#F5EFE4",
+        "#C62828",
+        "#2B2420",
+        "#1A1614"
+      ],
+      "whitespace_range": [
+        29,
+        60
+      ],
+      "margin_pct": 8.0,
+      "type_scale": 1.414,
+      "max_tac": 270,
+      "matsuda": "Y",
+      "default_substrate": "uncoated_offset",
+      "kobayashi_mood_key": "modern",
+      "recommended_grid": "开窗展示面体结构+高对比风味竖带网格",
+      "typography_cjk": "思源黑体 Bold / 日系明朝体 / 方正粗宋",
+      "typography_latin": "Bodoni / Futura Condensed / Druk Bold",
+      "tracking_rule": "拉丁面型名称超大号满宽，煮制时间(8 MIN)置于右上锚点",
+      "dominant_styles": [
+        "意式米白开窗精品",
+        "新东京极简拉面",
+        "撞色高饱和速食潮牌",
+        "单人食一人份盒装"
+      ],
+      "box_structures": [
+        "透明开窗意面立盒",
+        "单张折纸零胶水拉面盒",
+        "抽屉式一人份意面套",
+        "纸浆碗盖一体桶装",
+        "挂面束腰棉纸卷"
+      ],
+      "craft_finishes": [
+        "未漂白再生麦秸纸",
+        "透明纤维素开窗膜",
+        "哑光触感盒面+局UV",
+        "烫金/烫银日式纹章"
+      ],
+      "compliance_icons": [
+        "铜模挤压Bronze Die",
+        "煮制时长分钟锚点",
+        "非油炸面饼图标",
+        "小麦产区100%标"
+      ],
+      "anti_patterns": [
+        "过度油腻的廉价方便面碗拍",
+        "高反光塑料袋刺眼反光",
+        "字多拥挤遮盖面体纹理",
+        "缺乏口味色彩快速识别"
+      ],
+      "match_keywords": [
+        "意面",
+        "意大利面",
+        "拉面",
+        "速食面",
+        "拌面",
+        "挂面",
+        "pasta",
+        "ramen",
+        "instant noodle",
+        "spaghetti",
+        "udon",
+        "soba"
+      ],
+      "prompt_keywords_zh": [
+        "透明开窗露面体",
+        "煮制分钟数锚点",
+        "日式极简纸筒",
+        "高饱和潮牌撞色",
+        "一人份礼盒装",
+        "非油炸工艺标"
+      ],
+      "prompt_keywords_en": [
+        "die-cut pasta window box",
+        "cook time numeric anchor",
+        "Japanese minimalist ramen sleeve",
+        "bold instant noodle typography",
+        "zero-glue folding structure",
+        "bronze-die artisan label"
+      ],
+      "sub_box_title_pool": [
+        "铜模精品意面",
+        "东京风味拉面",
+        "主厨星级拌面",
+        "非油炸健康速食",
+        "一人份风味盒",
+        "限量联名面箱"
+      ],
+      "sub_box_subtitle_pool": [
+        "BRONZE DIE ARTISAN PASTA",
+        "CRAFT INSTANT RAMEN",
+        "MICHELIN STYLE NOODLE",
+        "NON-FRIED AIR DRIED",
+        "COOK IN 8 MINUTES",
+        "CHEF SERIES EDITION"
+      ],
+      "clarification_questions": [
+        "更偏意大利开窗精品意面（Pastificio/Banza风），还是日系新消费拉面（一兰/拉面说）？",
+        "需要单盒结构视觉，还是多口味矩阵陈列？"
+      ],
+      "suggested_prompts": [
+        "精品螺旋意面开窗纸盒，暖白棉纹纸配深钴蓝几何拱窗露出金黄面体，右上角标8 MIN",
+        "新派豚骨拉面方形纸盒，纯白极简留白配日式墨黑竖排题字与烫朱红碗型图标",
+        "植物蛋白高端速食面四联箱，明快番茄橙撞暖黄波普字标与非油炸营养参数栏"
+      ],
+      "top_topology_stats": {
+        "sample_count": 100,
+        "top_topologies": {
+          "window_cutout_theater": 24,
+          "flavor_series_matrix": 22,
+          "split_color_poster": 16,
+          "oriental_scroll_plaque": 12,
+          "swiss_poster_grid": 10,
+          "craft_stamp_woodcut": 8,
+          "editorial_bleed_type": 8
+        },
+        "top_typo_lockups": {
+          "oversized_display_bleed": 22,
+          "giant_numeral_anchor": 20,
+          "stacked_bilingual_block": 18,
+          "condensed_allcaps_tracked": 16,
+          "serif_contrast_editorial": 12,
+          "vertical_cjk_seal": 12
+        },
+        "top_hero_mechanisms": {
+          "bespoke_illustration": 24,
+          "color_block_geometry": 22,
+          "super_typography": 20,
+          "photo_studio": 16,
+          "data_infographic_spec": 10,
+          "material_texture_emboss": 8
+        },
+        "panel_continuity": {
+          "subbox_flavor_color_code": 28,
+          "diecut_sleeve_reveal": 24,
+          "wrap_band_360": 18,
+          "framed_back_spec": 16,
+          "inner_lid_story": 8,
+          "bleed_edge_type": 6
+        },
+        "price_tier_distribution": {
+          "masstige": 32,
+          "premium": 32,
+          "mass": 28,
+          "luxury": 4,
+          "collectible": 4
+        },
+        "dark_ground_pct": 24.0,
+        "avg_whitespace_pct": 38.82,
+        "avg_hero_mass_pct": 39.27,
+        "avg_type_mass_pct": 21.91,
+        "avg_margin_pct": 7.95,
+        "unique_brands": 25
+      }
+    },
+    {
+      "industry_id": "I52",
+      "category_key": "frozen_dimsum_meals",
+      "display_name": "预制菜冷冻点心与高端水饺",
+      "display_name_en": "Ready-to-Cook Meals, Frozen Dim Sum & Premium Dumplings",
+      "legacy_bucket": "custom",
+      "mapped_system_key": "neo_chinese_luxury",
+      "preferred_topology": "split_color_poster",
+      "preferred_typo_lockup": "stacked_bilingual_block",
+      "preferred_hero_mechanism": "photo_studio",
+      "preferred_motif": "bespoke_illustration",
+      "palette_a": [
+        "#FF6B35",
+        "#FFF8EE",
+        "#1E3A5F",
+        "#1A1A1A"
+      ],
+      "palette_b": [
+        "#F5EFE6",
+        "#B82925",
+        "#2B4A3E",
+        "#1E1916"
+      ],
+      "whitespace_range": [
+        28,
+        61
+      ],
+      "margin_pct": 8.2,
+      "type_scale": 1.618,
+      "max_tac": 290,
+      "matsuda": "T",
+      "default_substrate": "coated_fbb",
+      "kobayashi_mood_key": "dynamic",
+      "recommended_grid": "食欲色块分割+清晰烹饪方式(蒸/煎/煮)图标栏",
+      "typography_cjk": "思源黑体 Heavy / 方正兰亭黑 / 书道体点缀",
+      "typography_latin": "DIN Next / Futura Bold / Gill Sans",
+      "tracking_rule": "口味主标题醒目居中，底部统一放置低温防霜耐冷烹饪图标栏",
+      "dominant_styles": [
+        "现代中式小笼潮牌",
+        "低温耐霜极简盒",
+        "鲜香俯拍美食大片",
+        "日式精致便当盒"
+      ],
+      "box_structures": [
+        "耐冷覆膜抽屉彩盒",
+        "蒸笼造型分格内托",
+        "立式拉链冷冻保鲜袋",
+        "铝箔直烤预制餐盘",
+        "节令点心双层礼箱"
+      ],
+      "craft_finishes": [
+        "耐低温防冷凝哑膜",
+        "食品级可微波内托",
+        "压纹烫金中式印章",
+        "模切防潮透明窗"
+      ],
+      "compliance_icons": [
+        "-18°C冷冻储存标",
+        "蒸/煎/空气炸锅时长",
+        "克重与颗数/份数",
+        "零防腐剂锁鲜标志"
+      ],
+      "anti_patterns": [
+        "冰柜雾气下糊成一团的深暗色",
+        "廉价菜场散装红蓝塑料袋感",
+        "缺乏蒸煎时间指导图标",
+        "真实菜品与包装比例严重失真"
+      ],
+      "match_keywords": [
+        "预制菜",
+        "速冻",
+        "水饺",
+        "饺子",
+        "小笼包",
+        "点心",
+        "虾饺",
+        "半成品",
+        "frozen dumpling",
+        "dim sum",
+        "gyoza",
+        "ready to cook"
+      ],
+      "prompt_keywords_zh": [
+        "耐冷哑光防冷凝",
+        "蒸/煎/煮时间图标",
+        "中式点心插画",
+        "分格蒸笼内托",
+        "鲜明口味色系",
+        "冰柜高辨识度"
+      ],
+      "prompt_keywords_en": [
+        "frost-resistant matte carton",
+        "steam pan-fry icon bar",
+        "modern dim sum illustration",
+        "compartment steamer tray",
+        "freezer aisle shelf pop",
+        "ready-to-cook gourmet box"
+      ],
+      "sub_box_title_pool": [
+        "手工爆汁小笼包",
+        "黑松露鲜肉水饺",
+        "广式早茶虾饺皇",
+        "主厨快手预制菜",
+        "免洗免切锅气菜",
+        "全家福点心礼箱"
+      ],
+      "sub_box_subtitle_pool": [
+        "HANDCRAFTED SOUP DUMPLINGS",
+        "ARTISAN FROZEN GYOZA",
+        "DIM SUM AT HOME",
+        "READY IN 10 MINUTES",
+        "CHEF PREPARED MEAL",
+        "KEEP FROZEN -18°C"
+      ],
+      "clarification_questions": [
+        "偏现代潮酷 D2C 汤包水饺（Mila/理象国风），还是酒楼传承广式早茶礼盒风？",
+        "外包装主要适用于超市冷柜立式陈列，还是冷链礼盒直邮？"
+      ],
+      "suggested_prompts": [
+        "手工爆汁小笼包冷冻彩盒，明亮暖橘撞奶油白，手绘蒸笼热气插画与蒸11分钟图标栏",
+        "黑松露鲜肉高端水饺立式防潮袋，炭黑哑光配烫金细线与清晰颗粒颗数大字标",
+        "广式早茶虾饺烧麦组合礼盒，淡青瓷色配复古茶楼窗花压凹与双层分格内托"
+      ],
+      "top_topology_stats": {
+        "sample_count": 100,
+        "top_topologies": {
+          "split_color_poster": 24,
+          "flavor_series_matrix": 22,
+          "oriental_scroll_plaque": 16,
+          "window_cutout_theater": 12,
+          "craft_stamp_woodcut": 10,
+          "swiss_poster_grid": 8,
+          "editorial_bleed_type": 8
+        },
+        "top_typo_lockups": {
+          "stacked_bilingual_block": 24,
+          "oversized_display_bleed": 20,
+          "giant_numeral_anchor": 16,
+          "calligraphy_badge": 16,
+          "condensed_allcaps_tracked": 14,
+          "tabular_mono_data": 10
+        },
+        "top_hero_mechanisms": {
+          "photo_studio": 28,
+          "bespoke_illustration": 26,
+          "color_block_geometry": 18,
+          "super_typography": 12,
+          "data_infographic_spec": 10,
+          "monogram_emblem": 6
+        },
+        "panel_continuity": {
+          "subbox_flavor_color_code": 28,
+          "framed_back_spec": 24,
+          "wrap_band_360": 18,
+          "inner_lid_story": 12,
+          "diecut_sleeve_reveal": 10,
+          "bleed_edge_type": 8
+        },
+        "price_tier_distribution": {
+          "mass": 40,
+          "masstige": 32,
+          "premium": 24,
+          "luxury": 4
+        },
+        "dark_ground_pct": 13.0,
+        "avg_whitespace_pct": 37.87,
+        "avg_hero_mass_pct": 38.65,
+        "avg_type_mass_pct": 23.48,
+        "avg_margin_pct": 8.18,
+        "unique_brands": 25
+      }
+    },
+    {
+      "industry_id": "I53",
+      "category_key": "ice_cream_gelato",
+      "display_name": "冰淇淋雪糕与冷冻甜品",
+      "display_name_en": "Ice Cream, Gelato & Frozen Desserts",
+      "legacy_bucket": "custom",
+      "mapped_system_key": "bauhaus_pop",
+      "preferred_topology": "flavor_series_matrix",
+      "preferred_typo_lockup": "oversized_display_bleed",
+      "preferred_hero_mechanism": "color_block_geometry",
+      "preferred_motif": "color_block_geometry",
+      "palette_a": [
+        "#FFF5F7",
+        "#E11D48",
+        "#3B82F6",
+        "#1F2937"
+      ],
+      "palette_b": [
+        "#F5F2EB",
+        "#2F6B4B",
+        "#E07A5F",
+        "#1B241E"
+      ],
+      "whitespace_range": [
+        27,
+        62
+      ],
+      "margin_pct": 7.7,
+      "type_scale": 1.414,
+      "max_tac": 300,
+      "matsuda": "Y",
+      "default_substrate": "coated_fbb",
+      "kobayashi_mood_key": "dynamic",
+      "recommended_grid": "风味比例几何渐变+高饱和甜蜜奶油色块",
+      "typography_cjk": "锐字真言体 / 站酷快乐体 / 思源宋体 Bold",
+      "typography_latin": "Cooper Black / Avant Garde / Playfair Italic",
+      "tracking_rule": "复古圆润展示字做主标，口味层级与配料占比用几何色条可视化",
+      "dominant_styles": [
+        "数据风味比例极简",
+        "意式Gelato复古条纹",
+        "奶油撞色波普",
+        "功能低卡晚安甜品"
+      ],
+      "box_structures": [
+        "防水纸质圆筒品脱桶",
+        "独立瓦楞支装雪糕盒",
+        "六支分享抽屉彩盒",
+        "复古马口铁甜品罐",
+        "可降解模压纤维杯"
+      ],
+      "craft_finishes": [
+        "耐冻防潮柔触哑膜",
+        "烫金/烫粉金属字标",
+        "局UV巧克力淋面光",
+        "浮雕圆弧杯盖压印"
+      ],
+      "compliance_icons": [
+        "乳脂含量/热量kcal",
+        "低糖/0蔗糖标识",
+        "植物基纯素雪糕",
+        "-18°C冷链保存"
+      ],
+      "anti_patterns": [
+        "过度廉价的冰块溅水PS特效",
+        "色彩浑浊发脏缺乏奶感",
+        "防冷凝涂层劣质导致掉墨",
+        "字体尖锐冰冷无甜品愉悦感"
+      ],
+      "match_keywords": [
+        "冰淇淋",
+        "雪糕",
+        "冰激凌",
+        "冰棍",
+        "甜品",
+        "Gelato",
+        "冰沙",
+        "ice cream",
+        "gelato",
+        "sorbet",
+        "popsicle",
+        "frozen dessert"
+      ],
+      "prompt_keywords_zh": [
+        "风味比例渐变条",
+        "柔触防潮圆筒桶",
+        "意式复古条纹",
+        "奶油撞色波普",
+        "低卡数字kcal锚点",
+        "甜蜜愉悦感"
+      ],
+      "prompt_keywords_en": [
+        "flavor ratio gradient pint",
+        "matte frost-proof ice cream tub",
+        "Italian gelato retro stripes",
+        "pastel pop color block",
+        "low-calorie kcal anchor",
+        "molded fiber dessert cup"
+      ],
+      "sub_box_title_pool": [
+        "意式手工Gelato",
+        "风味比例品脱桶",
+        "生巧脆皮雪糕盒",
+        "低卡轻盈晚安冰",
+        "热带果泥雪芭",
+        "六支分享甜蜜箱"
+      ],
+      "sub_box_subtitle_pool": [
+        "ARTISAN ITALIAN GELATO",
+        "SMALL BATCH PINT",
+        "CHOCOLATE DIPPED BAR",
+        "LOW CALORIE INDULGENCE",
+        "FRUIT SORBET SERIES",
+        "KEEP FROZEN -18°C"
+      ],
+      "clarification_questions": [
+        "偏意式复古条纹 Gelato 礼盒风，还是现代数据比例极简风（如 no° 概念）？",
+        "包装载体是圆筒品脱桶（Pint），还是多支装雪糕纸盒？"
+      ],
+      "suggested_prompts": [
+        "意式手工Gelato品脱圆筒桶，奶白底配开心果绿与樱桃粉宽条纹，复古圆润衬线字标",
+        "风味配料占比概念冰淇淋桶，无图纯几何渐变色带直观映射可可/牛奶/海盐比例",
+        "轻卡雪糕六支装分享盒，明亮天空蓝撞明黄超大数字 85 kcal 居中锚点"
+      ],
+      "top_topology_stats": {
+        "sample_count": 100,
+        "top_topologies": {
+          "flavor_series_matrix": 26,
+          "split_color_poster": 22,
+          "bauhaus_modular_poster": 16,
+          "editorial_bleed_type": 12,
+          "swiss_poster_grid": 10,
+          "window_cutout_theater": 8,
+          "quiet_luxury_emboss": 6
+        },
+        "top_typo_lockups": {
+          "oversized_display_bleed": 26,
+          "giant_numeral_anchor": 20,
+          "serif_contrast_editorial": 16,
+          "stacked_bilingual_block": 14,
+          "condensed_allcaps_tracked": 14,
+          "calligraphy_badge": 10
+        },
+        "top_hero_mechanisms": {
+          "color_block_geometry": 28,
+          "bespoke_illustration": 24,
+          "super_typography": 20,
+          "photo_studio": 16,
+          "data_infographic_spec": 8,
+          "monogram_emblem": 4
+        },
+        "panel_continuity": {
+          "wrap_band_360": 32,
+          "subbox_flavor_color_code": 28,
+          "bleed_edge_type": 14,
+          "inner_lid_story": 12,
+          "diecut_sleeve_reveal": 8,
+          "framed_back_spec": 6
+        },
+        "price_tier_distribution": {
+          "premium": 44,
+          "masstige": 36,
+          "mass": 16,
+          "luxury": 4
+        },
+        "dark_ground_pct": 12.0,
+        "avg_whitespace_pct": 36.88,
+        "avg_hero_mass_pct": 39.15,
+        "avg_type_mass_pct": 23.97,
+        "avg_margin_pct": 7.71,
+        "unique_brands": 25
+      }
+    },
+    {
+      "industry_id": "I54",
+      "category_key": "granola_breakfast_cereal",
+      "display_name": "燕麦脆片谷物与早餐麦片",
+      "display_name_en": "Granola, Oat Crisps & Breakfast Cereals",
+      "legacy_bucket": "custom",
+      "mapped_system_key": "bauhaus_pop",
+      "preferred_topology": "split_color_poster",
+      "preferred_typo_lockup": "oversized_display_bleed",
+      "preferred_hero_mechanism": "bespoke_illustration",
+      "preferred_motif": "bespoke_illustration",
+      "palette_a": [
+        "#6D28D9",
+        "#FDE047",
+        "#F472B6",
+        "#FFFFFF"
+      ],
+      "palette_b": [
+        "#F5EFE4",
+        "#3E5C3E",
+        "#D98A36",
+        "#1C241B"
+      ],
+      "whitespace_range": [
+        28,
+        48
+      ],
+      "margin_pct": 7.6,
+      "type_scale": 1.414,
+      "max_tac": 270,
+      "matsuda": "Y",
+      "default_substrate": "uncoated_kraft",
+      "kobayashi_mood_key": "dynamic",
+      "recommended_grid": "晨间阳光色块+大开窗谷物颗粒展示网格",
+      "typography_cjk": "思源黑体 Bold / 锐字真言体 / 圆体",
+      "typography_latin": "Cooper Black / Avant Garde / GT Walsheim",
+      "tracking_rule": "醒目饱满无衬线/复古衬线主标，高纤/高蛋白数字徽章置于视觉右上",
+      "dominant_styles": [
+        "复古玩趣早餐盒",
+        "有机农庄极简袋",
+        "功能蛋白数据风",
+        "水果冻干透明窗"
+      ],
+      "box_structures": [
+        "站立自封哑光拉链袋",
+        "经典直角翻盖麦片盒",
+        "单次便携早餐杯装",
+        "防潮马口铁谷物罐",
+        "周享七袋礼盒箱"
+      ],
+      "craft_finishes": [
+        "可降解牛皮纸复合材料",
+        "局UV谷物颗粒质感",
+        "高透开窗异形模切",
+        "柔光触感膜防水油"
+      ],
+      "compliance_icons": [
+        "高膳食纤维/蛋白克数",
+        "0精制糖/非油炸",
+        "全谷物认证金标",
+        "干吃/泡奶/酸奶图标"
+      ],
+      "anti_patterns": [
+        "廉价卡通老虎/猴子低幼套路",
+        "过度杂乱的麦穗飞溅图",
+        "营养数据模糊缺乏可信度",
+        "大袋子缺乏密封条不便复存"
+      ],
+      "match_keywords": [
+        "燕麦",
+        "麦片",
+        "谷物",
+        "早餐",
+        "格兰诺拉",
+        "脆片",
+        "granola",
+        "cereal",
+        "oat",
+        "muesli",
+        "breakfast"
+      ],
+      "prompt_keywords_zh": [
+        "晨间明快色块",
+        "高蛋白/0糖徽章",
+        "异形透明开窗",
+        "复古波普字标",
+        "全谷物牛皮纸",
+        "单次早餐杯"
+      ],
+      "prompt_keywords_en": [
+        "retro playful cereal box",
+        "high-protein numeric badge",
+        "die-cut granola window",
+        "kraft organic stand-up pouch",
+        "morning color blocking",
+        "compostable oat pack"
+      ],
+      "sub_box_title_pool": [
+        "酸奶果粒燕麦脆",
+        "高蛋白生酮麦片",
+        "有机烘烤格兰诺拉",
+        "黑巧坚果早餐脆",
+        "无麸质轻食燕麦",
+        "七日晨醒礼盒"
+      ],
+      "sub_box_subtitle_pool": [
+        "BAKED OAT GRANOLA",
+        "HIGH PROTEIN CEREAL",
+        "ZERO ADDED SUGAR",
+        "ORGANIC WHOLE GRAIN",
+        "GLUTEN FREE CRUNCH",
+        "MORNING RITUAL BOX"
+      ],
+      "clarification_questions": [
+        "目标客群偏向年轻好玩的高蛋白麦片（Magic Spoon风），还是天然有机全谷物风（Purely Elizabeth）？",
+        "包装形式需要站立拉链袋、经典纸盒，还是即冲便携杯？"
+      ],
+      "suggested_prompts": [
+        "高蛋白低碳水早餐麦片方盒，电光紫撞明黄复古波普插画与13g PROTEIN大数字标",
+        "有机椰子核桃燕麦脆片立袋，未漂白牛皮纸底配拱形透明窗露出酥脆谷物块",
+        "酸奶水果烘焙燕麦脆罐装，奶油白与莓果粉双色拼接配干净现代瑞士营养表"
+      ],
+      "top_topology_stats": {
+        "sample_count": 100,
+        "top_topologies": {
+          "split_color_poster": 24,
+          "flavor_series_matrix": 22,
+          "window_cutout_theater": 18,
+          "bauhaus_modular_poster": 12,
+          "craft_stamp_woodcut": 10,
+          "swiss_poster_grid": 8,
+          "editorial_bleed_type": 6
+        },
+        "top_typo_lockups": {
+          "oversized_display_bleed": 26,
+          "giant_numeral_anchor": 18,
+          "stacked_bilingual_block": 18,
+          "condensed_allcaps_tracked": 16,
+          "serif_contrast_editorial": 12,
+          "tabular_mono_data": 10
+        },
+        "top_hero_mechanisms": {
+          "bespoke_illustration": 28,
+          "color_block_geometry": 22,
+          "super_typography": 18,
+          "photo_studio": 16,
+          "data_infographic_spec": 10,
+          "monogram_emblem": 6
+        },
+        "panel_continuity": {
+          "subbox_flavor_color_code": 28,
+          "wrap_band_360": 22,
+          "diecut_sleeve_reveal": 18,
+          "framed_back_spec": 18,
+          "bleed_edge_type": 8,
+          "inner_lid_story": 6
+        },
+        "price_tier_distribution": {
+          "mass": 40,
+          "masstige": 36,
+          "premium": 24
+        },
+        "dark_ground_pct": 13.0,
+        "avg_whitespace_pct": 35.19,
+        "avg_hero_mass_pct": 41.54,
+        "avg_type_mass_pct": 23.27,
+        "avg_margin_pct": 7.62,
+        "unique_brands": 25
+      }
+    },
+    {
+      "industry_id": "I55",
+      "category_key": "nuts_dried_freeze_fruit",
+      "display_name": "每日坚果果干与冻干水果",
+      "display_name_en": "Daily Nuts, Dried Fruit & Freeze-Dried Fruit",
+      "legacy_bucket": "custom",
+      "mapped_system_key": "craft_organic",
+      "preferred_topology": "flavor_series_matrix",
+      "preferred_typo_lockup": "stacked_bilingual_block",
+      "preferred_hero_mechanism": "bespoke_illustration",
+      "preferred_motif": "color_block_geometry",
+      "palette_a": [
+        "#F5EFE6",
+        "#D93848",
+        "#3B6B4C",
+        "#211B16"
+      ],
+      "palette_b": [
+        "#EAE0CF",
+        "#4A6B41",
+        "#D97736",
+        "#1C1612"
+      ],
+      "whitespace_range": [
+        28,
+        61
+      ],
+      "margin_pct": 7.9,
+      "type_scale": 1.414,
+      "max_tac": 260,
+      "matsuda": "L",
+      "default_substrate": "uncoated_kraft",
+      "kobayashi_mood_key": "natural",
+      "recommended_grid": "每日小袋色系矩阵+干果截面插画网格",
+      "typography_cjk": "思源黑体 Medium / 汉仪中圆 / 方正兰亭黑",
+      "typography_latin": "Circular Std / GT Walsheim / Futura",
+      "tracking_rule": "净重与每日包数(25g×30)等宽清晰标注，水果名采用活泼配色",
+      "dominant_styles": [
+        "30日小袋抽屉箱",
+        "冻干脆果极简窗",
+        "热带水果手绘插画",
+        "干湿分离锁鲜袋"
+      ],
+      "box_structures": [
+        "30日抽取式坚果礼箱",
+        "干湿分离双仓小袋",
+        "直立防潮马口铁罐",
+        "透明开窗果干立袋",
+        "便携口袋铝箔小包"
+      ],
+      "craft_finishes": [
+        "未漂白原色牛皮纸盒",
+        "充氮防碎软袋哑膜",
+        "水果纹理局部UV",
+        "双层易撕激光线"
+      ],
+      "compliance_icons": [
+        "干湿分离锁鲜标",
+        "低温慢烘/冻干标",
+        "每日一包25g定量",
+        "0添加香精防腐"
+      ],
+      "anti_patterns": [
+        "塑料反光花花绿绿堆满坚果",
+        "大礼包内部过度空气浪费",
+        "果干色泽沉暗像陈货",
+        "缺少坚果配比比例图"
+      ],
+      "match_keywords": [
+        "坚果",
+        "每日坚果",
+        "果干",
+        "冻干水果",
+        "开心果",
+        "腰果",
+        "芒果干",
+        "daily nuts",
+        "dried fruit",
+        "freeze dried",
+        "trail mix",
+        "almonds"
+      ],
+      "prompt_keywords_zh": [
+        "30日抽取式礼箱",
+        "干湿分离配比图",
+        "冻干酥脆质感",
+        "原色牛皮纸窗",
+        "鲜明热带果色",
+        "单日便携小袋"
+      ],
+      "prompt_keywords_en": [
+        "30-day dispenser nut box",
+        "dry-wet separation ratio chart",
+        "freeze-dried crisp window",
+        "unbleached kraft fruit pouch",
+        "vibrant tropical color coding",
+        "single-serve daily pack"
+      ],
+      "sub_box_title_pool": [
+        "每日七种坚果",
+        "冻干草莓脆片",
+        "热带无糖芒果干",
+        "干湿分离礼箱",
+        "办公室分享小罐",
+        "原味低温烘焙核桃"
+      ],
+      "sub_box_subtitle_pool": [
+        "DAILY MIXED NUTS 30-DAY",
+        "FREEZE DRIED FRUIT CRISP",
+        "NO ADDED SUGAR MANGO",
+        "DRY & WET SEPARATED",
+        "LOW TEMP ROASTED",
+        "HEALTHY SNACK BOX"
+      ],
+      "clarification_questions": [
+        "需要 30 日装每日坚果抽取大礼箱，还是单品冻干水果小袋矩阵？",
+        "风格偏向天然原生态牛皮纸质感，还是高饱和果味波普风？"
+      ],
+      "suggested_prompts": [
+        "30日每日坚果抽取礼箱，原色牛皮纸配极简圆点坚果比例图与明快蓝绿抽取口",
+        "冻干草莓酥脆切片拉链袋，奶油白哑光满底配鲜红水彩草莓剖面与异形透明窗",
+        "无糖原味巴旦木开心果罐装，哑光森林绿马口铁罐配几何干果纹样与极简白标"
+      ],
+      "top_topology_stats": {
+        "sample_count": 100,
+        "top_topologies": {
+          "flavor_series_matrix": 26,
+          "window_cutout_theater": 20,
+          "split_color_poster": 18,
+          "craft_stamp_woodcut": 12,
+          "swiss_poster_grid": 10,
+          "bauhaus_modular_poster": 8,
+          "quiet_luxury_emboss": 6
+        },
+        "top_typo_lockups": {
+          "stacked_bilingual_block": 24,
+          "giant_numeral_anchor": 20,
+          "oversized_display_bleed": 16,
+          "condensed_allcaps_tracked": 16,
+          "tabular_mono_data": 14,
+          "calligraphy_badge": 10
+        },
+        "top_hero_mechanisms": {
+          "bespoke_illustration": 26,
+          "color_block_geometry": 24,
+          "photo_studio": 20,
+          "data_infographic_spec": 12,
+          "super_typography": 12,
+          "monogram_emblem": 6
+        },
+        "panel_continuity": {
+          "subbox_flavor_color_code": 30,
+          "diecut_sleeve_reveal": 20,
+          "framed_back_spec": 18,
+          "wrap_band_360": 16,
+          "inner_lid_story": 10,
+          "bleed_edge_type": 6
+        },
+        "price_tier_distribution": {
+          "masstige": 44,
+          "mass": 36,
+          "premium": 20
+        },
+        "dark_ground_pct": 12.0,
+        "avg_whitespace_pct": 37.22,
+        "avg_hero_mass_pct": 40.69,
+        "avg_type_mass_pct": 22.09,
+        "avg_margin_pct": 7.92,
+        "unique_brands": 25
+      }
+    },
+    {
+      "industry_id": "I56",
+      "category_key": "jerky_braised_snacks",
+      "display_name": "牛肉干肉脯与卤味熟食",
+      "display_name_en": "Beef Jerky, Pork Bak Kwa & Braised Snacks",
+      "legacy_bucket": "custom",
+      "mapped_system_key": "craft_organic",
+      "preferred_topology": "craft_stamp_woodcut",
+      "preferred_typo_lockup": "oversized_display_bleed",
+      "preferred_hero_mechanism": "bespoke_illustration",
+      "preferred_motif": "bespoke_illustration",
+      "palette_a": [
+        "#1D1A18",
+        "#3D332B",
+        "#C88A4B",
+        "#F5F0E6"
+      ],
+      "palette_b": [
+        "#A8201A",
+        "#F7F1E5",
+        "#D4A359",
+        "#1E1412"
+      ],
+      "whitespace_range": [
+        29,
+        60
+      ],
+      "margin_pct": 8.0,
+      "type_scale": 1.414,
+      "max_tac": 280,
+      "matsuda": "Y",
+      "default_substrate": "uncoated_kraft",
+      "kobayashi_mood_key": "dynamic",
+      "recommended_grid": "粗犷牧场版画/老字号印章+蛋白质数值角标",
+      "typography_cjk": "方正粗宋 / 锐字真言体 / 书道行楷",
+      "typography_latin": "Clarendon / Druk Condensed / Trade Gothic",
+      "tracking_rule": "硬朗厚重主标题紧排，蛋白克数(12g)与辣度等级等宽呈现",
+      "dominant_styles": [
+        "美式牧场风干牛",
+        "南洋复古肉干礼",
+        "国潮卤味小鲜盒",
+        "极简蛋白健身包"
+      ],
+      "box_structures": [
+        "高阻隔牛皮纸立袋",
+        "节日红金肉脯礼盒",
+        "真空锁鲜小独立袋",
+        "透明开窗手提礼箱",
+        "即食铝膜气调盒"
+      ],
+      "craft_finishes": [
+        "未漂白牛皮纸防油层",
+        "哑红烫金复古花纹",
+        "高透开窗显露肉纹",
+        "手撕锯齿易开封口"
+      ],
+      "compliance_icons": [
+        "高蛋白克数标识",
+        "原切整肉/风干标",
+        "辣度火苗1-5级",
+        "脱氧剂/锁鲜期"
+      ],
+      "anti_patterns": [
+        "油光反光廉价红塑料袋",
+        "满屏血淋淋写实生肉图",
+        "缺乏独立小袋卫生便利感",
+        "文字挤满遮挡肉脯纹理"
+      ],
+      "match_keywords": [
+        "牛肉干",
+        "肉脯",
+        "猪肉脯",
+        "卤味",
+        "鸭脖",
+        "凤爪",
+        "熟食",
+        "beef jerky",
+        "bak kwa",
+        "braised snack",
+        "meat snack"
+      ],
+      "prompt_keywords_zh": [
+        "高蛋白数字角标",
+        "南洋红金肉脯礼",
+        "原切牧场版画",
+        "开窗露肉质纤维",
+        "防油牛皮立袋",
+        "辣度等级标"
+      ],
+      "prompt_keywords_en": [
+        "high-protein jerky pouch",
+        "artisan bak kwa gift box",
+        "woodcut ranch illustration",
+        "die-cut meat texture window",
+        "oil-barrier matte kraft",
+        "spice scale indicator"
+      ],
+      "sub_box_title_pool": [
+        "原切风干牛肉干",
+        "炭烤蜜汁猪肉脯",
+        "老卤鲜辣鸭锁骨",
+        "高蛋白健身肉条",
+        "南洋伴手礼肉干",
+        "追剧小卤组合箱"
+      ],
+      "sub_box_subtitle_pool": [
+        "CRAFT BEEF JERKY",
+        "CHARCOAL PORK BAK KWA",
+        "SPICY BRAISED SNACKS",
+        "HIGH PROTEIN LOW SUGAR",
+        "NO PRESERVATIVES",
+        "SMALL BATCH SMOKED"
+      ],
+      "clarification_questions": [
+        "偏美式牧场精酿肉干风（Chomps/Krave），还是新式国潮/南洋肉脯礼盒风（美珍香/王小卤）？",
+        "需要单袋开窗拉链袋，还是节日礼盒装结构？"
+      ],
+      "suggested_prompts": [
+        "内蒙古原切风干牛肉干立袋，哑光炭黑配烫古铜牛头木刻版画与18g PROTEIN大数字标",
+        "南洋炭烤猪肉脯节令礼盒，经典哑光朱红配烫金双线框与手提丝带结构",
+        "无骨凤爪小卤气调保鲜盒，明快橙黄撞深墨黑复古市井排版与辣度火苗图标"
+      ],
+      "top_topology_stats": {
+        "sample_count": 100,
+        "top_topologies": {
+          "craft_stamp_woodcut": 24,
+          "split_color_poster": 20,
+          "flavor_series_matrix": 18,
+          "window_cutout_theater": 14,
+          "oriental_scroll_plaque": 10,
+          "editorial_bleed_type": 8,
+          "swiss_poster_grid": 6
+        },
+        "top_typo_lockups": {
+          "oversized_display_bleed": 24,
+          "condensed_allcaps_tracked": 20,
+          "calligraphy_badge": 16,
+          "giant_numeral_anchor": 16,
+          "stacked_bilingual_block": 14,
+          "tabular_mono_data": 10
+        },
+        "top_hero_mechanisms": {
+          "bespoke_illustration": 28,
+          "color_block_geometry": 20,
+          "super_typography": 18,
+          "photo_studio": 16,
+          "monogram_emblem": 10,
+          "data_infographic_spec": 8
+        },
+        "panel_continuity": {
+          "subbox_flavor_color_code": 26,
+          "wrap_band_360": 22,
+          "framed_back_spec": 20,
+          "diecut_sleeve_reveal": 14,
+          "inner_lid_story": 10,
+          "bleed_edge_type": 8
+        },
+        "price_tier_distribution": {
+          "masstige": 48,
+          "mass": 28,
+          "premium": 24
+        },
+        "dark_ground_pct": 50.0,
+        "avg_whitespace_pct": 38.71,
+        "avg_hero_mass_pct": 39.35,
+        "avg_type_mass_pct": 21.94,
+        "avg_margin_pct": 7.99,
+        "unique_brands": 25
+      }
+    },
+    {
+      "industry_id": "I57",
+      "category_key": "seafood_caviar_tinned",
+      "display_name": "海鲜干货鱼子酱与高端罐头",
+      "display_name_en": "Dried Seafood, Caviar & Gourmet Tinned Fish",
+      "legacy_bucket": "custom",
+      "mapped_system_key": "quiet_luxury",
+      "preferred_topology": "quiet_luxury_emboss",
+      "preferred_typo_lockup": "serif_contrast_editorial",
+      "preferred_hero_mechanism": "bespoke_illustration",
+      "preferred_motif": "bespoke_illustration",
+      "palette_a": [
+        "#0F2537",
+        "#1F425E",
+        "#D9B36C",
+        "#F6F2E9"
+      ],
+      "palette_b": [
+        "#FFE066",
+        "#1D4ED8",
+        "#EF4444",
+        "#0F172A"
+      ],
+      "whitespace_range": [
+        31,
+        64
+      ],
+      "margin_pct": 8.8,
+      "type_scale": 1.618,
+      "max_tac": 280,
+      "matsuda": "V",
+      "default_substrate": "coated_fbb",
+      "kobayashi_mood_key": "classic",
+      "recommended_grid": "欧式鱼罐复古版画 / 鱼子酱拉丝金属极简中轴",
+      "typography_cjk": "思源宋体 SemiBold / 方正聚珍新仿",
+      "typography_latin": "Bodoni / Clarendon / Futura Condensed",
+      "tracking_rule": "拉丁海洋产地与鱼种全大写 +0.16em，年份与渔获批号等宽",
+      "dominant_styles": [
+        "波普复古罐头鱼",
+        "鱼子酱静奢冷金属",
+        "日式海味金箔渐变",
+        "珍馐干货礼盒装"
+      ],
+      "box_structures": [
+        "圆扁拉丝金属鱼子酱罐",
+        "纸套袖盒复古鱼罐",
+        "海产珍馐磁吸翻盖盒",
+        "保温冰袋冷链礼箱",
+        "便携沥油餐盘式罐"
+      ],
+      "craft_finishes": [
+        "拉丝不锈钢/黄铜罐盖",
+        "珠光防潮哑光纸套",
+        "烫金波浪海洋纹饰",
+        "手撕易拉环定制色"
+      ],
+      "compliance_icons": [
+        "MSC可持续渔业标",
+        "捕捞海域FAO编号",
+        "净重与固形物克重",
+        "0-4°C冷链/常温标"
+      ],
+      "anti_patterns": [
+        "廉价水产市场腥味大蓝塑料",
+        "陈旧写实死鱼写真图",
+        "罐头边角毛刺廉价印刷",
+        "缺乏打开即食场景美感"
+      ],
+      "match_keywords": [
+        "鱼子酱",
+        "海鲜干货",
+        "罐头",
+        "沙丁鱼",
+        "海参",
+        "鲍鱼",
+        "花胶",
+        "caviar",
+        "tinned fish",
+        "conservas",
+        "sardine",
+        "dried seafood"
+      ],
+      "prompt_keywords_zh": [
+        "复古插画鱼罐头",
+        "拉丝金属鱼子酱",
+        "可持续渔业MSC",
+        "纸套袖盒矩阵",
+        "海洋金箔渐变",
+        "佐酒珍馐礼盒"
+      ],
+      "prompt_keywords_en": [
+        "retro tinned fish sleeve",
+        "brushed steel caviar tin",
+        "MSC sustainable badge",
+        "gourmet conservas matrix",
+        "Japanese foil sea gradient",
+        "collectible seafood box"
+      ],
+      "sub_box_title_pool": [
+        "俄罗斯鲟鱼子酱",
+        "西班牙橄榄油沙丁鱼",
+        "烟熏虹鳟鱼罐头",
+        "海岛珍品即食花胶",
+        "淡干辽参典藏盒",
+        "佐酒海味四罐礼"
+      ],
+      "sub_box_subtitle_pool": [
+        "ROYAL OSSETRA CAVIAR",
+        "GOURMET CONSERVAS",
+        "SMOKED TROUT TIN",
+        "MSC WILD CAUGHT",
+        "DRIED ABALONE RESERVE",
+        "ARTISAN TINNED FISH"
+      ],
+      "clarification_questions": [
+        "偏潮牌波普复古鱼罐头（Fishwife/Conservas风），还是静奢冷金属鱼子酱礼盒风？",
+        "主要面向即食佐酒年轻客群，还是高端海味滋补年礼？"
+      ],
+      "suggested_prompts": [
+        "橄榄油沙丁鱼复古罐头纸套，明黄撞群青波普海鸟手绘插画与粗黑复古衬线字标",
+        "奥赛特拉鲟鱼子酱拉丝金属圆罐，午夜深蓝底配极细香槟金环纹与居中编号",
+        "淡干海参滋补礼盒，哑光深灰布纹天地盖配烫哑金海浪线与贝壳内托"
+      ],
+      "top_topology_stats": {
+        "sample_count": 100,
+        "top_topologies": {
+          "quiet_luxury_emboss": 24,
+          "craft_stamp_woodcut": 20,
+          "flavor_series_matrix": 16,
+          "split_color_poster": 14,
+          "monogram_pattern_frame": 10,
+          "apothecary_label_grid": 8,
+          "oriental_scroll_plaque": 8
+        },
+        "top_typo_lockups": {
+          "serif_contrast_editorial": 28,
+          "condensed_allcaps_tracked": 20,
+          "oversized_display_bleed": 16,
+          "tabular_mono_data": 14,
+          "vertical_cjk_seal": 12,
+          "giant_numeral_anchor": 10
+        },
+        "top_hero_mechanisms": {
+          "bespoke_illustration": 28,
+          "monogram_emblem": 18,
+          "material_texture_emboss": 16,
+          "color_block_geometry": 14,
+          "guilloche_pattern": 12,
+          "super_typography": 12
+        },
+        "panel_continuity": {
+          "diecut_sleeve_reveal": 24,
+          "wrap_band_360": 24,
+          "subbox_flavor_color_code": 18,
+          "inner_lid_story": 16,
+          "framed_back_spec": 12,
+          "spine_index_code": 6
+        },
+        "price_tier_distribution": {
+          "premium": 40,
+          "luxury": 24,
+          "masstige": 24,
+          "collectible": 12
+        },
+        "dark_ground_pct": 38.0,
+        "avg_whitespace_pct": 46.66,
+        "avg_hero_mass_pct": 35.63,
+        "avg_type_mass_pct": 17.71,
+        "avg_margin_pct": 8.77,
+        "unique_brands": 25
+      }
+    },
+    {
+      "industry_id": "I58",
+      "category_key": "rice_grains_gi_agri",
+      "display_name": "五常大米杂粮与地理标志农产",
+      "display_name_en": "Wuchang Rice, Heritage Grains & GI Agri-Products",
+      "legacy_bucket": "custom",
+      "mapped_system_key": "neo_chinese_luxury",
+      "preferred_topology": "quiet_luxury_emboss",
+      "preferred_typo_lockup": "vertical_cjk_seal",
+      "preferred_hero_mechanism": "material_texture_emboss",
+      "preferred_motif": "material_texture_emboss",
+      "palette_a": [
+        "#F7F5F0",
+        "#3D352B",
+        "#B89A67",
+        "#1E1A16"
+      ],
+      "palette_b": [
+        "#EAE0CF",
+        "#4F5D46",
+        "#8C6D46",
+        "#1C1A15"
+      ],
+      "whitespace_range": [
+        30,
+        62
+      ],
+      "margin_pct": 9.3,
+      "type_scale": 1.618,
+      "max_tac": 240,
+      "matsuda": "i",
+      "default_substrate": "uncoated_kraft",
+      "kobayashi_mood_key": "quiet_luxury",
+      "recommended_grid": "米粒压凹环保原浆+产地经纬/精米度贴标系统",
+      "typography_cjk": "思源宋体 Regular / 方正清刻本悦宋 / 书道",
+      "typography_latin": "Optima / Garamond / Neue Haas Grotesk",
+      "tracking_rule": "产地名称竖排或居中大留白，碾磨度与 harvest 年份用等宽小贴标",
+      "dominant_styles": [
+        "稻壳再生原浆盒",
+        "日式极简留白袋",
+        "麻绳手提牛皮纸",
+        "地理标志档案袋"
+      ],
+      "box_structures": [
+        "稻壳纤维模压礼盒",
+        "单张牛皮纸麻绳提袋",
+        "真空方块砖米礼盒",
+        "铁罐防潮五谷杂粮",
+        "节气农产抽屉礼箱"
+      ],
+      "craft_finishes": [
+        "回收稻壳再生纸板",
+        "粗棉线麻绳手工提手",
+        "无色击凸米粒造型",
+        "大豆环保油墨单色"
+      ],
+      "compliance_icons": [
+        "国家地理标志GI标",
+        "GB/T 19266五常标",
+        "当季新米碾磨日期",
+        "有机农产认证码"
+      ],
+      "anti_patterns": [
+        "臃肿廉价的红塑料编织袋",
+        "油腻大米饭PS图加红黄粗字",
+        "无溯源信息缺乏信任感",
+        "过度塑料真空外层浪费"
+      ],
+      "match_keywords": [
+        "大米",
+        "五常大米",
+        "杂粮",
+        "小米",
+        "地理标志",
+        "农产",
+        "黑米",
+        "rice",
+        "wuchang rice",
+        "grain",
+        "agricultural",
+        "organic rice"
+      ],
+      "prompt_keywords_zh": [
+        "稻壳再生模压盒",
+        "无色击凸米粒",
+        "麻绳牛皮纸袋",
+        "地理标志溯源标",
+        "极简留白新米",
+        "五谷方块砖"
+      ],
+      "prompt_keywords_en": [
+        "recycled rice husk molded box",
+        "debossed rice grain texture",
+        "kraft bag woven hemp handle",
+        "geographical indication seal",
+        "minimalist Japanese rice pack",
+        "vacuum brick grain set"
+      ],
+      "sub_box_title_pool": [
+        "五常稻花香新米",
+        "稻壳环保典藏箱",
+        "五谷杂粮方块砖",
+        "高山有机红米",
+        "当季首收头道米",
+        "乡土节令农产礼"
+      ],
+      "sub_box_subtitle_pool": [
+        "GEOGRAPHICAL INDICATION",
+        "SINGLE HARVEST NEW RICE",
+        "RECYCLED HUSK PACKAGING",
+        "HERITAGE WHOLE GRAINS",
+        "ORGANIC PADDY RESERVE",
+        "FROM FARM TO TABLE"
+      ],
+      "clarification_questions": [
+        "更偏日式极简留白农产风（Takashima Farm风），还是东方再生纸环保礼盒风（Srisangdao/Together Rice）？",
+        "需要突出 5kg 大袋手提结构，还是 300g 小方块真空伴手礼盒？"
+      ],
+      "suggested_prompts": [
+        "五常稻花香新米环保礼盒，回收稻壳浅米灰模压盒配无色击凸米粒与顶部抽取口",
+        "高山有机杂粮方块砖礼盒，未漂白牛皮纸腰封配手工麻绳提手与极简竖排产区贴标",
+        "地理标志五谷杂粮马口铁圆罐，素白留白65%配彩色圆点分类贴标与碾磨日期钢印"
+      ],
+      "top_topology_stats": {
+        "sample_count": 100,
+        "top_topologies": {
+          "quiet_luxury_emboss": 26,
+          "oriental_scroll_plaque": 22,
+          "craft_stamp_woodcut": 18,
+          "swiss_poster_grid": 12,
+          "window_cutout_theater": 10,
+          "apothecary_label_grid": 8,
+          "flavor_series_matrix": 4
+        },
+        "top_typo_lockups": {
+          "vertical_cjk_seal": 28,
+          "calligraphy_badge": 18,
+          "serif_contrast_editorial": 16,
+          "tabular_mono_data": 16,
+          "condensed_allcaps_tracked": 12,
+          "giant_numeral_anchor": 10
+        },
+        "top_hero_mechanisms": {
+          "material_texture_emboss": 30,
+          "super_typography": 18,
+          "bespoke_illustration": 16,
+          "data_infographic_spec": 14,
+          "monogram_emblem": 12,
+          "color_block_geometry": 10
+        },
+        "panel_continuity": {
+          "wrap_band_360": 26,
+          "framed_back_spec": 22,
+          "diecut_sleeve_reveal": 18,
+          "inner_lid_story": 16,
+          "subbox_flavor_color_code": 12,
+          "spine_index_code": 6
+        },
+        "price_tier_distribution": {
+          "premium": 36,
+          "masstige": 32,
+          "mass": 20,
+          "luxury": 12
+        },
+        "dark_ground_pct": 12.0,
+        "avg_whitespace_pct": 48.45,
+        "avg_hero_mass_pct": 33.49,
+        "avg_type_mass_pct": 18.06,
+        "avg_margin_pct": 9.26,
+        "unique_brands": 25
+      }
+    },
+    {
+      "industry_id": "I59",
+      "category_key": "fruit_gift_flowers",
+      "display_name": "精品水果礼盒与鲜花绿植",
+      "display_name_en": "Premium Fruit Gift Boxes, Flowers & Plants",
+      "legacy_bucket": "custom",
+      "mapped_system_key": "neo_chinese_luxury",
+      "preferred_topology": "quiet_luxury_emboss",
+      "preferred_typo_lockup": "serif_contrast_editorial",
+      "preferred_hero_mechanism": "bespoke_illustration",
+      "preferred_motif": "bespoke_illustration",
+      "palette_a": [
+        "#FAF7F2",
+        "#2D4A3E",
+        "#C8A064",
+        "#1A221D"
+      ],
+      "palette_b": [
+        "#FFF5F5",
+        "#BE123C",
+        "#F4A261",
+        "#261418"
+      ],
+      "whitespace_range": [
+        30,
+        64
+      ],
+      "margin_pct": 8.9,
+      "type_scale": 1.618,
+      "max_tac": 250,
+      "matsuda": "i",
+      "default_substrate": "uncoated_offset",
+      "kobayashi_mood_key": "quiet_luxury",
+      "recommended_grid": "花束式礼盒中轴仪式+透气孔/缓冲网格",
+      "typography_cjk": "思源宋体 Light / 方正清刻本悦宋",
+      "typography_latin": "Didot / Garamond / Optima",
+      "tracking_rule": "品种名与甜度(16°Brix)优雅疏排，外框留足呼吸白边",
+      "dominant_styles": [
+        "日系水吕敷果礼",
+        "花束磁吸精品盒",
+        "植物园复古手绘",
+        "透明呼吸窗礼提"
+      ],
+      "box_structures": [
+        "磁吸丝带花束果盒",
+        "瓦楞缓冲分格果箱",
+        "六角透气植物提箱",
+        "日式包袱巾礼盒",
+        "手提花筒/亚克力箱"
+      ],
+      "craft_finishes": [
+        "柔肤特种棉纹纸",
+        "压纹烫哑金叶脉",
+        "模切透气花瓣孔",
+        "丝带蝴蝶结磁吸扣"
+      ],
+      "compliance_icons": [
+        "糖度Brix实测数值",
+        "单果克重分级标",
+        "产区直采冷链标识",
+        "透气保鲜轻放图标"
+      ],
+      "anti_patterns": [
+        "满版大红大紫批发市场纸箱",
+        "俗气金色大字写满祝词",
+        "泡沫塑料感廉价裸露",
+        "透气孔随意打洞破坏画面"
+      ],
+      "match_keywords": [
+        "水果礼盒",
+        "鲜花",
+        "绿植",
+        "花束",
+        "车厘子",
+        "草莓礼盒",
+        "哈密瓜",
+        "fruit gift",
+        "flower box",
+        "bouquet",
+        "plant packaging",
+        "melon box"
+      ],
+      "prompt_keywords_zh": [
+        "花束式礼盒",
+        "甜度Brix数值",
+        "植物花卉细线稿",
+        "模切花瓣透气孔",
+        "缓冲纸浆内托",
+        "柔肤棉纹纸"
+      ],
+      "prompt_keywords_en": [
+        "bouquet-style fruit gift box",
+        "Brix sweetness numeric badge",
+        "botanical blossom line art",
+        "die-cut petal vent holes",
+        "molded pulp cushion tray",
+        "Japanese furoshiki wrap"
+      ],
+      "sub_box_title_pool": [
+        "静冈网纹蜜瓜礼",
+        "丹东红颜草莓盒",
+        "智利JJJJ车厘子",
+        "阳光玫瑰晴王箱",
+        "鲜切玫瑰花筒",
+        "桌面绿植礼盒"
+      ],
+      "sub_box_subtitle_pool": [
+        "SEASONAL HARVEST GIFT",
+        "SINGLE ORCHARD RESERVE",
+        "BRIX 16° SWEETNESS",
+        "BOTANICAL GIFT BOX",
+        "HANDPICKED LUXURY FRUIT",
+        "FRESH CUT FLORAL"
+      ],
+      "clarification_questions": [
+        "偏日式百货极致静奢果礼（Sembikiya/高岛屋），还是明快花束风鲜花绿植礼盒？",
+        "需要突出缓冲内托防震展示，还是外盒丝带/包袱巾仪式感？"
+      ],
+      "suggested_prompts": [
+        "红颜草莓双层精品果礼盒，柔白棉纹纸配极细粉色花瓣模切透气孔与甜度14°标",
+        "静冈网纹蜜瓜单枚天地盖礼盒，墨绿压纹底配哑金藤蔓线稿与米白棉布手提绳",
+        "鲜切花艺手提三角礼盒，暖灰再生艺术纸配复古植物手绘插画与防水托底"
+      ],
+      "top_topology_stats": {
+        "sample_count": 100,
+        "top_topologies": {
+          "quiet_luxury_emboss": 26,
+          "window_cutout_theater": 20,
+          "oriental_scroll_plaque": 16,
+          "monogram_pattern_frame": 12,
+          "editorial_bleed_type": 10,
+          "swiss_poster_grid": 8,
+          "split_color_poster": 8
+        },
+        "top_typo_lockups": {
+          "serif_contrast_editorial": 28,
+          "condensed_allcaps_tracked": 18,
+          "vertical_cjk_seal": 16,
+          "stacked_bilingual_block": 14,
+          "giant_numeral_anchor": 12,
+          "calligraphy_badge": 12
+        },
+        "top_hero_mechanisms": {
+          "bespoke_illustration": 28,
+          "material_texture_emboss": 22,
+          "monogram_emblem": 16,
+          "super_typography": 12,
+          "color_block_geometry": 12,
+          "photo_studio": 10
+        },
+        "panel_continuity": {
+          "inner_lid_story": 26,
+          "diecut_sleeve_reveal": 24,
+          "wrap_band_360": 20,
+          "framed_back_spec": 14,
+          "subbox_flavor_color_code": 10,
+          "spine_index_code": 6
+        },
+        "price_tier_distribution": {
+          "masstige": 40,
+          "premium": 20,
+          "luxury": 16,
+          "collectible": 12,
+          "mass": 12
+        },
+        "dark_ground_pct": 13.0,
+        "avg_whitespace_pct": 46.9,
+        "avg_hero_mass_pct": 34.61,
+        "avg_type_mass_pct": 18.49,
+        "avg_margin_pct": 8.87,
+        "unique_brands": 25
+      }
+    },
+    {
+      "industry_id": "I60",
+      "category_key": "bakery_cake_patisserie",
+      "display_name": "烘焙蛋糕盒与伴手礼西点",
+      "display_name_en": "Bakery Cake Boxes & Gifting Patisserie",
+      "legacy_bucket": "custom",
+      "mapped_system_key": "quiet_luxury",
+      "preferred_topology": "quiet_luxury_emboss",
+      "preferred_typo_lockup": "serif_contrast_editorial",
+      "preferred_hero_mechanism": "monogram_emblem",
+      "preferred_motif": "monogram_emblem",
+      "palette_a": [
+        "#FAF7F2",
+        "#1B3B2B",
+        "#C8A064",
+        "#18241D"
+      ],
+      "palette_b": [
+        "#E8EEF0",
+        "#2F4858",
+        "#D4A359",
+        "#1B2832"
+      ],
+      "whitespace_range": [
+        29,
+        63
+      ],
+      "margin_pct": 9.0,
+      "type_scale": 1.618,
+      "max_tac": 250,
+      "matsuda": "V",
+      "default_substrate": "uncoated_offset",
+      "kobayashi_mood_key": "quiet_luxury",
+      "recommended_grid": "优雅开箱仪式结构+法式/日系留白徽章",
+      "typography_cjk": "思源宋体 Light / 站酷小薇LOGO体",
+      "typography_latin": "Didot / Garamond / Futura Light",
+      "tracking_rule": "法文/英文店名大字距 +0.20em 居中或右上，留白≥55%",
+      "dominant_styles": [
+        "法式高定丝带盒",
+        "日系极简伴手礼",
+        "几何折叠蛋糕剧场",
+        "复古西点铁罐风"
+      ],
+      "box_structures": [
+        "高身透明开窗蛋糕盒",
+        "钢琴/几何折叠礼盒",
+        "防压马口铁曲奇罐",
+        "抽屉式费南雪礼匣",
+        "手提折页蝴蝶结盒"
+      ],
+      "craft_finishes": [
+        "柔肤触感特种白卡",
+        "烫哑金/rose gold细标",
+        "盲压法式雕花徽章",
+        "丝带提手+烫金封贴"
+      ],
+      "compliance_icons": [
+        "冷藏2-6°C赏味期",
+        "含麸质/坚果/乳蛋",
+        "手工烘焙当天现做",
+        "手提勿倾斜防倒标"
+      ],
+      "anti_patterns": [
+        "廉价蛋糕店大红玫瑰花边",
+        "塑料感反光PVC全透明罩",
+        "内托松动导致蛋糕移位",
+        "过多低幼卡通装饰显得便宜"
+      ],
+      "match_keywords": [
+        "蛋糕盒",
+        "烘焙",
+        "伴手礼",
+        "西点",
+        "曲奇",
+        "费南雪",
+        "马卡龙",
+        "cake box",
+        "bakery",
+        "patisserie",
+        "pastry",
+        "cookie tin",
+        "macaron"
+      ],
+      "prompt_keywords_zh": [
+        "法式丝带礼盒",
+        "琴键/几何折叠",
+        "哑光马口铁罐",
+        "留白盲压徽章",
+        "赏味期钢印",
+        "开箱剧场感"
+      ],
+      "prompt_keywords_en": [
+        "patisserie ribbon gift box",
+        "origami geometric cake box",
+        "matte butter cookie tin",
+        "blind deboss bakery crest",
+        "tactile cotton cardstock",
+        "omiyage unboxing ritual"
+      ],
+      "sub_box_title_pool": [
+        "法式手工曲奇罐",
+        "日式伴手礼年轮",
+        "高定生巧慕斯盒",
+        "费南雪抽屉礼匣",
+        "马卡龙六粒礼盒",
+        "钢琴折叠蛋糕盒"
+      ],
+      "sub_box_subtitle_pool": [
+        "ARTISAN PATISSERIE",
+        "FINE BAKED GIFT BOX",
+        "HANDMADE BUTTER COOKIES",
+        "LIMITED EDITION TIN",
+        "OMIYAGE SELECTION",
+        "FRESHLY BAKED DAILY"
+      ],
+      "clarification_questions": [
+        "偏法式高定丝带甜品盒（Ladurée/Pierre Hermé风），还是日系极简伴手礼（Topawards/Yoku Moku）？",
+        "需要单只鲜奶油蛋糕提盒，还是耐储存西点曲奇铁罐/抽屉盒？"
+      ],
+      "suggested_prompts": [
+        "法式高定生日蛋糕高身礼盒，奶油白棉纹卡纸配墨绿丝带手提与哑金徽章盲压",
+        "黄油曲奇伴手礼哑光马口铁方罐，法式浅蓝灰底配极简浮雕边纹与纸质内衬",
+        "日式小派西点礼盒，几何圆孔模切窗口露出金黄酥皮点心与温暖原木色调"
+      ],
+      "top_topology_stats": {
+        "sample_count": 100,
+        "top_topologies": {
+          "quiet_luxury_emboss": 30,
+          "monogram_pattern_frame": 18,
+          "window_cutout_theater": 16,
+          "swiss_poster_grid": 10,
+          "oriental_scroll_plaque": 10,
+          "split_color_poster": 8,
+          "editorial_bleed_type": 8
+        },
+        "top_typo_lockups": {
+          "serif_contrast_editorial": 32,
+          "condensed_allcaps_tracked": 20,
+          "stacked_bilingual_block": 16,
+          "calligraphy_badge": 12,
+          "vertical_cjk_seal": 10,
+          "giant_numeral_anchor": 10
+        },
+        "top_hero_mechanisms": {
+          "monogram_emblem": 26,
+          "material_texture_emboss": 24,
+          "bespoke_illustration": 18,
+          "guilloche_pattern": 12,
+          "color_block_geometry": 12,
+          "super_typography": 8
+        },
+        "panel_continuity": {
+          "inner_lid_story": 28,
+          "diecut_sleeve_reveal": 24,
+          "wrap_band_360": 20,
+          "framed_back_spec": 12,
+          "subbox_flavor_color_code": 10,
+          "spine_index_code": 6
+        },
+        "price_tier_distribution": {
+          "premium": 44,
+          "masstige": 28,
+          "luxury": 20,
+          "collectible": 8
+        },
+        "dark_ground_pct": 12.0,
+        "avg_whitespace_pct": 47.33,
+        "avg_hero_mass_pct": 34.53,
+        "avg_type_mass_pct": 18.14,
+        "avg_margin_pct": 8.95,
+        "unique_brands": 25
+      }
+    }
+  ]
+}

@@ -78,7 +78,7 @@ namespace Toolbox.Core
             new NavSectionDef { Group = "通用", Key = SectionFiles, Label = "文件与输出", IconGeoKey = "IconGeoFolder", IsImportantConfig = true },
             new NavSectionDef { Group = "通用", Key = SectionShortcuts, Label = "快捷键", IconGeoKey = "IconGeoKeyboard", IsImportantConfig = false },
             new NavSectionDef { Group = "AI", Key = SectionAiConnection, Label = "AI 连接", IconGeoKey = "IconGeoAi", IsImportantConfig = true },
-            new NavSectionDef { Group = "AI", Key = SectionAiImage, Label = "生图 API", IconGeoKey = "IconGeoPackDesign", IsImportantConfig = true },
+            new NavSectionDef { Group = "AI", Key = SectionAiImage, Label = "图像引擎", IconGeoKey = "IconGeoPackDesign", IsImportantConfig = true },
             new NavSectionDef { Group = "AI", Key = SectionAiPolicy, Label = "执行策略", IconGeoKey = "IconGeoCheck", IsImportantConfig = true },
             new NavSectionDef { Group = "扩展", Key = SectionPlugins, Label = "插件设置", IconGeoKey = "IconGeoPlugin", IsImportantConfig = true },
             new NavSectionDef { Group = "其他", Key = SectionAbout, Label = "关于", IconGeoKey = "IconGeoInfoCircle", IsImportantConfig = false }
@@ -156,6 +156,10 @@ namespace Toolbox.Core
             "mj-", "sd3", "sdxl", "stable-diffusion", "kolors", "cogview",
             "playground", "grok-2-image"
         };
+        private ComboBox _imgPresetCombo;
+        private ComboBox _imgProtocolCombo;
+        private TextBox _imgBaseUrlBox;
+        private PasswordBox _imgApiKeyBox;
         private TextBox _imgModelBox;
         private TextBlock _imgPresetNotesText;
         private WrapPanel _imgModelChipsPanel;
@@ -632,7 +636,7 @@ namespace Toolbox.Core
             if (k == "files" || k == "output" || k == "file") return SectionFiles;
             if (k == "shortcuts" || k == "hotkeys" || k == "keys") return SectionShortcuts;
             if (k == "ai" || k == "ai-connection" || k == "connection" || k == "provider") return SectionAiConnection;
-            if (k == "ai-image" || k == "image" || k == "image-api" || k == "packdesign-api" || k == "生图" || k == "生图api") return SectionAiImage;
+            if (k == "ai-image" || k == "image" || k == "image-api" || k == "image-engine" || k == "packdesign-api" || k == "图像引擎" || k == "生图" || k == "生图api") return SectionAiImage;
             if (k == "ai-policy" || k == "policy" || k == "execution") return SectionAiPolicy;
             if (k == "plugins" || k == "plugin" || k == "extensions") return SectionPlugins;
             if (k == "about" || k == "version" || k == "info") return SectionAbout;
@@ -805,6 +809,10 @@ namespace Toolbox.Core
             _pageBodyHost.Children.Clear();
             _testConnBtn = null;
             _testConnResultText = null;
+            _imgPresetCombo = null;
+            _imgProtocolCombo = null;
+            _imgBaseUrlBox = null;
+            _imgApiKeyBox = null;
             _imgModelBox = null;
             _imgPresetNotesText = null;
             _imgModelChipsPanel = null;
@@ -1408,14 +1416,21 @@ namespace Toolbox.Core
             }
         }
 
-        // -------------------- 4.5 AI · 生图 API（统一管理包装设计等插件生图模型、中转站与 DPAPI 密钥） --------------------
+        // -------------------- 4.5 AI · 图像引擎（统一管理包装设计等视觉插件图像模型、中转服务与 DPAPI 密钥） --------------------
 
         private void BuildAiImageSection()
         {
             if (_imageApiDraft == null)
                 _imageApiDraft = _settings.CreateImageApiDraft();
 
-            SetPageHeader("生图 API", "统一配置包装设计等生图插件所用的 API 中转站 / 原生生图模型与密钥；修改后点击底部「保存」校验生效。");
+            // Auto-resolve any Preset <-> Protocol contradiction on load (preserving user's BaseUrl, Model, and ApiKey!)
+            string loadPreset = _imageApiDraft.ImageProviderPreset;
+            string loadProto = _imageApiDraft.ImageApiProtocol;
+            SettingsStore.SyncImagePresetAndProtocol(ref loadPreset, ref loadProto, _imageApiDraft.ImageBaseUrl);
+            _imageApiDraft.ImageProviderPreset = loadPreset;
+            _imageApiDraft.ImageApiProtocol = loadProto;
+
+            SetPageHeader("图像引擎", "统一配置包装设计等视觉插件使用的图像生成模型、中转服务与密钥；修改后点击底部「保存」校验生效。");
 
             StackPanel cardStack = new StackPanel();
 
@@ -1426,7 +1441,8 @@ namespace Toolbox.Core
                 Width = 340,
                 Height = 32
             };
-            AutomationProperties.SetName(presetCombo, "生图服务商预设");
+            _imgPresetCombo = presetCombo;
+            AutomationProperties.SetName(presetCombo, "图像引擎服务商预设");
             presetCombo.Items.Add(new ComboBoxItem { Content = "OpenAI 兼容 / API 中转站（推荐）", Tag = SettingsStore.ImagePresetOpenAiCompat });
             presetCombo.Items.Add(new ComboBoxItem { Content = "Google Gemini 原生生图 (Nano Banana)", Tag = SettingsStore.ImagePresetGeminiNative });
             presetCombo.Items.Add(new ComboBoxItem { Content = "火山方舟 · 豆包 Seedream", Tag = SettingsStore.ImagePresetDoubaoSeedream });
@@ -1444,7 +1460,8 @@ namespace Toolbox.Core
                 Width = 340,
                 Height = 32
             };
-            AutomationProperties.SetName(protocolCombo, "生图接口协议模式");
+            _imgProtocolCombo = protocolCombo;
+            AutomationProperties.SetName(protocolCombo, "图像引擎接口协议模式");
             protocolCombo.Items.Add(new ComboBoxItem { Content = "OpenAI 兼容 / 中转站自动 (/images & /chat)", Tag = SettingsStore.ImageProtocolOpenAiCompat });
             protocolCombo.Items.Add(new ComboBoxItem { Content = "OpenAI Chat 多模态生图", Tag = SettingsStore.ImageProtocolOpenAiChatImage });
             protocolCombo.Items.Add(new ComboBoxItem { Content = "Gemini 原生生图", Tag = SettingsStore.ImageProtocolGeminiNative });
@@ -1460,18 +1477,19 @@ namespace Toolbox.Core
                 Height = 32,
                 Text = _imageApiDraft.ImageBaseUrl ?? ""
             };
-            AutomationProperties.SetName(baseUrlBox, "生图 API 中转站或 Base URL");
+            _imgBaseUrlBox = baseUrlBox;
+            AutomationProperties.SetName(baseUrlBox, "图像引擎中转站或 Base URL");
             TextBlock baseUrlErr = CreateFieldErrorLabel();
             RegisterField("imageBaseUrl", baseUrlBox, baseUrlErr);
 
-            // 4. 生图模型名称 + 存为常用 + 拉取可用模型 + 快选 Chips + 折叠拉取结果
+            // 4. 默认图像模型 + 存为常用 + 拉取可用模型 + 快选 Chips + 折叠拉取结果
             _imgModelBox = new TextBox
             {
                 Name = "ImageModelBox",
                 Height = 32,
                 Text = string.IsNullOrWhiteSpace(_imageApiDraft.ImageModel) ? SettingsStore.DefaultImageModel : _imageApiDraft.ImageModel
             };
-            AutomationProperties.SetName(_imgModelBox, "生图模型名称");
+            AutomationProperties.SetName(_imgModelBox, "默认图像模型");
             TextBlock modelErr = CreateFieldErrorLabel();
             RegisterField("imageModel", _imgModelBox, modelErr);
 
@@ -1515,7 +1533,26 @@ namespace Toolbox.Core
                 if (_syncing) return;
                 ComboBoxItem sel = protocolCombo.SelectedItem as ComboBoxItem;
                 if (sel == null || sel.Tag == null) return;
-                _imageApiDraft.ImageApiProtocol = sel.Tag.ToString();
+                string newProto = SettingsStore.NormalizeImageApiProtocol(sel.Tag.ToString());
+                _imageApiDraft.ImageApiProtocol = newProto;
+
+                // Sync ImageProviderPreset to match the newly selected protocol WITHOUT overwriting user's BaseUrl, Model, or ApiKey!
+                string syncedPreset = SettingsStore.ResolveImagePresetForProtocol(newProto, _imageApiDraft.ImageProviderPreset);
+                if (!string.Equals(_imageApiDraft.ImageProviderPreset, syncedPreset, StringComparison.OrdinalIgnoreCase))
+                {
+                    _imageApiDraft.ImageProviderPreset = syncedPreset;
+                    _syncing = true;
+                    try
+                    {
+                        SelectComboByTag(presetCombo, syncedPreset);
+                        string sProto, sUrl, sModel, sDisp, sNotes;
+                        SettingsStore.TryGetImagePresetDefaults(syncedPreset, out sProto, out sUrl, out sModel, out sDisp, out sNotes);
+                        if (_imgPresetNotesText != null)
+                            _imgPresetNotesText.Text = sNotes ?? "";
+                    }
+                    finally { _syncing = false; }
+                }
+
                 RebuildImageModelChips();
                 MarkImageApiDirty();
             };
@@ -1525,6 +1562,7 @@ namespace Toolbox.Core
                 if (_syncing) return;
                 _imageApiDraft.ImageBaseUrl = baseUrlBox.Text ?? "";
                 UiFeedback.ClearFieldState(baseUrlBox, baseUrlErr);
+                TryAutoDetectOpenAiRelayProtocol(true);
                 MarkImageApiDirty();
             };
 
@@ -1559,7 +1597,7 @@ namespace Toolbox.Core
             // Full-width Model + Chips + Collapsible Fetched Models Row
             cardStack.Children.Add(BuildImageModelSectionRow(modelErr));
 
-            // 5. 中转站 / 独立生图 API Key + DPAPI status + Reuse main AI key
+            // 5. 图像引擎 API 密钥 + DPAPI status + Reuse main AI key
             StackPanel keyControlStack = new StackPanel { Width = 340 };
             Grid keyInputRow = new Grid();
             keyInputRow.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
@@ -1570,7 +1608,8 @@ namespace Toolbox.Core
                 Name = "ImageApiKeyBox",
                 Height = 32
             };
-            AutomationProperties.SetName(imgKeyBox, "中转站或独立生图 API Key");
+            _imgApiKeyBox = imgKeyBox;
+            AutomationProperties.SetName(imgKeyBox, "图像引擎 API 密钥");
             if (_imageApiDraft.UpdateImageApiKey && !string.IsNullOrEmpty(_imageApiDraft.PlainImageApiKey))
                 imgKeyBox.Password = _imageApiDraft.PlainImageApiKey;
             Grid.SetColumn(imgKeyBox, 0);
@@ -1585,7 +1624,7 @@ namespace Toolbox.Core
                 Margin = new Thickness(6, 0, 0, 0)
             };
             clearImgKeyBtn.SetResourceReference(FrameworkElement.StyleProperty, "DangerGhostButton");
-            AutomationProperties.SetName(clearImgKeyBtn, "清除生图 API 密钥");
+            AutomationProperties.SetName(clearImgKeyBtn, "清除图像引擎 API 密钥");
             Grid.SetColumn(clearImgKeyBtn, 1);
             keyInputRow.Children.Add(clearImgKeyBtn);
             keyControlStack.Children.Add(keyInputRow);
@@ -1658,7 +1697,7 @@ namespace Toolbox.Core
                 }
                 else
                 {
-                    imgKeyStatus.Text = "未配置独立生图密钥（离线 2D 排版仍可正常使用）";
+                    imgKeyStatus.Text = "未配置独立密钥（离线 2D 排版仍可正常使用）";
                     imgKeyStatus.SetResourceReference(TextBlock.ForegroundProperty, "TextMutedBrush");
                 }
             };
@@ -1695,7 +1734,7 @@ namespace Toolbox.Core
             };
 
             cardStack.Children.Add(BuildSettingRow(
-                "生图 API Key",
+                "API 密钥",
                 "使用 Windows DPAPI 当前用户独立加密保存，自动清理多余空格与 Bearer 前缀",
                 keyControlStack,
                 true,
@@ -1709,7 +1748,7 @@ namespace Toolbox.Core
                 Height = 32,
                 Text = _imageTimeoutText ?? SettingsStore.DefaultImageTimeoutSeconds.ToString(CultureInfo.InvariantCulture)
             };
-            AutomationProperties.SetName(imgTimeoutBox, "生图请求超时秒数");
+            AutomationProperties.SetName(imgTimeoutBox, "图像引擎请求超时秒数");
             TextBlock imgTimeoutErr = CreateFieldErrorLabel();
             RegisterField("imageTimeoutSeconds", imgTimeoutBox, imgTimeoutErr);
             imgTimeoutBox.TextChanged += delegate
@@ -1762,7 +1801,7 @@ namespace Toolbox.Core
             headerGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
 
             StackPanel labelCol = new StackPanel { Margin = new Thickness(0, 0, 12, 0), VerticalAlignment = VerticalAlignment.Center };
-            TextBlock titleTxt = new TextBlock { Text = "生图模型名称", FontSize = 13.5 };
+            TextBlock titleTxt = new TextBlock { Text = "默认图像模型", FontSize = 13.5 };
             titleTxt.SetResourceReference(TextBlock.ForegroundProperty, "TextPrimaryBrush");
             labelCol.Children.Add(titleTxt);
 
@@ -1793,7 +1832,7 @@ namespace Toolbox.Core
                 Margin = new Thickness(0, 0, 6, 0)
             };
             saveCustomBtn.SetResourceReference(FrameworkElement.StyleProperty, "SecondaryButtonCompact");
-            AutomationProperties.SetName(saveCustomBtn, "将当前生图模型存为常用");
+            AutomationProperties.SetName(saveCustomBtn, "将当前图像模型存为常用");
             saveCustomBtn.Click += delegate { HandleAddImageCustomModelClick(); };
             actionBtns.Children.Add(saveCustomBtn);
 
@@ -1836,6 +1875,17 @@ namespace Toolbox.Core
                 Margin = new Thickness(0, 8, 0, 0)
             };
             outer.Children.Add(_imgModelChipsPanel);
+
+            TextBlock chipsHintTxt = new TextBlock
+            {
+                Text = "不同中转站模型代号可能不同，建议点击「拉取可用模型」直接获取当前中转站的真实模型 ID。",
+                FontSize = 11,
+                LineHeight = 16,
+                Margin = new Thickness(0, 4, 0, 0),
+                TextWrapping = TextWrapping.Wrap
+            };
+            chipsHintTxt.SetResourceReference(TextBlock.ForegroundProperty, "TextMutedBrush");
+            outer.Children.Add(chipsHintTxt);
 
             // Collapsible fetched models picker (hidden until FetchModels succeeds)
             _imgFetchedModelsBox = new Border
@@ -1940,7 +1990,7 @@ namespace Toolbox.Core
                 VerticalAlignment = VerticalAlignment.Center
             };
             _imgTestConnBtn.SetResourceReference(FrameworkElement.StyleProperty, "SecondaryButton");
-            AutomationProperties.SetName(_imgTestConnBtn, "测试生图 API 连接");
+            AutomationProperties.SetName(_imgTestConnBtn, "测试图像引擎连接");
             _imgTestConnBtn.Click += async delegate
             {
                 try { await RunImageConnectionTestAsync(); }
@@ -2162,7 +2212,8 @@ namespace Toolbox.Core
                 return;
 
             _imgTestResultText.Text = message ?? "";
-            _imgTestResultBanner.Visibility = string.IsNullOrWhiteSpace(message) ? Visibility.Collapsed : Visibility.Visible;
+            bool visible = !string.IsNullOrWhiteSpace(message);
+            _imgTestResultBanner.Visibility = visible ? Visibility.Visible : Visibility.Collapsed;
 
             if (!success.HasValue)
             {
@@ -2181,6 +2232,120 @@ namespace Toolbox.Core
                 _imgTestResultBanner.SetResourceReference(Border.BackgroundProperty, "DangerSoftBrush");
                 _imgTestResultBanner.SetResourceReference(Border.BorderBrushProperty, "DangerBorderBrush");
                 _imgTestResultText.SetResourceReference(TextBlock.ForegroundProperty, "DangerBrush");
+            }
+
+            if (visible && success.HasValue && !success.Value)
+            {
+                try { _imgTestResultBanner.BringIntoView(); }
+                catch { }
+            }
+        }
+
+        private static string FormatConciseToastError(string prefix, string fullMessage)
+        {
+            string body = (fullMessage ?? "").Trim();
+            while (body.StartsWith("×", StringComparison.Ordinal) || body.StartsWith(" ", StringComparison.Ordinal))
+                body = body.Substring(1).TrimStart();
+            if (string.IsNullOrEmpty(body))
+                return prefix;
+            string combined = prefix + "：" + body;
+            if (combined.Length > 72)
+                combined = combined.Substring(0, 71) + "…";
+            return combined;
+        }
+
+        private static bool LooksLikeOpenAiRelayForGeminiMismatch(string rawUrl, string apiKey)
+        {
+            string url = (rawUrl ?? "").Trim();
+            if (string.IsNullOrEmpty(url))
+                return false;
+
+            Uri uri;
+            if (!Uri.TryCreate(url, UriKind.Absolute, out uri) || uri == null || string.IsNullOrWhiteSpace(uri.Host))
+                return false;
+
+            if (uri.Host.IndexOf("googleapis.com", StringComparison.OrdinalIgnoreCase) >= 0)
+                return false;
+
+            string path = (uri.AbsolutePath ?? "").TrimEnd('/');
+            bool hasOpenAiV1Path = path.EndsWith("/v1", StringComparison.OrdinalIgnoreCase)
+                || path.IndexOf("/v1/", StringComparison.OrdinalIgnoreCase) >= 0;
+            bool hasSkKey = !string.IsNullOrWhiteSpace(apiKey)
+                && apiKey.Trim().StartsWith("sk-", StringComparison.OrdinalIgnoreCase);
+
+            return hasOpenAiV1Path || hasSkKey;
+        }
+
+        private bool TryAutoDetectOpenAiRelayProtocol(bool showToast)
+        {
+            if (_imageApiDraft == null)
+                return false;
+
+            string curProto = SettingsStore.NormalizeImageApiProtocol(_imageApiDraft.ImageApiProtocol);
+            if (!string.Equals(curProto, SettingsStore.ImageProtocolGeminiNative, StringComparison.OrdinalIgnoreCase))
+                return false;
+
+            string liveUrl = _imgBaseUrlBox != null ? (_imgBaseUrlBox.Text ?? "").Trim() : (_imageApiDraft.ImageBaseUrl ?? "").Trim();
+            string keySrc;
+            string effectiveKey = ResolveDraftEffectiveImageApiKey(out keySrc);
+            if (!LooksLikeOpenAiRelayForGeminiMismatch(liveUrl, effectiveKey))
+                return false;
+
+            _imageApiDraft.ImageProviderPreset = SettingsStore.ImagePresetOpenAiCompat;
+            _imageApiDraft.ImageApiProtocol = SettingsStore.ImageProtocolOpenAiCompat;
+
+            _syncing = true;
+            try
+            {
+                if (_imgPresetCombo != null)
+                    SelectComboByTag(_imgPresetCombo, SettingsStore.ImagePresetOpenAiCompat);
+                if (_imgProtocolCombo != null)
+                    SelectComboByTag(_imgProtocolCombo, SettingsStore.ImageProtocolOpenAiCompat);
+                string pProto, pUrl, pModel, pDisp, pNotes;
+                SettingsStore.TryGetImagePresetDefaults(SettingsStore.ImagePresetOpenAiCompat, out pProto, out pUrl, out pModel, out pDisp, out pNotes);
+                if (_imgPresetNotesText != null)
+                    _imgPresetNotesText.Text = pNotes ?? "";
+            }
+            finally
+            {
+                _syncing = false;
+            }
+
+            RebuildImageModelChips();
+            MarkImageApiDirty();
+
+            if (showToast)
+                UiFeedback.ToastInfo("检测到 OpenAI 中转站地址 (/v1)，已自动切换协议为「OpenAI 兼容 / 中转站自动」", this);
+            return true;
+        }
+
+        private void SyncLiveImageInputsToDraft()
+        {
+            if (_imageApiDraft == null) return;
+            if (_imgBaseUrlBox != null)
+                _imageApiDraft.ImageBaseUrl = _imgBaseUrlBox.Text ?? "";
+            if (_imgModelBox != null)
+                _imageApiDraft.ImageModel = _imgModelBox.Text ?? "";
+            if (_imgPresetCombo != null)
+            {
+                ComboBoxItem prSel = _imgPresetCombo.SelectedItem as ComboBoxItem;
+                if (prSel != null && prSel.Tag != null)
+                    _imageApiDraft.ImageProviderPreset = prSel.Tag.ToString();
+            }
+            if (_imgProtocolCombo != null)
+            {
+                ComboBoxItem pSel = _imgProtocolCombo.SelectedItem as ComboBoxItem;
+                if (pSel != null && pSel.Tag != null)
+                    _imageApiDraft.ImageApiProtocol = pSel.Tag.ToString();
+            }
+            if (_imgApiKeyBox != null)
+            {
+                string typed = _imgApiKeyBox.Password ?? "";
+                if (!string.IsNullOrEmpty(typed))
+                {
+                    _imageApiDraft.UpdateImageApiKey = true;
+                    _imageApiDraft.PlainImageApiKey = typed;
+                }
             }
         }
 
@@ -2438,6 +2603,9 @@ namespace Toolbox.Core
             if (_isFetchingImageModels || _imgFetchModelsBtn == null || _imageApiDraft == null)
                 return;
 
+            SyncLiveImageInputsToDraft();
+            TryAutoDetectOpenAiRelayProtocol(true);
+
             string rawUrl = (_imageApiDraft.ImageBaseUrl ?? "").Trim();
             if (string.IsNullOrWhiteSpace(rawUrl))
             {
@@ -2461,7 +2629,7 @@ namespace Toolbox.Core
             string apiKey = ResolveDraftEffectiveImageApiKey(out keySource);
             if (string.IsNullOrEmpty(apiKey))
             {
-                ShowImageApiStatusBanner(false, "请先输入生图 API Key（或勾选复用主 AI 密钥）后再拉取可用模型。");
+                ShowImageApiStatusBanner(false, "请先输入 API 密钥（或勾选复用主 AI 密钥）后再拉取可用模型。");
                 return;
             }
             if (!IsValidImageApiKeyChars(apiKey))
@@ -2519,7 +2687,7 @@ namespace Toolbox.Core
                                 RunOnWindowUi(delegate
                                 {
                                     ShowImageApiStatusBanner(false, err);
-                                    UiFeedback.ToastError("拉取模型失败", this);
+                                    UiFeedback.ToastError(FormatConciseToastError("拉取模型失败", err), this);
                                 });
                                 return;
                             }
@@ -2599,7 +2767,9 @@ namespace Toolbox.Core
             {
                 RunOnWindowUi(delegate
                 {
-                    ShowImageApiStatusBanner(false, token.IsCancellationRequested ? "拉取模型超时或已取消，请检查中转站网络连通性。" : "拉取模型超时。");
+                    string msg = token.IsCancellationRequested ? "拉取模型超时或已取消，请检查中转站网络连通性。" : "拉取模型超时。";
+                    ShowImageApiStatusBanner(false, msg);
+                    UiFeedback.ToastError(FormatConciseToastError("拉取模型失败", msg), this);
                 });
             }
             catch (Exception ex)
@@ -2607,7 +2777,9 @@ namespace Toolbox.Core
                 string flat = RedactApiSecret(ex.GetBaseException().Message, apiKey);
                 RunOnWindowUi(delegate
                 {
-                    ShowImageApiStatusBanner(false, "拉取模型失败：" + flat);
+                    string msg = "拉取模型失败：" + flat;
+                    ShowImageApiStatusBanner(false, msg);
+                    UiFeedback.ToastError(FormatConciseToastError("拉取模型失败", flat), this);
                 });
             }
             finally
@@ -2625,6 +2797,9 @@ namespace Toolbox.Core
         {
             if (_isTestingImageApi || _imgTestConnBtn == null || _imageApiDraft == null)
                 return;
+
+            SyncLiveImageInputsToDraft();
+            TryAutoDetectOpenAiRelayProtocol(true);
 
             string rawUrl = (_imageApiDraft.ImageBaseUrl ?? "").Trim();
             string model = (_imageApiDraft.ImageModel ?? "").Trim();
@@ -2646,7 +2821,7 @@ namespace Toolbox.Core
             }
             if (string.IsNullOrWhiteSpace(model))
             {
-                ShowImageApiStatusBanner(false, "请先填写生图模型名称（如 gpt-image-2.6）。");
+                ShowImageApiStatusBanner(false, "请先填写默认图像模型名称（如 gpt-image-2.6）。");
                 return;
             }
 
@@ -2654,8 +2829,8 @@ namespace Toolbox.Core
             string apiKey = ResolveDraftEffectiveImageApiKey(out keySource);
             if (string.IsNullOrEmpty(apiKey))
             {
-                ShowImageApiStatusBanner(false, "尚未配置可用的生图 API 密钥，请输入独立密钥或勾选复用主 AI 密钥。");
-                UiFeedback.ToastWarning("尚未配置生图 API 密钥", this);
+                ShowImageApiStatusBanner(false, "尚未配置可用的图像引擎 API 密钥，请输入独立密钥或勾选复用主 AI 密钥。");
+                UiFeedback.ToastWarning("尚未配置图像引擎 API 密钥", this);
                 return;
             }
             if (!IsValidImageApiKeyChars(apiKey))
@@ -2674,7 +2849,7 @@ namespace Toolbox.Core
             CancellationToken token = _imgTestCts.Token;
 
             UiFeedback.SetButtonLoading(_imgTestConnBtn, true, "测试中…");
-            ShowImageApiStatusBanner(null, "正在探测生图服务连通性与鉴权状态…");
+            ShowImageApiStatusBanner(null, "正在探测图像引擎连通性与鉴权状态…");
 
             string proto = SettingsStore.NormalizeImageApiProtocol(_imageApiDraft.ImageApiProtocol);
             string baseUrl = NormalizeProbeBaseUrl(rawUrl, proto);
@@ -2704,7 +2879,7 @@ namespace Toolbox.Core
                                     RunOnWindowUi(delegate
                                     {
                                         ShowImageApiStatusBanner(true, ok);
-                                        UiFeedback.ToastSuccess("生图 API 连接成功", this);
+                                        UiFeedback.ToastSuccess("图像引擎连接成功", this);
                                     });
                                     return;
                                 }
@@ -2718,9 +2893,11 @@ namespace Toolbox.Core
                                             if (_isWindowClosed) return;
                                             if (listResp.IsSuccessStatusCode)
                                             {
+                                                string notFoundMsg = "× 密钥认证通过，但未找到模型 \"" + model + "\"，请核对模型名称拼写。";
                                                 RunOnWindowUi(delegate
                                                 {
-                                                    ShowImageApiStatusBanner(false, "× 密钥认证通过，但未找到模型 \"" + model + "\"，请核对模型名称拼写。");
+                                                    ShowImageApiStatusBanner(false, notFoundMsg);
+                                                    UiFeedback.ToastError(FormatConciseToastError("图像引擎连接失败", notFoundMsg), this);
                                                 });
                                                 return;
                                             }
@@ -2731,7 +2908,7 @@ namespace Toolbox.Core
                                 RunOnWindowUi(delegate
                                 {
                                     ShowImageApiStatusBanner(false, gErr);
-                                    UiFeedback.ToastError("生图 API 连接失败", this);
+                                    UiFeedback.ToastError(FormatConciseToastError("图像引擎连接失败", gErr), this);
                                 });
                                 return;
                             }
@@ -2754,7 +2931,7 @@ namespace Toolbox.Core
                                     RunOnWindowUi(delegate
                                     {
                                         ShowImageApiStatusBanner(true, ok);
-                                        UiFeedback.ToastSuccess("生图 API 连接成功", this);
+                                        UiFeedback.ToastSuccess("图像引擎连接成功", this);
                                     });
                                     return;
                                 }
@@ -2764,7 +2941,7 @@ namespace Toolbox.Core
                                     RunOnWindowUi(delegate
                                     {
                                         ShowImageApiStatusBanner(false, dErr);
-                                        UiFeedback.ToastError("生图 API 鉴权失败", this);
+                                        UiFeedback.ToastError(FormatConciseToastError("图像引擎鉴权失败", dErr), this);
                                     });
                                     return;
                                 }
@@ -2781,7 +2958,7 @@ namespace Toolbox.Core
                                             RunOnWindowUi(delegate
                                             {
                                                 ShowImageApiStatusBanner(true, ok);
-                                                UiFeedback.ToastSuccess("生图 API 连接成功", this);
+                                                UiFeedback.ToastSuccess("图像引擎连接成功", this);
                                             });
                                             return;
                                         }
@@ -2789,7 +2966,7 @@ namespace Toolbox.Core
                                         RunOnWindowUi(delegate
                                         {
                                             ShowImageApiStatusBanner(false, pErr);
-                                            UiFeedback.ToastError("生图 API 连接失败", this);
+                                            UiFeedback.ToastError(FormatConciseToastError("图像引擎连接失败", pErr), this);
                                         });
                                         return;
                                     }
@@ -2816,7 +2993,7 @@ namespace Toolbox.Core
                                 RunOnWindowUi(delegate
                                 {
                                     ShowImageApiStatusBanner(true, msg);
-                                    UiFeedback.ToastSuccess("生图 API 连接成功（" + elapsedMs + " ms）", this);
+                                    UiFeedback.ToastSuccess("图像引擎连接成功（" + elapsedMs + " ms）", this);
                                 });
                                 return;
                             }
@@ -2827,7 +3004,11 @@ namespace Toolbox.Core
                             if (resp.StatusCode == HttpStatusCode.NotFound || resp.StatusCode == HttpStatusCode.MethodNotAllowed)
                             {
                                 string nfMsg = "× " + providerLabel + " 服务可达，但未开放 /models 查询端点（HTTP " + (int)resp.StatusCode + "）。规范地址：" + baseUrl;
-                                RunOnWindowUi(delegate { ShowImageApiStatusBanner(false, nfMsg); });
+                                RunOnWindowUi(delegate
+                                {
+                                    ShowImageApiStatusBanner(false, nfMsg);
+                                    UiFeedback.ToastError(FormatConciseToastError("图像引擎连接失败", nfMsg), this);
+                                });
                                 return;
                             }
 
@@ -2835,7 +3016,7 @@ namespace Toolbox.Core
                             RunOnWindowUi(delegate
                             {
                                 ShowImageApiStatusBanner(false, errMsg);
-                                UiFeedback.ToastError("生图 API 连接失败", this);
+                                UiFeedback.ToastError(FormatConciseToastError("图像引擎连接失败", errMsg), this);
                             });
                         }
                     }
@@ -2845,7 +3026,9 @@ namespace Toolbox.Core
             {
                 RunOnWindowUi(delegate
                 {
-                    ShowImageApiStatusBanner(false, "× 连接超时或已取消，请检查网络、代理或 Base URL。");
+                    string timeoutMsg = "× 连接超时或已取消，请检查网络、代理或 Base URL。";
+                    ShowImageApiStatusBanner(false, timeoutMsg);
+                    UiFeedback.ToastError(FormatConciseToastError("图像引擎连接失败", timeoutMsg), this);
                 });
             }
             catch (Exception ex)
@@ -2854,7 +3037,7 @@ namespace Toolbox.Core
                 RunOnWindowUi(delegate
                 {
                     ShowImageApiStatusBanner(false, "× 连接失败：" + flat);
-                    UiFeedback.ToastError("生图 API 测试异常", this);
+                    UiFeedback.ToastError(FormatConciseToastError("图像引擎测试异常", flat), this);
                 });
             }
             finally
@@ -3582,10 +3765,10 @@ namespace Toolbox.Core
             list.Add(new SearchEntry { Title = "快捷键总览", CategoryPath = "通用 / 快捷键", Description = "查看全局 F1 / Ctrl+K / Ctrl+B / 标签与画布快捷键", Keywords = "快捷键 热键 f1 ctrl shortcut", SectionKey = SectionShortcuts });
             list.Add(new SearchEntry { Title = "AI 服务商预设与 Base URL", CategoryPath = "AI / AI 连接", Description = "DeepSeek / Qwen / OpenAI / Gemini / Ollama / LM Studio", Keywords = "ai 模型 base url deepseek qwen openai gemini ollama lm studio", SectionKey = SectionAiConnection, FieldKey = "baseUrl" });
             list.Add(new SearchEntry { Title = "API Key（DPAPI 加密）与测试连接", CategoryPath = "AI / AI 连接", Description = "本机加密保存 API Key 并验证连通性", Keywords = "api key 密钥 dpapi 加密 测试连接", SectionKey = SectionAiConnection });
-            list.Add(new SearchEntry { Title = "生图 API 服务商预设与中转站 Base URL", CategoryPath = "AI / 生图 API", Description = "OpenAI 兼容中转站 / Google Gemini (Nano Banana) / 豆包 Seedream / 阿里百炼通义万相", Keywords = "生图 api 中转 中转站 base url openai gemini nano banana seedream 豆包 万相 通义 包装设计 image", SectionKey = SectionAiImage, FieldKey = "imageBaseUrl" });
-            list.Add(new SearchEntry { Title = "生图模型名称与常用模型（gpt-image-2.6）", CategoryPath = "AI / 生图 API", Description = "默认 gpt-image-2.6，支持自定义常用模型与在线拉取可用模型列表", Keywords = "生图 模型 gpt-image-2.6 gpt-image-1.5 flux seedream gemini 万相 拉取可用模型 常用模型 包装设计 model", SectionKey = SectionAiImage, FieldKey = "imageModel" });
-            list.Add(new SearchEntry { Title = "生图 API Key（DPAPI 加密）与测试连接", CategoryPath = "AI / 生图 API", Description = "独立加密保存生图 API Key、可选复用主 AI 密钥并测试连通性", Keywords = "生图 api key 密钥 dpapi 加密 复用主密钥 测试连接 包装设计", SectionKey = SectionAiImage, FieldKey = "imageApiKey" });
-            list.Add(new SearchEntry { Title = "生图请求超时（秒）", CategoryPath = "AI / 生图 API", Description = "配置生图接口超时时间（15–600 秒，默认 120 秒）", Keywords = "生图 超时 timeout 包装设计", SectionKey = SectionAiImage, FieldKey = "imageTimeoutSeconds" });
+            list.Add(new SearchEntry { Title = "图像引擎服务商预设与中转站 Base URL", CategoryPath = "AI / 图像引擎", Description = "OpenAI 兼容中转站 / Google Gemini (Nano Banana) / 豆包 Seedream / 阿里百炼通义万相", Keywords = "图像引擎 生图 生图 API api 中转 中转站 base url openai gemini nano banana seedream 豆包 万相 通义 包装设计 image", SectionKey = SectionAiImage, FieldKey = "imageBaseUrl" });
+            list.Add(new SearchEntry { Title = "默认图像模型与常用模型（gpt-image-2.6）", CategoryPath = "AI / 图像引擎", Description = "默认 gpt-image-2.6，支持自定义常用模型与在线拉取可用模型列表", Keywords = "图像引擎 生图 生图 API 模型 gpt-image-2.6 gpt-image-2.5-sunburst gemini-3.1-flash-image gemini-nano-banana-2.1 seedream wan2.6 拉取可用模型 常用模型 包装设计 model", SectionKey = SectionAiImage, FieldKey = "imageModel" });
+            list.Add(new SearchEntry { Title = "图像引擎 API 密钥（DPAPI 加密）与测试连接", CategoryPath = "AI / 图像引擎", Description = "独立加密保存 API 密钥、可选复用主 AI 密钥并测试连通性", Keywords = "图像引擎 生图 生图 API api key API Key 密钥 dpapi 加密 复用主密钥 测试连接 包装设计", SectionKey = SectionAiImage, FieldKey = "imageApiKey" });
+            list.Add(new SearchEntry { Title = "图像引擎请求超时（秒）", CategoryPath = "AI / 图像引擎", Description = "配置图像生成接口超时时间（15–600 秒，默认 120 秒）", Keywords = "图像引擎 生图 生图 API 超时 timeout 包装设计", SectionKey = SectionAiImage, FieldKey = "imageTimeoutSeconds" });
             list.Add(new SearchEntry { Title = "工具写入策略（写入前确认 / 全自动）", CategoryPath = "AI / 执行策略", Description = "控制 AI 写入文件前的确认卡片", Keywords = "执行策略 确认 自动 模式 confirm auto", SectionKey = SectionAiPolicy, FieldKey = "executionMode" });
             list.Add(new SearchEntry { Title = "单次请求超时与最大工具轮次", CategoryPath = "AI / 执行策略", Description = "配置 AI 超时时间（5–600秒）与最大轮次（1–32，默认 16 轮，支持流式输出与实时步骤）", Keywords = "超时 轮次 流式 步骤 历史对话 加宽 timeout rounds stream", SectionKey = SectionAiPolicy, FieldKey = "aiTimeoutSeconds" });
             list.Add(new SearchEntry { Title = "允许 AI 读取当前工具界面状态与截图", CategoryPath = "AI / 执行策略", Description = "控制 AI 界面视觉感知与代操作软件权限（支持持久化历史对话与面板加宽）", Keywords = "界面感知 视觉 截图 ai vision screenshot 看界面 历史对话 加宽", SectionKey = SectionAiPolicy });
@@ -3870,7 +4053,7 @@ namespace Toolbox.Core
                 int parsedImgTimeout;
                 if (!int.TryParse((_imageTimeoutText ?? "").Trim(), NumberStyles.Integer, CultureInfo.InvariantCulture, out parsedImgTimeout))
                 {
-                    combined.AddError("imageTimeoutSeconds", "生图请求超时须填写有效整数（" + SettingsStore.MinImageTimeoutSeconds + "–" + SettingsStore.MaxImageTimeoutSeconds + " 秒）。");
+                    combined.AddError("imageTimeoutSeconds", "图像引擎请求超时须填写有效整数（" + SettingsStore.MinImageTimeoutSeconds + "–" + SettingsStore.MaxImageTimeoutSeconds + " 秒）。");
                     fieldErrors["imageTimeoutSeconds"] = "须填写 " + SettingsStore.MinImageTimeoutSeconds + " 至 " + SettingsStore.MaxImageTimeoutSeconds + " 之间的整数。";
                     if (firstErrorSection == null) firstErrorSection = SectionAiImage;
                 }
@@ -3984,7 +4167,7 @@ namespace Toolbox.Core
                 if (!_settings.TryApplyImageApiSettings(validatedImageApi, out imgApplyVal, true))
                 {
                     _lastValidation = imgApplyVal;
-                    ShowBanner("保存生图 API 配置失败：" + imgApplyVal.FirstError + "（原配置未改动）", ToastLevel.Error);
+                    ShowBanner("保存图像引擎配置失败：" + imgApplyVal.FirstError + "（原配置未改动）", ToastLevel.Error);
                     UiFeedback.ToastError(imgApplyVal.FirstError, this);
                     return false;
                 }
@@ -4155,7 +4338,7 @@ namespace Toolbox.Core
                 _imageTimeoutText = SettingsStore.DefaultImageTimeoutSeconds.ToString(CultureInfo.InvariantCulture);
                 MarkImageApiDirty();
                 RenderCurrentPage();
-                UiFeedback.ToastInfo("已填入默认生图 API 参数（OpenAI 兼容 / gpt-image-2.6），点击「保存」生效", this);
+                UiFeedback.ToastInfo("已填入默认图像引擎参数（OpenAI 兼容 / gpt-image-2.6），点击「保存」生效", this);
                 return;
             }
 

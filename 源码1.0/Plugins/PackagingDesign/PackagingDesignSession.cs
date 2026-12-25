@@ -36,6 +36,7 @@ namespace Toolbox.PackagingDesign
         private bool _isDirty;
 
         private FlatArtworkRenderResult _latestFlatRender;
+        private bool _flatRenderMatchesCurrentConfig;
         private byte[] _activeAiFlatBytes;
         private PackagingDesignResult _selectedResult;
         private double _zoom = 1.0;
@@ -43,9 +44,111 @@ namespace Toolbox.PackagingDesign
 
         private CancellationTokenSource _activeCts;
         private bool _isGenerating;
+        private bool _isInquiringBrief;
+        private bool _isRetouchingProduct;
+        private bool _isOptimizingCurves;
         private string _busyMessage = "";
+        private PackagingPipelineStage _pipelineStage = PackagingPipelineStage.NotStarted;
+        private bool _preferRetouchedProductForGeneration = true;
 
         public event Action SessionUpdated;
+
+        public List<KeyValuePair<string, string>> BriefInquiryHistory { get; private set; }
+        public DesignClarificationResult LastAiInquiryResult { get; private set; }
+        public bool IsInquiringBrief { get { return _isInquiringBrief; } }
+        public PackagingPipelineStage PipelineStage { get { return _pipelineStage; } }
+        public bool IsRetouchingProduct { get { return _isRetouchingProduct; } }
+        public bool IsOptimizingCurves { get { return _isOptimizingCurves; } }
+        public string LastPipelineError { get; private set; }
+        public RetouchedProductAsset LatestRetouchedProduct { get; private set; }
+        public GeneratedFlatBitmapAsset LatestFlatBitmap { get; private set; }
+        public BitmapLayoutOptimizationPlan LastBitmapOptimization { get; private set; }
+        public string LastCurvedSvgPath { get; private set; }
+
+        public bool PreferRetouchedProductForGeneration
+        {
+            get { return _preferRetouchedProductForGeneration; }
+            set
+            {
+                if (_preferRetouchedProductForGeneration != value)
+                {
+                    _preferRetouchedProductForGeneration = value;
+                    RaiseSessionUpdated();
+                }
+            }
+        }
+
+        public bool HasRetouchedProduct
+        {
+            get
+            {
+                if (LatestRetouchedProduct == null)
+                    return false;
+                if (LatestRetouchedProduct.ImageBytes != null && LatestRetouchedProduct.ImageBytes.Length > 0)
+                    return true;
+                return !string.IsNullOrWhiteSpace(LatestRetouchedProduct.RetouchedFilePath)
+                    && File.Exists(LatestRetouchedProduct.RetouchedFilePath);
+            }
+        }
+
+        public bool HasGeneratedFlatBitmap
+        {
+            get
+            {
+                if (LatestFlatBitmap == null)
+                    return false;
+                if (LatestFlatBitmap.ImageBytes != null && LatestFlatBitmap.ImageBytes.Length > 0)
+                    return true;
+                return !string.IsNullOrWhiteSpace(LatestFlatBitmap.BitmapFilePath)
+                    && File.Exists(LatestFlatBitmap.BitmapFilePath);
+            }
+        }
+
+        public bool HasCurvedSvgOutput
+        {
+            get
+            {
+                if (_latestFlatRender != null && !string.IsNullOrWhiteSpace(_latestFlatRender.CurvedSvgContent))
+                    return true;
+                return !string.IsNullOrWhiteSpace(LastCurvedSvgPath) && File.Exists(LastCurvedSvgPath);
+            }
+        }
+
+        public int LastOutlinedCurveCount
+        {
+            get
+            {
+                if (_latestFlatRender != null && _latestFlatRender.OutlinedCurvePathCount > 0)
+                    return _latestFlatRender.OutlinedCurvePathCount;
+                return LastBitmapOptimization != null ? LastBitmapOptimization.OutlinedCurvePathCount : 0;
+            }
+        }
+
+        public int LastVectorizedMotifCount
+        {
+            get
+            {
+                if (_latestFlatRender != null && _latestFlatRender.VectorizedMotifPathCount > 0)
+                    return _latestFlatRender.VectorizedMotifPathCount;
+                return LastBitmapOptimization != null ? LastBitmapOptimization.VectorizedMotifPathCount : 0;
+            }
+        }
+
+        public string PipelineStageLabel
+        {
+            get
+            {
+                switch (_pipelineStage)
+                {
+                    case PackagingPipelineStage.AnalyzingBrief: return "需求待确认";
+                    case PackagingPipelineStage.RetouchingProduct: return "精修产品图";
+                    case PackagingPipelineStage.GeneratingFlatBitmap: return "生成平面位图";
+                    case PackagingPipelineStage.OptimizingAndOutlining: return "排版并转曲";
+                    case PackagingPipelineStage.Completed: return "已完成转曲";
+                    default: return "待分析";
+                }
+            }
+        }
 
         public PackagingDesignSession(ToolTaskContext context, PackagingDesignPlugin plugin)
             : base(
@@ -56,6 +159,7 @@ namespace Toolbox.PackagingDesign
                 PackagingDesignPlugin.HelpTopicOverviewId)
         {
             _plugin = plugin;
+            BriefInquiryHistory = new List<KeyValuePair<string, string>>();
 
             if (string.IsNullOrWhiteSpace(OutputRoot))
             {
@@ -123,6 +227,7 @@ namespace Toolbox.PackagingDesign
         public IList<PackagingDesignResult> Gallery { get { return _gallery; } }
         public PackagingDesignResult SelectedResult { get { return _selectedResult; } }
         public FlatArtworkRenderResult LatestFlatRender { get { return _latestFlatRender; } }
+        public bool HasFreshFlatRender { get { return _latestFlatRender != null && _flatRenderMatchesCurrentConfig; } }
 
         public PackagingGenerationMode ViewMode
         {
@@ -195,7 +300,7 @@ namespace Toolbox.PackagingDesign
 
         public override bool IsBusy
         {
-            get { return _isGenerating || base.IsBusy; }
+            get { return _isGenerating || _isRetouchingProduct || _isOptimizingCurves || base.IsBusy; }
         }
 
         public string BusyMessage
@@ -230,6 +335,89 @@ namespace Toolbox.PackagingDesign
             return null;
         }
 
+        public IAiActivityHost ResolveAiActivityHost()
+        {
+            return Context != null ? (Context.Host as IAiActivityHost) : null;
+        }
+
+        public int GetSubBoxCount()
+        {
+            if (_dieline == null || !_dieline.HasDieline || _dieline.PanelZones == null)
+                return 0;
+            int count = 0;
+            for (int i = 0; i < _dieline.PanelZones.Count; i++)
+            {
+                DielinePanelZone z = _dieline.PanelZones[i];
+                if (z != null && string.Equals((z.Role ?? "").Trim(), "sub_box", StringComparison.OrdinalIgnoreCase))
+                    count++;
+            }
+            return count;
+        }
+
+        public bool HasReferenceRole(ReferenceImageRole role)
+        {
+            for (int i = 0; i < _referenceImages.Count; i++)
+            {
+                if (_referenceImages[i] != null && _referenceImages[i].Role == role)
+                    return true;
+            }
+            return false;
+        }
+
+        public List<DistilledSampleBenchmark> GetMatchedBenchmarks(int maxCount = 2)
+        {
+            return PackagingDesignSystems.MatchBenchmarks(_brief, _dieline, HasReferenceRole(ReferenceImageRole.ProductPhoto), maxCount);
+        }
+
+        /// <summary>最新一次审美审查报告缓存（初始为 null，RenderOfflineFlatPreview 后自动更新，优先为像素实审报告）。</summary>
+        public AestheticAuditReport LastAestheticAudit { get; private set; }
+
+        /// <summary>最新一次 2D 平面渲染的 V3 7 步设计逻辑链蓝图缓存（初始为 null，RenderOfflineFlatPreview 后自动更新）。</summary>
+        public DesignLogicPlan LastDesignLogicPlan { get; private set; }
+
+        /// <summary>获取当前简报与刀线匹配到的 100 行业 DNA 诊断结果（供 UI 与 Prompt 共享）。</summary>
+        public IndustryMatchResult GetMatchedIndustry()
+        {
+            try
+            {
+                IndustryMatchResult matched = PackagingIndustryCatalog.MatchIndustry(_brief, _dieline);
+                if (matched != null)
+                    return matched;
+            }
+            catch
+            {
+            }
+            return new IndustryMatchResult();
+        }
+
+        /// <summary>对当前设计系统与刀线执行零依赖量化审美审查，并缓存最新报告供视图徽章绑定。</summary>
+        public AestheticAuditReport EvaluateCurrentAestheticAudit()
+        {
+            try
+            {
+                ResolvedDesignSystem sys = null;
+                try
+                {
+                    sys = PackagingDesignSystems.Resolve(_brief, _dieline);
+                }
+                catch
+                {
+                    sys = null;
+                }
+                IndustryMatchResult industry = GetMatchedIndustry();
+                AestheticAuditReport report = PackagingAestheticEngine.Evaluate(_brief, sys, _dieline, industry);
+                if (report != null)
+                {
+                    LastAestheticAudit = report;
+                    return report;
+                }
+            }
+            catch
+            {
+            }
+            return new AestheticAuditReport();
+        }
+
         public void ReloadApiConfigFromDisk()
         {
             SettingsStore st = Settings;
@@ -254,7 +442,7 @@ namespace Toolbox.PackagingDesign
                 HostV2.OpenSettings(SettingsWindow.SectionAiImage);
                 return;
             }
-            NotifyToast("请在主程序「设置 → AI → 生图 API」中配置生图密钥与模型。", ToastLevel.Info);
+            NotifyToast("请在主程序「设置 → AI → 图像引擎」中配置图像引擎密钥与模型。", ToastLevel.Info);
         }
 
         private void OnHostSettingsChanged(SettingsStore store, string category)
@@ -353,6 +541,7 @@ namespace Toolbox.PackagingDesign
 
             _dieline = snap;
             _activeAiFlatBytes = null;
+            _flatRenderMatchesCurrentConfig = false;
             _isDirty = true;
 
             if (autoRenderFlat)
@@ -435,6 +624,7 @@ namespace Toolbox.PackagingDesign
 
             _dieline = snap;
             _activeAiFlatBytes = null;
+            _flatRenderMatchesCurrentConfig = false;
             _isDirty = true;
 
             if (autoRenderFlat)
@@ -456,6 +646,8 @@ namespace Toolbox.PackagingDesign
             if (_brief == null)
                 _brief = new PackagingBrief();
             _brief.ApplyCategoryPreset(preset, overwriteNonEmpty);
+            if (overwriteNonEmpty)
+                LastAiInquiryResult = null;
             _isDirty = true;
             UpdateSubtitleAndStatus();
             RaiseSessionUpdated();
@@ -496,6 +688,26 @@ namespace Toolbox.PackagingDesign
                 _brief.StyleKey = style.Key;
             }
 
+            _isDirty = true;
+            RaiseSessionUpdated();
+        }
+
+        public void SetDesignAgentEnabled(string agentKey, bool enabled)
+        {
+            if (_brief == null || string.IsNullOrWhiteSpace(agentKey))
+                return;
+            _brief.SetAgentEnabled(agentKey, enabled);
+            _flatRenderMatchesCurrentConfig = false;
+            _isDirty = true;
+            RaiseSessionUpdated();
+        }
+
+        public void EnableAllDesignAgents()
+        {
+            if (_brief == null)
+                return;
+            _brief.EnableAllAgents();
+            _flatRenderMatchesCurrentConfig = false;
             _isDirty = true;
             RaiseSessionUpdated();
         }
@@ -574,7 +786,846 @@ namespace Toolbox.PackagingDesign
 
         public DesignClarificationResult EvaluateClarifications()
         {
-            return PackagingImageClient.EvaluateDesignClarifications(_brief, _dieline, _referenceImages);
+            return PackagingImageClient.EvaluateDesignClarifications(
+                _brief, _dieline, _referenceImages, HasRetouchedProduct, HasGeneratedFlatBitmap);
+        }
+
+        public DesignClarificationResult AnalyzeBriefNow()
+        {
+            DesignClarificationResult result = EvaluateClarifications();
+            LastAiInquiryResult = result;
+            if (result != null && result.NeedsClarification)
+                _pipelineStage = PackagingPipelineStage.AnalyzingBrief;
+            else if (HasReferenceRole(ReferenceImageRole.ProductPhoto) && !HasRetouchedProduct)
+                _pipelineStage = PackagingPipelineStage.RetouchingProduct;
+            else if (!HasGeneratedFlatBitmap)
+                _pipelineStage = PackagingPipelineStage.GeneratingFlatBitmap;
+            else if (!HasCurvedSvgOutput)
+                _pipelineStage = PackagingPipelineStage.OptimizingAndOutlining;
+            else
+                _pipelineStage = PackagingPipelineStage.Completed;
+            RaiseSessionUpdated();
+            return result;
+        }
+
+        public ReferenceImageItem GetEffectiveProductPhotoReference()
+        {
+            if (HasRetouchedProduct && _preferRetouchedProductForGeneration)
+            {
+                byte[] bytes = LoadRetouchedProductBytes();
+                if (bytes != null && bytes.Length > 0)
+                {
+                    ReferenceImageItem retouchedRef = ReferenceImageItem.FromBytes(
+                        bytes,
+                        "image/png",
+                        ReferenceImageRole.ProductPhoto,
+                        "精修产品图.png");
+                    if (!string.IsNullOrWhiteSpace(LatestRetouchedProduct.RetouchedFilePath))
+                        retouchedRef.FilePath = LatestRetouchedProduct.RetouchedFilePath;
+                    return retouchedRef;
+                }
+            }
+
+            for (int i = 0; i < _referenceImages.Count; i++)
+            {
+                if (_referenceImages[i] != null && _referenceImages[i].Role == ReferenceImageRole.ProductPhoto)
+                    return _referenceImages[i].Clone();
+            }
+            return null;
+        }
+
+        public void ClearRetouchedProduct()
+        {
+            LatestRetouchedProduct = null;
+            _flatRenderMatchesCurrentConfig = false;
+            RaiseSessionUpdated();
+        }
+
+        public void ClearGeneratedFlatBitmap()
+        {
+            LatestFlatBitmap = null;
+            _activeAiFlatBytes = null;
+            _flatRenderMatchesCurrentConfig = false;
+            RaiseSessionUpdated();
+        }
+
+        private byte[] LoadRetouchedProductBytes()
+        {
+            if (LatestRetouchedProduct == null)
+                return null;
+            if (LatestRetouchedProduct.ImageBytes != null && LatestRetouchedProduct.ImageBytes.Length > 0)
+                return LatestRetouchedProduct.ImageBytes;
+            if (!string.IsNullOrWhiteSpace(LatestRetouchedProduct.RetouchedFilePath) && File.Exists(LatestRetouchedProduct.RetouchedFilePath))
+            {
+                try { return File.ReadAllBytes(LatestRetouchedProduct.RetouchedFilePath); }
+                catch { }
+            }
+            return null;
+        }
+
+        private byte[] LoadGeneratedFlatBitmapBytes()
+        {
+            if (LatestFlatBitmap != null)
+            {
+                if (LatestFlatBitmap.ImageBytes != null && LatestFlatBitmap.ImageBytes.Length > 0)
+                    return LatestFlatBitmap.ImageBytes;
+                if (!string.IsNullOrWhiteSpace(LatestFlatBitmap.BitmapFilePath) && File.Exists(LatestFlatBitmap.BitmapFilePath))
+                {
+                    try { return File.ReadAllBytes(LatestFlatBitmap.BitmapFilePath); }
+                    catch { }
+                }
+            }
+            if (_activeAiFlatBytes != null && _activeAiFlatBytes.Length > 0)
+                return _activeAiFlatBytes;
+            return null;
+        }
+
+        /// <summary>
+        /// Stage 2: Uses the configured relay image model to commercially studio-retouch an uploaded product photo.
+        /// Saves the high-res PNG asset, updates LatestRetouchedProduct, and fires SessionUpdated.
+        /// Returns null and sets LastPipelineError on failure.
+        /// </summary>
+        public async Task<RetouchedProductAsset> RetouchProductPhotoAsync(
+            string sourceRefIdOrPath,
+            string retouchStyle,
+            Action<string> progress,
+            CancellationToken externalCt)
+        {
+            LastPipelineError = "";
+            if (IsBusy)
+            {
+                LastPipelineError = "当前任务正在执行中，请稍候或先停止当前任务。";
+                return null;
+            }
+
+            ReferenceImageItem sourceRef = ResolveSourceProductPhotoForRetouch(sourceRefIdOrPath);
+            if (sourceRef == null)
+            {
+                LastPipelineError = "请先上传一张客户产品实拍图后再执行 AI 产品精修。";
+                return null;
+            }
+
+            ReloadApiConfigFromDisk();
+            SettingsValidationResult val = ApiConfig.Validate(Settings, true);
+            if (!val.IsValid)
+            {
+                LastPipelineError = val.FirstError;
+                return null;
+            }
+
+            CancellationTokenSource ownCts = new CancellationTokenSource();
+            CancellationTokenSource linkedCts = externalCt.CanBeCanceled
+                ? CancellationTokenSource.CreateLinkedTokenSource(ownCts.Token, externalCt)
+                : null;
+            CancellationToken effectiveCt = linkedCts != null ? linkedCts.Token : ownCts.Token;
+
+            _activeCts = ownCts;
+            _isRetouchingProduct = true;
+            _pipelineStage = PackagingPipelineStage.RetouchingProduct;
+            _busyMessage = "AI 正在商业棚拍精修产品图…";
+            RunState = TaskRunState.Running;
+            StatusText = _busyMessage;
+            RaiseSessionUpdated();
+
+            try
+            {
+                PackagingBrief briefSnap = _brief != null ? _brief.Clone() : new PackagingBrief();
+                string effStyle = !string.IsNullOrWhiteSpace(retouchStyle)
+                    ? retouchStyle.Trim()
+                    : (briefSnap.ProductRetouchStyle ?? "studio_clean");
+                if (_brief != null)
+                    _brief.ProductRetouchStyle = effStyle;
+
+                PackagingApiConfigStore cfgSnap = ApiConfig.Clone();
+                SettingsStore hostSettings = Settings;
+                ProductRetouchRequest req = new ProductRetouchRequest();
+                req.Brief = briefSnap;
+                req.SourcePhoto = sourceRef.Clone();
+                req.RetouchStyle = effStyle;
+                req.OutputSize = "1024x1024";
+
+                Action<string> forwardProgress = delegate(string msg)
+                {
+                    if (!string.IsNullOrWhiteSpace(msg))
+                    {
+                        _busyMessage = msg;
+                        StatusText = msg;
+                        if (progress != null)
+                        {
+                            try { progress(msg); } catch { }
+                        }
+                        RaiseSessionUpdated();
+                    }
+                };
+
+                ImageGenerationResponse resp = await Task.Run(async delegate
+                {
+                    PackagingImageClient client = new PackagingImageClient();
+                    return await client.RetouchProductPhotoAsync(cfgSnap, hostSettings, req, forwardProgress, effectiveCt).ConfigureAwait(false);
+                }, effectiveCt).ConfigureAwait(false);
+
+                if (resp == null || !resp.Success || resp.Images == null || resp.Images.Count == 0 || resp.Images[0].Bytes == null || resp.Images[0].Bytes.Length == 0)
+                {
+                    LastPipelineError = (resp != null && !string.IsNullOrWhiteSpace(resp.ErrorMessage))
+                        ? resp.ErrorMessage
+                        : "产品图精修未能返回有效图像。";
+                    RunState = TaskRunState.Error;
+                    StatusText = LastPipelineError;
+                    return null;
+                }
+
+                GeneratedImagePayload img = resp.Images[0];
+                byte[] finalRetouchedBytes = ApplyStudioAlphaMattingSafe(img.Bytes);
+                string savedPath = SavePipelineAssetPng("精修产品图", "retouched_product", finalRetouchedBytes);
+
+                RetouchedProductAsset asset = new RetouchedProductAsset();
+                asset.SourceReferenceId = sourceRef.Id ?? "";
+                asset.SourceFilePath = sourceRef.FilePath ?? "";
+                asset.RetouchedFilePath = savedPath;
+                asset.StyleInstruction = effStyle;
+                asset.ProviderName = resp.ProviderName ?? cfgSnap.ProviderPreset;
+                asset.ModelName = resp.ModelName ?? cfgSnap.Model;
+                asset.Width = img.Width;
+                asset.Height = img.Height;
+                asset.ElapsedMs = resp.ElapsedMs;
+                asset.ImageBytes = finalRetouchedBytes;
+
+                LatestRetouchedProduct = asset;
+                _pipelineStage = PackagingPipelineStage.GeneratingFlatBitmap;
+                _flatRenderMatchesCurrentConfig = false;
+                RunState = TaskRunState.Completed;
+                StatusText = "产品图精修完成（" + asset.Width + "×" + asset.Height + " px）";
+                return asset;
+            }
+            catch (OperationCanceledException)
+            {
+                LastPipelineError = "已取消产品图精修任务。";
+                RunState = TaskRunState.Cancelled;
+                StatusText = LastPipelineError;
+                return null;
+            }
+            catch (Exception ex)
+            {
+                LastPipelineError = "产品图精修失败：" + ex.Message;
+                RunState = TaskRunState.Error;
+                StatusText = LastPipelineError;
+                return null;
+            }
+            finally
+            {
+                _isRetouchingProduct = false;
+                _busyMessage = "";
+                if (ReferenceEquals(_activeCts, ownCts))
+                    _activeCts = null;
+                if (linkedCts != null) { try { linkedCts.Dispose(); } catch { } }
+                try { ownCts.Dispose(); } catch { }
+                UpdateSubtitleAndStatus();
+                RaiseSessionUpdated();
+            }
+        }
+
+        /// <summary>
+        /// Stage 4: Runs bitmap-driven layout optimization and converts ALL typography, frames, barcode,
+        /// certification marks, and dielines to true vector curves (&lt;path&gt;, zero &lt;text&gt; elements).
+        /// </summary>
+        public async Task<FlatArtworkRenderResult> OptimizeBitmapAndOutlineCurvesAsync(
+            bool exportCurvedPackage,
+            Action<string> progress,
+            CancellationToken externalCt)
+        {
+            LastPipelineError = "";
+            if (IsBusy)
+            {
+                LastPipelineError = "当前任务正在执行中，请稍候。";
+                return null;
+            }
+
+            if (!HasDieline)
+                TrySyncActiveDieline(false, true);
+
+            _isOptimizingCurves = true;
+            _pipelineStage = PackagingPipelineStage.OptimizingAndOutlining;
+            _busyMessage = "正在分析位图区域、优化排版并转为矢量曲线…";
+            RunState = TaskRunState.Running;
+            StatusText = _busyMessage;
+            RaiseSessionUpdated();
+
+            try
+            {
+                if (progress != null)
+                {
+                    try { progress(_busyMessage); } catch { }
+                }
+
+                DielineDesignSnapshot dielineSnap = _dieline;
+                PackagingBrief briefSnap = _brief != null ? _brief.Clone() : new PackagingBrief();
+                briefSnap.EnableVectorCurveExport = true;
+                byte[] flatBytes = LoadGeneratedFlatBitmapBytes();
+                byte[] retouchedBytes = LoadRetouchedProductBytes();
+                List<ReferenceImageItem> refsSnap = BuildEffectiveRequestReferences(false);
+                bool overlay = _showDielineOverlay;
+                SettingsStore hostSettingsSnap = Settings;
+
+                // Optional AI Vision + 2D Saliency analysis before final vector curve layout
+                BitmapLayoutOptimizationPlan visionOpt = null;
+                byte[] analysisBytes = (flatBytes != null && flatBytes.Length > 0) ? flatBytes : retouchedBytes;
+                if (analysisBytes != null && analysisBytes.Length > 0)
+                {
+                    BitmapLayoutOptimizationPlan saliencyBase = null;
+                    try
+                    {
+                        using (MemoryStream ams = new MemoryStream(analysisBytes))
+                        using (System.Drawing.Image aImg = System.Drawing.Image.FromStream(ams))
+                        using (System.Drawing.Bitmap aBmp = new System.Drawing.Bitmap(aImg))
+                        {
+                            saliencyBase = PackagingArtworkRenderer.AnalyzeBitmapForLayout(
+                                aBmp, briefSnap, dielineSnap, PackagingArtworkRenderer.FindPrimaryDisplayZone(dielineSnap));
+                        }
+                    }
+                    catch { saliencyBase = null; }
+
+                    if (saliencyBase != null)
+                    {
+                        visionOpt = await PackagingImageClient.AnalyzeBitmapWithVisionAsync(
+                            hostSettingsSnap, analysisBytes, briefSnap, saliencyBase, externalCt).ConfigureAwait(false);
+                    }
+                }
+
+                FlatArtworkRenderResult result = await Task.Run(delegate
+                {
+                    externalCt.ThrowIfCancellationRequested();
+                    return PackagingArtworkRenderer.CompositeAndOptimizeBitmapToCurves(
+                        dielineSnap,
+                        flatBytes,
+                        retouchedBytes,
+                        briefSnap,
+                        refsSnap,
+                        overlay,
+                        2200,
+                        visionOpt);
+                }, externalCt).ConfigureAwait(false);
+
+                if (result == null)
+                {
+                    LastPipelineError = "位图排版优化与转曲未产出结果。";
+                    RunState = TaskRunState.Error;
+                    StatusText = LastPipelineError;
+                    return null;
+                }
+
+                _latestFlatRender = result;
+                _flatRenderMatchesCurrentConfig = true;
+                LastBitmapOptimization = result.BitmapOptimization;
+                LastDesignLogicPlan = result.LogicPlan;
+                _viewMode = PackagingGenerationMode.FlatDielineArtwork;
+
+                PackagingExportResult exported = null;
+                if (exportCurvedPackage)
+                {
+                    string conflictPolicy = Settings != null && !string.IsNullOrWhiteSpace(Settings.ConflictPolicy)
+                        ? Settings.ConflictPolicy
+                        : SettingsStore.ConflictAutoSuffix;
+                    exported = PackagingArtworkRenderer.ExportFlatPackage(
+                        GetPackagingOutputRoot(),
+                        dielineSnap,
+                        briefSnap,
+                        result,
+                        conflictPolicy);
+                    if (exported != null)
+                    {
+                        LastOutputDir = exported.OutputDirectory ?? "";
+                        LastCurvedSvgPath = !string.IsNullOrWhiteSpace(exported.CurvedSvgPath) ? exported.CurvedSvgPath : (exported.SvgPath ?? "");
+                        RecordRecentExportSafe(exported);
+                    }
+                }
+
+                byte[] activeBytes = SelectFlatBytes(result, _showDielineOverlay);
+                if (activeBytes != null && activeBytes.Length > 0)
+                {
+                    PackagingDesignResult rec = new PackagingDesignResult();
+                    rec.Mode = PackagingGenerationMode.FlatDielineArtwork;
+                    rec.IsOfflineLayout = !result.UsedEmbeddedFlatBitmap;
+                    rec.Width = result.PixelWidth;
+                    rec.Height = result.PixelHeight;
+                    rec.ProviderName = result.UsedEmbeddedFlatBitmap ? "AI 位图 + 矢量转曲引擎" : "产品图 + 矢量转曲引擎";
+                    rec.ModelName = LatestFlatBitmap != null && !string.IsNullOrWhiteSpace(LatestFlatBitmap.ModelName)
+                        ? LatestFlatBitmap.ModelName
+                        : "转曲排版引擎";
+                    rec.PromptUsed = result.BitmapOptimization != null ? (result.BitmapOptimization.Summary ?? "") : "位图优化排版并转为矢量曲线";
+                    rec.ImageBytes = activeBytes;
+                    if (exported != null)
+                    {
+                        rec.FilePath = !string.IsNullOrWhiteSpace(exported.PreviewPngPath) ? exported.PreviewPngPath : exported.CleanPngPath;
+                        rec.CleanFilePath = exported.CleanPngPath ?? "";
+                        rec.SvgFilePath = exported.SvgPath ?? "";
+                    }
+                    _gallery.Insert(0, rec);
+                    TrimGallery();
+                    _selectedResult = rec;
+                }
+
+                _pipelineStage = PackagingPipelineStage.Completed;
+                RunState = TaskRunState.Completed;
+                StatusText = "已完成位图排版优化与矢量转曲（" + result.OutlinedCurvePathCount + " 条矢量路径，0 活字依赖）";
+                return result;
+            }
+            catch (OperationCanceledException)
+            {
+                LastPipelineError = "已取消位图排版优化与转曲任务。";
+                RunState = TaskRunState.Cancelled;
+                StatusText = LastPipelineError;
+                return null;
+            }
+            catch (Exception ex)
+            {
+                LastPipelineError = "位图优化排版与转曲失败：" + ex.Message;
+                RunState = TaskRunState.Error;
+                StatusText = LastPipelineError;
+                return null;
+            }
+            finally
+            {
+                _isOptimizingCurves = false;
+                _busyMessage = "";
+                UpdateSubtitleAndStatus();
+                RaiseSessionUpdated();
+            }
+        }
+
+        public PackagingExportResult ExportCurvedSvgPackageNow()
+        {
+            if (_brief != null)
+                _brief.EnableVectorCurveExport = true;
+
+            if (_latestFlatRender == null || string.IsNullOrWhiteSpace(_latestFlatRender.CurvedSvgContent))
+            {
+                byte[] flatBytes = LoadGeneratedFlatBitmapBytes();
+                byte[] retouchedBytes = LoadRetouchedProductBytes();
+                _latestFlatRender = PackagingArtworkRenderer.CompositeAndOptimizeBitmapToCurves(
+                    _dieline,
+                    flatBytes,
+                    retouchedBytes,
+                    _brief,
+                    _referenceImages,
+                    _showDielineOverlay,
+                    2200);
+                if (_latestFlatRender != null)
+                    LastBitmapOptimization = _latestFlatRender.BitmapOptimization;
+            }
+
+            PackagingExportResult res = ExportFlatPackageNow();
+            if (res != null)
+            {
+                LastCurvedSvgPath = !string.IsNullOrWhiteSpace(res.CurvedSvgPath) ? res.CurvedSvgPath : (res.SvgPath ?? "");
+                _pipelineStage = PackagingPipelineStage.Completed;
+                RaiseSessionUpdated();
+            }
+            return res;
+        }
+
+        private ReferenceImageItem ResolveSourceProductPhotoForRetouch(string sourceRefIdOrPath)
+        {
+            if (!string.IsNullOrWhiteSpace(sourceRefIdOrPath))
+            {
+                string trimmed = sourceRefIdOrPath.Trim();
+                for (int i = 0; i < _referenceImages.Count; i++)
+                {
+                    ReferenceImageItem r = _referenceImages[i];
+                    if (r == null) continue;
+                    if (string.Equals(r.Id, trimmed, StringComparison.OrdinalIgnoreCase)
+                        || string.Equals(r.FilePath, trimmed, StringComparison.OrdinalIgnoreCase))
+                    {
+                        return r;
+                    }
+                }
+                if (File.Exists(trimmed) && ReferenceImageItem.IsSupportedImageFile(trimmed))
+                {
+                    return AddReferenceImage(trimmed, ReferenceImageRole.ProductPhoto);
+                }
+            }
+
+            for (int i = 0; i < _referenceImages.Count; i++)
+            {
+                if (_referenceImages[i] != null && _referenceImages[i].Role == ReferenceImageRole.ProductPhoto)
+                    return _referenceImages[i];
+            }
+            return null;
+        }
+
+        private static byte[] ApplyStudioAlphaMattingSafe(byte[] rawPngBytes)
+        {
+            if (rawPngBytes == null || rawPngBytes.Length == 0)
+                return rawPngBytes;
+            try
+            {
+                using (MemoryStream ms = new MemoryStream(rawPngBytes))
+                using (System.Drawing.Image srcImg = System.Drawing.Image.FromStream(ms))
+                using (System.Drawing.Bitmap srcBmp = new System.Drawing.Bitmap(srcImg))
+                {
+                    bool wasMatted;
+                    using (System.Drawing.Bitmap matted = PackagingArtworkRenderer.RemoveStudioBackgroundToAlpha(srcBmp, out wasMatted))
+                    {
+                        if (matted == null || !wasMatted)
+                            return rawPngBytes;
+                        using (MemoryStream outMs = new MemoryStream())
+                        {
+                            matted.Save(outMs, System.Drawing.Imaging.ImageFormat.Png);
+                            byte[] outBytes = outMs.ToArray();
+                            return outBytes.Length > 0 ? outBytes : rawPngBytes;
+                        }
+                    }
+                }
+            }
+            catch
+            {
+                return rawPngBytes;
+            }
+        }
+
+        private string SavePipelineAssetPng(string subFolderName, string prefix, byte[] pngBytes)
+        {
+            if (pngBytes == null || pngBytes.Length == 0)
+                return "";
+            try
+            {
+                string dir = Path.Combine(GetPackagingOutputRoot(), subFolderName);
+                Directory.CreateDirectory(dir);
+                string fileName = prefix + "_" + DateTime.Now.ToString("yyyyMMdd_HHmmss", CultureInfo.InvariantCulture)
+                    + "_" + Guid.NewGuid().ToString("N").Substring(0, 6) + ".png";
+                string path = Path.Combine(dir, fileName);
+                File.WriteAllBytes(path, pngBytes);
+                return path;
+            }
+            catch
+            {
+                return "";
+            }
+        }
+
+        public static string NormalizeTextureMode(string raw)
+        {
+            if (string.IsNullOrWhiteSpace(raw))
+                return "auto";
+            string s = raw.Trim().ToLowerInvariant().Replace("-", "_").Replace(" ", "");
+            if (s == "pure_flat" || s == "pureflat" || s == "flat" || s == "none" || s == "纯色" || s == "无纹" || s == "无底纹" || s == "纯净无纹" || s == "纯平")
+                return "pure_flat";
+            if (s == "subtle_paper" || s == "subtlepaper" || s == "paper" || s == "纸感" || s == "微纸感" || s == "克制纸感" || s == "特种纸")
+                return "subtle_paper";
+            if (s == "craft_pattern" || s == "craftpattern" || s == "pattern" || s == "craft" || s == "暗纹" || s == "工艺暗纹" || s == "精致暗纹" || s == "纹理")
+                return "craft_pattern";
+            if (s == "auto" || s == "自动" || s == "跟随" || s == "跟随需求")
+                return "auto";
+            return "auto";
+        }
+
+        public static string FormatTextureModeDisplay(string mode)
+        {
+            string norm = NormalizeTextureMode(mode);
+            if (norm == "pure_flat") return "纯净无纹";
+            if (norm == "subtle_paper") return "克制纸感";
+            if (norm == "craft_pattern") return "精致暗纹";
+            return "跟随需求";
+        }
+
+        public static string NormalizeLayoutDirection(string raw)
+        {
+            if (string.IsNullOrWhiteSpace(raw))
+                return "auto";
+            string s = raw.Trim().ToLowerInvariant().Replace("-", "_").Replace(" ", "");
+            if (s == "minimal_frameless" || s == "minimalframeless" || s == "frameless" || s == "minimal" || s == "无框留白" || s == "无框极简" || s == "极简无框")
+                return "minimal_frameless";
+            if (s == "editorial_type" || s == "editorialtype" || s == "editorial" || s == "左对齐编辑" || s == "编辑排版" || s == "左对齐")
+                return "editorial_type";
+            if (s == "color_block_360" || s == "colorblock360" || s == "color_block" || s == "colorblock" || s == "跨面撞色" || s == "撞色海报" || s == "色块拼接")
+                return "color_block_360";
+            if (s == "oriental_open" || s == "orientalopen" || s == "oriental" || s == "东方留白" || s == "新中式" || s == "东方题签")
+                return "oriental_open";
+            if (s == "luxury_plaque" || s == "luxuryplaque" || s == "luxury" || s == "plaque" || s == "典藏铭牌" || s == "静奢铭牌" || s == "轻奢铭牌")
+                return "luxury_plaque";
+            if (s == "tech_poster" || s == "techposter" || s == "tech" || s == "poster" || s == "工业海报" || s == "科技海报" || s == "机能海报")
+                return "tech_poster";
+            if (s == "auto" || s == "自动" || s == "跟随")
+                return "auto";
+            return "auto";
+        }
+
+        public static string FormatLayoutDirectionDisplay(string direction)
+        {
+            string norm = NormalizeLayoutDirection(direction);
+            if (norm == "minimal_frameless") return "无框留白";
+            if (norm == "editorial_type") return "左对齐编辑";
+            if (norm == "color_block_360") return "跨面撞色";
+            if (norm == "oriental_open") return "东方留白";
+            if (norm == "luxury_plaque") return "典藏铭牌";
+            if (norm == "tech_poster") return "工业海报";
+            return "自动";
+        }
+
+        public void SetTextureMode(string textureMode)
+        {
+            if (_brief == null)
+                return;
+            string norm = NormalizeTextureMode(textureMode);
+            if (!string.Equals(_brief.TextureMode, norm, StringComparison.OrdinalIgnoreCase))
+            {
+                _brief.TextureMode = norm;
+                _flatRenderMatchesCurrentConfig = false;
+                _isDirty = true;
+                RaiseSessionUpdated();
+            }
+        }
+
+        public void SetLayoutDirection(string layoutDirection)
+        {
+            if (_brief == null)
+                return;
+            string norm = NormalizeLayoutDirection(layoutDirection);
+            if (!string.Equals(_brief.LayoutDirection, norm, StringComparison.OrdinalIgnoreCase))
+            {
+                _brief.LayoutDirection = norm;
+                _flatRenderMatchesCurrentConfig = false;
+                _isDirty = true;
+                RaiseSessionUpdated();
+            }
+        }
+
+        public IAiConversationBridge ResolveMainAiConversationBridge()
+        {
+            IAiConversationBridge viaV2 = HostV2 as IAiConversationBridge;
+            if (viaV2 != null)
+                return viaV2;
+            IAiConversationBridge viaHost = Host as IAiConversationBridge;
+            if (viaHost != null)
+                return viaHost;
+            return _plugin != null ? _plugin.GetConversationBridge() : null;
+        }
+
+        public bool IsMainAiConfigured()
+        {
+            IAiConversationBridge bridge = ResolveMainAiConversationBridge();
+            if (bridge != null)
+            {
+                try { return bridge.IsMainAiConfigured(); }
+                catch { }
+            }
+            SettingsStore st = Settings;
+            return st != null
+                && st.HasApiKey()
+                && !string.IsNullOrWhiteSpace(st.BaseUrl)
+                && !string.IsNullOrWhiteSpace(st.Model);
+        }
+
+        public async Task<DesignClarificationResult> RunAiBriefInquiryAsync(string userNote, CancellationToken ct)
+        {
+            if (_isInquiringBrief)
+                return LastAiInquiryResult ?? EvaluateClarifications();
+
+            string trimmedNote = string.IsNullOrWhiteSpace(userNote) ? "" : userNote.Trim();
+            if (!string.IsNullOrEmpty(trimmedNote))
+            {
+                AppendInquiryHistoryEntry("user", trimmedNote);
+                if (_brief != null && string.IsNullOrWhiteSpace(_brief.CustomPrompt))
+                {
+                    _brief.CustomPrompt = trimmedNote;
+                }
+            }
+
+            _isInquiringBrief = true;
+            RaiseSessionUpdated();
+
+            try
+            {
+                SettingsStore mainAiSettings = Settings;
+                PackagingBrief briefSnap = _brief != null ? _brief.Clone() : new PackagingBrief();
+                DielineDesignSnapshot dielineSnap = _dieline;
+                List<ReferenceImageItem> refsSnap = BuildEffectiveRequestReferences(false);
+                List<KeyValuePair<string, string>> historySnap = new List<KeyValuePair<string, string>>(BriefInquiryHistory);
+
+                DesignClarificationResult result = await Task.Run(async delegate
+                {
+                    return await PackagingImageClient.RequestAiBriefInquiryAsync(
+                        mainAiSettings,
+                        briefSnap,
+                        dielineSnap,
+                        refsSnap,
+                        trimmedNote,
+                        historySnap,
+                        ct).ConfigureAwait(false);
+                }, ct).ConfigureAwait(false);
+
+                if (result == null)
+                    result = EvaluateClarifications();
+
+                LastAiInquiryResult = result;
+
+                StringBuilder aiSummary = new StringBuilder();
+                if (!string.IsNullOrWhiteSpace(result.Summary))
+                    aiSummary.Append(result.Summary.Trim());
+                if (result.Questions != null && result.Questions.Count > 0)
+                {
+                    if (aiSummary.Length > 0) aiSummary.Append(" ");
+                    aiSummary.Append(string.Join("；", result.Questions.ToArray()));
+                }
+                if (aiSummary.Length > 0)
+                    AppendInquiryHistoryEntry("assistant", aiSummary.ToString());
+
+                return result;
+            }
+            catch (OperationCanceledException)
+            {
+                return LastAiInquiryResult ?? EvaluateClarifications();
+            }
+            catch
+            {
+                DesignClarificationResult fallback = EvaluateClarifications();
+                LastAiInquiryResult = fallback;
+                return fallback;
+            }
+            finally
+            {
+                _isInquiringBrief = false;
+                RaiseSessionUpdated();
+            }
+        }
+
+        public void ApplyDirectionOption(DesignDirectionOption option)
+        {
+            if (option == null || _brief == null)
+                return;
+
+            if (!string.IsNullOrWhiteSpace(option.PromptSnippet))
+                _brief.CustomPrompt = option.PromptSnippet.Trim();
+
+            if (!string.IsNullOrWhiteSpace(option.TextureMode))
+                _brief.TextureMode = NormalizeTextureMode(option.TextureMode);
+
+            if (!string.IsNullOrWhiteSpace(option.LayoutDirection))
+                _brief.LayoutDirection = NormalizeLayoutDirection(option.LayoutDirection);
+
+            _brief.PrimaryColorHex = string.IsNullOrWhiteSpace(option.PrimaryHex) ? "" : option.PrimaryHex.Trim();
+            _brief.AccentColorHex = string.IsNullOrWhiteSpace(option.AccentHex) ? "" : option.AccentHex.Trim();
+            _brief.BriefConfirmedByUser = true;
+
+            if (!string.IsNullOrWhiteSpace(option.Title))
+                AppendInquiryHistoryEntry("user", "选定创意方案：" + option.Title.Trim());
+
+            _flatRenderMatchesCurrentConfig = false;
+            _isDirty = true;
+            StatusText = "已应用方案：" + (string.IsNullOrWhiteSpace(option.Title) ? "自定义创意方向" : option.Title.Trim());
+            UpdateSubtitleAndStatus();
+            RaiseSessionUpdated();
+        }
+
+        public bool SendCurrentBriefToMainAiChat(string extraQuestion, bool autoSend)
+        {
+            IAiConversationBridge bridge = ResolveMainAiConversationBridge();
+            if (bridge == null)
+            {
+                NotifyToast("当前宿主版本不支持联动右侧主 AI 对话栏。", ToastLevel.Warning);
+                return false;
+            }
+
+            DesignClarificationResult clar = LastAiInquiryResult ?? EvaluateClarifications();
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine("请作为包装平面设计总监，基于当前「包装设计」项目继续多轮沟通与方案深化：");
+
+            if (HasDieline)
+            {
+                int subBoxCount = GetSubBoxCount();
+                sb.Append("- 刀线结构：").Append(FormatDielineBadgeText())
+                  .Append("（展开 ").Append(FormatMm(_dieline.FlatWidthMm)).Append("×").Append(FormatMm(_dieline.FlatHeightMm)).Append(" mm");
+                if (subBoxCount > 0)
+                    sb.Append("，含 ").Append(subBoxCount).Append(" 个子盒");
+                sb.AppendLine("）");
+            }
+            else
+            {
+                sb.AppendLine("- 刀线结构：尚未同步刀线");
+            }
+
+            if (_brief != null)
+            {
+                ProductCategoryPreset cat = PackagingPresets.GetCategory(_brief.CategoryKey);
+                sb.Append("- 产品信息：").Append(cat != null ? cat.DisplayName : "自定义");
+                if (!string.IsNullOrWhiteSpace(_brief.BrandName))
+                    sb.Append(" · 品牌 ").Append(_brief.BrandName.Trim());
+                if (!string.IsNullOrWhiteSpace(_brief.ProductName))
+                    sb.Append(" · 产品 ").Append(_brief.ProductName.Trim());
+                if (!string.IsNullOrWhiteSpace(_brief.ModelCode))
+                    sb.Append(" (").Append(_brief.ModelCode.Trim()).Append(")");
+                sb.AppendLine();
+
+                if (!string.IsNullOrWhiteSpace(_brief.Tagline))
+                    sb.AppendLine("- 主标语：" + _brief.Tagline.Trim());
+                if (!string.IsNullOrWhiteSpace(_brief.CustomPrompt))
+                    sb.AppendLine("- 当前设计想法：" + _brief.CustomPrompt.Trim());
+                sb.AppendLine("- 偏好设定：版式方向「" + FormatLayoutDirectionDisplay(_brief.LayoutDirection)
+                    + "」 · 底面质感「" + FormatTextureModeDisplay(_brief.TextureMode) + "」");
+                if (!string.IsNullOrWhiteSpace(_brief.PrimaryColorHex) || !string.IsNullOrWhiteSpace(_brief.AccentColorHex))
+                    sb.AppendLine("- 指定色值：主色 " + (_brief.PrimaryColorHex ?? "不限") + " / 点缀色 " + (_brief.AccentColorHex ?? "不限"));
+            }
+
+            List<string> attachmentPaths = new List<string>();
+            List<string> refNames = new List<string>();
+            for (int i = 0; i < _referenceImages.Count; i++)
+            {
+                ReferenceImageItem item = _referenceImages[i];
+                if (item == null) continue;
+                refNames.Add(ReferenceImageItem.GetRoleDisplayName(item.Role) + "「" + (string.IsNullOrWhiteSpace(item.Label) ? "图片" : item.Label) + "」");
+                if (!string.IsNullOrWhiteSpace(item.FilePath) && File.Exists(item.FilePath))
+                    attachmentPaths.Add(item.FilePath);
+            }
+            if (refNames.Count > 0)
+                sb.AppendLine("- 已上传参考图：" + string.Join("、", refNames.ToArray()));
+
+            if (clar != null && clar.Questions != null && clar.Questions.Count > 0 && clar.NeedsClarification)
+            {
+                sb.AppendLine("- 待确认创意问题：" + string.Join("；", clar.Questions.ToArray()));
+            }
+
+            if (!string.IsNullOrWhiteSpace(extraQuestion))
+            {
+                sb.AppendLine();
+                sb.Append("我的补充说明：").Append(extraQuestion.Trim());
+            }
+            else
+            {
+                sb.AppendLine();
+                sb.Append("请先核对我的需求和参考图，向我提出 2-3 个最关键的定调问题，并给出 3 套风格/版式/底纹质感截然不同的具体创意方向供我挑选。");
+            }
+
+            bool ok = false;
+            try
+            {
+                ok = bridge.SendPromptToMainAi(sb.ToString().Trim(), attachmentPaths, autoSend);
+            }
+            catch (Exception ex)
+            {
+                NotifyToast("发送至主 AI 对话栏失败：" + ex.Message, ToastLevel.Error);
+                return false;
+            }
+
+            if (ok)
+            {
+                NotifyToast(autoSend ? "已将当前包装需求发往右侧主 AI 对话栏" : "已将当前包装需求填入右侧主 AI 输入框", ToastLevel.Success);
+            }
+            else
+            {
+                NotifyToast("未能打开右侧主 AI 对话栏，请稍后重试。", ToastLevel.Warning);
+            }
+            return ok;
+        }
+
+        private void AppendInquiryHistoryEntry(string role, string content)
+        {
+            if (string.IsNullOrWhiteSpace(content))
+                return;
+            if (BriefInquiryHistory == null)
+                BriefInquiryHistory = new List<KeyValuePair<string, string>>();
+            BriefInquiryHistory.Add(new KeyValuePair<string, string>(string.IsNullOrWhiteSpace(role) ? "user" : role, content.Trim()));
+            const int maxTurns = 24;
+            while (BriefInquiryHistory.Count > maxTurns)
+                BriefInquiryHistory.RemoveAt(0);
         }
 
         public ReferenceImageItem AddReferenceImage(string filePath, ReferenceImageRole role)
@@ -648,11 +1699,46 @@ namespace Toolbox.PackagingDesign
 
         public List<ReferenceImageItem> BuildEffectiveRequestReferences()
         {
-            List<ReferenceImageItem> list = new List<ReferenceImageItem>();
-            for (int i = 0; i < _referenceImages.Count; i++)
-                list.Add(_referenceImages[i].Clone());
+            return BuildEffectiveRequestReferences(false);
+        }
 
-            if (_brief != null
+        public List<ReferenceImageItem> BuildEffectiveRequestReferences(bool optimizeProductPhotos)
+        {
+            List<ReferenceImageItem> list = new List<ReferenceImageItem>();
+            ResolvedDesignSystem resolvedSys = null;
+            bool useRetouched = HasRetouchedProduct && _preferRetouchedProductForGeneration;
+            bool insertedRetouched = false;
+
+            if (optimizeProductPhotos && !useRetouched && HasReferenceRole(ReferenceImageRole.ProductPhoto))
+            {
+                try { resolvedSys = PackagingDesignSystems.Resolve(_brief, _dieline); }
+                catch { resolvedSys = null; }
+            }
+
+            if (useRetouched)
+            {
+                ReferenceImageItem retouchedRef = GetEffectiveProductPhotoReference();
+                if (retouchedRef != null)
+                {
+                    list.Add(retouchedRef);
+                    insertedRetouched = true;
+                }
+            }
+
+            for (int i = 0; i < _referenceImages.Count; i++)
+            {
+                ReferenceImageItem clone = _referenceImages[i].Clone();
+                if (insertedRetouched && clone.Role == ReferenceImageRole.ProductPhoto)
+                    continue;
+                if (optimizeProductPhotos && clone.Role == ReferenceImageRole.ProductPhoto)
+                {
+                    TryOptimizeProductPhotoReference(clone, resolvedSys);
+                }
+                list.Add(clone);
+            }
+
+            bool is3dMode = _brief != null && _brief.Mode == PackagingGenerationMode.Studio3DMockup;
+            if (is3dMode
                 && _brief.AttachDielineBlueprintAsRef
                 && HasDieline
                 && _dieline.BlueprintPngBytes != null
@@ -662,6 +1748,54 @@ namespace Toolbox.PackagingDesign
                 list.Add(ReferenceImageItem.FromBytes(_dieline.BlueprintPngBytes, "image/png", ReferenceImageRole.DielineBlueprint, label));
             }
             return list;
+        }
+
+        private static void TryOptimizeProductPhotoReference(ReferenceImageItem item, ResolvedDesignSystem sys)
+        {
+            if (item == null)
+                return;
+            try
+            {
+                string mime;
+                byte[] raw = item.LoadBytes(1400, out mime);
+                if (raw == null || raw.Length == 0)
+                    return;
+
+                System.Drawing.Color panelGround = sys != null
+                    ? sys.Ground
+                    : System.Drawing.Color.FromArgb(255, 245, 247, 250); // plugin-lint: allow-canvas-color
+                bool isDark = sys != null && sys.IsDarkGround;
+
+                using (MemoryStream ms = new MemoryStream(raw))
+                using (System.Drawing.Image srcImg = System.Drawing.Image.FromStream(ms))
+                using (System.Drawing.Bitmap rawBmp = new System.Drawing.Bitmap(srcImg))
+                {
+                    bool wasCutout;
+                    using (System.Drawing.Bitmap optBmp = PackagingArtworkRenderer.OptimizeProductPhotoForPackaging(rawBmp, panelGround, isDark, out wasCutout))
+                    {
+                        if (optBmp == null || !wasCutout)
+                            return;
+
+                        using (MemoryStream outMs = new MemoryStream())
+                        {
+                            optBmp.Save(outMs, System.Drawing.Imaging.ImageFormat.Png);
+                            byte[] pngBytes = outMs.ToArray();
+                            if (pngBytes.Length > 0)
+                            {
+                                item.InlineBytes = pngBytes;
+                                item.MimeType = "image/png";
+                                item.PixelWidth = optBmp.Width;
+                                item.PixelHeight = optBmp.Height;
+                                item.FileSizeBytes = pngBytes.Length;
+                            }
+                        }
+                    }
+                }
+            }
+            catch
+            {
+                // Preserve original bytes cleanly if any image format edge case occurs
+            }
         }
 
         public string BuildAutoPrompt()
@@ -713,8 +1847,20 @@ namespace Toolbox.PackagingDesign
                 return null;
 
             _latestFlatRender = render;
+            _flatRenderMatchesCurrentConfig = true;
             _activeAiFlatBytes = null;
             _viewMode = PackagingGenerationMode.FlatDielineArtwork;
+            LastDesignLogicPlan = render != null ? render.LogicPlan : null;
+
+            try
+            {
+                LastAestheticAudit = render != null && render.PixelAuditReport != null
+                    ? render.PixelAuditReport
+                    : EvaluateCurrentAestheticAudit();
+            }
+            catch
+            {
+            }
 
             byte[] activeBytes = SelectFlatBytes(render, _showDielineOverlay);
 
@@ -758,6 +1904,8 @@ namespace Toolbox.PackagingDesign
                     _latestFlatRender = PackagingArtworkRenderer.CompositeAiArtworkOnDieline(
                         _dieline,
                         _activeAiFlatBytes,
+                        _brief,
+                        _referenceImages,
                         _showDielineOverlay,
                         2200);
                     if (_selectedResult != null && _selectedResult.Mode == PackagingGenerationMode.FlatDielineArtwork && !_selectedResult.IsOfflineLayout)
@@ -1006,7 +2154,10 @@ namespace Toolbox.PackagingDesign
 
             _activeCts = ownCts;
             _isGenerating = true;
-            _busyMessage = "4 位 AI 设计师协同绘制中…";
+            LastPipelineError = "";
+            if (_brief == null || _brief.Mode == PackagingGenerationMode.FlatDielineArtwork)
+                _pipelineStage = PackagingPipelineStage.GeneratingFlatBitmap;
+            _busyMessage = "AI 正在生成包装平面设计位图…";
             RunState = TaskRunState.Running;
             StatusText = _busyMessage;
             RaiseSessionUpdated();
@@ -1015,7 +2166,7 @@ namespace Toolbox.PackagingDesign
             {
                 PackagingBrief briefSnapshot = _brief.Clone();
                 DielineDesignSnapshot dielineSnapshot = _dieline;
-                List<ReferenceImageItem> refsSnapshot = BuildEffectiveRequestReferences();
+                List<ReferenceImageItem> refsSnapshot = BuildEffectiveRequestReferences(true);
                 PackagingApiConfigStore cfgSnapshot = ApiConfig.Clone();
                 SettingsStore hostSettings = Settings;
 
@@ -1091,15 +2242,39 @@ namespace Toolbox.PackagingDesign
                     {
                         try
                         {
-                            FlatArtworkRenderResult comp = PackagingArtworkRenderer.CompositeAiArtworkOnDieline(
+                            // Record Stage 3 raw packaging flat design bitmap
+                            string rawBitmapPath = SavePipelineAssetPng("平面位图", "flat_bitmap", img.Bytes);
+                            DielinePanelZone heroZ = PackagingArtworkRenderer.FindPrimaryDisplayZone(dielineSnapshot);
+                            GeneratedFlatBitmapAsset flatAsset = new GeneratedFlatBitmapAsset();
+                            flatAsset.BitmapFilePath = rawBitmapPath;
+                            flatAsset.TargetPanelKey = heroZ != null && !string.IsNullOrWhiteSpace(heroZ.Key) ? heroZ.Key : "front";
+                            flatAsset.PromptUsed = rec.PromptUsed;
+                            flatAsset.ProviderName = rec.ProviderName;
+                            flatAsset.ModelName = rec.ModelName;
+                            flatAsset.Width = img.Width;
+                            flatAsset.Height = img.Height;
+                            flatAsset.ElapsedMs = response.ElapsedMs;
+                            flatAsset.UsedRetouchedProduct = HasRetouchedProduct && _preferRetouchedProductForGeneration;
+                            flatAsset.ImageBytes = img.Bytes;
+                            if (i == 0)
+                                LatestFlatBitmap = flatAsset;
+
+                            // Immediately execute Stage 4: Bitmap-Driven Layout Optimization & Vector Curve Conversion
+                            _pipelineStage = PackagingPipelineStage.OptimizingAndOutlining;
+                            byte[] retouchedBytes = LoadRetouchedProductBytes();
+                            FlatArtworkRenderResult comp = PackagingArtworkRenderer.CompositeAndOptimizeBitmapToCurves(
                                 dielineSnapshot,
                                 img.Bytes,
+                                retouchedBytes,
+                                briefSnapshot,
+                                refsSnapshot,
                                 _showDielineOverlay,
                                 2200);
                             if (comp != null)
                             {
                                 _latestFlatRender = comp;
                                 _activeAiFlatBytes = img.Bytes;
+                                LastBitmapOptimization = comp.BitmapOptimization;
                                 rec.ImageBytes = SelectFlatBytes(comp, _showDielineOverlay);
                                 rec.Width = comp.PixelWidth;
                                 rec.Height = comp.PixelHeight;
@@ -1115,8 +2290,10 @@ namespace Toolbox.PackagingDesign
                                     rec.FilePath = !string.IsNullOrWhiteSpace(expFlat.PreviewPngPath) ? expFlat.PreviewPngPath : expFlat.CleanPngPath;
                                     rec.CleanFilePath = expFlat.CleanPngPath ?? "";
                                     rec.SvgFilePath = expFlat.SvgPath ?? "";
+                                    LastCurvedSvgPath = !string.IsNullOrWhiteSpace(expFlat.CurvedSvgPath) ? expFlat.CurvedSvgPath : (expFlat.SvgPath ?? "");
                                     LastOutputDir = expFlat.OutputDirectory ?? "";
                                 }
+                                _pipelineStage = PackagingPipelineStage.Completed;
                             }
                             else
                             {
@@ -1398,6 +2575,9 @@ namespace Toolbox.PackagingDesign
             d["defaultCertifications"] = _brief != null && _brief.SelectedCertificationIds != null
                 ? string.Join(",", _brief.SelectedCertificationIds.ToArray())
                 : "ce,fcc,rohs,weee,bluetooth";
+            d["defaultEnabledAgents"] = _brief != null && _brief.EnabledAgentKeys != null
+                ? string.Join(",", _brief.EnabledAgentKeys.ToArray())
+                : string.Join(",", PackagingDesignAgentKeys.AllKeys);
             return d;
         }
 
@@ -1440,6 +2620,10 @@ namespace Toolbox.PackagingDesign
             string certs = GetDictString(defaults, "defaultCertifications");
             if (certs != null)
                 _brief.SetSelectedCertificationsFromCsv(certs);
+
+            string agentsCsv = GetDictString(defaults, "defaultEnabledAgents");
+            if (agentsCsv != null)
+                _brief.SetEnabledAgentsFromCsv(agentsCsv);
 
             string ar = GetDictString(defaults, "defaultAspectRatio");
             if (!string.IsNullOrWhiteSpace(ar))
@@ -1520,7 +2704,8 @@ namespace Toolbox.PackagingDesign
             {
                 ProductCategoryPreset preset = PackagingPresets.GetCategory(cat);
                 bool hasExplicitName = !string.IsNullOrWhiteSpace(GetDictString(args, "productName", "name"));
-                _brief.ApplyCategoryPreset(preset, !hasExplicitName);
+                bool currentIsSampleOrBlank = IsSampleOrBlankProductName(_brief.ProductName);
+                _brief.ApplyCategoryPreset(preset, !hasExplicitName && currentIsSampleOrBlank);
             }
 
             string layout = GetDictString(args, "layout_template", "layoutTemplate", "layoutTemplateKey", "layout");
@@ -1571,6 +2756,32 @@ namespace Toolbox.PackagingDesign
                 }
             }
 
+            object agentsObj = FindDictValue(args, "enabledAgents", "enabled_agents", "designAgents", "agents");
+            if (agentsObj != null)
+            {
+                string agentStr = agentsObj as string;
+                if (agentStr != null)
+                {
+                    _brief.SetEnabledAgentsFromCsv(agentStr);
+                }
+                else
+                {
+                    IEnumerable en = agentsObj as IEnumerable;
+                    if (en != null)
+                    {
+                        List<string> keys = new List<string>();
+                        foreach (object item in en)
+                        {
+                            if (item == null) continue;
+                            string s = Convert.ToString(item, CultureInfo.InvariantCulture);
+                            if (!string.IsNullOrWhiteSpace(s))
+                                keys.Add(s.Trim());
+                        }
+                        _brief.SetEnabledAgents(keys);
+                    }
+                }
+            }
+
             string productName = GetDictString(args, "productName", "name");
             if (productName != null) _brief.ProductName = productName.Trim();
 
@@ -1594,6 +2805,42 @@ namespace Toolbox.PackagingDesign
 
             string accentHex = GetDictString(args, "accentColorHex", "accentColor");
             if (accentHex != null) _brief.AccentColorHex = accentHex.Trim();
+
+            string textureMode = GetDictString(args, "textureMode", "texture_mode", "texture");
+            if (!string.IsNullOrWhiteSpace(textureMode))
+                _brief.TextureMode = NormalizeTextureMode(textureMode);
+
+            string layoutDirection = GetDictString(args, "layoutDirection", "layout_direction", "direction");
+            if (!string.IsNullOrWhiteSpace(layoutDirection))
+                _brief.LayoutDirection = NormalizeLayoutDirection(layoutDirection);
+
+            bool briefConfirmed;
+            if (TryGetDictBool(args, "briefConfirmed", out briefConfirmed)
+                || TryGetDictBool(args, "brief_confirmed", out briefConfirmed)
+                || TryGetDictBool(args, "briefConfirmedByUser", out briefConfirmed))
+            {
+                _brief.BriefConfirmedByUser = briefConfirmed;
+            }
+
+            string targetMarket = GetDictString(args, "targetMarket", "target_market", "market");
+            if (targetMarket != null) _brief.TargetMarket = targetMarket.Trim();
+
+            string retouchStyle = GetDictString(args, "productRetouchStyle", "retouchStyle", "retouch_style");
+            if (!string.IsNullOrWhiteSpace(retouchStyle)) _brief.ProductRetouchStyle = retouchStyle.Trim();
+
+            bool optBool;
+            if (TryGetDictBool(args, "reserveCleanZonesForVectorCurves", out optBool))
+                _brief.ReserveCleanZonesForVectorCurves = optBool;
+            if (TryGetDictBool(args, "overlayTypographyOnHeroBitmap", out optBool))
+                _brief.OverlayTypographyOnHeroBitmap = optBool;
+            if (TryGetDictBool(args, "enableVectorCurveExport", out optBool))
+                _brief.EnableVectorCurveExport = optBool;
+            if (TryGetDictBool(args, "embedHighResBitmapInSvg", out optBool))
+                _brief.EmbedHighResBitmapInSvg = optBool;
+            if (TryGetDictBool(args, "includeBarcode", out optBool))
+                _brief.IncludeBarcode = optBool;
+            if (TryGetDictBool(args, "enableMotifVectorization", out optBool))
+                _brief.EnableMotifVectorization = optBool;
 
             string angle = GetDictString(args, "angle", "angleKey", "renderAngle");
             if (!string.IsNullOrWhiteSpace(angle))
@@ -1620,7 +2867,12 @@ namespace Toolbox.PackagingDesign
                 _brief.VariantCount = vc;
 
             string customPrompt = GetDictString(args, "customPrompt", "prompt", "designPrompt");
-            if (customPrompt != null) _brief.CustomPrompt = customPrompt.Trim();
+            bool clearCustomPrompt = false;
+            TryGetDictBool(args, "clearCustomPrompt", out clearCustomPrompt);
+            if (clearCustomPrompt)
+                _brief.CustomPrompt = "";
+            else if (!string.IsNullOrWhiteSpace(customPrompt))
+                _brief.CustomPrompt = customPrompt.Trim();
 
             bool bv;
             if (TryGetDictBool(args, "includeComplianceIcons", out bv))
@@ -1652,6 +2904,7 @@ namespace Toolbox.PackagingDesign
                 catch { }
             }
 
+            _flatRenderMatchesCurrentConfig = false;
             _isDirty = true;
             UpdateSubtitleAndStatus();
             RaiseSessionUpdated();
@@ -1679,15 +2932,32 @@ namespace Toolbox.PackagingDesign
                 snap.CustomData["brandName"] = _brief.BrandName ?? "";
                 snap.CustomData["layoutTemplate"] = _brief.LayoutTemplateKey ?? PackagingPresets.PromptDrivenKey;
                 snap.CustomData["style"] = _brief.StyleKey ?? PackagingPresets.PromptDrivenKey;
+                snap.CustomData["textureMode"] = _brief.TextureMode ?? "auto";
+                snap.CustomData["layoutDirection"] = _brief.LayoutDirection ?? "auto";
+                snap.CustomData["briefConfirmedByUser"] = _brief.BriefConfirmedByUser;
                 snap.CustomData["certifications"] = _brief.GetEffectiveCertificationIds();
+                snap.CustomData["enabledAgents"] = new List<string>(_brief.EnabledAgentKeys);
                 snap.CustomData["mode"] = _brief.Mode.ToString();
             }
             snap.CustomData["viewMode"] = _viewMode.ToString();
             snap.CustomData["referenceImageCount"] = _referenceImages.Count;
+            snap.CustomData["has_product_photo"] = HasReferenceRole(ReferenceImageRole.ProductPhoto);
+            snap.CustomData["has_brand_logo"] = HasReferenceRole(ReferenceImageRole.BrandLogo);
             snap.CustomData["galleryCount"] = _gallery.Count;
+            snap.CustomData["subBoxCount"] = GetSubBoxCount();
             snap.CustomData["hasEffectiveApiKey"] = HasEffectiveApiKey();
+            snap.CustomData["image_api_ready"] = HasEffectiveApiKey();
             snap.CustomData["apiProvider"] = ApiConfig.ProviderPreset ?? "";
             snap.CustomData["apiModel"] = ApiConfig.Model ?? "";
+            snap.CustomData["image_model"] = string.IsNullOrWhiteSpace(ApiConfig.Model) ? PackagingApiConfigStore.DefaultImageModel : ApiConfig.Model.Trim();
+            snap.CustomData["pipelineStage"] = _pipelineStage.ToString();
+            snap.CustomData["pipelineStageLabel"] = PipelineStageLabel;
+            snap.CustomData["hasRetouchedProduct"] = HasRetouchedProduct;
+            snap.CustomData["hasGeneratedFlatBitmap"] = HasGeneratedFlatBitmap;
+            snap.CustomData["hasCurvedSvgOutput"] = HasCurvedSvgOutput;
+            snap.CustomData["outlinedCurveCount"] = LastOutlinedCurveCount;
+            snap.CustomData["vectorizedMotifCount"] = LastVectorizedMotifCount;
+            snap.CustomData["lastCurvedSvgPath"] = LastCurvedSvgPath ?? "";
             return snap;
         }
 
@@ -1697,6 +2967,10 @@ namespace Toolbox.PackagingDesign
             if (!HasDieline)
             {
                 TrySyncActiveDieline(true, true);
+            }
+            if (_view != null)
+            {
+                _view.SyncHostAiActivityOnActivated();
             }
         }
 
@@ -1854,6 +3128,19 @@ namespace Toolbox.PackagingDesign
                 catch { }
             }
             RaiseStateChanged();
+        }
+
+        private static bool IsSampleOrBlankProductName(string productName)
+        {
+            if (string.IsNullOrWhiteSpace(productName))
+                return true;
+            string cur = productName.Trim();
+            for (int i = 0; i < PackagingPresets.Categories.Length; i++)
+            {
+                if (string.Equals(cur, PackagingPresets.Categories[i].DefaultProductName, StringComparison.OrdinalIgnoreCase))
+                    return true;
+            }
+            return false;
         }
 
         private static object FindDictValue(Dictionary<string, object> dict, params string[] keys)

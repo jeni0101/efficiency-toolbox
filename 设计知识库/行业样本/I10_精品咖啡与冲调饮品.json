@@ -1,0 +1,1826 @@
+{
+  "industry_id": "I10",
+  "industry_name": "精品咖啡与冲调饮品",
+  "industry_name_en": "Specialty Coffee & Instant Beverages",
+  "sector": "茶叶咖啡与酒饮",
+  "plugin_category_mapping": "coffee",
+  "sample_count": 50,
+  "industry_aesthetic_dna": {
+    "dominant_styles": [
+      "北欧临床极简主义（纯白/陶土/等宽参数卡片）",
+      "数字编码超级符号（三顿半1-6号冷萃小罐系）",
+      "电影感奢华精品盒（Onyx/BIGFACE高端收藏系）",
+      "艺术波普与超现实插画（DAK/Friedhats/瑞幸联名系）",
+      "药房档案复古风（Koffee Mameya/Stumptown系）",
+      "水泥工业风与城市机能极简（MStand/April系）"
+    ],
+    "signature_palettes": [
+      {
+        "name": "蓝瓶工业净白",
+        "ground": "#F7F6F2",
+        "secondary": "#E2DED4",
+        "accent": "#00A1DE",
+        "ink": "#1D1D1B",
+        "usage_ratio": "68:16:8:8"
+      },
+      {
+        "name": "深焙黑金精品",
+        "ground": "#1A1918",
+        "secondary": "#383430",
+        "accent": "#C99A52",
+        "ink": "#F4EFE6",
+        "usage_ratio": "60:20:10:10"
+      },
+      {
+        "name": "北欧陶土粉彩",
+        "ground": "#F2ECE3",
+        "secondary": "#C57A5B",
+        "accent": "#3C5E54",
+        "ink": "#211E1B",
+        "usage_ratio": "56:24:12:8"
+      },
+      {
+        "name": "冷萃光谱彩虹",
+        "ground": "#F8F7F4",
+        "secondary": "#D94F3D",
+        "accent": "#2E5FA8",
+        "ink": "#1B1B1B",
+        "usage_ratio": "50:22:18:10"
+      },
+      {
+        "name": "燕麦大地拿铁",
+        "ground": "#EAE2D3",
+        "secondary": "#8C6F52",
+        "accent": "#4A3525",
+        "ink": "#1F1812",
+        "usage_ratio": "58:24:10:8"
+      }
+    ],
+    "typography_system": {
+      "cjk_display": "现代几何黑体 / 理性等宽感黑体（突出数字烘焙度与干净风味标签）",
+      "latin_display": "Grotesque Sans / High-Contrast Modern Serif / Monospace（如 Helvetica Neue / GT America / IBM Plex Mono）",
+      "body": "等宽数据字体 + 细体人文无衬线（清晰列出产区/海拔/处理法/烘焙度/风味轮）",
+      "scale_ratio": 1.618,
+      "tracking_rule": "拉丁产地参数全大写 +80~+160 em，数值与单位使用表格等宽对齐（tabular-nums），大标题紧凑 -20~0 em"
+    },
+    "grid_and_whitespace": {
+      "recommended_grid": "瑞士网格信息卡片（产地/处理法/风味分栏） / 中心巨型数字或符号网格",
+      "margin_pct": 10,
+      "whitespace_pct_range": "34%-64%",
+      "focal_area_pct": 30
+    },
+    "box_structures": [
+      "平底八边封带单向排气阀复合咖啡豆袋",
+      "抽拉/翻盖单盒装精品豆礼盒（内置内袋）",
+      "数字编码迷你冷萃冻干咖啡小罐矩阵",
+      "飞碟型/子弹型浓缩咖啡液独立小杯",
+      "挂耳咖啡方形铝箔滤袋与八角/抽屉外盒",
+      "环保全纸质模切悬空展示器具盒",
+      "可循环金属圆柱咖啡罐（illy/Lavazza系）",
+      "极简纸杯与无菌利乐盒装植物奶/咖啡液"
+    ],
+    "craft_finishes": [
+      "哑光触感Soft-Touch复合膜",
+      "可降解牛皮纸/无铝单一材料环保袋",
+      "击凸压纹大Logo与产地坐标",
+      "烫哑金/全息镭射/专色丝印风味贴标",
+      "局部UV高亮叠加哑面纸底",
+      "撕拉易开虚线与可重复自封条"
+    ],
+    "compliance_icons": [
+      "单向排气阀位置与烘焙日期标签",
+      "SC食品生产许可 / FDA / 有机认证",
+      "公平贸易 Fair Trade / 雨林联盟 Rainforest Alliance",
+      "烘焙度刻度条（浅/中/深）与萃取建议",
+      "咖啡因含量与可回收分类标识",
+      "净含量与最佳赏味期"
+    ],
+    "anti_patterns": [
+      "满版深棕油腻咖啡豆摄影背景叠加白描边阴影字",
+      "风味标签信息杂乱无层级、缺乏产地与处理法溯源秩序",
+      "低饱和发脏土褐配色导致货架毫无辨识度",
+      "廉价亮面塑胶袋缺乏排气阀与哑光高级触感",
+      "模仿星巴克/蓝瓶过度山寨缺乏独立视觉锤"
+    ],
+    "prompt_keywords_zh": [
+      "精品咖啡包装设计",
+      "瑞士网格信息标签卡片",
+      "八边封哑光咖啡豆袋",
+      "数字编码迷你冷萃小罐",
+      "北欧低饱和陶土粉彩",
+      "击凸盲压单色极简",
+      "自然晨光桌面静物摄影"
+    ],
+    "prompt_keywords_en": [
+      "specialty coffee packaging design",
+      "Swiss grid tasting notes label card",
+      "matte flat-bottom coffee bag with valve",
+      "Scandinavian minimalist pastel terracotta palette",
+      "numbered mini cold brew freeze-dried cup",
+      "blind embossed monogram carton",
+      "clean editorial morning light photography"
+    ]
+  },
+  "samples": [
+    {
+      "id": "I10-001",
+      "rank": 1,
+      "project_name": "三顿半 1-6号数字冷萃冻干小罐",
+      "brand": "三顿半 (Saturnbird)",
+      "studio_or_designer": "三顿半品牌设计团队",
+      "source_platform": "Red Dot / Marking Awards",
+      "year_or_award": "2020 德国红点奖（包装类）",
+      "region": "中国长沙/上海",
+      "box_structure": "迷你数字小罐矩阵 + 环保透明/白卡礼盒",
+      "style_archetype": "数字编码超级符号",
+      "palette": {
+        "ground_hex": "#F8F7F4",
+        "secondary_hex": "#D94F3D",
+        "accent_hex": "#2B5B84",
+        "ink_hex": "#1B1B1B",
+        "ratio": "48:24:18:10"
+      },
+      "typography": {
+        "hierarchy": "3级（巨型阿拉伯数字1-6>风味关键词>克重说明）",
+        "font_style": "极简几何粗黑数字搭配清晰无衬线体",
+        "scale_ratio": 1.85
+      },
+      "layout": {
+        "grid_type": "等距罐体阵列 + 单字/单数字居中锚点",
+        "whitespace_pct": 46,
+        "focal_pct": 36,
+        "margin_pct": 10
+      },
+      "hero_visual": "1至6号高饱和彩罐直观映射浅烘到深烘风味光谱",
+      "craft_materials": ["100%可回收PP迷你小杯", "撕拉式易揭铝箔膜", "环保返航计划回收体系"],
+      "aesthetic_takeaway": "彻底颠覆条状速溶咖啡形式，让小罐本身成为可二次改装的桌面玩具与社交货币。",
+      "anti_pattern_avoided": "避免传统速溶铝箔长条廉价感与过度复杂的烘焙专业术语。"
+    },
+    {
+      "id": "I10-002",
+      "rank": 2,
+      "project_name": "永璞咖啡 小飞碟冷萃咖啡液",
+      "brand": "永璞咖啡 (Yongpu)",
+      "studio_or_designer": "永璞品牌视觉团队",
+      "source_platform": "FBIF Wow Food Awards / 站酷",
+      "year_or_award": "FBIF Marking Awards 获奖",
+      "region": "中国上海",
+      "box_structure": "异形飞碟状咖啡液单杯 + 花园礼盒",
+      "style_archetype": "东方趣味IP插画轻奢",
+      "palette": {
+        "ground_hex": "#F6F1E7",
+        "secondary_hex": "#5E8B7E",
+        "accent_hex": "#D97F52",
+        "ink_hex": "#2A241E",
+        "ratio": "54:24:12:10"
+      },
+      "typography": {
+        "hierarchy": "3级（石端正IP/风味标题>编号>容量）",
+        "font_style": "温润人文圆黑体配手绘质感插画标签",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "居中飞碟顶膜构图 + 礼盒插画叙事",
+        "whitespace_pct": 42,
+        "focal_pct": 36,
+        "margin_pct": 10
+      },
+      "hero_visual": "标志性飞碟杯型结合莫奈花园色系与石端正IP插画",
+      "craft_materials": ["可回收PP飞碟模具", "氮气锁鲜铝箔顶膜", "环保再生纸浆外盒"],
+      "aesthetic_takeaway": "以独特的飞碟物理轮廓和治愈IP降低精品黑咖冷峻感，极大强化女性市场亲和力。",
+      "anti_pattern_avoided": "避免咖啡液常见的冰冷医疗安瓶感与毫无记忆点的方杯。"
+    },
+    {
+      "id": "I10-003",
+      "rank": 3,
+      "project_name": "Verve Coffee Dwell Dripper 悬空纸盒",
+      "brand": "Verve Coffee Roasters",
+      "studio_or_designer": "Zenpack",
+      "source_platform": "Pentawards / Dieline Awards",
+      "year_or_award": "Pentawards 铂金奖 / 2025 Dieline 第一名",
+      "region": "美国圣克鲁兹",
+      "box_structure": "全纸基镂空模切悬空展示结构盒",
+      "style_archetype": "结构主义环保奢华",
+      "palette": {
+        "ground_hex": "#EAE6DD",
+        "secondary_hex": "#3B4A41",
+        "accent_hex": "#D16D47",
+        "ink_hex": "#1B1B19",
+        "ratio": "62:18:12:8"
+      },
+      "typography": {
+        "hierarchy": "3级（Dwell品名>结构功能标>冲煮参数）",
+        "font_style": "现代几何无衬线粗细强对比",
+        "scale_ratio": 1.65
+      },
+      "layout": {
+        "grid_type": "异形视窗居中聚焦结构网格",
+        "whitespace_pct": 48,
+        "focal_pct": 38,
+        "margin_pct": 10
+      },
+      "hero_visual": "精准纸卡折翼将硅胶滤杯悬空锁定于模切橱窗中央",
+      "craft_materials": ["100%FSC环保单瓦楞/厚卡", "无胶水精密卡扣折页", "单色大豆环保油墨"],
+      "aesthetic_takeaway": "不用一克塑料实现博物馆级悬空陈列保护，结构美学本身即是顶级获奖理由。",
+      "anti_pattern_avoided": "避免笨重泡沫塑料防震垫与多层胶带缠绕。"
+    },
+    {
+      "id": "I10-004",
+      "rank": 4,
+      "project_name": "BIGFACE 精品咖啡浮雕礼盒",
+      "brand": "BIGFACE (Jimmy Butler创立)",
+      "studio_or_designer": "Brandmonger & Zenpack",
+      "source_platform": "Dieline Awards",
+      "year_or_award": "2023 Dieline Awards 第三名",
+      "region": "美国迈阿密",
+      "box_structure": "硬质天地盖咖啡礼盒 + 定制浮雕铝袋",
+      "style_archetype": "先锋潮奢几何浮雕",
+      "palette": {
+        "ground_hex": "#161616",
+        "secondary_hex": "#E8E4DC",
+        "accent_hex": "#C8A35F",
+        "ink_hex": "#F7F4EE",
+        "ratio": "58:24:10:8"
+      },
+      "typography": {
+        "hierarchy": "3级（BIGFACE粗标>产地微标>批次号）",
+        "font_style": "宽阔几何大写无衬线配等宽编号",
+        "scale_ratio": 1.7
+      },
+      "layout": {
+        "grid_type": "高反差中轴对称奢品网格",
+        "whitespace_pct": 48,
+        "focal_pct": 32,
+        "margin_pct": 12
+      },
+      "hero_visual": "极深击凸几何笑脸/品牌图腾与高精密哑黑纸面光影",
+      "craft_materials": ["重磅特种哑黑卡", "多层深击凸雕塑浮雕", "隐藏磁吸开合结构"],
+      "aesthetic_takeaway": "将球星潮牌基因与高级香水礼盒开箱体验结合，赋予咖啡豆罕见的收藏级奢华身价。",
+      "anti_pattern_avoided": "避免名人联名常见的粗暴头像拼贴与廉价粉丝周边质感。"
+    },
+    {
+      "id": "I10-005",
+      "rank": 5,
+      "project_name": "Blue Bottle Coffee 极简蓝瓶标识系",
+      "brand": "Blue Bottle Coffee (蓝瓶咖啡)",
+      "studio_or_designer": "Blue Bottle In-house 设计团队",
+      "source_platform": "全球精品咖啡设计标杆",
+      "year_or_award": "第三波精品咖啡视觉图腾",
+      "region": "美国加州/全球",
+      "box_structure": "平底方盒咖啡豆箱 + 单向阀极简白袋",
+      "style_archetype": "纯净蓝瓶工业极简",
+      "palette": {
+        "ground_hex": "#F7F6F2",
+        "secondary_hex": "#D8D4C9",
+        "accent_hex": "#00A1DE",
+        "ink_hex": "#1C1C1C",
+        "ratio": "70:14:8:8"
+      },
+      "typography": {
+        "hierarchy": "3级（单一蓝瓶剪影>豆款风味词>产地参数）",
+        "font_style": "精致中性人文无衬线体（Grotesque）",
+        "scale_ratio": 1.5
+      },
+      "layout": {
+        "grid_type": "极简宽边距留白 + 顶部单色色条",
+        "whitespace_pct": 66,
+        "focal_pct": 18,
+        "margin_pct": 15
+      },
+      "hero_visual": "克制的一抹天蓝瓶子剪影悬浮于未漂白棉感白盒上",
+      "craft_materials": ["100%可堆肥/回收纸盒", "无涂布柔和哑光触感", "环保水性蓝墨"],
+      "aesthetic_takeaway": "以极致干净的纸张、极小的标志性蓝色剪影和精确烘焙日期建立全球第三波咖啡美学准则。",
+      "anti_pattern_avoided": "避免深褐泛滥与繁杂的欧式咖啡豆庄园花边。"
+    },
+    {
+      "id": "I10-006",
+      "rank": 6,
+      "project_name": "Onyx Coffee Lab 电影感黑金盒",
+      "brand": "Onyx Coffee Lab",
+      "studio_or_designer": "Onyx 内部创意团队 / BLKBOX Labs",
+      "source_platform": "Sprudge Design Awards / 精品咖啡经典",
+      "year_or_award": "多次 Sprudge 最佳包装认可",
+      "region": "美国阿肯色州",
+      "box_structure": "精密模切折页外盒 + 铝箔排气内袋",
+      "style_archetype": "暗黑哥特轻奢插画",
+      "palette": {
+        "ground_hex": "#181716",
+        "secondary_hex": "#3B3733",
+        "accent_hex": "#C8A45D",
+        "ink_hex": "#F5EFE4",
+        "ratio": "60:20:10:10"
+      },
+      "typography": {
+        "hierarchy": "4级（主豆名>精细蚀刻插画>庄园海拔表>二维码溯源）",
+        "font_style": "雕版古典衬线配精密等宽小字参数表",
+        "scale_ratio": 1.65
+      },
+      "layout": {
+        "grid_type": "精密框线徽章居中 + 侧栏科学数据表",
+        "whitespace_pct": 36,
+        "focal_pct": 42,
+        "margin_pct": 10
+      },
+      "hero_visual": "如精品威士忌/独立黑胶般的精细版画与烫金线条",
+      "craft_materials": ["特种哑黑触感硬盒", "高精度烫亮金/哑金", "可撕开展示内袋"],
+      "aesthetic_takeaway": "把每一支微批次咖啡豆当作顶级单一麦芽威士忌来庄重对待，将开箱 ritual 拉满。",
+      "anti_pattern_avoided": "避免平庸单调的千店一面牛皮纸自封袋。"
+    },
+    {
+      "id": "I10-007",
+      "rank": 7,
+      "project_name": "Square Mile Coffee Roasters 极简排印袋",
+      "brand": "Square Mile Coffee Roasters",
+      "studio_or_designer": "One Darnley Road",
+      "source_platform": "Packaging of the World / 伦敦设计精选",
+      "year_or_award": "伦敦精品咖啡视觉标杆",
+      "region": "英国伦敦",
+      "box_structure": "平底哑光复合阀袋 + 可贴式风味标",
+      "style_archetype": "英伦理智排印极简",
+      "palette": {
+        "ground_hex": "#F1F0EC",
+        "secondary_hex": "#2B2D2F",
+        "accent_hex": "#D94F3D",
+        "ink_hex": "#1B1B1B",
+        "ratio": "64:20:8:8"
+      },
+      "typography": {
+        "hierarchy": "3级（SM几何斜纹标>红/蓝风味贴标>冲煮信息）",
+        "font_style": "紧凑瑞士无衬线全大写排版",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "模块色条信息贴签网格",
+        "whitespace_pct": 54,
+        "focal_pct": 24,
+        "margin_pct": 12
+      },
+      "hero_visual": "干净的浅灰白主袋配合极高辨识度纯色风味贴纸",
+      "craft_materials": ["可回收单材质PE/PP阀袋", "哑面触感油墨", "高饱和专色贴签"],
+      "aesthetic_takeaway": "利用通用素袋+模块化色标系统大幅降低微批次SKU印刷成本，同时保持极致专业秩序。",
+      "anti_pattern_avoided": "避免每批豆子重新设计导致品牌体系彻底割裂。"
+    },
+    {
+      "id": "I10-008",
+      "rank": 8,
+      "project_name": "Mozzo Coffee 高对比活力品牌焕新",
+      "brand": "Mozzo Coffee",
+      "studio_or_designer": "B&B Studio",
+      "source_platform": "Dieline Awards",
+      "year_or_award": "2023 Dieline Awards 银奖 (Tea & Coffee)",
+      "region": "英国南安普敦/伦敦",
+      "box_structure": "鲜艳色彩复合豆袋与铝罐咖啡粉",
+      "style_archetype": "多巴胺社区波普",
+      "palette": {
+        "ground_hex": "#F06A35",
+        "secondary_hex": "#8DD4B8",
+        "accent_hex": "#1B2E2B",
+        "ink_hex": "#181C1B",
+        "ratio": "52:28:12:8"
+      },
+      "typography": {
+        "hierarchy": "2级（Mozzo高冲击圆润粗标>风味徽章）",
+        "font_style": "极具张力的复古圆润展示体",
+        "scale_ratio": 1.72
+      },
+      "layout": {
+        "grid_type": "大色块碰撞对角动态构图",
+        "whitespace_pct": 32,
+        "focal_pct": 42,
+        "margin_pct": 8
+      },
+      "hero_visual": "活力橘橙与薄荷绿的强烈互补色块激发清晨多巴胺",
+      "craft_materials": ["可回收金属罐/软袋", "高饱和专色哑光印刷", "环保无塑外膜"],
+      "aesthetic_takeaway": "在充斥黑白灰的咖啡货架上用亮橘+薄荷绿实现瞬间破壁，传递社区连接温度。",
+      "anti_pattern_avoided": "避免过度装深沉的性冷淡风让大众超市消费者产生距离感。"
+    },
+    {
+      "id": "I10-009",
+      "rank": 9,
+      "project_name": "Fernwood Coffee 零售品牌世界重构",
+      "brand": "Fernwood Coffee Company",
+      "studio_or_designer": "Glasfurd & Walker",
+      "source_platform": "Dieline Awards",
+      "year_or_award": "2024 Dieline Awards 铜奖",
+      "region": "加拿大维多利亚",
+      "box_structure": "定制色彩平底阀袋 + 极简信息腰封",
+      "style_archetype": "温润太平洋海岸现代",
+      "palette": {
+        "ground_hex": "#EFE9DC",
+        "secondary_hex": "#2E4E42",
+        "accent_hex": "#D4824E",
+        "ink_hex": "#1F1D1B",
+        "ratio": "58:24:10:8"
+      },
+      "typography": {
+        "hierarchy": "3级（Fernwood手感衬线>产区名称>烘焙刻度）",
+        "font_style": "富有温度的现代衬线搭配清晰人文黑体",
+        "scale_ratio": 1.6
+      },
+      "layout": {
+        "grid_type": "经典平衡杂志封面网格",
+        "whitespace_pct": 46,
+        "focal_pct": 32,
+        "margin_pct": 11
+      },
+      "hero_visual": "低饱和森林绿与暖米白交织出太平洋西北岸生活质感",
+      "craft_materials": ["哑面柔肤复合袋", "单向排气阀", "环保大豆油墨印刷"],
+      "aesthetic_takeaway": "成功把独立精品咖啡馆的松弛品牌世界无缝移植进大型商超零售货架。",
+      "anti_pattern_avoided": "避免进入商超后为了抢眼而堆砌粗俗折扣爆炸贴。"
+    },
+    {
+      "id": "I10-010",
+      "rank": 10,
+      "project_name": "York Coffee Emporium 英伦幽默插画豆袋",
+      "brand": "York Coffee Emporium",
+      "studio_or_designer": "Royal Flush Creative",
+      "source_platform": "Dieline Awards",
+      "year_or_award": "2025 Dieline Awards 第一名/金奖",
+      "region": "英国约克",
+      "box_structure": "系列插画风平底阀袋与礼盒",
+      "style_archetype": "英伦叙事角色插画",
+      "palette": {
+        "ground_hex": "#F5EFE3",
+        "secondary_hex": "#2C4257",
+        "accent_hex": "#C85A3A",
+        "ink_hex": "#1E1A18",
+        "ratio": "46:26:16:12"
+      },
+      "typography": {
+        "hierarchy": "3级（幽默品名>角色插画>产区风味注）",
+        "font_style": "英伦复古衬线与手写注释字体混排",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "叙事中心插画框 + 底部信息条",
+        "whitespace_pct": 30,
+        "focal_pct": 46,
+        "margin_pct": 9
+      },
+      "hero_visual": "极富英式冷幽默的人物角色插画对应每款咖啡个性",
+      "craft_materials": ["触感牛皮/哑白阀袋", "多色专版插画精印", "可回收拉链密封口"],
+      "aesthetic_takeaway": "让每支咖啡拥有独立性格角色和幽默故事，化枯燥产地教育为愉悦阅读体验。",
+      "anti_pattern_avoided": "避免晦涩枯燥的化学式咖啡风味参数劝退普通饮家。"
+    },
+    {
+      "id": "I10-011",
+      "rank": 11,
+      "project_name": "Tsubame Coffee 燕影极简挂耳包",
+      "brand": "Tsubame Coffee (ツバメコーヒー)",
+      "studio_or_designer": "大塚いちお / 川村杏奈",
+      "source_platform": "Topawards Asia",
+      "year_or_award": "Topawards Asia 获奖",
+      "region": "日本新潟燕市",
+      "box_structure": "单包铝箔挂耳滤袋 + 礼盒",
+      "style_archetype": "诗意抽象日式绘本",
+      "palette": {
+        "ground_hex": "#F6F3EC",
+        "secondary_hex": "#2B3E54",
+        "accent_hex": "#D48A5E",
+        "ink_hex": "#1F2429",
+        "ratio": "64:20:8:8"
+      },
+      "typography": {
+        "hierarchy": "2级（品牌小标>抽象燕影图案）",
+        "font_style": "温暖圆润日式无衬线细体",
+        "scale_ratio": 1.48
+      },
+      "layout": {
+        "grid_type": "大留白自由漂浮视觉中心",
+        "whitespace_pct": 62,
+        "focal_pct": 22,
+        "margin_pct": 14
+      },
+      "hero_visual": "介于飞燕与流云之间的极简抽象剪影象征旅途惬意",
+      "craft_materials": ["哑面柔肤挂耳铝箔袋", "低饱和专色丝印", "原色卡纸手提袋"],
+      "aesthetic_takeaway": "抛弃具象咖啡杯图标，以“燕与云”的轻盈意象唤醒早晨的第一缕自由空气。",
+      "anti_pattern_avoided": "避免挂耳包常见的热气咖啡杯和棕色豆子老梗。"
+    },
+    {
+      "id": "I10-012",
+      "rank": 12,
+      "project_name": "Sarutahiko Coffee 猿田彦八角和纹挂耳盒",
+      "brand": "Sarutahiko Coffee (猿田彦珈琲)",
+      "studio_or_designer": "猿田彦品牌创意团队",
+      "source_platform": "Topawards Asia",
+      "year_or_award": "Topawards Asia 获奖",
+      "region": "日本东京",
+      "box_structure": "日式传统纹样纸质挂耳外盒 + 单袋装",
+      "style_archetype": "当代和风纹样精品",
+      "palette": {
+        "ground_hex": "#F4EFE6",
+        "secondary_hex": "#243B55",
+        "accent_hex": "#B54837",
+        "ink_hex": "#1D1B1A",
+        "ratio": "54:26:10:10"
+      },
+      "typography": {
+        "hierarchy": "3级（八角家纹标>咖啡拼配名>冲煮指引）",
+        "font_style": "日系现代明朝体搭配几何英文",
+        "scale_ratio": 1.56
+      },
+      "layout": {
+        "grid_type": "八角家纹中轴放射秩序",
+        "whitespace_pct": 44,
+        "focal_pct": 34,
+        "margin_pct": 12
+      },
+      "hero_visual": "将东京咖啡先驱标志性的八角家纹与江户小纹几何结合",
+      "craft_materials": ["特种和纹艺术卡纸", "细线烫金/压纹", "充氮单包挂耳滤袋"],
+      "aesthetic_takeaway": "把日本传统“家纹”秩序植入西方精品咖啡文化，打造极高辨识度的东京在地伴手礼。",
+      "anti_pattern_avoided": "避免完全照搬欧美黑白风失去东京本土文化锚点。"
+    },
+    {
+      "id": "I10-013",
+      "rank": 13,
+      "project_name": "Colon Coffee Roasters 八角几何挂耳礼盒",
+      "brand": "Colon Coffee Roasters",
+      "studio_or_designer": "Colon 设计团队",
+      "source_platform": "Topawards Asia",
+      "year_or_award": "Topawards Asia 获奖",
+      "region": "日本",
+      "box_structure": "定制八角柱形折纸挂耳礼盒",
+      "style_archetype": "几何建筑结构极简",
+      "palette": {
+        "ground_hex": "#F2F0EB",
+        "secondary_hex": "#3B3C3E",
+        "accent_hex": "#9E7855",
+        "ink_hex": "#1A1A1A",
+        "ratio": "62:20:10:8"
+      },
+      "typography": {
+        "hierarchy": "2级（冒号:符号标>风味短语）",
+        "font_style": "极简瑞士窄体无衬线",
+        "scale_ratio": 1.6
+      },
+      "layout": {
+        "grid_type": "八角折面几何分栏网格",
+        "whitespace_pct": 58,
+        "focal_pct": 24,
+        "margin_pct": 14
+      },
+      "hero_visual": "利落的八角形纸盒棱角光影与极简冒号品牌符号",
+      "craft_materials": ["高挺度无涂布艺术卡", "精密压痕模切八角盒", "哑面大豆墨"],
+      "aesthetic_takeaway": "用罕见的八角纸盒结构自然赢得桌陈目光，无需浓墨重彩即显雕塑级精致。",
+      "anti_pattern_avoided": "避免普通矩形瓦楞快递感挂耳盒。"
+    },
+    {
+      "id": "I10-014",
+      "rank": 14,
+      "project_name": "PAP.COFFEE 金奖视觉识别咖啡包",
+      "brand": "PAP.COFFEE",
+      "studio_or_designer": "三洋纸业 / 合作设计团队",
+      "source_platform": "JPDA (日本包装设计奖)",
+      "year_or_award": "JPDA VI/BI 类别金奖",
+      "region": "日本",
+      "box_structure": "全系列统一小开本咖啡袋与挂耳卡盒",
+      "style_archetype": "高秩序纸品系统美学",
+      "palette": {
+        "ground_hex": "#F5F2EA",
+        "secondary_hex": "#2B2825",
+        "accent_hex": "#C85A32",
+        "ink_hex": "#1B1917",
+        "ratio": "60:22:10:8"
+      },
+      "typography": {
+        "hierarchy": "3级（PAP粗标>点号韵律>小号规格）",
+        "font_style": "高张力现代几何粗黑体",
+        "scale_ratio": 1.68
+      },
+      "layout": {
+        "grid_type": "严格比例模块化VI网格",
+        "whitespace_pct": 52,
+        "focal_pct": 28,
+        "margin_pct": 12
+      },
+      "hero_visual": "极强延展性的纸面构图系统横跨袋装、罐装与礼盒",
+      "craft_materials": ["高触感特种纸", "专色平印高精度套准", "环保再生纸托"],
+      "aesthetic_takeaway": "验证了一套卓越的 VI 网格可以同时驾驭微型挂耳与大型礼盒的极致统一感。",
+      "anti_pattern_avoided": "避免不同规格产品各自为战丧失品牌陈列合力。"
+    },
+    {
+      "id": "I10-015",
+      "rank": 15,
+      "project_name": "Koffee Mameya 药房级精品豆礼袋",
+      "brand": "Koffee Mameya",
+      "studio_or_designer": "14SD (林洋介) / 内部设计团队",
+      "source_platform": "Frame Magazine / 全球咖啡美学经典",
+      "year_or_award": "东京表参道现象级咖啡空间标杆",
+      "region": "日本东京",
+      "box_structure": "牛皮/白纸小袋 + 处方笺式风味卡",
+      "style_archetype": "侘寂咖啡药房极简",
+      "palette": {
+        "ground_hex": "#F6F4EF",
+        "secondary_hex": "#D9D2C5",
+        "accent_hex": "#6E5844",
+        "ink_hex": "#221E1A",
+        "ratio": "72:16:6:6"
+      },
+      "typography": {
+        "hierarchy": "3级（微缩豆商名>风味阶梯条>冲煮处方）",
+        "font_style": "极细等宽字体与克制日文小字",
+        "scale_ratio": 1.38
+      },
+      "layout": {
+        "grid_type": "医疗处方笺水平细线表格",
+        "whitespace_pct": 68,
+        "focal_pct": 16,
+        "margin_pct": 16
+      },
+      "hero_visual": "近乎无Logo的素白纸袋与手填焙度坐标处方卡",
+      "craft_materials": ["天然棉质美术纸袋", "铜扣/细纸带封口", "活版感处方卡片"],
+      "aesthetic_takeaway": "把咖啡顾问升华为“味觉药剂师”，包装克制到极致反而激发顶级信赖。",
+      "anti_pattern_avoided": "避免聒噪大Logo和毫无专业说服力的煽情广告词。"
+    },
+    {
+      "id": "I10-016",
+      "rank": 16,
+      "project_name": "% Arabica 纯白极简超级符号杯",
+      "brand": "% Arabica",
+      "studio_or_designer": "Kenneth Shoji / % Arabica 视觉团队",
+      "source_platform": "全球精品咖啡设计标杆",
+      "year_or_award": "极简超级符号商业典范",
+      "region": "日本京都 / 全球",
+      "box_structure": "纯白单/双层纸杯 + 透明冷饮杯 + 豆袋",
+      "style_archetype": "绝对纯粹符号极简",
+      "palette": {
+        "ground_hex": "#FFFFFF",
+        "secondary_hex": "#E6E0D4",
+        "accent_hex": "#6B4E35",
+        "ink_hex": "#161616",
+        "ratio": "82:8:5:5"
+      },
+      "typography": {
+        "hierarchy": "1级（唯一巨型 % 符号）",
+        "font_style": "几何双圆斜杠超级符号（源自咖啡豆意象）",
+        "scale_ratio": 2.0
+      },
+      "layout": {
+        "grid_type": "单点居中绝对留白",
+        "whitespace_pct": 80,
+        "focal_pct": 14,
+        "margin_pct": 20
+      },
+      "hero_visual": "极简 % 符号独立悬浮于大片纯净白底",
+      "craft_materials": ["纯白高挺原浆纸杯", "高透PET冷杯", "哑光厚磅白豆袋"],
+      "aesthetic_takeaway": "将人类熟知的百分号重塑为两颗咖啡豆与枝干的品牌图腾，达成全球零语言障碍识别。",
+      "anti_pattern_avoided": "避免冗余标语稀释单一符号的记忆穿透力。"
+    },
+    {
+      "id": "I10-017",
+      "rank": 17,
+      "project_name": "La Cabra 北欧陶土极简豆盒",
+      "brand": "La Cabra Coffee Roasters",
+      "studio_or_designer": "La Cabra 内部设计团队",
+      "source_platform": "Behance / 全球北欧咖啡经典",
+      "year_or_award": "北欧烘焙包装审美风向标",
+      "region": "丹麦奥胡斯 / 纽约",
+      "box_structure": "折叠卡纸单品豆盒 + 素色小袋",
+      "style_archetype": "北欧暖调陶土极简",
+      "palette": {
+        "ground_hex": "#EFE9DF",
+        "secondary_hex": "#B66F4D",
+        "accent_hex": "#2F3530",
+        "ink_hex": "#211E1B",
+        "ratio": "64:20:8:8"
+      },
+      "typography": {
+        "hierarchy": "3级（山羊小徽>产区名称>3个风味词）",
+        "font_style": "极简轻盈人文无衬线体",
+        "scale_ratio": 1.48
+      },
+      "layout": {
+        "grid_type": "左下对齐呼吸留白网格",
+        "whitespace_pct": 62,
+        "focal_pct": 20,
+        "margin_pct": 15
+      },
+      "hero_visual": "温润陶土棕与浅米白构筑北欧面包房般的自然松弛感",
+      "craft_materials": ["未涂布再生艺术纸盒", "无铝环保内袋", "单色哑墨细印"],
+      "aesthetic_takeaway": "在冰冷北欧极简中注入陶土暖意与天然粗糙纸感，极度舒适耐看。",
+      "anti_pattern_avoided": "避免过度惨白冷硬医院式科技感。"
+    },
+    {
+      "id": "I10-018",
+      "rank": 18,
+      "project_name": "April Coffee 哥本哈根画廊方盒",
+      "brand": "April Coffee Copenhagen",
+      "studio_or_designer": "Patrik Rolf / April 设计团队",
+      "source_platform": "北欧设计典范 / Behance",
+      "year_or_award": "2020-2025 欧洲精品豆盒标杆",
+      "region": "丹麦哥本哈根",
+      "box_structure": "极简哑白/淡彩抽拉纸盒 + 密封豆袋",
+      "style_archetype": "建筑画廊极简主义",
+      "palette": {
+        "ground_hex": "#F4F2EE",
+        "secondary_hex": "#D5C5B5",
+        "accent_hex": "#2E3A40",
+        "ink_hex": "#1B1B1B",
+        "ratio": "70:16:8:6"
+      },
+      "typography": {
+        "hierarchy": "2级（April细标>单一产区信息行）",
+        "font_style": "极克制现代无衬线宽字距",
+        "scale_ratio": 1.45
+      },
+      "layout": {
+        "grid_type": "极简水平线分割画廊网格",
+        "whitespace_pct": 68,
+        "focal_pct": 16,
+        "margin_pct": 16
+      },
+      "hero_visual": "极轻柔粉彩边条标识季节产区如美术馆图录",
+      "craft_materials": ["重磅FSC无涂布卡纸", "极细烫印/压凹", "全可回收豆袋"],
+      "aesthetic_takeaway": "用美术馆画册般的克制秩序体现浅烘花果调咖啡的精细透明风味。",
+      "anti_pattern_avoided": "避免浓重油腻配色与过度装饰边框。"
+    },
+    {
+      "id": "I10-019",
+      "rank": 19,
+      "project_name": "DAK Coffee Roasters 艺术限量插画盒",
+      "brand": "DAK Coffee Roasters",
+      "studio_or_designer": "Valery Lemay 等合作插画师",
+      "source_platform": "Behance / 欧洲精品咖啡热榜",
+      "year_or_award": "2022-2025 收藏级咖啡盒现象级设计",
+      "region": "荷兰阿姆斯特丹",
+      "box_structure": "正方形全彩艺术纸盒（类似香水/糖果盒）",
+      "style_archetype": "超现实波普收藏插画",
+      "palette": {
+        "ground_hex": "#FAF5EA",
+        "secondary_hex": "#E65A6D",
+        "accent_hex": "#2E8A7D",
+        "ink_hex": "#1E1C21",
+        "ratio": "44:26:18:12"
+      },
+      "typography": {
+        "hierarchy": "3级（趣味风味名>主插画>烘焙参数底栏）",
+        "font_style": "活泼现代几何粗体配圆角副标",
+        "scale_ratio": 1.62
+      },
+      "layout": {
+        "grid_type": "全幅画框插画 + 顶/底色条",
+        "whitespace_pct": 28,
+        "focal_pct": 52,
+        "margin_pct": 8
+      },
+      "hero_visual": "为每款风味定制独特鲜艳的现代艺术故事插画",
+      "craft_materials": ["哑光触感艺术卡纸", "全彩高色域专印", "铝箔保鲜内袋"],
+      "aesthetic_takeaway": "把咖啡豆盒变成让人舍不得扔掉的桌面微型画展，社交平台晒单率极高。",
+      "anti_pattern_avoided": "避免同质化黑白性冷淡导致千店一面审美疲劳。"
+    },
+    {
+      "id": "I10-020",
+      "rank": 20,
+      "project_name": "Friedhats 反咖啡常规色彩瓶罐",
+      "brand": "Friedhats Coffee Roasters",
+      "studio_or_designer": "Ivo Janss (艺术指导)",
+      "source_platform": "Behance / 欧洲设计媒体精选",
+      "year_or_award": "阿姆斯特丹最具辨识度咖啡罐",
+      "region": "荷兰阿姆斯特丹",
+      "box_structure": "可重复利用高密度圆柱环保罐（非软袋）",
+      "style_archetype": "反叛波普涂鸦拼贴",
+      "palette": {
+        "ground_hex": "#F4D35E",
+        "secondary_hex": "#E84A5F",
+        "accent_hex": "#1E3A8A",
+        "ink_hex": "#161616",
+        "ratio": "42:28:18:12"
+      },
+      "typography": {
+        "hierarchy": "2级（Friedhats波普字标>幽默角色插画）",
+        "font_style": "街头感手工变体粗黑字体",
+        "scale_ratio": 1.68
+      },
+      "layout": {
+        "grid_type": "全罐环绕不规则拼贴网格",
+        "whitespace_pct": 24,
+        "focal_pct": 54,
+        "margin_pct": 6
+      },
+      "hero_visual": "遵循“画面绝不出现咖啡元素”铁律的奇幻怪诞角色",
+      "craft_materials": ["100%可循环再生PET圆罐", "耐刮哑面彩色环贴", "环保旋盖防潮"],
+      "aesthetic_takeaway": "逆行业常识而行，以极具戏剧张力的怪诞波普贴标建立无可替代的品牌个性。",
+      "anti_pattern_avoided": "避免陷入“咖啡=咖啡豆+木桌+蒸汽”的陈词滥调。"
+    },
+    {
+      "id": "I10-021",
+      "rank": 21,
+      "project_name": "Sey Coffee 布鲁克林植物淡彩豆盒",
+      "brand": "Sey Coffee",
+      "studio_or_designer": "Sey 内部视觉团队",
+      "source_platform": "Sprudge / 美国精品咖啡审美标杆",
+      "year_or_award": "纽约精品咖啡极简天花板",
+      "region": "美国纽约布鲁克林",
+      "box_structure": "纯白抽屉盒/平盒 + 粉彩植物标签",
+      "style_archetype": "柔和光影自然粉彩",
+      "palette": {
+        "ground_hex": "#F8F7F4",
+        "secondary_hex": "#D5DFE2",
+        "accent_hex": "#E2B5A8",
+        "ink_hex": "#2B2D2F",
+        "ratio": "70:15:9:6"
+      },
+      "typography": {
+        "hierarchy": "3级（SEY极简标>庄园与品种>产季微标）",
+        "font_style": "清秀等宽数字与轻盈人文无衬线",
+        "scale_ratio": 1.44
+      },
+      "layout": {
+        "grid_type": "极简宽留白底部渐变色带",
+        "whitespace_pct": 66,
+        "focal_pct": 18,
+        "margin_pct": 15
+      },
+      "hero_visual": "如晨雾般轻盈的季节水彩渐变对应单一产区微气候",
+      "craft_materials": ["环保无氯白卡", "柔和渐变专色印刷", "可回收拉链内袋"],
+      "aesthetic_takeaway": "用空气感低饱和粉彩直接可视化轻烘焙咖啡的花香与纯净酸质。",
+      "anti_pattern_avoided": "避免暗黑厚重深烘视觉误导浅烘透明口感。"
+    },
+    {
+      "id": "I10-022",
+      "rank": 22,
+      "project_name": "MStand 水泥工业解构极简杯",
+      "brand": "MStand",
+      "studio_or_designer": "MStand 品牌设计团队",
+      "source_platform": "站酷 / 商业咖啡空间视觉标杆",
+      "year_or_award": "2020-2025 都市工业风咖啡代表",
+      "region": "中国上海",
+      "box_structure": "黑白双层纸杯 + 几何金属周边与保温袋",
+      "style_archetype": "冷冽水泥工业解构",
+      "palette": {
+        "ground_hex": "#1B1B1B",
+        "secondary_hex": "#E8E8E6",
+        "accent_hex": "#8F9396",
+        "ink_hex": "#FFFFFF",
+        "ratio": "62:24:8:6"
+      },
+      "typography": {
+        "hierarchy": "2级（MStand建筑标>功能标签）",
+        "font_style": "棱角分明几何现代无衬线大写",
+        "scale_ratio": 1.65
+      },
+      "layout": {
+        "grid_type": "建筑立面极简切割网格",
+        "whitespace_pct": 60,
+        "focal_pct": 22,
+        "margin_pct": 14
+      },
+      "hero_visual": "极致黑白灰冷色调配硬朗金属感配件成街头打卡符号",
+      "craft_materials": ["重磅哑黑淋膜纸杯", "激光蚀刻铝制保温杯", "Tyvek杜邦纸手提袋"],
+      "aesthetic_takeaway": "将咖啡杯升级为可出街的极简黑白穿搭单品，精准收割一二线都市审美流量。",
+      "anti_pattern_avoided": "避免廉价温暖褐色纸杯混迹于街头无存在感。"
+    },
+    {
+      "id": "I10-023",
+      "rank": 23,
+      "project_name": "Seesaw Coffee 艺术色彩精品挂耳",
+      "brand": "Seesaw Coffee",
+      "studio_or_designer": "Seesaw 品牌设计团队",
+      "source_platform": "站酷 / 国内精品咖啡先驱案例",
+      "year_or_award": "2019-2024 色彩叙事咖啡标杆",
+      "region": "中国上海",
+      "box_structure": "高彩艺术挂耳盒 + 趣味联名外带杯",
+      "style_archetype": "都市人文插画波普",
+      "palette": {
+        "ground_hex": "#F4EFE6",
+        "secondary_hex": "#255873",
+        "accent_hex": "#E06D44",
+        "ink_hex": "#1B1E20",
+        "ratio": "50:26:14:10"
+      },
+      "typography": {
+        "hierarchy": "3级（Seesaw字标>风味短句>冲煮参数）",
+        "font_style": "明朗几何无衬线体配轻松插画标题",
+        "scale_ratio": 1.58
+      },
+      "layout": {
+        "grid_type": "趣味图形色块对称网格",
+        "whitespace_pct": 40,
+        "focal_pct": 36,
+        "margin_pct": 10
+      },
+      "hero_visual": "大胆明快插画结合趣味文案演绎“有创意的咖啡日常”",
+      "craft_materials": ["FSC环保白卡盒", "哑光覆膜防潮", "充氮单袋挂耳"],
+      "aesthetic_takeaway": "让专业精品咖啡变得轻松友好且充满设计杂志感，成功拓宽大众年轻客群。",
+      "anti_pattern_avoided": "避免装腔作势的暗沉酒吧风咖啡包装。"
+    },
+    {
+      "id": "I10-024",
+      "rank": 24,
+      "project_name": "瑞幸咖啡 现象级IP联名爆款杯套",
+      "brand": "瑞幸咖啡 (Luckin Coffee)",
+      "studio_or_designer": "瑞幸品牌中心 / 联合IP设计方",
+      "source_platform": "站酷 / 数英网营销设计标杆",
+      "year_or_award": "2023-2025 酱香拿铁/线条小狗/黑神话现象级",
+      "region": "中国厦门/北京",
+      "box_structure": "标准化双层热杯 + 高光频次联名纸袋与杯套",
+      "style_archetype": "国民级IP波普社交货币",
+      "palette": {
+        "ground_hex": "#162A6E",
+        "secondary_hex": "#FFFFFF",
+        "accent_hex": "#D8B372",
+        "ink_hex": "#FFFFFF",
+        "ratio": "54:28:12:6"
+      },
+      "typography": {
+        "hierarchy": "3级（联名主视觉/金句>瑞幸鹿标>品名标签）",
+        "font_style": "高对比醒目粗黑与联名专属字体系统",
+        "scale_ratio": 1.65
+      },
+      "layout": {
+        "grid_type": "强视觉焦点对称社交拍照构图",
+        "whitespace_pct": 34,
+        "focal_pct": 44,
+        "margin_pct": 8
+      },
+      "hero_visual": "极强反差的克莱因蓝鹿标底盘无缝承载国民级IP视觉",
+      "craft_materials": ["高效率标准化淋膜杯", "牛皮纸/铜版联名手提袋", "定制纹理贴纸"],
+      "aesthetic_takeaway": "以标准化低成本包材载体叠加高频顶级IP设计，创造亿级自传播社交杠杆。",
+      "anti_pattern_avoided": "避免联名只贴一张廉价小贴纸毫无视觉诚意。"
+    },
+    {
+      "id": "I10-025",
+      "rank": 25,
+      "project_name": "Buddyrich 里奇咖啡 街头字体解构包装",
+      "brand": "Buddyrich Coffee (里奇咖啡)",
+      "studio_or_designer": "Buddyrich 合作设计工作室",
+      "source_platform": "iF Design Award",
+      "year_or_award": "iF 设计金质奖 (Gold Award)",
+      "region": "中国",
+      "box_structure": "高彩街头感咖啡礼盒与单品袋",
+      "style_archetype": "街头潮流字体解构",
+      "palette": {
+        "ground_hex": "#1C1C1C",
+        "secondary_hex": "#E7E2D6",
+        "accent_hex": "#F05A28",
+        "ink_hex": "#F8F6F2",
+        "ratio": "52:26:14:8"
+      },
+      "typography": {
+        "hierarchy": "3级（解构粗体展示字>街头插画标>说明）",
+        "font_style": "打破基线的先锋实验粗黑字体",
+        "scale_ratio": 1.78
+      },
+      "layout": {
+        "grid_type": "打破网格的斜切重叠潮流版式",
+        "whitespace_pct": 30,
+        "focal_pct": 46,
+        "margin_pct": 8
+      },
+      "hero_visual": "极具律动感的超大解构字体与现代街头插画叠加",
+      "craft_materials": ["重磅特种触感纸", "高饱和橘红专色丝印", "精密模切结构"],
+      "aesthetic_takeaway": "证明中国独立咖啡包装完全可以用前沿字体设计斩获 iF 最高金质奖。",
+      "anti_pattern_avoided": "避免墨守成规的居中对称老派咖啡袋。"
+    },
+    {
+      "id": "I10-026",
+      "rank": 26,
+      "project_name": "隅田川咖啡 充氮锁鲜挂耳小红袋",
+      "brand": "隅田川咖啡 (Tasogare)",
+      "studio_or_designer": "隅田川品牌视觉团队",
+      "source_platform": "站酷 / 电商爆款咖啡视觉",
+      "year_or_award": "挂耳咖啡锁鲜品类视觉标杆",
+      "region": "中国杭州 / 日本",
+      "box_structure": "高识别红色挂耳方盒 + 充氮铝膜小包",
+      "style_archetype": "日系简洁强货架识别",
+      "palette": {
+        "ground_hex": "#F7F5F0",
+        "secondary_hex": "#C83228",
+        "accent_hex": "#232323",
+        "ink_hex": "#1B1B1B",
+        "ratio": "52:30:10:8"
+      },
+      "typography": {
+        "hierarchy": "3级（隅田川大标>锁鲜指标>风味分级）",
+        "font_style": "干净有力日系粗黑体",
+        "scale_ratio": 1.62
+      },
+      "layout": {
+        "grid_type": "强色彩条块划分货架网格",
+        "whitespace_pct": 40,
+        "focal_pct": 34,
+        "margin_pct": 10
+      },
+      "hero_visual": "明快利落的日式红色块面配合清晰风味数值图标",
+      "craft_materials": ["充氮阻隔铝箔单袋", "高挺度彩色卡纸盒", "易撕锯齿工艺"],
+      "aesthetic_takeaway": "以极简高对比红黑配色直击“充氮锁鲜”卖点，在电商缩略图中具备极强穿透力。",
+      "anti_pattern_avoided": "避免卖点堆满画面在手机端缩略图完全糊成一团。"
+    },
+    {
+      "id": "I10-027",
+      "rank": 27,
+      "project_name": "Grid Coffee 单一产地极简纯黑杯",
+      "brand": "Grid Coffee",
+      "studio_or_designer": "Grid Coffee 品牌团队",
+      "source_platform": "站酷 / 国内精品单品咖啡标杆",
+      "year_or_award": "2022-2025 极简建筑网格代表",
+      "region": "中国北京",
+      "box_structure": "极简黑白网格豆盒 + 磨砂冷饮杯",
+      "style_archetype": "瑞士网格理性单品主义",
+      "palette": {
+        "ground_hex": "#161616",
+        "secondary_hex": "#F5F4F0",
+        "accent_hex": "#7D7D7A",
+        "ink_hex": "#FFFFFF",
+        "ratio": "64:22:8:6"
+      },
+      "typography": {
+        "hierarchy": "3级（GRID标>单一产地参数表>网格刻度）",
+        "font_style": "冷峻等宽瑞士网格字体",
+        "scale_ratio": 1.52
+      },
+      "layout": {
+        "grid_type": "精密像素级基准网格",
+        "whitespace_pct": 58,
+        "focal_pct": 22,
+        "margin_pct": 12
+      },
+      "hero_visual": "用克制的黑白经纬细线结构表达“单一产地纯黑咖啡”态度",
+      "craft_materials": ["哑黑特种压纹纸盒", "白墨精细丝印网格", "高透磨砂杯"],
+      "aesthetic_takeaway": "名副其实把“Grid（网格）”做成全链路视觉语言，极度克制理智。",
+      "anti_pattern_avoided": "避免廉价奶咖糖浆式的五彩斑斓装饰。"
+    },
+    {
+      "id": "I10-028",
+      "rank": 28,
+      "project_name": "鹰集咖啡 (S.Engine) 工业精密冷萃罐",
+      "brand": "鹰集咖啡 (S.Engine)",
+      "studio_or_designer": "鹰集品牌设计团队",
+      "source_platform": "站酷 / 上海精品咖啡标杆",
+      "year_or_award": "2020-2024 精致冷萃与小罐标杆",
+      "region": "中国上海",
+      "box_structure": "几何切面冻干小罐 + 透明冷萃玻璃瓶",
+      "style_archetype": "轻工业精密美学",
+      "palette": {
+        "ground_hex": "#F2F0EC",
+        "secondary_hex": "#2B3036",
+        "accent_hex": "#C47D3E",
+        "ink_hex": "#1B1D1F",
+        "ratio": "56:24:12:8"
+      },
+      "typography": {
+        "hierarchy": "3级（S.Engine几何标>风味数字>产地）",
+        "font_style": "硬朗工业无衬线体配数字标尺",
+        "scale_ratio": 1.58
+      },
+      "layout": {
+        "grid_type": "工程制图式对称网格",
+        "whitespace_pct": 48,
+        "focal_pct": 30,
+        "margin_pct": 12
+      },
+      "hero_visual": "如机械引擎零件般规整精致的铝罐阵列与琥珀液色",
+      "craft_materials": ["哑光金属铝罐", "定制凹凸瓶肩", "特种棉卡外盒"],
+      "aesthetic_takeaway": "把咖啡烘焙的科学精密感具象为引擎刻度，打造上海都市理智感。",
+      "anti_pattern_avoided": "避免圆滑甜腻的少女风误导精品烘焙专业度。"
+    },
+    {
+      "id": "I10-029",
+      "rank": 29,
+      "project_name": "时萃 SECRE 小甜圈便携滤挂咖啡",
+      "brand": "时萃 (SECRE)",
+      "studio_or_designer": "时萃品牌设计团队",
+      "source_platform": "站酷 / 新锐便利咖啡代表",
+      "year_or_award": "2019-2023 形态创新获奖代表",
+      "region": "中国深圳",
+      "box_structure": "甜甜圈环形卡盘挂耳 + 彩色信封盒",
+      "style_archetype": "明快几何趣味便利",
+      "palette": {
+        "ground_hex": "#F9F6EE",
+        "secondary_hex": "#D85348",
+        "accent_hex": "#3B7A6D",
+        "ink_hex": "#1F1D1B",
+        "ratio": "50:26:14:10"
+      },
+      "typography": {
+        "hierarchy": "3级（口味主标题>编号>冲泡步骤图）",
+        "font_style": "圆润几何现代黑体",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "圆形中心构图+图文指引",
+        "whitespace_pct": 42,
+        "focal_pct": 36,
+        "margin_pct": 10
+      },
+      "hero_visual": "打破方形挂耳的圆形甜甜圈卡纸支架适配各种杯口",
+      "craft_materials": ["食品级加厚卡纸环", "耐高温无纺滤袋", "哑光彩印抽屉盒"],
+      "aesthetic_takeaway": "同时解决了挂耳浸水痛点与高颜值记忆点，是结构微创新的优秀样本。",
+      "anti_pattern_avoided": "避免千篇一律的长方形纸耳易掉入杯中的糟糕体验。"
+    },
+    {
+      "id": "I10-030",
+      "rank": 30,
+      "project_name": "Tobutorino Baisenjo 飞鸟焙煎礼盒",
+      "brand": "Tobutorino Baisenjo (飛ぶ鳥の焙煎所)",
+      "studio_or_designer": "日本独立包装工作室",
+      "source_platform": "Topawards Asia",
+      "year_or_award": "Topawards Asia 获奖",
+      "region": "日本",
+      "box_structure": "特种纸折叠咖啡礼品盒",
+      "style_archetype": "日式飞鸟诗意极简",
+      "palette": {
+        "ground_hex": "#F4F0E6",
+        "secondary_hex": "#4D6373",
+        "accent_hex": "#B58A52",
+        "ink_hex": "#212529",
+        "ratio": "64:20:8:8"
+      },
+      "typography": {
+        "hierarchy": "2级（飞鸟主纹样>细腻日文烘焙所名）",
+        "font_style": "清朗细明朝体配优雅留白",
+        "scale_ratio": 1.5
+      },
+      "layout": {
+        "grid_type": "诗意偏轴留白构图",
+        "whitespace_pct": 62,
+        "focal_pct": 22,
+        "margin_pct": 15
+      },
+      "hero_visual": "展翅飞鸟剪影压纹传达新鲜烘焙香气随风飘散的意境",
+      "craft_materials": ["高质感纤维美术纸", "压凹凹凸羽毛线", "环保水性专印"],
+      "aesthetic_takeaway": "将看不见的咖啡香气转译为“飞鸟振翅”的轻盈动势，情感极度克制高级。",
+      "anti_pattern_avoided": "避免直白画满冒烟咖啡杯的俗气表现。"
+    },
+    {
+      "id": "I10-031",
+      "rank": 31,
+      "project_name": "Sniite Coffee Beans 极简豆袋",
+      "brand": "Sniite Coffee",
+      "studio_or_designer": "Sniite 合作设计工作室",
+      "source_platform": "Topawards Asia",
+      "year_or_award": "Topawards Asia 获奖",
+      "region": "日本",
+      "box_structure": "极简素面带气阀立式豆袋",
+      "style_archetype": "当代静谧日系机能",
+      "palette": {
+        "ground_hex": "#ECE8DF",
+        "secondary_hex": "#2E2B27",
+        "accent_hex": "#8F9E84",
+        "ink_hex": "#1B1917",
+        "ratio": "66:18:8:8"
+      },
+      "typography": {
+        "hierarchy": "2级（极简品牌字标>产区微标）",
+        "font_style": "现代几何细黑体",
+        "scale_ratio": 1.5
+      },
+      "layout": {
+        "grid_type": "底对齐极简呼吸网格",
+        "whitespace_pct": 64,
+        "focal_pct": 18,
+        "margin_pct": 15
+      },
+      "hero_visual": "温润中性灰米底色与微缩豆标构成安静高级陈列",
+      "craft_materials": ["哑光纸感复合袋", "极细单向阀", "低墨量环保印"],
+      "aesthetic_takeaway": "少即是多，让纸质哑面触感与整齐划一的排印成为最强品质背书。",
+      "anti_pattern_avoided": "避免过度复杂的渐变与无意义的斜条装饰。"
+    },
+    {
+      "id": "I10-032",
+      "rank": 32,
+      "project_name": "UCC Coffee Style Bouquet 花束礼盒",
+      "brand": "UCC (上岛咖啡)",
+      "studio_or_designer": "UCC 创意包装团队",
+      "source_platform": "JPDA (日本包装设计奖)",
+      "year_or_award": "JPDA 获奖精选",
+      "region": "日本神户",
+      "box_structure": "花束锥形/盒装多口味咖啡伴手礼",
+      "style_archetype": "浪漫生活花艺礼赠",
+      "palette": {
+        "ground_hex": "#F8F3EC",
+        "secondary_hex": "#D49B96",
+        "accent_hex": "#5E7C64",
+        "ink_hex": "#2B2523",
+        "ratio": "58:22:12:8"
+      },
+      "typography": {
+        "hierarchy": "3级（Bouquet主题>口感花语>编号）",
+        "font_style": "优雅花体衬线结合干净无衬线",
+        "scale_ratio": 1.54
+      },
+      "layout": {
+        "grid_type": "放射式花束展开布局",
+        "whitespace_pct": 46,
+        "focal_pct": 34,
+        "margin_pct": 12
+      },
+      "hero_visual": "把日常咖啡小包组合包裹成一束可送人的优雅花束",
+      "craft_materials": ["花纹特种包装纸", "棉质丝带束口", "彩色单包风味袋"],
+      "aesthetic_takeaway": "彻底改写咖啡的送礼场景，从商务拜访变成浪漫生活仪式。",
+      "anti_pattern_avoided": "避免沉闷老旧棕黑方盒难以触动年轻送礼群体。"
+    },
+    {
+      "id": "I10-033",
+      "rank": 33,
+      "project_name": "Process Coffee 极简黑白艺术豆袋",
+      "brand": "Process Coffee",
+      "studio_or_designer": "Angel & Anchor",
+      "source_platform": "Dieline Awards Shortlist",
+      "year_or_award": "2022 Dieline Awards 入围精选",
+      "region": "英国贝尔法斯特",
+      "box_structure": "全彩极简平底复合豆袋",
+      "style_archetype": "极简排印当代海报",
+      "palette": {
+        "ground_hex": "#F0EDE6",
+        "secondary_hex": "#1B1B1B",
+        "accent_hex": "#D94330",
+        "ink_hex": "#151515",
+        "ratio": "58:26:10:6"
+      },
+      "typography": {
+        "hierarchy": "3级（巨幅垂直字符>产地信息>烘豆厂小标）",
+        "font_style": "现代高冲击粗体无衬线",
+        "scale_ratio": 1.72
+      },
+      "layout": {
+        "grid_type": "垂直满版文字海报网格",
+        "whitespace_pct": 46,
+        "focal_pct": 34,
+        "margin_pct": 10
+      },
+      "hero_visual": "将豆袋正面变成极具张力的瑞士现代主义展览海报",
+      "craft_materials": ["哑面回收复合膜", "高密度专色印刷", "定制贴纸参数栏"],
+      "aesthetic_takeaway": "零多余插画，仅凭字重对比、网格与一抹朱红即成就令人过目难忘的锋利美学。",
+      "anti_pattern_avoided": "避免无力的小字居中排列毫无视觉冲击。"
+    },
+    {
+      "id": "I10-034",
+      "rank": 34,
+      "project_name": "Tim Wendelboe 北欧极简纯色豆袋",
+      "brand": "Tim Wendelboe",
+      "studio_or_designer": "奥斯陆合作设计团队",
+      "source_platform": "全球浅烘精品咖啡标杆",
+      "year_or_award": "世界咖啡师冠军旗舰视觉",
+      "region": "挪威奥斯陆",
+      "box_structure": "哑面单一材料极简阀袋",
+      "style_archetype": "斯堪的纳维亚绝对理性",
+      "palette": {
+        "ground_hex": "#EFECE6",
+        "secondary_hex": "#3B3936",
+        "accent_hex": "#8B5E3C",
+        "ink_hex": "#1C1A18",
+        "ratio": "68:18:8:6"
+      },
+      "typography": {
+        "hierarchy": "3级（庄园名>国家产区>风味描述）",
+        "font_style": "极简清晰人文无衬线体",
+        "scale_ratio": 1.48
+      },
+      "layout": {
+        "grid_type": "左对齐严格列表网格",
+        "whitespace_pct": 62,
+        "focal_pct": 18,
+        "margin_pct": 14
+      },
+      "hero_visual": "极素净的纸质触感袋身与精准透明农户溯源表",
+      "craft_materials": ["环保再生纸感袋", "最小化油墨覆盖率", "单色丝印标签"],
+      "aesthetic_takeaway": "尊重咖农高于炫耀设计，把包装视觉让位给透明真实的产地与年份故事。",
+      "anti_pattern_avoided": "避免浮夸鎏金特效与喧宾夺主的商业噱头。"
+    },
+    {
+      "id": "I10-035",
+      "rank": 35,
+      "project_name": "Heart Coffee Roasters 极简白袋色条",
+      "brand": "Heart Coffee Roasters",
+      "studio_or_designer": "Heart 内部设计团队",
+      "source_platform": "Behance / 波特兰咖啡经典",
+      "year_or_award": "美西极简咖啡包装标杆",
+      "region": "美国波特兰",
+      "box_structure": "纯白平底豆袋 + 底部彩色色带贴标",
+      "style_archetype": "极简白底几何色标",
+      "palette": {
+        "ground_hex": "#FFFFFF",
+        "secondary_hex": "#D94F3D",
+        "accent_hex": "#232323",
+        "ink_hex": "#1A1A1A",
+        "ratio": "72:14:8:6"
+      },
+      "typography": {
+        "hierarchy": "2级（HEART手绘小标>产地色条文字）",
+        "font_style": "轻巧手写标配干净几何无衬线",
+        "scale_ratio": 1.5
+      },
+      "layout": {
+        "grid_type": "大片纯白上部+底部信息色带",
+        "whitespace_pct": 70,
+        "focal_pct": 16,
+        "margin_pct": 14
+      },
+      "hero_visual": "极净纯白主袋上整齐排列的微型红色心跳logo",
+      "craft_materials": ["哑白可回收复合膜", "高彩专色风味腰标", "精密排气阀"],
+      "aesthetic_takeaway": "用极其经济高效的“白袋+彩色标”方案实现十余年历久弥新的精品店高级感。",
+      "anti_pattern_avoided": "避免满版花哨底纹掩盖品牌简洁轮廓。"
+    },
+    {
+      "id": "I10-036",
+      "rank": 36,
+      "project_name": "Stumptown Coffee 复古工匠冷萃瓶",
+      "brand": "Stumptown Coffee Roasters",
+      "studio_or_designer": "Stumptown / 合作设计工作室",
+      "source_platform": "The Dieline / 经典饮料包装",
+      "year_or_award": "全球冷萃瓶装鼻祖级经典",
+      "region": "美国波特兰",
+      "box_structure": "琥珀色药剂短颈玻璃冷萃瓶（Stubby）",
+      "style_archetype": "美式复古啤酒工匠",
+      "palette": {
+        "ground_hex": "#5C331A",
+        "secondary_hex": "#F1E6D0",
+        "accent_hex": "#B83B2A",
+        "ink_hex": "#1E1915",
+        "ratio": "56:26:10:8"
+      },
+      "typography": {
+        "hierarchy": "3级（COLD BREW复古弧字>马蹄铁徽章>容量）",
+        "font_style": "美式复古木刻衬线与粗黑无衬线",
+        "scale_ratio": 1.62
+      },
+      "layout": {
+        "grid_type": "复古工匠酒标居中对称",
+        "whitespace_pct": 34,
+        "focal_pct": 42,
+        "margin_pct": 10
+      },
+      "hero_visual": "避光琥珀矮胖玻璃瓶配合复古啤酒皇冠盖",
+      "craft_materials": ["UV阻隔琥珀玻璃瓶", "复古皇冠金属压盖", "防水纹理纸酒标"],
+      "aesthetic_takeaway": "借用精酿啤酒的矮胖玻璃瓶型开创了即饮冷萃咖啡的硬核酷感。",
+      "anti_pattern_avoided": "避免甜腻塑料奶茶瓶让黑咖丧失醇厚质感。"
+    },
+    {
+      "id": "I10-037",
+      "rank": 37,
+      "project_name": "Intelligentsia Coffee 复古星徽红袋",
+      "brand": "Intelligentsia Coffee",
+      "studio_or_designer": "Intelligentsia 品牌团队",
+      "source_platform": "全球精品咖啡历史标杆",
+      "year_or_award": "芝加哥第三波先驱经典",
+      "region": "美国芝加哥",
+      "box_structure": "经典鲜红哑光复合豆袋",
+      "style_archetype": "学院复古红星徽章",
+      "palette": {
+        "ground_hex": "#B82925",
+        "secondary_hex": "#1B1B1B",
+        "accent_hex": "#E8D5B0",
+        "ink_hex": "#FFFFFF",
+        "ratio": "62:20:10:8"
+      },
+      "typography": {
+        "hierarchy": "3级（翼星红徽>Intelligentsia衬线标>产地）",
+        "font_style": "经典美式报刊衬线与大写无衬线",
+        "scale_ratio": 1.56
+      },
+      "layout": {
+        "grid_type": "中轴学院纹章网格",
+        "whitespace_pct": 40,
+        "focal_pct": 34,
+        "margin_pct": 12
+      },
+      "hero_visual": "极高辨识度的复古翼星与经典深绯红底色",
+      "craft_materials": ["哑光红复合阀袋", "米白棉感贴标", "防氧化自封条"],
+      "aesthetic_takeaway": "证明浓郁学院红与翼星图腾结合能穿越二十年依旧是全球精品咖啡馆标配。",
+      "anti_pattern_avoided": "避免廉价大红无层次感缺少复古印刷韵味。"
+    },
+    {
+      "id": "I10-038",
+      "rank": 38,
+      "project_name": "Counter Culture Coffee 色彩风味系豆袋",
+      "brand": "Counter Culture Coffee",
+      "studio_or_designer": "Counter Culture 设计团队",
+      "source_platform": "Sprudge / Packaging of the World",
+      "year_or_award": "美国可持续烘焙标杆",
+      "region": "美国北卡罗来纳",
+      "box_structure": "高彩分类环保豆袋",
+      "style_archetype": "现代学院色块风味系",
+      "palette": {
+        "ground_hex": "#F4F1EA",
+        "secondary_hex": "#1E4C6B",
+        "accent_hex": "#E39B3D",
+        "ink_hex": "#1C1B19",
+        "ratio": "52:26:14:8"
+      },
+      "typography": {
+        "hierarchy": "3级（产区大标题>三词风味轮>透明采购标识）",
+        "font_style": "爽朗人文无衬线体",
+        "scale_ratio": 1.6
+      },
+      "layout": {
+        "grid_type": "对称信息腰带划分网格",
+        "whitespace_pct": 44,
+        "focal_pct": 32,
+        "margin_pct": 10
+      },
+      "hero_visual": "简洁几何风味图标与一目了然的采购透明数据",
+      "craft_materials": ["植物基环保豆袋", "水性油墨印刷", "单向排气阀"],
+      "aesthetic_takeaway": "通过色彩编码帮助零售消费者在3秒内读懂单品果酸与坚果调性差异。",
+      "anti_pattern_avoided": "避免满篇小字产区故事却缺少快速口味识别。"
+    },
+    {
+      "id": "I10-039",
+      "rank": 39,
+      "project_name": "illy 经典银红圆柱金属咖啡罐",
+      "brand": "illy (意利咖啡)",
+      "studio_or_designer": "illy 设计与艺术典藏团队",
+      "source_platform": "Red Dot / 全球工业设计经典",
+      "year_or_award": "意大利百年工业设计图标",
+      "region": "意大利的里雅斯特",
+      "box_structure": "加压氮气保护圆柱金属铁罐",
+      "style_archetype": "意式经典工业极简",
+      "palette": {
+        "ground_hex": "#C9CACB",
+        "secondary_hex": "#D42027",
+        "accent_hex": "#212121",
+        "ink_hex": "#FFFFFF",
+        "ratio": "68:18:8:6"
+      },
+      "typography": {
+        "hierarchy": "2级（小红方框手写illy>烘焙度色环）",
+        "font_style": "经典手写感白字嵌入正红方块",
+        "scale_ratio": 1.7
+      },
+      "layout": {
+        "grid_type": "银色极简柱体+单点红方框",
+        "whitespace_pct": 66,
+        "focal_pct": 20,
+        "margin_pct": 14
+      },
+      "hero_visual": "冷峻拉丝金属银罐身与极具爆发力的正红illy方印",
+      "craft_materials": ["拉丝钢/铝加压密封罐", "精密丝印红标", "可无限循环金属体"],
+      "aesthetic_takeaway": "金属加压保鲜技术与极简红银对比融为一体，堪称跨越半个世纪的工业圣杯。",
+      "anti_pattern_avoided": "避免廉价铁皮罐印满风景画掩盖金属自身质感。"
+    },
+    {
+      "id": "I10-040",
+      "rank": 40,
+      "project_name": "Manner Coffee 极简牛皮纸袋与保温杯",
+      "brand": "Manner Coffee",
+      "studio_or_designer": "Manner 品牌设计团队",
+      "source_platform": "站酷 / 都市高效咖啡视觉标杆",
+      "year_or_award": "2020-2025 上海街头极简代表",
+      "region": "中国上海",
+      "box_structure": "本色牛皮纸外带袋 + 极简白/黑杯",
+      "style_archetype": "实用主义高冷极简",
+      "palette": {
+        "ground_hex": "#C4A47C",
+        "secondary_hex": "#1B1B1B",
+        "accent_hex": "#FFFFFF",
+        "ink_hex": "#191816",
+        "ratio": "66:20:8:6"
+      },
+      "typography": {
+        "hierarchy": "2级（MANNER细长无衬线>英文小标）",
+        "font_style": "克制现代无衬线大写宽字距",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "极简中轴无修饰排版",
+        "whitespace_pct": 70,
+        "focal_pct": 18,
+        "margin_pct": 16
+      },
+      "hero_visual": "原色未漂白牛皮质感与极致利落的纯黑细字标",
+      "craft_materials": ["再生未漂白牛皮纸袋", "单色黑色油墨丝印", "环保可降解杯盖"],
+      "aesthetic_takeaway": "零多余花哨印刷，通过极简克制降低包材成本同时意外获得高级都市感。",
+      "anti_pattern_avoided": "避免高成本彩印却显得杂乱廉价的低效包装。"
+    },
+    {
+      "id": "I10-041",
+      "rank": 41,
+      "project_name": "Glitch Coffee 实验室风格单品盒",
+      "brand": "Glitch Coffee & Roasters",
+      "studio_or_designer": "Glitch 东京团队",
+      "source_platform": "日本精品咖啡设计典范",
+      "year_or_award": "东京神保町现象级浅烘标杆",
+      "region": "日本东京",
+      "box_structure": "铝罐/极简方盒 + 科学风味卡片",
+      "style_archetype": "科学透明浅烘极简",
+      "palette": {
+        "ground_hex": "#181A1C",
+        "secondary_hex": "#F4F4F2",
+        "accent_hex": "#5BA393",
+        "ink_hex": "#F4F4F2",
+        "ratio": "62:24:8:6"
+      },
+      "typography": {
+        "hierarchy": "3级（Glitch几何标>处理法/海拔>微缩卡片）",
+        "font_style": "锐利几何现代无衬线配表格数字",
+        "scale_ratio": 1.6
+      },
+      "layout": {
+        "grid_type": "实验室标本卡对齐网格",
+        "whitespace_pct": 52,
+        "focal_pct": 28,
+        "margin_pct": 12
+      },
+      "hero_visual": "如实验室样品般严谨的豆种、发酵工艺参数卡",
+      "craft_materials": ["哑黑特种卡纸盒", "金属光泽铝箔内袋", "单张铜版风味明信片"],
+      "aesthetic_takeaway": "把高单价稀缺竞标豆包装为透明严谨的风味科研标本，极具信服力。",
+      "anti_pattern_avoided": "避免过度花哨模糊掉珍稀豆种的核心风土数据。"
+    },
+    {
+      "id": "I10-042",
+      "rank": 42,
+      "project_name": "Ogawa Coffee Laboratory 极简白袋",
+      "brand": "Ogawa Coffee Laboratory (小川珈琲)",
+      "studio_or_designer": "日系空间与品牌合作团队",
+      "source_platform": "Good Design Award 关联经典",
+      "year_or_award": "京都老铺实验空间重塑标杆",
+      "region": "日本京都/东京",
+      "box_structure": "哑白简约立式阀袋 + 黑标贴签",
+      "style_archetype": "和式实验室建筑感",
+      "palette": {
+        "ground_hex": "#F7F6F3",
+        "secondary_hex": "#232322",
+        "accent_hex": "#9C8464",
+        "ink_hex": "#1B1B1A",
+        "ratio": "72:16:6:6"
+      },
+      "typography": {
+        "hierarchy": "3级（编号数字>产区名称>烘焙曲线）",
+        "font_style": "冷冽等宽数字搭配细体明朝/黑体",
+        "scale_ratio": 1.5
+      },
+      "layout": {
+        "grid_type": "精密等距分栏标签网格",
+        "whitespace_pct": 66,
+        "focal_pct": 18,
+        "margin_pct": 15
+      },
+      "hero_visual": "极素哑白纸袋配合整齐排列的黑白编号档案标",
+      "craft_materials": ["和纸触感复合膜袋", "单色精密贴标", "极简纸盒"],
+      "aesthetic_takeaway": "70年京都老字号成功借助实验室美学完成面向Z世代的优雅转型。",
+      "anti_pattern_avoided": "避免守旧褐红金老牌包装与现代咖啡馆格格不入。"
+    },
+    {
+      "id": "I10-043",
+      "rank": 43,
+      "project_name": "Oatly Barista 燕麦奶咖啡大师利乐盒",
+      "brand": "Oatly",
+      "studio_or_designer": "Forsman & Bodenfors / John Schoolcraft",
+      "source_platform": "Dieline / Cannes Lions / 全球经典",
+      "year_or_award": "全球植物奶包装颠覆级经典",
+      "region": "瑞典马尔默",
+      "box_structure": "1L无菌利乐砖盒（咖啡大师深灰版）",
+      "style_archetype": "反企业幽默手写排印",
+      "palette": {
+        "ground_hex": "#5E5E5C",
+        "secondary_hex": "#F2F1EE",
+        "accent_hex": "#1B1B1B",
+        "ink_hex": "#FFFFFF",
+        "ratio": "64:22:8:6"
+      },
+      "typography": {
+        "hierarchy": "3级（巨大手写感BARISTA>吐槽式长文案>营养表）",
+        "font_style": "刻意拙朴的定制无衬线手绘粗体",
+        "scale_ratio": 1.75
+      },
+      "layout": {
+        "grid_type": "自由对话式版面满排",
+        "whitespace_pct": 34,
+        "focal_pct": 44,
+        "margin_pct": 8
+      },
+      "hero_visual": "冷灰底色上极其醒目的手写体与侧面“废话文学”小剧场",
+      "craft_materials": ["FSC认证利乐无菌砖", "哑面触感纸浆层", "环保植物油墨"],
+      "aesthetic_takeaway": "打破饮料包装“严肃卖点清单”传统，直接把侧面变成幽默朋友聊天的脱口秀舞台。",
+      "anti_pattern_avoided": "避免植物奶常见的假绿叶、笑脸牛等说教式健康包装。"
+    },
+    {
+      "id": "I10-044",
+      "rank": 44,
+      "project_name": "连咖啡 防弹与冻干粉鲜萃小方块",
+      "brand": "连咖啡 (Coffee Box)",
+      "studio_or_designer": "连咖啡品牌设计团队",
+      "source_platform": "站酷 / 电商冲调标杆",
+      "year_or_award": "2020-2023 鲜萃咖啡包装代表",
+      "region": "中国上海",
+      "box_structure": "手撕小方块铝盒 + 简约抽拉外盒",
+      "style_archetype": "极简都市快节奏模块",
+      "palette": {
+        "ground_hex": "#F5F3EE",
+        "secondary_hex": "#2A2420",
+        "accent_hex": "#C86A3B",
+        "ink_hex": "#1B1816",
+        "ratio": "56:24:12:8"
+      },
+      "typography": {
+        "hierarchy": "3级（品类主标>风味编号>冲调提示）",
+        "font_style": "清晰现代几何黑体",
+        "scale_ratio": 1.6
+      },
+      "layout": {
+        "grid_type": "规整方格模块化阵列",
+        "whitespace_pct": 44,
+        "focal_pct": 32,
+        "margin_pct": 10
+      },
+      "hero_visual": "简洁利落的小方块铝塑装直观体现便携“鲜萃”概念",
+      "craft_materials": ["高阻隔铝箔密封", "环保白卡外盒", "哑光专色印刷"],
+      "aesthetic_takeaway": "以极简块状秩序解决差旅与办公场景携带便捷度。",
+      "anti_pattern_avoided": "避免冗余泡沫托盘增加包材体积。"
+    },
+    {
+      "id": "I10-045",
+      "rank": 45,
+      "project_name": "Peet's Coffee 皮爷中国臻选深烘盒",
+      "brand": "Peet's Coffee (皮爷咖啡)",
+      "studio_or_designer": "Peet's 品牌设计团队",
+      "source_platform": "全球深烘精品经典",
+      "year_or_award": "美式深烘鼻祖品牌经典",
+      "region": "美国伯克利 / 中国上海",
+      "box_structure": "黑金复古哑光豆袋与礼盒",
+      "style_archetype": "沉稳典雅美式棕金",
+      "palette": {
+        "ground_hex": "#231B16",
+        "secondary_hex": "#5C4028",
+        "accent_hex": "#C49746",
+        "ink_hex": "#F4EDE2",
+        "ratio": "58:22:12:8"
+      },
+      "typography": {
+        "hierarchy": "3级（Peet's古典衬线>深烘级别>产地）",
+        "font_style": "经典复古衬线与细黑体结合",
+        "scale_ratio": 1.58
+      },
+      "layout": {
+        "grid_type": "中轴对称徽章构图",
+        "whitespace_pct": 42,
+        "focal_pct": 32,
+        "margin_pct": 12
+      },
+      "hero_visual": "深褐黑丝绒质感配烫金微标精准传达深烘醇苦焦糖感",
+      "craft_materials": ["哑光触感复合阀袋", "烫哑金细节线条", "单向排气阀"],
+      "aesthetic_takeaway": "以沉厚棕金配色精准锚定“重度深烘、油脂丰厚”的味觉预期。",
+      "anti_pattern_avoided": "避免盲目跟风浅烘粉彩导致老客味觉认知错位。"
+    },
+    {
+      "id": "I10-046",
+      "rank": 46,
+      "project_name": "Metal Hands 铁手复古黑铁罐",
+      "brand": "Metal Hands (铁手咖啡制造局)",
+      "studio_or_designer": "铁手品牌设计团队",
+      "source_platform": "站酷 / 北京精品咖啡标杆",
+      "year_or_award": "2020-2024 京味复古精品标杆",
+      "region": "中国北京",
+      "box_structure": "哑面复古马口铁小圆罐/方形豆盒",
+      "style_archetype": "美式车库复古机能",
+      "palette": {
+        "ground_hex": "#1D1D1B",
+        "secondary_hex": "#EAE3D2",
+        "accent_hex": "#B8472F",
+        "ink_hex": "#F4EFE2",
+        "ratio": "56:26:10:8"
+      },
+      "typography": {
+        "hierarchy": "3级（复古工坊标>手掌符号>豆种说明）",
+        "font_style": "复古工业无衬线大写配钢印编号",
+        "scale_ratio": 1.62
+      },
+      "layout": {
+        "grid_type": "工坊铭牌居中对称网格",
+        "whitespace_pct": 40,
+        "focal_pct": 36,
+        "margin_pct": 10
+      },
+      "hero_visual": "做旧哑光金属感配粗犷铁手印记形成强悍辨识",
+      "craft_materials": ["哑面喷涂铁罐", "凹凸金属压纹", "牛皮纹贴签"],
+      "aesthetic_takeaway": "将胡同与复古车库机车美学融入咖啡罐，气质粗犷却不粗糙。",
+      "anti_pattern_avoided": "避免千篇一律的小清新文艺腔调。"
+    },
+    {
+      "id": "I10-047",
+      "rank": 47,
+      "project_name": "Lavazza 意式典藏金属圆罐",
+      "brand": "Lavazza",
+      "studio_or_designer": "意大利品牌设计团队",
+      "source_platform": "全球意式咖啡经典",
+      "year_or_award": "意大利百年品牌经典",
+      "region": "意大利都灵",
+      "box_structure": "深蓝/纯黑双色压纹金属铁罐",
+      "style_archetype": "欧陆经典深邃蓝金",
+      "palette": {
+        "ground_hex": "#13294B",
+        "secondary_hex": "#E6E3DC",
+        "accent_hex": "#C8A45D",
+        "ink_hex": "#FFFFFF",
+        "ratio": "60:20:12:8"
+      },
+      "typography": {
+        "hierarchy": "3级（LAVAZZA大字母>1895印记>拼配风味条）",
+        "font_style": "经典宽厚无衬线全大写字标",
+        "scale_ratio": 1.65
+      },
+      "layout": {
+        "grid_type": "环绕色带水平中轴网格",
+        "whitespace_pct": 42,
+        "focal_pct": 34,
+        "margin_pct": 10
+      },
+      "hero_visual": "深邃午夜蓝配合烫金细线与清晰强度刻度（Intensity）",
+      "craft_materials": ["可回收马口铁罐", "局部哑光喷漆", "精密气密塑料盖"],
+      "aesthetic_takeaway": "清晰的强度数值刻度让意式浓缩买手一眼选准苦甜平衡点。",
+      "anti_pattern_avoided": "避免杂乱无章的意大利国旗绿白红土气拼贴。"
+    },
+    {
+      "id": "I10-048",
+      "rank": 48,
+      "project_name": "雀巢 感CAFE 艺术小罐精品冻干",
+      "brand": "Nescafé (感CAFE)",
+      "studio_or_designer": "雀巢中国创意合作团队",
+      "source_platform": "FBIF / 站酷精选",
+      "year_or_award": "大厂年轻化转型代表",
+      "region": "中国 / 瑞士",
+      "box_structure": "磨砂质感彩色玻璃罐/小颗冻干盒",
+      "style_archetype": "都市温柔感官极简",
+      "palette": {
+        "ground_hex": "#F3EFE8",
+        "secondary_hex": "#8B5E4B",
+        "accent_hex": "#D99A6C",
+        "ink_hex": "#231E1A",
+        "ratio": "58:22:12:8"
+      },
+      "typography": {
+        "hierarchy": "3级（感CAFE字标>产地风味>焙度指示）",
+        "font_style": "纤巧人文中黑搭配轻盈英文",
+        "scale_ratio": 1.56
+      },
+      "layout": {
+        "grid_type": "居中标签柔和留白网格",
+        "whitespace_pct": 50,
+        "focal_pct": 28,
+        "margin_pct": 12
+      },
+      "hero_visual": "低饱和磨砂质感罐身搭配咖啡豆轮廓曲线浮雕",
+      "craft_materials": ["磨砂透明玻璃罐", "可回收铝盖", "棉纹哑面纸贴"],
+      "aesthetic_takeaway": "传统巨头剥离红罐包袱，以柔和感官美学切入精品冻干新赛道。",
+      "anti_pattern_avoided": "避免固守老旧红罐大勺速溶咖啡的刻板心智。"
+    },
+    {
+      "id": "I10-049",
+      "rank": 49,
+      "project_name": "星巴克臻选 Reserve 黑金卡盒",
+      "brand": "Starbucks Reserve",
+      "studio_or_designer": "Starbucks Global Creative Studio",
+      "source_platform": "全球零售咖啡标杆",
+      "year_or_award": "高阶咖啡典藏视觉标杆",
+      "region": "美国西雅图 / 全球",
+      "box_structure": "哑黑硬质卡纸盒 + 单品风味收藏卡",
+      "style_archetype": "现代殿堂级黑金典藏",
+      "palette": {
+        "ground_hex": "#161616",
+        "secondary_hex": "#C8A45D",
+        "accent_hex": "#D96B43",
+        "ink_hex": "#F7F4EC",
+        "ratio": "64:14:12:10"
+      },
+      "typography": {
+        "hierarchy": "3级（R☆星徽>产地插画卡>豆种信息）",
+        "font_style": "锐利几何现代无衬线大写",
+        "scale_ratio": 1.62
+      },
+      "layout": {
+        "grid_type": "插画收藏卡嵌槽居中网格",
+        "whitespace_pct": 46,
+        "focal_pct": 32,
+        "margin_pct": 12
+      },
+      "hero_visual": "标志性R☆星徽配可抽出的彩色产区风土插画卡",
+      "craft_materials": ["哑黑特种卡纸", "烫哑金星标", "独立印制产区风味卡"],
+      "aesthetic_takeaway": "以“黑底固定框架 + 可替换艺术产区卡”实现高奢体系与全球数百产区的无缝兼容。",
+      "anti_pattern_avoided": "避免把臻选豆做得和常规绿色连锁杯子毫无区隔。"
+    },
+    {
+      "id": "I10-050",
+      "rank": 50,
+      "project_name": "柯林 Coffee 挂耳精品风味彩虹盒",
+      "brand": "柯林 (Colin Coffee)",
+      "studio_or_designer": "柯林品牌视觉团队",
+      "source_platform": "站酷 / 电商高颜值冲调代表",
+      "year_or_award": "2021-2024 高性价比美学挂耳",
+      "region": "中国上海",
+      "box_structure": "多色组合挂耳抽拉盒 + 独立色coded小包",
+      "style_archetype": "实用主义色彩索引",
+      "palette": {
+        "ground_hex": "#F6F4EF",
+        "secondary_hex": "#4B6F5E",
+        "accent_hex": "#D46E4E",
+        "ink_hex": "#1F1D1B",
+        "ratio": "52:24:14:10"
+      },
+      "typography": {
+        "hierarchy": "3级（品名大字>烘焙刻度条>产地微标）",
+        "font_style": "利落现代黑体配清晰等宽数字",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "彩虹脊线排列索引网格",
+        "whitespace_pct": 40,
+        "focal_pct": 34,
+        "margin_pct": 10
+      },
+      "hero_visual": "整齐如色卡本般按烘焙深度渐变的挂耳包装阵列",
+      "craft_materials": ["充氮阻隔铝箔挂耳", "哑膜高挺度白卡盒", "植物油墨印刷"],
+      "aesthetic_takeaway": "将色卡索引思维应用于大容量口粮挂耳，既好看又极大方便清晨盲抓。",
+      "anti_pattern_avoided": "避免混合口味装内袋全长一样必须翻找小字辨认。"
+    }
+  ]
+}

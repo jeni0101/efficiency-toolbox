@@ -1,0 +1,5735 @@
+{
+  "schema_version": "3.0",
+  "generated_at": "2026-12-25T01:49:10Z",
+  "verification": {
+    "total_books": 140,
+    "original_core_books": 14,
+    "expanded_books_b15_b140": 126,
+    "unique_book_ids": 140,
+    "unique_book_titles": 140,
+    "total_codable_rules": 311,
+    "unique_rule_ids": 311,
+    "hard_errors_count": 0,
+    "warnings_count": 0,
+    "passed": true
+  },
+  "pillar_counts": {
+    "grid_layout_structure_core7": 7,
+    "color_composition_eastern_core7": 7,
+    "typography_grid": 42,
+    "packaging_brand_craft": 42,
+    "fine_art_color_aesthetics": 42
+  },
+  "rule_category_counts": {
+    "typography": 16,
+    "composition_geometry": 14,
+    "color_systems": 14,
+    "grid": 12,
+    "eastern_painting_space": 12,
+    "emotional_cognition": 12,
+    "packaging_hierarchy": 11,
+    "shelf_3s_grab": 11,
+    "craft_and_paper_sim": 11,
+    "ink_and_dieline_eng": 11,
+    "structure": 10,
+    "ui": 10,
+    "tracking": 10,
+    "grid_proportion": 10,
+    "brand_color_monopoly": 10,
+    "light_and_value": 10,
+    "wabi_sabi_tactile": 10,
+    "visual_jump_rate": 9,
+    "panel_continuity": 9,
+    "vertical_chinese": 8,
+    "info_chart": 8,
+    "negative_space": 8,
+    "ui_hierarchy": 8,
+    "unboxing_ritual": 8,
+    "bleed_type": 7,
+    "sku_series_coding": 7,
+    "color_relativity": 6,
+    "composition_balance": 6,
+    "simplicity_ux": 6,
+    "psychology_hierarchy": 6,
+    "whitespace_emptiness": 5,
+    "color_semantics": 5,
+    "color_contrast": 4,
+    "color_harmony": 3,
+    "signal_to_noise": 2,
+    "figure_ground": 1,
+    "shape_contour": 1
+  },
+  "rule_severity_counts": {
+    "recommended": 70,
+    "warning": 61,
+    "info": 43,
+    "high": 39,
+    "error": 29,
+    "medium": 28,
+    "major": 26,
+    "critical": 15
+  },
+  "books": [
+    {
+      "canonical_id": "B01",
+      "raw_id": "book_01_muller_brockmann",
+      "title_en": "Grid Systems in Graphic Design",
+      "title_zh": "平面设计中的网格系统",
+      "author": "Josef Müller-Brockmann",
+      "year": 1981,
+      "pillar": "grid_layout_structure_core7",
+      "source_file": "01_网格版式与包装结构七书规则.json"
+    },
+    {
+      "canonical_id": "B02",
+      "raw_id": "book_02_bringhurst",
+      "title_en": "The Elements of Typographic Style",
+      "title_zh": "字体排印风格要素",
+      "author": "Robert Bringhurst",
+      "year": 1992,
+      "pillar": "grid_layout_structure_core7",
+      "source_file": "01_网格版式与包装结构七书规则.json"
+    },
+    {
+      "canonical_id": "B03",
+      "raw_id": "book_03_samara",
+      "title_en": "Making and Breaking the Grid",
+      "title_zh": "制造与打破网格",
+      "author": "Timothy Samara",
+      "year": 2002,
+      "pillar": "grid_layout_structure_core7",
+      "source_file": "01_网格版式与包装结构七书规则.json"
+    },
+    {
+      "canonical_id": "B04",
+      "raw_id": "book_04_lupton",
+      "title_en": "Thinking with Type",
+      "title_zh": "用字体思考",
+      "author": "Ellen Lupton",
+      "year": 2004,
+      "pillar": "grid_layout_structure_core7",
+      "source_file": "01_网格版式与包装结构七书规则.json"
+    },
+    {
+      "canonical_id": "B05",
+      "raw_id": "book_05_klimchuk_krasovec",
+      "title_en": "Packaging Design: Successful Product Branding from Concept to Shelf",
+      "title_zh": "包装设计：从概念到货架",
+      "author": "Marianne Rosner Klimchuk & Sandra A. Krasovec",
+      "year": 2006,
+      "pillar": "grid_layout_structure_core7",
+      "source_file": "01_网格版式与包装结构七书规则.json"
+    },
+    {
+      "canonical_id": "B06",
+      "raw_id": "book_06_paul_jackson",
+      "title_en": "Structural Packaging: Design Your Own Boxes and 3D Forms",
+      "title_zh": "结构包装设计",
+      "author": "Paul Jackson",
+      "year": 2012,
+      "pillar": "grid_layout_structure_core7",
+      "source_file": "01_网格版式与包装结构七书规则.json"
+    },
+    {
+      "canonical_id": "B07",
+      "raw_id": "book_07_williams_sasaki",
+      "title_en": "The Non-Designer's Design Book & Principles of Layout Design",
+      "title_zh": "写给大家看的设计书（CRAP）× 版式设计原理（佐佐木刚士）",
+      "author": "Robin Williams & Takeshi Sasaki（佐佐木刚士）",
+      "year": 1994,
+      "pillar": "grid_layout_structure_core7",
+      "source_file": "01_网格版式与包装结构七书规则.json"
+    },
+    {
+      "canonical_id": "B08",
+      "raw_id": "B01",
+      "title_en": "Interaction of Color",
+      "title_zh": "色彩的相互作用",
+      "author": "Josef Albers",
+      "year": 1963,
+      "pillar": "color_composition_eastern_core7",
+      "source_file": "02_色彩构图与东方美学七书规则.json"
+    },
+    {
+      "canonical_id": "B09",
+      "raw_id": "B02",
+      "title_en": "The Art of Color",
+      "title_zh": "色彩艺术（原名：Kunst der Farbe）",
+      "author": "Johannes Itten",
+      "year": 1961,
+      "pillar": "color_composition_eastern_core7",
+      "source_file": "02_色彩构图与东方美学七书规则.json"
+    },
+    {
+      "canonical_id": "B10",
+      "raw_id": "B03",
+      "title_en": "Art and Visual Perception: A Psychology of the Creative Eye",
+      "title_zh": "艺术与视知觉",
+      "author": "Rudolf Arnheim",
+      "year": 1954,
+      "pillar": "color_composition_eastern_core7",
+      "source_file": "02_色彩构图与东方美学七书规则.json"
+    },
+    {
+      "canonical_id": "B11",
+      "raw_id": "B04",
+      "title_en": "Designing Design",
+      "title_zh": "设计中的设计",
+      "author": "原研哉 (Kenya Hara)",
+      "year": 2003,
+      "pillar": "color_composition_eastern_core7",
+      "source_file": "02_色彩构图与东方美学七书规则.json"
+    },
+    {
+      "canonical_id": "B12",
+      "raw_id": "B05",
+      "title_en": "The Laws of Simplicity",
+      "title_zh": "简约法则",
+      "author": "John Maeda (前田约翰)",
+      "year": 2006,
+      "pillar": "color_composition_eastern_core7",
+      "source_file": "02_色彩构图与东方美学七书规则.json"
+    },
+    {
+      "canonical_id": "B13",
+      "raw_id": "B06",
+      "title_en": "Universal Principles of Design",
+      "title_zh": "设计的通用法则",
+      "author": "William Lidwell, Kritina Holden, Jill Butler",
+      "year": 2003,
+      "pillar": "color_composition_eastern_core7",
+      "source_file": "02_色彩构图与东方美学七书规则.json"
+    },
+    {
+      "canonical_id": "B14",
+      "raw_id": "B07",
+      "title_en": "Color Image Scale",
+      "title_zh": "色彩意象坐标",
+      "author": "小林重顺 (Shigenobu Kobayashi)",
+      "year": 1990,
+      "pillar": "color_composition_eastern_core7",
+      "source_file": "02_色彩构图与东方美学七书规则.json"
+    },
+    {
+      "canonical_id": "B15",
+      "raw_id": "B15",
+      "title_en": "Typographie: A Manual of Design",
+      "title_zh": "排印设计手册（Typography）",
+      "author": "Emil Ruder",
+      "year": 1967,
+      "pillar": "typography_grid",
+      "source_file": "B15_B56_版式排印与网格42书.jsonl"
+    },
+    {
+      "canonical_id": "B16",
+      "raw_id": "B16",
+      "title_en": "The New Typography",
+      "title_zh": "新排印术（Die neue Typographie）",
+      "author": "Jan Tschichold",
+      "year": 1928,
+      "pillar": "typography_grid",
+      "source_file": "B15_B56_版式排印与网格42书.jsonl"
+    },
+    {
+      "canonical_id": "B17",
+      "raw_id": "B17",
+      "title_en": "The Form of the Book",
+      "title_zh": "书籍的形态",
+      "author": "Jan Tschichold",
+      "year": 1975,
+      "pillar": "typography_grid",
+      "source_file": "B15_B56_版式排印与网格42书.jsonl"
+    },
+    {
+      "canonical_id": "B18",
+      "raw_id": "B18",
+      "title_en": "Graphic Design Manual: Principles and Practice",
+      "title_zh": "平面设计手册：原理与实践",
+      "author": "Armin Hofmann",
+      "year": 1965,
+      "pillar": "typography_grid",
+      "source_file": "B15_B56_版式排印与网格42书.jsonl"
+    },
+    {
+      "canonical_id": "B19",
+      "raw_id": "B19",
+      "title_en": "Typographic Systems",
+      "title_zh": "排印系统（八大构图体系）",
+      "author": "Kimberly Elam",
+      "year": 2007,
+      "pillar": "typography_grid",
+      "source_file": "B15_B56_版式排印与网格42书.jsonl"
+    },
+    {
+      "canonical_id": "B20",
+      "raw_id": "B20",
+      "title_en": "Geometry of Design: Studies in Proportion and Composition",
+      "title_zh": "设计中的几何学：比例与构图研究",
+      "author": "Kimberly Elam",
+      "year": 2001,
+      "pillar": "typography_grid",
+      "source_file": "B15_B56_版式排印与网格42书.jsonl"
+    },
+    {
+      "canonical_id": "B21",
+      "raw_id": "B21",
+      "title_en": "Designing Programmes",
+      "title_zh": "设计程序",
+      "author": "Karl Gerstner",
+      "year": 1964,
+      "pillar": "typography_grid",
+      "source_file": "B15_B56_版式排印与网格42书.jsonl"
+    },
+    {
+      "canonical_id": "B22",
+      "raw_id": "B22",
+      "title_en": "The Vignelli Canon",
+      "title_zh": "维涅里法典",
+      "author": "Massimo Vignelli",
+      "year": 2010,
+      "pillar": "typography_grid",
+      "source_file": "B15_B56_版式排印与网格42书.jsonl"
+    },
+    {
+      "canonical_id": "B23",
+      "raw_id": "B23",
+      "title_en": "Stop Stealing Sheep & Find Out How Type Works",
+      "title_zh": "别再偷羊了：理解字体的工作原理",
+      "author": "Erik Spiekermann & E. M. Ginger",
+      "year": 1993,
+      "pillar": "typography_grid",
+      "source_file": "B15_B56_版式排印与网格42书.jsonl"
+    },
+    {
+      "canonical_id": "B24",
+      "raw_id": "B24",
+      "title_en": "Graphic Design: The New Basics",
+      "title_zh": "平面设计新基础",
+      "author": "Ellen Lupton & Jennifer Cole Phillips",
+      "year": 2008,
+      "pillar": "typography_grid",
+      "source_file": "B15_B56_版式排印与网格42书.jsonl"
+    },
+    {
+      "canonical_id": "B25",
+      "raw_id": "B25",
+      "title_en": "Detail in Typography",
+      "title_zh": "排印中的细节",
+      "author": "Jost Hochuli",
+      "year": 1987,
+      "pillar": "typography_grid",
+      "source_file": "B15_B56_版式排印与网格42书.jsonl"
+    },
+    {
+      "canonical_id": "B26",
+      "raw_id": "B26",
+      "title_en": "Grid Systems: Principles of Organizing Type",
+      "title_zh": "网格系统：组织文字的原理",
+      "author": "Kimberly Elam",
+      "year": 2004,
+      "pillar": "typography_grid",
+      "source_file": "B15_B56_版式排印与网格42书.jsonl"
+    },
+    {
+      "canonical_id": "B27",
+      "raw_id": "B27",
+      "title_en": "Layout Essentials: 100 Design Principles for Using Grids",
+      "title_zh": "版式设计精要：网格使用100原则",
+      "author": "Beth Tondreau",
+      "year": 2009,
+      "pillar": "typography_grid",
+      "source_file": "B15_B56_版式排印与网格42书.jsonl"
+    },
+    {
+      "canonical_id": "B28",
+      "raw_id": "B28",
+      "title_en": "The Complete Manual of Typography",
+      "title_zh": "排印完全手册",
+      "author": "James Felici",
+      "year": 2003,
+      "pillar": "typography_grid",
+      "source_file": "B15_B56_版式排印与网格42书.jsonl"
+    },
+    {
+      "canonical_id": "B29",
+      "raw_id": "B29",
+      "title_en": "Weingart: My Way to Typography",
+      "title_zh": "魏因加特：我的排印之路",
+      "author": "Wolfgang Weingart",
+      "year": 2000,
+      "pillar": "typography_grid",
+      "source_file": "B15_B56_版式排印与网格42书.jsonl"
+    },
+    {
+      "canonical_id": "B30",
+      "raw_id": "B30",
+      "title_en": "Designing Type",
+      "title_zh": "字体设计原理",
+      "author": "Karen Cheng",
+      "year": 2005,
+      "pillar": "typography_grid",
+      "source_file": "B15_B56_版式排印与网格42书.jsonl"
+    },
+    {
+      "canonical_id": "B31",
+      "raw_id": "B31",
+      "title_en": "Signs and Symbols: Their Design and Meaning",
+      "title_zh": "符号与象征：设计与意义",
+      "author": "Adrian Frutiger",
+      "year": 1978,
+      "pillar": "typography_grid",
+      "source_file": "B15_B56_版式排印与网格42书.jsonl"
+    },
+    {
+      "canonical_id": "B32",
+      "raw_id": "B32",
+      "title_en": "The Stroke: Theory of Writing",
+      "title_zh": "笔画：书写理论",
+      "author": "Gerrit Noordzij",
+      "year": 1985,
+      "pillar": "typography_grid",
+      "source_file": "B15_B56_版式排印与网格42书.jsonl"
+    },
+    {
+      "canonical_id": "B33",
+      "raw_id": "B33",
+      "title_en": "The Anatomy of Type",
+      "title_zh": "字体解剖学",
+      "author": "Stephen Coles",
+      "year": 2012,
+      "pillar": "typography_grid",
+      "source_file": "B15_B56_版式排印与网格42书.jsonl"
+    },
+    {
+      "canonical_id": "B34",
+      "raw_id": "B34",
+      "title_en": "Letters of Credit: A View of Type Design",
+      "title_zh": "信用之字：字体设计观",
+      "author": "Walter Tracy",
+      "year": 1986,
+      "pillar": "typography_grid",
+      "source_file": "B15_B56_版式排印与网格42书.jsonl"
+    },
+    {
+      "canonical_id": "B35",
+      "raw_id": "B35",
+      "title_en": "Wim Crouwel: Mode en Module",
+      "title_zh": "维姆·克劳威尔：时尚与模数",
+      "author": "Frederike Huygen & Hugues C. Boekraad",
+      "year": 1997,
+      "pillar": "typography_grid",
+      "source_file": "B15_B56_版式排印与网格42书.jsonl"
+    },
+    {
+      "canonical_id": "B36",
+      "raw_id": "B36",
+      "title_en": "The Visual Display of Quantitative Information",
+      "title_zh": "定量信息的视觉展示",
+      "author": "Edward R. Tufte",
+      "year": 1983,
+      "pillar": "typography_grid",
+      "source_file": "B15_B56_版式排印与网格42书.jsonl"
+    },
+    {
+      "canonical_id": "B37",
+      "raw_id": "B37",
+      "title_en": "Envisioning Information",
+      "title_zh": "信息的视觉化",
+      "author": "Edward R. Tufte",
+      "year": 1990,
+      "pillar": "typography_grid",
+      "source_file": "B15_B56_版式排印与网格42书.jsonl"
+    },
+    {
+      "canonical_id": "B38",
+      "raw_id": "B38",
+      "title_en": "The Functional Art",
+      "title_zh": "功能性艺术：信息图表与可视化入门",
+      "author": "Alberto Cairo",
+      "year": 2012,
+      "pillar": "typography_grid",
+      "source_file": "B15_B56_版式排印与网格42书.jsonl"
+    },
+    {
+      "canonical_id": "B39",
+      "raw_id": "B39",
+      "title_en": "Storytelling with Data",
+      "title_zh": "用数据讲故事",
+      "author": "Cole Nussbaumer Knaflic",
+      "year": 2015,
+      "pillar": "typography_grid",
+      "source_file": "B15_B56_版式排印与网格42书.jsonl"
+    },
+    {
+      "canonical_id": "B40",
+      "raw_id": "B40",
+      "title_en": "White",
+      "title_zh": "白",
+      "author": "原研哉 (Kenya Hara)",
+      "year": 2008,
+      "pillar": "typography_grid",
+      "source_file": "B15_B56_版式排印与网格42书.jsonl"
+    },
+    {
+      "canonical_id": "B41",
+      "raw_id": "B41",
+      "title_en": "Hayate Jinrai: Kohei Sugiura Magazine Design",
+      "title_zh": "疾风迅雷：杉浦康平杂志设计的半个世纪",
+      "author": "杉浦康平 (Kohei Sugiura)",
+      "year": 2004,
+      "pillar": "typography_grid",
+      "source_file": "B15_B56_版式排印与网格42书.jsonl"
+    },
+    {
+      "canonical_id": "B42",
+      "raw_id": "B42",
+      "title_en": "ZERRO: The World of Symbols",
+      "title_zh": "零：世界符号大全",
+      "author": "松田行正 (Yukimasa Matsuda)",
+      "year": 2003,
+      "pillar": "typography_grid",
+      "source_file": "B15_B56_版式排印与网格42书.jsonl"
+    },
+    {
+      "canonical_id": "B43",
+      "raw_id": "B43",
+      "title_en": "Kokochii Moji: Design Methods for Logotypes & Type",
+      "title_zh": "字体怡人：标准字与字型的设计手法",
+      "author": "高桥善丸 (Yoshimaru Takahashi)",
+      "year": 2019,
+      "pillar": "typography_grid",
+      "source_file": "B15_B56_版式排印与网格42书.jsonl"
+    },
+    {
+      "canonical_id": "B44",
+      "raw_id": "B44",
+      "title_en": "Kujira wa Shio o Fuiteita",
+      "title_zh": "鲸鱼在喷水",
+      "author": "佐藤卓 (Taku Satoh)",
+      "year": 2006,
+      "pillar": "typography_grid",
+      "source_file": "B15_B56_版式排印与网格42书.jsonl"
+    },
+    {
+      "canonical_id": "B45",
+      "raw_id": "B45",
+      "title_en": "Kashiwa Sato's Ultra-Organization Method",
+      "title_zh": "佐藤可士和的超整理术",
+      "author": "佐藤可士和 (Kashiwa Sato)",
+      "year": 2007,
+      "pillar": "typography_grid",
+      "source_file": "B15_B56_版式排印与网格42书.jsonl"
+    },
+    {
+      "canonical_id": "B46",
+      "raw_id": "B46",
+      "title_en": "Good Sense Begins with Knowledge",
+      "title_zh": "审美力（好审美从知识开始）",
+      "author": "水野学 (Manabu Mizuno)",
+      "year": 2014,
+      "pillar": "typography_grid",
+      "source_file": "B15_B56_版式排印与网格42书.jsonl"
+    },
+    {
+      "canonical_id": "B47",
+      "raw_id": "B47",
+      "title_en": "Around Design (Dezain no Shuhen)",
+      "title_zh": "设计的周边",
+      "author": "田中一光 (Ikko Tanaka)",
+      "year": 1989,
+      "pillar": "typography_grid",
+      "source_file": "B15_B56_版式排印与网格42书.jsonl"
+    },
+    {
+      "canonical_id": "B48",
+      "raw_id": "B48",
+      "title_en": "Song of Life (Seimei no Uta)",
+      "title_zh": "生命之歌",
+      "author": "永井一正 (Kazumasa Nagai)",
+      "year": 2007,
+      "pillar": "typography_grid",
+      "source_file": "B15_B56_版式排印与网格42书.jsonl"
+    },
+    {
+      "canonical_id": "B49",
+      "raw_id": "B49",
+      "title_en": "Shigeo Fukuda's Inspiration and Playfulness",
+      "title_zh": "福田繁雄的发想与游戏心",
+      "author": "福田繁雄 (Shigeo Fukuda)",
+      "year": 2000,
+      "pillar": "typography_grid",
+      "source_file": "B15_B56_版式排印与网格42书.jsonl"
+    },
+    {
+      "canonical_id": "B50",
+      "raw_id": "B50",
+      "title_en": "Obun Shotai: Background and Usage of Latin Type",
+      "title_zh": "西文字体：字体的背景知识和使用方法",
+      "author": "小林章 (Akira Kobayashi)",
+      "year": 2005,
+      "pillar": "typography_grid",
+      "source_file": "B15_B56_版式排印与网格42书.jsonl"
+    },
+    {
+      "canonical_id": "B51",
+      "raw_id": "B51",
+      "title_en": "Layout Basics: The Fundamental Principles",
+      "title_zh": "版面设计的原理（レイアウト、基本の「き」）",
+      "author": "伊达千代 & 内藤孝彦",
+      "year": 2009,
+      "pillar": "typography_grid",
+      "source_file": "B15_B56_版式排印与网格42书.jsonl"
+    },
+    {
+      "canonical_id": "B52",
+      "raw_id": "B52",
+      "title_en": "The Story of Western Typefaces",
+      "title_zh": "西文字体的故事",
+      "author": "厉致谦",
+      "year": 2013,
+      "pillar": "typography_grid",
+      "source_file": "B15_B56_版式排印与网格42书.jsonl"
+    },
+    {
+      "canonical_id": "B53",
+      "raw_id": "B53",
+      "title_en": "Practice of Visual Communication Design",
+      "title_zh": "视觉传达设计实践",
+      "author": "靳埭强 (Kan Tai-keung)",
+      "year": 2005,
+      "pillar": "typography_grid",
+      "source_file": "B15_B56_版式排印与网格42书.jsonl"
+    },
+    {
+      "canonical_id": "B54",
+      "raw_id": "B54",
+      "title_en": "The Way of Book Art (Shuyi Wendao)",
+      "title_zh": "书艺问道",
+      "author": "吕敬人 (Lv Jingren)",
+      "year": 2006,
+      "pillar": "typography_grid",
+      "source_file": "B15_B56_版式排印与网格42书.jsonl"
+    },
+    {
+      "canonical_id": "B55",
+      "raw_id": "B55",
+      "title_en": "Design Poems (Sheji Shi)",
+      "title_zh": "设计诗",
+      "author": "朱赢椿 (Zhu Yingchun)",
+      "year": 2011,
+      "pillar": "typography_grid",
+      "source_file": "B15_B56_版式排印与网格42书.jsonl"
+    },
+    {
+      "canonical_id": "B56",
+      "raw_id": "B56",
+      "title_en": "A History of World Graphic Design",
+      "title_zh": "世界平面设计史",
+      "author": "王受之",
+      "year": 2002,
+      "pillar": "typography_grid",
+      "source_file": "B15_B56_版式排印与网格42书.jsonl"
+    },
+    {
+      "canonical_id": "B57",
+      "raw_id": "B57",
+      "title_en": "The Package Design Book",
+      "title_zh": "世界包装设计年鉴（Pentawards典藏）",
+      "author": "Pentawards (ed. Julius Wiedemann)",
+      "year": 2010,
+      "pillar": "packaging_brand_craft",
+      "source_file": "B57_B98_包装结构工艺与品牌42书.jsonl"
+    },
+    {
+      "canonical_id": "B58",
+      "raw_id": "B58",
+      "title_en": "What Is Packaging Design?",
+      "title_zh": "什么是包装设计",
+      "author": "Giles Calver",
+      "year": 2004,
+      "pillar": "packaging_brand_craft",
+      "source_file": "B57_B98_包装结构工艺与品牌42书.jsonl"
+    },
+    {
+      "canonical_id": "B59",
+      "raw_id": "B59",
+      "title_en": "Package Design Workbook: The Art and Science of Successful Packaging",
+      "title_zh": "包装设计工作手册：成功包装的艺术与科学",
+      "author": "Steven DuPuis & John Silva",
+      "year": 2008,
+      "pillar": "packaging_brand_craft",
+      "source_file": "B57_B98_包装结构工艺与品牌42书.jsonl"
+    },
+    {
+      "canonical_id": "B60",
+      "raw_id": "B60",
+      "title_en": "Packaging Essentials: 100 Design Principles for Creating Packages",
+      "title_zh": "包装设计核心100法则",
+      "author": "Sarah Roncarelli & Candace Ellicott",
+      "year": 2010,
+      "pillar": "packaging_brand_craft",
+      "source_file": "B57_B98_包装结构工艺与品牌42书.jsonl"
+    },
+    {
+      "canonical_id": "B61",
+      "raw_id": "B61",
+      "title_en": "Packaging Design Strategy",
+      "title_zh": "包装设计策略",
+      "author": "Bill Stewart",
+      "year": 1996,
+      "pillar": "packaging_brand_craft",
+      "source_file": "B57_B98_包装结构工艺与品牌42书.jsonl"
+    },
+    {
+      "canonical_id": "B62",
+      "raw_id": "B62",
+      "title_en": "The Total Package: The Evolution and Secret Meanings of Boxes, Bottles, Cans and Tubes",
+      "title_zh": "包装文化史：盒、瓶、罐、管的演变与隐秘含义",
+      "author": "Thomas Hine",
+      "year": 1995,
+      "pillar": "packaging_brand_craft",
+      "source_file": "B57_B98_包装结构工艺与品牌42书.jsonl"
+    },
+    {
+      "canonical_id": "B63",
+      "raw_id": "B63",
+      "title_en": "Packaging: Design Successful Packaging for Specific Customer Groups",
+      "title_zh": "目标客群包装设计",
+      "author": "Mark Hampshire & Keith Stephenson",
+      "year": 2007,
+      "pillar": "packaging_brand_craft",
+      "source_file": "B57_B98_包装结构工艺与品牌42书.jsonl"
+    },
+    {
+      "canonical_id": "B64",
+      "raw_id": "B64",
+      "title_en": "Packaging Prototypes: Design Fundamentals",
+      "title_zh": "包装原型与结构基础",
+      "author": "Edward Denison & Richard Cawthray",
+      "year": 1999,
+      "pillar": "packaging_brand_craft",
+      "source_file": "B57_B98_包装结构工艺与品牌42书.jsonl"
+    },
+    {
+      "canonical_id": "B65",
+      "raw_id": "B65",
+      "title_en": "Designing Sustainable Packaging",
+      "title_zh": "可持续包装设计",
+      "author": "Scott Boylston",
+      "year": 2009,
+      "pillar": "packaging_brand_craft",
+      "source_file": "B57_B98_包装结构工艺与品牌42书.jsonl"
+    },
+    {
+      "canonical_id": "B66",
+      "raw_id": "B66",
+      "title_en": "How to Wrap Five Eggs: Japanese Design in Traditional Packaging",
+      "title_zh": "五个鸡蛋的包装：日本传统包装之美",
+      "author": "Hideyuki Oka (冈秀行)",
+      "year": 1967,
+      "pillar": "packaging_brand_craft",
+      "source_file": "B57_B98_包装结构工艺与品牌42书.jsonl"
+    },
+    {
+      "canonical_id": "B67",
+      "raw_id": "B67",
+      "title_en": "Folding Techniques for Designers: From Sheet to Form",
+      "title_zh": "设计师折纸技术：从平面到立体",
+      "author": "Paul Jackson",
+      "year": 2011,
+      "pillar": "packaging_brand_craft",
+      "source_file": "B57_B98_包装结构工艺与品牌42书.jsonl"
+    },
+    {
+      "canonical_id": "B68",
+      "raw_id": "B68",
+      "title_en": "Cut and Fold Techniques for Promotional Materials",
+      "title_zh": "推广物料剪切与折叠技法",
+      "author": "Paul Jackson",
+      "year": 2013,
+      "pillar": "packaging_brand_craft",
+      "source_file": "B57_B98_包装结构工艺与品牌42书.jsonl"
+    },
+    {
+      "canonical_id": "B69",
+      "raw_id": "B69",
+      "title_en": "FEFCO/ESBO International Fibreboard Case Code",
+      "title_zh": "FEFCO/ESBO 国际瓦楞纸箱标准代码手册",
+      "author": "FEFCO & ESBO",
+      "year": 2007,
+      "pillar": "packaging_brand_craft",
+      "source_file": "B57_B98_包装结构工艺与品牌42书.jsonl"
+    },
+    {
+      "canonical_id": "B70",
+      "raw_id": "B70",
+      "title_en": "ECMA Code of Folding Carton Design Styles",
+      "title_zh": "ECMA 欧洲折叠纸盒设计样式代码手册",
+      "author": "European Carton Makers Association",
+      "year": 2009,
+      "pillar": "packaging_brand_craft",
+      "source_file": "B57_B98_包装结构工艺与品牌42书.jsonl"
+    },
+    {
+      "canonical_id": "B71",
+      "raw_id": "B71",
+      "title_en": "The Art of Folding: Creative Forms in Design and Architecture",
+      "title_zh": "折叠的艺术：设计与建筑中的创意形态",
+      "author": "Jean-Charles Trebbi",
+      "year": 2012,
+      "pillar": "packaging_brand_craft",
+      "source_file": "B57_B98_包装结构工艺与品牌42书.jsonl"
+    },
+    {
+      "canonical_id": "B72",
+      "raw_id": "B72",
+      "title_en": "Fundamentals of Packaging Technology",
+      "title_zh": "包装技术基础",
+      "author": "Walter Soroka",
+      "year": 1995,
+      "pillar": "packaging_brand_craft",
+      "source_file": "B57_B98_包装结构工艺与品牌42书.jsonl"
+    },
+    {
+      "canonical_id": "B73",
+      "raw_id": "B73",
+      "title_en": "The Elements of Pop-Up: A Pop-Up Book for Aspiring Paper Engineers",
+      "title_zh": "立体纸艺机关原理",
+      "author": "David A. Carter & James Diaz",
+      "year": 1999,
+      "pillar": "packaging_brand_craft",
+      "source_file": "B57_B98_包装结构工艺与品牌42书.jsonl"
+    },
+    {
+      "canonical_id": "B74",
+      "raw_id": "B74",
+      "title_en": "Handbook of Print Media: Technologies and Production Methods",
+      "title_zh": "印刷媒体技术与生产手册",
+      "author": "Helmut Kipphan",
+      "year": 2001,
+      "pillar": "packaging_brand_craft",
+      "source_file": "B57_B98_包装结构工艺与品牌42书.jsonl"
+    },
+    {
+      "canonical_id": "B75",
+      "raw_id": "B75",
+      "title_en": "Color Atlas (DuMonts Farben-Atlas)",
+      "title_zh": "聚佩斯色彩图谱（印刷色彩工程典籍）",
+      "author": "Harald Küppers",
+      "year": 1982,
+      "pillar": "packaging_brand_craft",
+      "source_file": "B57_B98_包装结构工艺与品牌42书.jsonl"
+    },
+    {
+      "canonical_id": "B76",
+      "raw_id": "B76",
+      "title_en": "Basic Theory of Color (Das Grundgesetz der Farbenlehre)",
+      "title_zh": "色彩学基本定律",
+      "author": "Harald Küppers",
+      "year": 1978,
+      "pillar": "packaging_brand_craft",
+      "source_file": "B57_B98_包装结构工艺与品牌42书.jsonl"
+    },
+    {
+      "canonical_id": "B77",
+      "raw_id": "B77",
+      "title_en": "Production for Graphic Designers",
+      "title_zh": "平面设计师印刷制作指南",
+      "author": "Alan Pipes",
+      "year": 1992,
+      "pillar": "packaging_brand_craft",
+      "source_file": "B57_B98_包装结构工艺与品牌42书.jsonl"
+    },
+    {
+      "canonical_id": "B78",
+      "raw_id": "B78",
+      "title_en": "Pantone Guide to Communicating with Color",
+      "title_zh": "彩通色彩沟通指南",
+      "author": "Leatrice Eiseman",
+      "year": 2000,
+      "pillar": "packaging_brand_craft",
+      "source_file": "B57_B98_包装结构工艺与品牌42书.jsonl"
+    },
+    {
+      "canonical_id": "B79",
+      "raw_id": "B79",
+      "title_en": "A Guide to Graphic Print Production",
+      "title_zh": "平面印刷生产全指南",
+      "author": "Kaj Johansson, Peter Lundberg & Robert Ryberg",
+      "year": 2003,
+      "pillar": "packaging_brand_craft",
+      "source_file": "B57_B98_包装结构工艺与品牌42书.jsonl"
+    },
+    {
+      "canonical_id": "B80",
+      "raw_id": "B80",
+      "title_en": "Designing Brand Identity: An Essential Guide for the Whole Branding Team",
+      "title_zh": "品牌识别设计完全手册",
+      "author": "Alina Wheeler",
+      "year": 2003,
+      "pillar": "packaging_brand_craft",
+      "source_file": "B57_B98_包装结构工艺与品牌42书.jsonl"
+    },
+    {
+      "canonical_id": "B81",
+      "raw_id": "B81",
+      "title_en": "The Brand Gap: How to Bridge the Distance Between Business Strategy and Design",
+      "title_zh": "品牌鸿沟",
+      "author": "Marty Neumeier",
+      "year": 2003,
+      "pillar": "packaging_brand_craft",
+      "source_file": "B57_B98_包装结构工艺与品牌42书.jsonl"
+    },
+    {
+      "canonical_id": "B82",
+      "raw_id": "B82",
+      "title_en": "Zag: The Number One Strategy of High-Performance Brands",
+      "title_zh": "ZAG：卓越品牌的第一策略",
+      "author": "Marty Neumeier",
+      "year": 2006,
+      "pillar": "packaging_brand_craft",
+      "source_file": "B57_B98_包装结构工艺与品牌42书.jsonl"
+    },
+    {
+      "canonical_id": "B83",
+      "raw_id": "B83",
+      "title_en": "The Brand Handbook",
+      "title_zh": "品牌手册",
+      "author": "Wally Olins",
+      "year": 2008,
+      "pillar": "packaging_brand_craft",
+      "source_file": "B57_B98_包装结构工艺与品牌42书.jsonl"
+    },
+    {
+      "canonical_id": "B84",
+      "raw_id": "B84",
+      "title_en": "Logo Design Love: A Guide to Creating Iconic Brand Identities",
+      "title_zh": "标志设计之爱",
+      "author": "David Airey",
+      "year": 2009,
+      "pillar": "packaging_brand_craft",
+      "source_file": "B57_B98_包装结构工艺与品牌42书.jsonl"
+    },
+    {
+      "canonical_id": "B85",
+      "raw_id": "B85",
+      "title_en": "Creating a Brand Identity: A Guide for Designers",
+      "title_zh": "创建品牌识别：设计师指南",
+      "author": "Catharine Slade-Brooking",
+      "year": 2016,
+      "pillar": "packaging_brand_craft",
+      "source_file": "B57_B98_包装结构工艺与品牌42书.jsonl"
+    },
+    {
+      "canonical_id": "B86",
+      "raw_id": "B86",
+      "title_en": "Identity Designed: The Definitive Guide to Visual Branding",
+      "title_zh": "视觉识别设计终极指南",
+      "author": "David Airey",
+      "year": 2019,
+      "pillar": "packaging_brand_craft",
+      "source_file": "B57_B98_包装结构工艺与品牌42书.jsonl"
+    },
+    {
+      "canonical_id": "B87",
+      "raw_id": "B87",
+      "title_en": "Thoughts on Design",
+      "title_zh": "设计的思考",
+      "author": "Paul Rand",
+      "year": 1947,
+      "pillar": "packaging_brand_craft",
+      "source_file": "B57_B98_包装结构工艺与品牌42书.jsonl"
+    },
+    {
+      "canonical_id": "B88",
+      "raw_id": "B88",
+      "title_en": "Design, Form, and Chaos",
+      "title_zh": "设计、形式与混沌",
+      "author": "Paul Rand",
+      "year": 1993,
+      "pillar": "packaging_brand_craft",
+      "source_file": "B57_B98_包装结构工艺与品牌42书.jsonl"
+    },
+    {
+      "canonical_id": "B89",
+      "raw_id": "B89",
+      "title_en": "Milton Glaser: Graphic Design",
+      "title_zh": "米尔顿·格拉泽：平面设计",
+      "author": "Milton Glaser",
+      "year": 1973,
+      "pillar": "packaging_brand_craft",
+      "source_file": "B57_B98_包装结构工艺与品牌42书.jsonl"
+    },
+    {
+      "canonical_id": "B90",
+      "raw_id": "B90",
+      "title_en": "How to Use Graphic Design to Sell Things, Explain Things, Make Things Look Better, Make People Laugh, Make People Cry, and (Every Once in a While) Change the World",
+      "title_zh": "如何用平面设计卖东西与讲故事",
+      "author": "Michael Bierut",
+      "year": 2015,
+      "pillar": "packaging_brand_craft",
+      "source_file": "B57_B98_包装结构工艺与品牌42书.jsonl"
+    },
+    {
+      "canonical_id": "B91",
+      "raw_id": "B91",
+      "title_en": "Make It Bigger",
+      "title_zh": "放大它！宝拉·雪儿的设计哲学",
+      "author": "Paula Scher",
+      "year": 2002,
+      "pillar": "packaging_brand_craft",
+      "source_file": "B57_B98_包装结构工艺与品牌42书.jsonl"
+    },
+    {
+      "canonical_id": "B92",
+      "raw_id": "B92",
+      "title_en": "Things I Have Learned in My Life So Far",
+      "title_zh": "我迄今为止学到的人生信条",
+      "author": "Stefan Sagmeister",
+      "year": 2008,
+      "pillar": "packaging_brand_craft",
+      "source_file": "B57_B98_包装结构工艺与品牌42书.jsonl"
+    },
+    {
+      "canonical_id": "B93",
+      "raw_id": "B93",
+      "title_en": "Elegantissima: The Design and Typography of Louise Fili",
+      "title_zh": "优雅极致：路易丝·菲利的设计与字体",
+      "author": "Louise Fili",
+      "year": 2012,
+      "pillar": "packaging_brand_craft",
+      "source_file": "B57_B98_包装结构工艺与品牌42书.jsonl"
+    },
+    {
+      "canonical_id": "B94",
+      "raw_id": "B94",
+      "title_en": "Super Normal: Sensations of the Ordinary",
+      "title_zh": "超级正常：日常的感知",
+      "author": "Naoto Fukasawa & Jasper Morrison",
+      "year": 2007,
+      "pillar": "packaging_brand_craft",
+      "source_file": "B57_B98_包装结构工艺与品牌42书.jsonl"
+    },
+    {
+      "canonical_id": "B95",
+      "raw_id": "B95",
+      "title_en": "The Aesthetics of the Japanese Lunchbox",
+      "title_zh": "日本便当盒美学",
+      "author": "Kenji Ekuan (荣久庵宪司)",
+      "year": 1998,
+      "pillar": "packaging_brand_craft",
+      "source_file": "B57_B98_包装结构工艺与品牌42书.jsonl"
+    },
+    {
+      "canonical_id": "B96",
+      "raw_id": "B96",
+      "title_en": "MUJI",
+      "title_zh": "无印良品：产品与包装哲学",
+      "author": "Naoto Fukasawa, Kazuko Koike & Masaaki Kanai",
+      "year": 2010,
+      "pillar": "packaging_brand_craft",
+      "source_file": "B57_B98_包装结构工艺与品牌42书.jsonl"
+    },
+    {
+      "canonical_id": "B97",
+      "raw_id": "B97",
+      "title_en": "Alan Chan: Collecting Inspiration for Design",
+      "title_zh": "陈幼坚：为设计收集灵感（东情西韵商业美学）",
+      "author": "Alan Chan (陈幼坚)",
+      "year": 2022,
+      "pillar": "packaging_brand_craft",
+      "source_file": "B57_B98_包装结构工艺与品牌42书.jsonl"
+    },
+    {
+      "canonical_id": "B98",
+      "raw_id": "B98",
+      "title_en": "Japan Package Design Awards Selection (JPDA)",
+      "title_zh": "日本包装设计大赏精选理论（JPDA）",
+      "author": "Japan Package Design Association",
+      "year": 2018,
+      "pillar": "packaging_brand_craft",
+      "source_file": "B57_B98_包装结构工艺与品牌42书.jsonl"
+    },
+    {
+      "canonical_id": "B99",
+      "raw_id": "B99",
+      "title_en": "The Story of Art",
+      "title_zh": "艺术的故事",
+      "author": "E. H. Gombrich",
+      "year": 1950,
+      "pillar": "fine_art_color_aesthetics",
+      "source_file": "B99_B140_美术色彩构图与东西方美学42书.jsonl"
+    },
+    {
+      "canonical_id": "B100",
+      "raw_id": "B100",
+      "title_en": "Art and Illusion: A Study in the Psychology of Pictorial Representation",
+      "title_zh": "艺术与错觉：图画再现的心理学研究",
+      "author": "E. H. Gombrich",
+      "year": 1960,
+      "pillar": "fine_art_color_aesthetics",
+      "source_file": "B99_B140_美术色彩构图与东西方美学42书.jsonl"
+    },
+    {
+      "canonical_id": "B101",
+      "raw_id": "B101",
+      "title_en": "The Sense of Order: A Study in the Psychology of Decorative Art",
+      "title_zh": "秩序感：装饰艺术的心理学研究",
+      "author": "E. H. Gombrich",
+      "year": 1979,
+      "pillar": "fine_art_color_aesthetics",
+      "source_file": "B99_B140_美术色彩构图与东西方美学42书.jsonl"
+    },
+    {
+      "canonical_id": "B102",
+      "raw_id": "B102",
+      "title_en": "Principles of Art History",
+      "title_zh": "艺术风格学",
+      "author": "Heinrich Wölfflin",
+      "year": 1915,
+      "pillar": "fine_art_color_aesthetics",
+      "source_file": "B99_B140_美术色彩构图与东西方美学42书.jsonl"
+    },
+    {
+      "canonical_id": "B103",
+      "raw_id": "B103",
+      "title_en": "Ways of Seeing",
+      "title_zh": "观看之道",
+      "author": "John Berger",
+      "year": 1972,
+      "pillar": "fine_art_color_aesthetics",
+      "source_file": "B99_B140_美术色彩构图与东西方美学42书.jsonl"
+    },
+    {
+      "canonical_id": "B104",
+      "raw_id": "B104",
+      "title_en": "Language of Vision",
+      "title_zh": "视觉语言",
+      "author": "György Kepes",
+      "year": 1944,
+      "pillar": "fine_art_color_aesthetics",
+      "source_file": "B99_B140_美术色彩构图与东西方美学42书.jsonl"
+    },
+    {
+      "canonical_id": "B105",
+      "raw_id": "B105",
+      "title_en": "A Primer of Visual Literacy",
+      "title_zh": "视觉素养导论",
+      "author": "Donis A. Dondis",
+      "year": 1973,
+      "pillar": "fine_art_color_aesthetics",
+      "source_file": "B99_B140_美术色彩构图与东西方美学42书.jsonl"
+    },
+    {
+      "canonical_id": "B106",
+      "raw_id": "B106",
+      "title_en": "Concerning the Spiritual in Art",
+      "title_zh": "论艺术中的精神",
+      "author": "Wassily Kandinsky",
+      "year": 1911,
+      "pillar": "fine_art_color_aesthetics",
+      "source_file": "B99_B140_美术色彩构图与东西方美学42书.jsonl"
+    },
+    {
+      "canonical_id": "B107",
+      "raw_id": "B107",
+      "title_en": "Point and Line to Plane",
+      "title_zh": "点、线、面",
+      "author": "Wassily Kandinsky",
+      "year": 1926,
+      "pillar": "fine_art_color_aesthetics",
+      "source_file": "B99_B140_美术色彩构图与东西方美学42书.jsonl"
+    },
+    {
+      "canonical_id": "B108",
+      "raw_id": "B108",
+      "title_en": "Pedagogical Sketchbook",
+      "title_zh": "教育素描本",
+      "author": "Paul Klee",
+      "year": 1925,
+      "pillar": "fine_art_color_aesthetics",
+      "source_file": "B99_B140_美术色彩构图与东西方美学42书.jsonl"
+    },
+    {
+      "canonical_id": "B109",
+      "raw_id": "B109",
+      "title_en": "Design and Form: The Basic Course at the Bauhaus",
+      "title_zh": "设计与形式：包豪斯基础课",
+      "author": "Johannes Itten",
+      "year": 1963,
+      "pillar": "fine_art_color_aesthetics",
+      "source_file": "B99_B140_美术色彩构图与东西方美学42书.jsonl"
+    },
+    {
+      "canonical_id": "B110",
+      "raw_id": "B110",
+      "title_en": "A Color Notation",
+      "title_zh": "色彩表示法",
+      "author": "Albert H. Munsell",
+      "year": 1905,
+      "pillar": "fine_art_color_aesthetics",
+      "source_file": "B99_B140_美术色彩构图与东西方美学42书.jsonl"
+    },
+    {
+      "canonical_id": "B111",
+      "raw_id": "B111",
+      "title_en": "The Principles of Harmony and Contrast of Colors",
+      "title_zh": "色彩的和谐与对比原理",
+      "author": "Michel Eugène Chevreul",
+      "year": 1839,
+      "pillar": "fine_art_color_aesthetics",
+      "source_file": "B99_B140_美术色彩构图与东西方美学42书.jsonl"
+    },
+    {
+      "canonical_id": "B112",
+      "raw_id": "B112",
+      "title_en": "Color Psychology and Color Therapy",
+      "title_zh": "色彩心理学与色彩疗法",
+      "author": "Faber Birren",
+      "year": 1950,
+      "pillar": "fine_art_color_aesthetics",
+      "source_file": "B99_B140_美术色彩构图与东西方美学42书.jsonl"
+    },
+    {
+      "canonical_id": "B113",
+      "raw_id": "B113",
+      "title_en": "Color and Light: A Guide for the Realist Painter",
+      "title_zh": "色彩与光线",
+      "author": "James Gurney",
+      "year": 2010,
+      "pillar": "fine_art_color_aesthetics",
+      "source_file": "B99_B140_美术色彩构图与东西方美学42书.jsonl"
+    },
+    {
+      "canonical_id": "B114",
+      "raw_id": "B114",
+      "title_en": "Bright Earth: Art and the Invention of Color",
+      "title_zh": "鲜艳的世界：艺术与色彩的发明",
+      "author": "Philip Ball",
+      "year": 2001,
+      "pillar": "fine_art_color_aesthetics",
+      "source_file": "B99_B140_美术色彩构图与东西方美学42书.jsonl"
+    },
+    {
+      "canonical_id": "B115",
+      "raw_id": "B115",
+      "title_en": "The Secret Lives of Color",
+      "title_zh": "色彩的秘密生活",
+      "author": "Kassia St Clair",
+      "year": 2016,
+      "pillar": "fine_art_color_aesthetics",
+      "source_file": "B99_B140_美术色彩构图与东西方美学42书.jsonl"
+    },
+    {
+      "canonical_id": "B116",
+      "raw_id": "B116",
+      "title_en": "Traditional Chinese Colors: Color Aesthetics in the Forbidden City",
+      "title_zh": "中国传统色：故宫里的色彩美学",
+      "author": "郭浩、李健明",
+      "year": 2020,
+      "pillar": "fine_art_color_aesthetics",
+      "source_file": "B99_B140_美术色彩构图与东西方美学42书.jsonl"
+    },
+    {
+      "canonical_id": "B117",
+      "raw_id": "B117",
+      "title_en": "Beautiful Traditional Japanese Colors",
+      "title_zh": "美しい日本の伝統色（美丽的日本传统色）",
+      "author": "城一夫",
+      "year": 2021,
+      "pillar": "fine_art_color_aesthetics",
+      "source_file": "B99_B140_美术色彩构图与东西方美学42书.jsonl"
+    },
+    {
+      "canonical_id": "B118",
+      "raw_id": "B118",
+      "title_en": "The Spirit of Chinese Art",
+      "title_zh": "中国艺术精神",
+      "author": "徐复观",
+      "year": 1966,
+      "pillar": "fine_art_color_aesthetics",
+      "source_file": "B99_B140_美术色彩构图与东西方美学42书.jsonl"
+    },
+    {
+      "canonical_id": "B119",
+      "raw_id": "B119",
+      "title_en": "Composition: A Series of Exercises in Art Structure",
+      "title_zh": "构图：艺术结构练习",
+      "author": "Arthur Wesley Dow",
+      "year": 1899,
+      "pillar": "fine_art_color_aesthetics",
+      "source_file": "B99_B140_美术色彩构图与东西方美学42书.jsonl"
+    },
+    {
+      "canonical_id": "B120",
+      "raw_id": "B120",
+      "title_en": "Picture This: How Pictures Work",
+      "title_zh": "图画的语言：画面如何工作",
+      "author": "Molly Bang",
+      "year": 1991,
+      "pillar": "fine_art_color_aesthetics",
+      "source_file": "B99_B140_美术色彩构图与东西方美学42书.jsonl"
+    },
+    {
+      "canonical_id": "B121",
+      "raw_id": "B121",
+      "title_en": "Framed Ink: Drawing and Composition for Visual Storytellers",
+      "title_zh": "分镜墨韵：视觉叙事者的构图与光影",
+      "author": "Marcos Mateu-Mestre",
+      "year": 2010,
+      "pillar": "fine_art_color_aesthetics",
+      "source_file": "B99_B140_美术色彩构图与东西方美学42书.jsonl"
+    },
+    {
+      "canonical_id": "B122",
+      "raw_id": "B122",
+      "title_en": "Composition of Outdoor Painting",
+      "title_zh": "风景画构图",
+      "author": "Edgar Payne",
+      "year": 1941,
+      "pillar": "fine_art_color_aesthetics",
+      "source_file": "B99_B140_美术色彩构图与东西方美学42书.jsonl"
+    },
+    {
+      "canonical_id": "B123",
+      "raw_id": "B123",
+      "title_en": "The Visual Story: Creating the Visual Structure of Film, TV and Digital Media",
+      "title_zh": "视觉故事：视觉结构创造法则",
+      "author": "Bruce Block",
+      "year": 2001,
+      "pillar": "fine_art_color_aesthetics",
+      "source_file": "B99_B140_美术色彩构图与东西方美学42书.jsonl"
+    },
+    {
+      "canonical_id": "B124",
+      "raw_id": "B124",
+      "title_en": "The Design of Everyday Things",
+      "title_zh": "设计心理学（日常的设计）",
+      "author": "Don Norman",
+      "year": 1988,
+      "pillar": "fine_art_color_aesthetics",
+      "source_file": "B99_B140_美术色彩构图与东西方美学42书.jsonl"
+    },
+    {
+      "canonical_id": "B125",
+      "raw_id": "B125",
+      "title_en": "Emotional Design: Why We Love (or Hate) Everyday Things",
+      "title_zh": "情感化设计",
+      "author": "Don Norman",
+      "year": 2004,
+      "pillar": "fine_art_color_aesthetics",
+      "source_file": "B99_B140_美术色彩构图与东西方美学42书.jsonl"
+    },
+    {
+      "canonical_id": "B126",
+      "raw_id": "B126",
+      "title_en": "Visual Thinking for Design",
+      "title_zh": "设计中的视觉思维",
+      "author": "Colin Ware",
+      "year": 2008,
+      "pillar": "fine_art_color_aesthetics",
+      "source_file": "B99_B140_美术色彩构图与东西方美学42书.jsonl"
+    },
+    {
+      "canonical_id": "B127",
+      "raw_id": "B127",
+      "title_en": "The Grammar of Ornament",
+      "title_zh": "装饰的语法",
+      "author": "Owen Jones",
+      "year": 1856,
+      "pillar": "fine_art_color_aesthetics",
+      "source_file": "B99_B140_美术色彩构图与东西方美学42书.jsonl"
+    },
+    {
+      "canonical_id": "B128",
+      "raw_id": "B128",
+      "title_en": "Hopes and Fears for Art",
+      "title_zh": "艺术的希望与恐惧",
+      "author": "William Morris",
+      "year": 1882,
+      "pillar": "fine_art_color_aesthetics",
+      "source_file": "B99_B140_美术色彩构图与东西方美学42书.jsonl"
+    },
+    {
+      "canonical_id": "B129",
+      "raw_id": "B129",
+      "title_en": "Ornament and Crime",
+      "title_zh": "装饰与罪恶",
+      "author": "Adolf Loos",
+      "year": 1908,
+      "pillar": "fine_art_color_aesthetics",
+      "source_file": "B99_B140_美术色彩构图与东西方美学42书.jsonl"
+    },
+    {
+      "canonical_id": "B130",
+      "raw_id": "B130",
+      "title_en": "The Unknown Craftsman: A Japanese Insight into Beauty",
+      "title_zh": "工艺之道（民艺之美）",
+      "author": "柳宗悦（Soetsu Yanagi）",
+      "year": 1927,
+      "pillar": "fine_art_color_aesthetics",
+      "source_file": "B99_B140_美术色彩构图与东西方美学42书.jsonl"
+    },
+    {
+      "canonical_id": "B131",
+      "raw_id": "B131",
+      "title_en": "The Book of Tea",
+      "title_zh": "茶之书",
+      "author": "冈仓天心（Kakuzo Okakura）",
+      "year": 1906,
+      "pillar": "fine_art_color_aesthetics",
+      "source_file": "B99_B140_美术色彩构图与东西方美学42书.jsonl"
+    },
+    {
+      "canonical_id": "B132",
+      "raw_id": "B132",
+      "title_en": "In Praise of Shadows",
+      "title_zh": "阴翳礼赞",
+      "author": "谷崎润一郎（Jun'ichirō Tanizaki）",
+      "year": 1933,
+      "pillar": "fine_art_color_aesthetics",
+      "source_file": "B99_B140_美术色彩构图与东西方美学42书.jsonl"
+    },
+    {
+      "canonical_id": "B133",
+      "raw_id": "B133",
+      "title_en": "Wabi-Sabi for Artists, Designers, Poets & Philosophers",
+      "title_zh": "侘寂：给艺术家、设计师、诗人及哲学家的美学指南",
+      "author": "Leonard Koren",
+      "year": 1994,
+      "pillar": "fine_art_color_aesthetics",
+      "source_file": "B99_B140_美术色彩构图与东西方美学42书.jsonl"
+    },
+    {
+      "canonical_id": "B134",
+      "raw_id": "B134",
+      "title_en": "Naoto Fukasawa (Without Thought)",
+      "title_zh": "无意识设计（Naoto Fukasawa）",
+      "author": "深泽直人（Naoto Fukasawa）",
+      "year": 2007,
+      "pillar": "fine_art_color_aesthetics",
+      "source_file": "B99_B140_美术色彩构图与东西方美学42书.jsonl"
+    },
+    {
+      "canonical_id": "B135",
+      "raw_id": "B135",
+      "title_en": "Eight Japanese Aesthetics",
+      "title_zh": "日本的八个审美意识",
+      "author": "黑川雅之（Masayuki Kurokawa）",
+      "year": 2006,
+      "pillar": "fine_art_color_aesthetics",
+      "source_file": "B99_B140_美术色彩构图与东西方美学42书.jsonl"
+    },
+    {
+      "canonical_id": "B136",
+      "raw_id": "B136",
+      "title_en": "Fragile: Starting from Weakness",
+      "title_zh": "脆弱：从柔弱出发",
+      "author": "松冈正刚（Seigo Matsuoka）",
+      "year": 1995,
+      "pillar": "fine_art_color_aesthetics",
+      "source_file": "B99_B140_美术色彩构图与东西方美学42书.jsonl"
+    },
+    {
+      "canonical_id": "B137",
+      "raw_id": "B137",
+      "title_en": "The Lofty Message of Forests and Streams",
+      "title_zh": "林泉高致",
+      "author": "郭熙",
+      "year": 1085,
+      "pillar": "fine_art_color_aesthetics",
+      "source_file": "B99_B140_美术色彩构图与东西方美学42书.jsonl"
+    },
+    {
+      "canonical_id": "B138",
+      "raw_id": "B138",
+      "title_en": "The Mustard Seed Garden Manual of Painting",
+      "title_zh": "芥子园画谱",
+      "author": "王概、王蓍、王臬",
+      "year": 1679,
+      "pillar": "fine_art_color_aesthetics",
+      "source_file": "B99_B140_美术色彩构图与东西方美学42书.jsonl"
+    },
+    {
+      "canonical_id": "B139",
+      "raw_id": "B139",
+      "title_en": "Strolling in Aesthetics",
+      "title_zh": "美学散步",
+      "author": "宗白华",
+      "year": 1981,
+      "pillar": "fine_art_color_aesthetics",
+      "source_file": "B99_B140_美术色彩构图与东西方美学42书.jsonl"
+    },
+    {
+      "canonical_id": "B140",
+      "raw_id": "B140",
+      "title_en": "The Path of Beauty",
+      "title_zh": "美的历程",
+      "author": "李泽厚",
+      "year": 1981,
+      "pillar": "fine_art_color_aesthetics",
+      "source_file": "B99_B140_美术色彩构图与东西方美学42书.jsonl"
+    }
+  ],
+  "codable_rules": [
+    {
+      "rule_id": "GRD-001",
+      "source_file": "01_网格版式与包装结构七书规则.json",
+      "source_books": [
+        "Josef Müller-Brockmann《Grid Systems in Graphic Design》"
+      ],
+      "category": "grid",
+      "name": "在 C# GridSpec.FromPanel(widthMm, heightMm, style",
+      "threshold_or_formula": "PDP 非等宽安全边距: left=right ∈ [0.06,0.12]*W, top ∈ [0.07,0.11]*H, bottom ∈ [0.09,0.14]*H, 且 bottom >= top; 书籍对页按 inner<top<outer<bottom",
+      "action_or_hint": "在 C# GridSpec.FromPanel(widthMm, heightMm, style) 中计算 SafeRect，默认 bottomMargin = topMargin * 1.20f 防止视觉下坠；禁止四边硬编码同一值。",
+      "severity": "major"
+    },
+    {
+      "rule_id": "GRD-002",
+      "source_file": "01_网格版式与包装结构七书规则.json",
+      "source_books": [
+        "Josef Müller-Brockmann《Grid Systems in Graphic Design》"
+      ],
+      "category": "grid",
+      "name": "按面角色枚举 PanelRole { FrontPDP, Side, BackInfo, Top",
+      "threshold_or_formula": "模数密度分档: 极简/PDP 主展示面使用 8 格(2x4 或 4x2); 常规信息面/电商卡使用 20 格(4x5); 复杂背标/营养表/参数区使用 32 格(4x8)",
+      "action_or_hint": "按面角色枚举 PanelRole { FrontPDP, Side, BackInfo, TopLid } 自动选择 (Cols, Rows)；每个元素以 GridSpan(col, colSpan, row, rowSpan) 声明位置。",
+      "severity": "major"
+    },
+    {
+      "rule_id": "GRD-003",
+      "source_file": "01_网格版式与包装结构七书规则.json",
+      "source_books": [
+        "Josef Müller-Brockmann《Grid Systems in Graphic Design》"
+      ],
+      "category": "grid",
+      "name": "计算正文字号与行距得到 baselineStepPx 后，用 integer 倍数反推 rowH",
+      "threshold_or_formula": "垂直网格耦合公式: FieldHeight = n * Leading, GutterY = k * Leading (k ∈ {1,2}), TypeAreaHeight = m*FieldHeight + (m-1)*GutterY",
+      "action_or_hint": "计算正文字号与行距得到 baselineStepPx 后，用 integer 倍数反推 rowHeightPx 与 gutterYPx，必要时微调上下外边距吸收余数像素。",
+      "severity": "major"
+    },
+    {
+      "rule_id": "GRD-004",
+      "source_file": "01_网格版式与包装结构七书规则.json",
+      "source_books": [
+        "Josef Müller-Brockmann《Grid Systems in Graphic Design》"
+      ],
+      "category": "grid",
+      "name": "在布局求解器末尾运行 SnapToGrid(rect, grid, toleranceMm: 1",
+      "threshold_or_formula": "槽距比例: 印刷平面 GutterX ∈ [3.0, 6.0] mm 或 [1.0, 1.5] * BodyLeading; 误差容忍 <= 0.2mm (元素须吸附到列边界)",
+      "action_or_hint": "在布局求解器末尾运行 SnapToGrid(rect, grid, toleranceMm: 1.5f)，并在审查器中检测既不贴合列线也不跨满槽距的骑线漂移元素。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "GRD-005",
+      "source_file": "01_网格版式与包装结构七书规则.json",
+      "source_books": [
+        "Timothy Samara《Making and Breaking the Grid》"
+      ],
+      "category": "grid",
+      "name": "在设计系统元数据(DesignSystemProfile)中添加 GridArchetype 字",
+      "threshold_or_formula": "按品牌基因匹配基础网格: 经典/高奢/医药 -> Manuscript 或 Bilateral; 现代/科技 -> Modular/Column/Axial; 常规包装 -> Hierarchical",
+      "action_or_hint": "在设计系统元数据(DesignSystemProfile)中添加 GridArchetype 字段，自动约束允许的对称/左对齐模式。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "GRD-006",
+      "source_file": "01_网格版式与包装结构七书规则.json",
+      "source_books": [
+        "Timothy Samara《Making and Breaking the Grid》"
+      ],
+      "category": "grid",
+      "name": "给每个 RenderElement 标记 bool IsGridBreaker 与 Breake",
+      "threshold_or_formula": "80/20 破格预算: 常规/高奢/医药守格率 >= 0.95 且破格手法数 == 0; 潮流/手作/茶饮守格率 ∈ [0.75, 0.90] 且破格手法数 <= 2",
+      "action_or_hint": "给每个 RenderElement 标记 bool IsGridBreaker 与 BreakerType(Offset/Rotation/Overlap/Oversized); 渲染前校验上限，超限自动降级回守格。",
+      "severity": "major"
+    },
+    {
+      "rule_id": "GRD-007",
+      "source_file": "01_网格版式与包装结构七书规则.json",
+      "source_books": [
+        "Timothy Samara《Making and Breaking the Grid》"
+      ],
+      "category": "grid",
+      "name": "旋转渲染前对 angle 进行离散档位吸附或拒绝 (0 < |angle| < 5°) 的非意图",
+      "threshold_or_formula": "受控破格参数量化: 偏移量 ∈ {±0.5*Gutter, ±0.5*ColWidth}; 印章微倾角 ∈ [-12°, -6°]∪[6°, 12°]; 禁止随机 1°~4° 似歪非歪倾角",
+      "action_or_hint": "旋转渲染前对 angle 进行离散档位吸附或拒绝 (0 < |angle| < 5°) 的非意图微倾。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "GRD-008",
+      "source_file": "01_网格版式与包装结构七书规则.json",
+      "source_books": [
+        "佐佐木刚士《版式设计原理》"
+      ],
+      "category": "grid",
+      "name": "在腰封、主视觉/标题分界线、开窗与印章落位辅助函数中使用 SplitByRatio(rect, ",
+      "threshold_or_formula": "黄金/白银分割锚点: 东方/纸本/茶礼优先 SilverSplit (0.414, 0.586, 1:1.414); 西方/高奢优先 GoldenSplit (0.382, 0.618, 1:1.618)",
+      "action_or_hint": "在腰封、主视觉/标题分界线、开窗与印章落位辅助函数中使用 SplitByRatio(rect, ratio) 生成主分割线。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "GRD-009",
+      "source_file": "01_网格版式与包装结构七书规则.json",
+      "source_books": [
+        "佐佐木刚士《版式设计原理》"
+      ],
+      "category": "grid",
+      "name": "在 GDI+ 渲染阶段统计非背景有效内容包围盒合并面积占安全区/全版面面积的比率，若低于品类目标",
+      "threshold_or_formula": "留白率(WhitespaceRatio = 1 - CoverageRatio): 高奢禅意 [0.65,0.85]; 精品现代 [0.45,0.65]; 常规零售 [0.32,0.50]; 促销爆款 [0.12,0.30]",
+      "action_or_hint": "在 GDI+ 渲染阶段统计非背景有效内容包围盒合并面积占安全区/全版面面积的比率，若低于品类目标下限则触发删减卖点或增大外边距建议。",
+      "severity": "major"
+    },
+    {
+      "rule_id": "GRD-010",
+      "source_file": "01_网格版式与包装结构七书规则.json",
+      "source_books": [
+        "Robin Williams《The Non-Designer's Design Book》"
+      ],
+      "category": "grid",
+      "name": "对所有元素的 Left / CenterX / Right 做 1D 聚类（容差 1mm），输出",
+      "threshold_or_formula": "对齐轴收敛(Alignment): 全版面主要 X 轴对齐线聚类数 <= 4 条; 相差 ∈ [1, 3] px 或 [0.3, 1.0] mm 的近似对齐判定为失误",
+      "action_or_hint": "对所有元素的 Left / CenterX / Right 做 1D 聚类（容差 1mm），输出 alignmentAxesCount 与 nearMissPairs 供自动吸附和审查评分。",
+      "severity": "major"
+    },
+    {
+      "rule_id": "GRD-011",
+      "source_file": "01_网格版式与包装结构七书规则.json",
+      "source_books": [
+        "Robin Williams《The Non-Designer's Design Book》"
+      ],
+      "category": "grid",
+      "name": "在 LayoutBlock 容器中强制 gapBetweenGroups >= 2f * gap",
+      "threshold_or_formula": "亲密性间距律(Proximity): 组间间距 D_outer >= 2.0 * D_inner (推荐 2.0x~3.0x)",
+      "action_or_hint": "在 LayoutBlock 容器中强制 gapBetweenGroups >= 2f * gapWithinGroup，取代无意义的 1px 四周描边矩形框。",
+      "severity": "major"
+    },
+    {
+      "rule_id": "GRD-012",
+      "source_file": "01_网格版式与包装结构七书规则.json",
+      "source_books": [
+        "Robert Bringhurst《The Elements of Typographic Style》"
+      ],
+      "category": "grid",
+      "name": "新增 BookletSpreadMarginPreset，对折页/品牌手册/内衬卡纸自动计算订口",
+      "threshold_or_formula": "经典 Van de Graaf 边距比(画册/折页/内页说明书): inner:top:outer:bottom = 2:3:4:6, 版心宽高均为页面 2/3",
+      "action_or_hint": "新增 BookletSpreadMarginPreset，对折页/品牌手册/内衬卡纸自动计算订口留白与拇指抓握底部余量。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "TYP-001",
+      "source_file": "01_网格版式与包装结构七书规则.json",
+      "source_books": [
+        "Robert Bringhurst《The Elements of Typographic Style》"
+      ],
+      "category": "typography",
+      "name": "在 TextMeasureHelper 中按字符宽度权重（CJK=1.0, Latin=0.52",
+      "threshold_or_formula": "单栏理想行长(Measure): Latin ∈ [45, 75] cpl (中值 66); CJK ∈ [22, 38] 字/行 (包装背标建议 [14, 26] 字/行)",
+      "action_or_hint": "在 TextMeasureHelper 中按字符宽度权重（CJK=1.0, Latin=0.52）估算等值字数，超限时自动拆分为 2 栏或缩窄文本框宽度。",
+      "severity": "major"
+    },
+    {
+      "rule_id": "TYP-002",
+      "source_file": "01_网格版式与包装结构七书规则.json",
+      "source_books": [
+        "Robert Bringhurst《The Elements of Typographic Style》"
+      ],
+      "category": "typography",
+      "name": "根据文本语言检测（CJK 占比 > 30% 视为中文模式）动态选择行距系数，避免用西文 1.2x",
+      "threshold_or_formula": "正文行距(LeadingRatio): Latin ∈ [1.20, 1.45]; CJK ∈ [1.45, 1.75]; 大号展示标题 ∈ [1.05, 1.25]",
+      "action_or_hint": "根据文本语言检测（CJK 占比 > 30% 视为中文模式）动态选择行距系数，避免用西文 1.2x 行距硬压中文段落。",
+      "severity": "critical"
+    },
+    {
+      "rule_id": "TYP-003",
+      "source_file": "01_网格版式与包装结构七书规则.json",
+      "source_books": [
+        "Robert Bringhurst《The Elements of Typographic Style》"
+      ],
+      "category": "typography",
+      "name": "在自定义 GDI+ 逐词排版器中限制 spaceAdvance >= fontSize * 0.",
+      "threshold_or_formula": "西文词间距(Word Spacing): 标准 0.25 em; 两端对齐最小弹性下限 >= 0.20 em",
+      "action_or_hint": "在自定义 GDI+ 逐词排版器中限制 spaceAdvance >= fontSize * 0.20f，避免挤压粘连；宽距超出 0.55em 时切换为左对齐防止白河。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "TYP-004",
+      "source_file": "01_网格版式与包装结构七书规则.json",
+      "source_books": [
+        "Ellen Lupton《Thinking with Type》"
+      ],
+      "category": "typography",
+      "name": "在 DrawTextTracked(Graphics g, string text, Font ",
+      "threshold_or_formula": "追踪字距(Tracking): 全大写英文/小型大写 +0.05 ~ +0.10 em (+50~+100‰; <=8pt 可至 +0.15em); 超大展示西文(>=36pt) -0.01 ~ -0.03 em; 西文小写正文禁止随意拉宽(>0.02em)",
+      "action_or_hint": "在 DrawTextTracked(Graphics g, string text, Font font, float trackingEm) 中识别 IsAllCapsAscii(text) 自动补正字距，小写正文锁定 tracking=0。",
+      "severity": "major"
+    },
+    {
+      "rule_id": "TYP-005",
+      "source_file": "01_网格版式与包装结构七书规则.json",
+      "source_books": [
+        "Robert Bringhurst《The Elements of Typographic Style》"
+      ],
+      "category": "typography",
+      "name": "用 TypographicScale 类集中派生 Hero/Title/Subhead/Body",
+      "threshold_or_formula": "模块化音程字号尺: Size(k) = Base * r^k, r ∈ {1.125, 1.200, 1.250, 1.333, 1.414, 1.500, 1.618}; 同一版面离散字号档位建议 <= 5 档",
+      "action_or_hint": "用 TypographicScale 类集中派生 Hero/Title/Subhead/Body/Caption/Micro 字号，淘汰零散手填浮点数。",
+      "severity": "major"
+    },
+    {
+      "rule_id": "TYP-006",
+      "source_file": "01_网格版式与包装结构七书规则.json",
+      "source_books": [
+        "Robert Bringhurst《The Elements of Typographic Style》"
+      ],
+      "category": "typography",
+      "name": "在 DesignSystemProfile 中固定 DisplayFontFamily + Bo",
+      "threshold_or_formula": "字体家族数量上限: 同一包装/页面 <= 2 套主字体家族（至多 +1 套等宽数字字体）",
+      "action_or_hint": "在 DesignSystemProfile 中固定 DisplayFontFamily + BodyFontFamily + MonoNumericFontFamily，审查器发现 > 3 种字体时报错。",
+      "severity": "major"
+    },
+    {
+      "rule_id": "TYP-007",
+      "source_file": "01_网格版式与包装结构七书规则.json",
+      "source_books": [
+        "Ellen Lupton《Thinking with Type》"
+      ],
+      "category": "typography",
+      "name": "C# 排版引擎维护当前游标 Y，每次块推进执行 cursorY = SnapUp(cursorY",
+      "threshold_or_formula": "基线网格吸附(Baseline Grid): BaselineStep = round(BodySize * BodyLeading), 各标题行高 = ceil(HeadingSize * 1.15 / BaselineStep) * BaselineStep",
+      "action_or_hint": "C# 排版引擎维护当前游标 Y，每次块推进执行 cursorY = SnapUp(cursorY, baselineStep) 确保跨栏文本基线绝对水平。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "TYP-008",
+      "source_file": "01_网格版式与包装结构七书规则.json",
+      "source_books": [
+        "Ellen Lupton《Thinking with Type》"
+      ],
+      "category": "typography",
+      "name": "实现 BalancedWrap(text, maxWidth)：若末行过短，尝试收缩 track",
+      "threshold_or_formula": "孤行/寡行消除(Widows & Orphans): 多行中文段落/副标题末行有效字数 >= 2（理想 >= 35% 行宽）; 英文末行 >= 5 字符或非单短词",
+      "action_or_hint": "实现 BalancedWrap(text, maxWidth)：若末行过短，尝试收缩 tracking 至 -0.02em 收进上一行，或均分两行长度使 Rag 柔和平衡。",
+      "severity": "major"
+    },
+    {
+      "rule_id": "TYP-009",
+      "source_file": "01_网格版式与包装结构七书规则.json",
+      "source_books": [
+        "Ellen Lupton《Thinking with Type》"
+      ],
+      "category": "typography",
+      "name": "在自定义 C# 分行器中加入 IsNoLineStart(char) / IsNoLineEnd",
+      "threshold_or_formula": "CJK 避头尾禁则(Kinsoku): 行首禁止 ，。、；：！？》」』）】; 行尾禁止 《「『（【; 禁止拆断连续数字+单位(如 500mL)",
+      "action_or_hint": "在自定义 C# 分行器中加入 IsNoLineStart(char) / IsNoLineEnd(char) 与 regex 保护令牌（数字+单位、英文单词）。",
+      "severity": "critical"
+    },
+    {
+      "rule_id": "TYP-010",
+      "source_file": "01_网格版式与包装结构七书规则.json",
+      "source_books": [
+        "Ellen Lupton《Thinking with Type》"
+      ],
+      "category": "typography",
+      "name": "在 DrawParagraph 中检测行首属于 '“‘《「『' 时，将绘制 X 偏移 -0.45",
+      "threshold_or_formula": "悬挂标点(Optical Margin Alignment): 行首开引号/书名号向外探出 [0.40, 0.60] * em",
+      "action_or_hint": "在 DrawParagraph 中检测行首属于 '“‘《「『' 时，将绘制 X 偏移 -0.45f * fontSize，保证正文视觉左缘笔直如刀切。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "TYP-011",
+      "source_file": "01_网格版式与包装结构七书规则.json",
+      "source_books": [
+        "Ellen Lupton《Thinking with Type》"
+      ],
+      "category": "typography",
+      "name": "渲染前校验 if (lineCount >= 3 && align == Center) 发出 ",
+      "threshold_or_formula": "对齐纪律: 正文行数 >= 3 时禁止使用居中对齐，强制左对齐(Flush-Left, Ragged-Right); 仅 <= 2 行短标或经典对称酒茶徽标允许居中",
+      "action_or_hint": "渲染前校验 if (lineCount >= 3 && align == Center) 发出 major 告警并默认回退至 Left。",
+      "severity": "major"
+    },
+    {
+      "rule_id": "TYP-012",
+      "source_file": "01_网格版式与包装结构七书规则.json",
+      "source_books": [
+        "Ellen Lupton《Thinking with Type》"
+      ],
+      "category": "typography",
+      "name": "在自动对齐策略中检测 lineMeasureCpl < 35 时关闭 Justify 开关。",
+      "threshold_or_formula": "窄栏禁用两端对齐: Latin < 35 cpl 或 CJK 混排长英文词时强制左对齐，避免词间白河(rivers)",
+      "action_or_hint": "在自动对齐策略中检测 lineMeasureCpl < 35 时关闭 Justify 开关。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "TYP-013",
+      "source_file": "01_网格版式与包装结构七书规则.json",
+      "source_books": [
+        "Robin Williams《The Non-Designer's Design Book》"
+      ],
+      "category": "typography",
+      "name": "在审查器检查任意两类角色字号比 ratio = max/min，若 1.02 < ratio <",
+      "threshold_or_formula": "拒绝暧昧对比(No Wimpy Contrast): 相邻层级字号比禁止落在 (1.02, 1.18) 区间; 要么同级依靠位置/留白，要么 >= 1.25x (或字重差 >= 200)",
+      "action_or_hint": "在审查器检查任意两类角色字号比 ratio = max/min，若 1.02 < ratio < 1.18 且字重差 < 200 且颜色相同，标记为对比不足。",
+      "severity": "major"
+    },
+    {
+      "rule_id": "TYP-014",
+      "source_file": "01_网格版式与包装结构七书规则.json",
+      "source_books": [
+        "佐佐木刚士《版式设计原理》"
+      ],
+      "category": "typography",
+      "name": "根据品类定位计算 targetJumpRateRange；若过高（高奢出现 6x 夸张大字）或过",
+      "threshold_or_formula": "跳跃率(JumpRate = HeroFontSize / BodyFontSize): 高奢禅意 [1.5,2.5]; 精品现代 [2.0,3.5]; 零售 [2.2,3.8]; 促销 [3.5,6.0]",
+      "action_or_hint": "根据品类定位计算 targetJumpRateRange；若过高（高奢出现 6x 夸张大字）或过低（促销只有 1.3x），自动给出比例校准建议。",
+      "severity": "major"
+    },
+    {
+      "rule_id": "TYP-015",
+      "source_file": "01_网格版式与包装结构七书规则.json",
+      "source_books": [
+        "Ellen Lupton《Thinking with Type》"
+      ],
+      "category": "typography",
+      "name": "StyleToken 中以位掩码统计 activeEmphasisCount，若 >= 3 则剔",
+      "threshold_or_formula": "强调预算约束: 单一文本元素禁止同时叠加超过 2 种强调属性（如 变色+加粗+下划线+描边+阴影）",
+      "action_or_hint": "StyleToken 中以位掩码统计 activeEmphasisCount，若 >= 3 则剔除下划线/外描边/重阴影等冗余廉价效果。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "TYP-016",
+      "source_file": "01_网格版式与包装结构七书规则.json",
+      "source_books": [
+        "Robert Bringhurst《The Elements of Typographic Style》"
+      ],
+      "category": "typography",
+      "name": "仅当 role == HeroTitle && IsCjk(text) && charCount",
+      "threshold_or_formula": "中文高端短标题雅致字距: 3~6 字东方/礼盒主标题允许 +0.10 ~ +0.25 em; 常规正文字距 ∈ [0.00, +0.03] em",
+      "action_or_hint": "仅当 role == HeroTitle && IsCjk(text) && charCount <= 6 && style == LuxuryOrZen 时启用宽字距；否则严格收回正文区间。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "PKG-001",
+      "source_file": "01_网格版式与包装结构七书规则.json",
+      "source_books": [
+        "Marianne Rosner Klimchuk & Sandra A. Krasovec《Packaging Design》"
+      ],
+      "category": "packaging_hierarchy",
+      "name": "在模型层显式区分 HierarchyLevel { L1, L2, L3 } 并校验 L1Fon",
+      "threshold_or_formula": "PDP 三级信息层级槽位: L1(品牌+主品名) > L2(变体+主视觉+核心卖点) > L3(浪漫文案/认证/净含量); 核心卖点数量 <= 3 条",
+      "action_or_hint": "在模型层显式区分 HierarchyLevel { L1, L2, L3 } 并校验 L1FontSize > L2FontSize > L3FontSize；若正面卖点 > 3 条则溢出迁移至侧面/背面。",
+      "severity": "critical"
+    },
+    {
+      "rule_id": "PKG-002",
+      "source_file": "01_网格版式与包装结构七书规则.json",
+      "source_books": [
+        "Marianne Rosner Klimchuk & Sandra A. Krasovec《Packaging Design》"
+      ],
+      "category": "packaging_hierarchy",
+      "name": "依据物理盒尺寸换算像素(px = mm/25.4*dpi)，在 3m 缩略模拟图中验证主标识高度",
+      "threshold_or_formula": "3 米远距识别(Impact Zone, 3000mm): 主品牌/核心大字舒适字高 >= 18mm (小盒最低 >= 9mm 或按盒高比例 >= 10%)",
+      "action_or_hint": "依据物理盒尺寸换算像素(px = mm/25.4*dpi)，在 3m 缩略模拟图中验证主标识高度与与背景对比度。",
+      "severity": "major"
+    },
+    {
+      "rule_id": "PKG-003",
+      "source_file": "01_网格版式与包装结构七书规则.json",
+      "source_books": [
+        "Marianne Rosner Klimchuk & Sandra A. Krasovec《Packaging Design》"
+      ],
+      "category": "packaging_hierarchy",
+      "name": "在渲染后校验 Variant 文本实际字高(mm)，低于 3mm 时提示用户放大变体层级或缩减修",
+      "threshold_or_formula": "1 米中距评估(Evaluation Zone, 1000mm): 品名与口味/规格变体舒适字高 >= 6mm (最低 >= 3mm)",
+      "action_or_hint": "在渲染后校验 Variant 文本实际字高(mm)，低于 3mm 时提示用户放大变体层级或缩减修饰词。",
+      "severity": "major"
+    },
+    {
+      "rule_id": "PKG-004",
+      "source_file": "01_网格版式与包装结构七书规则.json",
+      "source_books": [
+        "Marianne Rosner Klimchuk & Sandra A. Krasovec《Packaging Design》"
+      ],
+      "category": "packaging_hierarchy",
+      "name": "设定硬下限 MinPrintFontSizePt ≈ 5.5pt~6pt (对应中文约 1.9~",
+      "threshold_or_formula": "手持近距(Handheld Zone, 350mm): 普通说明文字最小字高 >= 1.8mm (x-height >= 1.2mm), 低于此阈值极易糊版难读",
+      "action_or_hint": "设定硬下限 MinPrintFontSizePt ≈ 5.5pt~6pt (对应中文约 1.9~2.1mm)，防止 300DPI 导出或胶印网点丢失。",
+      "severity": "critical"
+    },
+    {
+      "rule_id": "PKG-005",
+      "source_file": "01_网格版式与包装结构七书规则.json",
+      "source_books": [
+        "Marianne Rosner Klimchuk & Sandra A. Krasovec《Packaging Design》"
+      ],
+      "category": "packaging_hierarchy",
+      "name": "解析净含量数值与单位（如 '250g'/'500mL'）得到 Q，自动查表校验字高(mm)与是否",
+      "threshold_or_formula": "中国国标 GB 7718 净含量字符最小高度: Q<=50g/mL -> >=2mm; 50<Q<=200 -> >=3mm; 200<Q<=1000 -> >=4mm; Q>1000 -> >=6mm; 且与食品名称同版面",
+      "action_or_hint": "解析净含量数值与单位（如 '250g'/'500mL'）得到 Q，自动查表校验字高(mm)与是否与 ProductName 同属 PDP；不达标标红阻断导出。",
+      "severity": "critical"
+    },
+    {
+      "rule_id": "PKG-006",
+      "source_file": "01_网格版式与包装结构七书规则.json",
+      "source_books": [
+        "Marianne Rosner Klimchuk & Sandra A. Krasovec《Packaging Design》"
+      ],
+      "category": "packaging_hierarchy",
+      "name": "当 ExportMarket == US 时校验 netWeightRect.Top >= pd",
+      "threshold_or_formula": "美国 FDA 21 CFR 101.105 净含量规范(出口美标): 须位于 PDP 底部 30% 区域内、大致平行于容器底边、含美制+公制双单位",
+      "action_or_hint": "当 ExportMarket == US 时校验 netWeightRect.Top >= pdpRect.Top + 0.70 * pdpRect.Height 且 rotation == 0°；提示补充 oz/fl oz。",
+      "severity": "critical"
+    },
+    {
+      "rule_id": "PKG-007",
+      "source_file": "01_网格版式与包装结构七书规则.json",
+      "source_books": [
+        "Marianne Rosner Klimchuk & Sandra A. Krasovec《Packaging Design》"
+      ],
+      "category": "packaging_hierarchy",
+      "name": "对模板的 TopBand / CenterHero / BottomMeta 高度比率设置合理约",
+      "threshold_or_formula": "PDP 面积分配基准: 品牌与品名区 [20%,35%]; 主视觉与留白呼吸区 [35%,55%]; 变体/卖点与底部法规 [15%,25%]",
+      "action_or_hint": "对模板的 TopBand / CenterHero / BottomMeta 高度比率设置合理约束范围，避免文字区吞噬主视觉。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "PKG-008",
+      "source_file": "01_网格版式与包装结构七书规则.json",
+      "source_books": [
+        "Marianne Rosner Klimchuk & Sandra A. Krasovec《Packaging Design》"
+      ],
+      "category": "packaging_hierarchy",
+      "name": "支持 MasterTemplate + VariantOverrides 数据结构，生成系列口味",
+      "threshold_or_formula": "多 SKU 系列一致性(Brand Blocking): 冻结 Logo 位置、字体家族、网格与主色占比(>=60%); 仅允许替换 AccentColor + VariantLabel + HeroAsset",
+      "action_or_hint": "支持 MasterTemplate + VariantOverrides 数据结构，生成系列口味时锁定骨架字段，保证货架并排形成品牌色墙。",
+      "severity": "major"
+    },
+    {
+      "rule_id": "PKG-009",
+      "source_file": "01_网格版式与包装结构七书规则.json",
+      "source_books": [
+        "Marianne Rosner Klimchuk & Sandra A. Krasovec《Packaging Design》"
+      ],
+      "category": "packaging_hierarchy",
+      "name": "结合面积×对比度计算各块视觉权重(salienceWeight)，检验前 2 名以外元素的权重是",
+      "threshold_or_formula": "3 秒货架测试(视觉焦点数量): 唯一主焦点(1 Hero Visual) + 唯一主品牌锚点(1 Brand Anchor), 避免 >= 3 个同权重竞夺点",
+      "action_or_hint": "结合面积×对比度计算各块视觉权重(salienceWeight)，检验前 2 名以外元素的权重是否均 < 第 1 名的 55%。",
+      "severity": "major"
+    },
+    {
+      "rule_id": "PKG-010",
+      "source_file": "01_网格版式与包装结构七书规则.json",
+      "source_books": [
+        "佐佐木刚士《版式设计原理》"
+      ],
+      "category": "packaging_hierarchy",
+      "name": "校验渲染器实际生成的 imageArea / textArea 比值是否匹配当前品类 arche",
+      "threshold_or_formula": "图文面积比例按品类分流: 情绪型(香氛/美妆/礼盒) 图 60%~80% : 文 20%~40%; 理性说明型(保健/食品背标) 图 20%~40% : 文 60%~80%",
+      "action_or_hint": "校验渲染器实际生成的 imageArea / textArea 比值是否匹配当前品类 archetype，防止“礼盒塞满说明字”或“功能页无信息”。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "PKG-011",
+      "source_file": "01_网格版式与包装结构七书规则.json",
+      "source_books": [
+        "Marianne Rosner Klimchuk & Sandra A. Krasovec《Packaging Design》"
+      ],
+      "category": "packaging_hierarchy",
+      "name": "在货架模拟预览中分别叠置浅灰(#ECEEF1)与暖木(#B89B76)货架底板，检测边缘亮度差，",
+      "threshold_or_formula": "货架背景反差测试: 包装外边缘主色需与典型亮白/浅灰货架背景保持可辨轮廓（避免纯白无描边无暗块主体在白底隐形）",
+      "action_or_hint": "在货架模拟预览中分别叠置浅灰(#ECEEF1)与暖木(#B89B76)货架底板，检测边缘亮度差，低反差时建议增加极细品牌色边线或底带。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "STR-001",
+      "source_file": "01_网格版式与包装结构七书规则.json",
+      "source_books": [
+        "Paul Jackson《Structural Packaging》"
+      ],
+      "category": "structure",
+      "name": "DielineGeometrySpec 接收 CaliperMm (卡纸 0.30~0.65, ",
+      "threshold_or_formula": "纸厚/卡规补偿(Caliper t): 外径/叠压转换 OuterDim = InnerDim + n * t; 单道 90° 折叠中性轴偏移 ≈ 0.35t~0.45t (厚卡按 0.5t~1.0t 预留)",
+      "action_or_hint": "DielineGeometrySpec 接收 CaliperMm (卡纸 0.30~0.65, 微瓦楞 0.8~1.8, B/C坑 2.5~4.0)，禁止硬编码零厚度矩形拼接展开图。",
+      "severity": "critical"
+    },
+    {
+      "rule_id": "STR-002",
+      "source_file": "01_网格版式与包装结构七书规则.json",
+      "source_books": [
+        "Paul Jackson《Structural Packaging》"
+      ],
+      "category": "structure",
+      "name": "参数化生成梯形糊口多边形，并在数据结构中标记 IsGlueNoPrintZone=true。",
+      "threshold_or_formula": "糊口胶舌(Glue Flap): 卡盒标准宽 [12, 15] mm (微盒 >= 8mm, 瓦楞外箱 [25, 35] mm); 压线退让 +1.0*t (厚板 +1.5*t); 上下端 45° 倒角斜切",
+      "action_or_hint": "参数化生成梯形糊口多边形，并在数据结构中标记 IsGlueNoPrintZone=true。",
+      "severity": "critical"
+    },
+    {
+      "rule_id": "STR-003",
+      "source_file": "01_网格版式与包装结构七书规则.json",
+      "source_books": [
+        "Paul Jackson《Structural Packaging》"
+      ],
+      "category": "structure",
+      "name": "导出 PDF/刀模预览层时为糊口区域渲染淡斜线禁印提示并默认不铺满版背景色；打印预检发现文本/色",
+      "threshold_or_formula": "糊口禁印/禁覆膜区(Glue Knock-out): 粘合区域必须留白（剔除 UV/光油/覆膜），避免脱胶散架",
+      "action_or_hint": "导出 PDF/刀模预览层时为糊口区域渲染淡斜线禁印提示并默认不铺满版背景色；打印预检发现文本/色块落入糊口时告警。",
+      "severity": "critical"
+    },
+    {
+      "rule_id": "STR-004",
+      "source_file": "01_网格版式与包装结构七书规则.json",
+      "source_books": [
+        "Paul Jackson《Structural Packaging》"
+      ],
+      "category": "structure",
+      "name": "在 ECMA A20.20 反向/正向插口盒生成器中应用该扣减公式，避免插舌与两侧防尘翼碰撞鼓包",
+      "threshold_or_formula": "插舌宽度扣减(Tuck Flap): W_tuck = PanelLength - 3 * t (每侧避让 1.5*t, 轻卡至少总扣 >= 1.0mm); 圆角半径 R ∈ [3, 6] mm",
+      "action_or_hint": "在 ECMA A20.20 反向/正向插口盒生成器中应用该扣减公式，避免插舌与两侧防尘翼碰撞鼓包。",
+      "severity": "critical"
+    },
+    {
+      "rule_id": "STR-005",
+      "source_file": "01_网格版式与包装结构七书规则.json",
+      "source_books": [
+        "Paul Jackson《Structural Packaging》"
+      ],
+      "category": "structure",
+      "name": "生成防尘翼时在折根处插入 0.8mm 切口退让并限制高度不超过盒宽 0.55 倍，防止双翼互顶。",
+      "threshold_or_formula": "防尘翼净空与高度(Dust Flap): 压线肩部避空切口 [0.5, 1.0] mm; 高度 ∈ [0.45, 0.55] * BoxWidth",
+      "action_or_hint": "生成防尘翼时在折根处插入 0.8mm 切口退让并限制高度不超过盒宽 0.55 倍，防止双翼互顶。",
+      "severity": "major"
+    },
+    {
+      "rule_id": "STR-006",
+      "source_file": "01_网格版式与包装结构七书规则.json",
+      "source_books": [
+        "Paul Jackson《Structural Packaging》"
+      ],
+      "category": "structure",
+      "name": "C# 渲染器将背景色/底纹/满版图延展至 BleedRect，而将全部文本/徽章/二维码钳制在 ",
+      "threshold_or_formula": "印刷出血与安全区: 刀线外出血(Bleed) 卡盒 >= 3.0mm (瓦楞箱 >= 5.0mm); 刀线与压痕线内安全距(Safety) >= 3.0mm (建议 4~5mm)",
+      "action_or_hint": "C# 渲染器将背景色/底纹/满版图延展至 BleedRect，而将全部文本/徽章/二维码钳制在 SafetyRect 内。",
+      "severity": "critical"
+    },
+    {
+      "rule_id": "STR-007",
+      "source_file": "01_网格版式与包装结构七书规则.json",
+      "source_books": [
+        "Paul Jackson《Structural Packaging》"
+      ],
+      "category": "structure",
+      "name": "布局求解器逐元素与全部 CreaseSegments 做矩形-线段膨胀碰撞检测，命中则告警或自动",
+      "threshold_or_formula": "跨压痕禁字: 关键文字、条码与小号合规信息不得横跨任何 Crease Line（两侧各保留 >= 2.5~3.0mm 避让带）",
+      "action_or_hint": "布局求解器逐元素与全部 CreaseSegments 做矩形-线段膨胀碰撞检测，命中则告警或自动移回所属面板。",
+      "severity": "critical"
+    },
+    {
+      "rule_id": "STR-008",
+      "source_file": "01_网格版式与包装结构七书规则.json",
+      "source_books": [
+        "Paul Jackson《Structural Packaging》"
+      ],
+      "category": "structure",
+      "name": "在 PanelDefinition 中显式存储 float ContentRotationDeg",
+      "threshold_or_formula": "展开图面方向向量(Face Up Vector): 反向插口盒/翻盖盒等结构中顶盖、插舌或背面在 2D 展开态可能为 180° 倒置",
+      "action_or_hint": "在 PanelDefinition 中显式存储 float ContentRotationDeg (0/90/180/270)，渲染各面内容前先 ApplyFaceTransform，确保 3D 折叠后所有文字正立。",
+      "severity": "critical"
+    },
+    {
+      "rule_id": "STR-009",
+      "source_file": "01_网格版式与包装结构七书规则.json",
+      "source_books": [
+        "Paul Jackson《Structural Packaging》"
+      ],
+      "category": "structure",
+      "name": "将刀模叠加层与印品位图层彻底解耦（单独 RenderDielineOverlay 方法），导出印",
+      "threshold_or_formula": "刀模标准语义色与线型: Cut(裁切)=实线洋红/红; Crease(压痕)=虚线青/绿; Bleed=外虚线; GlueZone=斜纹禁印提示; 刀模层不随印品 CMYK 叠印",
+      "action_or_hint": "将刀模叠加层与印品位图层彻底解耦（单独 RenderDielineOverlay 方法），导出印刷图时支持一键关闭辅助线。",
+      "severity": "major"
+    },
+    {
+      "rule_id": "STR-010",
+      "source_file": "01_网格版式与包装结构七书规则.json",
+      "source_books": [
+        "Paul Jackson《Structural Packaging》"
+      ],
+      "category": "structure",
+      "name": "统一使用 UnitConverter.MmToPx(mm, dpi) 与 PtToPx(pt, ",
+      "threshold_or_formula": "300 DPI 物理毫米换算精度: px = mm / 25.4 * dpi; 标准印刷导出 dpi >= 300 (小字药盒/精印建议 350~400)",
+      "action_or_hint": "统一使用 UnitConverter.MmToPx(mm, dpi) 与 PtToPx(pt, dpi)，禁止在导出管线中混用屏幕 96DPI 常量与印刷 300DPI。",
+      "severity": "critical"
+    },
+    {
+      "rule_id": "UI-001",
+      "source_file": "01_网格版式与包装结构七书规则.json",
+      "source_books": [
+        "Josef Müller-Brockmann《Grid Systems in Graphic Design》"
+      ],
+      "category": "ui",
+      "name": "在 theme.xaml 中固化 SpaceXS=4, SpaceSM=8, SpaceMD=1",
+      "threshold_or_formula": "WPF 空间模数网格: 基于 4px/8px 递增步长 (Spacing ∈ {4, 8, 12, 16, 20, 24, 32} px), 避免出现 7px/11px/13px/19px 任意值",
+      "action_or_hint": "在 theme.xaml 中固化 SpaceXS=4, SpaceSM=8, SpaceMD=12, SpaceLG=16, SpaceXL=24 Thickness 资源键并全面引用。",
+      "severity": "major"
+    },
+    {
+      "rule_id": "UI-002",
+      "source_file": "01_网格版式与包装结构七书规则.json",
+      "source_books": [
+        "Robert Bringhurst《The Elements of Typographic Style》"
+      ],
+      "category": "ui",
+      "name": "在 Theme.cs / theme.xaml 定义 FontCaption(11), Font",
+      "threshold_or_formula": "WPF 界面字号音程: 推荐 Minor Third(1.2) 或紧凑 Major Second(1.125) -> 11 / 12 / 14 / 16 / 20 / 24 px; 正文 >= 12px, 辅助 >= 11px",
+      "action_or_hint": "在 Theme.cs / theme.xaml 定义 FontCaption(11), FontBody(12-13), FontSubhead(14-15), FontTitle(18-20), FontHero(24) 并保留 ClearType 清晰度。",
+      "severity": "major"
+    },
+    {
+      "rule_id": "UI-003",
+      "source_file": "01_网格版式与包装结构七书规则.json",
+      "source_books": [
+        "Robert Bringhurst《The Elements of Typographic Style》"
+      ],
+      "category": "ui",
+      "name": "对数值 TextBlock 设置 Typography.NumeralAlignment=\"Ta",
+      "threshold_or_formula": "数值参数等宽对齐: 毫米尺寸、DPI、RGB/CMYK、缩放比例等动态数字启用 Tabular Numerals 防止拖动滑块时横跳",
+      "action_or_hint": "对数值 TextBlock 设置 Typography.NumeralAlignment=\"Tabular\" 或使用 Consolas/Cascadia Mono 显示坐标读数。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "UI-004",
+      "source_file": "01_网格版式与包装结构七书规则.json",
+      "source_books": [
+        "Robin Williams《The Non-Designer's Design Book》"
+      ],
+      "category": "ui",
+      "name": "审视 XAML 属性面板，将三层及以上 1px SolidBorder 改为无边框透明分组 + ",
+      "threshold_or_formula": "去“套娃边框”: 用背景层级差(Surface0/1/2)与间距(D_outer >= 2 * D_inner)分组，同一区域嵌套实线边框层数 <= 2",
+      "action_or_hint": "审视 XAML 属性面板，将三层及以上 1px SolidBorder 改为无边框透明分组 + 20~24px 分组顶距 + 1px 淡水平分割线。",
+      "severity": "major"
+    },
+    {
+      "rule_id": "UI-005",
+      "source_file": "01_网格版式与包装结构七书规则.json",
+      "source_books": [
+        "Robin Williams《The Non-Designer's Design Book》"
+      ],
+      "category": "ui",
+      "name": "明确区隔 PrimaryButtonStyle（例如 Export/Generate）与 Sec",
+      "threshold_or_formula": "单屏主 CTA 唯一对比: 每个工作区视图最多 1 个高饱和实心主按钮(Primary)，其余操作退化为 Secondary 描边或 Ghost 按钮",
+      "action_or_hint": "明确区隔 PrimaryButtonStyle（例如 Export/Generate）与 SecondaryButtonStyle/GhostButtonStyle，杜绝一排 5 个实心大色块按钮。",
+      "severity": "major"
+    },
+    {
+      "rule_id": "UI-006",
+      "source_file": "01_网格版式与包装结构七书规则.json",
+      "source_books": [
+        "Robin Williams《The Non-Designer's Design Book》"
+      ],
+      "category": "ui",
+      "name": "在属性表单 Grid 中使用 SharedSizeGroup 或固定第一列宽(如 84~100p",
+      "threshold_or_formula": "WPF 表单亲密与对齐节奏: Label-Input 间距 ∈ [4,6] px, 字段行距 ∈ [12,16] px, 大分组间距 ∈ [20,24] px; 统一左标签列宽",
+      "action_or_hint": "在属性表单 Grid 中使用 SharedSizeGroup 或固定第一列宽(如 84~100px)确保所有输入框左缘连成一条直线。",
+      "severity": "major"
+    },
+    {
+      "rule_id": "UI-007",
+      "source_file": "01_网格版式与包装结构七书规则.json",
+      "source_books": [
+        "Timothy Samara《Making and Breaking the Grid》"
+      ],
+      "category": "ui",
+      "name": "保证主工作区画布面积占比 >= 50%，检查器面板折叠/宽度可控，不做花哨斜切装饰。",
+      "threshold_or_formula": "工具 UI 严禁破格: 采用稳固 Hierarchical Grid（顶栏+左导航/预设+中画布+右检查器），仅悬浮 HUD/气泡允许受控叠压(带圆角+轻阴影)",
+      "action_or_hint": "保证主工作区画布面积占比 >= 50%，检查器面板折叠/宽度可控，不做花哨斜切装饰。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "UI-008",
+      "source_file": "01_网格版式与包装结构七书规则.json",
+      "source_books": [
+        "Marianne Rosner Klimchuk & Sandra A. Krasovec《Packaging Design》"
+      ],
+      "category": "ui",
+      "name": "在预览工具条集成 1:1 手持 / 1m 货架 / 3m 远观 / 灰度 四个快捷审图按钮，将货",
+      "threshold_or_formula": "3 秒认知自检与多距审图工具: UI 打开 3 秒内须辨识①当前盒型尺寸 ②主画布 ③导出主操作; 预览栏提供 1:1 / 1m / 3m 缩放档",
+      "action_or_hint": "在预览工具条集成 1:1 手持 / 1m 货架 / 3m 远观 / 灰度 四个快捷审图按钮，将货架评估标准直接产品化。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "UI-009",
+      "source_file": "01_网格版式与包装结构七书规则.json",
+      "source_books": [
+        "佐佐木刚士《版式设计原理》"
+      ],
+      "category": "ui",
+      "name": "结合明暗双主题验证面板呼吸感，保持高信息效率的同时避免塞满压迫感，重复使用统一 RadiusSm",
+      "threshold_or_formula": "工具面板留白率目标 ∈ [0.30, 0.45]; 圆角档位 <= 3 档(如 4/8/12px); 线宽 <= 2 档(1px/1.5px)",
+      "action_or_hint": "结合明暗双主题验证面板呼吸感，保持高信息效率的同时避免塞满压迫感，重复使用统一 RadiusSmall/RadiusMedium Token。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "UI-010",
+      "source_file": "01_网格版式与包装结构七书规则.json",
+      "source_books": [
+        "Ellen Lupton《Thinking with Type》"
+      ],
+      "category": "ui",
+      "name": "WPF 根容器保留 UseLayoutRounding=\"True\"、SnapsToDevice",
+      "threshold_or_formula": "UI 层级退化与 ClearType 保护: 辅助元信息通过降明度(保持对比度 >= 4.5:1)退后，禁止缩到 < 11px 或开启模糊降分辨率渲染",
+      "action_or_hint": "WPF 根容器保留 UseLayoutRounding=\"True\"、SnapsToDevicePixels=\"True\"、TextOptions.TextFormattingMode=\"Display\" 与 ClearType。",
+      "severity": "critical"
+    },
+    {
+      "rule_id": "ART-ALB-001",
+      "source_file": "02_色彩构图与东方美学七书规则.json",
+      "source_books": [
+        "B01"
+      ],
+      "category": "color_relativity",
+      "name": "等明度互补振动边界检测",
+      "threshold_or_formula": "isVibrating = (135 <= absHueDiff(c1,c2) <= 225) && (c1.C > 45 && c2.C > 45) && (|c1.L - c2.L| < 12)",
+      "action_or_hint": "遍历相邻图形/文本与背景色对，转换为 CIELAB 计算 ΔL*、C* 与色相角差；命中时自动建议插入 1px–2px 中性描边或拉开 |ΔL*| >= 18。",
+      "severity": "error"
+    },
+    {
+      "rule_id": "ART-ALB-002",
+      "source_file": "02_色彩构图与东方美学七书规则.json",
+      "source_books": [
+        "B01"
+      ],
+      "category": "color_relativity",
+      "name": "Weber-Fechner 感知均匀色阶生成",
+      "threshold_or_formula": "L*(i) = L0 + (Ln - L0) * (i / n); convert OKLab/CIELAB -> gamut-clipped sRGB",
+      "action_or_hint": "在 PaletteGenerator 中内置 LinearRGB -> OKLab 双向转换函数，所有 UI 灰阶与包装渐变带均在 OKLab 按等距 t 插值。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "ART-ALB-003",
+      "source_file": "02_色彩构图与东方美学七书规则.json",
+      "source_books": [
+        "B01"
+      ],
+      "category": "color_relativity",
+      "name": "跨主题背景明度同时对比补偿",
+      "threshold_or_formula": "if |L*_bg2 - L*_bg1| > 50 => accentDark.C *= 0.88; accentDark.L = Clamp(accent.L + 10, 58, 78)",
+      "action_or_hint": "WPF ResourceDictionary 切换 Light/Dark 主题时通过 ThemeTokenAdapter 自动计算派生强调色，避免深底眩光。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "ART-ALB-004",
+      "source_file": "02_色彩构图与东方美学七书规则.json",
+      "source_books": [
+        "B01"
+      ],
+      "category": "color_relativity",
+      "name": "贝佐德效应（Bezold）网格/线条同化控制",
+      "threshold_or_formula": "dividerStroke = Blend(surfaceColor, inkColor, alpha ∈ [0.06, 0.14])",
+      "action_or_hint": "检测包装暗纹与 UI 卡片边框：若描边密度高且使用高对比纯黑(#000000)/纯白(#FFFFFF)，降权为 8%–12% 透明中性线。",
+      "severity": "info"
+    },
+    {
+      "rule_id": "ART-ALB-005",
+      "source_file": "02_色彩构图与东方美学七书规则.json",
+      "source_books": [
+        "B01"
+      ],
+      "category": "color_relativity",
+      "name": "明度优先于纯度校验（Light vs Color Intensity）",
+      "threshold_or_formula": "ContrastRatio(L1, L2) = (max(L1,L2) + 0.05) / (min(L1,L2) + 0.05)",
+      "action_or_hint": "在将版面转成灰度视图后检查所有文字与核心图形的层级是否依然清晰可辨。",
+      "severity": "error"
+    },
+    {
+      "rule_id": "ART-ALB-006",
+      "source_file": "02_色彩构图与东方美学七书规则.json",
+      "source_books": [
+        "B01"
+      ],
+      "category": "color_relativity",
+      "name": "特种纸底色诱导模拟补偿",
+      "threshold_or_formula": "if paper.C* > 4.0 && ink.C* < 5.0 => warn neutral ink cool-shift under warm paper",
+      "action_or_hint": "在包装预览渲染器中叠加 PaperSubstrateColor Multiply 通道，模拟真实油墨受纸底吸收与相对诱导效果。",
+      "severity": "info"
+    },
+    {
+      "rule_id": "ART-ITT-001",
+      "source_file": "02_色彩构图与东方美学七书规则.json",
+      "source_books": [
+        "B02"
+      ],
+      "category": "color_harmony",
+      "name": "歌德光值面积反比均衡检测",
+      "threshold_or_formula": "targetAreaRatio(A,B) = [L*_B * (1 + 0.01*C*_B)] / [L*_A * (1 + 0.01*C*_A)]",
+      "action_or_hint": "统计画布像素或矢量矩形中各主色桶占比，若亮黄/亮橙(L*>78, C*>50)面积 > 35% 且与深色共存则触发面积失衡提示。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "ART-ITT-002",
+      "source_file": "02_色彩构图与东方美学七书规则.json",
+      "source_books": [
+        "B02"
+      ],
+      "category": "color_contrast",
+      "name": "七大对比过载保护（主对比唯一性）",
+      "threshold_or_formula": "activeCount = count(hueStrong, lightDarkStrong, warmCoolStrong, compStrong, qualityStrong, extensionExtreme)",
+      "action_or_hint": "评估色板在色相/明暗/冷暖/补色/纯度/面积六维的强触发数；>=4 时发出「视觉对比过载，建议收敛彩度或色相」告警。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "ART-ITT-003",
+      "source_file": "02_色彩构图与东方美学七书规则.json",
+      "source_books": [
+        "B02"
+      ],
+      "category": "color_contrast",
+      "name": "质量对比高奢密码（低浊衬高纯）",
+      "threshold_or_formula": "isLuxuryQualityContrast = (area(C* < 20) >= 0.80) && (0.03 <= area(C* >= 40) <= 0.12)",
+      "action_or_hint": "面向奢品/茶礼/护肤品类启用此规则，自动把用户选择的过饱和背景降彩度至 C* <= 15 并保留小面积点缀。",
+      "severity": "info"
+    },
+    {
+      "rule_id": "ART-ITT-004",
+      "source_file": "02_色彩构图与东方美学七书规则.json",
+      "source_books": [
+        "B02"
+      ],
+      "category": "color_harmony",
+      "name": "几何和弦色相角验证（Dyad/Triad/Tetrad/Hexad）",
+      "threshold_or_formula": "chordError = min_over_chords(mean(|Δθ_i - targetAngle_i|))",
+      "action_or_hint": "在 PaletteEngine 中按主色角自动生成互补/分裂互补/三元/矩形候选方案，并允许 ±18° 自然微调。",
+      "severity": "info"
+    },
+    {
+      "rule_id": "ART-ITT-005",
+      "source_file": "02_色彩构图与东方美学七书规则.json",
+      "source_books": [
+        "B02"
+      ],
+      "category": "color_contrast",
+      "name": "冷暖主次温度锚定",
+      "threshold_or_formula": "tempBalance = max(warmArea, coolArea) / (warmArea + coolArea + eps) >= 0.65",
+      "action_or_hint": "计算画面暖色与冷色像素加权比例，低于 0.65 时提示「冷暖势均力敌，建议明确主温度基调」。",
+      "severity": "info"
+    },
+    {
+      "rule_id": "ART-ITT-006",
+      "source_file": "02_色彩构图与东方美学七书规则.json",
+      "source_books": [
+        "B02"
+      ],
+      "category": "color_harmony",
+      "name": "多序列数据可视化等明度约束",
+      "threshold_or_formula": "spread(L*_series) <= 14 && min_pair(ΔE2000) >= 18",
+      "action_or_hint": "WPF 图表色板生成器按等距色相采样后统一钳制 OKLab L 与 C，并做色盲安全(Deuteranopia)校验。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "ART-ITT-007",
+      "source_file": "02_色彩构图与东方美学七书规则.json",
+      "source_books": [
+        "B02"
+      ],
+      "category": "color_contrast",
+      "name": "同时对比中性灰防偏色保护",
+      "threshold_or_formula": "if neutral.C* < 10 && adjacent.C* > 55 => tint neutral toward adjacent hue by 2–4% chroma",
+      "action_or_hint": "若需要中性灰保持绝对纯净，在灰块与高纯色之间加入留白，或微混 3% 同色相进行抵抗性校偏。",
+      "severity": "info"
+    },
+    {
+      "rule_id": "ART-ARN-001",
+      "source_file": "02_色彩构图与东方美学七书规则.json",
+      "source_books": [
+        "B03"
+      ],
+      "category": "composition_balance",
+      "name": "视觉重量力矩与质心平衡计算",
+      "threshold_or_formula": "W_i = A_i^0.7 * (1 + 1.2 * d_i) * (0.6 + 0.8*|ΔL_i|/100) * (1 + 0.4*C_i/100) * f_temp * f_iso; C = Σ(W_i*P_i)/ΣW_i",
+      "action_or_hint": "为每个 2D 画布图层计算包围盒面积 A_i、质心 P_i、到画布中心距离 d_i、与底色 ΔL* 及暖色系数(1.12/0.95)，汇总输出 (Cx,Cy) 偏移指示器。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "ART-ARN-002",
+      "source_file": "02_色彩构图与东方美学七书规则.json",
+      "source_books": [
+        "B03"
+      ],
+      "category": "composition_balance",
+      "name": "光学中心定位修正",
+      "threshold_or_formula": "y_optical = 0.5 * H - (0.03 to 0.06) * H",
+      "action_or_hint": "自动排版与 WPF 空状态弹窗「垂直居中」预设提供 OpticalCenter 选项，上移画布高度的 4%。",
+      "severity": "info"
+    },
+    {
+      "rule_id": "ART-ARN-003",
+      "source_file": "02_色彩构图与东方美学七书规则.json",
+      "source_books": [
+        "B03"
+      ],
+      "category": "composition_balance",
+      "name": "结构骨架吸附与反「微偏噪声」",
+      "threshold_or_formula": "for axis in [x=0.5, y=0.5, y=x, y=1-x]: if 0.015 < dist(c, axis) < 0.05 => warn near-miss tension",
+      "action_or_hint": "在拖拽参考线引擎里对中心轴、三分线、对角线启用磁吸，并在版面审计中标出差 2–15px 未对齐的对象。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "ART-ARN-004",
+      "source_file": "02_色彩构图与东方美学七书规则.json",
+      "source_books": [
+        "B03"
+      ],
+      "category": "composition_balance",
+      "name": "安全边距与防边缘磁吸压迫",
+      "threshold_or_formula": "marginRatio = min(x_min, W - x_max, y_min, H - y_max) / min(W, H)",
+      "action_or_hint": "检查所有非满幅出血图层（IsBleedBackground == false）的包围盒边距；<3% 报 Error，3%–5% 报 Warning。",
+      "severity": "error"
+    },
+    {
+      "rule_id": "ART-ARN-005",
+      "source_file": "02_色彩构图与东方美学七书规则.json",
+      "source_books": [
+        "B03"
+      ],
+      "category": "figure_ground",
+      "name": "图-底分离度与防 50:50 纠缠",
+      "threshold_or_formula": "isAmbiguous = (0.46 <= figureAreaRatio <= 0.56) && (edgeContrastL < 18)",
+      "action_or_hint": "基于前景图层并集面积与背景像素占比做图底检测；处于模糊区间时提示放大留白或增强明度反差。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "ART-ARN-006",
+      "source_file": "02_色彩构图与东方美学七书规则.json",
+      "source_books": [
+        "B03"
+      ],
+      "category": "composition_balance",
+      "name": "趋平/锐化风格一致性（Leveling vs Sharpening）",
+      "threshold_or_formula": "if style in [Classic, Formal, Elegant, QuietLuxury] && any(2 < |rot| < 45) => warn stray tilt",
+      "action_or_hint": "当目标风格为稳重/奢华时，自动拦截意外的微倾斜文本框（2°–10°），确保视觉骨架庄重稳定。",
+      "severity": "info"
+    },
+    {
+      "rule_id": "ART-ARN-007",
+      "source_file": "02_色彩构图与东方美学七书规则.json",
+      "source_books": [
+        "B03"
+      ],
+      "category": "composition_balance",
+      "name": "UI 多栏工作区左右视觉重量均衡",
+      "threshold_or_formula": "|W_left - W_right| / max(W_left, W_right) <= 0.12",
+      "action_or_hint": "通过 WPF 左侧工具栏与右侧属性栏宽度与图标填充密度协同设计，将默认展开宽度与明度保持轻盈平衡。",
+      "severity": "info"
+    },
+    {
+      "rule_id": "ART-HAR-001",
+      "source_file": "02_色彩构图与东方美学七书规则.json",
+      "source_books": [
+        "B04"
+      ],
+      "category": "whitespace_emptiness",
+      "name": "分品类留白率（Ma）下限与高奢区间",
+      "threshold_or_formula": "whitespaceRatio = 1 - unionArea(contentElements) / safeCanvasArea",
+      "action_or_hint": "将所有非背景图层栅格化为低分辨率 mask（如 200x200）统计空像素比；低于目标品类下限时给出「减负/放大留白」一键优化建议。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "ART-HAR-002",
+      "source_file": "02_色彩构图与东方美学七书规则.json",
+      "source_books": [
+        "B04"
+      ],
+      "category": "whitespace_emptiness",
+      "name": "东方「白」色度边界（去刺眼纯白）",
+      "threshold_or_formula": "warn glare if surface == #FFFFFF && text == #000000 across >= 60% viewport",
+      "action_or_hint": "在主题预设与纸张库中优先推荐 #F6F3EC/#F4F1EA/#F2F2EF/#F1F4F7，而非硬编码 #FFFFFF + #000000。",
+      "severity": "info"
+    },
+    {
+      "rule_id": "ART-HAR-003",
+      "source_file": "02_色彩构图与东方美学七书规则.json",
+      "source_books": [
+        "B04"
+      ],
+      "category": "whitespace_emptiness",
+      "name": "正面「去营销呐喊」信息抑制指数",
+      "threshold_or_formula": "if style in [QuietLuxury, Elegant, Natural, Chic] && (frontInfoBlocks > 3 || hasPromoBang) => warn",
+      "action_or_hint": "文本合规与审美审计正则检查正面文案，将超额营销语自动建议移至背面详情或腰封。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "ART-HAR-004",
+      "source_file": "02_色彩构图与东方美学七书规则.json",
+      "source_books": [
+        "B04"
+      ],
+      "category": "whitespace_emptiness",
+      "name": "数字预览触觉隐喻（Hapticity）材质参数",
+      "threshold_or_formula": "apply procedural paper grain texture when craft_finish in [cotton_paper, washi, matte_lamination]",
+      "action_or_hint": "在 2D/3D 预览管线中为特种纸预设自动绑定微噪点叠加与柔和法线贴图，提升「可触摸感」。",
+      "severity": "info"
+    },
+    {
+      "rule_id": "ART-HAR-005",
+      "source_file": "02_色彩构图与东方美学七书规则.json",
+      "source_books": [
+        "B04"
+      ],
+      "category": "whitespace_emptiness",
+      "name": "UI 画布周边「呼吸间（Ma）」留白带",
+      "threshold_or_formula": "outerMarginPx >= 24 && panelBg.L* > canvasBg.L* + 2",
+      "action_or_hint": "WPF 主视口画布居中缩放时保留默认 90%–92% 适应框（留出 24–48px 呼吸带），而非顶满四边。",
+      "severity": "info"
+    },
+    {
+      "rule_id": "ART-MAE-001",
+      "source_file": "02_色彩构图与东方美学七书规则.json",
+      "source_books": [
+        "B05"
+      ],
+      "category": "simplicity_ux",
+      "name": "SHE-Hide 渐进折叠与顶层分组上限",
+      "threshold_or_formula": "visiblePrimaryActions <= 7 && defaultExpandedInspectorGroups <= 2",
+      "action_or_hint": "WPF 属性面板将印刷专色/陷印/刀线补偿等低频项置于默认 IsExpanded=False 的 Expander 中。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "ART-MAE-002",
+      "source_file": "02_色彩构图与东方美学七书规则.json",
+      "source_books": [
+        "B05"
+      ],
+      "category": "simplicity_ux",
+      "name": "SLIP 信息组织流水线验证",
+      "threshold_or_formula": "forall group g: g.hasClearLabel && 2 <= g.items.Count <= 7",
+      "action_or_hint": "工具菜单与素材库禁止出现单一孤立项或 >7 项无子标签的大列表。",
+      "severity": "info"
+    },
+    {
+      "rule_id": "ART-MAE-003",
+      "source_file": "02_色彩构图与东方美学七书规则.json",
+      "source_books": [
+        "B05"
+      ],
+      "category": "simplicity_ux",
+      "name": "时间感知与等待反馈阈值（Law 3 Time）",
+      "threshold_or_formula": "if elapsed > 300ms => show lightweight progress; if elapsed > 1000ms => show step label",
+      "action_or_hint": "AI/智能排版与高分导出任务接入 IProgress<T> 阶段汇报，提供实时耗时与可取消按钮。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "ART-MAE-004",
+      "source_file": "02_色彩构图与东方美学七书规则.json",
+      "source_books": [
+        "B05"
+      ],
+      "category": "simplicity_ux",
+      "name": "信任构建：可逆操作与一键对比（Law 8 Trust）",
+      "threshold_or_formula": "allSmartActions.SupportsUndo && hasBeforeAfterToggle",
+      "action_or_hint": "「一键美化排版 / 一键换配色」必须先推送快照至 UndoStack 并支持按住对比原图。",
+      "severity": "error"
+    },
+    {
+      "rule_id": "ART-MAE-005",
+      "source_file": "02_色彩构图与东方美学七书规则.json",
+      "source_books": [
+        "B05"
+      ],
+      "category": "simplicity_ux",
+      "name": "反过度简化护栏（Law 9 Failure）",
+      "threshold_or_formula": "mustExposeInAdvancedMode(precisionParams)",
+      "action_or_hint": "高级模式永远完整开放毫米级尺寸、出血、字距、专色通道入口，绝不隐藏不可达。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "ART-MAE-006",
+      "source_file": "02_色彩构图与东方美学七书规则.json",
+      "source_books": [
+        "B05"
+      ],
+      "category": "simplicity_ux",
+      "name": "正面减法与背面收容（Law 1 Reduce / Law 10 The One）",
+      "threshold_or_formula": "panel('front').containsAny(['barcode', 'nutrition_table', 'address_block']) == false",
+      "action_or_hint": "六面刀模自动分配器默认将条码/净含量详情/生产信息投放到 Back/Bottom 面，仅保留必要法规净含量在 Front。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "ART-LID-001",
+      "source_file": "02_色彩构图与东方美学七书规则.json",
+      "source_books": [
+        "B06"
+      ],
+      "category": "psychology_hierarchy",
+      "name": "格式塔接近性间距倍数法则",
+      "threshold_or_formula": "gap_between_groups / gap_within_group >= 2.0",
+      "action_or_hint": "排版引擎检查垂直段落与标签-数值对间距；例如组内 4–6pt，则组间至少 10–14pt。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "ART-LID-002",
+      "source_file": "02_色彩构图与东方美学七书规则.json",
+      "source_books": [
+        "B06"
+      ],
+      "category": "psychology_hierarchy",
+      "name": "希克定律决策选项上限与组块化",
+      "threshold_or_formula": "RT = a + b * log2(n + 1); if n > 9 => require category chunking",
+      "action_or_hint": "预设配色库、刀模库、字体列表超过 9 项时必须按行业/情绪标签分组或提供搜索筛选。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "ART-LID-003",
+      "source_file": "02_色彩构图与东方美学七书规则.json",
+      "source_books": [
+        "B06"
+      ],
+      "category": "psychology_hierarchy",
+      "name": "黄金比例与斐波那契模数阶梯",
+      "threshold_or_formula": "nearestScaleErr = min_s(|(fontSize_k / fontSize_k-1) - s|) <= 0.08",
+      "action_or_hint": "标题-副标-正文字号自动按目标比例阶梯生成，UI 采用 1.250/1.333，高戏剧包装采用 1.414/1.618。",
+      "severity": "info"
+    },
+    {
+      "rule_id": "ART-LID-004",
+      "source_file": "02_色彩构图与东方美学七书规则.json",
+      "source_books": [
+        "B06"
+      ],
+      "category": "signal_to_noise",
+      "name": "视觉信噪比（SNR）与去套娃卡片",
+      "threshold_or_formula": "SNR = signalArea / (signalArea + decorativeNoiseArea + redundantBorderArea)",
+      "action_or_hint": "检测容器嵌套层级（WPF Border in Border in Border），超过 2 层发出 Card Soup 警告并改用背景色阶差。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "ART-LID-005",
+      "source_file": "02_色彩构图与东方美学七书规则.json",
+      "source_books": [
+        "B06"
+      ],
+      "category": "signal_to_noise",
+      "name": "奥卡姆剃刀：字体家族与色数约束",
+      "threshold_or_formula": "fontFamilyCount <= 3 && distinctChromaticRoleColors <= 4",
+      "action_or_hint": "文档统计超过 3 种字体家族或超过 4 个非中性主色时触发奥卡姆剃刀精简提示。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "ART-LID-006",
+      "source_file": "02_色彩构图与东方美学七书规则.json",
+      "source_books": [
+        "B06"
+      ],
+      "category": "shape_contour",
+      "name": "轮廓偏爱（Contour Bias）与嵌套同心圆角",
+      "threshold_or_formula": "R_inner = max(0, R_outer - padding)",
+      "action_or_hint": "WPF CornerRadius 转换器自动依据外层容器 Padding 计算内层圆角；亲和快消包装优先圆角/弧形视窗。",
+      "severity": "info"
+    },
+    {
+      "rule_id": "ART-LID-007",
+      "source_file": "02_色彩构图与东方美学七书规则.json",
+      "source_books": [
+        "B06"
+      ],
+      "category": "psychology_hierarchy",
+      "name": "80/20 法则视觉权重聚焦",
+      "threshold_or_formula": "topElement.fontSize / bodyElement.fontSize >= 2.0",
+      "action_or_hint": "禁止出现「所有文字一样大、一样粗、一样红」，强制至少有一个明确的视觉第一落点（Anchor）。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "ART-LID-008",
+      "source_file": "02_色彩构图与东方美学七书规则.json",
+      "source_books": [
+        "B06"
+      ],
+      "category": "psychology_hierarchy",
+      "name": "五顶帽架（LATCH）信息归类检查",
+      "threshold_or_formula": "menu.sortDimension ∈ LATCH && singlePrimaryDimensionPerLevel",
+      "action_or_hint": "避免同一列表中混杂「按字母 + 按热度 + 按行业」无序穿插。",
+      "severity": "info"
+    },
+    {
+      "rule_id": "ART-LID-009",
+      "source_file": "02_色彩构图与东方美学七书规则.json",
+      "source_books": [
+        "B06"
+      ],
+      "category": "psychology_hierarchy",
+      "name": "审美可用性效应底线校验",
+      "threshold_or_formula": "Score = 0.22*S_color + 0.18*S_balance + 0.18*S_whitespace + 0.16*S_hierarchy + 0.14*S_snr + 0.12*S_legibility",
+      "action_or_hint": "在包装智能排版完成后自动输出总分与前 3 条最高增益修复建议，总分 < 78 时高亮提醒。",
+      "severity": "info"
+    },
+    {
+      "rule_id": "ART-KOB-001",
+      "source_file": "02_色彩构图与东方美学七书规则.json",
+      "source_books": [
+        "B07"
+      ],
+      "category": "color_semantics",
+      "name": "三维意象坐标映射（Warm-Cool × Soft-Hard × Clear-Grayish）",
+      "threshold_or_formula": "coord = weightedMean(pixelToWarmCool(H), pixelToSoftHard(L*), pixelToClearGrayish(C*))",
+      "action_or_hint": "实现 ColorImageScaleProjector，将输入色板映射至三维坐标后通过欧氏距离检索最近的 Top-3 情绪词与预设。",
+      "severity": "info"
+    },
+    {
+      "rule_id": "ART-KOB-002",
+      "source_file": "02_色彩构图与东方美学七书规则.json",
+      "source_books": [
+        "B07"
+      ],
+      "category": "color_semantics",
+      "name": "三色语义一致性与防跨象限撕裂",
+      "threshold_or_formula": "spread = max_pair(dist_3d(toneCoord_i, toneCoord_j)) <= 1.15",
+      "action_or_hint": "主色属 pale/soft 象限时若用户加入 vivid 荧光点缀，提示「清浊跨象限冲突，建议将点缀色调整至同色调带」。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "ART-KOB-003",
+      "source_file": "02_色彩构图与东方美学七书规则.json",
+      "source_books": [
+        "B07"
+      ],
+      "category": "color_semantics",
+      "name": "三色角色比例锁定（Ground/Secondary/Accent）",
+      "threshold_or_formula": "sum(roles) == 100 && ground > secondary > accent",
+      "action_or_hint": "自动应用预设色板时，按面积降序严格绑定 Ground -> Secondary -> Accent -> Ink 角色。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "ART-KOB-004",
+      "source_file": "02_色彩构图与东方美学七书规则.json",
+      "source_books": [
+        "B07"
+      ],
+      "category": "color_semantics",
+      "name": "系列 SKU 同色调带切换（Tone-in-Tone）",
+      "threshold_or_formula": "forall sku_a, sku_b: |L_a-L_b|<=10 && |C_a-C_b|<=12 && absHueDiff(a,b)>=25",
+      "action_or_hint": "支持「批量派生系列色」按钮：锁定底色与色调，沿 10 色相环自动生成多 SKU 协调色卡。",
+      "severity": "info"
+    },
+    {
+      "rule_id": "ART-KOB-005",
+      "source_file": "02_色彩构图与东方美学七书规则.json",
+      "source_books": [
+        "B07"
+      ],
+      "category": "color_semantics",
+      "name": "清-浊维度防「脏旧误配」校验",
+      "threshold_or_formula": "isMuddyClash = (c1.tonePole <= -0.45) && (c2.tonePole >= 0.55) && abs(c1.L - c2.L) < 25",
+      "action_or_hint": "拦截粉嫩高明清透色与同明度灰褐/浊棕色的硬凑，建议统一至 Clear 或 Grayish 一侧。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "TYPO-TRK-001",
+      "source_file": "B15_B56_可编码法则汇总.json",
+      "source_books": [
+        "B17"
+      ],
+      "category": "tracking",
+      "name": "全大写英文标题字距强制补偿",
+      "threshold_or_formula": {
+        "min": 0.06,
+        "recommended": 0.1,
+        "max": 0.15
+      },
+      "action_or_hint": "将全大写英文短标/副标 tracking 设为 +0.06em 至 +0.15em，避免字偶粘连成黑块。",
+      "severity": "error"
+    },
+    {
+      "rule_id": "TYPO-TRK-002",
+      "source_file": "B15_B56_可编码法则汇总.json",
+      "source_books": [
+        "B23"
+      ],
+      "category": "tracking",
+      "name": "小字号正文严禁负字距",
+      "threshold_or_formula": {
+        "min": 0.0,
+        "recommended": 0.02,
+        "max": 0.05
+      },
+      "action_or_hint": "小字号正文（尤其柔印/塑料软膜 ≤7pt 说明文字）tracking ≥ 0.00em，推荐 +0.02~+0.04em 抗扩墨。",
+      "severity": "error"
+    },
+    {
+      "rule_id": "TYPO-TRK-003",
+      "source_file": "B15_B56_可编码法则汇总.json",
+      "source_books": [
+        "B25"
+      ],
+      "category": "tracking",
+      "name": "西文小写正文禁止过度拉宽字距",
+      "threshold_or_formula": {
+        "min": -0.01,
+        "recommended": 0.0,
+        "max": 0.02
+      },
+      "action_or_hint": "保持西文小写正文自然字距（-0.01~+0.02em），避免词形轮廓被打散。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "TYPO-TRK-004",
+      "source_file": "B15_B56_可编码法则汇总.json",
+      "source_books": [
+        "B22"
+      ],
+      "category": "tracking",
+      "name": "超大展示标题紧凑收拢字距",
+      "threshold_or_formula": {
+        "min": -0.04,
+        "recommended": -0.02,
+        "max": 0.0
+      },
+      "action_or_hint": "36pt 以上拉丁混排主标题微收字距 -0.01~-0.03em，提升视觉凝聚力。",
+      "severity": "info"
+    },
+    {
+      "rule_id": "TYPO-TRK-005",
+      "source_file": "B15_B56_可编码法则汇总.json",
+      "source_books": [
+        "B29"
+      ],
+      "category": "tracking",
+      "name": "实验性先锋超宽字距边界约束",
+      "threshold_or_formula": {
+        "min": 0.2,
+        "recommended": 0.4,
+        "max": 0.8
+      },
+      "action_or_hint": "仅允许 ≤18 字符的装饰/品牌口号短语拉宽字距至 +0.20~+0.80em，禁止应用于多行正文。",
+      "severity": "info"
+    },
+    {
+      "rule_id": "TYPO-TRK-006",
+      "source_file": "B15_B56_可编码法则汇总.json",
+      "source_books": [
+        "B50"
+      ],
+      "category": "tracking",
+      "name": "中西文及数字混排交界微间距",
+      "threshold_or_formula": {
+        "min": 0.18,
+        "recommended": 0.25,
+        "max": 0.3
+      },
+      "action_or_hint": "在汉字与西文/数字边界自动插入 1/4 em（0.20–0.25em）微间距，消除紧贴拥挤感。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "TYPO-TRK-007",
+      "source_file": "B15_B56_可编码法则汇总.json",
+      "source_books": [
+        "B50"
+      ],
+      "category": "tracking",
+      "name": "中西文混排视觉等高缩放比",
+      "threshold_or_formula": {
+        "min": 1.04,
+        "recommended": 1.08,
+        "max": 1.14
+      },
+      "action_or_hint": "将混排西文字号相对中文字号微调放大至 1.05–1.12× 并光学对齐基线。",
+      "severity": "info"
+    },
+    {
+      "rule_id": "TYPO-TRK-008",
+      "source_file": "B15_B56_可编码法则汇总.json",
+      "source_books": [
+        "B28"
+      ],
+      "category": "tracking",
+      "name": "两端对齐词距与字距安全区间",
+      "threshold_or_formula": {
+        "min": 80,
+        "recommended": 100,
+        "max": 133
+      },
+      "action_or_hint": "两端对齐时将词距锁定在 80%–133%，字距微调限 -2%~+3%，超限则切换左对齐。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "TYPO-TRK-009",
+      "source_file": "B15_B56_可编码法则汇总.json",
+      "source_books": [
+        "B34"
+      ],
+      "category": "tracking",
+      "name": "大字标负空间面积均衡度",
+      "threshold_or_formula": {
+        "max": 0.15
+      },
+      "action_or_hint": "对斜画/敞口字偶（AV/VA/LT/To）执行字偶紧缩，控制字母间负空间变异系数 ≤15%。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "TYPO-TRK-010",
+      "source_file": "B15_B56_可编码法则汇总.json",
+      "source_books": [
+        "B33"
+      ],
+      "category": "tracking",
+      "name": "严禁非等比横向压扁字体",
+      "threshold_or_formula": {
+        "min": 95,
+        "recommended": 100,
+        "max": 105
+      },
+      "action_or_hint": "禁止将字体横向缩放低于 95% 或高于 105%；狭长包装请直接调用原生 Condensed 字重。",
+      "severity": "error"
+    },
+    {
+      "rule_id": "TYPO-VRT-001",
+      "source_file": "B15_B56_可编码法则汇总.json",
+      "source_books": [
+        "B41"
+      ],
+      "category": "vertical_chinese",
+      "name": "竖排中文行距放大阈值",
+      "threshold_or_formula": {
+        "min": 1.6,
+        "recommended": 1.8,
+        "max": 2.2
+      },
+      "action_or_hint": "竖排中文必须使用比横排更宽松的行距（1.60–2.20×），防止纵行粘连混淆。",
+      "severity": "error"
+    },
+    {
+      "rule_id": "TYPO-VRT-002",
+      "source_file": "B15_B56_可编码法则汇总.json",
+      "source_books": [
+        "B41"
+      ],
+      "category": "vertical_chinese",
+      "name": "竖排中文单列舒适字数上限",
+      "threshold_or_formula": {
+        "min": 8,
+        "recommended": 18,
+        "max": 28
+      },
+      "action_or_hint": "竖排单列控制在 18–28 字以内，超长内容自动拆分为多列并右起向左排列。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "TYPO-VRT-003",
+      "source_file": "B15_B56_可编码法则汇总.json",
+      "source_books": [
+        "B41"
+      ],
+      "category": "vertical_chinese",
+      "name": "竖排标点挤压与位置修正",
+      "threshold_or_formula": {
+        "required_fullwidth_vertical": true
+      },
+      "action_or_hint": "竖排必须启用竖排专用标点字形（如直引号、右上角句号），禁止横排居中标点错位。",
+      "severity": "error"
+    },
+    {
+      "rule_id": "TYPO-VRT-004",
+      "source_file": "B15_B56_可编码法则汇总.json",
+      "source_books": [
+        "B53"
+      ],
+      "category": "vertical_chinese",
+      "name": "竖排古韵诗意副标字距拉宽",
+      "threshold_or_formula": {
+        "min": 0.05,
+        "recommended": 0.08,
+        "max": 0.15
+      },
+      "action_or_hint": "竖排茶叶/国风副标适当拉开字距 +0.05~+0.15em，营造舒缓雅致的呼吸节奏。",
+      "severity": "info"
+    },
+    {
+      "rule_id": "TYPO-VRT-005",
+      "source_file": "B15_B56_可编码法则汇总.json",
+      "source_books": [
+        "B43"
+      ],
+      "category": "vertical_chinese",
+      "name": "竖排汉字视觉中轴对齐误差",
+      "threshold_or_formula": {
+        "max": 2.0
+      },
+      "action_or_hint": "手工校准竖排标准字（如“一/口/十”）视觉重心偏移 ≤2%，避免字列蛇形扭曲。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "TYPO-VRT-006",
+      "source_file": "B15_B56_可编码法则汇总.json",
+      "source_books": [
+        "B54"
+      ],
+      "category": "vertical_chinese",
+      "name": "横排中文典籍呼吸行距",
+      "threshold_or_formula": {
+        "min": 1.5,
+        "recommended": 1.65,
+        "max": 1.85
+      },
+      "action_or_hint": "中文正文行距比锁定在 1.50–1.85 区间，保证块状汉字的通透呼吸通道。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "TYPO-VRT-007",
+      "source_file": "B15_B56_可编码法则汇总.json",
+      "source_books": [
+        "B53"
+      ],
+      "category": "vertical_chinese",
+      "name": "竖排落款印章视觉面积上限",
+      "threshold_or_formula": {
+        "min": 0.5,
+        "recommended": 2.0,
+        "max": 4.0
+      },
+      "action_or_hint": "朱文/白文压角印章面积控制在版面 0.5%–4.0%，仅作重心平衡与点睛。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "TYPO-VRT-008",
+      "source_file": "B15_B56_可编码法则汇总.json",
+      "source_books": [
+        "B41"
+      ],
+      "category": "vertical_chinese",
+      "name": "竖排混排短数字纵中横处理",
+      "threshold_or_formula": {
+        "max": 2
+      },
+      "action_or_hint": "1–2 位数字（如“12月”“08”）采用纵中横横排嵌于竖列，≥3 位数字顺时针旋转 90°。",
+      "severity": "info"
+    },
+    {
+      "rule_id": "TYPO-BLD-001",
+      "source_file": "B15_B56_可编码法则汇总.json",
+      "source_books": [
+        "B24"
+      ],
+      "category": "bleed_type",
+      "name": "装饰性出血大字裁切深度比例",
+      "threshold_or_formula": {
+        "min": 10,
+        "recommended": 22,
+        "max": 35
+      },
+      "action_or_hint": "出血裁切装饰字被刀线裁掉比例宜在 10%–35%，既体现破界张力又保留可识别字形骨架。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "TYPO-BLD-002",
+      "source_file": "B15_B56_可编码法则汇总.json",
+      "source_books": [
+        "B27"
+      ],
+      "category": "bleed_type",
+      "name": "功能关键文字安全边距（包装印前）",
+      "threshold_or_formula": {
+        "min": 3.0,
+        "recommended": 5.0
+      },
+      "action_or_hint": "品牌名、品名、净含量、条码与法规文字距裁切刀线/折线安全边距 ≥3mm（推荐 ≥5mm）。",
+      "severity": "error"
+    },
+    {
+      "rule_id": "TYPO-BLD-003",
+      "source_file": "B15_B56_可编码法则汇总.json",
+      "source_books": [
+        "B18"
+      ],
+      "category": "bleed_type",
+      "name": "出血背景字与前景文字对比度分离",
+      "threshold_or_formula": {
+        "min": 4.5
+      },
+      "action_or_hint": "前景关键文字覆盖在出血底纹字上时，两者明度对比度必须 ≥4.5:1（推荐底纹字压低至 6%–15% 不透明度）。",
+      "severity": "error"
+    },
+    {
+      "rule_id": "TYPO-BLD-004",
+      "source_file": "B15_B56_可编码法则汇总.json",
+      "source_books": [
+        "B24"
+      ],
+      "category": "bleed_type",
+      "name": "满版底纹/色块印前出血延展量",
+      "threshold_or_formula": {
+        "min": 3.0,
+        "recommended": 3.0,
+        "max": 5.0
+      },
+      "action_or_hint": "所有触及刀线的出血色块与出血字矢量须向外延展 3mm（瓦楞大箱 5mm），严防露白边。",
+      "severity": "error"
+    },
+    {
+      "rule_id": "TYPO-BLD-005",
+      "source_file": "B15_B56_可编码法则汇总.json",
+      "source_books": [
+        "B55"
+      ],
+      "category": "bleed_type",
+      "name": "禁止关键信息跨折线或出血裁切",
+      "threshold_or_formula": {
+        "allowed": false
+      },
+      "action_or_hint": "品名、成分表、生产日期与二维码严禁跨越包装压痕线/中缝/刀线。",
+      "severity": "error"
+    },
+    {
+      "rule_id": "TYPO-BLD-006",
+      "source_file": "B15_B56_可编码法则汇总.json",
+      "source_books": [
+        "B24"
+      ],
+      "category": "bleed_type",
+      "name": "出血字最小可识别笔画特征保留",
+      "threshold_or_formula": {
+        "min": 0.65
+      },
+      "action_or_hint": "裁切后仍须保留每个关键字符 ≥65% 的主体结构，防止被误读成无意义杂色块。",
+      "severity": "info"
+    },
+    {
+      "rule_id": "TYPO-BLD-007",
+      "source_file": "B15_B56_可编码法则汇总.json",
+      "source_books": [
+        "B42"
+      ],
+      "category": "bleed_type",
+      "name": "模切开窗内衬套位公差安全距",
+      "threshold_or_formula": {
+        "min": 2.5,
+        "recommended": 4.0
+      },
+      "action_or_hint": "围绕包装模切开窗排布的文字与描边框距窗缘 ≥2.5mm（推荐 4mm），容忍模切误差。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "TYPO-GRD-001",
+      "source_file": "B15_B56_可编码法则汇总.json",
+      "source_books": [
+        "B16"
+      ],
+      "category": "grid_proportion",
+      "name": "DIN √2 标准比例画幅锚定",
+      "threshold_or_formula": {
+        "target": 1.414,
+        "tolerance_pct": 5.0
+      },
+      "action_or_hint": "画幅/内贴标长宽比优选 √2（1:1.414），确保多尺寸等比缩放不失调。",
+      "severity": "info"
+    },
+    {
+      "rule_id": "TYPO-GRD-002",
+      "source_file": "B15_B56_可编码法则汇总.json",
+      "source_books": [
+        "B17"
+      ],
+      "category": "grid_proportion",
+      "name": "经典 2:3:4:6 不等宽边距比例",
+      "threshold_or_formula": {
+        "ratio": [
+          2,
+          3,
+          4,
+          6
+        ],
+        "tolerance_pct": 12.0
+      },
+      "action_or_hint": "书型礼盒与精装说明卡遵循内:天:外:地 ≈ 2:3:4:6，天窄地宽托举视觉重心。",
+      "severity": "info"
+    },
+    {
+      "rule_id": "TYPO-GRD-003",
+      "source_file": "B15_B56_可编码法则汇总.json",
+      "source_books": [
+        "B20"
+      ],
+      "category": "grid_proportion",
+      "name": "黄金分割焦点锚点容差",
+      "threshold_or_formula": {
+        "targets": [
+          0.382,
+          0.618
+        ],
+        "tolerance_pct": 3.5
+      },
+      "action_or_hint": "主标识或核心视觉焦点优先吸附至 0.382 / 0.618 黄金分割线（误差 ≤3.5%）。",
+      "severity": "info"
+    },
+    {
+      "rule_id": "TYPO-GRD-004",
+      "source_file": "B15_B56_可编码法则汇总.json",
+      "source_books": [
+        "B26"
+      ],
+      "category": "grid_proportion",
+      "name": "网格元素边界吸附合规率",
+      "threshold_or_formula": {
+        "min": 0.8,
+        "recommended": 0.9
+      },
+      "action_or_hint": "版面 ≥80% 的文本与图形左缘/底缘须吸附至明确网格线，避免“骑线漂移”。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "TYPO-GRD-005",
+      "source_file": "B15_B56_可编码法则汇总.json",
+      "source_books": [
+        "B26"
+      ],
+      "category": "grid_proportion",
+      "name": "槽距与行高/栏宽联动约束",
+      "threshold_or_formula": {
+        "min": 0.1,
+        "recommended": 0.14,
+        "max": 0.2
+      },
+      "action_or_hint": "水平槽距维持在单栏宽的 10%–20%，垂直槽距锁定为正文行高的整数倍（1× 或 2×）。",
+      "severity": "info"
+    },
+    {
+      "rule_id": "TYPO-GRD-006",
+      "source_file": "B15_B56_可编码法则汇总.json",
+      "source_books": [
+        "B21"
+      ],
+      "category": "grid_proportion",
+      "name": "多栏复合模数整除原则",
+      "threshold_or_formula": {
+        "allowed_divisors": [
+          2,
+          3,
+          4,
+          6
+        ]
+      },
+      "action_or_hint": "品牌系列包装采用可同时整除 2/3/4/6 栏的复合模数单元网格，适配全尺寸 SKU。",
+      "severity": "info"
+    },
+    {
+      "rule_id": "TYPO-GRD-007",
+      "source_file": "B15_B56_可编码法则汇总.json",
+      "source_books": [
+        "B19"
+      ],
+      "category": "grid_proportion",
+      "name": "构图系统混用数量上限",
+      "threshold_or_formula": {
+        "max": 2
+      },
+      "action_or_hint": "单版面最多允许 1 个主导构图系统 + 1 个辅助系统（如 Grid + Axial），严禁 3 套以上混战。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "TYPO-GRD-008",
+      "source_file": "B15_B56_可编码法则汇总.json",
+      "source_books": [
+        "B27"
+      ],
+      "category": "grid_proportion",
+      "name": "多面包装展开水平基准带连续性",
+      "threshold_or_formula": {
+        "max": 1.0
+      },
+      "action_or_hint": "正-侧-背相邻展面的主腰线/品名基线垂直高度误差 ≤1mm，确保货架连贯陈列。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "TYPO-GRD-009",
+      "source_file": "B15_B56_可编码法则汇总.json",
+      "source_books": [
+        "B30"
+      ],
+      "category": "grid_proportion",
+      "name": "圆弧与尖角光学过冲补偿",
+      "threshold_or_formula": {
+        "min": 1.5,
+        "recommended": 2.2,
+        "max": 3.0
+      },
+      "action_or_hint": "定制字标圆弧（O/C/S）与尖角（A/V）超出基准线/字高线 1.5%–3.0%，校正光学矮小错觉。",
+      "severity": "info"
+    },
+    {
+      "rule_id": "TYPO-GRD-010",
+      "source_file": "B15_B56_可编码法则汇总.json",
+      "source_books": [
+        "B31"
+      ],
+      "category": "grid_proportion",
+      "name": "功能图标组描边与画布比例统一",
+      "threshold_or_formula": {
+        "min": 0.06,
+        "recommended": 0.08,
+        "max": 0.1
+      },
+      "action_or_hint": "同组包装功能图标（防潮/回收/保质期）统一正方形网格，描边线宽占边长 6%–10%。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "TYPO-CHT-001",
+      "source_file": "B15_B56_可编码法则汇总.json",
+      "source_books": [
+        "B36"
+      ],
+      "category": "info_chart",
+      "name": "数据墨水比下限（剔除图表垃圾）",
+      "threshold_or_formula": {
+        "min": 0.7,
+        "recommended": 0.85
+      },
+      "action_or_hint": "移除 3D 立体阴影、粗边框与重底纹，确保用于呈现真实数据的墨水/像素占比 ≥70%。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "TYPO-CHT-002",
+      "source_file": "B15_B56_可编码法则汇总.json",
+      "source_books": [
+        "B36"
+      ],
+      "category": "info_chart",
+      "name": "测谎因子诚实比例区间",
+      "threshold_or_formula": {
+        "min": 0.95,
+        "recommended": 1.0,
+        "max": 1.05
+      },
+      "action_or_hint": "严禁截断零轴或非等比缩放放大差异，图形视觉变化与真实数值变化比锁定 [0.95, 1.05]。",
+      "severity": "error"
+    },
+    {
+      "rule_id": "TYPO-CHT-003",
+      "source_file": "B15_B56_可编码法则汇总.json",
+      "source_books": [
+        "B37"
+      ],
+      "category": "info_chart",
+      "name": "微小多图尺度严格统一",
+      "threshold_or_formula": {
+        "max": 0.0
+      },
+      "action_or_hint": "同组 3–12 个并列微图表必须锁定 100% 一致的坐标上下限与图形尺寸。",
+      "severity": "error"
+    },
+    {
+      "rule_id": "TYPO-CHT-004",
+      "source_file": "B15_B56_可编码法则汇总.json",
+      "source_books": [
+        "B39"
+      ],
+      "category": "info_chart",
+      "name": "图表高饱和强调色面积预算",
+      "threshold_or_formula": {
+        "max": 15.0,
+        "recommended": 10.0
+      },
+      "action_or_hint": "85% 以上背景数据退至中性灰，仅用 1 种强调色高亮 1 个关键结论（面积 ≤15%）。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "TYPO-CHT-005",
+      "source_file": "B15_B56_可编码法则汇总.json",
+      "source_books": [
+        "B28"
+      ],
+      "category": "info_chart",
+      "name": "营养表与数据列强制等宽数字",
+      "threshold_or_formula": {
+        "required": true
+      },
+      "action_or_hint": "配料表、营养成分表及价格表强制启用 tabular-nums（等宽对齐数字）并右对齐小数点。",
+      "severity": "error"
+    },
+    {
+      "rule_id": "TYPO-CHT-006",
+      "source_file": "B15_B56_可编码法则汇总.json",
+      "source_books": [
+        "B36"
+      ],
+      "category": "info_chart",
+      "name": "辅助网格线浅灰弱化约束",
+      "threshold_or_formula": {
+        "max": 10.0,
+        "recommended": 6.0
+      },
+      "action_or_hint": "图表背景网格线透明度或黑度 ≤10%，线宽 ≤0.5pt，避免抢夺数据主体视线。",
+      "severity": "info"
+    },
+    {
+      "rule_id": "TYPO-CHT-007",
+      "source_file": "B15_B56_可编码法则汇总.json",
+      "source_books": [
+        "B38"
+      ],
+      "category": "info_chart",
+      "name": "KPI 关键数字与标签字号比",
+      "threshold_or_formula": {
+        "min": 2.5,
+        "recommended": 3.0,
+        "max": 4.0
+      },
+      "action_or_hint": "营养卖点/仪表盘关键数字与解释标签字号比拉至 2.5–4.0×，3 秒内直达结论。",
+      "severity": "info"
+    },
+    {
+      "rule_id": "TYPO-CHT-008",
+      "source_file": "B15_B56_可编码法则汇总.json",
+      "source_books": [
+        "B36"
+      ],
+      "category": "info_chart",
+      "name": "直接标注替代孤立图例",
+      "threshold_or_formula": {
+        "max_series_for_direct_label": 5
+      },
+      "action_or_hint": "数据系列 ≤5 条时直接将标签贴在曲线/柱体末端，降低眼球往返图例的认知成本。",
+      "severity": "info"
+    },
+    {
+      "rule_id": "TYPO-JMP-001",
+      "source_file": "B15_B56_可编码法则汇总.json",
+      "source_books": [
+        "B51"
+      ],
+      "category": "visual_jump_rate",
+      "name": "高奢/极简风格视觉跳跃率区间",
+      "threshold_or_formula": {
+        "min": 1.5,
+        "recommended": 1.9,
+        "max": 2.4
+      },
+      "action_or_hint": "高奢与书刊包装主标题/正文字号比控制在 1.5–2.4×，保持克制优雅的阶层感。",
+      "severity": "info"
+    },
+    {
+      "rule_id": "TYPO-JMP-002",
+      "source_file": "B15_B56_可编码法则汇总.json",
+      "source_books": [
+        "B51"
+      ],
+      "category": "visual_jump_rate",
+      "name": "快消/促销风格高跳跃率区间",
+      "threshold_or_formula": {
+        "min": 3.0,
+        "recommended": 4.2,
+        "max": 6.0
+      },
+      "action_or_hint": "零食与促销包装主标/正文高度比拉大至 3.0–6.0×，引爆货架第一眼冲击。",
+      "severity": "info"
+    },
+    {
+      "rule_id": "TYPO-JMP-003",
+      "source_file": "B15_B56_可编码法则汇总.json",
+      "source_books": [
+        "B22"
+      ],
+      "category": "visual_jump_rate",
+      "name": "相邻信息层级最小字号断层",
+      "threshold_or_formula": {
+        "min": 1.25,
+        "recommended": 1.5
+      },
+      "action_or_hint": "相邻两个重要层级字号比至少 ≥1.25×（推荐 1.50×），消除主次暧昧不清的“1.1× 伪层级”。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "TYPO-JMP-004",
+      "source_file": "B15_B56_可编码法则汇总.json",
+      "source_books": [
+        "B23"
+      ],
+      "category": "visual_jump_rate",
+      "name": "同屏字重对比最小跨度",
+      "threshold_or_formula": {
+        "min": 200,
+        "recommended": 300
+      },
+      "action_or_hint": "依赖字重区分层级时至少跨 2 档（如 400 Regular 配 700 Bold，避开 400 配 500）。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "TYPO-JMP-005",
+      "source_file": "B15_B56_可编码法则汇总.json",
+      "source_books": [
+        "B15"
+      ],
+      "category": "visual_jump_rate",
+      "name": "单版面核心字体家族数量上限",
+      "threshold_or_formula": {
+        "min": 1,
+        "recommended": 2,
+        "max": 3
+      },
+      "action_or_hint": "单版面字体家族严格控制在 1–2 套（极限 3 套，如中文主标+中文正文+西文辅助）。",
+      "severity": "error"
+    },
+    {
+      "rule_id": "TYPO-JMP-006",
+      "source_file": "B15_B56_可编码法则汇总.json",
+      "source_books": [
+        "B44"
+      ],
+      "category": "visual_jump_rate",
+      "name": "主展面品名字高最小占比",
+      "threshold_or_formula": {
+        "min": 10.0,
+        "recommended": 14.0,
+        "max": 22.0
+      },
+      "action_or_hint": "快消包装正面品名高度宜占主展面高度的 10%–22%，保证 1.5–3 米货架秒读。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "TYPO-JMP-007",
+      "source_file": "B15_B56_可编码法则汇总.json",
+      "source_books": [
+        "B32"
+      ],
+      "category": "visual_jump_rate",
+      "name": "高对比衬线体最小正文字号",
+      "threshold_or_formula": {
+        "min": 10.0,
+        "recommended": 12.0
+      },
+      "action_or_hint": "高对比扩张体（如 Didone/Bodoni）最小字号 ≥10pt，防止细横画在印刷中折断丢失。",
+      "severity": "error"
+    },
+    {
+      "rule_id": "TYPO-JMP-008",
+      "source_file": "B15_B56_可编码法则汇总.json",
+      "source_books": [
+        "B15"
+      ],
+      "category": "visual_jump_rate",
+      "name": "舒适阅读单行字符长度范围",
+      "threshold_or_formula": {
+        "min": 45,
+        "recommended": 55,
+        "max": 70
+      },
+      "action_or_hint": "拉丁正文单行控制在 45–70 字符（等效中文 22–34 字），禁止通栏超长文本墙。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "TYPO-JMP-009",
+      "source_file": "B15_B56_可编码法则汇总.json",
+      "source_books": [
+        "B45"
+      ],
+      "category": "visual_jump_rate",
+      "name": "正面主视觉焦点唯一性约束",
+      "threshold_or_formula": {
+        "min": 1,
+        "max": 1
+      },
+      "action_or_hint": "贯彻“One Icon Rule”：主展面只允许 1 个最高权重视觉焦点，其余卖点降阶收拢。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "TYPO-NSP-001",
+      "source_file": "B15_B56_可编码法则汇总.json",
+      "source_books": [
+        "B15"
+      ],
+      "category": "negative_space",
+      "name": "现代理性排版留白率基线",
+      "threshold_or_formula": {
+        "min": 35.0,
+        "recommended": 45.0,
+        "max": 60.0
+      },
+      "action_or_hint": "常规现代排版与工具 UI 留白面积建议保持在 35%–60%，营造清爽呼吸感。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "TYPO-NSP-002",
+      "source_file": "B15_B56_可编码法则汇总.json",
+      "source_books": [
+        "B40"
+      ],
+      "category": "negative_space",
+      "name": "东方高奢极简高阶留白率",
+      "threshold_or_formula": {
+        "min": 55.0,
+        "recommended": 68.0,
+        "max": 82.0
+      },
+      "action_or_hint": "极简高端包装留白占比达 55%–82%，以大面积材质肌理承托微小精致标识。",
+      "severity": "info"
+    },
+    {
+      "rule_id": "TYPO-NSP-003",
+      "source_file": "B15_B56_可编码法则汇总.json",
+      "source_books": [
+        "B51"
+      ],
+      "category": "negative_space",
+      "name": "格式塔组间与组内间距比",
+      "threshold_or_formula": {
+        "min": 2.0,
+        "recommended": 2.5
+      },
+      "action_or_hint": "组间空白 g_out 与组内空白 g_in 比值必须 ≥2.0（推荐 ≥2.5），彻底消除阅读错行归属。",
+      "severity": "error"
+    },
+    {
+      "rule_id": "TYPO-NSP-004",
+      "source_file": "B15_B56_可编码法则汇总.json",
+      "source_books": [
+        "B49"
+      ],
+      "category": "negative_space",
+      "name": "双关图底反转面积平衡区间",
+      "threshold_or_formula": {
+        "min": 0.45,
+        "recommended": 0.5,
+        "max": 0.55
+      },
+      "action_or_hint": "正负形双关创意中前景与背景面积比控制在 45:55 至 55:45，触发瞬间反转惊喜。",
+      "severity": "info"
+    },
+    {
+      "rule_id": "TYPO-NSP-005",
+      "source_file": "B15_B56_可编码法则汇总.json",
+      "source_books": [
+        "B27"
+      ],
+      "category": "negative_space",
+      "name": "图文面积黄金配比",
+      "threshold_or_formula": {
+        "min": 40.0,
+        "recommended": 55.0,
+        "max": 65.0
+      },
+      "action_or_hint": "主体配图占版心面积 40%–65% 最具视觉吸引力，避免多张等大碎图瓜分视线。",
+      "severity": "info"
+    },
+    {
+      "rule_id": "TYPO-NSP-006",
+      "source_file": "B15_B56_可编码法则汇总.json",
+      "source_books": [
+        "B40"
+      ],
+      "category": "negative_space",
+      "name": "极简正面文字行数上限",
+      "threshold_or_formula": {
+        "max": 3,
+        "recommended": 2
+      },
+      "action_or_hint": "极简高端主展面核心文字块 ≤3 行（品牌名/品名/净含量），法规参数全部收归背面。",
+      "severity": "info"
+    },
+    {
+      "rule_id": "TYPO-NSP-007",
+      "source_file": "B15_B56_可编码法则汇总.json",
+      "source_books": [
+        "B18"
+      ],
+      "category": "negative_space",
+      "name": "黑白高对比结构面积比",
+      "threshold_or_formula": {
+        "min": 0.3,
+        "recommended": 0.4,
+        "max": 0.5
+      },
+      "action_or_hint": "黑白点线面极简构图中深色实体占画布 30%–50%，形成锐利鲜明的远距识别力。",
+      "severity": "info"
+    },
+    {
+      "rule_id": "TYPO-NSP-008",
+      "source_file": "B15_B56_可编码法则汇总.json",
+      "source_books": [
+        "B47"
+      ],
+      "category": "negative_space",
+      "name": "几何色块三色面积分配律",
+      "threshold_or_formula": {
+        "dominant_pct": 60,
+        "secondary_pct": 30,
+        "accent_pct": 10
+      },
+      "action_or_hint": "三色构成遵循主 60% / 辅 30% / 点缀 10% 基准，杜绝三色均分造成主次冲突。",
+      "severity": "info"
+    },
+    {
+      "rule_id": "TYPO-UIH-001",
+      "source_file": "B15_B56_可编码法则汇总.json",
+      "source_books": [
+        "B24"
+      ],
+      "category": "ui_hierarchy",
+      "name": "叠层透明组件最小文字对比度",
+      "threshold_or_formula": {
+        "min": 4.5,
+        "large_text_min": 3.0
+      },
+      "action_or_hint": "UI 正文与背景对比度 ≥4.5:1（大字 ≥3.0:1），半透明卡片叠层须实时核验背景透出后的最差对比度。",
+      "severity": "error"
+    },
+    {
+      "rule_id": "TYPO-UIH-002",
+      "source_file": "B15_B56_可编码法则汇总.json",
+      "source_books": [
+        "B27"
+      ],
+      "category": "ui_hierarchy",
+      "name": "数字界面容器安全内边距基准",
+      "threshold_or_formula": {
+        "min": 16,
+        "recommended": 20,
+        "max": 24
+      },
+      "action_or_hint": "面板与卡片容器内边距至少 16px（推荐 20–24px），拒绝文字贴边拥挤。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "TYPO-UIH-003",
+      "source_file": "B15_B56_可编码法则汇总.json",
+      "source_books": [
+        "B45"
+      ],
+      "category": "ui_hierarchy",
+      "name": "单分组高频操作选项数上限",
+      "threshold_or_formula": {
+        "min": 3,
+        "recommended": 5,
+        "max": 7
+      },
+      "action_or_hint": "工具栏/弹窗单组平铺选项限制在 3–7 项，其余 80% 低频高级参数折叠收起。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "TYPO-UIH-004",
+      "source_file": "B15_B56_可编码法则汇总.json",
+      "source_books": [
+        "B39"
+      ],
+      "category": "ui_hierarchy",
+      "name": "仪表盘语义状态色克制使用",
+      "threshold_or_formula": {
+        "max": 15.0
+      },
+      "action_or_hint": "正常态元素保持中性低对比灰，仅对警告/异常/主操作 CTA 施以高饱和语义色（面积 ≤15%）。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "TYPO-UIH-005",
+      "source_file": "B15_B56_可编码法则汇总.json",
+      "source_books": [
+        "B31"
+      ],
+      "category": "ui_hierarchy",
+      "name": "UI 功能图标最小渲染像素",
+      "threshold_or_formula": {
+        "min": 16,
+        "recommended": 24
+      },
+      "action_or_hint": "核心可识别 UI 图标 ≥24×24px（纯指示符号极限 ≥16×16px），内留安全边距 ≥12.5%。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "TYPO-UIH-006",
+      "source_file": "B15_B56_可编码法则汇总.json",
+      "source_books": [
+        "B21"
+      ],
+      "category": "ui_hierarchy",
+      "name": "UI 字阶系统严格倍数递增",
+      "threshold_or_formula": {
+        "allowed": [
+          1.125,
+          1.2,
+          1.25,
+          1.333
+        ]
+      },
+      "action_or_hint": "数字界面采用 1.200（Minor Third）或 1.250（Major Third）字阶参数化生成 H1–Caption。",
+      "severity": "info"
+    },
+    {
+      "rule_id": "TYPO-UIH-007",
+      "source_file": "B15_B56_可编码法则汇总.json",
+      "source_books": [
+        "B24"
+      ],
+      "category": "ui_hierarchy",
+      "name": "UI 叠层嵌套层级上限",
+      "threshold_or_formula": {
+        "max": 3
+      },
+      "action_or_hint": "卡片与浮层嵌套不超过 3 层，杜绝“套娃阴影卡片汤（Card Soup）”压低信噪比。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "TYPO-UIH-008",
+      "source_file": "B15_B56_可编码法则汇总.json",
+      "source_books": [
+        "B23"
+      ],
+      "category": "ui_hierarchy",
+      "name": "UI 小字号禁用超细字重",
+      "threshold_or_formula": {
+        "min": 400
+      },
+      "action_or_hint": "14px 及以下界面正文/标签字重必须 ≥400（Regular），严禁使用 Thin(100)/Light(300) 发虚。",
+      "severity": "error"
+    },
+    {
+      "rule_id": "PBC-SHLF-001",
+      "source_file": "B57_B98_可编码法则汇总.json",
+      "source_books": [
+        "B57"
+      ],
+      "category": "shelf_3s_grab",
+      "name": "3米远距主视觉面积锚定",
+      "threshold_or_formula": {
+        "min": 0.28,
+        "max": 0.45
+      },
+      "action_or_hint": "在主面排版求解中强制约束Hero区域边界盒占比。",
+      "severity": "high"
+    },
+    {
+      "rule_id": "PBC-SHLF-002",
+      "source_file": "B57_B98_可编码法则汇总.json",
+      "source_books": [
+        "B57"
+      ],
+      "category": "shelf_3s_grab",
+      "name": "正面主层级元素上限",
+      "threshold_or_formula": {
+        "max": 5,
+        "ideal": 3
+      },
+      "action_or_hint": "超过5个主块时合并或下沉次级卖点到侧面/背面。",
+      "severity": "high"
+    },
+    {
+      "rule_id": "PBC-SHLF-003",
+      "source_file": "B57_B98_可编码法则汇总.json",
+      "source_books": [
+        "B58"
+      ],
+      "category": "shelf_3s_grab",
+      "name": "L1/L2/L3正面字高梯度",
+      "threshold_or_formula": {
+        "L1": 1.0,
+        "L2": [
+          0.45,
+          0.6
+        ],
+        "L3": [
+          0.18,
+          0.28
+        ]
+      },
+      "action_or_hint": "自动按此比例生成主标题/品类词/规格字号。",
+      "severity": "high"
+    },
+    {
+      "rule_id": "PBC-SHLF-004",
+      "source_file": "B57_B98_可编码法则汇总.json",
+      "source_books": [
+        "B58"
+      ],
+      "category": "shelf_3s_grab",
+      "name": "正面光学重心高度区间",
+      "threshold_or_formula": {
+        "min": 0.42,
+        "max": 0.62
+      },
+      "action_or_hint": "防止核心信息坠落底部被货架价格条遮挡。",
+      "severity": "medium"
+    },
+    {
+      "rule_id": "PBC-SHLF-005",
+      "source_file": "B57_B98_可编码法则汇总.json",
+      "source_books": [
+        "B59"
+      ],
+      "category": "shelf_3s_grab",
+      "name": "货架1-3-5秒识别门禁",
+      "threshold_or_formula": {
+        "brand_s": 1.0,
+        "category_s": 3.0,
+        "benefit_s": 5.0
+      },
+      "action_or_hint": "按扫描路径自上而下排布品牌锚点、品类词与核心卖点。",
+      "severity": "high"
+    },
+    {
+      "rule_id": "PBC-SHLF-006",
+      "source_file": "B57_B98_可编码法则汇总.json",
+      "source_books": [
+        "B61"
+      ],
+      "category": "shelf_3s_grab",
+      "name": "品类规范80/20反差定律",
+      "threshold_or_formula": {
+        "familiarity": 0.8,
+        "breakthrough": 0.2
+      },
+      "action_or_hint": "防止盲目创新导致品类误判。",
+      "severity": "medium"
+    },
+    {
+      "rule_id": "PBC-SHLF-007",
+      "source_file": "B57_B98_可编码法则汇总.json",
+      "source_books": [
+        "B61"
+      ],
+      "category": "shelf_3s_grab",
+      "name": "拥挤货架低饱和反打策略",
+      "threshold_or_formula": {
+        "competitor_sat_gt": 0.7,
+        "target_sat_lt": 0.25,
+        "target_l_gt": 0.82
+      },
+      "action_or_hint": "为精品赛道自动建议反向高明度素色突围。",
+      "severity": "medium"
+    },
+    {
+      "rule_id": "PBC-SHLF-008",
+      "source_file": "B57_B98_可编码法则汇总.json",
+      "source_books": [
+        "B81"
+      ],
+      "category": "shelf_3s_grab",
+      "name": "遮标测试(Swap Test)可辨率",
+      "threshold_or_formula": {
+        "min": 0.8
+      },
+      "action_or_hint": "鼓励每款主线包装配置1个独立品牌视觉锤。",
+      "severity": "high"
+    },
+    {
+      "rule_id": "PBC-SHLF-009",
+      "source_file": "B57_B98_可编码法则汇总.json",
+      "source_books": [
+        "B82"
+      ],
+      "category": "shelf_3s_grab",
+      "name": "主记忆点压倒性面积比",
+      "threshold_or_formula": {
+        "min": 3.0
+      },
+      "action_or_hint": "拒绝平庸平均分配，强化视觉爆破焦点。",
+      "severity": "high"
+    },
+    {
+      "rule_id": "PBC-SHLF-010",
+      "source_file": "B57_B98_可编码法则汇总.json",
+      "source_books": [
+        "B83"
+      ],
+      "category": "shelf_3s_grab",
+      "name": "电商48px缩略图可读校验",
+      "threshold_or_formula": {
+        "px": 48,
+        "required": true
+      },
+      "action_or_hint": "兼顾线下货架与线上信息流双端转化。",
+      "severity": "high"
+    },
+    {
+      "rule_id": "PBC-SHLF-011",
+      "source_file": "B57_B98_可编码法则汇总.json",
+      "source_books": [
+        "B91"
+      ],
+      "category": "shelf_3s_grab",
+      "name": "巨型字标统治正面宽度",
+      "threshold_or_formula": {
+        "min": 0.72,
+        "max": 0.95
+      },
+      "action_or_hint": "用于潮玩、饮品、精酿啤酒与咖啡爆款模板。",
+      "severity": "medium"
+    },
+    {
+      "rule_id": "PBC-COLR-001",
+      "source_file": "B57_B98_可编码法则汇总.json",
+      "source_books": [
+        "B59"
+      ],
+      "category": "brand_color_monopoly",
+      "name": "品牌色满底色墙覆盖率",
+      "threshold_or_formula": {
+        "min": 0.6
+      },
+      "action_or_hint": "多盒并排陈列时形成压倒性货架色块霸权。",
+      "severity": "high"
+    },
+    {
+      "rule_id": "PBC-COLR-002",
+      "source_file": "B57_B98_可编码法则汇总.json",
+      "source_books": [
+        "B75"
+      ],
+      "category": "brand_color_monopoly",
+      "name": "大面积品牌色专色强制建议",
+      "threshold_or_formula": {
+        "area_ratio_gt": 0.25,
+        "max_delta_e": 1.5
+      },
+      "action_or_hint": "避免CMYK四色网点叠印造成严重批次色差。",
+      "severity": "high"
+    },
+    {
+      "rule_id": "PBC-COLR-003",
+      "source_file": "B57_B98_可编码法则汇总.json",
+      "source_books": [
+        "B75"
+      ],
+      "category": "brand_color_monopoly",
+      "name": "印刷中灰平衡基准比例",
+      "threshold_or_formula": {
+        "C": 50,
+        "M": 40,
+        "Y": 40
+      },
+      "action_or_hint": "保证灰阶中性稳定不偏红偏绿。",
+      "severity": "medium"
+    },
+    {
+      "rule_id": "PBC-COLR-004",
+      "source_file": "B57_B98_可编码法则汇总.json",
+      "source_books": [
+        "B76"
+      ],
+      "category": "brand_color_monopoly",
+      "name": "主体与背景纯度分离阈值",
+      "threshold_or_formula": {
+        "min": 25
+      },
+      "action_or_hint": "在中性纸底上凸显品牌符号能量。",
+      "severity": "medium"
+    },
+    {
+      "rule_id": "PBC-COLR-005",
+      "source_file": "B57_B98_可编码法则汇总.json",
+      "source_books": [
+        "B78"
+      ],
+      "category": "brand_color_monopoly",
+      "name": "经典75/20/5配比法则",
+      "threshold_or_formula": {
+        "base": 0.75,
+        "support": 0.2,
+        "accent": 0.05
+      },
+      "action_or_hint": "自动校准色彩面积直方图防花哨失衡。",
+      "severity": "high"
+    },
+    {
+      "rule_id": "PBC-COLR-006",
+      "source_file": "B57_B98_可编码法则汇总.json",
+      "source_books": [
+        "B78"
+      ],
+      "category": "brand_color_monopoly",
+      "name": "C/U纸材色值独立校准",
+      "threshold_or_formula": {
+        "delta_l_shift_min": 4,
+        "delta_l_shift_max": 8
+      },
+      "action_or_hint": "2D特种纸预览时自动模拟吸墨微暗效应。",
+      "severity": "high"
+    },
+    {
+      "rule_id": "PBC-COLR-007",
+      "source_file": "B57_B98_可编码法则汇总.json",
+      "source_books": [
+        "B86"
+      ],
+      "category": "brand_color_monopoly",
+      "name": "品牌标准色盘精简上限",
+      "threshold_or_formula": {
+        "core": [
+          1,
+          2
+        ],
+        "neutral": [
+          2,
+          3
+        ],
+        "accent": [
+          0,
+          2
+        ]
+      },
+      "action_or_hint": "避免品牌视觉资产被杂色稀释。",
+      "severity": "medium"
+    },
+    {
+      "rule_id": "PBC-COLR-008",
+      "source_file": "B57_B98_可编码法则汇总.json",
+      "source_books": [
+        "B87"
+      ],
+      "category": "brand_color_monopoly",
+      "name": "图底明度分离硬阈值",
+      "threshold_or_formula": {
+        "min": 35
+      },
+      "action_or_hint": "防止浅色图文融化在亮底中。",
+      "severity": "high"
+    },
+    {
+      "rule_id": "PBC-COLR-009",
+      "source_file": "B57_B98_可编码法则汇总.json",
+      "source_books": [
+        "B96"
+      ],
+      "category": "brand_color_monopoly",
+      "name": "原浆素底极简红点比例",
+      "threshold_or_formula": {
+        "max": 0.06
+      },
+      "action_or_hint": "适配MUJI风环保日用与健康轻食模板。",
+      "severity": "medium"
+    },
+    {
+      "rule_id": "PBC-COLR-010",
+      "source_file": "B57_B98_可编码法则汇总.json",
+      "source_books": [
+        "B97"
+      ],
+      "category": "brand_color_monopoly",
+      "name": "东情西韵四色高定色盘",
+      "threshold_or_formula": {
+        "hex": [
+          "#F4EFE6",
+          "#9E2A2B",
+          "#1C1C1C",
+          "#B89552"
+        ]
+      },
+      "action_or_hint": "直接赋能高端茶礼、国潮美妆与节令礼盒。",
+      "severity": "medium"
+    },
+    {
+      "rule_id": "PBC-CRFT-001",
+      "source_file": "B57_B98_可编码法则汇总.json",
+      "source_books": [
+        "B57"
+      ],
+      "category": "craft_and_paper_sim",
+      "name": "焦点特种工艺数量与面积上限",
+      "threshold_or_formula": {
+        "max_types": 2,
+        "max_area_ratio": 0.12
+      },
+      "action_or_hint": "杜绝廉价土豪满版烫金堆砌。",
+      "severity": "high"
+    },
+    {
+      "rule_id": "PBC-CRFT-002",
+      "source_file": "B57_B98_可编码法则汇总.json",
+      "source_books": [
+        "B61"
+      ],
+      "category": "craft_and_paper_sim",
+      "name": "价格带与表面光泽度映射",
+      "threshold_or_formula": {
+        "premium_matte": [
+          0.65,
+          0.88
+        ],
+        "mass_gloss": [
+          0.12,
+          0.28
+        ]
+      },
+      "action_or_hint": "按行业与价位自动匹配SVG/PBR材质粗糙度。",
+      "severity": "medium"
+    },
+    {
+      "rule_id": "PBC-CRFT-003",
+      "source_file": "B57_B98_可编码法则汇总.json",
+      "source_books": [
+        "B62"
+      ],
+      "category": "craft_and_paper_sim",
+      "name": "物理真实肌理深度区间",
+      "threshold_or_formula": {
+        "min": 0.08,
+        "max": 0.35
+      },
+      "action_or_hint": "提高2D渲染预览的触觉真实度。",
+      "severity": "medium"
+    },
+    {
+      "rule_id": "PBC-CRFT-004",
+      "source_file": "B57_B98_可编码法则汇总.json",
+      "source_books": [
+        "B66"
+      ],
+      "category": "craft_and_paper_sim",
+      "name": "朱红印章焦点面积比",
+      "threshold_or_formula": {
+        "min": 0.02,
+        "max": 0.06,
+        "emboss_mm": [
+          0.25,
+          0.5
+        ]
+      },
+      "action_or_hint": "强化中式茶酒与节令糕点的手作信任感。",
+      "severity": "medium"
+    },
+    {
+      "rule_id": "PBC-CRFT-005",
+      "source_file": "B57_B98_可编码法则汇总.json",
+      "source_books": [
+        "B77"
+      ],
+      "category": "craft_and_paper_sim",
+      "name": "击凸/压凹深度与安全距",
+      "threshold_or_formula": {
+        "depth_mm": [
+          0.25,
+          0.6
+        ],
+        "min_stroke_mm": 0.4,
+        "edge_clearance_mm": 5.0
+      },
+      "action_or_hint": "确保模压清晰不破纸不畸变。",
+      "severity": "high"
+    },
+    {
+      "rule_id": "PBC-CRFT-006",
+      "source_file": "B57_B98_可编码法则汇总.json",
+      "source_books": [
+        "B77"
+      ],
+      "category": "craft_and_paper_sim",
+      "name": "烫金最小线宽与反白阈值",
+      "threshold_or_formula": {
+        "positive_mm": 0.2,
+        "knockout_mm": 0.35
+      },
+      "action_or_hint": "防止烫金糊版粘连导致细小字不可读。",
+      "severity": "high"
+    },
+    {
+      "rule_id": "PBC-CRFT-007",
+      "source_file": "B57_B98_可编码法则汇总.json",
+      "source_books": [
+        "B77"
+      ],
+      "category": "craft_and_paper_sim",
+      "name": "局部UV哑膜基底前置要求",
+      "threshold_or_formula": {
+        "required": true,
+        "matte_vs_gloss_contrast_min": 0.55
+      },
+      "action_or_hint": "2D仿真中体现哑底×高亮UV的镜面对比。",
+      "severity": "high"
+    },
+    {
+      "rule_id": "PBC-CRFT-008",
+      "source_file": "B57_B98_可编码法则汇总.json",
+      "source_books": [
+        "B79"
+      ],
+      "category": "craft_and_paper_sim",
+      "name": "印前专色工艺图层命名规范",
+      "threshold_or_formula": {
+        "layers": [
+          "DIELINE",
+          "FOIL_GOLD",
+          "EMBOSS",
+          "SPOT_UV"
+        ]
+      },
+      "action_or_hint": "防止合并压平导致印厂漏版。",
+      "severity": "high"
+    },
+    {
+      "rule_id": "PBC-CRFT-009",
+      "source_file": "B57_B98_可编码法则汇总.json",
+      "source_books": [
+        "B84"
+      ],
+      "category": "craft_and_paper_sim",
+      "name": "Logo单色烫金/压凹兼容性",
+      "threshold_or_formula": {
+        "max_primitives": 3,
+        "min_seal_mm": 15
+      },
+      "action_or_hint": "避免复杂多色渐变Logo强行压凹糊成一团。",
+      "severity": "high"
+    },
+    {
+      "rule_id": "PBC-CRFT-010",
+      "source_file": "B57_B98_可编码法则汇总.json",
+      "source_books": [
+        "B93"
+      ],
+      "category": "craft_and_paper_sim",
+      "name": "柔和金属烫印色系推荐",
+      "threshold_or_formula": {
+        "preferred": [
+          "matte_gold",
+          "copper",
+          "rose_gold"
+        ]
+      },
+      "action_or_hint": "显著提升高定巧克力、茶饮与香氛质感。",
+      "severity": "medium"
+    },
+    {
+      "rule_id": "PBC-CRFT-011",
+      "source_file": "B57_B98_可编码法则汇总.json",
+      "source_books": [
+        "B98"
+      ],
+      "category": "craft_and_paper_sim",
+      "name": "材质感官同构原则",
+      "threshold_or_formula": {
+        "required": true
+      },
+      "action_or_hint": "建立视觉—触觉—味觉的一致性预期。",
+      "severity": "medium"
+    },
+    {
+      "rule_id": "PBC-UNBX-001",
+      "source_file": "B57_B98_可编码法则汇总.json",
+      "source_books": [
+        "B62"
+      ],
+      "category": "unboxing_ritual",
+      "name": "天地盖阻尼开箱时间窗口",
+      "threshold_or_formula": {
+        "min": 1.5,
+        "max": 3.5,
+        "gap_ratio": [
+          0.015,
+          0.03
+        ]
+      },
+      "action_or_hint": "对应精确的盖底间隙公差参数。",
+      "severity": "high"
+    },
+    {
+      "rule_id": "PBC-UNBX-002",
+      "source_file": "B57_B98_可编码法则汇总.json",
+      "source_books": [
+        "B63"
+      ],
+      "category": "unboxing_ritual",
+      "name": "易撕口/开启拇指凹槽人体工学",
+      "threshold_or_formula": {
+        "radius_min_mm": 6.0,
+        "thumb_area_mm": [
+          18,
+          12
+        ]
+      },
+      "action_or_hint": "降低单手开启摩擦与挫败感。",
+      "severity": "medium"
+    },
+    {
+      "rule_id": "PBC-UNBX-003",
+      "source_file": "B57_B98_可编码法则汇总.json",
+      "source_books": [
+        "B65"
+      ],
+      "category": "unboxing_ritual",
+      "name": "包装容积空隙率上限",
+      "threshold_or_formula": {
+        "max": 0.2
+      },
+      "action_or_hint": "兼顾保护性、运输成本与环保声誉。",
+      "severity": "high"
+    },
+    {
+      "rule_id": "PBC-UNBX-004",
+      "source_file": "B57_B98_可编码法则汇总.json",
+      "source_books": [
+        "B73"
+      ],
+      "category": "unboxing_ritual",
+      "name": "立体弹起机关净高余量",
+      "threshold_or_formula": {
+        "min": 0.1,
+        "max": 0.15,
+        "steps_max": 2
+      },
+      "action_or_hint": "保障机关顺畅弹出不卡盖撕裂。",
+      "severity": "medium"
+    },
+    {
+      "rule_id": "PBC-UNBX-005",
+      "source_file": "B57_B98_可编码法则汇总.json",
+      "source_books": [
+        "B92"
+      ],
+      "category": "unboxing_ritual",
+      "name": "开箱内盖情感彩蛋短句",
+      "threshold_or_formula": {
+        "max_chars_zh": 14,
+        "max_eggs": 1
+      },
+      "action_or_hint": "完成外盒悬念—内盖共情—见物惊喜的叙事弧线。",
+      "severity": "medium"
+    },
+    {
+      "rule_id": "PBC-UNBX-006",
+      "source_file": "B57_B98_可编码法则汇总.json",
+      "source_books": [
+        "B95"
+      ],
+      "category": "unboxing_ritual",
+      "name": "开盒全景陈列率基准",
+      "threshold_or_formula": {
+        "min": 0.9,
+        "tray_gap_mm": [
+          2,
+          4
+        ]
+      },
+      "action_or_hint": "复刻日本便当盒级秩序丰盛感。",
+      "severity": "high"
+    },
+    {
+      "rule_id": "PBC-UNBX-007",
+      "source_file": "B57_B98_可编码法则汇总.json",
+      "source_books": [
+        "B95"
+      ],
+      "category": "unboxing_ritual",
+      "name": "深色吸光内衬提亮系数",
+      "threshold_or_formula": {
+        "max_l": 22
+      },
+      "action_or_hint": "适用于珠宝、耳机、表盒与高定美妆礼盒。",
+      "severity": "medium"
+    },
+    {
+      "rule_id": "PBC-UNBX-008",
+      "source_file": "B57_B98_可编码法则汇总.json",
+      "source_books": [
+        "B94"
+      ],
+      "category": "unboxing_ritual",
+      "name": "去广告化双层剥离策略",
+      "threshold_or_formula": {
+        "living_space_white_space_min": 0.55
+      },
+      "action_or_hint": "提升洗护/香薰/家居3C的桌面留存率。",
+      "severity": "medium"
+    },
+    {
+      "rule_id": "PBC-CONT-001",
+      "source_file": "B57_B98_可编码法则汇总.json",
+      "source_books": [
+        "B57"
+      ],
+      "category": "panel_continuity",
+      "name": "侧面品牌锚点延续度",
+      "threshold_or_formula": {
+        "min": 0.6
+      },
+      "action_or_hint": "确保侧面陈列角度同样具备高识别。",
+      "severity": "medium"
+    },
+    {
+      "rule_id": "PBC-CONT-002",
+      "source_file": "B57_B98_可编码法则汇总.json",
+      "source_books": [
+        "B58"
+      ],
+      "category": "panel_continuity",
+      "name": "条形码四周静区标准",
+      "threshold_or_formula": {
+        "min": 3.6
+      },
+      "action_or_hint": "版面自动预留不可侵占静区。",
+      "severity": "high"
+    },
+    {
+      "rule_id": "PBC-CONT-003",
+      "source_file": "B57_B98_可编码法则汇总.json",
+      "source_books": [
+        "B60"
+      ],
+      "category": "panel_continuity",
+      "name": "跨折痕文字禁令与安全边距",
+      "threshold_or_formula": {
+        "min_mm": 3.5,
+        "cross_fold_type_ban": true
+      },
+      "action_or_hint": "防止模切偏差切字或折压断裂。",
+      "severity": "high"
+    },
+    {
+      "rule_id": "PBC-CONT-004",
+      "source_file": "B57_B98_可编码法则汇总.json",
+      "source_books": [
+        "B66"
+      ],
+      "category": "panel_continuity",
+      "name": "礼盒腰封宽度黄金比例",
+      "threshold_or_formula": {
+        "min": 0.15,
+        "max": 0.26,
+        "wrap_panels": 4
+      },
+      "action_or_hint": "建立极具东方仪式感与防拆封感的跨面纽带。",
+      "severity": "high"
+    },
+    {
+      "rule_id": "PBC-CONT-005",
+      "source_file": "B57_B98_可编码法则汇总.json",
+      "source_books": [
+        "B70"
+      ],
+      "category": "panel_continuity",
+      "name": "满底色块跨折痕防露白出血",
+      "threshold_or_formula": {
+        "min": 2.0
+      },
+      "action_or_hint": "保障折叠成品棱角整洁饱满。",
+      "severity": "high"
+    },
+    {
+      "rule_id": "PBC-CONT-006",
+      "source_file": "B57_B98_可编码法则汇总.json",
+      "source_books": [
+        "B71"
+      ],
+      "category": "panel_continuity",
+      "name": "多面体异形折棱文字夹角限制",
+      "threshold_or_formula": {
+        "max": 30
+      },
+      "action_or_hint": "保持货架正面阅读完整性。",
+      "severity": "high"
+    },
+    {
+      "rule_id": "PBC-CONT-007",
+      "source_file": "B57_B98_可编码法则汇总.json",
+      "source_books": [
+        "B85"
+      ],
+      "category": "panel_continuity",
+      "name": "辅助纹样跨面无缝密度",
+      "threshold_or_formula": {
+        "min": 0.15,
+        "max": 0.45
+      },
+      "action_or_hint": "防止折成3D立体盒后侧面与正面断层。",
+      "severity": "medium"
+    },
+    {
+      "rule_id": "PBC-CONT-008",
+      "source_file": "B57_B98_可编码法则汇总.json",
+      "source_books": [
+        "B86"
+      ],
+      "category": "panel_continuity",
+      "name": "异形长宽比Logo等面积缩放",
+      "threshold_or_formula": {
+        "aspect_range": [
+          0.4,
+          2.5
+        ]
+      },
+      "action_or_hint": "统一正方罐盒、细长瓶盒与扁平礼盒观感。",
+      "severity": "medium"
+    },
+    {
+      "rule_id": "PBC-CONT-009",
+      "source_file": "B57_B98_可编码法则汇总.json",
+      "source_books": [
+        "B90"
+      ],
+      "category": "panel_continuity",
+      "name": "超大图元跨棱出血张力",
+      "threshold_or_formula": {
+        "enabled": true
+      },
+      "action_or_hint": "实现2D展开面到3D盒体的立体包裹感。",
+      "severity": "medium"
+    },
+    {
+      "rule_id": "PBC-SKUS-001",
+      "source_file": "B57_B98_可编码法则汇总.json",
+      "source_books": [
+        "B59"
+      ],
+      "category": "sku_series_coding",
+      "name": "系列SKU 70/20/10纪律比例",
+      "threshold_or_formula": {
+        "shared_arch": 0.7,
+        "flavor_code": 0.2,
+        "badge_diff": 0.1
+      },
+      "action_or_hint": "确保系列感与单品辨识度兼得。",
+      "severity": "high"
+    },
+    {
+      "rule_id": "PBC-SKUS-002",
+      "source_file": "B57_B98_可编码法则汇总.json",
+      "source_books": [
+        "B59"
+      ],
+      "category": "sku_series_coding",
+      "name": "相邻SKU区分色差下限",
+      "threshold_or_formula": {
+        "min": 18
+      },
+      "action_or_hint": "自动校验SKU矩阵任意两色间最小ΔE。",
+      "severity": "high"
+    },
+    {
+      "rule_id": "PBC-SKUS-003",
+      "source_file": "B57_B98_可编码法则汇总.json",
+      "source_books": [
+        "B59"
+      ],
+      "category": "sku_series_coding",
+      "name": "陈列广告牌对齐公差",
+      "threshold_or_formula": {
+        "max": 1.0
+      },
+      "action_or_hint": "打造整整齐齐的商超广告牌矩阵效应。",
+      "severity": "medium"
+    },
+    {
+      "rule_id": "PBC-SKUS-004",
+      "source_file": "B57_B98_可编码法则汇总.json",
+      "source_books": [
+        "B83"
+      ],
+      "category": "sku_series_coding",
+      "name": "单一/背书品牌架构权重比",
+      "threshold_or_formula": {
+        "monolithic_master_min": 0.7,
+        "endorsed_sub": 0.6,
+        "endorsed_master": 0.16
+      },
+      "action_or_hint": "准确映射企业品牌战略至包装层级。",
+      "severity": "high"
+    },
+    {
+      "rule_id": "PBC-SKUS-005",
+      "source_file": "B57_B98_可编码法则汇总.json",
+      "source_books": [
+        "B90"
+      ],
+      "category": "sku_series_coding",
+      "name": "联名节令可变框架锁定",
+      "threshold_or_formula": {
+        "outer_frame_fixed": true
+      },
+      "action_or_hint": "避免短期联名掏空长期品牌资产。",
+      "severity": "medium"
+    },
+    {
+      "rule_id": "PBC-SKUS-006",
+      "source_file": "B57_B98_可编码法则汇总.json",
+      "source_books": [
+        "B98"
+      ],
+      "category": "sku_series_coding",
+      "name": "系列SKU等距色相步长",
+      "threshold_or_formula": {
+        "min": 25,
+        "max": 45,
+        "max_delta_l": 8
+      },
+      "action_or_hint": "让全系货架陈列形成和谐彩虹阵列。",
+      "severity": "high"
+    },
+    {
+      "rule_id": "PBC-SKUS-007",
+      "source_file": "B57_B98_可编码法则汇总.json",
+      "source_books": [
+        "B97"
+      ],
+      "category": "sku_series_coding",
+      "name": "中英双语主副字高黄金比",
+      "threshold_or_formula": {
+        "cjk": 1.0,
+        "latin": [
+          0.42,
+          0.55
+        ]
+      },
+      "action_or_hint": "提升国际高端茶礼与美妆双语排印精致度。",
+      "severity": "medium"
+    },
+    {
+      "rule_id": "PBC-ENGI-001",
+      "source_file": "B57_B98_可编码法则汇总.json",
+      "source_books": [
+        "B60"
+      ],
+      "category": "ink_and_dieline_eng",
+      "name": "印刷出血与安全内边距铁律",
+      "threshold_or_formula": {
+        "bleed_mm": 3.0,
+        "cardboard_safe_mm": 4.0,
+        "corrugated_safe_mm": 8.0
+      },
+      "action_or_hint": "导出刀版时自动执行出血与文字避让检查。",
+      "severity": "high"
+    },
+    {
+      "rule_id": "PBC-ENGI-002",
+      "source_file": "B57_B98_可编码法则汇总.json",
+      "source_books": [
+        "B64"
+      ],
+      "category": "ink_and_dieline_eng",
+      "name": "纸板厚度T折痕扣位补偿",
+      "threshold_or_formula": {
+        "factor_min": 0.5,
+        "factor_max": 1.0
+      },
+      "action_or_hint": "保证CAD刀版直接打样即可严丝合缝。",
+      "severity": "high"
+    },
+    {
+      "rule_id": "PBC-ENGI-003",
+      "source_file": "B57_B98_可编码法则汇总.json",
+      "source_books": [
+        "B64"
+      ],
+      "category": "ink_and_dieline_eng",
+      "name": "纸丝纹向与承重竖边平行",
+      "threshold_or_formula": {
+        "required": true,
+        "strength_gain_pct": [
+          20,
+          35
+        ]
+      },
+      "action_or_hint": "在刀版图纸角落标注Grain Direction双箭头。",
+      "severity": "medium"
+    },
+    {
+      "rule_id": "PBC-ENGI-004",
+      "source_file": "B57_B98_可编码法则汇总.json",
+      "source_books": [
+        "B67"
+      ],
+      "category": "ink_and_dieline_eng",
+      "name": "刀版国际三色语义标准",
+      "threshold_or_formula": {
+        "cut": "#E60012",
+        "crease": "#0066CC",
+        "perf": "#00A854"
+      },
+      "action_or_hint": "杜绝印厂将折线误作切线裁散。",
+      "severity": "high"
+    },
+    {
+      "rule_id": "PBC-ENGI-005",
+      "source_file": "B57_B98_可编码法则汇总.json",
+      "source_books": [
+        "B68"
+      ],
+      "category": "ink_and_dieline_eng",
+      "name": "模切开窗面积与圆角防撕裂",
+      "threshold_or_formula": {
+        "area_ratio": [
+          0.12,
+          0.38
+        ],
+        "min_edge_mm": 10.0,
+        "inner_r_mm": 2.0
+      },
+      "action_or_hint": "防止运输挤压从尖锐窗角撕裂。",
+      "severity": "high"
+    },
+    {
+      "rule_id": "PBC-ENGI-006",
+      "source_file": "B57_B98_可编码法则汇总.json",
+      "source_books": [
+        "B69"
+      ],
+      "category": "ink_and_dieline_eng",
+      "name": "瓦楞纸箱柔印最小线宽与楞厚",
+      "threshold_or_formula": {
+        "E_mm": 1.5,
+        "B_mm": 3.0,
+        "BC_mm": 6.5,
+        "min_stroke_mm": 0.5
+      },
+      "action_or_hint": "防止快递飞机盒细小文字糊版。",
+      "severity": "high"
+    },
+    {
+      "rule_id": "PBC-ENGI-007",
+      "source_file": "B57_B98_可编码法则汇总.json",
+      "source_books": [
+        "B70"
+      ],
+      "category": "ink_and_dieline_eng",
+      "name": "糊口免油免膜与宽度标准",
+      "threshold_or_formula": {
+        "width_mm": [
+          12,
+          20
+        ],
+        "varnish_free": true
+      },
+      "action_or_hint": "刀版自动在糊口区域生成白底斜线禁印警示。",
+      "severity": "high"
+    },
+    {
+      "rule_id": "PBC-ENGI-008",
+      "source_file": "B57_B98_可编码法则汇总.json",
+      "source_books": [
+        "B74"
+      ],
+      "category": "ink_and_dieline_eng",
+      "name": "油墨总覆盖率(TAC)上限",
+      "threshold_or_formula": {
+        "coated_max": 300,
+        "uncoated_max": 240,
+        "eco_max": 220
+      },
+      "action_or_hint": "自动扫描深色色块防止印张背脏粘连。",
+      "severity": "high"
+    },
+    {
+      "rule_id": "PBC-ENGI-009",
+      "source_file": "B57_B98_可编码法则汇总.json",
+      "source_books": [
+        "B74"
+      ],
+      "category": "ink_and_dieline_eng",
+      "name": "印刷最小线宽与反白防重影",
+      "threshold_or_formula": {
+        "solid_mm": 0.1,
+        "knockout_mm": 0.2,
+        "multi_overprint_mm": 0.25
+      },
+      "action_or_hint": "拦截印前超细发丝线断裂风险。",
+      "severity": "high"
+    },
+    {
+      "rule_id": "PBC-ENGI-010",
+      "source_file": "B57_B98_可编码法则汇总.json",
+      "source_books": [
+        "B75"
+      ],
+      "category": "ink_and_dieline_eng",
+      "name": "网点安全区间(防绝网并级)",
+      "threshold_or_formula": {
+        "min_pct": 5,
+        "max_pct": 90
+      },
+      "action_or_hint": "提升浅渐变与深色阴影的印刷还原度。",
+      "severity": "medium"
+    },
+    {
+      "rule_id": "PBC-ENGI-011",
+      "source_file": "B57_B98_可编码法则汇总.json",
+      "source_books": [
+        "B72"
+      ],
+      "category": "ink_and_dieline_eng",
+      "name": "纸板克重与抗压安全系数",
+      "threshold_or_formula": {
+        "light_gsm": [
+          250,
+          300
+        ],
+        "std_gsm": [
+          350,
+          400
+        ],
+        "rigid_mm": [
+          1.5,
+          3.0
+        ],
+        "safety_factor": [
+          3.0,
+          5.0
+        ]
+      },
+      "action_or_hint": "匹配产品重量与堆码抗压系数防塌箱。",
+      "severity": "high"
+    },
+    {
+      "rule_id": "FCA-COMP-001",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B99",
+        "B119"
+      ],
+      "category": "composition_geometry",
+      "name": "黄金分割主视觉偏置",
+      "threshold_or_formula": "focal_x or focal_y in {0.382, 0.618} (±0.03)",
+      "action_or_hint": "主视觉或核心品名锚定于0.382/0.618交点，避开呆板几何正中。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-COMP-002",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B119"
+      ],
+      "category": "composition_geometry",
+      "name": "白银分割东方比例",
+      "threshold_or_formula": "primary_split in {0.414, 0.586} (ratio 1:1.414)",
+      "action_or_hint": "适配A系列/和风礼盒与竖版腰封分割，呈现稳重优雅的东方纸感比例。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-COMP-003",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B119"
+      ],
+      "category": "composition_geometry",
+      "name": "禁死板50/50中线切割",
+      "threshold_or_formula": "abs(split_ratio - 0.50) >= 0.08",
+      "action_or_hint": "除庄严古典对称徽章款外，禁止用背景色块把盒面等分为上下或左右50/50。",
+      "severity": "error"
+    },
+    {
+      "rule_id": "FCA-COMP-004",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B105",
+        "B107"
+      ],
+      "category": "composition_geometry",
+      "name": "对角动势张力角",
+      "threshold_or_formula": "dynamic_angle_deg in [15, 35] or 45",
+      "action_or_hint": "运动补剂、电竞硬件与快消潮饮借用15°–35°倾斜切线释放动感能量。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-COMP-005",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B122"
+      ],
+      "category": "composition_geometry",
+      "name": "Steelyard杆秤不对称平衡",
+      "threshold_or_formula": "large_mass_pos=0.33, counter_accent_pos=0.67-0.85, area_ratio=3:1 to 6:1",
+      "action_or_hint": "左侧置放产地山影或产品主体，右上置放小枚朱印/净含量徽记配平视觉力矩。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-COMP-006",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B122"
+      ],
+      "category": "composition_geometry",
+      "name": "地平线三分锚定",
+      "threshold_or_formula": "horizon_y_pct in [25, 38] or [62, 75]; never [47, 53]",
+      "action_or_hint": "风土茶礼、红酒与农产插画将地平线压在下1/3突出天空落字区，或上1/3突出大地风物。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "FCA-COMP-007",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B121"
+      ],
+      "category": "composition_geometry",
+      "name": "借景框中框（Frame-within-Frame）",
+      "threshold_or_formula": "depth_planes >= 3; inner_window_area_pct in [25, 55]",
+      "action_or_hint": "通过异形模切开窗、拱门插画或枝叶前景框住主体产品，制造电影级窥探纵深。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-COMP-008",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B122"
+      ],
+      "category": "composition_geometry",
+      "name": "S/C曲线视线引导入口",
+      "threshold_or_formula": "entry_corner_x in [0.10, 0.25], y in [0.75, 0.92]",
+      "action_or_hint": "河流、藤蔓或丝带轨迹自左下角自然切入，弯曲引导视线抵达品名与主视觉焦点。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-COMP-009",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B119"
+      ],
+      "category": "composition_geometry",
+      "name": "Notan黑白二值剪影平衡",
+      "threshold_or_formula": "binary_dark_pct in [30, 50]; light_pct in [50, 70]",
+      "action_or_hint": "出稿前去色二值化检验，确保剪影轮廓有趣且明暗块面清晰有力。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "FCA-COMP-010",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B107"
+      ],
+      "category": "composition_geometry",
+      "name": "基础平面上轻下重重力",
+      "threshold_or_formula": "upper_light_zone_y=0-30pct; lower_anchor_zone_y=75-100pct",
+      "action_or_hint": "顶部放轻盈细线与小徽标，底部稳压深色信息条或规格底座，杜绝头重脚轻。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "FCA-COMP-011",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B102"
+      ],
+      "category": "composition_geometry",
+      "name": "封闭 vs 开放构图模式锁定",
+      "threshold_or_formula": "closed_ortho_pct >= 80 OR open_bleed_crop_pct in [10, 25]",
+      "action_or_hint": "科技/临床品用全封闭规整排版，香氛/果蔬/艺术款允许主图大胆斜向裁切出血。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-COMP-012",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B104",
+        "B105"
+      ],
+      "category": "composition_geometry",
+      "name": "等比尺度层级梯度",
+      "threshold_or_formula": "hero_to_secondary_scale_ratio >= 2.5 (steps 1 : 1.414 : 2)",
+      "action_or_hint": "主视觉、主标题、副卖点拉开明显尺寸落差，防止所有组件等大争夺焦点。",
+      "severity": "error"
+    },
+    {
+      "rule_id": "FCA-COMP-013",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B108"
+      ],
+      "category": "composition_geometry",
+      "name": "渐进等比韵律间距",
+      "threshold_or_formula": "line_spacing_progression_ratio in [1.25, 1.50]",
+      "action_or_hint": "底纹线条采用渐宽/渐疏韵律递增，替代机械死板的等距条纹。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-COMP-014",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B104"
+      ],
+      "category": "composition_geometry",
+      "name": "透明叠印安全层数",
+      "threshold_or_formula": "overlap_layers in [2, 3]; alpha in [0.40, 0.70]",
+      "action_or_hint": "双专色半透明叠印控制在2–3层以内，既制造现代光学深度又保持画面清澈。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "FCA-LIGHT-001",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B113"
+      ],
+      "category": "light_and_value",
+      "name": "双组明暗层级清晰分离",
+      "threshold_or_formula": "light_group_L >= 60 AND shadow_group_L <= 40",
+      "action_or_hint": "插画与产品渲染明确区分亮面组与暗面组，严禁暗部反光亮过亮面导致发灰。",
+      "severity": "error"
+    },
+    {
+      "rule_id": "FCA-LIGHT-002",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B113"
+      ],
+      "category": "light_and_value",
+      "name": "暖光冷影互补色温偏移",
+      "threshold_or_formula": "light_to_shadow_hue_shift_deg in [20, 45]",
+      "action_or_hint": "暖黄阳光面配偏蓝紫冷阴影（或反之），塑造真实空气感与立体温度。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-LIGHT-003",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B109"
+      ],
+      "category": "light_and_value",
+      "name": "60:30:10三调明度分配",
+      "threshold_or_formula": "primary_tone_pct=60, secondary_pct=30, extreme_accent_pct=10",
+      "action_or_hint": "整版拒绝均灰平光，以60%基调+30%中调结构+10%极端高光/深影建立电影级层次。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-LIGHT-004",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B121"
+      ],
+      "category": "light_and_value",
+      "name": "最强明暗对比锁定第一焦点",
+      "threshold_or_formula": "focal_anchor_area_pct in [5, 15]; local_contrast >= 7.0:1",
+      "action_or_hint": "将最亮高光置于最暗区旁（或最深墨印置于最亮处），0.2秒内锁定眼球。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-LIGHT-005",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B132"
+      ],
+      "category": "light_and_value",
+      "name": "阴翳低明度暗调奢华",
+      "threshold_or_formula": "low_key_ground_L in [8, 25]; exclude_pure_black_#000000",
+      "action_or_hint": "威士忌、黑巧、沉香采用含微弱暖/冷偏的玄漆暗调底色，沉稳深邃不死板。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-LIGHT-006",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B132"
+      ],
+      "category": "light_and_value",
+      "name": "同色异质微光暗纹",
+      "threshold_or_formula": "tone_on_tone_delta_L in [3, 8] (matte vs spot UV/blind emboss)",
+      "action_or_hint": "暗调盒面利用哑光纸叠局部亮光UV或击凸暗纹，在侧光转动间隐现低调奢华。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-LIGHT-007",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B100"
+      ],
+      "category": "light_and_value",
+      "name": "观者参与适度省略",
+      "threshold_or_formula": "structural_hint_pct in [60, 75]; omitted_blank_pct in [25, 40]",
+      "action_or_hint": "插画刻意留出边缘省略与呼吸空白，调动消费者大脑完形补全想象力。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-LIGHT-008",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B100",
+        "B103"
+      ],
+      "category": "light_and_value",
+      "name": "前景高对比与背景压缩纵深",
+      "threshold_or_formula": "fg_contrast >= 3.5:1; bg_contrast <= 1.5:1",
+      "action_or_hint": "前景主体轮廓锐利明晰，背景远景降低对比度并略微偏冷，拉开可信空间感。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-LIGHT-009",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B121"
+      ],
+      "category": "light_and_value",
+      "name": "戏剧暗调 vs 明快亮调占比",
+      "threshold_or_formula": "drama=70_dark:30_light OR airy=75_light:25_dark",
+      "action_or_hint": "清晰选边情绪调性，避免50:50灰蒙蒙不暗不亮的平庸明暗比。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "FCA-LIGHT-010",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B103"
+      ],
+      "category": "light_and_value",
+      "name": "真实材质高光锐度差",
+      "threshold_or_formula": "specular_to_diffuse_ratio >= 2.5 on tactile highlights",
+      "action_or_hint": "丝绸、金属、陶土与鲜果画面保留合理高光锐度区别，唤起真实的指尖触觉联想。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-CN-001",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B137"
+      ],
+      "category": "eastern_painting_space",
+      "name": "宋画高远法（仰视巍峨）",
+      "threshold_or_formula": "horizon_y_pct in [15, 28]; vertical_mass_ratio >= 1.6",
+      "action_or_hint": "高山岩茶、典藏白酒采用仰视陡峭山势，传递崇高宗师气度。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-CN-002",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B137"
+      ],
+      "category": "eastern_painting_space",
+      "name": "宋画深远法（层叠衰减）",
+      "threshold_or_formula": "overlapping_planes >= 3; contrast_decay_per_layer in [35, 50]%",
+      "action_or_hint": "东方香氛与深山滋补品以云雾分隔3层以上山影，逐层衰减对比度制造幽邃秘境。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-CN-003",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B137"
+      ],
+      "category": "eastern_painting_space",
+      "name": "宋画平远法（水天辽阔）",
+      "threshold_or_formula": "horizon_y_pct in [32, 48]; calm_void_pct >= 55",
+      "action_or_hint": "绿茶、米粮与湖鲜礼盒采用水平辽阔构图并留大面积浅水轻云供雅致落字。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-CN-004",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B137"
+      ],
+      "category": "eastern_painting_space",
+      "name": "云雾虚空隔断层",
+      "threshold_or_formula": "mist_void_band_height_pct in [10, 20] between depth planes",
+      "action_or_hint": "在前后景山峦之间留出柔和留白雾带，打破平面拥挤、引气入画。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-CN-005",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B118",
+        "B139"
+      ],
+      "category": "eastern_painting_space",
+      "name": "虚实相生黄金留白",
+      "threshold_or_formula": "void_whitespace_pct in [55, 75]; solid_ink_pct in [25, 45]",
+      "action_or_hint": "东方高雅包装主展面保留过半虚静空白，令实处主图与篆印愈发灵动珍贵。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-CN-006",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B138"
+      ],
+      "category": "eastern_painting_space",
+      "name": "疏可走马密不透风",
+      "threshold_or_formula": "dense_cluster_area_pct in [20, 30]; outer_sparse_void_pct >= 50",
+      "action_or_hint": "国潮花卉美妆与糕点将花枝密集聚于一角绽放，其余大片留白落字。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-CN-007",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B138"
+      ],
+      "category": "eastern_painting_space",
+      "name": "宾主朝揖主次分明",
+      "threshold_or_formula": "host_to_guest_area_ratio = 60:40 to 75:25; guest_tilts_toward_host",
+      "action_or_hint": "主峰/主花居中偏侧做“主”，辅枝/小石倾斜朝向主峰做“宾”，杜绝散乱各顾各。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-CN-008",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B138"
+      ],
+      "category": "eastern_painting_space",
+      "name": "破整法则（不等边三角形）",
+      "threshold_or_formula": "group_count in {3, 5}; height_variance >= 20%; zero_identical_twins",
+      "action_or_hint": "组合花卉、山石或祥云元素时严禁等高同大并排，须错落成不等边三角韵律。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "FCA-CN-009",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B118"
+      ],
+      "category": "eastern_painting_space",
+      "name": "墨分五色单色阶梯",
+      "threshold_or_formula": "monochrome_ink_L_steps = [15, 30, 48, 68, 85]; chroma <= 5",
+      "action_or_hint": "顶级禅茶与白酒可用单一墨色5阶浓淡构建完整山水层次，辅以1枚小面积朱印。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-CN-010",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B139"
+      ],
+      "category": "eastern_painting_space",
+      "name": "跨面散点长卷联动",
+      "threshold_or_formula": "pan_panel_continuity = seamless_across_fold (front->side->back)",
+      "action_or_hint": "将山水意境延展为无硬切跨面长卷，使消费者转动礼盒如展开手卷般流连。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-CN-011",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B140"
+      ],
+      "category": "eastern_painting_space",
+      "name": "单一朝代审美母体锚定",
+      "threshold_or_formula": "era_style_count == 1 (bronze / tang / song_minimal)",
+      "action_or_hint": "仅抽象提取1个历史朝代的气质与器型曲线（如宋瓷修长比例），配现代极简字体。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "FCA-CN-012",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B139"
+      ],
+      "category": "eastern_painting_space",
+      "name": "错彩镂金 vs 芙蓉出水双轨",
+      "threshold_or_formula": "ceremonial_brocade(rich_high_value) XOR zen_lotus(minimal_low_chroma)",
+      "action_or_hint": "年节礼盒走节制版“错彩镂金”，日常品茶文人款坚定走“芙蓉出水”清丽素雅。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-WABI-001",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B131",
+        "B133"
+      ],
+      "category": "wabi_sabi_tactile",
+      "name": "不对称偏心静寂（Fukinsei）",
+      "threshold_or_formula": "asymmetric_focal_x in [0.36, 0.42] or [0.58, 0.64]",
+      "action_or_hint": "茶礼、线香与手作陶艺主动打破镜像死板对称，将竖排品名落于黄金偏心位。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-WABI-002",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B133"
+      ],
+      "category": "wabi_sabi_tactile",
+      "name": "风化大地色低饱和上限",
+      "threshold_or_formula": "wabi_sabi_saturation_S <= 25%; lightness_L in [28, 82]",
+      "action_or_hint": "采用陶土、枯木、苔藓、旧麻与灰泥色系，彻底杜绝刺眼高饱和荧光色。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "FCA-WABI-003",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B133"
+      ],
+      "category": "wabi_sabi_tactile",
+      "name": "有机微颤毛边容忍",
+      "threshold_or_formula": "organic_edge_irregularity_pct in [1, 4]; zero_synthetic_gloss",
+      "action_or_hint": "手工宣纸贴标或撕边棉纸腰封保留自然不规则毛边，传达真实手工温度。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-WABI-004",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B135"
+      ],
+      "category": "wabi_sabi_tactile",
+      "name": "“间（Ma）”呼吸间距倍增",
+      "threshold_or_formula": "ma_spacing_multiplier in [1.5, 2.2] vs standard grid gutter",
+      "action_or_hint": "主标题、副标与印章之间刻意拉宽1.5–2.2倍留白，营造时间静止的高级停顿感。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-WABI-005",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B135"
+      ],
+      "category": "wabi_sabi_tactile",
+      "name": "“微（Bi）”极微匠心细节",
+      "threshold_or_formula": "micro_detail_area_pct <= 3.0; stroke_pt in [0.25, 0.5]",
+      "action_or_hint": "大面积素面之上埋入极细压凹边框或微缩编号章，近距离把玩方显惊艳。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-WABI-006",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B135"
+      ],
+      "category": "wabi_sabi_tactile",
+      "name": "“秘（Hi）”多层渐开仪式",
+      "threshold_or_formula": "reveal_layers in [2, 3] (outer_box -> tissue_wrap -> inner_hero)",
+      "action_or_hint": "核心色彩与纹样藏于内衬或雪梨纸封贴之内，打造渐进式惊喜开箱体验。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-WABI-007",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B136"
+      ],
+      "category": "wabi_sabi_tactile",
+      "name": "“脆弱（Fragile）”半透明轻盈",
+      "threshold_or_formula": "vellum_or_washi_alpha in [0.35, 0.65]; open_frame_gap_pct in [8, 18]",
+      "action_or_hint": "花茶、香膏与脆弱器皿外覆半透明硫酸纸或天具帖和纸腰封，激发轻拿轻放的珍爱感。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-WABI-008",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B130"
+      ],
+      "category": "wabi_sabi_tactile",
+      "name": "民艺谦逊标识尺度",
+      "threshold_or_formula": "brand_logo_area_pct in [6, 12]; paper_fiber_visible=true",
+      "action_or_hint": "将“用之美”还给食材与器物本身，用克制小标配可见原浆木棉纤维纸材。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-WABI-009",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B109",
+        "B129"
+      ],
+      "category": "wabi_sabi_tactile",
+      "name": "触觉材质二元对照",
+      "threshold_or_formula": "matte_rough_zone_pct >= 65; gloss_or_foil_accent_pct <= 15",
+      "action_or_hint": "未涂布粗纹棉纸大底对照极小面积哑金烫印或局部UV，且小号正文区保持平整易印。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-WABI-010",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B129"
+      ],
+      "category": "wabi_sabi_tactile",
+      "name": "零冗余装饰墨量上限",
+      "threshold_or_formula": "minimal_mode_ink_coverage_pct <= 20; native_board_pct >= 80",
+      "action_or_hint": "环保先锋与科技极简路线靠精确模切和原色纸肌理取胜，油墨仅印核心识别信息。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-COL-001",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B110"
+      ],
+      "category": "color_systems",
+      "name": "孟塞尔面积×明度×彩度守恒",
+      "threshold_or_formula": "Area_A * V_A * C_A ≈ Area_B * V_B * C_B (±15%)",
+      "action_or_hint": "高彩度点睛色仅用小面积，平衡大面积低彩度基底，杜绝视觉倾斜刺眼。",
+      "severity": "error"
+    },
+    {
+      "rule_id": "FCA-COL-002",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B110"
+      ],
+      "category": "color_systems",
+      "name": "莫兰迪高级灰彩度区间",
+      "threshold_or_formula": "bg_value_V in [5.0, 8.5]; bg_chroma_C <= 4.0; accent_C in [6, 10]",
+      "action_or_hint": "美妆、家纺、家居香氛采用低彩度雾面灰调基底配中等彩度小面积点缀，耐看显贵。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-COL-003",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B110"
+      ],
+      "category": "color_systems",
+      "name": "多SKU等VC色相步进矩阵",
+      "threshold_or_formula": "fixed(V, C); sku_hue_step_deg in [18, 36]",
+      "action_or_hint": "多口味/多香型系列固定同一明度与彩度，仅旋转色相，兼顾家族统一与瞬间区分。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-COL-004",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B111"
+      ],
+      "category": "color_systems",
+      "name": "同时对比补色偏移补偿",
+      "threshold_or_formula": "neutral_gray_on_vivid_bg += 3–8% bg_hue_tint",
+      "action_or_hint": "在强暖红底上印中性灰字时预混微暖色，抵消人眼补色串扰避免发青发脏。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-COL-005",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B111"
+      ],
+      "category": "color_systems",
+      "name": "防边界震颤隔离线",
+      "threshold_or_formula": "if adjacent_delta_L < 10 and hue_diff > 100deg: add_keyline_pt in [0.5, 1.0]",
+      "action_or_hint": "互补色高彩块直接相接时嵌入细黑/白/金描边隔离，消除边缘闪烁眩晕。",
+      "severity": "error"
+    },
+    {
+      "rule_id": "FCA-COL-006",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B113"
+      ],
+      "category": "color_systems",
+      "name": "Gamut Mask受控色域三角",
+      "threshold_or_formula": "palette_wheel_coverage_pct <= 33%; outlier_accent_hues <= 1",
+      "action_or_hint": "所有插画配色锁在色轮1/3三角形色域内，仅允许1处极小面积外域点睛色。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-COL-007",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B116"
+      ],
+      "category": "color_systems",
+      "name": "中国传统色间色为主正色点睛",
+      "threshold_or_formula": "inter_color_pct in [65, 80]; noble_accent_pct in [8, 18]; zero_neon=true",
+      "action_or_hint": "以天青/凝脂/远山黛/月白为大底，朱砂/石绿/哑金点睛，替代廉价大红大黄。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-COL-008",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B116"
+      ],
+      "category": "color_systems",
+      "name": "二十四节气物候色域锚定",
+      "threshold_or_formula": "L in [25, 88]; C in [8, 45]; seasonal_hue_anchor=spring/summer/autumn/winter",
+      "action_or_hint": "节令礼盒精准映射对应季节传统色名（如秋分琥珀/绛紫、冬至玄青/凝脂）。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-COL-009",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B117"
+      ],
+      "category": "color_systems",
+      "name": "日本传统色袭色目（表素里雅）",
+      "threshold_or_formula": "jp_chroma_max <= 28; ratio = 72_outer : 22_secondary : 6_seal",
+      "action_or_hint": "外盒素雅本白/利休茶，开盖内衬呈现浅葱或薄樱雅致反差，6%朱印收束视线。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-COL-010",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B112"
+      ],
+      "category": "color_systems",
+      "name": "色彩心理唤醒度匹配",
+      "threshold_or_formula": "impulse_warm(0-45deg, 35-70%) vs calm_cool(140-230deg, L=65-92)",
+      "action_or_hint": "零食/能量饮用暖橙琥珀提振食欲，修护护肤/助眠保健用青蓝鼠尾草绿传递安心。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "FCA-COL-011",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B114"
+      ],
+      "category": "color_systems",
+      "name": "历史矿物色专色纯度保障",
+      "threshold_or_formula": "spot_color_channels in [1, 3]; print_delta_E <= 2.0",
+      "action_or_hint": "石青、群青、朱砂等高辨识度色块优先采用专色印制，避免CMYK网点发灰失真。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-COL-012",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B115"
+      ],
+      "category": "color_systems",
+      "name": "文化名色70:25:5配比",
+      "threshold_or_formula": "named_cultural_color=50-70%, neutral_breathing=25-40%, counter_accent=5-10%",
+      "action_or_hint": "锁定1个具故事感的文化名色（如普鲁士蓝），侧边微文案附色源典故提升溢价。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-COL-013",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B123"
+      ],
+      "category": "color_systems",
+      "name": "亲和 vs 对比色相跨度",
+      "threshold_or_formula": "affinity_hue_span <= 60deg OR contrast_hue_span in [150, 180]deg",
+      "action_or_hint": "耐看日用品采用60°内邻近亲和色系；爆款高冲击主推款采用150°–180°互补对比。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-COL-014",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B106"
+      ],
+      "category": "color_systems",
+      "name": "包豪斯形色内在共振",
+      "threshold_or_formula": "triangle<->yellow(10-25%), circle<->deep_blue(40-70%), square<->red",
+      "action_or_hint": "几何抽象香氛与糖果插画遵循形色心理匹配，强化香气与口感的直觉联觉。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-COG-001",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B126"
+      ],
+      "category": "emotional_cognition",
+      "name": "前注意200ms单维弹现",
+      "threshold_or_formula": "preattentive_popout_dims <= 2; unique_highlight_count == 1",
+      "action_or_hint": "正标80%以上区域保持安静，仅用1个专色高亮角标让核心卖点（0糖/65W）瞬间跳出。",
+      "severity": "error"
+    },
+    {
+      "rule_id": "FCA-COG-002",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B126"
+      ],
+      "category": "emotional_cognition",
+      "name": "细分割线替代重色块分组",
+      "threshold_or_formula": "rule_weight_pt in [0.25, 0.50]; neutral_matrix_pct >= 80",
+      "action_or_hint": "背标参数表与成分清单优先用对齐与极细横线分层，消除多余彩色方框噪点。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-COG-003",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B124"
+      ],
+      "category": "emotional_cognition",
+      "name": "开启意符邻近高对比",
+      "threshold_or_formula": "signifier_distance_mm <= 15; contrast_ratio >= 4.5:1",
+      "action_or_hint": "易撕口、掀盖指示与抠手位设在操作点15mm内并保持清晰对比，绝不为极简隐藏入口。",
+      "severity": "error"
+    },
+    {
+      "rule_id": "FCA-COG-004",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B125"
+      ],
+      "category": "emotional_cognition",
+      "name": "天地盖舒适开箱阻尼",
+      "threshold_or_formula": "unboxing_damping_sec in [1.5, 3.0]; first_read_visceral_sec <= 0.5",
+      "action_or_hint": "调校内盒摩擦公差令盖体缓降1.5–3秒，强化行为层仪式感与高端预期。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-COG-005",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B125"
+      ],
+      "category": "emotional_cognition",
+      "name": "反思层内盖惊喜埋点",
+      "threshold_or_formula": "inner_lid_surprise_zone=1_short_quote_or_reuse_affordance",
+      "action_or_hint": "盒盖内侧埋入一句克制品牌致敬或提供磁吸二次收纳用途，拉升晒单与留存率。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-COG-006",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B120"
+      ],
+      "category": "emotional_cognition",
+      "name": "几何圆角情绪映射",
+      "threshold_or_formula": "friendly_safe=horizontal_circle(radius>=16px) vs sharp_energy=acute_triangle(0px)",
+      "action_or_hint": "母婴烘焙选水平圆润形态传达安全拥抱；辣味零食/电竞硬件选锐角斜切传达力量。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-COG-007",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B134"
+      ],
+      "category": "emotional_cognition",
+      "name": "无意识感官同构暗示",
+      "threshold_or_formula": "visual_noise_pct <= 10; pack_color_texture == content_sensory_cue",
+      "action_or_hint": "包装色泽与哑光肌理直接映射内容物（如燕麦米白纤维、果汁雾面果皮感），零思考即拿对。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-COG-008",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B101"
+      ],
+      "category": "emotional_cognition",
+      "name": "装饰底纹低对比秩序差",
+      "threshold_or_formula": "pattern_tile_delta_L in [6, 15]; tile_chroma_max <= 22; jitter_pct in [5, 10]",
+      "action_or_hint": "底纹以微弱明度差构筑节奏并允许5%–10%微小破格变化，严禁抢夺前景文字。",
+      "severity": "error"
+    },
+    {
+      "rule_id": "FCA-COG-009",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B101",
+        "B127"
+      ],
+      "category": "emotional_cognition",
+      "name": "结构顺应与三段装饰层级",
+      "threshold_or_formula": "border_frame_pct in [2.5, 6.0]; fold_safe_padding_mm >= 4",
+      "action_or_hint": "装饰边框严格遵循模切折线，保留4mm以上安全避让，形成框—填—连古典秩序。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "FCA-COG-010",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B127",
+        "B128"
+      ],
+      "category": "emotional_cognition",
+      "name": "平面化去伪3D阴影装饰",
+      "threshold_or_formula": "flat_conventionalized_motif=true; zero_fake_drop_shadow=true",
+      "action_or_hint": "底纹与植物藤蔓保持纯粹平面韵律与四级生长骨架，禁用廉价塑料浮雕投影。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "FCA-COG-011",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B103"
+      ],
+      "category": "emotional_cognition",
+      "name": "货架并置差异化主权",
+      "threshold_or_formula": "vs_competitor_delta_L >= 18 OR hue_shift_deg >= 35",
+      "action_or_hint": "实拍货架竞品图对比，确保主色明度或色相形成绝对跳脱，夺取第一眼凝视权。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "FCA-COG-012",
+      "source_file": "B99_B140_可编码法则汇总.json",
+      "source_books": [
+        "B131"
+      ],
+      "category": "emotional_cognition",
+      "name": "正标克制词数上限",
+      "threshold_or_formula": "minimal_luxury_front_word_count in [3, 7]",
+      "action_or_hint": "高端茶礼、香氛与精品单品正标仅留品牌+品名+核心规格3–7个短词，剔除冗余口号。",
+      "severity": "recommended"
+    }
+  ]
+}

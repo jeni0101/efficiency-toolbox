@@ -247,6 +247,20 @@ namespace Toolbox.Core
         Dictionary<string, object> ManageWorkspaceTabs(string action, string pluginKey, string taskId);
     }
 
+    public interface IAiActivityHost
+    {
+        bool IsAiBusy { get; }
+        string CurrentAiPhaseText { get; }
+        event Action<bool, string> AiActivityChanged;
+        void RequestStopAiTurn();
+    }
+
+    public interface IAiConversationBridge
+    {
+        bool SendPromptToMainAi(string prompt, IList<string> attachmentPaths, bool autoSend);
+        bool IsMainAiConfigured();
+    }
+
     public sealed class DielinePanelZone
     {
         public string Key { get; set; }

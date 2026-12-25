@@ -1,0 +1,2049 @@
+{
+  "industry_id": "I08",
+  "industry_name": "个人洗护与口腔护理",
+  "industry_name_en": "Personal Care, Haircare, Bodycare & Oral Care",
+  "sector": "美妆个护与香氛",
+  "plugin_category_mapping": "personal_care",
+  "sample_count": 50,
+  "industry_aesthetic_dna": {
+    "dominant_styles": [
+      "高阶浴室雕塑替换装美学（Heirloom Refillable Bathroom Object）",
+      "色彩像素网格现代药房风（Color-Field Apothecary Grid）",
+      "复古意式铝管口腔奢护风（Vintage Italian Oral Care Tube）",
+      "无塑零废可降解创新材料派（Zero-Waste Biomaterial / Waterless）",
+      "面护级极简身体护理风（Skincare-Grade Body Minimalism）",
+      "多巴胺快消悦己潮玩口腔风（Playful Dopamine FMCG Care）"
+    ],
+    "signature_palettes": [
+      {
+        "name": "复古薄荷银与墨绿药房",
+        "ground": "#F2F0EA",
+        "secondary": "#1D4D3E",
+        "accent": "#C83E32",
+        "ink": "#181B1A",
+        "usage_ratio": "56:24:12:8"
+      },
+      {
+        "name": "现代像素白与多巴胺功能色",
+        "ground": "#FFFFFF",
+        "secondary": "#E8ECEF",
+        "accent": "#E85D2A",
+        "ink": "#1A1A1A",
+        "usage_ratio": "64:16:12:8"
+      },
+      {
+        "name": "海岩雾灰与PCR再生炭黑",
+        "ground": "#E8E6E1",
+        "secondary": "#2C2E30",
+        "accent": "#6E7F72",
+        "ink": "#171819",
+        "usage_ratio": "54:26:12:8"
+      },
+      {
+        "name": "沙龙琥珀棕与金棕漆面",
+        "ground": "#1E1916",
+        "secondary": "#C59E5F",
+        "accent": "#7E5233",
+        "ink": "#F6F2EB",
+        "usage_ratio": "60:18:14:8"
+      },
+      {
+        "name": "日式漆器墨黑与樱草金",
+        "ground": "#202124",
+        "secondary": "#F2ECE3",
+        "accent": "#C97D85",
+        "ink": "#F7F4EF",
+        "usage_ratio": "52:28:12:8"
+      },
+      {
+        "name": "洁净冰川薄荷与纯白铝",
+        "ground": "#F4F7F6",
+        "secondary": "#BFDAD5",
+        "accent": "#1B6B65",
+        "ink": "#162422",
+        "usage_ratio": "62:20:10:8"
+      }
+    ],
+    "typography_system": {
+      "cjk_display": "清晰现代功能黑体 / 优雅和风竖排衬线（如思源黑体 Bold/Medium、一发一卡系日式铭文），兼顾浴室水汽中远距辨识",
+      "latin_display": "高识别加粗几何无衬线（Inter/Neue Haas/Circular）或复古口腔药房衬线（Clarendon/Bodoni/Baskerville），形成洗护货架像素矩阵",
+      "body": "高对比防水字号规范与清晰功能动词（SHAMPOO / CONDITIONER / WHITENING），辅助浴室裸眼湿手盲认",
+      "scale_ratio": 1.65,
+      "tracking_rule": "拉丁功能分类全大写字距 +0.08em 至 +0.16em；中文功效标题紧凑有力 +0.02em；成分与容量清晰对齐"
+    },
+    "grid_and_whitespace": {
+      "recommended_grid": "货架像素色块矩阵网格 / 浴室竖向功能直读网格 / 药房居中复古标签网格",
+      "margin_pct": 9.5,
+      "whitespace_pct_range": [
+        34,
+        60
+      ],
+      "focal_area_pct": 36
+    },
+    "box_structures": [
+      "可循环铝外壳 + 微生物降解内芯（Aluminum Case & Vivomer Pod）",
+      "防滚平背镶嵌式淋浴泵瓶（Flat-Back Tessellated Shower Bottle）",
+      "可卷压复古金属铝管牙膏与护手霜（Collapsible Aluminum Tube）",
+      "可替换漱口水/牙片玻璃瓶（Refillable Glass Oral Care Jar）",
+      "防水可溶解木浆膜片旅行沐浴袋（Waterless Dissolvable Pouch）",
+      "盲文/防滑触觉凹槽无障碍洗发水瓶（Tactile Ridge Universal Bottle）",
+      "便携小彩弹/次抛条装漱口水盒（Single-Dose Capsule Box）",
+      "无外箱极简信箱扁平补充装（Letterbox-Friendly Refill Pack）"
+    ],
+    "craft_finishes": [
+      "单一材质可回收 HDPE 牙膏软管（突破传统铝塑复合不可回收难题）",
+      "100% PCR 海洋/消费后再生哑光软触瓶体",
+      "可回收阳极氧化铝永久外壳 + 粉末静电喷涂",
+      "耐水防潮防水合成标签与防滑凹凸条纹模具",
+      "盲文与触觉刻度标识（花王式洗发/护发盲触凹槽）",
+      "天然甘蔗渣/竹纤维可家庭堆肥替换仓",
+      "高光烤漆重质金属盖与立体浮雕印记"
+    ],
+    "compliance_icons": [
+      "洗发/护发无障碍盲触凹槽规范（Tactile Notches）",
+      "氟化物含量/无氟标识（Fluoride / Nano-Hydroxyapatite）",
+      "硫酸盐/硅油无添加标识（Sulfate-Free / Silicone-Free）",
+      "100% 可回收/家庭可堆肥认证（Home Compostable / PCR %）",
+      "PAO 期限与净含量（300 mL / 10.1 fl. oz. 或 85 mL / 4.5 oz.）",
+      "B-Corp / Leaping Bunny 伦理认证图标"
+    ],
+    "anti_patterns": [
+      "避免把洗面奶、洗发水、护发素做成完全一样且无盲触区别，导致闭眼淋浴时误拿",
+      "避免传统铝塑复合牙膏管和难以剥离的热收缩塑膜造成不可回收垃圾",
+      "避免淋浴潮湿环境中使用易脱胶起皱、油墨晕染的普通不防水铜版纸标签",
+      "避免传统口腔洗护滥用红蓝闪烁“医学闪电/假牙爆炸”廉价促销排版",
+      "避免过度臃肿的异形泵头导致单手按压打滑或快递漏液"
+    ],
+    "prompt_keywords_zh": [
+      "复古彩色铝管牙膏",
+      "高阶浴室极简泵瓶",
+      "平背防滚镶嵌结构",
+      "可替换阳极氧化铝壳",
+      "色彩像素网格陈列",
+      "无塑固体洗发皂",
+      "面护级身体洗护美学",
+      "触觉盲槽无障碍洗护",
+      "防水哑光软触瓶",
+      "多巴胺小彩弹漱口水",
+      "家居美学洗手台摆件",
+      "100% PCR 环保循环"
+    ],
+    "prompt_keywords_en": [
+      "luxury aluminum toothpaste tube",
+      "minimalist refillable shower pump bottle",
+      "color-field apothecary grid packaging",
+      "plastic-free compostable deodorant pod",
+      "flat-back tessellated haircare vessel",
+      "skincare-grade matte body wash",
+      "universal tactile ridge shampoo bottle",
+      "zero-waste waterless wash pouch",
+      "vanity-worthy modern oral care",
+      "high PCR recycled matte bottle",
+      "ergonomic pebble-shaped refill case",
+      "clean typographic shelf impact"
+    ]
+  },
+  "samples": [
+    {
+      "id": "I08-001",
+      "rank": 1,
+      "project_name": "Sitch Hair 平背防滚镶嵌式沙龙洗护瓶",
+      "brand": "Sitch Hair",
+      "studio_or_designer": "Lyon & Lyon (UK)",
+      "source_platform": "Dieline Awards",
+      "year_or_award": "2024 Best of Show",
+      "region": "UK / USA",
+      "box_structure": "平背防滚几何镶嵌淋浴瓶配铝制补充系统",
+      "style_archetype": "建筑级实用镶嵌极简风",
+      "palette": {
+        "ground_hex": "#F1EFEA",
+        "secondary_hex": "#283B35",
+        "accent_hex": "#C86D4A",
+        "ink_hex": "#181817",
+        "ratio": "56:24:12:8"
+      },
+      "typography": {
+        "hierarchy": "高辨识几何粗标 > 简洁品类与配方数字",
+        "font_style": "现代人文几何无衬线",
+        "scale_ratio": 1.62
+      },
+      "layout": {
+        "grid_type": "镶嵌拼接平背结构网格",
+        "whitespace_pct": 48,
+        "focal_pct": 34,
+        "margin_pct": 9.5
+      },
+      "hero_visual": "背面削平可严密贴合淋浴墙角不滚动，多瓶并排形成如建筑瓷砖般的无缝矩阵",
+      "craft_materials": [
+        "高比例再生树脂/铝瓶",
+        "可补充旋转替换系统",
+        "防水直印油墨"
+      ],
+      "aesthetic_takeaway": "凭极致淋浴场景痛点洞察（防滑防滚省空间）加优雅几何造型横扫 Dieline 全场大奖。",
+      "anti_pattern_avoided": "避免了圆滑湿手易滚落浴缸砸伤脚趾的常规光滑圆柱瓶。"
+    },
+    {
+      "id": "I08-002",
+      "rank": 2,
+      "project_name": "Wild 可复用铝壳与 Vivomer 堆肥沐浴/止汗露",
+      "brand": "Wild",
+      "studio_or_designer": "Morrama / Shellworks",
+      "source_platform": "Pentawards / Dieline Awards",
+      "year_or_award": "Pentawards Gold & Dieline Plastic-Free Innovation of the Year",
+      "region": "UK",
+      "box_structure": "永久阳极氧化铝外壳配微生物降解替换芯",
+      "style_archetype": "零塑未来生物材料美学",
+      "palette": {
+        "ground_hex": "#EBF3EE",
+        "secondary_hex": "#2E7D6F",
+        "accent_hex": "#E8A87C",
+        "ink_hex": "#192422",
+        "ratio": "50:26:16:8"
+      },
+      "typography": {
+        "hierarchy": "鲜明圆润 wild 标 > 铝壳彩色阳极氧化",
+        "font_style": "现代友好几何无衬线",
+        "scale_ratio": 1.58
+      },
+      "layout": {
+        "grid_type": "单色金属质感居中网格",
+        "whitespace_pct": 54,
+        "focal_pct": 30,
+        "margin_pct": 11.0
+      },
+      "hero_visual": "像精致口红与水壶般的彩色阳极氧化铝壳，内部替换仓采用可家庭堆肥的 Vivomer 微生物材料",
+      "craft_materials": [
+        "永久可复用阳极氧化铝",
+        "Shellworks Vivomer 生物降解内芯",
+        "扁平信箱纸盒"
+      ],
+      "aesthetic_takeaway": "彻底颠覆洗浴塑料垃圾困局，将环保替换做成高复购订阅制潮品。",
+      "anti_pattern_avoided": "避免了粗糙土黄牛皮纸筒防潮性差、用几天就发霉变形。"
+    },
+    {
+      "id": "I08-003",
+      "rank": 3,
+      "project_name": "Fussy 鹅卵石便携可替换香体膏",
+      "brand": "Fussy",
+      "studio_or_designer": "Blond (UK)",
+      "source_platform": "Pentawards",
+      "year_or_award": "Pentawards Winner (Body, Health & Beauty)",
+      "region": "UK",
+      "box_structure": "鹅卵石扁平再生塑壳配甘蔗渣堆肥内芯",
+      "style_archetype": "极简人体工学出行美学",
+      "palette": {
+        "ground_hex": "#F4F1EA",
+        "secondary_hex": "#2E4A59",
+        "accent_hex": "#D96B4F",
+        "ink_hex": "#1B1E20",
+        "ratio": "52:26:14:8"
+      },
+      "typography": {
+        "hierarchy": "清晰鹅卵石表面凹刻字 > 趣味香型底贴",
+        "font_style": "圆润几何无衬线",
+        "scale_ratio": 1.52
+      },
+      "layout": {
+        "grid_type": "平滑有机轮廓居中布局",
+        "whitespace_pct": 58,
+        "focal_pct": 28,
+        "margin_pct": 12.0
+      },
+      "hero_visual": "灵感源自河滩鹅卵石的扁平握感轮廓，刚好放入口袋与邮寄信箱",
+      "craft_materials": [
+        "100% 可回收哑光再生外壳",
+        "甘蔗废渣堆肥替换盒",
+        "零塑纸信封运输"
+      ],
+      "aesthetic_takeaway": "把人体工学握感、快递物流扁平减碳与高颜值浴室单品完美合一。",
+      "anti_pattern_avoided": "避免了传统圆筒粗笨止汗棒占满洗漱包且难以邮寄。"
+    },
+    {
+      "id": "I08-004",
+      "rank": 4,
+      "project_name": "Cubbly 儿童分龄发质洗发水概念包装",
+      "brand": "Cubbly",
+      "studio_or_designer": "Anaëlle Van Laer (LUCA School of Arts)",
+      "source_platform": "Pentawards",
+      "year_or_award": "Pentawards NXT-GEN Award Winner",
+      "region": "Belgium",
+      "box_structure": "易握持动物耳朵泵头儿童洗发瓶三部曲",
+      "style_archetype": "趣味包容儿童人体工学风",
+      "palette": {
+        "ground_hex": "#FDF5E6",
+        "secondary_hex": "#E07A5F",
+        "accent_hex": "#3D405B",
+        "ink_hex": "#22223B",
+        "ratio": "50:26:14:10"
+      },
+      "typography": {
+        "hierarchy": "手绘友好粗体字 > 直发/卷发/波浪发幼兽符号",
+        "font_style": "圆润俏皮儿童几何体",
+        "scale_ratio": 1.65
+      },
+      "layout": {
+        "grid_type": "角色居中友好对称网格",
+        "whitespace_pct": 42,
+        "focal_pct": 38,
+        "margin_pct": 9.0
+      },
+      "hero_visual": "针对直发、波浪发与卷发分别设计小动物形象与自主按压防滑泵头",
+      "craft_materials": [
+        "可回收哑光 HDPE",
+        "圆润防磕碰安全泵头",
+        "环保大豆油墨"
+      ],
+      "aesthetic_takeaway": "从包容每一种天然发质的教育视角出发，兼具审美高级感与儿童自主使用乐趣。",
+      "anti_pattern_avoided": "避免了廉价刺眼高饱和荧光塑料卡通瓶造成视觉污染。"
+    },
+    {
+      "id": "I08-005",
+      "rank": 5,
+      "project_name": "Isima 身体与洗护多巴胺色彩系列",
+      "brand": "Isima",
+      "studio_or_designer": "Established (NYC)",
+      "source_platform": "Dieline / Pentawards",
+      "year_or_award": "Dieline 1st Place & Pentawards Gold",
+      "region": "USA",
+      "box_structure": "异形圆润厚底彩色洗护瓶与泵瓶组合",
+      "style_archetype": "饱满喜悦极繁色彩派",
+      "palette": {
+        "ground_hex": "#F5ECE2",
+        "secondary_hex": "#C84B31",
+        "accent_hex": "#3C6E71",
+        "ink_hex": "#1B1917",
+        "ratio": "46:28:18:8"
+      },
+      "typography": {
+        "hierarchy": "张扬现代 serif 主标 > 雕塑色彩瓶颈",
+        "font_style": "现代高对比衬线",
+        "scale_ratio": 1.64
+      },
+      "layout": {
+        "grid_type": "活力弧面撞色对称网格",
+        "whitespace_pct": 38,
+        "focal_pct": 40,
+        "margin_pct": 8.5
+      },
+      "hero_visual": "充满拉丁生命力的明快色块与圆润雕塑瓶身，打破黑白冷淡洗护审美",
+      "craft_materials": [
+        "高比例 PCR 再生塑料",
+        "自定义异形模具",
+        "触感柔雾喷涂"
+      ],
+      "aesthetic_takeaway": "用温暖热烈的高级色彩语言表达头发与身体的蓬勃活力。",
+      "anti_pattern_avoided": "避免了高饱和亮面廉价洗发水超市促销色。"
+    },
+    {
+      "id": "I08-006",
+      "rank": 6,
+      "project_name": "Love Ocean 海洋环保儿童沐浴鲸鱼尾瓶",
+      "brand": "Love Ocean",
+      "studio_or_designer": "Pearlfisher (UK)",
+      "source_platform": "Pentawards",
+      "year_or_award": "2022 Gold Winner (Body, Health & Beauty)",
+      "region": "UK",
+      "box_structure": "可回收鲸鱼尾雕塑瓶盖沐浴露（可复用玩具）",
+      "style_archetype": "生态叙事亲子美学风",
+      "palette": {
+        "ground_hex": "#EBF5F7",
+        "secondary_hex": "#1B6B93",
+        "accent_hex": "#F4A261",
+        "ink_hex": "#142B3B",
+        "ratio": "54:26:12:8"
+      },
+      "typography": {
+        "hierarchy": "波浪手绘标识 > 鲸鱼尾雕塑顶部剪影",
+        "font_style": "友好圆润人文无衬线",
+        "scale_ratio": 1.58
+      },
+      "layout": {
+        "grid_type": "海洋主题简洁对称网格",
+        "whitespace_pct": 48,
+        "focal_pct": 34,
+        "margin_pct": 10.0
+      },
+      "hero_visual": "以可反复旋下灌装的海洋回收塑料鲸鱼尾瓶身向孩子传递守护海洋理念",
+      "craft_materials": [
+        "100% 可回收塑料/补充装",
+        "海洋塑料回收概念",
+        "耐水直印油墨"
+      ],
+      "aesthetic_takeaway": "让浴室环保教育化作儿童每天渴望握住的雕塑鲸鱼尾，情感共鸣极强。",
+      "anti_pattern_avoided": "避免了沉重说教式海洋污染图文吓退亲子家庭。"
+    },
+    {
+      "id": "I08-007",
+      "rank": 7,
+      "project_name": "Malin+Goetz 现代药房像素色彩网格洗护",
+      "brand": "MALIN+GOETZ",
+      "studio_or_designer": "2x4 (New York)",
+      "source_platform": "2x4 Portfolio / Design Icon",
+      "year_or_award": "Modern Apothecary Benchmark",
+      "region": "USA",
+      "box_structure": "透明/乳白圆柱泵瓶配双色像素字块排版",
+      "style_archetype": "包豪斯像素网格药房风",
+      "palette": {
+        "ground_hex": "#FFFFFF",
+        "secondary_hex": "#E6E6E6",
+        "accent_hex": "#E86A2C",
+        "ink_hex": "#141414",
+        "ratio": "68:14:12:6"
+      },
+      "typography": {
+        "hierarchy": "超大功能色块无衬线排版 > 精密等宽配方栏",
+        "font_style": "瑞士新格罗特无衬线",
+        "scale_ratio": 1.72
+      },
+      "layout": {
+        "grid_type": "货架色彩像素矩阵网格",
+        "whitespace_pct": 46,
+        "focal_pct": 36,
+        "margin_pct": 9.0
+      },
+      "hero_visual": "每款单品以单一功能色彩字块成为较大陈列网格中的一个“像素点”",
+      "craft_materials": [
+        "高比例 PCR 可回收透明瓶",
+        "极简黑白双色直印",
+        "可拆解泵头"
+      ],
+      "aesthetic_takeaway": "顶级设计事务所 2x4 杰作，证明单靠纯字体排版色彩矩阵就能撑起精品酒店洗护标杆。",
+      "anti_pattern_avoided": "避免了传统酒店洗护繁琐花纹或无趣的黑白纯字。"
+    },
+    {
+      "id": "I08-008",
+      "rank": 8,
+      "project_name": "Nécessaire 面护级身体洗护极简哑光瓶",
+      "brand": "Nécessaire",
+      "studio_or_designer": "Brian Roettinger / Actual Source",
+      "source_platform": "Actual Source / Clean Icon",
+      "year_or_award": "Skincare-Grade Bodycare Icon",
+      "region": "USA",
+      "box_structure": "高比例 PCR 哑光圆柱按压瓶配极简白盒",
+      "style_archetype": "面护级临床极简身体美学",
+      "palette": {
+        "ground_hex": "#F5F5F3",
+        "secondary_hex": "#DCDCD8",
+        "accent_hex": "#2A2B29",
+        "ink_hex": "#141413",
+        "ratio": "72:14:6:8"
+      },
+      "typography": {
+        "hierarchy": "极简左对齐大号英文 > 底部成分/气候中和标识",
+        "font_style": "极简瑞士无衬线",
+        "scale_ratio": 1.65
+      },
+      "layout": {
+        "grid_type": "克制左对齐科学栏网格",
+        "whitespace_pct": 58,
+        "focal_pct": 26,
+        "margin_pct": 11.0
+      },
+      "hero_visual": "用面部精华般的严肃极简排版与再生灰色哑光瓶体重新抬高沐浴露档次",
+      "craft_materials": [
+        "85%+ PCR 再生 HDPE",
+        "FSC 100% 再生牛皮/白卡",
+        "大豆油墨"
+      ],
+      "aesthetic_takeaway": "率先将“Clean Body Care”拉升至面部护肤级别的冷峻高级审美。",
+      "anti_pattern_avoided": "避免了沐浴露常见廉价大字“清凉薄荷爆珠”与俗艳透明瓶。"
+    },
+    {
+      "id": "I08-009",
+      "rank": 9,
+      "project_name": "Oribe 秀场珠宝感雕塑洗发瓶",
+      "brand": "Oribe",
+      "studio_or_designer": "Buero New York / Métier Creative",
+      "source_platform": "GCI Magazine / Luxury Hair Icon",
+      "year_or_award": "Prestige Haircare Benchmark",
+      "region": "USA",
+      "box_structure": "高定棱面浮雕美人鱼徽章厚质洗护管/瓶",
+      "style_archetype": "好莱坞秀场奢华宝石风",
+      "palette": {
+        "ground_hex": "#1A1918",
+        "secondary_hex": "#8F2233",
+        "accent_hex": "#C8A45E",
+        "ink_hex": "#F7F3EC",
+        "ratio": "60:20:12:8"
+      },
+      "typography": {
+        "hierarchy": "雕塑浮雕美人鱼印记 > 典雅衬线英文",
+        "font_style": "古典时装衬线体",
+        "scale_ratio": 1.56
+      },
+      "layout": {
+        "grid_type": "对称浮雕纹章竖向网格",
+        "whitespace_pct": 48,
+        "focal_pct": 34,
+        "margin_pct": 10.5
+      },
+      "hero_visual": "重磅宝石绿/曜石黑/红宝石漆面配立体浮雕美人鱼瓶肩，如香水般陈列",
+      "craft_materials": [
+        "重质雕塑模具瓶身",
+        "哑光金线丝印",
+        "可回收铝箔复合管",
+        "重感雕刻瓶盖"
+      ],
+      "aesthetic_takeaway": "成功把发廊后台专业洗发水包装升级成值得摆在浴室C位的奢侈品。",
+      "anti_pattern_avoided": "避免了常规沙龙大桶白瓶毫无情感溢价。"
+    },
+    {
+      "id": "I08-010",
+      "rank": 10,
+      "project_name": "Marvis 意式复古彩色铝管牙膏",
+      "brand": "Marvis",
+      "studio_or_designer": "Ludovico Martelli / Heritage Studio",
+      "source_platform": "Global Design Icon",
+      "year_or_award": "Luxury Oral Care Benchmark",
+      "region": "Italy",
+      "box_structure": "彩色金属质感可卷铝管配雕塑银色旋盖与彩盒",
+      "style_archetype": "佛罗伦萨复古药房奢华风",
+      "palette": {
+        "ground_hex": "#1F5D46",
+        "secondary_hex": "#D4D8DA",
+        "accent_hex": "#A82B2B",
+        "ink_hex": "#F8F6F1",
+        "ratio": "56:24:12:8"
+      },
+      "typography": {
+        "hierarchy": "巴洛克椭圆形药房框标 > 醒目 MARVIS 字标",
+        "font_style": "意式复古药房衬线",
+        "scale_ratio": 1.62
+      },
+      "layout": {
+        "grid_type": "经典复古双框对称网格",
+        "whitespace_pct": 36,
+        "focal_pct": 42,
+        "margin_pct": 8.5
+      },
+      "hero_visual": "经典银白/翡翠绿/肉桂红可挤压复古铝管搭配八棱雕花银盖",
+      "craft_materials": [
+        "100% 可回收铝质牙膏管",
+        "浮雕定制八棱银盖",
+        "哑光复古彩盒"
+      ],
+      "aesthetic_takeaway": "将全球最平凡的日化牙膏变为洗漱台上极具格调的意式复古生活方式符号。",
+      "anti_pattern_avoided": "避免了红蓝白条纹配“闪亮炫白”卡通牙齿的廉价超市牙膏视觉。"
+    },
+    {
+      "id": "I08-011",
+      "rank": 11,
+      "project_name": "Selahatin 瑞典嗅觉美学奢华牙膏",
+      "brand": "Selahatin",
+      "studio_or_designer": "Selahatin Studio (Kristoffer Vural)",
+      "source_platform": "Dieline / Luxury Oral Icon",
+      "year_or_award": "Olfactory Oral Care Benchmark",
+      "region": "Sweden",
+      "box_structure": "高定哑光低饱和铝管配雕塑级方正硬盒",
+      "style_archetype": "北欧建筑高定嗅觉口腔风",
+      "palette": {
+        "ground_hex": "#E7DEC8",
+        "secondary_hex": "#2D473E",
+        "accent_hex": "#9E4638",
+        "ink_hex": "#191816",
+        "ratio": "58:24:10:8"
+      },
+      "typography": {
+        "hierarchy": "宽距古典大写衬线 > 诗意情绪编号",
+        "font_style": "建筑感高对比罗马衬线",
+        "scale_ratio": 1.56
+      },
+      "layout": {
+        "grid_type": "对称极简碑刻标签网格",
+        "whitespace_pct": 54,
+        "focal_pct": 28,
+        "margin_pct": 11.5
+      },
+      "hero_visual": "将牙齿护理比作高定沙龙香氛创作，柔和粉彩与金属铝管展现优雅静谧感",
+      "craft_materials": [
+        "哑光烤漆可回收铝管",
+        "FSC 压纹特种卡盒",
+        "极细烫印文字"
+      ],
+      "aesthetic_takeaway": "被誉为“口腔护理界的爱马仕”，以沙龙香氛维度彻底重塑口腔赛道天花板。",
+      "anti_pattern_avoided": "避免了过度强调薄荷冰凉刺激而丧失情绪美学。"
+    },
+    {
+      "id": "I08-012",
+      "rank": 12,
+      "project_name": "Boka 现代极简温润无氟口腔护理系列",
+      "brand": "Boka",
+      "studio_or_designer": "Boka Brand Design Team",
+      "source_platform": "The Dieline / Modern Wellness",
+      "year_or_award": "Wellness Oral Care Icon",
+      "region": "USA",
+      "box_structure": "柔触感粉彩单色软管配极简哑光纸盒",
+      "style_archetype": "温润极简健康生活风",
+      "palette": {
+        "ground_hex": "#F4F1EA",
+        "secondary_hex": "#C4D6CC",
+        "accent_hex": "#D4886A",
+        "ink_hex": "#1E2220",
+        "ratio": "62:20:10:8"
+      },
+      "typography": {
+        "hierarchy": "清爽圆润 Boka 标 > 简洁纳米羟基磷灰石说明",
+        "font_style": "柔和几何无衬线",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "柔和色块居中对称网格",
+        "whitespace_pct": 52,
+        "focal_pct": 28,
+        "margin_pct": 10.5
+      },
+      "hero_visual": "温润低饱和莫兰迪薄荷与米白软管，消解牙科诊疗室的冰冷焦虑感",
+      "craft_materials": [
+        "Soft-Touch 环保软管",
+        "FSC 无塑涂布纸盒",
+        "植物大豆油墨"
+      ],
+      "aesthetic_takeaway": "用治愈系柔和色彩让每天早晚两次刷牙变成放松舒缓的自我照顾仪式。",
+      "anti_pattern_avoided": "避免了冷酷蓝白医院牙科警示包装。"
+    },
+    {
+      "id": "I08-013",
+      "rank": 13,
+      "project_name": "Bite 零塑玻璃罐固态牙膏片系统",
+      "brand": "Bite",
+      "studio_or_designer": "Bite In-House / EDAN Creative",
+      "source_platform": "Zero-Waste Design Benchmark",
+      "year_or_award": "Plastic-Free Oral Care Icon",
+      "region": "USA",
+      "box_structure": "可无限补充玻璃瓶配可堆肥牛皮替换袋",
+      "style_archetype": "零废纯净玻璃药罐风",
+      "palette": {
+        "ground_hex": "#F5F3EE",
+        "secondary_hex": "#A9C4BD",
+        "accent_hex": "#2A3A36",
+        "ink_hex": "#1A1D1C",
+        "ratio": "64:18:10:8"
+      },
+      "typography": {
+        "hierarchy": "友好几何 Bite 粗标 > 简洁牙片数量与成分",
+        "font_style": "现代几何无衬线",
+        "scale_ratio": 1.6
+      },
+      "layout": {
+        "grid_type": "干净直白中心对齐网格",
+        "whitespace_pct": 54,
+        "focal_pct": 28,
+        "margin_pct": 11.0
+      },
+      "hero_visual": "透明厚壁玻璃小药罐盛装排列整洁的白色/薄荷固态牙膏片配金属旋盖",
+      "craft_materials": [
+        "可无限复用玻璃瓶",
+        "拉丝金属铝盖",
+        "100% 堆肥补充纸袋"
+      ],
+      "aesthetic_takeaway": "从剂型根源消灭每年数亿支无法回收的牙膏塑料管，成为零废商业标杆。",
+      "anti_pattern_avoided": "避免了无趣棕色药丸瓶导致年轻群体不愿尝试固态牙片。"
+    },
+    {
+      "id": "I08-014",
+      "rank": 14,
+      "project_name": "Zero Brush 100%可降解一体牙刷概念",
+      "brand": "Zero Brush",
+      "studio_or_designer": "Harsh Vardhan & Design Team",
+      "source_platform": "iF Design Award",
+      "year_or_award": "iF Design Award Winner",
+      "region": "India / International",
+      "box_structure": "玉米/粗面粉可降解旅行一体洁齿笔与纸套",
+      "style_archetype": "生物基全降解环保极简风",
+      "palette": {
+        "ground_hex": "#E8E1D3",
+        "secondary_hex": "#C4B69C",
+        "accent_hex": "#4E6B50",
+        "ink_hex": "#23201B",
+        "ratio": "64:20:10:6"
+      },
+      "typography": {
+        "hierarchy": "模压植物成分图标 > 极简无墨纸封套",
+        "font_style": "清晰功能无衬线",
+        "scale_ratio": 1.48
+      },
+      "layout": {
+        "grid_type": "简洁功能纵向居中布局",
+        "whitespace_pct": 58,
+        "focal_pct": 26,
+        "margin_pct": 12.0
+      },
+      "hero_visual": "以粗面粉、玉米与薄荷提取物塑成可生物降解的一次性旅途洁齿具",
+      "craft_materials": [
+        "玉米淀粉/粗面粉生物基材料",
+        "水溶性内嵌牙膏",
+        "零塑纸套"
+      ],
+      "aesthetic_takeaway": "直面酒店一次性塑料牙刷灾难，用食材级全降解思路重写旅行个护包装。",
+      "anti_pattern_avoided": "避免了传统透明塑料膜封包装一次性廉价白牙刷。"
+    },
+    {
+      "id": "I08-015",
+      "rank": 15,
+      "project_name": "Soocas NEOS II 素士二合一冲牙牙刷礼盒",
+      "brand": "Soocas（素士）",
+      "studio_or_designer": "Soocas Design Team",
+      "source_platform": "iF Design Award",
+      "year_or_award": "iF Design Award Winner",
+      "region": "China",
+      "box_structure": "极简圆角无塑模塑纸浆开箱展示礼盒",
+      "style_archetype": "科技简约消费电子口腔风",
+      "palette": {
+        "ground_hex": "#F4F5F6",
+        "secondary_hex": "#D8DDE3",
+        "accent_hex": "#3B5998",
+        "ink_hex": "#1B1E23",
+        "ratio": "66:18:10:6"
+      },
+      "typography": {
+        "hierarchy": "纤细极简无衬线品名 > 产品轮廓压凹",
+        "font_style": "现代科技无衬线",
+        "scale_ratio": 1.56
+      },
+      "layout": {
+        "grid_type": "数码级对齐开箱网格",
+        "whitespace_pct": 56,
+        "focal_pct": 28,
+        "margin_pct": 11.5
+      },
+      "hero_visual": "借鉴数码旗舰的“Less is More”模塑纸内衬开箱动线，呈现精密个护器物感",
+      "craft_materials": [
+        "定制湿压环保纸浆托",
+        "哑光触感特种卡盒",
+        "极简烫银压凹"
+      ],
+      "aesthetic_takeaway": "把消费电子级精密开箱仪式感无缝引入中国个人口腔硬件包装。",
+      "anti_pattern_avoided": "避免了杂乱塑料泡壳缠满各种难以整理的电源线。"
+    },
+    {
+      "id": "I08-016",
+      "rank": 16,
+      "project_name": "Sensodyne Nourish 舒适达可持续口腔包装",
+      "brand": "Sensodyne (Haleon)",
+      "studio_or_designer": "Haleon Design Studio",
+      "source_platform": "iF Design Award",
+      "year_or_award": "iF Design Award Winner",
+      "region": "UK / Global",
+      "box_structure": "可回收单一材质软管配低饱和植萃纸盒",
+      "style_archetype": "温和天然临床牙科升级风",
+      "palette": {
+        "ground_hex": "#F6F8F5",
+        "secondary_hex": "#C8DDD4",
+        "accent_hex": "#2B6B5E",
+        "ink_hex": "#182623",
+        "ratio": "64:20:10:6"
+      },
+      "typography": {
+        "hierarchy": "清爽医学无衬线 > 柔和植物舒缓徽标",
+        "font_style": "现代清晰人文无衬线",
+        "scale_ratio": 1.58
+      },
+      "layout": {
+        "grid_type": "清新临床左对齐网格",
+        "whitespace_pct": 50,
+        "focal_pct": 30,
+        "margin_pct": 10.0
+      },
+      "hero_visual": "把严肃的抗敏感药膏形象柔软升级为自然洁净的健康口腔美学",
+      "craft_materials": [
+        "完全可回收 HDPE 牙膏管",
+        "FSC 环保再生卡纸",
+        "减少油墨覆盖"
+      ],
+      "aesthetic_takeaway": "跨国巨头在保持专业背书的同时，成功实现材料全链路可回收升级。",
+      "anti_pattern_avoided": "避免了生硬的红白十字刺眼药房感。"
+    },
+    {
+      "id": "I08-017",
+      "rank": 17,
+      "project_name": "Colgate 可回收 HDPE 牙膏管与 Keep 金属牙刷",
+      "brand": "Colgate（高露洁）",
+      "studio_or_designer": "Colgate-Palmolive / HAJOK Design (Mouthwash)",
+      "source_platform": "Pentawards / Red Dot",
+      "year_or_award": "Red Dot & Industry Sustainability Icon",
+      "region": "USA / Germany",
+      "box_structure": "可回收单层 HDPE 管与无塑纸板牙刷卡套",
+      "style_archetype": "国民级可持续变革先锋风",
+      "palette": {
+        "ground_hex": "#FFFFFF",
+        "secondary_hex": "#E32227",
+        "accent_hex": "#1C2430",
+        "ink_hex": "#181818",
+        "ratio": "56:26:10:8"
+      },
+      "typography": {
+        "hierarchy": "高辨识经典微笑标 > 可回收大徽章说明",
+        "font_style": "现代清晰粗体无衬线",
+        "scale_ratio": 1.7
+      },
+      "layout": {
+        "grid_type": "大众货架强识别网格",
+        "whitespace_pct": 38,
+        "focal_pct": 40,
+        "margin_pct": 8.0
+      },
+      "hero_visual": "攻克全球牙膏行业数十年痛点——开源分享可回收 HDPE 管技术并配极简铝柄牙刷",
+      "craft_materials": [
+        "单一材质可回收 HDPE",
+        "可更换刷头金属铝手柄",
+        "全纸卡挂包装"
+      ],
+      "aesthetic_takeaway": "开源可持续包装结构标准比单一好看外观更能撬动全球百亿支级环保变革。",
+      "anti_pattern_avoided": "避免了透明 PVC 硬塑泡壳包装电动/手动金属牙刷。"
+    },
+    {
+      "id": "I08-018",
+      "rank": 18,
+      "project_name": "Quip 极简铝制电动牙刷镜面支架套组",
+      "brand": "quip",
+      "studio_or_designer": "quip Industrial Design Team",
+      "source_platform": "Global DTC Icon",
+      "year_or_award": "Minimalist Oral Care Benchmark",
+      "region": "USA",
+      "box_structure": "极简圆柱旅行套筒配扁平订阅替换纸盒",
+      "style_archetype": "现代工业极简实用风",
+      "palette": {
+        "ground_hex": "#F4F5F6",
+        "secondary_hex": "#C8CED4",
+        "accent_hex": "#2A6B84",
+        "ink_hex": "#1B2024",
+        "ratio": "62:20:10:8"
+      },
+      "typography": {
+        "hierarchy": "极简小写无衬线 quip > 直白功能排版",
+        "font_style": "几何友好无衬线",
+        "scale_ratio": 1.56
+      },
+      "layout": {
+        "grid_type": "简洁功能模块对称网格",
+        "whitespace_pct": 54,
+        "focal_pct": 28,
+        "margin_pct": 11.0
+      },
+      "hero_visual": "纤细哑光金属色刷柄与可吸附镜面的二合一旅行外壳，摒弃繁冗充电底座",
+      "craft_materials": [
+        "阳极氧化哑光铝刷柄",
+        "可复用旅行保护筒",
+        "FSC 极简纸盒"
+      ],
+      "aesthetic_takeaway": "彻底减除多余功能与冗余充电器包装，把电动牙刷回归清爽优雅日常器物。",
+      "anti_pattern_avoided": "避免了臃肿如电钻般满是 LED 闪烁灯的旧式电动牙刷。"
+    },
+    {
+      "id": "I08-019",
+      "rank": 19,
+      "project_name": "SURI 可维修植物基环保电动牙刷包装",
+      "brand": "SURI",
+      "studio_or_designer": "SURI Industrial Design (UK)",
+      "source_platform": "Design Awards / Sustainable Oral",
+      "year_or_award": "Circular Hardware Icon",
+      "region": "UK",
+      "box_structure": "扁平再生纸浆盒配植物基可回收刷头与铝柄",
+      "style_archetype": "柔和自然循环科技风",
+      "palette": {
+        "ground_hex": "#EFECE5",
+        "secondary_hex": "#9CB0A6",
+        "accent_hex": "#2A3E36",
+        "ink_hex": "#1E2421",
+        "ratio": "60:22:10:8"
+      },
+      "typography": {
+        "hierarchy": "纤细现代衬线/无衬线 SURI > 可维修环保标注",
+        "font_style": "现代温润无衬线",
+        "scale_ratio": 1.52
+      },
+      "layout": {
+        "grid_type": "秩序感平铺开箱网格",
+        "whitespace_pct": 54,
+        "focal_pct": 28,
+        "margin_pct": 11.5
+      },
+      "hero_visual": "海风灰绿与暖沙色超纤细铝柄配玉米淀粉植物基可回收刷头，支持寄回维修",
+      "craft_materials": [
+        "再生植物基玉米淀粉刷头",
+        "可拆卸维修铝壳",
+        "100% 模塑纸浆礼盒"
+      ],
+      "aesthetic_takeaway": "把消费电子“Right to Repair”循环美学优雅带入浴室。",
+      "anti_pattern_avoided": "避免了坏了只能整体扔进填埋场的胶封电动牙刷。"
+    },
+    {
+      "id": "I08-020",
+      "rank": 20,
+      "project_name": "Moon 极简黑白口腔美学美白笔与牙膏",
+      "brand": "Moon Oral Care",
+      "studio_or_designer": "Moon Design Team",
+      "source_platform": "Prestige Retail Icon",
+      "year_or_award": "Vanity Oral Beauty Icon",
+      "region": "USA",
+      "box_structure": "极简哑光黑白对比软管配烫银精装硬盒",
+      "style_archetype": "现代黑白高奢美妆口腔风",
+      "palette": {
+        "ground_hex": "#161618",
+        "secondary_hex": "#FFFFFF",
+        "accent_hex": "#C8CCD4",
+        "ink_hex": "#141416",
+        "ratio": "52:34:8:6"
+      },
+      "typography": {
+        "hierarchy": "高对比月亮弧标 > 宽距大写 MOON",
+        "font_style": "锋利现代无衬线",
+        "scale_ratio": 1.68
+      },
+      "layout": {
+        "grid_type": "极简黑白二分对称网格",
+        "whitespace_pct": 56,
+        "focal_pct": 28,
+        "margin_pct": 11.5
+      },
+      "hero_visual": "借鉴高端彩妆的极简黑白配色，让牙膏和美白笔无缝融入高级大理石洗手台",
+      "craft_materials": [
+        "软触哑光黑白软管",
+        "高对比专色特种卡盒",
+        "简约金属旋盖"
+      ],
+      "aesthetic_takeaway": "把“口腔卫生”成功重新命名为“口腔美妆（Oral Beauty）”。",
+      "anti_pattern_avoided": "避免了口腔产品惯用医用廉价荧光薄荷蓝绿渐变。"
+    },
+    {
+      "id": "I08-021",
+      "rank": 21,
+      "project_name": "Hismile 紫瓶 V34 色彩修正美白精华包装",
+      "brand": "Hismile",
+      "studio_or_designer": "Hismile In-House Design (Australia)",
+      "source_platform": "Viral DTC Oral Care",
+      "year_or_award": "Viral Color-Block Icon",
+      "region": "Australia",
+      "box_structure": "电光深紫真空按压泵瓶与高饱和色块纸盒",
+      "style_archetype": "病毒式社媒色轮科学风",
+      "palette": {
+        "ground_hex": "#5C2D91",
+        "secondary_hex": "#FFFFFF",
+        "accent_hex": "#E0AAFF",
+        "ink_hex": "#FFFFFF",
+        "ratio": "56:24:12:8"
+      },
+      "typography": {
+        "hierarchy": "超大 V34 技术代号 > 色彩互补原理视觉",
+        "font_style": "强冲击力几何无衬线",
+        "scale_ratio": 1.78
+      },
+      "layout": {
+        "grid_type": "单一焦点居中色块网格",
+        "whitespace_pct": 42,
+        "focal_pct": 40,
+        "margin_pct": 9.0
+      },
+      "hero_visual": "直接运用色轮互补原理（紫中和黄），整瓶浓烈紫色成为全球短视频爆款符号",
+      "craft_materials": [
+        "不透明高亮紫色真空泵",
+        "专色紫哑光卡盒",
+        "简洁清晰说明图标"
+      ],
+      "aesthetic_takeaway": "将枯燥的光学去黄原理极致浓缩为“一支紫色瓶”，短视频一秒自解释。",
+      "anti_pattern_avoided": "避免了平庸白瓶配复杂化学方程式无人停留观看。"
+    },
+    {
+      "id": "I08-022",
+      "rank": 22,
+      "project_name": "Cocofloss 鲜艳水果织纹牙线生活小盒",
+      "brand": "Cocofloss",
+      "studio_or_designer": "Cocofloss Creative Team",
+      "source_platform": "The Dieline Feature / Cult Icon",
+      "year_or_award": "Playful Oral Care Benchmark",
+      "region": "USA",
+      "box_structure": "透明/彩色糖果风可补充圆角牙线盒",
+      "style_archetype": "糖果波普愉悦口腔风",
+      "palette": {
+        "ground_hex": "#F7F3EE",
+        "secondary_hex": "#3BC4B5",
+        "accent_hex": "#FF6B6B",
+        "ink_hex": "#1B282A",
+        "ratio": "48:24:18:10"
+      },
+      "typography": {
+        "hierarchy": "趣味斜体标识 > 水果色波浪图案",
+        "font_style": "活泼现代人文无衬线",
+        "scale_ratio": 1.6
+      },
+      "layout": {
+        "grid_type": "甜点风图案拼贴网格",
+        "whitespace_pct": 34,
+        "focal_pct": 42,
+        "margin_pct": 8.0
+      },
+      "hero_visual": "把最无聊的抗拒动作（用牙线）包装成如精致糖果盒般令人期待的日常甜品",
+      "craft_materials": [
+        "可重复填充再生塑料盒",
+        "100% 海洋回收聚酯线体",
+        "大豆油墨彩盒"
+      ],
+      "aesthetic_takeaway": "用悦己感与风味乐趣彻底击破高门槛口腔习惯的心理阻力。",
+      "anti_pattern_avoided": "避免了单调冰冷像医用胶带卷的传统白塑料牙线盒。"
+    },
+    {
+      "id": "I08-023",
+      "rank": 23,
+      "project_name": "Davines Essential Haircare 可复用食品级洗护罐",
+      "brand": "Davines",
+      "studio_or_designer": "Davines Design Studio (Italy)",
+      "source_platform": "B-Corp Design Benchmark",
+      "year_or_award": "Sustainable Salon Icon",
+      "region": "Italy",
+      "box_structure": "食品级透明轻量化圆罐与柔和莫兰迪大贴签",
+      "style_archetype": "意式农产风土可持续风",
+      "palette": {
+        "ground_hex": "#F4F1EC",
+        "secondary_hex": "#D7E2D5",
+        "accent_hex": "#4A6150",
+        "ink_hex": "#1F2420",
+        "ratio": "58:24:10:8"
+      },
+      "typography": {
+        "hierarchy": "超大粗体英文功能名 > 意大利农场产地故事",
+        "font_style": "人文现代衬线 + 无衬线",
+        "scale_ratio": 1.65
+      },
+      "layout": {
+        "grid_type": "透明容器大字报标签网格",
+        "whitespace_pct": 44,
+        "focal_pct": 38,
+        "margin_pct": 9.0
+      },
+      "hero_visual": "采用用完可二次盛放食材或绿植的食品级圆桶，柔和马卡龙粉彩标签标明原料农庄",
+      "craft_materials": [
+        "减塑食品级 PP 罐",
+        "可循环再利用罐体结构",
+        "FSC 纸质说明标"
+      ],
+      "aesthetic_takeaway": "将意大利慢食哲学注入美发行业，打造兼具二次容器实用性与温度的可持续典范。",
+      "anti_pattern_avoided": "避免了厚重深黑化学塑料桶难以与自然农场溯源呼应。"
+    },
+    {
+      "id": "I08-024",
+      "rank": 24,
+      "project_name": "Kracie 一发（Ichikami）漆器美学洗护重塑",
+      "brand": "Kracie Ichikami",
+      "studio_or_designer": "Interbrand Japan",
+      "source_platform": "iF Design Award",
+      "year_or_award": "2023 iF Design Award Winner",
+      "region": "Japan",
+      "box_structure": "流线和风漆器轮廓洗护泵瓶与家纹符号",
+      "style_archetype": "和风漆器当代极简重塑风",
+      "palette": {
+        "ground_hex": "#1F1E1E",
+        "secondary_hex": "#F4EFE6",
+        "accent_hex": "#C87E84",
+        "ink_hex": "#F7F4EE",
+        "ratio": "50:30:12:8"
+      },
+      "typography": {
+        "hierarchy": "家纹感植物圆徽 > 竖向雅致日文排版",
+        "font_style": "现代定制和风明朝体",
+        "scale_ratio": 1.62
+      },
+      "layout": {
+        "grid_type": "和风家纹垂直对称网格",
+        "whitespace_pct": 48,
+        "focal_pct": 32,
+        "margin_pct": 10.5
+      },
+      "hero_visual": "以传统漆器光影轮廓与克制家纹符号重新梳理大众和草洗发水货架气质",
+      "craft_materials": [
+        "曲面雕塑感回收 PET",
+        "双层渐变烤漆",
+        "盲触防滑洗发凹槽"
+      ],
+      "aesthetic_takeaway": "证明开架日化大牌通过顶级咨询重塑依然能兼顾极致商业效率与和风美学。",
+      "anti_pattern_avoided": "避免了廉价粉白印花铺满瓶身缺乏结构韵律。"
+    },
+    {
+      "id": "I08-025",
+      "rank": 25,
+      "project_name": "Kao 花王盲触凹槽无障碍洗护通用包装",
+      "brand": "Kao（花王）",
+      "studio_or_designer": "Kao Package Design Lab",
+      "source_platform": "JPDA / Good Design Award",
+      "year_or_award": "Universal Design Benchmark",
+      "region": "Japan",
+      "box_structure": "侧边/泵顶触觉防滑刻痕识别洗发护发瓶",
+      "style_archetype": "日式通用无障碍功能风",
+      "palette": {
+        "ground_hex": "#FFFFFF",
+        "secondary_hex": "#D7E6F0",
+        "accent_hex": "#2A6B9C",
+        "ink_hex": "#1A2229",
+        "ratio": "64:20:10:6"
+      },
+      "typography": {
+        "hierarchy": "高对比功能大字 > 清晰物理盲触凹凸纹",
+        "font_style": "通用易读黑体（UD Font）",
+        "scale_ratio": 1.6
+      },
+      "layout": {
+        "grid_type": "无障碍高可读功能网格",
+        "whitespace_pct": 46,
+        "focal_pct": 32,
+        "margin_pct": 9.5
+      },
+      "hero_visual": "1991 年开创并在全日本普及的洗发水瓶肩锯齿刻痕，闭眼淋浴也能零误差分辨",
+      "craft_materials": [
+        "模具一体成型触觉锯齿",
+        "易撕替换装斜口",
+        "高对比 UD 印刷"
+      ],
+      "aesthetic_takeaway": "真正伟大的包装设计超越视觉颜值，把人文关怀永远刻进物理模具。",
+      "anti_pattern_avoided": "避免了洗发与护发双瓶造型颜色过度相似导致洗头误拿。"
+    },
+    {
+      "id": "I08-026",
+      "rank": 26,
+      "project_name": "Panasonic MULTISHAPE 模块化理容生态包装",
+      "brand": "Panasonic（松下）",
+      "studio_or_designer": "Panasonic Design Division",
+      "source_platform": "iF Design Award",
+      "year_or_award": "2023 iF Design Award Winner",
+      "region": "Japan",
+      "box_structure": "极简模块化单手柄与多理容头环保瓦楞盒",
+      "style_archetype": "日系精密环保模块工业风",
+      "palette": {
+        "ground_hex": "#E6E4DF",
+        "secondary_hex": "#242526",
+        "accent_hex": "#8F9296",
+        "ink_hex": "#18191A",
+        "ratio": "62:20:10:8"
+      },
+      "typography": {
+        "hierarchy": "清晰模块系统编号 > 线框功能图示",
+        "font_style": "精准瑞士无衬线",
+        "scale_ratio": 1.56
+      },
+      "layout": {
+        "grid_type": "工业模块网格系统",
+        "whitespace_pct": 52,
+        "focal_pct": 30,
+        "margin_pct": 10.5
+      },
+      "hero_visual": "一柄通配牙刷、剃须刀、修剪器多款刀头，以极简环保纸盒大幅降低包装体积",
+      "craft_materials": [
+        "FSC 无漂白原色瓦楞",
+        "零塑料折叠纸内托",
+        "单色大豆油墨"
+      ],
+      "aesthetic_takeaway": "通过硬件平台化重构彻底消减重复电池、马达与臃肿彩盒浪费。",
+      "anti_pattern_avoided": "避免了每买一件理容工具就堆砌一个巨型硬塑料泡壳盒。"
+    },
+    {
+      "id": "I08-027",
+      "rank": 27,
+      "project_name": "OUAI 几何极简发廊级洗护方圆瓶",
+      "brand": "OUAI",
+      "studio_or_designer": "OUAI Creative / Branding Collaborators",
+      "source_platform": "Modern Haircare Icon",
+      "year_or_award": "Instagram Vanity Icon",
+      "region": "USA",
+      "box_structure": "宽肩透明几何圆柱瓶配极简白标签与哑光盖",
+      "style_archetype": "洛杉矶随性时髦极简风",
+      "palette": {
+        "ground_hex": "#F7F6F4",
+        "secondary_hex": "#E2DED9",
+        "accent_hex": "#22201E",
+        "ink_hex": "#141413",
+        "ratio": "68:16:8:8"
+      },
+      "typography": {
+        "hierarchy": "宽大极简 OUAI 标 > 醒目分类色条",
+        "font_style": "时尚加粗几何无衬线",
+        "scale_ratio": 1.66
+      },
+      "layout": {
+        "grid_type": "简洁建筑水平色带网格",
+        "whitespace_pct": 54,
+        "focal_pct": 28,
+        "margin_pct": 11.0
+      },
+      "hero_visual": "利用粗壮圆柱瓶颈和透明磨砂管壁折射出柔美洗液色泽，打造轻松奢感",
+      "craft_materials": [
+        "高比例再生透明塑料",
+        "哑光防水丝印标",
+        "扁平补充软袋"
+      ],
+      "aesthetic_takeaway": "将高难度明星造型师的专业线翻译为毫不费力的都会简约洗护美学。",
+      "anti_pattern_avoided": "避免了沉重死板的传统黑白砂纸沙龙感。"
+    },
+    {
+      "id": "I08-028",
+      "rank": 28,
+      "project_name": "Crown Affair 静谧仪式感梳具与护发油包装",
+      "brand": "Crown Affair",
+      "studio_or_designer": "Crown Affair Creative Studio",
+      "source_platform": "Luxury Haircare Archive",
+      "year_or_award": "Quiet Ritual Hair Icon",
+      "region": "USA",
+      "box_structure": "奶白哑光硬盒配温润绿灰重感护发瓶与木梳",
+      "style_archetype": "静谧慢生活护发仪式风",
+      "palette": {
+        "ground_hex": "#F6F3EC",
+        "secondary_hex": "#6E8275",
+        "accent_hex": "#C8A97E",
+        "ink_hex": "#212622",
+        "ratio": "64:20:8:8"
+      },
+      "typography": {
+        "hierarchy": "优雅复古衬线标题 > 细腻留白仪程文案",
+        "font_style": "高雅编辑人文衬线",
+        "scale_ratio": 1.54
+      },
+      "layout": {
+        "grid_type": "居中呼吸优雅框线网格",
+        "whitespace_pct": 60,
+        "focal_pct": 24,
+        "margin_pct": 12.5
+      },
+      "hero_visual": "标志性灰绿与奶油白配色搭配手工醋酸板材梳具，让梳头护发成为冥想仪式",
+      "craft_materials": [
+        "可回收玻璃油瓶",
+        "意大利手工醋酸板材",
+        "FSC 压纹奶油卡盒"
+      ],
+      "aesthetic_takeaway": "克制的低饱和绿灰调令日常美发工具自带高阶精品酒店质感。",
+      "anti_pattern_avoided": "避免了廉价塑料发梳简陋吸塑背板包装。"
+    },
+    {
+      "id": "I08-029",
+      "rank": 29,
+      "project_name": "Salt & Stone 哑光卵石风 PCR 体香膏与沐浴",
+      "brand": "Salt & Stone",
+      "studio_or_designer": "Salt & Stone In-House Design",
+      "source_platform": "Clean Grooming Benchmark",
+      "year_or_award": "Modern Unisex Body Icon",
+      "region": "USA",
+      "box_structure": "顺滑哑光大地色圆柱推管与环保卡盒",
+      "style_archetype": "海岸冲浪极简大地美学",
+      "palette": {
+        "ground_hex": "#EAE5DC",
+        "secondary_hex": "#282826",
+        "accent_hex": "#7D6F5D",
+        "ink_hex": "#1B1A18",
+        "ratio": "56:24:12:8"
+      },
+      "typography": {
+        "hierarchy": "紧凑几何双行排版 > 极简海盐自然色带",
+        "font_style": "现代粗体几何无衬线",
+        "scale_ratio": 1.58
+      },
+      "layout": {
+        "grid_type": "左对齐简约海岸排版网格",
+        "whitespace_pct": 54,
+        "focal_pct": 28,
+        "margin_pct": 11.0
+      },
+      "hero_visual": "如海浪冲刷过的哑光深灰/沙色 PCR 柱体，兼具加州户外粗犷与都会精致",
+      "craft_materials": [
+        "海洋再生塑料 PCR",
+        "哑光软触防滑外壳",
+        "可回收简洁纸盒"
+      ],
+      "aesthetic_takeaway": "把户外运动除臭止汗品提升为可放在客厅与洗手台的性感中性香氛个护。",
+      "anti_pattern_avoided": "避免了男性除臭棒常见的荧光蓝黑运动塑料风。"
+    },
+    {
+      "id": "I08-030",
+      "rank": 30,
+      "project_name": "K18 生物科技修护极简白灰实验室发膜",
+      "brand": "K18 Biomimetic Hairscience",
+      "studio_or_designer": "K18 Creative Studio",
+      "source_platform": "Biotech Beauty Benchmark",
+      "year_or_award": "Viral Biotech Hair Icon",
+      "region": "USA",
+      "box_structure": "无菌感极简白色真空按压管与极客数据白盒",
+      "style_archetype": "极客多肽生物实验风",
+      "palette": {
+        "ground_hex": "#F8F8F9",
+        "secondary_hex": "#E2E4E8",
+        "accent_hex": "#2A2B2E",
+        "ink_hex": "#141517",
+        "ratio": "74:14:6:6"
+      },
+      "typography": {
+        "hierarchy": "巨幅锐利 K18 > 科学多肽序列与4分钟倒计时",
+        "font_style": "精准瑞士科技无衬线",
+        "scale_ratio": 1.78
+      },
+      "layout": {
+        "grid_type": "纯粹实验室极简左对齐网格",
+        "whitespace_pct": 58,
+        "focal_pct": 28,
+        "margin_pct": 11.5
+      },
+      "hero_visual": "去除一切奢华装饰的极白真空泵管，用“4分钟修护”硬核科学背书征服发廊",
+      "craft_materials": [
+        "高阻隔真空按压泵",
+        "未过度覆膜纯白卡盒",
+        "极简单色环保印"
+      ],
+      "aesthetic_takeaway": "靠极致直白的冷白实验室形象在千篇一律香氛护发中切开“生物科学修护”蓝海。",
+      "anti_pattern_avoided": "避免了花哨金油飘逸长发模特照稀释多肽科技感。"
+    },
+    {
+      "id": "I08-031",
+      "rank": 31,
+      "project_name": "Olaplex 编号药剂瓶极简白黄修复系列",
+      "brand": "OLAPLEX",
+      "studio_or_designer": "Olaplex Creative Team",
+      "source_platform": "Global Haircare Icon",
+      "year_or_award": "Numbered System Benchmark",
+      "region": "USA",
+      "box_structure": "紧凑乳白磨砂药剂瓶配醒目编号 N°0–N°9",
+      "style_archetype": "数字编号化学修护系统风",
+      "palette": {
+        "ground_hex": "#F5F4F0",
+        "secondary_hex": "#DCDAD3",
+        "accent_hex": "#1A1A1A",
+        "ink_hex": "#141414",
+        "ratio": "72:16:6:6"
+      },
+      "typography": {
+        "hierarchy": "超大号 N°3 核心编号 > 简短功效动词",
+        "font_style": "简洁药房几何无衬线",
+        "scale_ratio": 1.85
+      },
+      "layout": {
+        "grid_type": "数字秩序单栏药房网格",
+        "whitespace_pct": 56,
+        "focal_pct": 30,
+        "margin_pct": 11.0
+      },
+      "hero_visual": "直白编号系统 N°0 至 N°9 令复杂发质二硫键修护流程像处方般一目了然",
+      "craft_materials": [
+        "哑光轻量化再生 HDPE",
+        "无多余外彩盒设计",
+        "耐水清晰黑色直印"
+      ],
+      "aesthetic_takeaway": "用一套编号体系同时锁定专业沙龙与家庭复购连带率。",
+      "anti_pattern_avoided": "避免了难记复杂的化学长串品名造成购买困惑。"
+    },
+    {
+      "id": "I08-032",
+      "rank": 32,
+      "project_name": "Gisou 蜂蜜水滴玻璃瓶护发油",
+      "brand": "Gisou",
+      "studio_or_designer": "Negin Mirsalehi / Gisou Creative",
+      "source_platform": "Global Viral Haircare",
+      "year_or_award": "Sensory Honey Icon",
+      "region": "Netherlands",
+      "box_structure": "通透圆润滴露玻璃瓶配粉白马卡龙精装硬盒",
+      "style_archetype": "浪漫蜂园通透感官美学",
+      "palette": {
+        "ground_hex": "#F7E7EB",
+        "secondary_hex": "#E3A73D",
+        "accent_hex": "#FFFFFF",
+        "ink_hex": "#33221A",
+        "ratio": "52:28:12:8"
+      },
+      "typography": {
+        "hierarchy": "柔美手写感标识 > 金黄蜂蜜通透液位",
+        "font_style": "优雅现代衬线 + 手写体",
+        "scale_ratio": 1.54
+      },
+      "layout": {
+        "grid_type": "居中透明液体雕塑网格",
+        "whitespace_pct": 54,
+        "focal_pct": 32,
+        "margin_pct": 11.5
+      },
+      "hero_visual": "把六代养蜂家族的天然琥珀蜂蜜液体毫无遮掩呈现在晶莹圆润滴管瓶中",
+      "craft_materials": [
+        "高透厚底圆形玻璃",
+        "白色柔触胶头滴管",
+        "粉白压纹礼盒"
+      ],
+      "aesthetic_takeaway": "内容物本身的金黄蜂蜜质感就是最高级的色彩与信任背书。",
+      "anti_pattern_avoided": "避免了不透明塑料瓶白白浪费珍贵蜂蜜色泽。"
+    },
+    {
+      "id": "I08-033",
+      "rank": 33,
+      "project_name": "Aveda 100% PCR 再生大地色洗护体系",
+      "brand": "Aveda",
+      "studio_or_designer": "Aveda Design Studio (Estée Lauder)",
+      "source_platform": "Sustainable Beauty Benchmark",
+      "year_or_award": "Eco-Luxury Pioneer Icon",
+      "region": "USA",
+      "box_structure": "标志性再生树脂大地棕/深青泵瓶与轻量化管",
+      "style_archetype": "植物环保先驱大地风",
+      "palette": {
+        "ground_hex": "#EFEAE1",
+        "secondary_hex": "#3D5446",
+        "accent_hex": "#8B6A4A",
+        "ink_hex": "#1F1D1A",
+        "ratio": "54:26:12:8"
+      },
+      "typography": {
+        "hierarchy": "经典简洁 AVEDA 标 > 醒目 PCR 环保说明",
+        "font_style": "优雅现代人文无衬线",
+        "scale_ratio": 1.56
+      },
+      "layout": {
+        "grid_type": "秩序自然左右对齐网格",
+        "whitespace_pct": 48,
+        "focal_pct": 30,
+        "margin_pct": 10.0
+      },
+      "hero_visual": "行业率先全面使用 100% 消费后再生材料，赋予温润自然不均质的生态肌理",
+      "craft_materials": [
+        "100% PCR 再生 HDPE 瓶",
+        "可回收铝/纸补充装",
+        "风能制造与环保油墨"
+      ],
+      "aesthetic_takeaway": "三十年一贯的环保践行使“温润大地灰绿”成为绿色高端美发的公认标准。",
+      "anti_pattern_avoided": "避免了过度飘绿贴标签却仍使用原生厚壁塑料。"
+    },
+    {
+      "id": "I08-034",
+      "rank": 34,
+      "project_name": "Molton Brown 英伦珠宝彩液浮雕洗护瓶",
+      "brand": "Molton Brown",
+      "studio_or_designer": "Molton Brown Creative Team",
+      "source_platform": "British Luxury Archive",
+      "year_or_award": "Jewel-Toned Bath Icon",
+      "region": "UK",
+      "box_structure": "浮雕圆徽透明圆柱瓶配黑曜石球形瓶盖",
+      "style_archetype": "英伦珠宝色调沙龙沐浴风",
+      "palette": {
+        "ground_hex": "#FAF8F4",
+        "secondary_hex": "#6E2335",
+        "accent_hex": "#1B1B1D",
+        "ink_hex": "#181716",
+        "ratio": "52:28:12:8"
+      },
+      "typography": {
+        "hierarchy": "瓶肩浮雕年份印记 > 宝石色泽透明液体",
+        "font_style": "英伦现代衬线",
+        "scale_ratio": 1.52
+      },
+      "layout": {
+        "grid_type": "对称居中珠宝色域网格",
+        "whitespace_pct": 54,
+        "focal_pct": 32,
+        "margin_pct": 11.5
+      },
+      "hero_visual": "以黑胡椒、粉红胡椒等浓郁宝石色沐浴露液体穿透高透玻璃，构成彩虹陈列",
+      "craft_materials": [
+        "高透 50% 再生 PET",
+        "定制重质感圆球盖",
+        "无多余外彩盒选项"
+      ],
+      "aesthetic_takeaway": "让不同香料配方的浓郁珠宝液体成为浴缸边最耀眼的色彩装饰。",
+      "anti_pattern_avoided": "避免了低质浑浊白色乳液配廉价彩贴。"
+    },
+    {
+      "id": "I08-035",
+      "rank": 35,
+      "project_name": "L'Occitane 欧舒丹压纹铝管手霜与环保补充装",
+      "brand": "L'Occitane en Provence",
+      "studio_or_designer": "L'Occitane In-House Packaging",
+      "source_platform": "PCD Innovation Awards / Pentawards",
+      "year_or_award": "2023 PCD Innovation Winner (Ecorefill)",
+      "region": "France",
+      "box_structure": "可卷压普罗旺斯彩管铝手霜与 100% 再生补充瓶",
+      "style_archetype": "法式南法植物工坊复古风",
+      "palette": {
+        "ground_hex": "#F5EFE4",
+        "secondary_hex": "#2A589C",
+        "accent_hex": "#E3B94E",
+        "ink_hex": "#1D2026",
+        "ratio": "54:24:14:8"
+      },
+      "typography": {
+        "hierarchy": "古典徽章法文排版 > 乳木果/樱花植物色码",
+        "font_style": "法式优雅复古衬线",
+        "scale_ratio": 1.56
+      },
+      "layout": {
+        "grid_type": "经典法式药铺居中网格",
+        "whitespace_pct": 42,
+        "focal_pct": 36,
+        "margin_pct": 9.0
+      },
+      "hero_visual": "标志性可揉皱艺术颜料铝管手霜配 100% 可回收透明大容量生态补充瓶",
+      "craft_materials": [
+        "95% 再生铝挤压软管",
+        "100% 再生且可回收塑料补充瓶",
+        "减碳纸质礼盒"
+      ],
+      "aesthetic_takeaway": "将挤压皱褶的自然生活美学与高达 80% 减塑补充袋完美结合。",
+      "anti_pattern_avoided": "避免了塑料软管用完难以挤净且无法卷叠。"
+    },
+    {
+      "id": "I08-036",
+      "rank": 36,
+      "project_name": "HiBAR 零塑水滴状固体洗发护发皂",
+      "brand": "HiBAR",
+      "studio_or_designer": "Persuasion Arts & Sciences / Werner Design Werks",
+      "source_platform": "Fast Company Innovation by Design",
+      "year_or_award": "Fast Company Winner",
+      "region": "USA",
+      "box_structure": "斜切几何无塑再生纸盒配水滴人体工学洗发皂",
+      "style_archetype": "现代无塑几何色彩雕塑风",
+      "palette": {
+        "ground_hex": "#F4F1EC",
+        "secondary_hex": "#2C6E75",
+        "accent_hex": "#E88D4E",
+        "ink_hex": "#1C2425",
+        "ratio": "50:28:14:8"
+      },
+      "typography": {
+        "hierarchy": "清爽粗体功能动词（Maintain / Volume）> 斜切几何轮廓",
+        "font_style": "现代几何无衬线",
+        "scale_ratio": 1.62
+      },
+      "layout": {
+        "grid_type": "斜角切面色彩网格",
+        "whitespace_pct": 44,
+        "focal_pct": 36,
+        "margin_pct": 9.0
+      },
+      "hero_visual": "像现代建筑雕塑般带有斜切平面的水滴洗发皂，稳固站立淋浴台且极易单手抓握",
+      "craft_materials": [
+        "100% 无塑FSC 纸盒",
+        "无胶水折叠卡口",
+        "零水分固体压缩皂体"
+      ],
+      "aesthetic_takeaway": "彻底摆脱“肥皂土气丑陋易滑落”的宿命，把固体洗护做成现代设计潮物。",
+      "anti_pattern_avoided": "避免了粗糙手工方皂配廉价麻绳牛皮纸标签。"
+    },
+    {
+      "id": "I08-037",
+      "rank": 37,
+      "project_name": "Ethique 可堆肥无塑固体洗护彩盒系列",
+      "brand": "Ethique",
+      "studio_or_designer": "Ethique Brand Design (NZ)",
+      "source_platform": "Global Zero-Waste Icon",
+      "year_or_award": "Certified B-Corp Plastic-Free Icon",
+      "region": "New Zealand",
+      "box_structure": "全色块无胶家庭可堆肥心形/方砖纸盒",
+      "style_archetype": "纯净彩色极简堆肥风",
+      "palette": {
+        "ground_hex": "#F5EFE6",
+        "secondary_hex": "#E87A90",
+        "accent_hex": "#3B8C75",
+        "ink_hex": "#1C201E",
+        "ratio": "50:24:18:8"
+      },
+      "typography": {
+        "hierarchy": "简洁无衬线名称 > 减塑瓶数换算徽标",
+        "font_style": "友好现代人文无衬线",
+        "scale_ratio": 1.58
+      },
+      "layout": {
+        "grid_type": "纯色模块化居中网格",
+        "whitespace_pct": 44,
+        "focal_pct": 36,
+        "margin_pct": 9.0
+      },
+      "hero_visual": "用鲜明柔亮的色彩块直观区分洗发/护发/沐浴，明示每块等于 3 瓶塑料装",
+      "craft_materials": [
+        "100% 家庭可堆肥纸板",
+        "零塑料淋膜涂层",
+        "植物油墨印刷"
+      ],
+      "aesthetic_takeaway": "用直白量化环保收益（=3 bottles）搭配高辨识糖果色降低消费者转换门槛。",
+      "anti_pattern_avoided": "避免了枯燥棕灰环保纸让人以为产品廉价难起泡。"
+    },
+    {
+      "id": "I08-038",
+      "rank": 38,
+      "project_name": "PLUS 可溶解木浆袋装脱水沐浴片",
+      "brand": "PLUS",
+      "studio_or_designer": "Noland Studio / PLUS Creative",
+      "source_platform": "Wallpaper* / Target Zero Icon",
+      "year_or_award": "Material Innovation Benchmark",
+      "region": "USA",
+      "box_structure": "遇水即溶 FSC 木浆薄膜袋配极简几何外盒",
+      "style_archetype": "超未来水溶极简实验风",
+      "palette": {
+        "ground_hex": "#FFFFFF",
+        "secondary_hex": "#FF8C61",
+        "accent_hex": "#2B5B84",
+        "ink_hex": "#181818",
+        "ratio": "64:18:10:8"
+      },
+      "typography": {
+        "hierarchy": "极简大胆 PLUS 字标 > 水溶步骤图形化提示",
+        "font_style": "先锋几何无衬线",
+        "scale_ratio": 1.66
+      },
+      "layout": {
+        "grid_type": "简洁功能网格对齐",
+        "whitespace_pct": 52,
+        "focal_pct": 30,
+        "margin_pct": 10.5
+      },
+      "hero_visual": "整只沐浴包装袋遇热水直接溶解化为丰富泡沫，实现真正的“零残留物包装”",
+      "craft_materials": [
+        "FSC 可水溶木浆纤维膜",
+        "大豆油墨直印",
+        "零塑料废料外盒"
+      ],
+      "aesthetic_takeaway": "颠覆“包装必须被扔掉或回收”的前提，让包装本身直接成为淋浴泡沫。",
+      "anti_pattern_avoided": "避免了旅行分装塑料小瓶极度浪费和渗漏。"
+    },
+    {
+      "id": "I08-039",
+      "rank": 39,
+      "project_name": "Method 水滴雕塑透明洗手液瓶",
+      "brand": "method",
+      "studio_or_designer": "Karim Rashid / method Design",
+      "source_platform": "Museum Design Icon",
+      "year_or_award": "Industrial Sculpture Benchmark",
+      "region": "USA",
+      "box_structure": "流线水滴曲面全透明 100% 再生塑瓶",
+      "style_archetype": "波普流线雕塑日化风",
+      "palette": {
+        "ground_hex": "#F7F8FA",
+        "secondary_hex": "#3BC4A0",
+        "accent_hex": "#F5A623",
+        "ink_hex": "#1C2426",
+        "ratio": "56:24:12:8"
+      },
+      "typography": {
+        "hierarchy": "流线透明液体折射 > 极简小写无衬线标",
+        "font_style": "现代几何无衬线",
+        "scale_ratio": 1.54
+      },
+      "layout": {
+        "grid_type": "雕塑流体中心对称",
+        "whitespace_pct": 56,
+        "focal_pct": 32,
+        "margin_pct": 11.0
+      },
+      "hero_visual": "工业设计大师 Karim Rashid 将藏在橱柜里的廉价洗手液变成客厅水滴雕塑",
+      "craft_materials": [
+        "100% PCR 再生透明瓶",
+        "极简隐蔽式泵颈",
+        "鲜明彩液色彩系统"
+      ],
+      "aesthetic_takeaway": "经典教科书案例——以极低成本注塑模具革新彻底重塑整整一个快消日用品类。",
+      "anti_pattern_avoided": "避免了臃肿工业白桶令人只想藏在洗手台底下。"
+    },
+    {
+      "id": "I08-040",
+      "rank": 40,
+      "project_name": "Dr. Bronner's 宣言体极繁排版万能皂瓶",
+      "brand": "Dr. Bronner's",
+      "studio_or_designer": "Dr. Bronner's Heritage Label",
+      "source_platform": "Graphic Design Archive",
+      "year_or_award": "Maximalist Typography Icon",
+      "region": "USA",
+      "box_structure": "100% 再生塑料圆瓶满版密集宣言文字标签",
+      "style_archetype": "复古极繁哲学宣言排版风",
+      "palette": {
+        "ground_hex": "#F7F5EE",
+        "secondary_hex": "#4D8CB8",
+        "accent_hex": "#1B4A6E",
+        "ink_hex": "#161B1F",
+        "ratio": "52:26:12:10"
+      },
+      "typography": {
+        "hierarchy": "高密度哲学宣言满版排布 > 醒目分类底色",
+        "font_style": "复古密集衬线 + 无衬线混排",
+        "scale_ratio": 1.5
+      },
+      "layout": {
+        "grid_type": "满版宣言文本边框网格",
+        "whitespace_pct": 14,
+        "focal_pct": 48,
+        "margin_pct": 5.5
+      },
+      "hero_visual": "反其道将整瓶标签塞满和平与环保“All-One”哲学文字，极具人文辨识度",
+      "craft_materials": [
+        "100% PCR 消费后再生瓶",
+        "全纸耐水环保标签",
+        "大豆油墨印刷"
+      ],
+      "aesthetic_takeaway": "证明当极端密度排版承载真实创始人灵魂时，反极简反而具有穿越半个世纪的生命力。",
+      "anti_pattern_avoided": "避免了空洞无物模仿极简白瓶却丧失品牌故事灵魂。"
+    },
+    {
+      "id": "I08-041",
+      "rank": 41,
+      "project_name": "Harry's 现代极简哑光握感剃须理容套盒",
+      "brand": "Harry's",
+      "studio_or_designer": "Partners & Spade / Harry's In-House",
+      "source_platform": "DTC Grooming Icon",
+      "year_or_award": "Modern Men's Grooming Benchmark",
+      "region": "USA / Germany",
+      "box_structure": "扁平几何抽屉精装礼盒配橙/深蓝哑光手柄",
+      "style_archetype": "都会男仕工业极简风",
+      "palette": {
+        "ground_hex": "#1E2D3B",
+        "secondary_hex": "#F4F1EC",
+        "accent_hex": "#E05A2B",
+        "ink_hex": "#FFFFFF",
+        "ratio": "56:26:10:8"
+      },
+      "typography": {
+        "hierarchy": "锐利宽距 HARRY'S > 德国刀片工业线框",
+        "font_style": "现代几何无衬线",
+        "scale_ratio": 1.62
+      },
+      "layout": {
+        "grid_type": "秩序对齐工业开箱网格",
+        "whitespace_pct": 50,
+        "focal_pct": 30,
+        "margin_pct": 10.5
+      },
+      "hero_visual": "以温暖活力橙配深海军蓝礼盒取代传统男仕“银黑科幻五层刀片”浮夸风",
+      "craft_materials": [
+        "Soft-Touch 橡胶握柄",
+        "FSC 压纹极简礼盒",
+        "可回收刀片替换纸托"
+      ],
+      "aesthetic_takeaway": "彻底净化超市剃须区过度雄性荷尔蒙科幻塑料包装，打造优雅平价男仕礼盒。",
+      "anti_pattern_avoided": "避免了难撕割手的硬透明 PVC 防盗热封泡壳。"
+    },
+    {
+      "id": "I08-042",
+      "rank": 42,
+      "project_name": "Billie 柔粉薄荷复古撞色女性理容包装",
+      "brand": "Billie",
+      "studio_or_designer": "Billie In-House / Collaborators",
+      "source_platform": "DTC Design Icon",
+      "year_or_award": "Inclusive Pastel Grooming Icon",
+      "region": "USA",
+      "box_structure": "磁性墙挂理容手柄配复古粉彩扁平纸盒",
+      "style_archetype": "轻松包容复古粉彩波普风",
+      "palette": {
+        "ground_hex": "#F5D7D3",
+        "secondary_hex": "#2A5C5A",
+        "accent_hex": "#F4A236",
+        "ink_hex": "#1C2424",
+        "ratio": "48:26:16:10"
+      },
+      "typography": {
+        "hierarchy": "友好胖圆几何 billie > 醒目配色手柄",
+        "font_style": "现代圆润无衬线",
+        "scale_ratio": 1.6
+      },
+      "layout": {
+        "grid_type": "明快对比色块网格",
+        "whitespace_pct": 42,
+        "focal_pct": 38,
+        "margin_pct": 9.0
+      },
+      "hero_visual": "珊瑚粉、薄荷绿与奶油黄的复古撞色搭配极简磁吸墙挂设计，打破“粉红税”",
+      "craft_materials": [
+        "哑光软触人体工学手柄",
+        "FSC 环保无塑纸盒",
+        "大豆油墨印刷"
+      ],
+      "aesthetic_takeaway": "将轻松幽默且充满设计感的视觉体系转化为破除性别溢价的品牌宣言。",
+      "anti_pattern_avoided": "避免了老套亮紫荧光粉配夸张蝴蝶结女性刮刀。"
+    },
+    {
+      "id": "I08-043",
+      "rank": 43,
+      "project_name": "MakeSense 男士极简洗护泵瓶系统",
+      "brand": "MakeSense",
+      "studio_or_designer": "MakeSense Design Team",
+      "source_platform": "iF Design Award",
+      "year_or_award": "iF Design Award Winner",
+      "region": "International",
+      "box_structure": "方肩紧凑高效率物流再生泵瓶系列",
+      "style_archetype": "极简高效男仕工程美学",
+      "palette": {
+        "ground_hex": "#2B2D30",
+        "secondary_hex": "#EAE8E3",
+        "accent_hex": "#5E7B6D",
+        "ink_hex": "#F5F3EE",
+        "ratio": "58:24:10:8"
+      },
+      "typography": {
+        "hierarchy": "醒目简洁功能标签 > 精密按压阻尼结构",
+        "font_style": "现代理性无衬线",
+        "scale_ratio": 1.58
+      },
+      "layout": {
+        "grid_type": "紧凑规整对齐网格",
+        "whitespace_pct": 52,
+        "focal_pct": 28,
+        "margin_pct": 10.5
+      },
+      "hero_visual": "专为紧凑淋浴运输优化的方肩哑光深灰泵瓶，注重按压回弹触感",
+      "craft_materials": [
+        "高比例再生哑光塑料",
+        "高密防水直印",
+        "高效低耗运方瓶模"
+      ],
+      "aesthetic_takeaway": "兼顾货柜物流装载效率与男士极简浴室高质感陈列。",
+      "anti_pattern_avoided": "避免了传统男士二合一洗发水狂野金属闪电塑料瓶。"
+    },
+    {
+      "id": "I08-044",
+      "rank": 44,
+      "project_name": "Lush 裸包装固体洗发饼与可回收黑罐",
+      "brand": "LUSH",
+      "studio_or_designer": "LUSH Creative Direction",
+      "source_platform": "Zero-Waste Retail Icon",
+      "year_or_award": "Naked Packaging Pioneer",
+      "region": "UK",
+      "box_structure": "零包装裸售洗发饼配 100% 回收黑塑罐",
+      "style_archetype": "手工生鲜集市环保叛逆风",
+      "palette": {
+        "ground_hex": "#181818",
+        "secondary_hex": "#F7F5EE",
+        "accent_hex": "#E0457B",
+        "ink_hex": "#FFFFFF",
+        "ratio": "62:20:10:8"
+      },
+      "typography": {
+        "hierarchy": "粗犷粉笔/无衬线大字 > 调制师头像手贴标",
+        "font_style": "粗犷人文无衬线",
+        "scale_ratio": 1.66
+      },
+      "layout": {
+        "grid_type": "手工贴标自由排版网格",
+        "whitespace_pct": 36,
+        "focal_pct": 40,
+        "margin_pct": 8.0
+      },
+      "hero_visual": "彻底省去外包装盒的“裸体”色彩洗发饼，配合回收闭环纯黑圆罐和调制师贴纸",
+      "craft_materials": [
+        "100% 消费后回收黑 PP",
+        "完全零包装裸售选项",
+        "可回收铝圆盒"
+      ],
+      "aesthetic_takeaway": "最好的包装有时是“没有包装”，用鲜活手作原料和调制师署名建立极致信任。",
+      "anti_pattern_avoided": "避免了多层一次性彩色热缩膜包裹沐浴球。"
+    },
+    {
+      "id": "I08-045",
+      "rank": 45,
+      "project_name": "参半益生菌漱口水「小彩弹」便携包装",
+      "brand": "参半（NYSP）",
+      "studio_or_designer": "参半品牌视觉设计中心",
+      "source_platform": "ZCOOL / C-FMCG Icon",
+      "year_or_award": "China Oral FMCG Disruptor",
+      "region": "China",
+      "box_structure": "多巴胺果味胶囊次抛小彩弹漱口水便携盒",
+      "style_archetype": "快消悦己潮玩多巴胺口腔风",
+      "palette": {
+        "ground_hex": "#F7F5F2",
+        "secondary_hex": "#FF8FAB",
+        "accent_hex": "#4ECDC4",
+        "ink_hex": "#1E1D1F",
+        "ratio": "50:24:18:8"
+      },
+      "typography": {
+        "hierarchy": "饱满圆润果味色块 > 醒目益生菌标识",
+        "font_style": "活泼几何圆润黑体",
+        "scale_ratio": 1.64
+      },
+      "layout": {
+        "grid_type": "果味胶囊矩阵陈列网格",
+        "whitespace_pct": 38,
+        "focal_pct": 42,
+        "margin_pct": 8.5
+      },
+      "hero_visual": "彻底告别沉重医用大塑料瓶漱口水，化作口袋里糖果色便携一颗颗“小彩弹”",
+      "craft_materials": [
+        "便携小容量环保杯体",
+        "多巴胺专色印刷彩盒",
+        "易撕封口铝箔膜"
+      ],
+      "aesthetic_takeaway": "用美妆与零食思维跨界改造口腔护理，引爆年轻群体饭后便携悦己场景。",
+      "anti_pattern_avoided": "避免了刺鼻药水蓝大瓶难以放进日常通勤包。"
+    },
+    {
+      "id": "I08-046",
+      "rank": 46,
+      "project_name": "usmile U1 罗马柱电动牙刷获奖礼盒",
+      "brand": "usmile（笑容加）",
+      "studio_or_designer": "usmile Industrial & Packaging Team",
+      "source_platform": "Red Dot / iF / Good Design / Golden Pin",
+      "year_or_award": "Red Dot, iF, Good Design & Golden Pin Best",
+      "region": "China",
+      "box_structure": "罗马柱竖棱雕塑刷柄配极简翻盖礼盒",
+      "style_archetype": "美妆化古典雕塑科技风",
+      "palette": {
+        "ground_hex": "#F4F2EE",
+        "secondary_hex": "#D8C6C2",
+        "accent_hex": "#4B637A",
+        "ink_hex": "#1E2226",
+        "ratio": "58:22:12:8"
+      },
+      "typography": {
+        "hierarchy": "精致居中现代标 > 极简竖棱光影",
+        "font_style": "优雅现代无衬线",
+        "scale_ratio": 1.54
+      },
+      "layout": {
+        "grid_type": "对称雕塑开箱礼盒网格",
+        "whitespace_pct": 54,
+        "focal_pct": 30,
+        "margin_pct": 11.0
+      },
+      "hero_visual": "打破电动牙刷直男工具感，引入经典罗马柱防滑竖棱与美妆级马卡龙莫兰迪配色",
+      "craft_materials": [
+        "防滑竖棱精密模具",
+        "触感哑光特种硬盒",
+        "简洁烫金压印"
+      ],
+      "aesthetic_takeaway": "大满贯横扫红点/iF/Good Design/金点奖，验证“功能口腔家电美妆化”的强大爆发力。",
+      "anti_pattern_avoided": "避免了冰冷廉价塑料白色医药感牙刷机身。"
+    },
+    {
+      "id": "I08-047",
+      "rank": 47,
+      "project_name": "Spes 诗裴丝蓬松干发喷雾潮感彩瓶",
+      "brand": "Spes（诗裴丝）",
+      "studio_or_designer": "Spes 视觉设计团队",
+      "source_platform": "ZCOOL / C-Beauty Haircare",
+      "year_or_award": "China Scalp Care Icon",
+      "region": "China",
+      "box_structure": "高辨识撞色铝制气雾喷罐配清晰功效标",
+      "style_archetype": "新锐年轻直白功效潮风",
+      "palette": {
+        "ground_hex": "#FFFFFF",
+        "secondary_hex": "#2A7F62",
+        "accent_hex": "#FF6B4A",
+        "ink_hex": "#181A19",
+        "ratio": "54:24:14:8"
+      },
+      "typography": {
+        "hierarchy": "醒目粗体 Spes 标 > 直观油头救星色带",
+        "font_style": "锋利现代几何黑体",
+        "scale_ratio": 1.66
+      },
+      "layout": {
+        "grid_type": "高效直读分区网格",
+        "whitespace_pct": 42,
+        "focal_pct": 38,
+        "margin_pct": 9.0
+      },
+      "hero_visual": "以鲜明干净的植物绿/甜橙色气雾铝罐精准卡位年轻都市人急救护发痛点",
+      "craft_materials": [
+        "100% 可回收高压铝罐",
+        "哑光专色漆喷涂",
+        "便捷细雾喷头"
+      ],
+      "aesthetic_takeaway": "用直白高效的色码和铝罐触感让小众“免洗喷雾”变成全民美护爆款。",
+      "anti_pattern_avoided": "避免了老旧发廊铁罐发胶笨重刺鼻视觉。"
+    },
+    {
+      "id": "I08-048",
+      "rank": 48,
+      "project_name": "Off&Relax 日式温泉头皮净澈洗护瓶",
+      "brand": "Off&Relax",
+      "studio_or_designer": "Off&Relax Design Studio (Japan/China)",
+      "source_platform": "ZCOOL 站酷 / Haircare Icon",
+      "year_or_award": "Modern Japanese Scalp Icon",
+      "region": "Japan / China",
+      "box_structure": "方圆温润半透渐变玻璃感泵瓶与日系留白盒",
+      "style_archetype": "日式温泉疗愈极简美学",
+      "palette": {
+        "ground_hex": "#F4F6F5",
+        "secondary_hex": "#B7D0C7",
+        "accent_hex": "#5E7B70",
+        "ink_hex": "#1D2421",
+        "ratio": "64:20:10:6"
+      },
+      "typography": {
+        "hierarchy": "纤细优雅英文标 > 柔和温泉水色渐变",
+        "font_style": "当代轻盈无衬线 + 日文",
+        "scale_ratio": 1.5
+      },
+      "layout": {
+        "grid_type": "静谧留白对称水韵网格",
+        "whitespace_pct": 58,
+        "focal_pct": 26,
+        "margin_pct": 12.0
+      },
+      "hero_visual": "如汤雾缭绕温泉水般的柔和渐透方圆瓶体，传递放松头皮与情绪的“Off & Relax”",
+      "craft_materials": [
+        "半透明渐变磨砂瓶",
+        "质感顺滑细颈按泵",
+        "无塑感哑光白盒"
+      ],
+      "aesthetic_takeaway": "把日本温泉疗愈哲学转化为高质感浴室视觉，打造高复购中高端洗护标杆。",
+      "anti_pattern_avoided": "避免了传统去屑控油洗发水冰冷刺激的蓝黑广告风。"
+    },
+    {
+      "id": "I08-049",
+      "rank": 49,
+      "project_name": "浴见 Yujian 东方沐浴身体油与天然刷具礼盒",
+      "brand": "浴见（Yujian）",
+      "studio_or_designer": "浴见品牌创意团队",
+      "source_platform": "ZCOOL 站酷精选",
+      "year_or_award": "Eastern Bath Ritual Icon",
+      "region": "China",
+      "box_structure": "温润瓷白玻璃身体油瓶配棉麻环保礼盒",
+      "style_archetype": "东方慢生活沐浴疗愈风",
+      "palette": {
+        "ground_hex": "#F4EFE6",
+        "secondary_hex": "#D5C3AE",
+        "accent_hex": "#7D5D43",
+        "ink_hex": "#241E19",
+        "ratio": "60:22:10:8"
+      },
+      "typography": {
+        "hierarchy": "雅致细宋中文标 > 自然原木刷具呼应",
+        "font_style": "温润现代人文宋体",
+        "scale_ratio": 1.52
+      },
+      "layout": {
+        "grid_type": "东方留白慢生活框格",
+        "whitespace_pct": 56,
+        "focal_pct": 28,
+        "margin_pct": 11.5
+      },
+      "hero_visual": "将红松籽油瓶身与天然榉木猪鬃身体刷结合成如温泉私汤般的礼盒套装",
+      "craft_materials": [
+        "高质感玻璃油瓶",
+        "天然实木刷具",
+        "原浆特种棉纸盒"
+      ],
+      "aesthetic_takeaway": "以细腻触觉与东方入浴仪式感把身体清洁升级为身心疗愈体验。",
+      "anti_pattern_avoided": "避免了塑料沐浴球与廉价透明化纤沐浴露礼袋。"
+    },
+    {
+      "id": "I08-050",
+      "rank": 50,
+      "project_name": "摇滚动物园 Rocking Zoo 怪诞潮玩香氛洗护",
+      "brand": "摇滚动物园（Rocking Zoo）",
+      "studio_or_designer": "摇滚动物园视觉设计团队",
+      "source_platform": "ZCOOL 站酷精选 / Gen-Z Icon",
+      "year_or_award": "Gen-Z Pop Bodycare Icon",
+      "region": "China",
+      "box_structure": "圆胖撞色磨砂按压瓶配潮玩波普插画彩盒",
+      "style_archetype": "Z世代怪诞插画多巴胺风",
+      "palette": {
+        "ground_hex": "#FAF3E8",
+        "secondary_hex": "#FF6B4A",
+        "accent_hex": "#2A5C8F",
+        "ink_hex": "#1B1918",
+        "ratio": "48:24:18:10"
+      },
+      "typography": {
+        "hierarchy": "怪诞粗体潮玩标 > 趣味动物摇滚插画",
+        "font_style": "街头粗体无衬线 + 手绘",
+        "scale_ratio": 1.7
+      },
+      "layout": {
+        "grid_type": "潮玩海报不对称拼贴网格",
+        "whitespace_pct": 30,
+        "focal_pct": 44,
+        "margin_pct": 7.5
+      },
+      "hero_visual": "以鲜明复古橙蓝波普撞色和怪诞幽默插画，精准击中年轻人洗澡解压情绪",
+      "craft_materials": [
+        "磨砂彩色胖墩 PET 瓶",
+        "专色印刷波普特种盒",
+        "防滑大按压泵头"
+      ],
+      "aesthetic_takeaway": "在极简性冷淡充斥的时代，以充满松弛幽默的波普插画强势占领小红书浴室打卡。",
+      "anti_pattern_avoided": "避免了千篇一律无个性冷白日化瓶陷入价格战。"
+    }
+  ]
+}

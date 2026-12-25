@@ -1,0 +1,908 @@
+{
+  "schema_version": "1.0",
+  "group": "B99-B140",
+  "pillar": "fine_art_color_aesthetics",
+  "book_count": 42,
+  "rule_count": 72,
+  "categories": [
+    {
+      "id": "composition_geometry",
+      "name_zh": "绘画构图（黄金/白银/对角/杆秤/借景）"
+    },
+    {
+      "id": "light_and_value",
+      "name_zh": "光影明暗层次与错觉心理"
+    },
+    {
+      "id": "eastern_painting_space",
+      "name_zh": "中国宋画三远法、留白虚实与古典画论"
+    },
+    {
+      "id": "wabi_sabi_tactile",
+      "name_zh": "侘寂、间/微/秘与器物触感"
+    },
+    {
+      "id": "color_systems",
+      "name_zh": "色彩科学、莫兰迪、中国传统色与日本传统色"
+    },
+    {
+      "id": "emotional_cognition",
+      "name_zh": "情感化视觉认知、装饰秩序与可用性"
+    }
+  ],
+  "codable_rules": [
+    {
+      "rule_id": "FCA-COMP-001",
+      "category": "composition_geometry",
+      "source_book_ids": [
+        "B99",
+        "B119"
+      ],
+      "name_zh": "黄金分割主视觉偏置",
+      "formula_or_threshold": "focal_x or focal_y in {0.382, 0.618} (±0.03)",
+      "metric": "normalized_coord",
+      "packaging_action": "主视觉或核心品名锚定于0.382/0.618交点，避开呆板几何正中。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-COMP-002",
+      "category": "composition_geometry",
+      "source_book_ids": [
+        "B119"
+      ],
+      "name_zh": "白银分割东方比例",
+      "formula_or_threshold": "primary_split in {0.414, 0.586} (ratio 1:1.414)",
+      "metric": "split_ratio",
+      "packaging_action": "适配A系列/和风礼盒与竖版腰封分割，呈现稳重优雅的东方纸感比例。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-COMP-003",
+      "category": "composition_geometry",
+      "source_book_ids": [
+        "B119"
+      ],
+      "name_zh": "禁死板50/50中线切割",
+      "formula_or_threshold": "abs(split_ratio - 0.50) >= 0.08",
+      "metric": "split_ratio",
+      "packaging_action": "除庄严古典对称徽章款外，禁止用背景色块把盒面等分为上下或左右50/50。",
+      "severity": "error"
+    },
+    {
+      "rule_id": "FCA-COMP-004",
+      "category": "composition_geometry",
+      "source_book_ids": [
+        "B105",
+        "B107"
+      ],
+      "name_zh": "对角动势张力角",
+      "formula_or_threshold": "dynamic_angle_deg in [15, 35] or 45",
+      "metric": "degrees",
+      "packaging_action": "运动补剂、电竞硬件与快消潮饮借用15°–35°倾斜切线释放动感能量。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-COMP-005",
+      "category": "composition_geometry",
+      "source_book_ids": [
+        "B122"
+      ],
+      "name_zh": "Steelyard杆秤不对称平衡",
+      "formula_or_threshold": "large_mass_pos=0.33, counter_accent_pos=0.67-0.85, area_ratio=3:1 to 6:1",
+      "metric": "torque_balance",
+      "packaging_action": "左侧置放产地山影或产品主体，右上置放小枚朱印/净含量徽记配平视觉力矩。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-COMP-006",
+      "category": "composition_geometry",
+      "source_book_ids": [
+        "B122"
+      ],
+      "name_zh": "地平线三分锚定",
+      "formula_or_threshold": "horizon_y_pct in [25, 38] or [62, 75]; never [47, 53]",
+      "metric": "percent",
+      "packaging_action": "风土茶礼、红酒与农产插画将地平线压在下1/3突出天空落字区，或上1/3突出大地风物。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "FCA-COMP-007",
+      "category": "composition_geometry",
+      "source_book_ids": [
+        "B121"
+      ],
+      "name_zh": "借景框中框（Frame-within-Frame）",
+      "formula_or_threshold": "depth_planes >= 3; inner_window_area_pct in [25, 55]",
+      "metric": "percent",
+      "packaging_action": "通过异形模切开窗、拱门插画或枝叶前景框住主体产品，制造电影级窥探纵深。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-COMP-008",
+      "category": "composition_geometry",
+      "source_book_ids": [
+        "B122"
+      ],
+      "name_zh": "S/C曲线视线引导入口",
+      "formula_or_threshold": "entry_corner_x in [0.10, 0.25], y in [0.75, 0.92]",
+      "metric": "normalized_coord",
+      "packaging_action": "河流、藤蔓或丝带轨迹自左下角自然切入，弯曲引导视线抵达品名与主视觉焦点。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-COMP-009",
+      "category": "composition_geometry",
+      "source_book_ids": [
+        "B119"
+      ],
+      "name_zh": "Notan黑白二值剪影平衡",
+      "formula_or_threshold": "binary_dark_pct in [30, 50]; light_pct in [50, 70]",
+      "metric": "percent",
+      "packaging_action": "出稿前去色二值化检验，确保剪影轮廓有趣且明暗块面清晰有力。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "FCA-COMP-010",
+      "category": "composition_geometry",
+      "source_book_ids": [
+        "B107"
+      ],
+      "name_zh": "基础平面上轻下重重力",
+      "formula_or_threshold": "upper_light_zone_y=0-30pct; lower_anchor_zone_y=75-100pct",
+      "metric": "percent",
+      "packaging_action": "顶部放轻盈细线与小徽标，底部稳压深色信息条或规格底座，杜绝头重脚轻。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "FCA-COMP-011",
+      "category": "composition_geometry",
+      "source_book_ids": [
+        "B102"
+      ],
+      "name_zh": "封闭 vs 开放构图模式锁定",
+      "formula_or_threshold": "closed_ortho_pct >= 80 OR open_bleed_crop_pct in [10, 25]",
+      "metric": "percent",
+      "packaging_action": "科技/临床品用全封闭规整排版，香氛/果蔬/艺术款允许主图大胆斜向裁切出血。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-COMP-012",
+      "category": "composition_geometry",
+      "source_book_ids": [
+        "B104",
+        "B105"
+      ],
+      "name_zh": "等比尺度层级梯度",
+      "formula_or_threshold": "hero_to_secondary_scale_ratio >= 2.5 (steps 1 : 1.414 : 2)",
+      "metric": "ratio",
+      "packaging_action": "主视觉、主标题、副卖点拉开明显尺寸落差，防止所有组件等大争夺焦点。",
+      "severity": "error"
+    },
+    {
+      "rule_id": "FCA-COMP-013",
+      "category": "composition_geometry",
+      "source_book_ids": [
+        "B108"
+      ],
+      "name_zh": "渐进等比韵律间距",
+      "formula_or_threshold": "line_spacing_progression_ratio in [1.25, 1.50]",
+      "metric": "ratio",
+      "packaging_action": "底纹线条采用渐宽/渐疏韵律递增，替代机械死板的等距条纹。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-COMP-014",
+      "category": "composition_geometry",
+      "source_book_ids": [
+        "B104"
+      ],
+      "name_zh": "透明叠印安全层数",
+      "formula_or_threshold": "overlap_layers in [2, 3]; alpha in [0.40, 0.70]",
+      "metric": "count_and_alpha",
+      "packaging_action": "双专色半透明叠印控制在2–3层以内，既制造现代光学深度又保持画面清澈。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "FCA-LIGHT-001",
+      "category": "light_and_value",
+      "source_book_ids": [
+        "B113"
+      ],
+      "name_zh": "双组明暗层级清晰分离",
+      "formula_or_threshold": "light_group_L >= 60 AND shadow_group_L <= 40",
+      "metric": "CIELAB_L",
+      "packaging_action": "插画与产品渲染明确区分亮面组与暗面组，严禁暗部反光亮过亮面导致发灰。",
+      "severity": "error"
+    },
+    {
+      "rule_id": "FCA-LIGHT-002",
+      "category": "light_and_value",
+      "source_book_ids": [
+        "B113"
+      ],
+      "name_zh": "暖光冷影互补色温偏移",
+      "formula_or_threshold": "light_to_shadow_hue_shift_deg in [20, 45]",
+      "metric": "degrees",
+      "packaging_action": "暖黄阳光面配偏蓝紫冷阴影（或反之），塑造真实空气感与立体温度。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-LIGHT-003",
+      "category": "light_and_value",
+      "source_book_ids": [
+        "B109"
+      ],
+      "name_zh": "60:30:10三调明度分配",
+      "formula_or_threshold": "primary_tone_pct=60, secondary_pct=30, extreme_accent_pct=10",
+      "metric": "percent",
+      "packaging_action": "整版拒绝均灰平光，以60%基调+30%中调结构+10%极端高光/深影建立电影级层次。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-LIGHT-004",
+      "category": "light_and_value",
+      "source_book_ids": [
+        "B121"
+      ],
+      "name_zh": "最强明暗对比锁定第一焦点",
+      "formula_or_threshold": "focal_anchor_area_pct in [5, 15]; local_contrast >= 7.0:1",
+      "metric": "percent_and_ratio",
+      "packaging_action": "将最亮高光置于最暗区旁（或最深墨印置于最亮处），0.2秒内锁定眼球。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-LIGHT-005",
+      "category": "light_and_value",
+      "source_book_ids": [
+        "B132"
+      ],
+      "name_zh": "阴翳低明度暗调奢华",
+      "formula_or_threshold": "low_key_ground_L in [8, 25]; exclude_pure_black_#000000",
+      "metric": "CIELAB_L",
+      "packaging_action": "威士忌、黑巧、沉香采用含微弱暖/冷偏的玄漆暗调底色，沉稳深邃不死板。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-LIGHT-006",
+      "category": "light_and_value",
+      "source_book_ids": [
+        "B132"
+      ],
+      "name_zh": "同色异质微光暗纹",
+      "formula_or_threshold": "tone_on_tone_delta_L in [3, 8] (matte vs spot UV/blind emboss)",
+      "metric": "CIELAB_delta_L",
+      "packaging_action": "暗调盒面利用哑光纸叠局部亮光UV或击凸暗纹，在侧光转动间隐现低调奢华。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-LIGHT-007",
+      "category": "light_and_value",
+      "source_book_ids": [
+        "B100"
+      ],
+      "name_zh": "观者参与适度省略",
+      "formula_or_threshold": "structural_hint_pct in [60, 75]; omitted_blank_pct in [25, 40]",
+      "metric": "percent",
+      "packaging_action": "插画刻意留出边缘省略与呼吸空白，调动消费者大脑完形补全想象力。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-LIGHT-008",
+      "category": "light_and_value",
+      "source_book_ids": [
+        "B100",
+        "B103"
+      ],
+      "name_zh": "前景高对比与背景压缩纵深",
+      "formula_or_threshold": "fg_contrast >= 3.5:1; bg_contrast <= 1.5:1",
+      "metric": "contrast_ratio",
+      "packaging_action": "前景主体轮廓锐利明晰，背景远景降低对比度并略微偏冷，拉开可信空间感。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-LIGHT-009",
+      "category": "light_and_value",
+      "source_book_ids": [
+        "B121"
+      ],
+      "name_zh": "戏剧暗调 vs 明快亮调占比",
+      "formula_or_threshold": "drama=70_dark:30_light OR airy=75_light:25_dark",
+      "metric": "percent",
+      "packaging_action": "清晰选边情绪调性，避免50:50灰蒙蒙不暗不亮的平庸明暗比。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "FCA-LIGHT-010",
+      "category": "light_and_value",
+      "source_book_ids": [
+        "B103"
+      ],
+      "name_zh": "真实材质高光锐度差",
+      "formula_or_threshold": "specular_to_diffuse_ratio >= 2.5 on tactile highlights",
+      "metric": "ratio",
+      "packaging_action": "丝绸、金属、陶土与鲜果画面保留合理高光锐度区别，唤起真实的指尖触觉联想。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-CN-001",
+      "category": "eastern_painting_space",
+      "source_book_ids": [
+        "B137"
+      ],
+      "name_zh": "宋画高远法（仰视巍峨）",
+      "formula_or_threshold": "horizon_y_pct in [15, 28]; vertical_mass_ratio >= 1.6",
+      "metric": "percent_and_ratio",
+      "packaging_action": "高山岩茶、典藏白酒采用仰视陡峭山势，传递崇高宗师气度。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-CN-002",
+      "category": "eastern_painting_space",
+      "source_book_ids": [
+        "B137"
+      ],
+      "name_zh": "宋画深远法（层叠衰减）",
+      "formula_or_threshold": "overlapping_planes >= 3; contrast_decay_per_layer in [35, 50]%",
+      "metric": "percent",
+      "packaging_action": "东方香氛与深山滋补品以云雾分隔3层以上山影，逐层衰减对比度制造幽邃秘境。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-CN-003",
+      "category": "eastern_painting_space",
+      "source_book_ids": [
+        "B137"
+      ],
+      "name_zh": "宋画平远法（水天辽阔）",
+      "formula_or_threshold": "horizon_y_pct in [32, 48]; calm_void_pct >= 55",
+      "metric": "percent",
+      "packaging_action": "绿茶、米粮与湖鲜礼盒采用水平辽阔构图并留大面积浅水轻云供雅致落字。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-CN-004",
+      "category": "eastern_painting_space",
+      "source_book_ids": [
+        "B137"
+      ],
+      "name_zh": "云雾虚空隔断层",
+      "formula_or_threshold": "mist_void_band_height_pct in [10, 20] between depth planes",
+      "metric": "percent",
+      "packaging_action": "在前后景山峦之间留出柔和留白雾带，打破平面拥挤、引气入画。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-CN-005",
+      "category": "eastern_painting_space",
+      "source_book_ids": [
+        "B118",
+        "B139"
+      ],
+      "name_zh": "虚实相生黄金留白",
+      "formula_or_threshold": "void_whitespace_pct in [55, 75]; solid_ink_pct in [25, 45]",
+      "metric": "percent",
+      "packaging_action": "东方高雅包装主展面保留过半虚静空白，令实处主图与篆印愈发灵动珍贵。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-CN-006",
+      "category": "eastern_painting_space",
+      "source_book_ids": [
+        "B138"
+      ],
+      "name_zh": "疏可走马密不透风",
+      "formula_or_threshold": "dense_cluster_area_pct in [20, 30]; outer_sparse_void_pct >= 50",
+      "metric": "percent",
+      "packaging_action": "国潮花卉美妆与糕点将花枝密集聚于一角绽放，其余大片留白落字。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-CN-007",
+      "category": "eastern_painting_space",
+      "source_book_ids": [
+        "B138"
+      ],
+      "name_zh": "宾主朝揖主次分明",
+      "formula_or_threshold": "host_to_guest_area_ratio = 60:40 to 75:25; guest_tilts_toward_host",
+      "metric": "ratio",
+      "packaging_action": "主峰/主花居中偏侧做“主”，辅枝/小石倾斜朝向主峰做“宾”，杜绝散乱各顾各。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-CN-008",
+      "category": "eastern_painting_space",
+      "source_book_ids": [
+        "B138"
+      ],
+      "name_zh": "破整法则（不等边三角形）",
+      "formula_or_threshold": "group_count in {3, 5}; height_variance >= 20%; zero_identical_twins",
+      "metric": "count_and_pct",
+      "packaging_action": "组合花卉、山石或祥云元素时严禁等高同大并排，须错落成不等边三角韵律。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "FCA-CN-009",
+      "category": "eastern_painting_space",
+      "source_book_ids": [
+        "B118"
+      ],
+      "name_zh": "墨分五色单色阶梯",
+      "formula_or_threshold": "monochrome_ink_L_steps = [15, 30, 48, 68, 85]; chroma <= 5",
+      "metric": "CIELAB_L",
+      "packaging_action": "顶级禅茶与白酒可用单一墨色5阶浓淡构建完整山水层次，辅以1枚小面积朱印。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-CN-010",
+      "category": "eastern_painting_space",
+      "source_book_ids": [
+        "B139"
+      ],
+      "name_zh": "跨面散点长卷联动",
+      "formula_or_threshold": "pan_panel_continuity = seamless_across_fold (front->side->back)",
+      "metric": "continuity_mode",
+      "packaging_action": "将山水意境延展为无硬切跨面长卷，使消费者转动礼盒如展开手卷般流连。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-CN-011",
+      "category": "eastern_painting_space",
+      "source_book_ids": [
+        "B140"
+      ],
+      "name_zh": "单一朝代审美母体锚定",
+      "formula_or_threshold": "era_style_count == 1 (bronze / tang / song_minimal)",
+      "metric": "count",
+      "packaging_action": "仅抽象提取1个历史朝代的气质与器型曲线（如宋瓷修长比例），配现代极简字体。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "FCA-CN-012",
+      "category": "eastern_painting_space",
+      "source_book_ids": [
+        "B139"
+      ],
+      "name_zh": "错彩镂金 vs 芙蓉出水双轨",
+      "formula_or_threshold": "ceremonial_brocade(rich_high_value) XOR zen_lotus(minimal_low_chroma)",
+      "metric": "mode_enum",
+      "packaging_action": "年节礼盒走节制版“错彩镂金”，日常品茶文人款坚定走“芙蓉出水”清丽素雅。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-WABI-001",
+      "category": "wabi_sabi_tactile",
+      "source_book_ids": [
+        "B131",
+        "B133"
+      ],
+      "name_zh": "不对称偏心静寂（Fukinsei）",
+      "formula_or_threshold": "asymmetric_focal_x in [0.36, 0.42] or [0.58, 0.64]",
+      "metric": "normalized_coord",
+      "packaging_action": "茶礼、线香与手作陶艺主动打破镜像死板对称，将竖排品名落于黄金偏心位。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-WABI-002",
+      "category": "wabi_sabi_tactile",
+      "source_book_ids": [
+        "B133"
+      ],
+      "name_zh": "风化大地色低饱和上限",
+      "formula_or_threshold": "wabi_sabi_saturation_S <= 25%; lightness_L in [28, 82]",
+      "metric": "HSL_Lab",
+      "packaging_action": "采用陶土、枯木、苔藓、旧麻与灰泥色系，彻底杜绝刺眼高饱和荧光色。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "FCA-WABI-003",
+      "category": "wabi_sabi_tactile",
+      "source_book_ids": [
+        "B133"
+      ],
+      "name_zh": "有机微颤毛边容忍",
+      "formula_or_threshold": "organic_edge_irregularity_pct in [1, 4]; zero_synthetic_gloss",
+      "metric": "percent",
+      "packaging_action": "手工宣纸贴标或撕边棉纸腰封保留自然不规则毛边，传达真实手工温度。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-WABI-004",
+      "category": "wabi_sabi_tactile",
+      "source_book_ids": [
+        "B135"
+      ],
+      "name_zh": "“间（Ma）”呼吸间距倍增",
+      "formula_or_threshold": "ma_spacing_multiplier in [1.5, 2.2] vs standard grid gutter",
+      "metric": "multiplier",
+      "packaging_action": "主标题、副标与印章之间刻意拉宽1.5–2.2倍留白，营造时间静止的高级停顿感。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-WABI-005",
+      "category": "wabi_sabi_tactile",
+      "source_book_ids": [
+        "B135"
+      ],
+      "name_zh": "“微（Bi）”极微匠心细节",
+      "formula_or_threshold": "micro_detail_area_pct <= 3.0; stroke_pt in [0.25, 0.5]",
+      "metric": "percent_and_pt",
+      "packaging_action": "大面积素面之上埋入极细压凹边框或微缩编号章，近距离把玩方显惊艳。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-WABI-006",
+      "category": "wabi_sabi_tactile",
+      "source_book_ids": [
+        "B135"
+      ],
+      "name_zh": "“秘（Hi）”多层渐开仪式",
+      "formula_or_threshold": "reveal_layers in [2, 3] (outer_box -> tissue_wrap -> inner_hero)",
+      "metric": "layer_count",
+      "packaging_action": "核心色彩与纹样藏于内衬或雪梨纸封贴之内，打造渐进式惊喜开箱体验。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-WABI-007",
+      "category": "wabi_sabi_tactile",
+      "source_book_ids": [
+        "B136"
+      ],
+      "name_zh": "“脆弱（Fragile）”半透明轻盈",
+      "formula_or_threshold": "vellum_or_washi_alpha in [0.35, 0.65]; open_frame_gap_pct in [8, 18]",
+      "metric": "alpha_and_pct",
+      "packaging_action": "花茶、香膏与脆弱器皿外覆半透明硫酸纸或天具帖和纸腰封，激发轻拿轻放的珍爱感。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-WABI-008",
+      "category": "wabi_sabi_tactile",
+      "source_book_ids": [
+        "B130"
+      ],
+      "name_zh": "民艺谦逊标识尺度",
+      "formula_or_threshold": "brand_logo_area_pct in [6, 12]; paper_fiber_visible=true",
+      "metric": "percent",
+      "packaging_action": "将“用之美”还给食材与器物本身，用克制小标配可见原浆木棉纤维纸材。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-WABI-009",
+      "category": "wabi_sabi_tactile",
+      "source_book_ids": [
+        "B109",
+        "B129"
+      ],
+      "name_zh": "触觉材质二元对照",
+      "formula_or_threshold": "matte_rough_zone_pct >= 65; gloss_or_foil_accent_pct <= 15",
+      "metric": "percent",
+      "packaging_action": "未涂布粗纹棉纸大底对照极小面积哑金烫印或局部UV，且小号正文区保持平整易印。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-WABI-010",
+      "category": "wabi_sabi_tactile",
+      "source_book_ids": [
+        "B129"
+      ],
+      "name_zh": "零冗余装饰墨量上限",
+      "formula_or_threshold": "minimal_mode_ink_coverage_pct <= 20; native_board_pct >= 80",
+      "metric": "percent",
+      "packaging_action": "环保先锋与科技极简路线靠精确模切和原色纸肌理取胜，油墨仅印核心识别信息。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-COL-001",
+      "category": "color_systems",
+      "source_book_ids": [
+        "B110"
+      ],
+      "name_zh": "孟塞尔面积×明度×彩度守恒",
+      "formula_or_threshold": "Area_A * V_A * C_A ≈ Area_B * V_B * C_B (±15%)",
+      "metric": "munsell_energy",
+      "packaging_action": "高彩度点睛色仅用小面积，平衡大面积低彩度基底，杜绝视觉倾斜刺眼。",
+      "severity": "error"
+    },
+    {
+      "rule_id": "FCA-COL-002",
+      "category": "color_systems",
+      "source_book_ids": [
+        "B110"
+      ],
+      "name_zh": "莫兰迪高级灰彩度区间",
+      "formula_or_threshold": "bg_value_V in [5.0, 8.5]; bg_chroma_C <= 4.0; accent_C in [6, 10]",
+      "metric": "munsell_VC",
+      "packaging_action": "美妆、家纺、家居香氛采用低彩度雾面灰调基底配中等彩度小面积点缀，耐看显贵。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-COL-003",
+      "category": "color_systems",
+      "source_book_ids": [
+        "B110"
+      ],
+      "name_zh": "多SKU等VC色相步进矩阵",
+      "formula_or_threshold": "fixed(V, C); sku_hue_step_deg in [18, 36]",
+      "metric": "degrees",
+      "packaging_action": "多口味/多香型系列固定同一明度与彩度，仅旋转色相，兼顾家族统一与瞬间区分。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-COL-004",
+      "category": "color_systems",
+      "source_book_ids": [
+        "B111"
+      ],
+      "name_zh": "同时对比补色偏移补偿",
+      "formula_or_threshold": "neutral_gray_on_vivid_bg += 3–8% bg_hue_tint",
+      "metric": "percent",
+      "packaging_action": "在强暖红底上印中性灰字时预混微暖色，抵消人眼补色串扰避免发青发脏。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-COL-005",
+      "category": "color_systems",
+      "source_book_ids": [
+        "B111"
+      ],
+      "name_zh": "防边界震颤隔离线",
+      "formula_or_threshold": "if adjacent_delta_L < 10 and hue_diff > 100deg: add_keyline_pt in [0.5, 1.0]",
+      "metric": "pt",
+      "packaging_action": "互补色高彩块直接相接时嵌入细黑/白/金描边隔离，消除边缘闪烁眩晕。",
+      "severity": "error"
+    },
+    {
+      "rule_id": "FCA-COL-006",
+      "category": "color_systems",
+      "source_book_ids": [
+        "B113"
+      ],
+      "name_zh": "Gamut Mask受控色域三角",
+      "formula_or_threshold": "palette_wheel_coverage_pct <= 33%; outlier_accent_hues <= 1",
+      "metric": "percent",
+      "packaging_action": "所有插画配色锁在色轮1/3三角形色域内，仅允许1处极小面积外域点睛色。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-COL-007",
+      "category": "color_systems",
+      "source_book_ids": [
+        "B116"
+      ],
+      "name_zh": "中国传统色间色为主正色点睛",
+      "formula_or_threshold": "inter_color_pct in [65, 80]; noble_accent_pct in [8, 18]; zero_neon=true",
+      "metric": "percent",
+      "packaging_action": "以天青/凝脂/远山黛/月白为大底，朱砂/石绿/哑金点睛，替代廉价大红大黄。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-COL-008",
+      "category": "color_systems",
+      "source_book_ids": [
+        "B116"
+      ],
+      "name_zh": "二十四节气物候色域锚定",
+      "formula_or_threshold": "L in [25, 88]; C in [8, 45]; seasonal_hue_anchor=spring/summer/autumn/winter",
+      "metric": "CIELAB_LC",
+      "packaging_action": "节令礼盒精准映射对应季节传统色名（如秋分琥珀/绛紫、冬至玄青/凝脂）。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-COL-009",
+      "category": "color_systems",
+      "source_book_ids": [
+        "B117"
+      ],
+      "name_zh": "日本传统色袭色目（表素里雅）",
+      "formula_or_threshold": "jp_chroma_max <= 28; ratio = 72_outer : 22_secondary : 6_seal",
+      "metric": "percent_and_C",
+      "packaging_action": "外盒素雅本白/利休茶，开盖内衬呈现浅葱或薄樱雅致反差，6%朱印收束视线。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-COL-010",
+      "category": "color_systems",
+      "source_book_ids": [
+        "B112"
+      ],
+      "name_zh": "色彩心理唤醒度匹配",
+      "formula_or_threshold": "impulse_warm(0-45deg, 35-70%) vs calm_cool(140-230deg, L=65-92)",
+      "metric": "hue_and_L",
+      "packaging_action": "零食/能量饮用暖橙琥珀提振食欲，修护护肤/助眠保健用青蓝鼠尾草绿传递安心。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "FCA-COL-011",
+      "category": "color_systems",
+      "source_book_ids": [
+        "B114"
+      ],
+      "name_zh": "历史矿物色专色纯度保障",
+      "formula_or_threshold": "spot_color_channels in [1, 3]; print_delta_E <= 2.0",
+      "metric": "delta_E",
+      "packaging_action": "石青、群青、朱砂等高辨识度色块优先采用专色印制，避免CMYK网点发灰失真。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-COL-012",
+      "category": "color_systems",
+      "source_book_ids": [
+        "B115"
+      ],
+      "name_zh": "文化名色70:25:5配比",
+      "formula_or_threshold": "named_cultural_color=50-70%, neutral_breathing=25-40%, counter_accent=5-10%",
+      "metric": "percent",
+      "packaging_action": "锁定1个具故事感的文化名色（如普鲁士蓝），侧边微文案附色源典故提升溢价。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-COL-013",
+      "category": "color_systems",
+      "source_book_ids": [
+        "B123"
+      ],
+      "name_zh": "亲和 vs 对比色相跨度",
+      "formula_or_threshold": "affinity_hue_span <= 60deg OR contrast_hue_span in [150, 180]deg",
+      "metric": "degrees",
+      "packaging_action": "耐看日用品采用60°内邻近亲和色系；爆款高冲击主推款采用150°–180°互补对比。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-COL-014",
+      "category": "color_systems",
+      "source_book_ids": [
+        "B106"
+      ],
+      "name_zh": "包豪斯形色内在共振",
+      "formula_or_threshold": "triangle<->yellow(10-25%), circle<->deep_blue(40-70%), square<->red",
+      "metric": "pairing_rule",
+      "packaging_action": "几何抽象香氛与糖果插画遵循形色心理匹配，强化香气与口感的直觉联觉。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-COG-001",
+      "category": "emotional_cognition",
+      "source_book_ids": [
+        "B126"
+      ],
+      "name_zh": "前注意200ms单维弹现",
+      "formula_or_threshold": "preattentive_popout_dims <= 2; unique_highlight_count == 1",
+      "metric": "count",
+      "packaging_action": "正标80%以上区域保持安静，仅用1个专色高亮角标让核心卖点（0糖/65W）瞬间跳出。",
+      "severity": "error"
+    },
+    {
+      "rule_id": "FCA-COG-002",
+      "category": "emotional_cognition",
+      "source_book_ids": [
+        "B126"
+      ],
+      "name_zh": "细分割线替代重色块分组",
+      "formula_or_threshold": "rule_weight_pt in [0.25, 0.50]; neutral_matrix_pct >= 80",
+      "metric": "pt_and_pct",
+      "packaging_action": "背标参数表与成分清单优先用对齐与极细横线分层，消除多余彩色方框噪点。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-COG-003",
+      "category": "emotional_cognition",
+      "source_book_ids": [
+        "B124"
+      ],
+      "name_zh": "开启意符邻近高对比",
+      "formula_or_threshold": "signifier_distance_mm <= 15; contrast_ratio >= 4.5:1",
+      "metric": "mm_and_ratio",
+      "packaging_action": "易撕口、掀盖指示与抠手位设在操作点15mm内并保持清晰对比，绝不为极简隐藏入口。",
+      "severity": "error"
+    },
+    {
+      "rule_id": "FCA-COG-004",
+      "category": "emotional_cognition",
+      "source_book_ids": [
+        "B125"
+      ],
+      "name_zh": "天地盖舒适开箱阻尼",
+      "formula_or_threshold": "unboxing_damping_sec in [1.5, 3.0]; first_read_visceral_sec <= 0.5",
+      "metric": "seconds",
+      "packaging_action": "调校内盒摩擦公差令盖体缓降1.5–3秒，强化行为层仪式感与高端预期。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-COG-005",
+      "category": "emotional_cognition",
+      "source_book_ids": [
+        "B125"
+      ],
+      "name_zh": "反思层内盖惊喜埋点",
+      "formula_or_threshold": "inner_lid_surprise_zone=1_short_quote_or_reuse_affordance",
+      "metric": "zone_rule",
+      "packaging_action": "盒盖内侧埋入一句克制品牌致敬或提供磁吸二次收纳用途，拉升晒单与留存率。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-COG-006",
+      "category": "emotional_cognition",
+      "source_book_ids": [
+        "B120"
+      ],
+      "name_zh": "几何圆角情绪映射",
+      "formula_or_threshold": "friendly_safe=horizontal_circle(radius>=16px) vs sharp_energy=acute_triangle(0px)",
+      "metric": "shape_mood",
+      "packaging_action": "母婴烘焙选水平圆润形态传达安全拥抱；辣味零食/电竞硬件选锐角斜切传达力量。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-COG-007",
+      "category": "emotional_cognition",
+      "source_book_ids": [
+        "B134"
+      ],
+      "name_zh": "无意识感官同构暗示",
+      "formula_or_threshold": "visual_noise_pct <= 10; pack_color_texture == content_sensory_cue",
+      "metric": "percent",
+      "packaging_action": "包装色泽与哑光肌理直接映射内容物（如燕麦米白纤维、果汁雾面果皮感），零思考即拿对。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "FCA-COG-008",
+      "category": "emotional_cognition",
+      "source_book_ids": [
+        "B101"
+      ],
+      "name_zh": "装饰底纹低对比秩序差",
+      "formula_or_threshold": "pattern_tile_delta_L in [6, 15]; tile_chroma_max <= 22; jitter_pct in [5, 10]",
+      "metric": "CIELAB_and_pct",
+      "packaging_action": "底纹以微弱明度差构筑节奏并允许5%–10%微小破格变化，严禁抢夺前景文字。",
+      "severity": "error"
+    },
+    {
+      "rule_id": "FCA-COG-009",
+      "category": "emotional_cognition",
+      "source_book_ids": [
+        "B101",
+        "B127"
+      ],
+      "name_zh": "结构顺应与三段装饰层级",
+      "formula_or_threshold": "border_frame_pct in [2.5, 6.0]; fold_safe_padding_mm >= 4",
+      "metric": "percent_and_mm",
+      "packaging_action": "装饰边框严格遵循模切折线，保留4mm以上安全避让，形成框—填—连古典秩序。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "FCA-COG-010",
+      "category": "emotional_cognition",
+      "source_book_ids": [
+        "B127",
+        "B128"
+      ],
+      "name_zh": "平面化去伪3D阴影装饰",
+      "formula_or_threshold": "flat_conventionalized_motif=true; zero_fake_drop_shadow=true",
+      "metric": "boolean",
+      "packaging_action": "底纹与植物藤蔓保持纯粹平面韵律与四级生长骨架，禁用廉价塑料浮雕投影。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "FCA-COG-011",
+      "category": "emotional_cognition",
+      "source_book_ids": [
+        "B103"
+      ],
+      "name_zh": "货架并置差异化主权",
+      "formula_or_threshold": "vs_competitor_delta_L >= 18 OR hue_shift_deg >= 35",
+      "metric": "delta_L_or_deg",
+      "packaging_action": "实拍货架竞品图对比，确保主色明度或色相形成绝对跳脱，夺取第一眼凝视权。",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "FCA-COG-012",
+      "category": "emotional_cognition",
+      "source_book_ids": [
+        "B131"
+      ],
+      "name_zh": "正标克制词数上限",
+      "formula_or_threshold": "minimal_luxury_front_word_count in [3, 7]",
+      "metric": "word_count",
+      "packaging_action": "高端茶礼、香氛与精品单品正标仅留品牌+品名+核心规格3–7个短词，剔除冗余口号。",
+      "severity": "recommended"
+    }
+  ]
+}

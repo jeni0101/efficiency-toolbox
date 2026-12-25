@@ -25,13 +25,39 @@ using Toolbox.Plugins;
 
 partial class Studio
 {
-    sealed class StudioPluginHost : IPluginHostV2, IDielineDesignBridge, IAiWorkspaceInspector, IArtBridge, ISerialBridge, IProofBridge
+    sealed class StudioPluginHost : IPluginHostV2, IDielineDesignBridge, IAiWorkspaceInspector, IAiActivityHost, IAiConversationBridge, IArtBridge, ISerialBridge, IProofBridge
     {
         readonly Studio _studio;
 
         public StudioPluginHost(Studio studio)
         {
             _studio = studio;
+        }
+
+        // ---------------- IAiActivityHost ----------------
+        public bool IsAiBusy { get { return _studio.IsAiActivityBusy; } }
+        public string CurrentAiPhaseText { get { return _studio.CurrentAiActivityPhaseText; } }
+
+        public event Action<bool, string> AiActivityChanged
+        {
+            add { _studio.AiActivityChanged += value; }
+            remove { _studio.AiActivityChanged -= value; }
+        }
+
+        public void RequestStopAiTurn()
+        {
+            _studio.RequestStopAiTurnFromHost();
+        }
+
+        // ---------------- IAiConversationBridge ----------------
+        public bool SendPromptToMainAi(string prompt, IList<string> attachmentPaths, bool autoSend)
+        {
+            return _studio.SubmitPromptFromPlugin(prompt, attachmentPaths, autoSend);
+        }
+
+        public bool IsMainAiConfigured()
+        {
+            return _studio.IsOnlineAiReady();
         }
 
         // ---------------- IPluginHost / IPluginHostV2 ----------------
@@ -386,6 +412,226 @@ partial class Studio
     static extern IntPtr SendMessage(IntPtr hWnd, int msg, IntPtr wParam, IntPtr lParam);
 
     public event Action<bool> AiPanelWideChanged;
+    public event Action<bool, string> AiActivityChanged;
+
+    bool lastBroadcastAiBusy = false;
+    string lastBroadcastAiPhase = "";
+
+    internal bool IsAiActivityBusy
+    {
+        get { return lastBroadcastAiBusy || IsAiTurnActive; }
+    }
+
+    internal string CurrentAiActivityPhaseText
+    {
+        get { return lastBroadcastAiPhase ?? ""; }
+    }
+
+    internal void RequestStopAiTurnFromHost()
+    {
+        if (win != null && !win.Dispatcher.HasShutdownStarted)
+        {
+            if (win.Dispatcher.CheckAccess())
+                CancelActiveAiTurn();
+            else
+                win.Dispatcher.BeginInvoke(new Action(delegate { CancelActiveAiTurn(); }));
+        }
+        else
+        {
+            CancelActiveAiTurn();
+        }
+    }
+
+    void WireAiActivityBroadcast()
+    {
+        if (aiOrchestrator == null)
+            return;
+
+        aiOrchestrator.Updated += delegate(AiTurnUpdate update)
+        {
+            if (update == null)
+                return;
+
+            if (update.Kind == AiTurnUpdateKind.ConversationReset
+                || update.Kind == AiTurnUpdateKind.ConversationRestored)
+            {
+                DispatchAiActivityChange(false, "");
+                return;
+            }
+
+            if (update.Kind == AiTurnUpdateKind.BusyChanged)
+            {
+                if (update.IsBusy)
+                {
+                    string startPhase = NormalizeAiPhaseText(update.StatusText, "正在分析需求…");
+                    DispatchAiActivityChange(true, startPhase);
+                }
+                else
+                {
+                    DispatchAiActivityChange(false, "");
+                }
+                return;
+            }
+
+            if (update.Kind == AiTurnUpdateKind.StatusChanged)
+            {
+                bool busy = update.IsBusy || IsAiTurnActive;
+                if (busy)
+                {
+                    string phase = NormalizeAiPhaseText(update.StatusText, lastBroadcastAiPhase);
+                    DispatchAiActivityChange(true, string.IsNullOrWhiteSpace(phase) ? "思考设计方案…" : phase);
+                }
+                else if (lastBroadcastAiBusy)
+                {
+                    DispatchAiActivityChange(false, "");
+                }
+                return;
+            }
+
+            if (update.Kind == AiTurnUpdateKind.StreamingUpdated
+                || update.Kind == AiTurnUpdateKind.EntryAdded
+                || update.Kind == AiTurnUpdateKind.EntryUpdated)
+            {
+                bool busy = update.IsBusy || (aiOrchestrator != null && aiOrchestrator.IsBusy);
+                if (!busy)
+                {
+                    if (lastBroadcastAiBusy && !IsAiTurnActive)
+                        DispatchAiActivityChange(false, "");
+                    return;
+                }
+
+                string derived = ExtractPhaseTextFromTurnUpdate(update);
+                if (!string.IsNullOrWhiteSpace(derived))
+                    DispatchAiActivityChange(true, derived);
+                else if (!lastBroadcastAiBusy)
+                    DispatchAiActivityChange(true, "思考设计方案…");
+            }
+        };
+    }
+
+    void DispatchAiActivityChange(bool isBusy, string phaseText)
+    {
+        string normalizedPhase = isBusy ? (phaseText ?? "").Trim() : "";
+        if (isBusy && string.IsNullOrEmpty(normalizedPhase))
+            normalizedPhase = "思考设计方案…";
+
+        Action apply = delegate
+        {
+            if (lastBroadcastAiBusy == isBusy
+                && string.Equals(lastBroadcastAiPhase, normalizedPhase, StringComparison.Ordinal))
+                return;
+
+            lastBroadcastAiBusy = isBusy;
+            lastBroadcastAiPhase = normalizedPhase;
+
+            Action<bool, string> handler = AiActivityChanged;
+            if (handler != null)
+            {
+                try { handler(isBusy, normalizedPhase); }
+                catch { }
+            }
+        };
+
+        if (win != null && !win.Dispatcher.HasShutdownStarted)
+        {
+            if (win.Dispatcher.CheckAccess())
+                apply();
+            else
+                win.Dispatcher.BeginInvoke(apply);
+        }
+        else
+        {
+            apply();
+        }
+    }
+
+    static string ExtractPhaseTextFromTurnUpdate(AiTurnUpdate update)
+    {
+        if (update == null)
+            return "";
+
+        AiChatEntry entry = update.Entry;
+        if (entry != null)
+        {
+            if (entry.OperationSteps != null && entry.OperationSteps.Count > 0)
+            {
+                for (int i = entry.OperationSteps.Count - 1; i >= 0; i--)
+                {
+                    AiOperationStep st = entry.OperationSteps[i];
+                    if (st != null && st.IsRunning)
+                    {
+                        string toolLabel = MapAiToolNameToCollabPhase(st.ToolName, st.DisplayLabel);
+                        if (!string.IsNullOrWhiteSpace(toolLabel))
+                            return toolLabel;
+                    }
+                }
+            }
+
+            if (entry.CardKind == AiCardKind.ToolTrace && !string.IsNullOrWhiteSpace(entry.ToolName))
+            {
+                string mapped = MapAiToolNameToCollabPhase(entry.ToolName, entry.Text);
+                if (!string.IsNullOrWhiteSpace(mapped))
+                    return mapped;
+            }
+
+            if (!string.IsNullOrWhiteSpace(entry.LiveStatusText))
+                return NormalizeAiPhaseText(entry.LiveStatusText, "");
+
+            if (entry.IsThinkingLive)
+                return "思考设计方案…";
+        }
+
+        if (!string.IsNullOrWhiteSpace(update.StatusText))
+            return NormalizeAiPhaseText(update.StatusText, "");
+
+        return "";
+    }
+
+    static string MapAiToolNameToCollabPhase(string toolName, string fallbackLabel)
+    {
+        if (!string.IsNullOrWhiteSpace(toolName))
+        {
+            string k = toolName.Trim().ToLowerInvariant();
+            if (k == "packdesign_inquire_brief") return "分析包装需求并拟定方案";
+            if (k == "packdesign_sync_dieline") return "同步当前包装刀线";
+            if (k == "packdesign_configure") return "调整包装设计与配色";
+            if (k == "packdesign_render_flat") return "渲染 2D 刀线平面稿";
+            if (k == "packdesign_generate_image") return "生成高清包装效果图";
+            if (k == "ui_inspect_workspace") return "复核画面细节与状态";
+            if (k == "dieline_generate" || k == "dieline_preview") return "生成包装刀线结构";
+            if (k == "dieline_update") return "调整包装刀线参数";
+            if (k == "dieline_inspect") return "检查包装刀线工艺";
+            if (k == "dieline_autofix") return "优化刀线结构工艺";
+            if (k == "dieline_recommend" || k == "dieline_search_boxes") return "匹配推荐包装盒型";
+            if (k == "dieline_export") return "导出包装刀线文件";
+        }
+
+        return NormalizeAiPhaseText(fallbackLabel, "");
+    }
+
+    static string NormalizeAiPhaseText(string raw, string fallback)
+    {
+        string s = (raw ?? "").Trim();
+        if (string.IsNullOrEmpty(s))
+            return fallback ?? "";
+        if (string.Equals(s, "就绪", StringComparison.Ordinal))
+            return fallback ?? "";
+
+        if (s.IndexOf("packdesign_inquire_brief", StringComparison.OrdinalIgnoreCase) >= 0)
+            return "分析包装需求并拟定方案";
+        if (s.IndexOf("packdesign_sync_dieline", StringComparison.OrdinalIgnoreCase) >= 0)
+            return "同步当前包装刀线";
+        if (s.IndexOf("packdesign_configure", StringComparison.OrdinalIgnoreCase) >= 0)
+            return "调整包装设计与配色";
+        if (s.IndexOf("packdesign_render_flat", StringComparison.OrdinalIgnoreCase) >= 0)
+            return "渲染 2D 刀线平面稿";
+        if (s.IndexOf("packdesign_generate_image", StringComparison.OrdinalIgnoreCase) >= 0)
+            return "生成高清包装效果图";
+
+        if (s.Length > 26)
+            s = s.Substring(0, 25) + "…";
+        return s;
+    }
 
     static Window focused;
     static readonly List<Studio> sessions = new List<Studio>();
@@ -588,6 +834,7 @@ partial class Studio
         // 5. Initialize AI tools & orchestrator
         workspaceTools = WorkspaceTools.Create(pluginHost, pluginManager);
         aiOrchestrator = new AiOrchestrator(pluginManager, settings, workspaceTools, null);
+        WireAiActivityBroadcast();
 
         // 6. Mount SINGLE unified AI view inside AiCompactHost (never duplicated!)
         unifiedAiView = BuildHomeView();

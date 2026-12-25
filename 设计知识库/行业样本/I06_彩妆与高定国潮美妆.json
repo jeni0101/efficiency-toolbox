@@ -1,0 +1,2059 @@
+{
+  "industry_id": "I06",
+  "industry_name": "彩妆与高定国潮美妆",
+  "industry_name_en": "Color Cosmetics, Couture & Neo-Chinese Beauty",
+  "sector": "美妆个护与香氛",
+  "plugin_category_mapping": "cosmetics",
+  "sample_count": 50,
+  "industry_aesthetic_dna": {
+    "dominant_styles": [
+      "高定雕塑可替换珠宝风（Heirloom Couture Refillable）",
+      "新中式非遗微雕国潮风（Neo-Chinese Heritage Craft）",
+      "清雅宋风现代留白彩妆（Modern Song Minimalism）",
+      "人体工学包容性触感派（Inclusive Ergonomic Design）",
+      "少女巴洛克浮雕收藏系（Rococo Collectible Fantasy）",
+      "先锋赛博金属与解构时装风（Avant-Garde Metallic Runway）"
+    ],
+    "signature_palettes": [
+      {
+        "name": "黛玉青绿与微金浮雕",
+        "ground": "#1E3B37",
+        "secondary": "#345952",
+        "accent": "#CFA863",
+        "ink": "#F5EFE3",
+        "usage_ratio": "56:22:14:8"
+      },
+      {
+        "name": "高定黑曜与香槟拉丝金",
+        "ground": "#161618",
+        "secondary": "#2E2E32",
+        "accent": "#C9A66B",
+        "ink": "#F7F4EE",
+        "usage_ratio": "60:18:14:8"
+      },
+      {
+        "name": "爱马仕橙与漆面米白",
+        "ground": "#F6F3ED",
+        "secondary": "#E25319",
+        "accent": "#C29B61",
+        "ink": "#1C1A19",
+        "usage_ratio": "58:24:10:8"
+      },
+      {
+        "name": "千禧粉雾与正红点缀",
+        "ground": "#F5D7DC",
+        "secondary": "#FFFFFF",
+        "accent": "#D62828",
+        "ink": "#1E191A",
+        "usage_ratio": "54:26:12:8"
+      },
+      {
+        "name": "宋韵玉白与远山藕荷",
+        "ground": "#F2EFEA",
+        "secondary": "#D8C9C3",
+        "accent": "#8F6F66",
+        "ink": "#292321",
+        "usage_ratio": "62:20:10:8"
+      },
+      {
+        "name": "液态银铬与电光紫灰",
+        "ground": "#DCDEE2",
+        "secondary": "#4B4E58",
+        "accent": "#8C6BB1",
+        "ink": "#141518",
+        "usage_ratio": "54:24:14:8"
+      }
+    ],
+    "typography_system": {
+      "cjk_display": "定制瘦金/宋体/篆刻融合标（如花西子、毛戈平、彩棠系典雅衬线），兼顾东方碑刻仪态与现代几何辨识",
+      "latin_display": "高对比度时装衬线（Didot、Bodoni、Ogg）或先锋加粗几何无衬线（Futura、Avant Garde、定制锐角标）",
+      "body": "精巧细体无衬线与等宽色号代码（如 01 Ivory / #M402），强调色号速查与成分精简",
+      "scale_ratio": 1.65,
+      "tracking_rule": "高定英文品牌字距 +0.12em 至 +0.24em 制造时装屋张力；色号编码清晰紧凑 +0.04em；国潮竖排中文保持字行呼吸比 1:1.6"
+    },
+    "grid_and_whitespace": {
+      "recommended_grid": "对称高定珠宝展柜网格 / 非对称时装画报拼贴网格 / 东方窗格多宝格网格",
+      "margin_pct": 9.5,
+      "whitespace_pct_range": [
+        30,
+        56
+      ],
+      "focal_area_pct": 38
+    },
+    "box_structures": [
+      "重工漆面磁吸翻盖唇膏硬盒（Lacquer Magnetic Box）",
+      "仿古书匣/宋韵多宝格分层礼盒（Scroll/Booklet Collector Box）",
+      "金属外壳可替换口红芯结构（Heirloom Refillable Metal Case）",
+      "高透亚克力立体浮雕眼影盘（Sculpted Relief Compact）",
+      "人体工学防滑球盖液体腮红盒（Ergonomic Easy-Grip Box）",
+      "滑盖金属香烟盒式铝制彩妆匣（Cigarette-Case Compact）",
+      "三角形/棱镜异形折纸卡盒（Geometric Prism Carton）",
+      "透明泡泡袋/拉链塑封彩妆体验包（Padded Bubble Pouch）"
+    ],
+    "craft_finishes": [
+      "多层深度 3D 立体微雕模具 + 双色注塑浮雕（Micro-Carved Relief）",
+      "高定烤漆与 Saffiano 十字压纹皮革覆面（Lacquer / Leatherette）",
+      "宋锦/植绒/丝绸织物包覆盒面工艺（Brocade / Flocking）",
+      "电镀古金/液态铬/阳极氧化铝件（Vacuum Metallization / Anodized）",
+      "激光全息镭射烫金与局部光油对比（Holographic Foil / Spot UV）",
+      "软触感硅胶涂层防滑握持工艺（Tactile Silicone Grip）",
+      "精细开窗展现色号真实膏体/亮片质感",
+      "哑光压凹与防伪钢印徽标"
+    ],
+    "compliance_icons": [
+      "色号名与色块直观贴标（Shade Swatch & Code）",
+      "PAO 开封使用期限图标（6M / 12M / 24M）",
+      "无障碍易开认证（Arthritis Foundation Ease of Use 等）",
+      "净含量（Net Wt. 3.5 g / 0.12 oz.）与批号喷码",
+      "纯素/无动物实验标（Cruelty-Free / Vegan）",
+      "可替换内芯指引箭头（Refill Instruction Icon）"
+    ],
+    "anti_patterns": [
+      "避免国潮设计生搬硬套大红大黄龙凤剪纸而缺乏当代工艺克制与色彩高级感",
+      "避免重工电镀塑料外壳手感轻飘空心、卡扣松动或指纹油污灾难",
+      "避免色号标识字号过小藏在盒底，导致零售货架和电商盲选困难",
+      "避免忽视手部障碍、美甲用户及低视力人群的开启阻尼与字标对比度",
+      "避免过度不可拆解复合亮片卡纸盒无法回收造成环保差评"
+    ],
+    "prompt_keywords_zh": [
+      "高定金属可替换唇膏",
+      "新中式微雕浮雕",
+      "宋韵清雅留白",
+      "黑金漆面磁吸盒",
+      "立体几何建筑感外壳",
+      "巴洛克浮雕少女收集",
+      "人体工学包容性设计",
+      "丝绒织物与哑光烫金",
+      "时装屋大片光影",
+      "高对比衬线字标",
+      "色号色卡可视化",
+      "珠宝级开合仪式感"
+    ],
+    "prompt_keywords_en": [
+      "couture refillable metal lipstick case",
+      "sculpted micro-relief compact",
+      "neo-chinese heritage beauty packaging",
+      "modern song dynasty minimalism",
+      "ergonomic inclusive makeup packaging",
+      "luxury lacquered magnetic gift box",
+      "saffiano leatherette embossed cosmetic",
+      "chrome avant-garde runway beauty",
+      "heirloom aluminum vanity object",
+      "high-contrast fashion serif typography",
+      "tactile silicone grip matte finish",
+      "collectible art-object palette"
+    ]
+  },
+  "samples": [
+    {
+      "id": "I06-001",
+      "rank": 1,
+      "project_name": "Tilt Beauty 关节炎友好包容性彩妆全线",
+      "brand": "Tilt Beauty",
+      "studio_or_designer": "Established (NYC)",
+      "source_platform": "Pentawards / Dieline",
+      "year_or_award": "2025 Pentawards Diamond (Best of Show)",
+      "region": "USA",
+      "box_structure": "软磁缓闭防滑握持彩妆管与清晰高对比纸盒",
+      "style_archetype": "包容性人体工学奢简风",
+      "palette": {
+        "ground_hex": "#F7F3EE",
+        "secondary_hex": "#D8C6B8",
+        "accent_hex": "#B54632",
+        "ink_hex": "#181514",
+        "ratio": "58:22:12:8"
+      },
+      "typography": {
+        "hierarchy": "高对比粗体易读品名 > 大字号盲视友好说明 > 品牌标",
+        "font_style": "高可读圆润几何无衬线",
+        "scale_ratio": 1.65
+      },
+      "layout": {
+        "grid_type": "无障碍清晰分级网格",
+        "whitespace_pct": 52,
+        "focal_pct": 30,
+        "margin_pct": 11.0
+      },
+      "hero_visual": "短柄防抖睫毛膏刷杆与硅胶柔雾握持面，兼具高定颜值与全球首个关节炎基金会认证",
+      "craft_materials": [
+        "触感防滑硅胶涂层",
+        "低阻尼软磁闭合",
+        "高对比大豆油墨卡纸",
+        "人体工学加粗握柄"
+      ],
+      "aesthetic_takeaway": "证明无障碍包容设计绝不等同于丑陋医疗辅具，而能直接斩获全球包装最高钻石大奖。",
+      "anti_pattern_avoided": "避免了传统纤细光滑金属管对手部疼痛、手抖及低视力人群的极不友好。"
+    },
+    {
+      "id": "I06-002",
+      "rank": 2,
+      "project_name": "Hatice Schmidt 实心铝制传家宝彩妆系列",
+      "brand": "Hatice Schmidt",
+      "studio_or_designer": "Established (NYC)",
+      "source_platform": "Pentawards",
+      "year_or_award": "2025 Pentawards Gold & Silver",
+      "region": "Germany / USA",
+      "box_structure": "仿复古烟盒实心铝制可替换唇膏与彩妆匣",
+      "style_archetype": "金属雕塑传家宝奢华风",
+      "palette": {
+        "ground_hex": "#D7D9DC",
+        "secondary_hex": "#242528",
+        "accent_hex": "#B89A67",
+        "ink_hex": "#141416",
+        "ratio": "54:24:14:8"
+      },
+      "typography": {
+        "hierarchy": "镌刻极简标 > 锐利工业倒角面",
+        "font_style": "冷峻现代无衬线",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "极简建筑几何居中网格",
+        "whitespace_pct": 58,
+        "focal_pct": 28,
+        "margin_pct": 12.0
+      },
+      "hero_visual": "如复古银质香烟盒般沉重冰凉、可终身保留替换的实心CNC铝匣",
+      "craft_materials": [
+        "100% 实心可回收铝",
+        "精密倒角拉丝/镜面",
+        "可替换彩妆内芯",
+        "FSC 哑光黑盒"
+      ],
+      "aesthetic_takeaway": "把快消彩妆升维为可以传代的随身金属饰品，根本性扭转一次性塑料寿命。",
+      "anti_pattern_avoided": "避免了轻飘空心的电镀 ABS 塑料假装贵金属。"
+    },
+    {
+      "id": "I06-003",
+      "rank": 3,
+      "project_name": "Sarah Creal Beauty 熟龄高奢玩味彩妆",
+      "brand": "Sarah Creal Beauty",
+      "studio_or_designer": "Established (NYC)",
+      "source_platform": "Pentawards",
+      "year_or_award": "2024 Gold Winner (Body, Health & Beauty)",
+      "region": "USA",
+      "box_structure": "重磅漆感金属外壳配机智文案彩盒",
+      "style_archetype": "摩登成熟风趣奢华风",
+      "palette": {
+        "ground_hex": "#F5EFE6",
+        "secondary_hex": "#1D2B24",
+        "accent_hex": "#C47D3E",
+        "ink_hex": "#1B1918",
+        "ratio": "56:22:14:8"
+      },
+      "typography": {
+        "hierarchy": "典雅衬线大标 > 机智趣味产品副名",
+        "font_style": "高雅编辑衬线 + 无衬线",
+        "scale_ratio": 1.62
+      },
+      "layout": {
+        "grid_type": "时尚杂志标题对称网格",
+        "whitespace_pct": 48,
+        "focal_pct": 32,
+        "margin_pct": 10.0
+      },
+      "hero_visual": "兼具沉厚珠宝手感的深绿/琥珀色器皿与“Firm Offer”等幽默自信命名",
+      "craft_materials": [
+        "重质金属包覆外壳",
+        "哑光珠光特种卡",
+        "细腻局部烫金"
+      ],
+      "aesthetic_takeaway": "服务 40+ 女性不必沉闷或医疗化，优雅份量感与幽默松弛感兼具最具杀伤力。",
+      "anti_pattern_avoided": "避免了抗老彩妆常见的焦虑感紧绷医学风。"
+    },
+    {
+      "id": "I06-004",
+      "rank": 4,
+      "project_name": "WYN BEAUTY Serena Williams 运动美学彩妆",
+      "brand": "WYN BEAUTY",
+      "studio_or_designer": "Front Row",
+      "source_platform": "Dieline Awards",
+      "year_or_award": "2025 1st Place (Beauty & Cosmetics)",
+      "region": "USA",
+      "box_structure": "流线动感网球荧光绿筒身与鲜明彩盒",
+      "style_archetype": "活力运动奢潮风",
+      "palette": {
+        "ground_hex": "#DDF03C",
+        "secondary_hex": "#1B2E22",
+        "accent_hex": "#FFFFFF",
+        "ink_hex": "#121714",
+        "ratio": "52:26:12:10"
+      },
+      "typography": {
+        "hierarchy": "动感粗黑 WYN 标志 > 醒目运动线条",
+        "font_style": "现代宽体几何无衬线",
+        "scale_ratio": 1.72
+      },
+      "layout": {
+        "grid_type": "高能量色块对称网格",
+        "whitespace_pct": 36,
+        "focal_pct": 42,
+        "margin_pct": 8.0
+      },
+      "hero_visual": "标志性网球荧光黄绿与深墨绿对撞，将塞雷娜冠军能量注入日常持妆管身",
+      "craft_materials": [
+        "柔触感高饱和色母外壳",
+        "可回收铝/PP组件",
+        "高遮盖专色印刷"
+      ],
+      "aesthetic_takeaway": "从创始人最具辨识度的网球文化色提取超级视觉符号，瞬间穿透同质化裸色货架。",
+      "anti_pattern_avoided": "避免了明星彩妆盲目跟风复制米白极简而丧失个人辨识度。"
+    },
+    {
+      "id": "I06-005",
+      "rank": 5,
+      "project_name": "Hermès Beauty Rouge Hermès 可替换口红",
+      "brand": "Hermès（爱马仕）",
+      "studio_or_designer": "Pierre Hardy / Hermès Design",
+      "source_platform": "Global Luxury Benchmark",
+      "year_or_award": "Couture Beauty Icon",
+      "region": "France",
+      "box_structure": "爱马仕橙硬礼盒配三段拼色漆面磁吸金属管",
+      "style_archetype": "包豪斯撞色建筑高定风",
+      "palette": {
+        "ground_hex": "#F4F1EC",
+        "secondary_hex": "#E35318",
+        "accent_hex": "#C49D60",
+        "ink_hex": "#181615",
+        "ratio": "54:24:14:8"
+      },
+      "typography": {
+        "hierarchy": "顶盖浮雕藏书票徽标 > 极简无字漆面管身",
+        "font_style": "经典法式衬线",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "三段黄金比例色块堆叠",
+        "whitespace_pct": 54,
+        "focal_pct": 32,
+        "margin_pct": 11.5
+      },
+      "hero_visual": "由皮埃尔·哈迪操刀的拉丝金、黑漆与白漆三段撞色柱体，隐喻马术与漆艺",
+      "craft_materials": [
+        "手工拉丝漆面黄铜",
+        "可替换唇膏金属芯",
+        "棉质防尘布套",
+        "标志性橙色特种纸硬盒"
+      ],
+      "aesthetic_takeaway": "去掉表面一切多余文字，仅靠三段漆色比例、磁吸清脆声与顶盖徽标定义终极彩妆器物。",
+      "anti_pattern_avoided": "避免了满管堆砌品牌 Logo 与不可替换一次性管芯。"
+    },
+    {
+      "id": "I06-006",
+      "rank": 6,
+      "project_name": "Chanel 31 Le Rouge 菱格切面玻璃唇膏",
+      "brand": "CHANEL",
+      "studio_or_designer": "Chanel Parfums Beauté / Waltersperger",
+      "source_platform": "PCD Innovation Awards",
+      "year_or_award": "2024 PCD Innovation Award Winner",
+      "region": "France",
+      "box_structure": "十二切面高透棱镜玻璃唇膏管配精装礼盒",
+      "style_archetype": "建筑镜面奢品典藏风",
+      "palette": {
+        "ground_hex": "#F7F5F2",
+        "secondary_hex": "#161618",
+        "accent_hex": "#A91F2E",
+        "ink_hex": "#141416",
+        "ratio": "52:26:14:8"
+      },
+      "typography": {
+        "hierarchy": "金色刻蚀 CHANEL 细字 > 玻璃切面折射光影",
+        "font_style": "香奈儿经典无衬线",
+        "scale_ratio": 1.5
+      },
+      "layout": {
+        "grid_type": "镜面棱柱垂直对称网格",
+        "whitespace_pct": 56,
+        "focal_pct": 30,
+        "margin_pct": 12.0
+      },
+      "hero_visual": "灵感源自康朋街 31 号旋转镜梯的多切面水晶感可替换玻璃外壳",
+      "craft_materials": [
+        "精密多面切割玻璃管",
+        "阳极氧化金内芯替换装",
+        "哑光黑金特种盒"
+      ],
+      "aesthetic_takeaway": "历经四年研发突破玻璃公差，将建筑空间意象微缩为掌心可触碰的唇膏管。",
+      "anti_pattern_avoided": "避免了脆性玻璃过度厚重失去随身携带实用性。"
+    },
+    {
+      "id": "I06-007",
+      "rank": 7,
+      "project_name": "Dior Rouge Premier 高定景德/利摩日瓷管唇膏",
+      "brand": "Parfums Christian Dior",
+      "studio_or_designer": "Maison Bernardaud / Dior Design",
+      "source_platform": "PCD Innovation Awards",
+      "year_or_award": "2024 PCD Innovation Award Winner",
+      "region": "France",
+      "box_structure": "手绘茹伊印花利摩日白瓷外壳配高定织盒",
+      "style_archetype": "工艺复兴瓷艺高定风",
+      "palette": {
+        "ground_hex": "#F8F6F1",
+        "secondary_hex": "#B58D63",
+        "accent_hex": "#8F1E2B",
+        "ink_hex": "#211B18",
+        "ratio": "58:20:14:8"
+      },
+      "typography": {
+        "hierarchy": "18K金边 Dior 印记 > 钴蓝/金细线茹伊纹",
+        "font_style": "迪奥经典衬线体",
+        "scale_ratio": 1.52
+      },
+      "layout": {
+        "grid_type": "对称古典瓷器卷轴网格",
+        "whitespace_pct": 48,
+        "focal_pct": 34,
+        "margin_pct": 10.5
+      },
+      "hero_visual": "携手法国皇家瓷厂 Bernardaud 烧制的轻盈可替换茹伊印花白瓷唇膏管",
+      "craft_materials": [
+        "利摩日硬质白瓷",
+        "18K 镀金装饰环",
+        "可替换膏体芯",
+        "织物衬里礼盒"
+      ],
+      "aesthetic_takeaway": "跨界千年瓷艺非遗，把口红管做成真正具有收藏拍卖价值的微型瓷器。",
+      "anti_pattern_avoided": "避免了塑料喷瓷漆造成的廉价反光与易刮花。"
+    },
+    {
+      "id": "I06-008",
+      "rank": 8,
+      "project_name": "Rouge Dior 烈艳蓝金全新可替换结构升级",
+      "brand": "Parfums Christian Dior",
+      "studio_or_designer": "Dior Parfums Design Studio",
+      "source_platform": "PCD Innovation Awards",
+      "year_or_award": "2025 PCD Innovation Award Winner",
+      "region": "France",
+      "box_structure": "磁吸藤格纹黑银腰封可替换管与环保蓝黑盒",
+      "style_archetype": "经典时装符号轻奢重塑风",
+      "palette": {
+        "ground_hex": "#181A20",
+        "secondary_hex": "#30343E",
+        "accent_hex": "#C8CCD4",
+        "ink_hex": "#F5F6F8",
+        "ratio": "60:20:12:8"
+      },
+      "typography": {
+        "hierarchy": "银色藤格纹浮雕腰带 > 极简 CD 标识",
+        "font_style": "经典时装几何衬线",
+        "scale_ratio": 1.58
+      },
+      "layout": {
+        "grid_type": "束腰时装垂直比例网格",
+        "whitespace_pct": 50,
+        "focal_pct": 32,
+        "margin_pct": 10.5
+      },
+      "hero_visual": "经典银色藤格纹腰环包裹高光磁吸漆黑管身，无缝实现一键替换",
+      "craft_materials": [
+        "精密磁吸闭锁结构",
+        "可替换唇膏芯",
+        "FSC 减重压纹盒"
+      ],
+      "aesthetic_takeaway": "将经典时装包袋藤格纹符号与环保替换卡扣无缝结合，巩固国民级奢品口红地位。",
+      "anti_pattern_avoided": "避免了每次回购连带丢弃沉重磁吸外壳的巨大浪费。"
+    },
+    {
+      "id": "I06-009",
+      "rank": 9,
+      "project_name": "Prada Beauty 三角标再生尼龙/十字纹彩妆线",
+      "brand": "Prada Beauty",
+      "studio_or_designer": "Homework (Denmark) / Prada Design",
+      "source_platform": "Homework Portfolio / Luxury Launch",
+      "year_or_award": "2023–2024 Luxury Launch Icon",
+      "region": "Italy / Denmark",
+      "box_structure": "银色磁吸可替换三角唇膏与 Saffiano 纹外盒",
+      "style_archetype": "工业理性时装屋先锋风",
+      "palette": {
+        "ground_hex": "#DCE0DE",
+        "secondary_hex": "#B4D0C2",
+        "accent_hex": "#171717",
+        "ink_hex": "#111111",
+        "ratio": "52:24:14:10"
+      },
+      "typography": {
+        "hierarchy": "标志性 Prada 三角徽标 > 冷静宽距衬线",
+        "font_style": "普拉达定制高冷衬线",
+        "scale_ratio": 1.6
+      },
+      "layout": {
+        "grid_type": "几何三角锚点对称网格",
+        "whitespace_pct": 52,
+        "focal_pct": 30,
+        "margin_pct": 11.0
+      },
+      "hero_visual": "棱角分明的拉丝银色方管与清冷薄荷绿外盒、标志性三角切面膏体",
+      "craft_materials": [
+        "阳极氧化拉丝银",
+        "Saffiano 十字纹压印特种纸",
+        "可替换铝制内芯"
+      ],
+      "aesthetic_takeaway": "把时装屋标志性尼龙、薄荷绿与倒三角几何彻底翻译为彩妆的触感与开合逻辑。",
+      "anti_pattern_avoided": "避免了奢牌彩妆一味扎堆“黑管金边”同质化。"
+    },
+    {
+      "id": "I06-010",
+      "rank": 10,
+      "project_name": "Fenty Beauty 标志性六边形磁吸彩妆体系",
+      "brand": "Fenty Beauty",
+      "studio_or_designer": "Established (NYC)",
+      "source_platform": "Established Portfolio / Global Icon",
+      "year_or_award": "Global Inclusive Beauty Icon",
+      "region": "USA",
+      "box_structure": "可吸附拼接六棱柱修容棒与哑光白粉底盒",
+      "style_archetype": "现代多元街头奢潮风",
+      "palette": {
+        "ground_hex": "#F8F3EF",
+        "secondary_hex": "#DFC3BC",
+        "accent_hex": "#1A1A1A",
+        "ink_hex": "#141414",
+        "ratio": "56:24:12:8"
+      },
+      "typography": {
+        "hierarchy": "反白/全黑倒置 FENTY 标识 > 40+ 精准色号标",
+        "font_style": "高张力定制几何无衬线",
+        "scale_ratio": 1.72
+      },
+      "layout": {
+        "grid_type": "六边形蜂巢模块化布局",
+        "whitespace_pct": 46,
+        "focal_pct": 34,
+        "margin_pct": 9.5
+      },
+      "hero_visual": "内嵌磁铁可像积木般整齐吸附排列的六边形修容棒，兼顾收纳乐趣与辨识度",
+      "craft_materials": [
+        "软触感哑光蜜桃裸壳",
+        "内置吸附磁铁",
+        "高对比色号开窗纸盒"
+      ],
+      "aesthetic_takeaway": "一个令人上瘾的磁吸蜂巢几何形体，让全系底妆在化妆包里自动成为品牌陈列墙。",
+      "anti_pattern_avoided": "避免了深浅 50 色底妆缺乏直观外包装色标体系。"
+    },
+    {
+      "id": "I06-011",
+      "rank": 11,
+      "project_name": "Glossier 标志性千禧粉气泡袋与极简彩妆管",
+      "brand": "Glossier",
+      "studio_or_designer": "Leslie David Studio / Glossier In-House",
+      "source_platform": "Global Cult Beauty",
+      "year_or_award": "DTC Beauty Packaging Icon",
+      "region": "USA",
+      "box_structure": "可复用红色拉链粉红气泡袋配极简白盒",
+      "style_archetype": "松弛千禧粉日常极简风",
+      "palette": {
+        "ground_hex": "#F7DCE0",
+        "secondary_hex": "#FFFFFF",
+        "accent_hex": "#D72638",
+        "ink_hex": "#1A1A1A",
+        "ratio": "50:30:12:8"
+      },
+      "typography": {
+        "hierarchy": "简洁无衬线全小写 > 幽默表情贴纸与手绘",
+        "font_style": "人文几何无衬线（Apercu 气质）",
+        "scale_ratio": 1.52
+      },
+      "layout": {
+        "grid_type": "轻松居留白日常网格",
+        "whitespace_pct": 54,
+        "focal_pct": 28,
+        "margin_pct": 11.0
+      },
+      "hero_visual": "像美术颜料般的软管腮红 Cloud Paint 与标志性可复用粉红气泡袋",
+      "craft_materials": [
+        "哑光柔触塑料软管",
+        "PVC/再生PE气泡复用袋",
+        "轻涂布哑光纸盒"
+      ],
+      "aesthetic_takeaway": "通过低成本但极具社交分享欲的气泡袋开箱体验，定义了整个十年 DTC 美妆美学。",
+      "anti_pattern_avoided": "避免了传统百货彩妆沉重冰冷的“高不可攀”距离感。"
+    },
+    {
+      "id": "I06-012",
+      "rank": 12,
+      "project_name": "Rare Beauty 球形易握液体腮红与底妆系列",
+      "brand": "Rare Beauty",
+      "studio_or_designer": "Rare Beauty In-House / Packaging Engineers",
+      "source_platform": "Accessibility Beauty Benchmark",
+      "year_or_award": "Cult Inclusive Design Icon",
+      "region": "USA",
+      "box_structure": "扁平球顶易旋盖液体腮红瓶配暖藕粉纸盒",
+      "style_archetype": "温暖包容人体工学极简风",
+      "palette": {
+        "ground_hex": "#F6ECEA",
+        "secondary_hex": "#DEC1B9",
+        "accent_hex": "#9F5A54",
+        "ink_hex": "#2A201E",
+        "ratio": "56:24:12:8"
+      },
+      "typography": {
+        "hierarchy": "圆润优雅衬线 Rare > 温和英文色号名",
+        "font_style": "柔和现代衬线",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "居中圆润比例网格",
+        "whitespace_pct": 52,
+        "focal_pct": 30,
+        "margin_pct": 11.0
+      },
+      "hero_visual": "顶盖采用贴合掌心的平滑球形切面设计，极大减轻手部扭转压力",
+      "craft_materials": [
+        "哑光裸粉注塑盖",
+        "防碎加厚透明玻璃/塑料管",
+        "FSC 环保卡纸"
+      ],
+      "aesthetic_takeaway": "包容性设计本身成为最温柔的品牌辨识度，赋予圆球盖极高情感温度。",
+      "anti_pattern_avoided": "避免了过小过滑的圆柱旋盖令指甲油或关节不适者抓握困难。"
+    },
+    {
+      "id": "I06-013",
+      "rank": 13,
+      "project_name": "Isamaya Beauty 前卫雕塑异形唇膏与眼盘",
+      "brand": "Isamaya Beauty",
+      "studio_or_designer": "Mazarine Design (Paris)",
+      "source_platform": "Mazarine Portfolio / High Fashion",
+      "year_or_award": "Avant-Garde Beauty Icon",
+      "region": "UK / France",
+      "box_structure": "仿生金属/机械结构异形管与暗黑艺术硬盒",
+      "style_archetype": "暗黑超现实先锋时装风",
+      "palette": {
+        "ground_hex": "#171719",
+        "secondary_hex": "#6E7278",
+        "accent_hex": "#9C1C22",
+        "ink_hex": "#EDEDEE",
+        "ratio": "58:22:12:8"
+      },
+      "typography": {
+        "hierarchy": "哥特感拉长锐角字标 > 雕塑主体阴影",
+        "font_style": "先锋定制尖锐无衬线",
+        "scale_ratio": 1.7
+      },
+      "layout": {
+        "grid_type": "剧场式居中雕塑布局",
+        "whitespace_pct": 46,
+        "focal_pct": 38,
+        "margin_pct": 10.0
+      },
+      "hero_visual": "挑战传统彩妆规整圆柱的液态金属浮雕、穿孔与解剖学机械感造型",
+      "craft_materials": [
+        "重铸电镀锌合金件",
+        "深黑软触哑光硬盒",
+        "高精度局部金属 UV"
+      ],
+      "aesthetic_takeaway": "将彩妆包装彻底解放为当代地下艺术与高定时装秀场雕塑。",
+      "anti_pattern_avoided": "避免了千篇一律讨好大众的温柔马卡龙塑料盘。"
+    },
+    {
+      "id": "I06-014",
+      "rank": 14,
+      "project_name": "Gucci Beauty 复古印花瓷感口红与粉饼",
+      "brand": "Gucci Beauty",
+      "studio_or_designer": "Gucci Creative Direction / Coty",
+      "source_platform": "Global Luxury Benchmark",
+      "year_or_award": "Vintage Maximalist Icon",
+      "region": "Italy",
+      "box_structure": "细竖坑纹镀金管身与复古碎花绿/粉硬盒",
+      "style_archetype": "折衷主义复古壁纸繁复风",
+      "palette": {
+        "ground_hex": "#96C4BE",
+        "secondary_hex": "#E3C1C9",
+        "accent_hex": "#C8A152",
+        "ink_hex": "#1C1A19",
+        "ratio": "44:26:20:10"
+      },
+      "typography": {
+        "hierarchy": "经典 GUCCI 宽距衬线 > 复古碎花边缘画框",
+        "font_style": "古典罗马衬线",
+        "scale_ratio": 1.56
+      },
+      "layout": {
+        "grid_type": "满版植物印花画框网格",
+        "whitespace_pct": 28,
+        "focal_pct": 44,
+        "margin_pct": 7.5
+      },
+      "hero_visual": "致敬 1950 年代好莱坞梳妆台的松石绿陶瓷漆管与精密竖纹拉丝金管",
+      "craft_materials": [
+        "竖条纹雕花黄铜管",
+        "仿瓷烤漆涂装",
+        "满版复古印花特种纸盒"
+      ],
+      "aesthetic_takeaway": "用极致的戏剧复古美学和丰富纹理打破性冷淡垄断，唤起收集欲。",
+      "anti_pattern_avoided": "避免了繁复印花却缺少精致金属竖纹与精准框线收口导致土气。"
+    },
+    {
+      "id": "I06-015",
+      "rank": 15,
+      "project_name": "Pat McGrath Labs 亮片袋与黄金巴洛克唇膏",
+      "brand": "Pat McGrath Labs",
+      "studio_or_designer": "Concrete (Canada) / Pat McGrath Studio",
+      "source_platform": "Luxury Beauty Archive",
+      "year_or_award": "Editorial Couture Icon",
+      "region": "USA / UK",
+      "box_structure": "金属浮雕金唇漆黑管与亮片塑封手包袋",
+      "style_archetype": "秀场超现实金唇华丽风",
+      "palette": {
+        "ground_hex": "#0E0E10",
+        "secondary_hex": "#D4AF37",
+        "accent_hex": "#8B111C",
+        "ink_hex": "#F8F6F2",
+        "ratio": "58:24:10:8"
+      },
+      "typography": {
+        "hierarchy": "立体浮雕金唇徽标 > 衬线高对比黑底白字",
+        "font_style": "奢华高对比衬线",
+        "scale_ratio": 1.68
+      },
+      "layout": {
+        "grid_type": "图腾居中黑金剧场网格",
+        "whitespace_pct": 42,
+        "focal_pct": 40,
+        "margin_pct": 9.0
+      },
+      "hero_visual": "令人过目不忘的立体黄金双唇卡扣配漆黑重磅管身与闪烁亮片外袋",
+      "craft_materials": [
+        "电镀黄金双唇立体饰件",
+        "钢琴烤漆黑壳",
+        "特种全息卡纸礼盒"
+      ],
+      "aesthetic_takeaway": "用单一极具辨识度的超现实器官图腾（金唇）制造无可替代的品牌签名。",
+      "anti_pattern_avoided": "避免了空泛字母堆叠缺乏秀场视觉震撼力。"
+    },
+    {
+      "id": "I06-016",
+      "rank": 16,
+      "project_name": "Westman Atelier 哑光金属磁吸底妆棒",
+      "brand": "Westman Atelier",
+      "studio_or_designer": "Westman Atelier Creative",
+      "source_platform": "Clean Luxury Benchmark",
+      "year_or_award": "Mindful Luxury Icon",
+      "region": "USA",
+      "box_structure": "冰冷重磅哑光灰粉磁吸底妆棒与素雅卡盒",
+      "style_archetype": "低饱和有机静音奢华风",
+      "palette": {
+        "ground_hex": "#F3EFE9",
+        "secondary_hex": "#C8A6A4",
+        "accent_hex": "#5E5A58",
+        "ink_hex": "#1F1E1D",
+        "ratio": "56:24:12:8"
+      },
+      "typography": {
+        "hierarchy": "极简竖向衬线排版 > 柔雾金属反光",
+        "font_style": "优雅现代衬线",
+        "scale_ratio": 1.48
+      },
+      "layout": {
+        "grid_type": "竖向极简留白网格",
+        "whitespace_pct": 58,
+        "focal_pct": 26,
+        "margin_pct": 12.0
+      },
+      "hero_visual": "哑光雾粉与重金属底托结合的沉静磁吸棒，握感温凉如护肤玉石",
+      "craft_materials": [
+        "重质合金内芯",
+        "Soft-Touch 环保哑光涂层",
+        "FSC 未覆膜纸盒"
+      ],
+      "aesthetic_takeaway": "将清洁美妆与顶奢重质手感统一，用柔和金属色取代传统冷酷黑金。",
+      "anti_pattern_avoided": "避免了纯素洁净彩妆流于简陋纸筒与塑料薄壳。"
+    },
+    {
+      "id": "I06-017",
+      "rank": 17,
+      "project_name": "Merit 极简琥珀玳瑁纹轻奢五分钟彩妆",
+      "brand": "MERIT",
+      "studio_or_designer": "MERIT In-House Design",
+      "source_platform": "Minimalist Beauty Icon",
+      "year_or_award": "Quiet Luxury Benchmark",
+      "region": "USA",
+      "box_structure": "纤长椭圆金棕口红与哑光奶油色抽拉盒",
+      "style_archetype": "老钱极简通勤奢华风",
+      "palette": {
+        "ground_hex": "#F5F2EC",
+        "secondary_hex": "#3B2F2A",
+        "accent_hex": "#C5A059",
+        "ink_hex": "#1E1A18",
+        "ratio": "60:20:12:8"
+      },
+      "typography": {
+        "hierarchy": "高雅宽字距衬线 MERIT > 细长留白比例",
+        "font_style": "纤细现代罗马衬线",
+        "scale_ratio": 1.54
+      },
+      "layout": {
+        "grid_type": "精致修长垂直居中网格",
+        "whitespace_pct": 60,
+        "focal_pct": 26,
+        "margin_pct": 12.5
+      },
+      "hero_visual": "透明琥珀黄/深褐亚克力与拉丝金底座构成的精致修长椭圆管身",
+      "craft_materials": [
+        "高比例再生塑料",
+        "透明琥珀染色壳体",
+        "FSC 再生棉卡",
+        "极细烫金"
+      ],
+      "aesthetic_takeaway": "克制的“极简暖棕+香槟金”在年轻职场女性中迅速构建“不费力的高级感”。",
+      "anti_pattern_avoided": "避免了过度繁复的多层彩妆礼盒浪费与视觉疲劳。"
+    },
+    {
+      "id": "I06-018",
+      "rank": 18,
+      "project_name": "Simihaze Beauty 雕塑感立体异形唇膏匣",
+      "brand": "SIMIHAZE BEAUTY",
+      "studio_or_designer": "Simi & Haze Khadra Creative",
+      "source_platform": "Cult Avant-Garde Beauty",
+      "year_or_award": "Sculptural Makeup Icon",
+      "region": "USA",
+      "box_structure": "起伏有机波浪雕塑哑光盒与未来感外包",
+      "style_archetype": "未来主义有机雕塑玩具风",
+      "palette": {
+        "ground_hex": "#EFE9E2",
+        "secondary_hex": "#C52B36",
+        "accent_hex": "#E2B2BD",
+        "ink_hex": "#1A1617",
+        "ratio": "52:24:16:8"
+      },
+      "typography": {
+        "hierarchy": "极简弧形凹刻标识 > 波浪曲面阴影焦点",
+        "font_style": "现代胖圆几何无衬线",
+        "scale_ratio": 1.58
+      },
+      "layout": {
+        "grid_type": "雕塑异形重心居中布局",
+        "whitespace_pct": 50,
+        "focal_pct": 36,
+        "margin_pct": 10.5
+      },
+      "hero_visual": "宛如双唇雕塑与现代抽象摆件的软触哑光双弧形盒盖，可直接作为时尚配饰",
+      "craft_materials": [
+        "一体注塑雕塑感外壳",
+        "细腻橡胶哑光喷漆",
+        "可替换内芯卡槽"
+      ],
+      "aesthetic_takeaway": "通过彻底打破圆柱与方形常规轮廓，使每件彩妆都自带极高街头摄影传播力。",
+      "anti_pattern_avoided": "避免了扁平普通公模粉饼盒在社交媒体淹没无声。"
+    },
+    {
+      "id": "I06-019",
+      "rank": 19,
+      "project_name": "Victoria Beckham Beauty 玳瑁纹高定黄铜彩妆",
+      "brand": "Victoria Beckham Beauty",
+      "studio_or_designer": "Métier Creative / Sui Generis Cartel",
+      "source_platform": "Métier Creative Portfolio",
+      "year_or_award": "Clean Luxury Icon",
+      "region": "UK / USA",
+      "box_structure": "哑光琥珀玳瑁纹黄铜眼影盘与极简白黑盒",
+      "style_archetype": "英伦极简高智奢华风",
+      "palette": {
+        "ground_hex": "#F7F5F0",
+        "secondary_hex": "#3C291E",
+        "accent_hex": "#B48F55",
+        "ink_hex": "#171514",
+        "ratio": "56:24:12:8"
+      },
+      "typography": {
+        "hierarchy": "极简细衬线 VB > 经典玳瑁纹理框",
+        "font_style": "纤细高冷现代衬线",
+        "scale_ratio": 1.52
+      },
+      "layout": {
+        "grid_type": "对称矩形宝石框网格",
+        "whitespace_pct": 54,
+        "focal_pct": 30,
+        "margin_pct": 11.5
+      },
+      "hero_visual": "标志性复刻 70 年代墨镜的琥珀玳瑁纹与沉重磨砂黄铜边框结合",
+      "craft_materials": [
+        "天然感玳瑁纹板材",
+        "重质无塑料铝/黄铜盒",
+        "FSC 可回收纸盒"
+      ],
+      "aesthetic_takeaway": "从创始人个人衣橱标志性墨镜材质迁移到彩妆盒，形成绝妙的跨品类审美连贯性。",
+      "anti_pattern_avoided": "避免了常规黑色塑料亮面指纹收集器眼影盘。"
+    },
+    {
+      "id": "I06-020",
+      "rank": 20,
+      "project_name": "Kulfi Beauty 南亚明亮玩趣眼线与遮瑕系列",
+      "brand": "Kulfi Beauty",
+      "studio_or_designer": "Super Spicy (Badal Patel)",
+      "source_platform": "Design Media / Indie Beauty",
+      "year_or_award": "Cultural Indie Icon",
+      "region": "USA / South Asia",
+      "box_structure": "色彩饱满圆柱纤细眼线笔与文化插画彩盒",
+      "style_archetype": "多元文化当代波普美学",
+      "palette": {
+        "ground_hex": "#2A5CAA",
+        "secondary_hex": "#F3B73F",
+        "accent_hex": "#E04F6D",
+        "ink_hex": "#FFF9F2",
+        "ratio": "46:26:18:10"
+      },
+      "typography": {
+        "hierarchy": "俏皮圆角定制手绘字 > 南亚几何边框",
+        "font_style": "现代人文无衬线 + 定制标",
+        "scale_ratio": 1.65
+      },
+      "layout": {
+        "grid_type": "高对比撞色几何网格",
+        "whitespace_pct": 34,
+        "focal_pct": 42,
+        "margin_pct": 8.0
+      },
+      "hero_visual": "灵感来自南亚传统织物与香料市场的高明度宝蓝、姜黄、玫红视觉系统",
+      "craft_materials": [
+        "鲜明哑光专色管身",
+        "大豆油墨满版印刷盒",
+        "局部烫亮金"
+      ],
+      "aesthetic_takeaway": "用当代波普视角重构多元族裔美妆文化，充满喜悦感而不显陈旧。",
+      "anti_pattern_avoided": "避免了西方视角对东方文化元素的刻板异域化。"
+    },
+    {
+      "id": "I06-021",
+      "rank": 21,
+      "project_name": "Clé de Peau Beauté 肌肤之钥钻光宝石唇膏",
+      "brand": "Clé de Peau Beauté",
+      "studio_or_designer": "Shiseido Creative",
+      "source_platform": "Pentawards",
+      "year_or_award": "Pentawards Bronze Winner",
+      "region": "Japan",
+      "box_structure": "珠宝级多切面蓝黑金管唇膏与精装礼盒",
+      "style_archetype": "日式高珠精密奢华风",
+      "palette": {
+        "ground_hex": "#141D30",
+        "secondary_hex": "#253452",
+        "accent_hex": "#CFA65A",
+        "ink_hex": "#F7F3E8",
+        "ratio": "58:20:14:8"
+      },
+      "typography": {
+        "hierarchy": "精细金色钥匙徽标 > 极细现代衬线",
+        "font_style": "典雅法式高对比衬线",
+        "scale_ratio": 1.54
+      },
+      "layout": {
+        "grid_type": "对称高珠切面居中网格",
+        "whitespace_pct": 52,
+        "focal_pct": 32,
+        "margin_pct": 11.0
+      },
+      "hero_visual": "如蓝宝石切割般精致的深海蓝漆面管身，膏体本身亦带有微雕棱面",
+      "craft_materials": [
+        "高精度金属电镀内芯",
+        "深蓝珠光烤漆",
+        "哑光金线压印",
+        "磁吸重感盒盖"
+      ],
+      "aesthetic_takeaway": "将精密珠宝切工标准贯通外管、卡扣与膏体，营造顶级贵妇开合仪式。",
+      "anti_pattern_avoided": "避免了过度闪钻粘贴造成的易脱落廉价感。"
+    },
+    {
+      "id": "I06-022",
+      "rank": 22,
+      "project_name": "Lisa Eldridge 复古条纹黄铜可替换唇膏",
+      "brand": "Lisa Eldridge",
+      "studio_or_designer": "Servaire & Co. (Paris)",
+      "source_platform": "Pentawards",
+      "year_or_award": "Pentawards Shortlist / Winner",
+      "region": "UK / France",
+      "box_structure": "经典竖向沟槽重磅黄铜唇膏管与粉金礼盒",
+      "style_archetype": "英伦复古金饰珠宝风",
+      "palette": {
+        "ground_hex": "#F6EDE6",
+        "secondary_hex": "#C8A45B",
+        "accent_hex": "#9E2A2B",
+        "ink_hex": "#211A16",
+        "ratio": "54:26:12:8"
+      },
+      "typography": {
+        "hierarchy": "压印 LE 徽章顶盖 > 极简竖向复古槽纹",
+        "font_style": "经典英伦手写/衬线",
+        "scale_ratio": 1.52
+      },
+      "layout": {
+        "grid_type": "竖向比例对称金饰网格",
+        "whitespace_pct": 52,
+        "focal_pct": 30,
+        "margin_pct": 11.0
+      },
+      "hero_visual": "向好莱坞黄金时代化妆包致敬的竖槽纹无塑纯金属可替换唇膏管",
+      "craft_materials": [
+        "无塑料可回收铝/黄铜管",
+        "精密磁吸闭合",
+        "FSC 压纹特种盒"
+      ],
+      "aesthetic_takeaway": "纯金属竖槽防滑纹理兼具复古触感美学与循环可持续理念。",
+      "anti_pattern_avoided": "避免了胶水粘合的混合塑料金属管导致无法回收。"
+    },
+    {
+      "id": "I06-023",
+      "rank": 23,
+      "project_name": "Lancôme Teint Idole Ultra Wear 粉饼盒",
+      "brand": "Lancôme",
+      "studio_or_designer": "L'Oréal Packaging Design Studio",
+      "source_platform": "PCD Innovation Awards",
+      "year_or_award": "2025 PCD Innovation Award Winner",
+      "region": "France",
+      "box_structure": "超薄黑金浮雕玫瑰方形粉饼盒（含镜子替换芯）",
+      "style_archetype": "法式摩登轻薄修容风",
+      "palette": {
+        "ground_hex": "#18181A",
+        "secondary_hex": "#333338",
+        "accent_hex": "#C9A66B",
+        "ink_hex": "#F4F1EC",
+        "ratio": "62:18:12:8"
+      },
+      "typography": {
+        "hierarchy": "标志性金色玫瑰浮雕 > 极简宽距品名",
+        "font_style": "优雅现代衬线",
+        "scale_ratio": 1.56
+      },
+      "layout": {
+        "grid_type": "极简正方形徽标中心网格",
+        "whitespace_pct": 56,
+        "focal_pct": 28,
+        "margin_pct": 11.5
+      },
+      "hero_visual": "大幅压缩厚度的流线型黑金粉盒，单手卡扣开启更顺滑轻盈",
+      "craft_materials": [
+        "轻量化再生塑料壳",
+        "金色阳极氧化徽标",
+        "可替换粉芯底座"
+      ],
+      "aesthetic_takeaway": "在经典玫瑰符号下实现极致超薄工业结构创新。",
+      "anti_pattern_avoided": "避免了厚重笨拙导致随身小包放不下的大型粉饼盒。"
+    },
+    {
+      "id": "I06-024",
+      "rank": 24,
+      "project_name": "Dior Forever Skin Perfect 哑光黑金粉底棒",
+      "brand": "Parfums Christian Dior",
+      "studio_or_designer": "Dior Design Studio",
+      "source_platform": "PCD Innovation Awards",
+      "year_or_award": "2025 PCD Innovation Award Winner",
+      "region": "France",
+      "box_structure": "斜角切割哑光深蓝黑高定粉底棒与蓝黑纸盒",
+      "style_archetype": "高定极简建筑粉底棒",
+      "palette": {
+        "ground_hex": "#171B24",
+        "secondary_hex": "#D5BFA9",
+        "accent_hex": "#C6A873",
+        "ink_hex": "#F5F3EF",
+        "ratio": "56:24:12:8"
+      },
+      "typography": {
+        "hierarchy": "竖排高对比 Dior 字母 > 色号底部色环",
+        "font_style": "经典迪奥现代衬线",
+        "scale_ratio": 1.62
+      },
+      "layout": {
+        "grid_type": "垂直修长对称网格",
+        "whitespace_pct": 50,
+        "focal_pct": 32,
+        "margin_pct": 10.5
+      },
+      "hero_visual": "建筑感斜切瓶肩配直观底部色环，兼顾高奢质感与快速色号识别",
+      "craft_materials": [
+        "哑光软触深蓝黑涂层",
+        "精密旋转卡芯",
+        "FSC 压纹卡盒"
+      ],
+      "aesthetic_takeaway": "用克制的单色竖排与底部微小色环优雅解决专业底妆色号辨识难题。",
+      "anti_pattern_avoided": "避免了满管透明廉价塑料破坏高定仪式。"
+    },
+    {
+      "id": "I06-025",
+      "rank": 25,
+      "project_name": "Covergirl Lash Blast Cleantopia 植物纤维睫毛膏",
+      "brand": "Covergirl (Coty)",
+      "studio_or_designer": "Coty Packaging Innovation",
+      "source_platform": "PCD Innovation Awards",
+      "year_or_award": "2024 PCD Innovation Award Winner",
+      "region": "USA",
+      "box_structure": "可回收单一材质哑光森林绿粗管配纸卡背板",
+      "style_archetype": "大众洁净开架环保风",
+      "palette": {
+        "ground_hex": "#2D5944",
+        "secondary_hex": "#E7F0E8",
+        "accent_hex": "#92C88C",
+        "ink_hex": "#FFFFFF",
+        "ratio": "52:26:12:10"
+      },
+      "typography": {
+        "hierarchy": "加粗现代无衬线品名 > 简洁洁净图标",
+        "font_style": "友好几何无衬线",
+        "scale_ratio": 1.65
+      },
+      "layout": {
+        "grid_type": "醒目开架直读网格",
+        "whitespace_pct": 38,
+        "focal_pct": 38,
+        "margin_pct": 8.0
+      },
+      "hero_visual": "清晰鲜明的深松绿管体搭配 100% 植物基纤维刷头可视化信息",
+      "craft_materials": [
+        "FSC 纸卡挂牌包装",
+        "高比例 PCR 再生塑料管",
+        "无塑吸塑罩"
+      ],
+      "aesthetic_takeaway": "在平价药妆开架实现大幅减塑与极佳货架跳出率。",
+      "anti_pattern_avoided": "避免了难以撕开且浪费巨大的传统透明硬塑热封泡壳。"
+    },
+    {
+      "id": "I06-026",
+      "rank": 26,
+      "project_name": "Dries Van Noten 可替换印花高定口红",
+      "brand": "Dries Van Noten Beauty (Puig)",
+      "studio_or_designer": "Cowboys Agency / DVN Studio",
+      "source_platform": "PCD Innovation / Luxury Archive",
+      "year_or_award": "Couture Pattern Refillable Icon",
+      "region": "Belgium / France",
+      "box_structure": "双色撞纹艺术印花可替换金属管与环保礼盒",
+      "style_archetype": "安特卫普折衷撞色印花风",
+      "palette": {
+        "ground_hex": "#1B4A4E",
+        "secondary_hex": "#E8A29C",
+        "accent_hex": "#D9A441",
+        "ink_hex": "#F7F4EF",
+        "ratio": "44:28:18:10"
+      },
+      "typography": {
+        "hierarchy": "上下拼色对比撞纹 > 极细腰部铭牌",
+        "font_style": "先锋时装无衬线",
+        "scale_ratio": 1.5
+      },
+      "layout": {
+        "grid_type": "上下异材质/异印花拼接网格",
+        "whitespace_pct": 30,
+        "focal_pct": 46,
+        "margin_pct": 8.0
+      },
+      "hero_visual": "灵感源自秀场冲突美学（如大理石纹×波普花纹）的上下双截撞色外壳",
+      "craft_materials": [
+        "印花陶瓷/金属组合管",
+        "无塑料替换唇膏芯",
+        "艺术特种纸套盒"
+      ],
+      "aesthetic_takeaway": "将设计师品牌的织物冲突基因直接搬到掌心管身，创造极强收藏成套欲望。",
+      "anti_pattern_avoided": "避免了单一安全色外壳失去先锋时装屋灵魂。"
+    },
+    {
+      "id": "I06-027",
+      "rank": 27,
+      "project_name": "Rabanne Beauty 太空金属电镀前卫彩妆",
+      "brand": "Rabanne Beauty (Puig)",
+      "studio_or_designer": "Cowboys Agency / Rabanne Studio",
+      "source_platform": "Luxury Beauty Launch",
+      "year_or_award": "2023–2024 Futuristic Icon",
+      "region": "France",
+      "box_structure": "液态银镜面多面几何盘与电镀金属唇膏",
+      "style_archetype": "太空银铬先锋摇滚风",
+      "palette": {
+        "ground_hex": "#D6D9DF",
+        "secondary_hex": "#212328",
+        "accent_hex": "#9B5DE5",
+        "ink_hex": "#121316",
+        "ratio": "56:24:12:8"
+      },
+      "typography": {
+        "hierarchy": "锋利全小写 rabanne > 镜面反光折射",
+        "font_style": "高张力定制科技无衬线",
+        "scale_ratio": 1.66
+      },
+      "layout": {
+        "grid_type": "不对称太空切面网格",
+        "whitespace_pct": 48,
+        "focal_pct": 36,
+        "margin_pct": 9.5
+      },
+      "hero_visual": "致敬 1969 年 Paco Rabanne 金属链甲裙的液态铬银与电光色对比",
+      "craft_materials": [
+        "高亮镀铬金属感壳体",
+        "磁吸链环细节",
+        "哑光黑银对比纸盒"
+      ],
+      "aesthetic_takeaway": "以强烈的未来金属光泽切入 Z 世代派对彩妆心智，延续品牌历史档案。",
+      "anti_pattern_avoided": "避免了复古金属做旧失去太空前卫锐度。"
+    },
+    {
+      "id": "I06-028",
+      "rank": 28,
+      "project_name": "Hince 现代中性柔光唇釉与单色颊彩盘",
+      "brand": "hince",
+      "studio_or_designer": "hince In-House Design Studio",
+      "source_platform": "Topawards Asia",
+      "year_or_award": "Topawards Asia Winner",
+      "region": "South Korea",
+      "box_structure": "流体曲线螺旋纹玻璃/亚克力管与低饱和卡盒",
+      "style_archetype": "韩系柔雾氛围感建筑风",
+      "palette": {
+        "ground_hex": "#F1EBE5",
+        "secondary_hex": "#C8A9A1",
+        "accent_hex": "#6E4A44",
+        "ink_hex": "#261E1D",
+        "ratio": "58:24:10:8"
+      },
+      "typography": {
+        "hierarchy": "微倾纤细无衬线 hince > 极简留白盒子",
+        "font_style": "韩系优雅现代衬线/无衬线",
+        "scale_ratio": 1.48
+      },
+      "layout": {
+        "grid_type": "流动曲线中心留白网格",
+        "whitespace_pct": 58,
+        "focal_pct": 28,
+        "margin_pct": 12.0
+      },
+      "hero_visual": "如现代陶瓷花瓶般带有柔和扭转弧线的管体与低饱和豆沙/陶土色系",
+      "craft_materials": [
+        "半透明磨砂染色树脂",
+        "软触哑光纸盒",
+        "精细凹凸线框"
+      ],
+      "aesthetic_takeaway": "靠极具建筑曲线感的微扭管身和精准情绪低饱和色调稳居韩系氛围彩妆头部。",
+      "anti_pattern_avoided": "避免了高饱和廉价荧光芭比粉与塑料贴纸堆砌。"
+    },
+    {
+      "id": "I06-029",
+      "rank": 29,
+      "project_name": "HERA 赫妍首尔摩登黑金气垫与魅感唇膏",
+      "brand": "HERA",
+      "studio_or_designer": "Amorepacific Design Studio",
+      "source_platform": "K-Beauty Design Icon",
+      "year_or_award": "Urban Chic Benchmark",
+      "region": "South Korea",
+      "box_structure": "极简哑光黑磁吸圆角方气垫盒与金色细腰唇膏",
+      "style_archetype": "首尔都市摩登高冷风",
+      "palette": {
+        "ground_hex": "#1B1B1D",
+        "secondary_hex": "#333336",
+        "accent_hex": "#C9B07A",
+        "ink_hex": "#F6F3EE",
+        "ratio": "62:20:10:8"
+      },
+      "typography": {
+        "hierarchy": "醒目 HERA 宽距几何标 > 哑光纯黑表面",
+        "font_style": "锋利高冷现代无衬线",
+        "scale_ratio": 1.6
+      },
+      "layout": {
+        "grid_type": "极简都会对称网格",
+        "whitespace_pct": 56,
+        "focal_pct": 28,
+        "margin_pct": 11.5
+      },
+      "hero_visual": "以细腻触感哑光黑和克制细金线条打造都市极简 Black Cushion 传奇",
+      "craft_materials": [
+        "Soft-Touch 哑光黑漆面",
+        "精致电镀金内环",
+        "可替换气垫芯"
+      ],
+      "aesthetic_takeaway": "极度克制的哑光黑方圆气垫盒成为都会职场女性化妆包必备单品。",
+      "anti_pattern_avoided": "避免了早年韩系气垫过度珠光花纹显得臃肿廉价。"
+    },
+    {
+      "id": "I06-030",
+      "rank": 30,
+      "project_name": "花西子 宋锦高定与微雕同心锁国风彩妆",
+      "brand": "Florasis（花西子）",
+      "studio_or_designer": "花西子创意中心 / 杭州帕特 / 苏州丝绸博物馆",
+      "source_platform": "ZCOOL / iF / International Design",
+      "year_or_award": "C-Beauty Heritage Craft Icon",
+      "region": "China",
+      "box_structure": "宋锦包覆高定礼盒与微雕同心锁唇膏/浮雕盘",
+      "style_archetype": "新中式非遗微雕奢华风",
+      "palette": {
+        "ground_hex": "#1F423B",
+        "secondary_hex": "#3B6257",
+        "accent_hex": "#C9A159",
+        "ink_hex": "#F5EFE3",
+        "ratio": "54:22:16:8"
+      },
+      "typography": {
+        "hierarchy": "东方印章/篆体定制标 > 非遗纹样边框",
+        "font_style": "定制新中式纤细宋体",
+        "scale_ratio": 1.56
+      },
+      "layout": {
+        "grid_type": "东方多宝格对称框景网格",
+        "whitespace_pct": 32,
+        "focal_pct": 44,
+        "margin_pct": 8.5
+      },
+      "hero_visual": "将中国宋锦织造与微雕技艺数字化量产于口红膏体与黛绿金边彩妆匣",
+      "craft_materials": [
+        "非遗宋锦面料包覆",
+        "CNC 微雕膏体与金属浮雕",
+        "黛绿哑光烤漆",
+        "烫古金压凹"
+      ],
+      "aesthetic_takeaway": "以极致的非遗工艺供应链壁垒将“中国妆”具象化为可触摸收藏的微缩艺术品。",
+      "anti_pattern_avoided": "避免了平面贴纸印几朵牡丹便自称国风的肤浅设计。"
+    },
+    {
+      "id": "I06-031",
+      "rank": 31,
+      "project_name": "毛戈平 气蕴东方·宋韵雅集臻品礼盒",
+      "brand": "MAOGEPING（毛戈平）",
+      "studio_or_designer": "毛戈平品牌视觉中心 / 合作文创团队",
+      "source_platform": "MUSE Design Awards / ZCOOL",
+      "year_or_award": "MUSE Design Awards Platinum Winner",
+      "region": "China",
+      "box_structure": "仿宋代古书典籍函套礼盒配御印浮雕粉盘",
+      "style_archetype": "东方宫廷文人书卷气",
+      "palette": {
+        "ground_hex": "#EAE0CD",
+        "secondary_hex": "#5E432D",
+        "accent_hex": "#B58E4C",
+        "ink_hex": "#1F1813",
+        "ratio": "52:24:16:8"
+      },
+      "typography": {
+        "hierarchy": "宋徽宗瘦金/葫芦印元素 > 古籍竖排标题",
+        "font_style": "典雅古籍宋体 + 篆印",
+        "scale_ratio": 1.6
+      },
+      "layout": {
+        "grid_type": "古书经折装对称网格",
+        "whitespace_pct": 38,
+        "focal_pct": 40,
+        "margin_pct": 9.5
+      },
+      "hero_visual": "融汇文房四宝意境与《梅花绣眼图》的典籍礼盒与压纹彩妆盘",
+      "craft_materials": [
+        "仿绫布特种装帧纸",
+        "金属葫芦印浮雕",
+        "精细宣纸感内托",
+        "多层烫哑金"
+      ],
+      "aesthetic_takeaway": "深挖博物馆宋代美学与文人典籍形制，塑造庄重高雅的东方高定彩妆气韵。",
+      "anti_pattern_avoided": "避免了影楼风金碧辉煌大红牡丹破坏宋韵克制之美。"
+    },
+    {
+      "id": "I06-032",
+      "rank": 32,
+      "project_name": "彩棠 TIMAGES 清雅宋风三色修容与妆前",
+      "brand": "TIMAGES（彩棠）",
+      "studio_or_designer": "彩棠视觉团队 / 杭州帕特等合作机构",
+      "source_platform": "ZCOOL 站酷精选",
+      "year_or_award": "C-Beauty Minimal Song Icon",
+      "region": "China",
+      "box_structure": "极简玉白温润圆角磁吸修容盘与留白纸盒",
+      "style_archetype": "清雅宋风现代实用主义",
+      "palette": {
+        "ground_hex": "#F4F0E8",
+        "secondary_hex": "#DDD3CA",
+        "accent_hex": "#9E7866",
+        "ink_hex": "#2B221E",
+        "ratio": "62:20:10:8"
+      },
+      "typography": {
+        "hierarchy": "清瘦宋韵竖排品牌 > 雅致色盘留白",
+        "font_style": "定制细宋体 + 极简无衬线",
+        "scale_ratio": 1.5
+      },
+      "layout": {
+        "grid_type": "宋风留白窗格网格",
+        "whitespace_pct": 54,
+        "focal_pct": 28,
+        "margin_pct": 11.5
+      },
+      "hero_visual": "如温润羊脂白玉般的圆润盒壳搭配中式海棠/宋瓷线条暗纹",
+      "craft_materials": [
+        "仿玉哑光注塑壳体",
+        "细腻珠光压纹特种卡",
+        "可拆卸专业磁吸盘"
+      ],
+      "aesthetic_takeaway": "用当代极简实用主义滤镜提纯宋代雅韵，兼顾专业化妆师高频耐用体验。",
+      "anti_pattern_avoided": "避免了过度繁琐异形国风包装不利于化妆师快速取用收纳。"
+    },
+    {
+      "id": "I06-033",
+      "rank": 33,
+      "project_name": "Chioture 稚优泉青年底妆互动开箱包装",
+      "brand": "Chioture（稚优泉）",
+      "studio_or_designer": "Shanghai Nianxiang Brand Design (上海念相)",
+      "source_platform": "Pentawards",
+      "year_or_award": "Pentawards Body Platinum Winner",
+      "region": "China",
+      "box_structure": "趣味互动开启式立体结构彩妆礼盒",
+      "style_archetype": "新锐年轻情绪互动风",
+      "palette": {
+        "ground_hex": "#F7F4F0",
+        "secondary_hex": "#E398A6",
+        "accent_hex": "#3C5E8C",
+        "ink_hex": "#1B1B1D",
+        "ratio": "54:24:14:8"
+      },
+      "typography": {
+        "hierarchy": "活力几何无衬线 > 清晰操作引导符号",
+        "font_style": "现代年轻几何无衬线",
+        "scale_ratio": 1.62
+      },
+      "layout": {
+        "grid_type": "互动翻折分层网格",
+        "whitespace_pct": 42,
+        "focal_pct": 36,
+        "margin_pct": 9.0
+      },
+      "hero_visual": "把普通开箱流程设计成兼具戏剧揭幕感与产品直观展示的互动剧场",
+      "craft_materials": [
+        "创新折叠卡纸结构",
+        "触感哑膜",
+        "专色印刷",
+        "局部击凸"
+      ],
+      "aesthetic_takeaway": "上海念相以结构叙事斩获 Pentawards 铂金，证明平价青年国货同样能做出顶奖级巧思。",
+      "anti_pattern_avoided": "避免了电商快递开箱草率敷衍、毫无情感记忆点。"
+    },
+    {
+      "id": "I06-034",
+      "rank": 34,
+      "project_name": "PROYA 原色波塔（原色/野焰）彩妆系列",
+      "brand": "PROYA 原色波塔",
+      "studio_or_designer": "PROYA Design Studio",
+      "source_platform": "Pentawards",
+      "year_or_award": "Pentawards Silver & Bronze Winner",
+      "region": "China",
+      "box_structure": "建筑切面金属与半透渐变立体彩妆壳",
+      "style_archetype": "工业极简与先锋野焰碰撞",
+      "palette": {
+        "ground_hex": "#E9E7E4",
+        "secondary_hex": "#28282B",
+        "accent_hex": "#D94E2A",
+        "ink_hex": "#161618",
+        "ratio": "50:26:16:8"
+      },
+      "typography": {
+        "hierarchy": "锋锐工业几何标 > 先锋火焰/线条视觉",
+        "font_style": "现代工业无衬线",
+        "scale_ratio": 1.65
+      },
+      "layout": {
+        "grid_type": "斜切先锋动态网格",
+        "whitespace_pct": 44,
+        "focal_pct": 38,
+        "margin_pct": 9.0
+      },
+      "hero_visual": "原色系列的冷静极简工业感与野焰系列的炽热不羁形成强烈双面张力",
+      "craft_materials": [
+        "哑光金属电镀",
+        "异形立体模具注塑",
+        "特种触感灰卡盒"
+      ],
+      "aesthetic_takeaway": "国货美妆集团孵化的彩妆子线已具备国际顶尖工业语言与情绪叙事水准。",
+      "anti_pattern_avoided": "避免了传统母品牌包袱导致彩妆设计呆板缺乏个性。"
+    },
+    {
+      "id": "I06-035",
+      "rank": 35,
+      "project_name": "Flower Knows 花知晓天鹅芭蕾/小天使浮雕系列",
+      "brand": "Flower Knows（花知晓）",
+      "studio_or_designer": "花知晓内部研发与视觉团队",
+      "source_platform": "ZCOOL / Global Cult C-Beauty",
+      "year_or_award": "Collectible Rococo Beauty Icon",
+      "region": "China",
+      "box_structure": "重工巴洛克浮雕手镜与浮雕城堡眼影盘",
+      "style_archetype": "极致洛可可少女童话收藏风",
+      "palette": {
+        "ground_hex": "#F5E4E8",
+        "secondary_hex": "#FFFFFF",
+        "accent_hex": "#C8A464",
+        "ink_hex": "#4A3238",
+        "ratio": "48:24:18:10"
+      },
+      "typography": {
+        "hierarchy": "古典花体徽章标 > 对称天使/蕾丝浮雕框",
+        "font_style": "洛可可花体衬线",
+        "scale_ratio": 1.58
+      },
+      "layout": {
+        "grid_type": "古典宫廷对称浮雕框格",
+        "whitespace_pct": 24,
+        "focal_pct": 48,
+        "margin_pct": 7.0
+      },
+      "hero_visual": "高精双色立体注塑浮雕与复古丝带蕾丝边将美妆盘打造成二次元艺术玩偶",
+      "craft_materials": [
+        "复杂多色立体注塑模具",
+        "珠光烤漆与金属链件",
+        "烫金压纹城堡礼盒"
+      ],
+      "aesthetic_takeaway": "在极简当道的时代反其道将浮雕模具卷至极致，凭借“情绪玩具级颜值”横扫日本与欧美市场。",
+      "anti_pattern_avoided": "避免了只做平面复古画却忽略立体模具阴影层次。"
+    },
+    {
+      "id": "I06-036",
+      "rank": 36,
+      "project_name": "JOOCYEE 酵色贝壳与水光镜面琥珀彩妆",
+      "brand": "JOOCYEE（酵色）",
+      "studio_or_designer": "JOOCYEE 品牌视觉中心",
+      "source_platform": "ZCOOL 站酷精选",
+      "year_or_award": "C-Beauty CMF Benchmark",
+      "region": "China",
+      "box_structure": "贝壳折面半透明亚克力盘配莫兰迪彩盒",
+      "style_archetype": "都市摩登氛围感 CMF 美学",
+      "palette": {
+        "ground_hex": "#F0E9E3",
+        "secondary_hex": "#CDB7AA",
+        "accent_hex": "#8F4A42",
+        "ink_hex": "#2B2220",
+        "ratio": "56:24:12:8"
+      },
+      "typography": {
+        "hierarchy": "极简优雅英文主标 > 细腻中文诗意系列名",
+        "font_style": "当代现代衬线 + 无衬线",
+        "scale_ratio": 1.54
+      },
+      "layout": {
+        "grid_type": "几何拼贴氛围网格",
+        "whitespace_pct": 48,
+        "focal_pct": 34,
+        "margin_pct": 10.0
+      },
+      "hero_visual": "以细腻的珠光琥珀与半透水波折射感诠释“平价也能有高阶 CMF”",
+      "craft_materials": [
+        "半透明珠光染色亚克力",
+        "电镀香槟细圈",
+        "哑光莫兰迪特种卡"
+      ],
+      "aesthetic_takeaway": "精准掌控低饱和莫兰迪色彩与半透明材质折射率，成为站酷设计师高频拆解范本。",
+      "anti_pattern_avoided": "避免了大众平价唇釉粗糙反光的亮红/荧光塑胶外壳。"
+    },
+    {
+      "id": "I06-037",
+      "rank": 37,
+      "project_name": "Judydoll 橘朵七色综合盘与模块化单色",
+      "brand": "Judydoll（橘朵）",
+      "studio_or_designer": "橘朵内部视觉设计团队",
+      "source_platform": "ZCOOL / FMCG Beauty Icon",
+      "year_or_award": "Modular Mass Beauty Icon",
+      "region": "China",
+      "box_structure": "透明开窗直角轻量综合盘与拼装单色格",
+      "style_archetype": "年轻轻量实用模块化风",
+      "palette": {
+        "ground_hex": "#FFFFFF",
+        "secondary_hex": "#F1E3DD",
+        "accent_hex": "#D96A5E",
+        "ink_hex": "#22201F",
+        "ratio": "58:22:12:8"
+      },
+      "typography": {
+        "hierarchy": "高可读产品功能名 > 清晰七格色盘直显",
+        "font_style": "清爽现代无衬线",
+        "scale_ratio": 1.52
+      },
+      "layout": {
+        "grid_type": "功能分格直观透明网格",
+        "whitespace_pct": 36,
+        "focal_pct": 46,
+        "margin_pct": 8.0
+      },
+      "hero_visual": "全透明盖面直露哑光与珠光色彩矩阵，一眼看清盘面功能分区",
+      "craft_materials": [
+        "高透防刮 AS 盒盖",
+        "轻量单层卡纸盒",
+        "精准清晰分区丝印"
+      ],
+      "aesthetic_takeaway": "大幅去除多余外壳重量与装饰，让彩妆粉质色彩本身成为最诚实的主视觉。",
+      "anti_pattern_avoided": "避免了厚重纸板盲盒掩盖真实色号导致线上线下选色困难。"
+    },
+    {
+      "id": "I06-038",
+      "rank": 38,
+      "project_name": "完美日记 动物眼影盘（小鹿/丹顶鹤）植绒盒",
+      "brand": "Perfect Diary（完美日记）",
+      "studio_or_designer": "完美日记设计团队 / 国家地理等跨界",
+      "source_platform": "ZCOOL / Industry Case",
+      "year_or_award": "C-Beauty Crossover Icon",
+      "region": "China",
+      "box_structure": "全彩动物特写磁吸翻盖书本眼影盘",
+      "style_archetype": "自然摄影叙事跨界潮风",
+      "palette": {
+        "ground_hex": "#E7DDD2",
+        "secondary_hex": "#6E4A36",
+        "accent_hex": "#B84231",
+        "ink_hex": "#1E1A17",
+        "ratio": "48:28:14:10"
+      },
+      "typography": {
+        "hierarchy": "动物摄影眼神焦点 > 压金系列英文标题",
+        "font_style": "高对比编辑衬线",
+        "scale_ratio": 1.62
+      },
+      "layout": {
+        "grid_type": "画报全出血封面网格",
+        "whitespace_pct": 24,
+        "focal_pct": 52,
+        "margin_pct": 7.0
+      },
+      "hero_visual": "运用细腻植绒与局部压纹还原动物皮毛与羽翼肌理，掀起联名眼影浪潮",
+      "craft_materials": [
+        "细腻局部植绒特种纸",
+        "UV 羽毛立体压纹",
+        "磁吸翻盖书本盒",
+        "烫哑金"
+      ],
+      "aesthetic_takeaway": "将自然摄影与触觉皮毛工艺融合，赋予开架眼影极高社交讨论与礼赠价值。",
+      "anti_pattern_avoided": "避免了生硬卡通动物剪影缺乏成年女性时尚高级感。"
+    },
+    {
+      "id": "I06-039",
+      "rank": 39,
+      "project_name": "玛丽黛佳 先锋艺术跨界「戏」与雕塑气垫",
+      "brand": "Marie Dalgar（玛丽黛佳）",
+      "studio_or_designer": "玛丽黛佳创意中心 / 当代艺术家共创",
+      "source_platform": "ZCOOL / Art Crossover Icon",
+      "year_or_award": "Chinese Art Beauty Pioneer",
+      "region": "China",
+      "box_structure": "不规则艺术雕塑感圆盒与剧场折叠纸盒",
+      "style_archetype": "当代先锋艺术实验风",
+      "palette": {
+        "ground_hex": "#1A191B",
+        "secondary_hex": "#E8E2D9",
+        "accent_hex": "#C83228",
+        "ink_hex": "#F5F2EC",
+        "ratio": "50:26:16:8"
+      },
+      "typography": {
+        "hierarchy": "手写张力书法/艺术字 > 剧场留白对比",
+        "font_style": "先锋艺术混排体",
+        "scale_ratio": 1.75
+      },
+      "layout": {
+        "grid_type": "非对称当代展陈网格",
+        "whitespace_pct": 44,
+        "focal_pct": 38,
+        "margin_pct": 9.5
+      },
+      "hero_visual": "打破规矩对称，融汇戏剧张力与东方当代装置艺术的雕塑气垫外壳",
+      "craft_materials": [
+        "异形模具艺术漆壳",
+        "肌理棉感艺术纸",
+        "手工印章感烫印"
+      ],
+      "aesthetic_takeaway": "最早把中国彩妆带入当代艺术馆语境，确立鲜明的独立精神气场。",
+      "anti_pattern_avoided": "避免了流俗模仿欧美大众快消包装。"
+    },
+    {
+      "id": "I06-040",
+      "rank": 40,
+      "project_name": "COLORKEY 珂拉琪空气唇釉赛博渐透管",
+      "brand": "COLORKEY（珂拉琪）",
+      "studio_or_designer": "COLORKEY 品牌视觉团队",
+      "source_platform": "ZCOOL / Gen-Z Icon",
+      "year_or_award": "Gen-Z Pop Beauty Icon",
+      "region": "China",
+      "box_structure": "磨砂渐变电镀细管配镭射银潮玩外盒",
+      "style_archetype": "Z世代赛博酷飒潮玩风",
+      "palette": {
+        "ground_hex": "#E8E8EE",
+        "secondary_hex": "#C92D46",
+        "accent_hex": "#7B61FF",
+        "ink_hex": "#17171A",
+        "ratio": "48:26:16:10"
+      },
+      "typography": {
+        "hierarchy": "粗斜体潮流英文字标 > 镭射色号贴纸",
+        "font_style": "街头酸性几何无衬线",
+        "scale_ratio": 1.7
+      },
+      "layout": {
+        "grid_type": "斜向动态街头网格",
+        "whitespace_pct": 34,
+        "focal_pct": 42,
+        "margin_pct": 8.0
+      },
+      "hero_visual": "高辨识度渐透管体与镭射光膜外盒，直接切中 Z 世代酷感审美",
+      "craft_materials": [
+        "磨砂渐变注塑管",
+        "镭射银卡纸盒",
+        "局部反向 UV"
+      ],
+      "aesthetic_takeaway": "以鲜明的潮玩酷感符号在平价唇釉赛道形成强力年轻群体共鸣。",
+      "anti_pattern_avoided": "避免了陈旧柔美粉白风格难以触达街头个性年轻受众。"
+    },
+    {
+      "id": "I06-041",
+      "rank": 41,
+      "project_name": "卡姿兰 黑磁雕塑气垫与黑金唇膏重塑",
+      "brand": "Carslan（卡姿兰）",
+      "studio_or_designer": "卡姿兰设计中心",
+      "source_platform": "ZCOOL / Brand Rebrand",
+      "year_or_award": "Heritage C-Beauty Rebrand",
+      "region": "China",
+      "box_structure": "多棱切面哑光黑磁吸气垫盒与烫金硬盒",
+      "style_archetype": "硬朗雕塑黑金轻奢风",
+      "palette": {
+        "ground_hex": "#161618",
+        "secondary_hex": "#2D2D32",
+        "accent_hex": "#CFA65A",
+        "ink_hex": "#F4F1EA",
+        "ratio": "62:20:10:8"
+      },
+      "typography": {
+        "hierarchy": "焕新几何 CARSLAN 标志 > 暗黑棱面高光",
+        "font_style": "锐利现代无衬线",
+        "scale_ratio": 1.62
+      },
+      "layout": {
+        "grid_type": "对称建筑切面网格",
+        "whitespace_pct": 48,
+        "focal_pct": 34,
+        "margin_pct": 10.0
+      },
+      "hero_visual": "通过硬朗雕塑感斜切棱面与哑光磁吸结构完成老牌国货向高级专业彩妆转型",
+      "craft_materials": [
+        "哑光黑烤漆外壳",
+        "精密磁吸卡扣",
+        "金线压凹黑卡盒"
+      ],
+      "aesthetic_takeaway": "去除繁杂花哨图案，以工业雕塑线条和黑金触感重塑老牌国民彩妆信任感。",
+      "anti_pattern_avoided": "避免了老式亮金花边显老气与平价货架感。"
+    },
+    {
+      "id": "I06-042",
+      "rank": 42,
+      "project_name": "羽西 鎏金/灵芝现代东方极简红金升级",
+      "brand": "YUE SAI（羽西）",
+      "studio_or_designer": "L'Oréal China Design Studio",
+      "source_platform": "ZCOOL / Luxury C-Beauty",
+      "year_or_award": "Modern Eastern Rebrand Icon",
+      "region": "China / France",
+      "box_structure": "温润釉红渐变瓶与现代书法留白方盒",
+      "style_archetype": "现代东方汉方摩登风",
+      "palette": {
+        "ground_hex": "#F6F2EB",
+        "secondary_hex": "#8F1D21",
+        "accent_hex": "#C8A462",
+        "ink_hex": "#1F1715",
+        "ratio": "54:28:10:8"
+      },
+      "typography": {
+        "hierarchy": "新锐东方衬线 YUE SAI > 极简竖排汉方标识",
+        "font_style": "定制人文宋体 + 几何衬线",
+        "scale_ratio": 1.58
+      },
+      "layout": {
+        "grid_type": "留白中轴东方建筑网格",
+        "whitespace_pct": 52,
+        "focal_pct": 30,
+        "margin_pct": 11.0
+      },
+      "hero_visual": "提纯传统朱红与宣白比例，剔除冗余药材插画展现摩登汉方奢感",
+      "craft_materials": [
+        "渐变朱红烤漆玻璃",
+        "棉纹艺术卡纸",
+        "哑光金线烫印"
+      ],
+      "aesthetic_takeaway": "用克制的当代设计手法让拥有三十年历史的中国草本美妆重回先锋视野。",
+      "anti_pattern_avoided": "避免了传统红底黄字中草药保健品即视感。"
+    },
+    {
+      "id": "I06-043",
+      "rank": 43,
+      "project_name": "Charlotte Tilbury 玫瑰金星辉复古彩妆系列",
+      "brand": "Charlotte Tilbury",
+      "studio_or_designer": "CT Creative Studio / Established (Select)",
+      "source_platform": "Prestige Beauty Archive",
+      "year_or_award": "Global Glamour Icon",
+      "region": "UK",
+      "box_structure": "竖条纹玫瑰金金属管配勃艮第酒红礼盒",
+      "style_archetype": "好莱坞复古星辉华丽风",
+      "palette": {
+        "ground_hex": "#5C1B2A",
+        "secondary_hex": "#C89578",
+        "accent_hex": "#E7C582",
+        "ink_hex": "#FAF4EE",
+        "ratio": "54:24:14:8"
+      },
+      "typography": {
+        "hierarchy": "装饰艺术星芒徽标 > 优雅衬线字标",
+        "font_style": "Art Deco 古典衬线",
+        "scale_ratio": 1.6
+      },
+      "layout": {
+        "grid_type": "对称星芒框景网格",
+        "whitespace_pct": 40,
+        "focal_pct": 38,
+        "margin_pct": 9.5
+      },
+      "hero_visual": "标志性深勃艮第酒红与暖玫瑰金竖纹管身，打造红毯自信气场",
+      "craft_materials": [
+        "竖槽电镀玫瑰金铝壳",
+        "酒红触感珠光卡纸",
+        "烫玫瑰金星芒"
+      ],
+      "aesthetic_takeaway": "深酒红配暖玫瑰金的独占配色资产，让全球消费者三米外即能认出 Pillow Talk。",
+      "anti_pattern_avoided": "避免了庸俗刺眼的亮黄镀金缺乏英国优雅调性。"
+    },
+    {
+      "id": "I06-044",
+      "rank": 44,
+      "project_name": "Valentino Beauty 高定铆钉红黑 V 标唇膏",
+      "brand": "Valentino Beauty",
+      "studio_or_designer": "L'Oréal Luxe / Valentino Studio",
+      "source_platform": "Global Couture Beauty",
+      "year_or_award": "Couture Stud Icon",
+      "region": "Italy / France",
+      "box_structure": "标志性华伦天奴红方管配金 V 徽标磁吸盖",
+      "style_archetype": "高定铆钉红黑建筑风",
+      "palette": {
+        "ground_hex": "#B91522",
+        "secondary_hex": "#161618",
+        "accent_hex": "#CFA45A",
+        "ink_hex": "#FFFFFF",
+        "ratio": "54:24:14:8"
+      },
+      "typography": {
+        "hierarchy": "超大立体金属 V 标 > 简洁底部品牌名",
+        "font_style": "经典罗马高定衬线",
+        "scale_ratio": 1.64
+      },
+      "layout": {
+        "grid_type": "中心徽标对称方正网格",
+        "whitespace_pct": 46,
+        "focal_pct": 36,
+        "margin_pct": 10.0
+      },
+      "hero_visual": "纯正 Rosso Valentino 高定正红配金色立体 V 扣与可替换细长唇膏芯",
+      "craft_materials": [
+        "高光正红漆面外壳",
+        "金属压铸 V 徽标",
+        "可替换卡扣内芯"
+      ],
+      "aesthetic_takeaway": "通过极具冲击力的单一高定红与立体金属 V 扣实现时装包袋级识别度。",
+      "anti_pattern_avoided": "避免了过度添加暗纹削弱经典高定红的纯粹张力。"
+    },
+    {
+      "id": "I06-045",
+      "rank": 45,
+      "project_name": "Byredo Makeup 异形金属水滴唇膏与蚝壳眼盘",
+      "brand": "Byredo Makeup",
+      "studio_or_designer": "Ben Gorham / Isamaya Ffrench Creative",
+      "source_platform": "Design Museum / Beauty Icon",
+      "year_or_award": "Sculptural Cult Icon",
+      "region": "Sweden / France",
+      "box_structure": "双色曲线雕塑金属唇膏与流金蚝壳眼影盘",
+      "style_archetype": "北欧图腾有机金属雕塑风",
+      "palette": {
+        "ground_hex": "#C8A866",
+        "secondary_hex": "#D4D6DA",
+        "accent_hex": "#171718",
+        "ink_hex": "#161618",
+        "ratio": "48:28:16:8"
+      },
+      "typography": {
+        "hierarchy": "极简隐藏刻印 > 纯粹有机雕塑外型",
+        "font_style": "无字图腾 / 纤细无衬线",
+        "scale_ratio": 1.45
+      },
+      "layout": {
+        "grid_type": "无文字纯造型雕塑布局",
+        "whitespace_pct": 60,
+        "focal_pct": 32,
+        "margin_pct": 12.5
+      },
+      "hero_visual": "宛如外星化石与熔金贝壳般的流线型重金属唇膏与五色眼影盘",
+      "craft_materials": [
+        "重质合金流线压铸",
+        "金银双色电镀",
+        "无装饰环保卡纸盒"
+      ],
+      "aesthetic_takeaway": "彻底打破“北欧=直线极简”刻板印象，用有机图腾金属雕塑诠释先锋彩妆。",
+      "anti_pattern_avoided": "避免了复制香水线的黑白圆柱瓶导致彩妆品类缺乏个性。"
+    },
+    {
+      "id": "I06-046",
+      "rank": 46,
+      "project_name": "La Beauté Louis Vuitton 奢华彩妆首发美学",
+      "brand": "Louis Vuitton",
+      "studio_or_designer": "Pat McGrath Creative Direction / LV Studio",
+      "source_platform": "Global Luxury News (2025)",
+      "year_or_award": "2025 Luxury Milestone",
+      "region": "France",
+      "box_structure": "可替换旅行箱灵感黑金金属外壳与压纹盒",
+      "style_archetype": "硬箱工艺旅行高定风",
+      "palette": {
+        "ground_hex": "#171514",
+        "secondary_hex": "#5E432C",
+        "accent_hex": "#C8A15A",
+        "ink_hex": "#F5F0E8",
+        "ratio": "56:22:14:8"
+      },
+      "typography": {
+        "hierarchy": "经典 LV 压纹金属徽章 > 极简高定字标",
+        "font_style": "经典路易威登几何无衬线",
+        "scale_ratio": 1.56
+      },
+      "layout": {
+        "grid_type": "旅行硬箱对称铆钉网格",
+        "whitespace_pct": 52,
+        "focal_pct": 32,
+        "margin_pct": 11.0
+      },
+      "hero_visual": "延续品牌百年硬箱工艺与铜扣比例的典藏级可替换彩妆器皿",
+      "craft_materials": [
+        "精密拉丝黄铜/铝件",
+        "可替换膏体结构",
+        "FSC 压纹特种盒"
+      ],
+      "aesthetic_takeaway": "用历史悠久的硬箱旅行精神赋予当代高定彩妆历久弥新的结构逻辑。",
+      "anti_pattern_avoided": "避免了廉价快时尚联名式的花哨浮夸贴标。"
+    },
+    {
+      "id": "I06-047",
+      "rank": 47,
+      "project_name": "Hourglass 金属香烟管细长唇膏与琥珀眼盘",
+      "brand": "Hourglass Cosmetics",
+      "studio_or_designer": "Hourglass In-House Design",
+      "source_platform": "Luxury Packaging Archive",
+      "year_or_award": "Slim Architectural Icon",
+      "region": "USA",
+      "box_structure": "超纤细金棕色阳极氧化铝烟管唇膏",
+      "style_archetype": "建筑细管极简奢华风",
+      "palette": {
+        "ground_hex": "#4E3A2D",
+        "secondary_hex": "#C59E5F",
+        "accent_hex": "#1E1916",
+        "ink_hex": "#F6F1E9",
+        "ratio": "52:26:14:8"
+      },
+      "typography": {
+        "hierarchy": "极简沙漏浮雕符号 > 超纤细修长轮廓",
+        "font_style": "精致现代无衬线",
+        "scale_ratio": 1.48
+      },
+      "layout": {
+        "grid_type": "极细垂直轴心比例",
+        "whitespace_pct": 58,
+        "focal_pct": 28,
+        "margin_pct": 12.0
+      },
+      "hero_visual": "如高雅镀金钢笔般纤细精准的 Confession 可替换烟管唇膏",
+      "craft_materials": [
+        "高亮阳极氧化铝外壳",
+        "旋拧可替换超细内芯",
+        "暖棕金属感卡纸盒"
+      ],
+      "aesthetic_takeaway": "极端细长的建筑比例使其在所有圆胖唇膏中一秒跃升为手袋里最优雅的笔状饰品。",
+      "anti_pattern_avoided": "避免了臃肿粗短的常规塑料口红管身。"
+    },
+    {
+      "id": "I06-048",
+      "rank": 48,
+      "project_name": "YSL 圣罗兰高定皮纹气垫与方管唇膏",
+      "brand": "Yves Saint Laurent Beauté",
+      "studio_or_designer": "L'Oréal Luxe / YSL Design Studio",
+      "source_platform": "Global Prestige Archive",
+      "year_or_award": "Couture Leatherette Icon",
+      "region": "France",
+      "box_structure": "V形车缝皮纹气垫盒与金色 Cassandre 标志",
+      "style_archetype": "左岸摇滚皮革高定风",
+      "palette": {
+        "ground_hex": "#121214",
+        "secondary_hex": "#2A2A2E",
+        "accent_hex": "#D4AF5A",
+        "ink_hex": "#F7F4EF",
+        "ratio": "64:18:12:6"
+      },
+      "typography": {
+        "hierarchy": "立体交错金色 YSL 徽标 > 极简车缝纹肌理",
+        "font_style": "经典 Cassandre 交错标",
+        "scale_ratio": 1.65
+      },
+      "layout": {
+        "grid_type": "对角菱格/V纹皮革框景",
+        "whitespace_pct": 46,
+        "focal_pct": 36,
+        "margin_pct": 9.5
+      },
+      "hero_visual": "把时装包袋的 V 字压纹皮革工艺直接嫁接到气垫盒盖面，手感温润软弹",
+      "craft_materials": [
+        "V形车缝仿皮覆面",
+        "电镀金立体 YSL 扣",
+        "黑金压纹纸盒"
+      ],
+      "aesthetic_takeaway": "将触觉皮革温度引入冰冷彩妆盒，使消费者掏出补妆如同手握微型奢包。",
+      "anti_pattern_avoided": "避免了易划花沾指纹的纯光滑塑料盒盖。"
+    },
+    {
+      "id": "I06-049",
+      "rank": 49,
+      "project_name": "SUQQU 晶采黑漆极简渐变颊彩盘",
+      "brand": "SUQQU (Kao)",
+      "studio_or_designer": "SUQQU / Kao Design Studio",
+      "source_platform": "JPDA / Japanese Luxury Icon",
+      "year_or_award": "Minimal Japanese Couture Icon",
+      "region": "Japan",
+      "box_structure": "超薄钢琴黑漆磁吸渐变腮红盘",
+      "style_archetype": "日式漆器留白极简高定风",
+      "palette": {
+        "ground_hex": "#151415",
+        "secondary_hex": "#D88985",
+        "accent_hex": "#E3C19E",
+        "ink_hex": "#F6F3EE",
+        "ratio": "58:24:10:8"
+      },
+      "typography": {
+        "hierarchy": "超细金色 SUQQU 居底 > 粉盘自然渐变画幅",
+        "font_style": "极简纤细宽距无衬线",
+        "scale_ratio": 1.46
+      },
+      "layout": {
+        "grid_type": "超宽画幅对称矩形网格",
+        "whitespace_pct": 54,
+        "focal_pct": 34,
+        "margin_pct": 11.0
+      },
+      "hero_visual": "致敬日式传统黑漆盒的超薄机身，掀盖即现如朝霞晕染般的双色渐变腮红",
+      "craft_materials": [
+        "超薄高光泽黑漆树脂",
+        "精致磁吸内扣",
+        "纤细金色无衬线烫印"
+      ],
+      "aesthetic_takeaway": "用外极简黑漆最大化凸显开盖后那一抹渐变水彩粉盘的惊艳反差。",
+      "anti_pattern_avoided": "避免了繁复装饰框喧宾夺主抢走粉盘本身渐变美学。"
+    },
+    {
+      "id": "I06-050",
+      "rank": 50,
+      "project_name": "NARS 招牌哑光软触黑胶方盒彩妆系统",
+      "brand": "NARS Cosmetics",
+      "studio_or_designer": "Fabien Baron / NARS Studio",
+      "source_platform": "Global Design Icon",
+      "year_or_award": "Modernist Makeup Benchmark",
+      "region": "USA / France",
+      "box_structure": "纯黑橡胶漆直角方盒配醒目反白无衬线",
+      "style_archetype": "纽约现代主义暗黑极简风",
+      "palette": {
+        "ground_hex": "#141414",
+        "secondary_hex": "#2A2A2A",
+        "accent_hex": "#E06D65",
+        "ink_hex": "#FFFFFF",
+        "ratio": "72:14:6:8"
+      },
+      "typography": {
+        "hierarchy": "超高对比度白字 NARS > 极端几何直角",
+        "font_style": "定制极简几何无衬线",
+        "scale_ratio": 1.72
+      },
+      "layout": {
+        "grid_type": "纯粹直角居中留白网格",
+        "whitespace_pct": 62,
+        "focal_pct": 26,
+        "margin_pct": 12.0
+      },
+      "hero_visual": "开创性的黑色天鹅绒橡胶漆外壳配大胆白字，将专业后台彩妆美学普及全球",
+      "craft_materials": [
+        "哑光 Soft-Touch 黑色橡胶漆",
+        "锐利直角注塑模具",
+        "高清白色丝网印"
+      ],
+      "aesthetic_takeaway": "极致的“黑底白字+独特触感漆”在美妆史上建立了跨越三十年的永恒现代主义图腾。",
+      "anti_pattern_avoided": "避免了随波逐流添加金色边框或柔媚装饰纹样。"
+    }
+  ]
+}

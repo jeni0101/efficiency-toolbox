@@ -1,0 +1,1828 @@
+{
+  "industry_id": "I20",
+  "industry_name": "珠宝腕表与时尚配饰",
+  "industry_name_en": "Fine Jewelry, Watches, Eyewear & Fashion Accessories",
+  "sector": "大健康宠物文创与珠宝配饰",
+  "plugin_category_mapping": "jewelry_fashion",
+  "sample_count": 50,
+  "industry_aesthetic_dna": {
+    "dominant_styles": [
+      "超级品牌色图腾静奢（Iconic Color Heritage）",
+      "东方古法宫廷典藏（Heritage Eastern Gold）",
+      "建筑雕塑感慢开箱（Architectural Slow Unboxing）",
+      "可持续单材质奢简（Mono-Material Luxury）",
+      "先锋实验解构美学（Avant-Garde Sculptural）",
+      "折纸工程防震表盒（Origami-Engineered Precision）"
+    ],
+    "signature_palettes": [
+      {
+        "name": "永恒知更鸟蓝/蒂芙尼蓝",
+        "ground": "#81D8D0",
+        "secondary": "#FFFFFF",
+        "accent": "#1B1B1B",
+        "ink": "#141414",
+        "usage_ratio": "68/20/6/6"
+      },
+      {
+        "name": "传世酒红金边典藏",
+        "ground": "#6A1B21",
+        "secondary": "#F5EFE6",
+        "accent": "#C9A154",
+        "ink": "#F8F4EC",
+        "usage_ratio": "64/20/10/6"
+      },
+      {
+        "name": "古法曜石黑配哑金",
+        "ground": "#141416",
+        "secondary": "#26262B",
+        "accent": "#D0AE6E",
+        "ink": "#F4F1EA",
+        "usage_ratio": "68/18/8/6"
+      },
+      {
+        "name": "现代裸粉/奶油麂皮",
+        "ground": "#F2EAE2",
+        "secondary": "#DAC8BA",
+        "accent": "#2E2824",
+        "ink": "#211D1A",
+        "usage_ratio": "66/20/8/6"
+      },
+      {
+        "name": "罗马藏红花暖金",
+        "ground": "#D9943B",
+        "secondary": "#F7F1E4",
+        "accent": "#2B1D14",
+        "ink": "#1E1610",
+        "usage_ratio": "56/28/10/6"
+      }
+    ],
+    "typography_system": {
+      "cjk_display": "典雅金石篆意/现代人文宋体/克制宽字距黑体（强调稀缺感与手工传承）",
+      "latin_display": "雕版古典衬线或极致克制宽字距无衬线（Didot/Bodoni/Garamond/Optima/定制Monogram）",
+      "body": "极细优雅无衬线或等宽证书编号（追踪 +0.08em 至 +0.18em）",
+      "scale_ratio": "1.618 / 2.0 极高克制留白对比",
+      "tracking_rule": "高奢品牌字标广泛拉宽 +0.15em 至 +0.28em，呈现从容不迫的殿堂呼吸感；证书编号使用等宽对齐"
+    },
+    "grid_and_whitespace": {
+      "recommended_grid": "黄金中轴绝对对称居中，或建筑偏心单标留白（留白常超65%）",
+      "margin_pct": 16,
+      "whitespace_pct_range": "46%-78%",
+      "focal_area_pct": 18
+    },
+    "box_structures": [
+      "经典阻尼天地盖硬质皮革纹/丝绒首饰盒（Slow-Drop Lid）",
+      "隐藏黄铜按扣/磁吸翻转慢开箱结构",
+      "木质烤漆钢琴漆腕表陈列匣 + 皮质表枕",
+      "三浦折叠（Miura-ori）纸基防震环保腕表盒",
+      "便携旅行麂皮卷包/折叠三角皮革眼镜盒",
+      "东方食盒/宫廷窗棂多层抽屉金器典藏匣"
+    ],
+    "craft_finishes": [
+      "细腻微压凹烫哑金/香槟金/无墨盲压凹（Blind Deboss）",
+      "意大利仿皮纹特种充皮纸与环保纯素麂皮内衬",
+      "精准声学阻尼“咔嗒”磁吸闭合手感",
+      "手工真丝缎带蝴蝶结与火漆蜡封",
+      "100%单材质模压纸浆云纹内托（替代塑胶植绒托）"
+    ],
+    "compliance_icons": [
+      "GIA/IGI/国检权威珠宝鉴定证书夹槽",
+      "瑞士制造（SWISS MADE）/足金999/Ag925材质微标",
+      "RJC责任珠宝理事会/FSC可持续森林认证",
+      "独立限量编号钢印与保修卡收纳夹层",
+      "防潮抗氧化密封保护袋说明"
+    ],
+    "anti_patterns": [
+      "在盒面堆砌硕大Logo、满版闪钻碎亮片与反光土豪金渐变",
+      "打开瞬间缺乏阻尼感导致盖子生硬弹开或极难抠开",
+      "内衬化学刺鼻胶水味或劣质泡沫碎屑沾染珠宝镜面",
+      "过度堆砌厚重塑胶与不可回收多层复合材料背离可持续奢华",
+      "眼镜盒庞大笨重难以随身放入口袋或时尚手包"
+    ],
+    "prompt_keywords_zh": [
+      "超级品牌色静奢",
+      "黄金中轴大留白",
+      "阻尼慢开箱仪式感",
+      "仿皮充皮纸烫哑金",
+      "东方古法食盒典藏",
+      "三浦折叠环保纸盒",
+      "模压云纹纸浆内托",
+      "先锋实验雕塑容器",
+      "纯素麂皮旅行收纳",
+      "拉宽字距殿堂衬线"
+    ],
+    "prompt_keywords_en": [
+      "iconic color heritage luxury",
+      "extreme architectural whitespace",
+      "slow-drop damped lid unboxing",
+      "leather-grain board gold tooling",
+      "eastern palace heirloom casket",
+      "Miura-ori origami watch box",
+      "molded pulp cloud jewelry tray",
+      "avant-garde sculptural eyewear case",
+      "vegan suede travel pouch",
+      "wide-tracked engraved serif"
+    ]
+  },
+  "samples": [
+    {
+      "id": "I20-001",
+      "rank": 1,
+      "project_name": "Chow Tai Fook 95th Anniversary Timeless Red System",
+      "brand": "周大福 (Chow Tai Fook)",
+      "studio_or_designer": "Lippincott & IPL Packaging / IPL Design",
+      "source_platform": "Lippincott / IPL / Retail Global",
+      "year_or_award": "2024 95周年全球品牌焕新",
+      "region": "Hong Kong, China",
+      "box_structure": "古代首饰盒启发Monogram磁吸硬盒 + 提袋系统",
+      "style_archetype": "传世东方红奢美学",
+      "palette": {
+        "ground_hex": "#8B1C22",
+        "secondary_hex": "#F4EFE6",
+        "accent_hex": "#C9A154",
+        "ink_hex": "#F8F5EE",
+        "ratio": "64/20/10/6"
+      },
+      "typography": {
+        "hierarchy": "古首饰盒几何Monogram → 优雅衬线周大福标 → 极简年份码",
+        "font_style": "定制东方现代衬线",
+        "scale_ratio": 1.65
+      },
+      "layout": {
+        "grid_type": "绝对中轴对称礼仪栅格",
+        "whitespace_pct": 62,
+        "focal_pct": 20,
+        "margin_pct": 16
+      },
+      "hero_visual": "联合Pantone定制“周大福传世红”与古代首饰盒结构Monogram符号",
+      "craft_materials": ["FSC定制压纹红卡", "无塑环保绒面内衬", "精致哑金烫印"],
+      "aesthetic_takeaway": "百年亚洲珠宝巨头借力国际咨询用“专属传世红+克制符号”焕发当代静奢感",
+      "anti_pattern_avoided": "避免传统金店亮面大红荧光袋与满版俗气龙凤底纹"
+    },
+    {
+      "id": "I20-002",
+      "rank": 2,
+      "project_name": "Casio G-Shock Miura-ori Eco Watch Packaging",
+      "brand": "Casio (G-Shock)",
+      "studio_or_designer": "Casio Design Center",
+      "source_platform": "Pentawards / Good Design Award",
+      "year_or_award": "2025 Pentawards Recognition & G-Mark",
+      "region": "Japan",
+      "box_structure": "三浦折叠（Miura-ori）宇宙折纸工程防震纯纸表盒",
+      "style_archetype": "折纸工程零塑精密",
+      "palette": {
+        "ground_hex": "#DCD6CC",
+        "secondary_hex": "#1B1D1F",
+        "accent_hex": "#D93A2B",
+        "ink_hex": "#181A1C",
+        "ratio": "66/20/8/6"
+      },
+      "typography": {
+        "hierarchy": "硬核工业字标 → 折纸防震几何纹 → 极简规格码",
+        "font_style": "工业精密无衬线",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "数学折纸三角网格",
+        "whitespace_pct": 58,
+        "focal_pct": 26,
+        "margin_pct": 14
+      },
+      "hero_visual": "应用航天太阳能帆板三浦折叠结构，纯纸材质即可承受防摔缓冲冲击",
+      "craft_materials": ["100%单材质高强再生纸", "精密几何压痕折构", "零塑料内衬"],
+      "aesthetic_takeaway": "把航天折纸工学融入防摔腕表包装，用结构巧思取代泡沫铁罐",
+      "anti_pattern_avoided": "避免传统笨重塑料气泡垫配一次性铁罐浪费"
+    },
+    {
+      "id": "I20-003",
+      "rank": 3,
+      "project_name": "Clouds Jewelry Box Paper Mold Packaging",
+      "brand": "Wing Fat Yin Yi Featured",
+      "studio_or_designer": "Shenzhen Wing Fat Yin Yi Packaging Design Co.",
+      "source_platform": "Pentawards",
+      "year_or_award": "2023 Pentawards Shortlist/Winner",
+      "region": "China",
+      "box_structure": "云纹一体成型高密度环保纸浆首饰匣",
+      "style_archetype": "东方云韵纸浆奢简",
+      "palette": {
+        "ground_hex": "#F5F2EC",
+        "secondary_hex": "#DFD9CE",
+        "accent_hex": "#A89276",
+        "ink_hex": "#2A2622",
+        "ratio": "68/20/6/6"
+      },
+      "typography": {
+        "hierarchy": "极简压凹微标 → 流云立体浮雕面 → 极少说明",
+        "font_style": "优雅细衬线",
+        "scale_ratio": 1.48
+      },
+      "layout": {
+        "grid_type": "自然流动云纹居中",
+        "whitespace_pct": 70,
+        "focal_pct": 18,
+        "margin_pct": 16
+      },
+      "hero_visual": "温润如陶瓷般细腻的高精纸浆模塑出起伏云朵纹理取代塑胶植绒盒",
+      "craft_materials": ["湿压高密度甘蔗渣纸浆", "无墨立体浮雕", "无缝卡扣"],
+      "aesthetic_takeaway": "环保纸浆达到“雕塑级微光白瓷触感”时即能超越传统皮革塑料盒",
+      "anti_pattern_avoided": "避免满是刺鼻胶水味的合成革植绒首饰盒"
+    },
+    {
+      "id": "I20-004",
+      "rank": 4,
+      "project_name": "RARONE Watch Structural Luxury Box",
+      "brand": "RARONE (雷诺表)",
+      "studio_or_designer": "Shenzhen XIVO Design Co., Ltd.",
+      "source_platform": "Pentawards",
+      "year_or_award": "2022 Pentawards Shortlist",
+      "region": "China",
+      "box_structure": "建筑单体结构翻盖式精密腕表匣",
+      "style_archetype": "建筑秩序机械奢简",
+      "palette": {
+        "ground_hex": "#1B1E22",
+        "secondary_hex": "#343942",
+        "accent_hex": "#C8A460",
+        "ink_hex": "#F5F3EE",
+        "ratio": "64/22/8/6"
+      },
+      "typography": {
+        "hierarchy": "宽距金属铭牌标 → 极简几何折面 → 精密保修卡层",
+        "font_style": "锐利几何无衬线",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "建筑雕塑中轴对称",
+        "whitespace_pct": 64,
+        "focal_pct": 22,
+        "margin_pct": 15
+      },
+      "hero_visual": "如精密建筑雕塑般凌厉的折线外匣与隐藏式精密阻尼开启手感",
+      "craft_materials": ["哑光环保充皮纸", "精密阻尼铰链", "微拉丝金属铭牌"],
+      "aesthetic_takeaway": "让腕表包装与表壳切面语言保持高度统一，放大开箱时的机械精密感",
+      "anti_pattern_avoided": "避免臃肿笨重的假木纹高光漆面塑料盒"
+    },
+    {
+      "id": "I20-005",
+      "rank": 5,
+      "project_name": "Jamie Turner Designs Jewelry Packaging",
+      "brand": "Jamie Turner Designs",
+      "studio_or_designer": "Benard Creative",
+      "source_platform": "Pentawards",
+      "year_or_award": "2023 Pentawards Winner",
+      "region": "UK / Global",
+      "box_structure": "精致抽拉式手工艺术珠宝首饰盒",
+      "style_archetype": "当代极简独立金工",
+      "palette": {
+        "ground_hex": "#F3EFE9",
+        "secondary_hex": "#2E3230",
+        "accent_hex": "#C89B62",
+        "ink_hex": "#1E1F1D",
+        "ratio": "64/20/10/6"
+      },
+      "typography": {
+        "hierarchy": "优雅拉宽衬线标 → 极简烫金符号 → 细线装饰框",
+        "font_style": "高对比现代衬线",
+        "scale_ratio": 1.58
+      },
+      "layout": {
+        "grid_type": "克制居中留白框格",
+        "whitespace_pct": 66,
+        "focal_pct": 18,
+        "margin_pct": 16
+      },
+      "hero_visual": "素净棉感纸盒与柔和丝带拉扣营造温暖细腻的独立设计师珠宝温度",
+      "craft_materials": ["FSC棉纹特种纸", "纯素绒布内托", "微凹烫哑金"],
+      "aesthetic_takeaway": "独立设计师珠宝的魅力在于“手工温度与画册级克制留白”的平衡",
+      "anti_pattern_avoided": "避免千篇一律的黑皮公版首饰盒毫无个人辨识"
+    },
+    {
+      "id": "I20-006",
+      "rank": 6,
+      "project_name": "CHJ Jewellery Oriental Ornaments Box",
+      "brand": "CHJ Jewellery (潮宏基)",
+      "studio_or_designer": "CHJ Design Team",
+      "source_platform": "Pentawards",
+      "year_or_award": "2023 Pentawards Shortlist/Winner",
+      "region": "China",
+      "box_structure": "花丝镶嵌启发式多层东方典藏礼盒",
+      "style_archetype": "东方花丝现代解构",
+      "palette": {
+        "ground_hex": "#7D2424",
+        "secondary_hex": "#F4EFE5",
+        "accent_hex": "#D4AF5A",
+        "ink_hex": "#F8F3EC",
+        "ratio": "56/26/12/6"
+      },
+      "typography": {
+        "hierarchy": "纤细东方花丝纹标 → 现代宋体系列名 → 留白题签",
+        "font_style": "人文雅宋 + 极细衬线",
+        "scale_ratio": 1.6
+      },
+      "layout": {
+        "grid_type": "东方花窗框景对称",
+        "whitespace_pct": 58,
+        "focal_pct": 24,
+        "margin_pct": 15
+      },
+      "hero_visual": "将非遗花丝镶嵌工艺抽象为极细金色几何线纹点缀朱红盒面",
+      "craft_materials": ["微纹红绒特种纸", "高精度微烫金丝", "磁吸翻盖结构"],
+      "aesthetic_takeaway": "把厚重非遗工艺转译为现代轻量几何细线，赢得年轻婚嫁与礼赠客群",
+      "anti_pattern_avoided": "避免沉重俗艳的满版烫金吉祥图案"
+    },
+    {
+      "id": "I20-007",
+      "rank": 7,
+      "project_name": "Maison De Greef 1848 Luxury Identity",
+      "brand": "Maison De Greef 1848",
+      "studio_or_designer": "Base Design",
+      "source_platform": "BP&O",
+      "year_or_award": "BP&O Featured Luxury Identity",
+      "region": "Belgium",
+      "box_structure": "极简建筑比例高定珠宝腕表盒与信封系统",
+      "style_archetype": "欧陆世家纯粹静奢",
+      "palette": {
+        "ground_hex": "#F6F3EE",
+        "secondary_hex": "#1B232B",
+        "accent_hex": "#B59A6B",
+        "ink_hex": "#171D24",
+        "ratio": "68/20/6/6"
+      },
+      "typography": {
+        "hierarchy": "极简宽距世家字标 → 1848典藏小号 → 大片空白",
+        "font_style": "定制雕版古典衬线",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "黄金比例偏心留白",
+        "whitespace_pct": 74,
+        "focal_pct": 14,
+        "margin_pct": 18
+      },
+      "hero_visual": "极度稀薄精致的字标置于广阔象牙白空间中央，呈现跨越175年的沉着气度",
+      "craft_materials": ["重磅意大利棉纸", "微深压凹印字", "细腻缎带封结"],
+      "aesthetic_takeaway": "真正百年高奢的自信在于敢于留出四分之三以上的“沉默空白”",
+      "anti_pattern_avoided": "避免虚张声势的超大Logo和奢靡堆料"
+    },
+    {
+      "id": "I20-008",
+      "rank": 8,
+      "project_name": "Monica Rich Kosann Fine Jewelry System",
+      "brand": "Monica Rich Kosann",
+      "studio_or_designer": "Here Design",
+      "source_platform": "BP&O",
+      "year_or_award": "BP&O Featured Jewelry Brand",
+      "region": "USA / UK",
+      "box_structure": "雕塑感几何Monogram纪念吊坠匣",
+      "style_archetype": "诗意几何故事盒",
+      "palette": {
+        "ground_hex": "#1F2A26",
+        "secondary_hex": "#F4EFE6",
+        "accent_hex": "#C8A460",
+        "ink_hex": "#F6F2EA",
+        "ratio": "62/22/10/6"
+      },
+      "typography": {
+        "hierarchy": "严谨几何Monogram → 诗意故事内衬页 → 优雅衬线",
+        "font_style": "几何现代衬线",
+        "scale_ratio": 1.6
+      },
+      "layout": {
+        "grid_type": "徽标居中纪念册构图",
+        "whitespace_pct": 64,
+        "focal_pct": 20,
+        "margin_pct": 16
+      },
+      "hero_visual": "把珠宝盒设计为可长久放在床头柜上的传家雕塑纪念匣",
+      "craft_materials": ["深绿亚麻织纹纸", "烫哑金几何徽标", "翻页式内衬故事册"],
+      "aesthetic_takeaway": "情感纪念型珠宝盒需具备“脱离包装属性成为家居珍品”的长期陈列感",
+      "anti_pattern_avoided": "避免一次性打开即弃的轻飘白卡小盒"
+    },
+    {
+      "id": "I20-009",
+      "rank": 9,
+      "project_name": "Analog:Shift Vintage Watch Packaging",
+      "brand": "Analog:Shift",
+      "studio_or_designer": "GrandArmy",
+      "source_platform": "The Brand Identity",
+      "year_or_award": "Featured Watch Brand Identity",
+      "region": "USA",
+      "box_structure": "复古航空/机械仪器灵感旅行表卷与硬匣",
+      "style_archetype": "复古机械收藏图鉴",
+      "palette": {
+        "ground_hex": "#1E2022",
+        "secondary_hex": "#D9CBB5",
+        "accent_hex": "#C85A32",
+        "ink_hex": "#F5F2EB",
+        "ratio": "60/24/10/6"
+      },
+      "typography": {
+        "hierarchy": "精密等宽编号 → 复古仪表铭牌标 → 档案卡片夹",
+        "font_style": "复古工业无衬线 + 等宽",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "机械档案表格栅格",
+        "whitespace_pct": 54,
+        "focal_pct": 28,
+        "margin_pct": 13
+      },
+      "hero_visual": "附带打字机风格“古董表档案身份卡”与硬核皮质旅行收纳卷",
+      "craft_materials": ["植鞣感纯素皮表卷", "特种棉卡档案袋", "铜扣微压印"],
+      "aesthetic_takeaway": "二手古董腕表借用“博物馆档案袋+旅行表卷”建立无与伦比的鉴赏仪式感",
+      "anti_pattern_avoided": "避免随意装在普通拉链袋中拉低古董藏品价值"
+    },
+    {
+      "id": "I20-010",
+      "rank": 10,
+      "project_name": "ELHANATI Fine Jewelry Editorial Packaging",
+      "brand": "ELHANATI",
+      "studio_or_designer": "Homework",
+      "source_platform": "The Brand Identity",
+      "year_or_award": "Featured Jewelry Packaging",
+      "region": "Denmark",
+      "box_structure": "粗粝温润天然材质首饰盒 + 极简纸套",
+      "style_archetype": "北欧原始雕塑静奢",
+      "palette": {
+        "ground_hex": "#E8E1D6",
+        "secondary_hex": "#2B2622",
+        "accent_hex": "#9E7850",
+        "ink_hex": "#1F1B18",
+        "ratio": "66/20/8/6"
+      },
+      "typography": {
+        "hierarchy": "锋利拉宽衬线标 → 无装饰极简空白 → 细腻证书纸",
+        "font_style": "雕塑感古典衬线",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "画册级非对称大留白",
+        "whitespace_pct": 72,
+        "focal_pct": 16,
+        "margin_pct": 17
+      },
+      "hero_visual": "粗糙肌理砂岩色纸面呼应手工敲打18K金的不规则自然质感",
+      "craft_materials": ["粗纹再生艺术纸", "手工棉绳绑定", "深度盲压印"],
+      "aesthetic_takeaway": "包装纸张的粗粝颗粒肌理与手工黄金的微妙凹凸形成材质灵魂共鸣",
+      "anti_pattern_avoided": "避免过度光滑亮面覆膜背离手工高定温润感"
+    },
+    {
+      "id": "I20-011",
+      "rank": 11,
+      "project_name": "Tiffany & Co. Iconic Blue Box",
+      "brand": "Tiffany & Co.",
+      "studio_or_designer": "Tiffany In-house & Heritage Boxmakers",
+      "source_platform": "Global Luxury Icon",
+      "year_or_award": "Timeless Icon / Pantone 1837",
+      "region": "USA",
+      "box_structure": "Pantone 1837知更鸟蛋蓝硬质天地盖 + 白丝缎蝴蝶结",
+      "style_archetype": "超级品牌色图腾",
+      "palette": {
+        "ground_hex": "#81D8D0",
+        "secondary_hex": "#FFFFFF",
+        "accent_hex": "#1B1B1B",
+        "ink_hex": "#111111",
+        "ratio": "72/18/5/5"
+      },
+      "typography": {
+        "hierarchy": "极简黑色居中衬线标 → 绝对纯色盒面 → 白色缎带交叉",
+        "font_style": "经典罗马雕版衬线",
+        "scale_ratio": 1.5
+      },
+      "layout": {
+        "grid_type": "绝对中轴纯色色场",
+        "whitespace_pct": 76,
+        "focal_pct": 14,
+        "margin_pct": 18
+      },
+      "hero_visual": "全球最著名的无logo即可识别的超级色彩图腾，白丝缎解开瞬间即浪漫承诺",
+      "craft_materials": ["FSC可持续知更鸟蓝卡", "定制丝滑白缎带", "黑绒缓冲内芯"],
+      "aesthetic_takeaway": "极致垄断一个独特情感色彩，比任何繁复图案都具百年商业复利",
+      "anti_pattern_avoided": "避免随流行趋势每年更换主色系稀释百年资产"
+    },
+    {
+      "id": "I20-012",
+      "rank": 12,
+      "project_name": "Cartier Heritage Red Garland Gold Box",
+      "brand": "Cartier (卡地亚)",
+      "studio_or_designer": "Cartier Maison & European Makers",
+      "source_platform": "Global Luxury Icon",
+      "year_or_award": "Timeless Maison Heritage",
+      "region": "France",
+      "box_structure": "深酒红荔枝皮纹硬匣 + 金色花环压边 + 黄铜按扣",
+      "style_archetype": "皇室酒红黄铜按扣",
+      "palette": {
+        "ground_hex": "#6E1820",
+        "secondary_hex": "#F4EFE6",
+        "accent_hex": "#C8A154",
+        "ink_hex": "#F7F3EB",
+        "ratio": "68/16/10/6"
+      },
+      "typography": {
+        "hierarchy": "标志复古花体标 → 盒缘金线压花 → 黄铜按扣机械点",
+        "font_style": "皇室花体手写衬线",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "双金线古典框景对称",
+        "whitespace_pct": 66,
+        "focal_pct": 18,
+        "margin_pct": 16
+      },
+      "hero_visual": "轻按黄铜卡扣弹开的脆响与一抹深酒红丝绒构筑百年法式求婚图腾",
+      "craft_materials": ["粒面压纹环保皮纸", "黄铜金属弹簧扣", "丝缎/绒面双层衬"],
+      "aesthetic_takeaway": "黄铜按扣开启时的触觉阻尼与听觉脆响是奢品包装难以复制的感官峰值",
+      "anti_pattern_avoided": "避免廉价软塌纸盒毫无传世仪式与声音记忆"
+    },
+    {
+      "id": "I20-013",
+      "rank": 13,
+      "project_name": "Bvlgari Saffron & Ivory Roman Luxury Box",
+      "brand": "Bvlgari (宝格丽)",
+      "studio_or_designer": "Bvlgari Maison Design",
+      "source_platform": "Global Luxury Icon",
+      "year_or_award": "Timeless Roman Heritage",
+      "region": "Italy",
+      "box_structure": "藏红花暖金与象牙丝绸纹理礼盒",
+      "style_archetype": "罗马建筑暖金奢华",
+      "palette": {
+        "ground_hex": "#D99136",
+        "secondary_hex": "#F7F1E4",
+        "accent_hex": "#2B1D14",
+        "ink_hex": "#1E1610",
+        "ratio": "58/28/8/6"
+      },
+      "typography": {
+        "hierarchy": "古罗马碑文大写衬线 → 沉稳褐棕压边 → 极简空白",
+        "font_style": "古罗马碑铭衬线(V代U)",
+        "scale_ratio": 1.62
+      },
+      "layout": {
+        "grid_type": "罗马柱式几何对称",
+        "whitespace_pct": 68,
+        "focal_pct": 18,
+        "margin_pct": 16
+      },
+      "hero_visual": "源自罗马夕阳的大胆藏红花金打破黑红常规珠宝盒统治",
+      "craft_materials": ["细丝绸纹特种硬纸", "环保绒面内衬", "金属压边细节"],
+      "aesthetic_takeaway": "用强烈地域阳光色彩（罗马暖金）建立极具热情感的奢华差异化",
+      "anti_pattern_avoided": "避免盲目模仿黑金或大红丧失自身罗马基因"
+    },
+    {
+      "id": "I20-014",
+      "rank": 14,
+      "project_name": "Van Cleef & Arpels Forest Green Suede Box",
+      "brand": "Van Cleef & Arpels (梵克雅宝)",
+      "studio_or_designer": "VCA Paris Maison",
+      "source_platform": "Global Luxury Icon",
+      "year_or_award": "Timeless Poetry Heritage",
+      "region": "France",
+      "box_structure": "墨绿皮纹盒 + 奶油丝绒内衬 + 麂皮旅行袋",
+      "style_archetype": "诗意花园祖母绿静奢",
+      "palette": {
+        "ground_hex": "#193A30",
+        "secondary_hex": "#F5EFE4",
+        "accent_hex": "#C8A460",
+        "ink_hex": "#F6F2EA",
+        "ratio": "68/20/6/6"
+      },
+      "typography": {
+        "hierarchy": "经典菱形微标 → 细柔金色衬线 → 诗意大片留白",
+        "font_style": "优雅法式古典衬线",
+        "scale_ratio": 1.5
+      },
+      "layout": {
+        "grid_type": "居中古典微标静谧场",
+        "whitespace_pct": 72,
+        "focal_pct": 16,
+        "margin_pct": 18
+      },
+      "hero_visual": "深沉优雅的森林祖母绿盒面映衬四叶幸运草珠宝的温润诗意",
+      "craft_materials": ["细腻墨绿充皮纸", "奶油天鹅绒内芯", "柔和麂皮旅行包"],
+      "aesthetic_takeaway": "温润深绿配奶油内衬最能衬托黄金、珍珠与彩色宝石的温润火彩",
+      "anti_pattern_avoided": "避免高反光纯白冷光内衬削弱宝石温润质感"
+    },
+    {
+      "id": "I20-015",
+      "rank": 15,
+      "project_name": "Swarovski Octagonal Color-Blocked Crystal Box",
+      "brand": "Swarovski (施华洛世奇)",
+      "studio_or_designer": "Swarovski Global Creative (Giovanna Engelbert)",
+      "source_platform": "The Dieline / Global Rebrand",
+      "year_or_award": "2022-2024 Iconic Octagon Rebrand",
+      "region": "Austria",
+      "box_structure": "标志性八角形多色切割晶体礼盒 + 磁吸盖",
+      "style_archetype": "八角几何高饱和摩登",
+      "palette": {
+        "ground_hex": "#1B2B4B",
+        "secondary_hex": "#F29BB2",
+        "accent_hex": "#E3C94B",
+        "ink_hex": "#FFFFFF",
+        "ratio": "54/22/16/8"
+      },
+      "typography": {
+        "hierarchy": "全新摩登天鹅徽标 → 八角切面框 → 清晰宽距衬线",
+        "font_style": "现代几何衬线体",
+        "scale_ratio": 1.62
+      },
+      "layout": {
+        "grid_type": "八边形中心辐射对称",
+        "whitespace_pct": 54,
+        "focal_pct": 28,
+        "margin_pct": 13
+      },
+      "hero_visual": "将水晶切割面直接转译为粉、黄、绿、蓝、白五色八角形礼盒陈列墙",
+      "craft_materials": ["八角模切硬质纸盒", "FSC环保特种彩纸", "哑光金天鹅烫印"],
+      "aesthetic_takeaway": "以产品核心物理特征（八角水晶切面）直接重构异形盒体建立强辨识",
+      "anti_pattern_avoided": "避免老派深蓝长方盒在年轻时尚市场显得陈旧沉闷"
+    },
+    {
+      "id": "I20-016",
+      "rank": 16,
+      "project_name": "Pandora Foldable FSC Pink & White Gift Box",
+      "brand": "Pandora (潘多拉)",
+      "studio_or_designer": "Pandora Global Brand Team",
+      "source_platform": "Global Sustainable Jewelry",
+      "year_or_award": "2022-2024 环保规模化典范",
+      "region": "Denmark",
+      "box_structure": "可折叠平整运输FSC柔粉白双色珠宝礼盒",
+      "style_archetype": "柔美轻奢环保高效",
+      "palette": {
+        "ground_hex": "#FFFFFF",
+        "secondary_hex": "#F4D6DA",
+        "accent_hex": "#231F20",
+        "ink_hex": "#1B1A1A",
+        "ratio": "64/24/6/6"
+      },
+      "typography": {
+        "hierarchy": "标志皇冠O字标 → 极简白底粉边 → 柔美留白",
+        "font_style": "优雅现代无衬线",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "清爽对称居中留白",
+        "whitespace_pct": 68,
+        "focal_pct": 18,
+        "margin_pct": 16
+      },
+      "hero_visual": "洁净粉白盒身搭配减少75%塑料用量的全新折叠低碳结构",
+      "craft_materials": ["100%FSC认证纸板", "减塑75%环保内托", "无胶折口结构"],
+      "aesthetic_takeaway": "海量全球连锁配饰品牌证明“轻量折叠盒同样拥有浪漫礼赠质感”",
+      "anti_pattern_avoided": "避免沉重仿皮不可回收盒造成巨量供应链碳足迹"
+    },
+    {
+      "id": "I20-017",
+      "rank": 17,
+      "project_name": "Mejuri Minimalist Everyday Fine Jewelry Box",
+      "brand": "Mejuri",
+      "studio_or_designer": "Mejuri In-house Brand Studio",
+      "source_platform": "The Dieline / DTC Benchmark",
+      "year_or_award": "2022-2024 悦己轻奢标杆",
+      "region": "Canada",
+      "box_structure": "袖珍抽拉硬纸盒 + 可复用旅行棉绒小袋",
+      "style_archetype": "都市悦己极简旅行",
+      "palette": {
+        "ground_hex": "#F3EDE4",
+        "secondary_hex": "#2A2420",
+        "accent_hex": "#C8B8A2",
+        "ink_hex": "#1D1916",
+        "ratio": "68/18/8/6"
+      },
+      "typography": {
+        "hierarchy": "极简小巧无衬线标 → 细腻烫金微标 → 极高留白",
+        "font_style": "克制现代无衬线",
+        "scale_ratio": 1.48
+      },
+      "layout": {
+        "grid_type": "居中袖珍留白框",
+        "whitespace_pct": 72,
+        "focal_pct": 16,
+        "margin_pct": 17
+      },
+      "hero_visual": "抛弃求婚大礼盒，主打女性随时自购悦己且极适合塞进化妆包的旅行袋",
+      "craft_materials": ["FSC再生原色卡盒", "100%棉绒收纳袋", "大豆油墨微印"],
+      "aesthetic_takeaway": "重构“珠宝买给自己而非等别人送”的新消费心理，让包装轻量日常化",
+      "anti_pattern_avoided": "避免沉重夸张求婚仪式大盒带来日常自购心理压力"
+    },
+    {
+      "id": "I20-018",
+      "rank": 18,
+      "project_name": "老铺黄金古法宫廷典藏食盒式礼盒",
+      "brand": "老铺黄金",
+      "studio_or_designer": "老铺黄金品牌设计团队",
+      "source_platform": "ZCOOL 站酷 / 国内顶奢黄金现象",
+      "year_or_award": "2023-2025 东方古法顶奢标杆",
+      "region": "China",
+      "box_structure": "沉稳暗黑/中国红丝绒宫廷食盒式木纹匣",
+      "style_archetype": "古法宫廷厚重典藏",
+      "palette": {
+        "ground_hex": "#181515",
+        "secondary_hex": "#7D2020",
+        "accent_hex": "#C8A154",
+        "ink_hex": "#F5EFE6",
+        "ratio": "60/22/12/6"
+      },
+      "typography": {
+        "hierarchy": "古朴厚重书法字标 → 传统如意/窗棂暗纹 → 典藏证书夹",
+        "font_style": "厚重传统楷隶重构",
+        "scale_ratio": 1.62
+      },
+      "layout": {
+        "grid_type": "宫廷宝匣中轴对称",
+        "whitespace_pct": 58,
+        "focal_pct": 24,
+        "margin_pct": 15
+      },
+      "hero_visual": "厚重丝绒与沉静哑光暗纹承载古法手工黄金的传世庄重与东方奢侈气场",
+      "craft_materials": ["高密仿绒面硬匣", "宫廷窗棂暗纹烫金", "宣纸手写感证书"],
+      "aesthetic_takeaway": "古法黄金高溢价的秘密之一是将普通首饰盒升维为“宫廷御用珍宝匣”",
+      "anti_pattern_avoided": "避免轻量薄弱纸袋折损万元级古法金器的厚重收藏心智"
+    },
+    {
+      "id": "I20-019",
+      "rank": 19,
+      "project_name": "上下 SHANG XIA 东方瓷漆丝绸礼盒",
+      "brand": "上下 (SHANG XIA)",
+      "studio_or_designer": "SHANG XIA Design Studio",
+      "source_platform": "Global Luxury / Wallpaper*",
+      "year_or_award": "2022-2024 当代东方顶奢",
+      "region": "China / France",
+      "box_structure": "竹丝扣瓷/漆木启发式抽拉艺术礼匣 + 丝绸包裹",
+      "style_archetype": "当代东方匠艺静奢",
+      "palette": {
+        "ground_hex": "#8B2622",
+        "secondary_hex": "#E8E1D4",
+        "accent_hex": "#2B2622",
+        "ink_hex": "#F5EFE6",
+        "ratio": "58/26/10/6"
+      },
+      "typography": {
+        "hierarchy": "极简几何中文“上下” → 大面积留白肌理 → 精致工艺卡片",
+        "font_style": "极简现代几何汉字",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "极简禅意对称中心",
+        "whitespace_pct": 70,
+        "focal_pct": 16,
+        "margin_pct": 18
+      },
+      "hero_visual": "融合法式爱马仕工艺标准与中国竹丝/大漆/真丝触感造就殿堂级礼赠体验",
+      "craft_materials": ["手工细纹棉纸", "天然漆木或重磅纸匣", "真丝绸带内包"],
+      "aesthetic_takeaway": "用当代极简建筑比例承载中国古老手作工艺材质才是最高级国奢",
+      "anti_pattern_avoided": "避免过度繁缛的古典纹样堆砌掩盖材质本身高级光泽"
+    },
+    {
+      "id": "I20-020",
+      "rank": 20,
+      "project_name": "HEFANG Jewelry 梦幻天蓝轻奢礼盒",
+      "brand": "HEFANG Jewelry",
+      "studio_or_designer": "HEFANG Design Team",
+      "source_platform": "ZCOOL 站酷 / 国内轻珠宝标杆",
+      "year_or_award": "2022-2024 设计师轻奢代表",
+      "region": "China",
+      "box_structure": "优雅天蓝缎带翻盖礼盒 + 便携擦银布信封",
+      "style_archetype": "灵动梦幻节日礼赠",
+      "palette": {
+        "ground_hex": "#B8DAE6",
+        "secondary_hex": "#FFFFFF",
+        "accent_hex": "#2E3A46",
+        "ink_hex": "#1E262E",
+        "ratio": "64/22/8/6"
+      },
+      "typography": {
+        "hierarchy": "纤细优雅英文标 → 柔和缎带打结 → 简洁保养卡",
+        "font_style": "清秀现代衬线",
+        "scale_ratio": 1.52
+      },
+      "layout": {
+        "grid_type": "柔美对称中心礼盒",
+        "whitespace_pct": 66,
+        "focal_pct": 18,
+        "margin_pct": 16
+      },
+      "hero_visual": "柔和冰川蓝与定制丝缎蝴蝶结精准戳中年轻女性节日拆礼心动瞬间",
+      "craft_materials": ["细腻珠光特种纸", "定制丝滑缎带", "柔软绒布托"],
+      "aesthetic_takeaway": "设计师轻珠宝凭借“高颜值零负担拆礼感”天然占据情人节与生日礼单",
+      "anti_pattern_avoided": "避免沉闷老气深褐暗红盒子不符合少女轻盈调性"
+    },
+    {
+      "id": "I20-021",
+      "rank": 21,
+      "project_name": "YVMIN 尤目先锋实验室解构包装",
+      "brand": "YVMIN (尤目)",
+      "studio_or_designer": "YVMIN Studio",
+      "source_platform": "ZCOOL 站酷 / Wallpaper*",
+      "year_or_award": "2022-2024 先锋身体美学",
+      "region": "China",
+      "box_structure": "透明亚克力/银色实验室充气袋与雕塑硬盒",
+      "style_archetype": "先锋解构未来实验室",
+      "palette": {
+        "ground_hex": "#DCE0E5",
+        "secondary_hex": "#1B1D21",
+        "accent_hex": "#D94B72",
+        "ink_hex": "#14161A",
+        "ratio": "56/24/12/8"
+      },
+      "typography": {
+        "hierarchy": "先锋锐利衬线标 → 实验编号条码 → 透明塑料层级",
+        "font_style": "先锋实验衬线 + 等宽码",
+        "scale_ratio": 1.65
+      },
+      "layout": {
+        "grid_type": "非对称实验标本栅格",
+        "whitespace_pct": 54,
+        "focal_pct": 28,
+        "margin_pct": 13
+      },
+      "hero_visual": "金属银泡袋与透明硬壳让耳饰与眼镜如未来生物标本般令人惊艳",
+      "craft_materials": ["铝膜气泡袋", "透明亚克力/PET硬盒", "特种冷银烫印"],
+      "aesthetic_takeaway": "彻底颠覆传统丝绒珠宝盒，以实验室标本美学呼应先锋身体装饰定位",
+      "anti_pattern_avoided": "避免墨守成规的传统婚庆丝绒首饰盒"
+    },
+    {
+      "id": "I20-022",
+      "rank": 22,
+      "project_name": "Gentle Monster Avant-Garde Eyewear Case",
+      "brand": "Gentle Monster",
+      "studio_or_designer": "Gentle Monster In-house Lab",
+      "source_platform": "Hypebeast / Global Eyewear Icon",
+      "year_or_award": "2022-2025 先锋眼镜图腾",
+      "region": "South Korea",
+      "box_structure": "雕塑感柔软皮质拉链手包镜盒 + 艺术概念外箱",
+      "style_archetype": "高概念艺术装置镜盒",
+      "palette": {
+        "ground_hex": "#E8E6E3",
+        "secondary_hex": "#1A1A1D",
+        "accent_hex": "#7D848B",
+        "ink_hex": "#141416",
+        "ratio": "60/26/8/6"
+      },
+      "typography": {
+        "hierarchy": "冷静宽距大写标 → 联名艺术徽记 → 极简空白",
+        "font_style": "锐利几何无衬线",
+        "scale_ratio": 1.6
+      },
+      "layout": {
+        "grid_type": "前卫画廊留白布局",
+        "whitespace_pct": 64,
+        "focal_pct": 22,
+        "margin_pct": 15
+      },
+      "hero_visual": "每季与Maison Margiela等高定联名打造的如同手包/艺术品般的柔软镜盒",
+      "craft_materials": ["重磅特种哑光硬盒", "柔软纯素皮拉链包", "精密金属徽牌"],
+      "aesthetic_takeaway": "眼镜盒不再是附赠保护壳，本身就是极具街拍出片率的时尚手包单品",
+      "anti_pattern_avoided": "避免千篇一律笨重丑陋的黑色塑料翻盖眼镜盒"
+    },
+    {
+      "id": "I20-023",
+      "rank": 23,
+      "project_name": "Warby Parker Playful DTC Home Try-On Kit",
+      "brand": "Warby Parker",
+      "studio_or_designer": "Warby Parker In-house Creative",
+      "source_platform": "The Dieline / DTC Classic",
+      "year_or_award": "2022-2024 线上试戴标杆",
+      "region": "USA",
+      "box_structure": "五格分仓蓝色试戴快递礼盒 + 极简折页",
+      "style_archetype": "知性文艺美式清新",
+      "palette": {
+        "ground_hex": "#1E5B88",
+        "secondary_hex": "#FFFFFF",
+        "accent_hex": "#E86A4E",
+        "ink_hex": "#1A2229",
+        "ratio": "52/32/10/6"
+      },
+      "typography": {
+        "hierarchy": "知性人文问候语 → 5副试戴编号栏 → 退回邮寄指引",
+        "font_style": "知性人文衬线 + 无衬线",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "五格试戴秩序矩阵",
+        "whitespace_pct": 50,
+        "focal_pct": 32,
+        "margin_pct": 12
+      },
+      "hero_visual": "打开一排五副眼镜整齐列队如文艺书架，附贴心免费寄回标签闭环体验",
+      "craft_materials": ["FSC蓝白彩印瓦楞", "纸质防撞五分格", "可反复封贴胶条"],
+      "aesthetic_takeaway": "用极其贴心的往返复用结构化解线上配镜“不敢买、退换烦”的核心阻力",
+      "anti_pattern_avoided": "避免一次撕破难以复原寄回的破坏性快递箱"
+    },
+    {
+      "id": "I20-024",
+      "rank": 24,
+      "project_name": "JINS Minimalist Paper Eyewear Packaging",
+      "brand": "JINS (睛姿)",
+      "studio_or_designer": "JINS In-house Design Studio",
+      "source_platform": "Good Design Award (G-Mark)",
+      "year_or_award": "G-Mark Sustainable Packaging",
+      "region": "Japan",
+      "box_structure": "超薄极简环保纸感眼镜袋与硬盒",
+      "style_archetype": "日式轻量极简实用",
+      "palette": {
+        "ground_hex": "#F5F3EF",
+        "secondary_hex": "#2A2A2C",
+        "accent_hex": "#C83E2B",
+        "ink_hex": "#1E1E20",
+        "ratio": "66/22/6/6"
+      },
+      "typography": {
+        "hierarchy": "简洁无衬线标 → 清晰红标识别 → 极少日文说明",
+        "font_style": "日式中性几何无衬线",
+        "scale_ratio": 1.48
+      },
+      "layout": {
+        "grid_type": "日式减法秩序对齐",
+        "whitespace_pct": 66,
+        "focal_pct": 18,
+        "margin_pct": 16
+      },
+      "hero_visual": "极致压缩体积的轻量无废料结构实现快时尚眼镜门店秒速取用打包",
+      "craft_materials": ["轻量化再生卡纸", "无胶折口环保镜盒", "超细纤维镜布"],
+      "aesthetic_takeaway": "快节奏零售配镜把“减重、低碳、顺手”做到极致亦成高级审美",
+      "anti_pattern_avoided": "避免过度厚重占空间难以放进通勤包的硬塑料壳"
+    },
+    {
+      "id": "I20-025",
+      "rank": 25,
+      "project_name": "Ray-Ban Meta Smart Glasses Tech Case",
+      "brand": "Ray-Ban (EssilorLuxottica)",
+      "studio_or_designer": "Ray-Ban & Meta Design Teams",
+      "source_platform": "iF / Tech Luxury Press",
+      "year_or_award": "2023-2024 智能穿戴眼镜",
+      "region": "Italy / USA",
+      "box_structure": "经典棕色皮革充电镜盒 + 黑红硬质抽拉箱",
+      "style_archetype": "经典皮革与科技融合",
+      "palette": {
+        "ground_hex": "#1B1B1D",
+        "secondary_hex": "#6E4732",
+        "accent_hex": "#D9232A",
+        "ink_hex": "#FFFFFF",
+        "ratio": "56/26/10/8"
+      },
+      "typography": {
+        "hierarchy": "经典手写红标 → 智能交互微标 → 极简参数",
+        "font_style": "经典手写标 + 现代无衬线",
+        "scale_ratio": 1.58
+      },
+      "layout": {
+        "grid_type": "居中产品质感特写",
+        "whitespace_pct": 54,
+        "focal_pct": 30,
+        "margin_pct": 13
+      },
+      "hero_visual": "把科技充电仓完美隐藏进经典复古棕色皮纹眼镜盒中消除极客违和感",
+      "craft_materials": ["棕纹纯素皮革充电盒", "隐藏Type-C磁吸", "黑红哑光外盒"],
+      "aesthetic_takeaway": "智能穿戴包装的最高境界是让科技隐形于人们最信赖的经典时尚器物中",
+      "anti_pattern_avoided": "避免冷冰冰的电子数码塑料充电仓破坏时尚配饰属性"
+    },
+    {
+      "id": "I20-026",
+      "rank": 26,
+      "project_name": "Omega x Swatch MoonSwatch Planet Box",
+      "brand": "Omega x Swatch",
+      "studio_or_designer": "Swatch Group Creative",
+      "source_platform": "Global Watch Phenomenon",
+      "year_or_award": "2022-2024 全球排队爆款",
+      "region": "Switzerland",
+      "box_structure": "十一大行星色彩主题宇宙收藏方匣 + 航天纸套",
+      "style_archetype": "航天联名星际收藏",
+      "palette": {
+        "ground_hex": "#1B2845",
+        "secondary_hex": "#EAE6DD",
+        "accent_hex": "#E35D3B",
+        "ink_hex": "#F5F3EE",
+        "ratio": "54/26/12/8"
+      },
+      "typography": {
+        "hierarchy": "双品牌联名大标 → 行星主题徽标 → 任务说明内页",
+        "font_style": "精密航天无衬线",
+        "scale_ratio": 1.62
+      },
+      "layout": {
+        "grid_type": "航天任务仪表盘栅格",
+        "whitespace_pct": 46,
+        "focal_pct": 34,
+        "margin_pct": 11
+      },
+      "hero_visual": "11款太阳系行星专属色彩纸套盒将入门亲民联名做出高奢收藏矩阵效应",
+      "craft_materials": ["环保硬质纸匣", "星球全彩印刷内衬", "极简纸表枕"],
+      "aesthetic_takeaway": "用主题色彩宇宙叙事让单价亲民的联名表引发全球高净值表迷成套收藏",
+      "anti_pattern_avoided": "避免普通透明塑料腕表筒显得廉价缺乏仪式"
+    },
+    {
+      "id": "I20-027",
+      "rank": 27,
+      "project_name": "Rolex Iconic Wave-Texture Green Presentation Box",
+      "brand": "Rolex (劳力士)",
+      "studio_or_designer": "Rolex Geneva In-house",
+      "source_platform": "Global Horology Icon",
+      "year_or_award": "Timeless Swiss Heritage",
+      "region": "Switzerland",
+      "box_structure": "波浪肌理深绿硬壳表匣 + 奶油绒面枕芯",
+      "style_archetype": "皇冠翠绿传世稳重",
+      "palette": {
+        "ground_hex": "#006039",
+        "secondary_hex": "#F2EBDD",
+        "accent_hex": "#C8A45D",
+        "ink_hex": "#F6F3EC",
+        "ratio": "68/18/8/6"
+      },
+      "typography": {
+        "hierarchy": "经典金色五角皇冠 → 水平凹凸波浪纹 → 极简无字",
+        "font_style": "经典权威衬线",
+        "scale_ratio": 1.5
+      },
+      "layout": {
+        "grid_type": "绝对中轴皇冠居中",
+        "whitespace_pct": 74,
+        "focal_pct": 16,
+        "margin_pct": 18
+      },
+      "hero_visual": "标志性水波纹浮雕深绿外壳配合金属金色皇冠成就全球最稳固的价值符号",
+      "craft_materials": ["波纹压制环保绿革", "奶油鹿皮绒内枕", "隐藏暗槽说明书夹"],
+      "aesthetic_takeaway": "把防水精准的海洋基因暗藏于波浪盒盖肌理中，克制且无与伦比",
+      "anti_pattern_avoided": "避免炫目过度金属反光削弱瑞士制表的沉着尊贵"
+    },
+    {
+      "id": "I20-028",
+      "rank": 28,
+      "project_name": "Seiko Prospex / Grand Seiko Presentation Box",
+      "brand": "Seiko (精工 / Grand Seiko)",
+      "studio_or_designer": "Seiko Watch Design Center",
+      "source_platform": "Good Design Award (G-Mark)",
+      "year_or_award": "G-Mark Award Multi-Winner",
+      "region": "Japan",
+      "box_structure": "深蓝和纸纹理精致翻转表匣",
+      "style_archetype": "日式和纸精密静谧",
+      "palette": {
+        "ground_hex": "#16263B",
+        "secondary_hex": "#EDEAE2",
+        "accent_hex": "#C0C5CE",
+        "ink_hex": "#F4F5F7",
+        "ratio": "66/20/8/6"
+      },
+      "typography": {
+        "hierarchy": "极简银色GS徽标 → 深海蓝和纸肌理 → 克制留白",
+        "font_style": "古典精致衬线",
+        "scale_ratio": 1.52
+      },
+      "layout": {
+        "grid_type": "禅意对称黄金居中",
+        "whitespace_pct": 70,
+        "focal_pct": 18,
+        "margin_pct": 17
+      },
+      "hero_visual": "深邃蓝染质感呼应“信州雪原与深海”日本制表自然哲学",
+      "craft_materials": ["蓝染肌理特种纸", "高密绒质表枕", "烫哑银徽标"],
+      "aesthetic_takeaway": "用克制内敛的深蓝哑银质感完美诠释日本顶级制表的匠人沉默美学",
+      "anti_pattern_avoided": "避免盲目堆砌浮夸金饰背离东方寂静审美"
+    },
+    {
+      "id": "I20-029",
+      "rank": 29,
+      "project_name": "周生生 Infini Love Diamond 现代婚嫁礼盒",
+      "brand": "周生生 (Chow Sang Sang)",
+      "studio_or_designer": "周生生品牌设计中心",
+      "source_platform": "ZCOOL 站酷 / 国内珠宝零售",
+      "year_or_award": "2022-2024 现代婚嫁升级",
+      "region": "Hong Kong, China",
+      "box_structure": "几何折面哑光黑/暖粉磁吸钻戒匣",
+      "style_archetype": "现代简约轻奢婚戒",
+      "palette": {
+        "ground_hex": "#232528",
+        "secondary_hex": "#F2E9E4",
+        "accent_hex": "#C8A468",
+        "ink_hex": "#F6F3EE",
+        "ratio": "62/22/10/6"
+      },
+      "typography": {
+        "hierarchy": "极简无衬线英文标 → 几何钻面暗纹 → 证书夹层",
+        "font_style": "现代几何无衬线",
+        "scale_ratio": 1.52
+      },
+      "layout": {
+        "grid_type": "精准中轴对称",
+        "whitespace_pct": 66,
+        "focal_pct": 18,
+        "margin_pct": 16
+      },
+      "hero_visual": "内置柔光微LED/洁净绒面烘托钻石闪耀火彩，兼具现代简约审美",
+      "craft_materials": ["触感哑光环保充皮", "细腻绒面戒槽", "精密磁吸闭合"],
+      "aesthetic_takeaway": "现代婚嫁包装通过削减繁复装饰把所有聚光灯留给戒指本身",
+      "anti_pattern_avoided": "避免廉价大红心形塑料灯盒显俗气"
+    },
+    {
+      "id": "I20-030",
+      "rank": 30,
+      "project_name": "老凤祥海派典藏金器礼盒升级",
+      "brand": "老凤祥",
+      "studio_or_designer": "老凤祥设计中心 & 合作团队",
+      "source_platform": "ZCOOL 站酷 / 老字号焕新",
+      "year_or_award": "2022-2024 海派金银细工",
+      "region": "China",
+      "box_structure": "海派几何边框暗红硬质首饰匣",
+      "style_archetype": "海派优雅现代复古",
+      "palette": {
+        "ground_hex": "#6E1D21",
+        "secondary_hex": "#EFE7DA",
+        "accent_hex": "#C9A154",
+        "ink_hex": "#F5EFE6",
+        "ratio": "60/22/12/6"
+      },
+      "typography": {
+        "hierarchy": "百年经典凤标 → 雅致海派宋体 → 年份微印",
+        "font_style": "海派优雅现代宋体",
+        "scale_ratio": 1.58
+      },
+      "layout": {
+        "grid_type": "Art Deco几何双线对称",
+        "whitespace_pct": 58,
+        "focal_pct": 24,
+        "margin_pct": 15
+      },
+      "hero_visual": "融合上海Art Deco装饰艺术几何细线令百年金店焕发摩登海派风韵",
+      "craft_materials": ["压纹酒红特种纸", "哑金几何线框", "绒面防氧化内托"],
+      "aesthetic_takeaway": "用海派Art Deco建筑几何语言优雅链接百年非遗与现代都市审美",
+      "anti_pattern_avoided": "避免老旧厚重龙凤亮光红漆塑料盒"
+    },
+    {
+      "id": "I20-031",
+      "rank": 31,
+      "project_name": "六福珠宝婚嫁与年轻轻奢双轨礼盒",
+      "brand": "六福珠宝 (Lukfook)",
+      "studio_or_designer": "六福品牌设计团队",
+      "source_platform": "ZCOOL 站酷 / 国内零售",
+      "year_or_award": "2022-2024 双轨美学",
+      "region": "Hong Kong, China",
+      "box_structure": "喜庆龙凤婚嫁大箱 + 轻奢极简纸艺小盒",
+      "style_archetype": "轻奢双轨场景区分",
+      "palette": {
+        "ground_hex": "#F5EFE8",
+        "secondary_hex": "#9E2A2B",
+        "accent_hex": "#C9A45C",
+        "ink_hex": "#241E1B",
+        "ratio": "56/24/12/8"
+      },
+      "typography": {
+        "hierarchy": "清晰品牌徽标 → 系列区分色带 → 极简保养卡",
+        "font_style": "经典衬线与现代黑体双轨",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "对称双线经典构图",
+        "whitespace_pct": 60,
+        "focal_pct": 22,
+        "margin_pct": 15
+      },
+      "hero_visual": "婚嫁线保持厚重华贵，年轻日常线采用环保轻量柔米纸艺小盒",
+      "craft_materials": ["FSC环保艺术纸", "绒面防潮托", "烫金品牌标"],
+      "aesthetic_takeaway": "清晰区分“传统婚嫁仪典”与“日常轻奢自戴”两套截然不同的盒型语言",
+      "anti_pattern_avoided": "避免年轻银饰系列被迫使用笨重婚嫁大红匣"
+    },
+    {
+      "id": "I20-032",
+      "rank": 32,
+      "project_name": "Bvlgari Eyewear Jewelry-Logic Hard Case",
+      "brand": "Bvlgari Eyewear",
+      "studio_or_designer": "EssilorLuxottica Luxury Studio",
+      "source_platform": "Global Eyewear Luxury",
+      "year_or_award": "2023-2024 珠宝级眼镜盒",
+      "region": "Italy",
+      "box_structure": "仿珠宝匣隐藏磁吸皮革硬质眼镜盒",
+      "style_archetype": "珠宝级磁吸工艺镜盒",
+      "palette": {
+        "ground_hex": "#F2EBE0",
+        "secondary_hex": "#8B6A4A",
+        "accent_hex": "#C9A45C",
+        "ink_hex": "#241D18",
+        "ratio": "60/24/10/6"
+      },
+      "typography": {
+        "hierarchy": "古罗马铭文微标 → 香槟金按边 → 丝滑绒面内托",
+        "font_style": "碑铭衬线体",
+        "scale_ratio": 1.5
+      },
+      "layout": {
+        "grid_type": "优雅中轴黄金留白",
+        "whitespace_pct": 66,
+        "focal_pct": 18,
+        "margin_pct": 16
+      },
+      "hero_visual": "将高级珠宝首饰盒的磁吸阻尼与香槟铜金属工艺跨界移植至太阳镜盒",
+      "craft_materials": ["压纹纯素皮革", "香槟金磁吸锁边", "米白麂皮内里"],
+      "aesthetic_takeaway": "“用做高珠盒的标准做太阳镜盒”瞬间拉开高定眼镜与普通镜架的身价",
+      "anti_pattern_avoided": "避免千元级奢侈眼镜配备粗糙合成胶皮卡扣壳"
+    },
+    {
+      "id": "I20-033",
+      "rank": 33,
+      "project_name": "Collapsible Origami Sunglasses Box",
+      "brand": "Designboom Featured Studio",
+      "studio_or_designer": "European Structural Studio",
+      "source_platform": "Designboom / Packaging of the World",
+      "year_or_award": "2023 Structural Highlight",
+      "region": "Europe",
+      "box_structure": "扁平折叠秒变三角硬质防压眼镜盒",
+      "style_archetype": "几何折纸便携极简",
+      "palette": {
+        "ground_hex": "#26282B",
+        "secondary_hex": "#E8E6E1",
+        "accent_hex": "#D4884B",
+        "ink_hex": "#F5F4F0",
+        "ratio": "62/24/8/6"
+      },
+      "typography": {
+        "hierarchy": "锐利几何折线 → 极简小字Logo → 无多余印刷",
+        "font_style": "现代几何无衬线",
+        "scale_ratio": 1.48
+      },
+      "layout": {
+        "grid_type": "三角折纸对称网格",
+        "whitespace_pct": 64,
+        "focal_pct": 20,
+        "margin_pct": 15
+      },
+      "hero_visual": "戴上墨镜时可将空盒秒速压平成一张名片夹厚度直接滑入口袋",
+      "craft_materials": ["可回收再生皮革复合板", "内置隐形磁铁", "绒面防刮衬"],
+      "aesthetic_takeaway": "精确解决用户戴着墨镜时“空盒子无处安放占包空间”的经典日常痛点",
+      "anti_pattern_avoided": "避免僵硬巨大无法压缩的贝壳式墨镜盒"
+    },
+    {
+      "id": "I20-034",
+      "rank": 34,
+      "project_name": "Aether Minimalist Performance Eyewear Box",
+      "brand": "Aether",
+      "studio_or_designer": "Aether Brand Studio",
+      "source_platform": "Design Milk / Packaging Press",
+      "year_or_award": "2022-2024 机能极简配饰",
+      "region": "USA",
+      "box_structure": "冷峻炭灰再生硬卡翻盖镜盒 + 防水布袋",
+      "style_archetype": "机能冷峻户外静奢",
+      "palette": {
+        "ground_hex": "#2B2D30",
+        "secondary_hex": "#9EA4AA",
+        "accent_hex": "#FFFFFF",
+        "ink_hex": "#F4F5F6",
+        "ratio": "66/20/8/6"
+      },
+      "typography": {
+        "hierarchy": "极简等宽规格 → 冷峻炭灰压印 → 克制留白",
+        "font_style": "冷峻几何无衬线",
+        "scale_ratio": 1.5
+      },
+      "layout": {
+        "grid_type": "瑞士工业冷峻对齐",
+        "whitespace_pct": 64,
+        "focal_pct": 20,
+        "margin_pct": 15
+      },
+      "hero_visual": "哑光雾灰与硬朗机能防压布袋彰显低调精密的城市户外配饰格调",
+      "craft_materials": ["再生灰板硬盒", "防水尼龙拉链镜袋", "盲压微标"],
+      "aesthetic_takeaway": "机能型配饰包装通过冷调灰色阶与无多余文字传递专业耐用信赖",
+      "anti_pattern_avoided": "避免荧光橙户外塑料风破坏都市通勤高级感"
+    },
+    {
+      "id": "I20-035",
+      "rank": 35,
+      "project_name": "Hermès Iconic Orange Ribbon Watch & Jewelry Box",
+      "brand": "Hermès (爱马仕)",
+      "studio_or_designer": "Hermès Paris Maison",
+      "source_platform": "Global Luxury Icon",
+      "year_or_award": "Timeless Heritage Icon",
+      "region": "France",
+      "box_structure": "标志爱马仕橙颗粒纸天地盒 + 咖啡棕Bolduc丝带",
+      "style_archetype": "极致橙褐传世图腾",
+      "palette": {
+        "ground_hex": "#F37021",
+        "secondary_hex": "#3B281E",
+        "accent_hex": "#1A1614",
+        "ink_hex": "#231914",
+        "ratio": "72/16/6/6"
+      },
+      "typography": {
+        "hierarchy": "经典马车烫褐标 → 丝带重复年份纹 → 极高纯净留白",
+        "font_style": "古典法式衬线",
+        "scale_ratio": 1.52
+      },
+      "layout": {
+        "grid_type": "绝对中轴经典橙场",
+        "whitespace_pct": 72,
+        "focal_pct": 16,
+        "margin_pct": 18
+      },
+      "hero_visual": "暖烈饱满的经典爱马仕橙搭配沉稳咖啡棕缎带构筑奢品界最强远距符号",
+      "craft_materials": ["定制颗粒橙色FSC纸", "真丝Bolduc印字缎带", "棉布防尘袋"],
+      "aesthetic_takeaway": "纯正色彩配比本身就是无可复制的最高级IP资产，绝不浪费在杂乱纹饰上",
+      "anti_pattern_avoided": "避免在标志性饱和橙色盒面上叠加多余插画"
+    },
+    {
+      "id": "I20-036",
+      "rank": 36,
+      "project_name": "Kevin Högger Bespoke Jewelry Identity",
+      "brand": "Independent Swiss Fine Jewelry",
+      "studio_or_designer": "Kevin Högger",
+      "source_platform": "The Brand Identity",
+      "year_or_award": "Featured Independent Packaging",
+      "region": "Switzerland",
+      "box_structure": "极简瑞士几何纸匣 + 手工编号卡",
+      "style_archetype": "瑞士极简微缩建筑",
+      "palette": {
+        "ground_hex": "#F4F3EF",
+        "secondary_hex": "#1C1C1C",
+        "accent_hex": "#A89882",
+        "ink_hex": "#141414",
+        "ratio": "72/16/6/6"
+      },
+      "typography": {
+        "hierarchy": "极致精准瑞士字标 → 等宽微号 → 大面积安静留白",
+        "font_style": "瑞士新格罗特无衬线",
+        "scale_ratio": 1.48
+      },
+      "layout": {
+        "grid_type": "精密非对称留白栅格",
+        "whitespace_pct": 76,
+        "focal_pct": 12,
+        "margin_pct": 18
+      },
+      "hero_visual": "用瑞士精密排印标准对待每一枚微小首饰盒与鉴定卡的间距",
+      "craft_materials": ["重磅瑞士未涂布棉纸", "精细单黑压印", "纯棉缓冲垫"],
+      "aesthetic_takeaway": "微观尺寸上保持绝对完美的字距与裁切精度就是顶级奢华感",
+      "anti_pattern_avoided": "避免小盒面仍强行塞入大字号宣传语造成逼仄"
+    },
+    {
+      "id": "I20-037",
+      "rank": 37,
+      "project_name": "Tino Nyman Refined Jewelry Unboxing",
+      "brand": "Contemporary Scandinavian Jewelry",
+      "studio_or_designer": "Tino Nyman",
+      "source_platform": "The Brand Identity",
+      "year_or_award": "Featured Editorial Design",
+      "region": "Finland",
+      "box_structure": "原色亚麻包覆首饰匣 + 折页鉴定书",
+      "style_archetype": "北欧亚麻诗意克制",
+      "palette": {
+        "ground_hex": "#EAE5DC",
+        "secondary_hex": "#3B3936",
+        "accent_hex": "#9C8364",
+        "ink_hex": "#211F1D",
+        "ratio": "70/18/6/6"
+      },
+      "typography": {
+        "hierarchy": "优雅细衬线标题 → 极简呼吸间距 → 细腻纤维底纹",
+        "font_style": "极简人文衬线",
+        "scale_ratio": 1.45
+      },
+      "layout": {
+        "grid_type": "静谧偏心留白布局",
+        "whitespace_pct": 74,
+        "focal_pct": 14,
+        "margin_pct": 18
+      },
+      "hero_visual": "自然未漂白亚麻布面包裹带来的安宁手感远胜冰冷漆面塑料",
+      "craft_materials": ["天然亚麻包布", "可降解棉纸衬", "暗压凹标识"],
+      "aesthetic_takeaway": "天然织物纹理本身就是无法被廉价仿品复制的高级触觉壁垒",
+      "anti_pattern_avoided": "避免廉价化学化纤丝绒沾灰粘毛"
+    },
+    {
+      "id": "I20-038",
+      "rank": 38,
+      "project_name": "Swiss Packaging Bespoke Luxury Watch Roll",
+      "brand": "Independent Horology House",
+      "studio_or_designer": "Swiss Packaging Studio",
+      "source_platform": "World Brand Design / Luxury Packaging",
+      "year_or_award": "2023-2024 Bespoke Watch Box",
+      "region": "Switzerland",
+      "box_structure": "便携圆筒皮革腕表卷 + 回收铝保护壳",
+      "style_archetype": "旅行精密制表奢简",
+      "palette": {
+        "ground_hex": "#2A2421",
+        "secondary_hex": "#C8B8A2",
+        "accent_hex": "#B58E4E",
+        "ink_hex": "#F4EFE6",
+        "ratio": "64/22/8/6"
+      },
+      "typography": {
+        "hierarchy": "烫金极简标 → 精密缝线轮廓 → 独立表枕扣",
+        "font_style": "古典雕刻衬线",
+        "scale_ratio": 1.5
+      },
+      "layout": {
+        "grid_type": "圆柱对称中轴",
+        "whitespace_pct": 66,
+        "focal_pct": 20,
+        "margin_pct": 16
+      },
+      "hero_visual": "可拆出的三表位旅行皮卷让昂贵机械表随行出差不再需要搬运巨型木箱",
+      "craft_materials": ["头层/环保荔枝纹革", "可滑动卡扣表枕", "手工明线缝制"],
+      "aesthetic_takeaway": "当代奢品表盒趋势是从“摆在保险柜的沉重木箱”转向“随行旅行表卷”",
+      "anti_pattern_avoided": "避免体积如鞋盒般巨大只能吃灰的传统漆木表箱"
+    },
+    {
+      "id": "I20-039",
+      "rank": 39,
+      "project_name": "To Be Packing Italian High Jewelry Display",
+      "brand": "Italian High Jewelry Houses",
+      "studio_or_designer": "To Be Packing",
+      "source_platform": "Packaging of the World / Milan",
+      "year_or_award": "2023-2024 Italian Luxury Standard",
+      "region": "Italy",
+      "box_structure": "丝绒切面高珠礼匣 + 橱窗一体化展托",
+      "style_archetype": "意式雕塑丝绒高珠",
+      "palette": {
+        "ground_hex": "#1B2E2B",
+        "secondary_hex": "#E8DFD0",
+        "accent_hex": "#C8A45D",
+        "ink_hex": "#F5F2EB",
+        "ratio": "62/22/10/6"
+      },
+      "typography": {
+        "hierarchy": "优雅意式手写烫金 → 几何斜切丝绒面 → 极简空白",
+        "font_style": "意式优雅衬线体",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "斜面展示台聚光构图",
+        "whitespace_pct": 64,
+        "focal_pct": 22,
+        "margin_pct": 15
+      },
+      "hero_visual": "精密斜切弧度托槽令项链与耳坠在开启刹那如博物馆雕塑般优雅仰角呈现",
+      "craft_materials": ["意式高密丝绒", "精密木/纸复合胎", "隐藏双磁吸扣"],
+      "aesthetic_takeaway": "开箱展示角度（15°–30°微仰角）直接决定了宝石迎光瞬间的折射火彩",
+      "anti_pattern_avoided": "避免平躺凹槽导致高珠首饰难以在暗光环境下展现立体光泽"
+    },
+    {
+      "id": "I20-040",
+      "rank": 40,
+      "project_name": "Bulgari / Luxury Sustainable FSC Gift Box Trend",
+      "brand": "Kering / LVMH Sustainable Standard",
+      "studio_or_designer": "European Circular Luxury Lab",
+      "source_platform": "Pentawards / Dieline Trends",
+      "year_or_award": "2024-2025 Sustainable Luxury Standard",
+      "region": "France / Italy",
+      "box_structure": "100%单材质可回收纸浆内衬无塑奢品盒",
+      "style_archetype": "低碳单材质新奢华",
+      "palette": {
+        "ground_hex": "#F2EDE4",
+        "secondary_hex": "#2B2D2E",
+        "accent_hex": "#9E8458",
+        "ink_hex": "#1B1B1D",
+        "ratio": "68/20/6/6"
+      },
+      "typography": {
+        "hierarchy": "极简宽距盲压标 → 内部FSC溯源微码 → 纯粹留白",
+        "font_style": "现代人文衬线",
+        "scale_ratio": 1.48
+      },
+      "layout": {
+        "grid_type": "黄金比例极简留白",
+        "whitespace_pct": 74,
+        "focal_pct": 14,
+        "margin_pct": 18
+      },
+      "hero_visual": "完全去除隐藏塑胶磁铁与PVC海绵内衬，仍维持重达300g的厚实高奢阻尼手感",
+      "craft_materials": ["100%单材质FSC硬板", "高精模压纸浆托", "棉麻无塑丝带"],
+      "aesthetic_takeaway": "真正的前沿奢华已抛弃“厚重混合材料炫富”，转向无塑单材质的极致精工",
+      "anti_pattern_avoided": "避免多材质死胶粘合导致包装彻底沦为不可回收垃圾"
+    },
+    {
+      "id": "I20-041",
+      "rank": 41,
+      "project_name": "APC / Acne Studios Inspired Fashion Accessory Box",
+      "brand": "Nordic Minimal Fashion Accessories",
+      "studio_or_designer": "Scandinavian Creative Studio",
+      "source_platform": "The Brand Identity / BP&O",
+      "year_or_award": "2022-2024 时尚配饰典范",
+      "region": "Sweden / France",
+      "box_structure": "柔雾淡粉/纯白压凹抽屉鞋服配饰盒",
+      "style_archetype": "清冷极简高街时尚",
+      "palette": {
+        "ground_hex": "#EAD6D3",
+        "secondary_hex": "#1B1B1D",
+        "accent_hex": "#FFFFFF",
+        "ink_hex": "#161618",
+        "ratio": "70/18/6/6"
+      },
+      "typography": {
+        "hierarchy": "极粗/极简无衬线标 → 偏心留白版面 → 丝滑抽拉",
+        "font_style": "高街几何无衬线",
+        "scale_ratio": 1.6
+      },
+      "layout": {
+        "grid_type": "极致留白纯色面",
+        "whitespace_pct": 74,
+        "focal_pct": 14,
+        "margin_pct": 18
+      },
+      "hero_visual": "标志性低饱和粉陶抽屉盒无需一句广告语即被时尚人群反复打卡收藏",
+      "craft_materials": ["重磅染色灰板纸", "无光哑面触感纸", "丝带拉耳抽屉"],
+      "aesthetic_takeaway": "时尚配饰包装应具备“放在衣帽间当收纳盒也毫不违和”的审美生命力",
+      "anti_pattern_avoided": "避免廉价高光白卡配大面积满版条码"
+    },
+    {
+      "id": "I20-042",
+      "rank": 42,
+      "project_name": "ZCOOL 站酷精选：翡翠玉石东方宣纸礼匣",
+      "brand": "独立东方珠宝玉石（站酷案例）",
+      "studio_or_designer": "ZCOOL 精选东方包装工作室",
+      "source_platform": "ZCOOL 站酷精选",
+      "year_or_award": "2023-2024 站酷高赞玉石包装",
+      "region": "China",
+      "box_structure": "原木榫卯滑盖盒 + 宣纸棉柔衬垫",
+      "style_archetype": "东方禅意润玉木匣",
+      "palette": {
+        "ground_hex": "#EFECE5",
+        "secondary_hex": "#3B5E4A",
+        "accent_hex": "#B59A6B",
+        "ink_hex": "#21221F",
+        "ratio": "64/20/10/6"
+      },
+      "typography": {
+        "hierarchy": "飘逸竖排题名 → 朱砂印章落款 → 极简宣纸封套",
+        "font_style": "清秀人文宋体 + 篆印",
+        "scale_ratio": 1.52
+      },
+      "layout": {
+        "grid_type": "宋代留白题跋布局",
+        "whitespace_pct": 70,
+        "focal_pct": 16,
+        "margin_pct": 17
+      },
+      "hero_visual": "素雅胡桃木/宣纸纹理匣烘托翡翠温润内敛的东方君子品格",
+      "craft_materials": ["手工原木/仿木纸盒", "手工宣纸内包", "墨绿丝绒玉托"],
+      "aesthetic_takeaway": "玉石非钻石，最忌冷白强光与夸张闪钻纹，唯有素木宣纸最显润泽",
+      "anti_pattern_avoided": "避免土豪金塑料盒破坏翡翠温润雅致气质"
+    },
+    {
+      "id": "I20-043",
+      "rank": 43,
+      "project_name": "ZCOOL 站酷精选：珍珠饰品贝壳纸浆盒",
+      "brand": "独立淡水/海水珍珠品牌（站酷案例）",
+      "studio_or_designer": "ZCOOL 精选新锐工作室",
+      "source_platform": "ZCOOL 站酷精选",
+      "year_or_award": "2023-2024 站酷人气",
+      "region": "China",
+      "box_structure": "贝壳曲线开合环保纸浆盒 + 珠光丝绸袋",
+      "style_archetype": "自然海洋珠光诗意",
+      "palette": {
+        "ground_hex": "#F7F4EE",
+        "secondary_hex": "#D8E0E2",
+        "accent_hex": "#C8B39A",
+        "ink_hex": "#26282A",
+        "ratio": "68/20/6/6"
+      },
+      "typography": {
+        "hierarchy": "柔美细衬线标 → 贝壳棱纹浮雕 → 极简海水蓝注",
+        "font_style": "纤细优雅衬线体",
+        "scale_ratio": 1.48
+      },
+      "layout": {
+        "grid_type": "放射贝壳对称留白",
+        "whitespace_pct": 70,
+        "focal_pct": 18,
+        "margin_pct": 16
+      },
+      "hero_visual": "用天然环保纸浆模塑出若隐若现的扇贝纹理隐喻“珍珠生于深海”",
+      "craft_materials": ["环保甘蔗渣纸浆", "微珠光环保涂层", "丝绸内袋"],
+      "aesthetic_takeaway": "将材质诞生故事（贝壳）内化为极简几何浮雕无需多余插画解释",
+      "anti_pattern_avoided": "避免俗气美人鱼卡通贴画削弱天然珍珠高级感"
+    },
+    {
+      "id": "I20-044",
+      "rank": 44,
+      "project_name": "ZCOOL 站酷精选：设计师腕表金属抽拉盒",
+      "brand": "独立小众机械腕表（站酷案例）",
+      "studio_or_designer": "ZCOOL 精选工业包装团队",
+      "source_platform": "ZCOOL 站酷精选",
+      "year_or_award": "2023-2024 站酷推荐",
+      "region": "China",
+      "box_structure": "阳极氧化铝抽拉外壳 + 精密EVA表盘展示槽",
+      "style_archetype": "工业极简机械冷感",
+      "palette": {
+        "ground_hex": "#24272B",
+        "secondary_hex": "#C4C9CE",
+        "accent_hex": "#D95D39",
+        "ink_hex": "#F5F6F7",
+        "ratio": "62/24/8/6"
+      },
+      "typography": {
+        "hierarchy": "工业蚀刻型号 → 精密等宽编号 → 极少装饰",
+        "font_style": "精密工业无衬线",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "精密工业居中栅格",
+        "whitespace_pct": 62,
+        "focal_pct": 22,
+        "margin_pct": 15
+      },
+      "hero_visual": "冷冽拉丝金属外壳配合橙色织带拉手演绎当代小众机械腕表的酷感",
+      "craft_materials": ["再生阳极氧化铝", "环保尼龙织带", "精密高密表托"],
+      "aesthetic_takeaway": "用金属抽拉手感和工业铭牌编号精准击中小众机械表爱好者审美",
+      "anti_pattern_avoided": "避免模仿瑞士传统木盒显得廉价山寨"
+    },
+    {
+      "id": "I20-045",
+      "rank": 45,
+      "project_name": "Patek Philippe / Heritage Lacquer Wood Standard",
+      "brand": "Haute Horlogerie Benchmark",
+      "studio_or_designer": "Geneva Master Boxmakers",
+      "source_platform": "Global Haute Horlogerie",
+      "year_or_award": "Timeless Pinnacle Benchmark",
+      "region": "Switzerland",
+      "box_structure": "多层手工钢琴烤漆胡桃木表匣 + 铜质铰链",
+      "style_archetype": "殿堂级手工烤漆传承",
+      "palette": {
+        "ground_hex": "#3B241A",
+        "secondary_hex": "#E8DFCF",
+        "accent_hex": "#B8944F",
+        "ink_hex": "#F5EFE6",
+        "ratio": "66/20/8/6"
+      },
+      "typography": {
+        "hierarchy": "细金十字徽标 → 极致克制留白 → 皮革证书夹",
+        "font_style": "百年雕版衬线体",
+        "scale_ratio": 1.5
+      },
+      "layout": {
+        "grid_type": "绝对对称庄重构图",
+        "whitespace_pct": 72,
+        "focal_pct": 16,
+        "margin_pct": 18
+      },
+      "hero_visual": "代代相传的温润实木烤漆与细腻皮衬诠释“无人能真正拥有，只是替下一代保管”",
+      "craft_materials": ["FSC认证实木烤漆", "小牛皮纹理内托", "手工铜质合页"],
+      "aesthetic_takeaway": "顶级收藏品包装是唯一被视为“资产与传家品一部分”的恒久器物",
+      "anti_pattern_avoided": "避免用廉价塑料贴皮仿冒实木纹理"
+    },
+    {
+      "id": "I20-046",
+      "rank": 46,
+      "project_name": "Bottega Veneta / Quiet Luxury Woven Texture Bag",
+      "brand": "Bottega Veneta Inspired",
+      "studio_or_designer": "Italian Luxury Craft Studio",
+      "source_platform": "Global Fashion Luxury",
+      "year_or_award": "2022-2024 无Logo静奢典范",
+      "region": "Italy",
+      "box_structure": "标志性鹦鹉绿/编织暗纹手提袋与配饰盒",
+      "style_archetype": "无Logo色彩肌理静奢",
+      "palette": {
+        "ground_hex": "#008E46",
+        "secondary_hex": "#FFFFFF",
+        "accent_hex": "#1B1B1B",
+        "ink_hex": "#141414",
+        "ratio": "70/20/5/5"
+      },
+      "typography": {
+        "hierarchy": "彻底去Logo化纯色场 → 压纹编织肌理 → 细绳提手",
+        "font_style": "零文字/极致微标",
+        "scale_ratio": 1.4
+      },
+      "layout": {
+        "grid_type": "纯色无边界极简面",
+        "whitespace_pct": 78,
+        "focal_pct": 12,
+        "margin_pct": 18
+      },
+      "hero_visual": "完全依靠强烈色彩识别与暗压纹理完成街拍无字品牌宣告",
+      "craft_materials": ["重磅FSC专色纸", "盲压编织肌理", "环保纸扭绳"],
+      "aesthetic_takeaway": "最高阶的“静奢”是拿掉所有文字logo之后依旧让全场一眼认出",
+      "anti_pattern_avoided": "避免大号反复平铺满版Logo显得浮躁浅薄"
+    },
+    {
+      "id": "I20-047",
+      "rank": 47,
+      "project_name": "Chanel Camellia Ribbon Monochrome Box",
+      "brand": "Chanel Fine Jewelry & Accessories",
+      "studio_or_designer": "Chanel Paris Packaging",
+      "source_platform": "Global Luxury Icon",
+      "year_or_award": "Timeless Monochrome Icon",
+      "region": "France",
+      "box_structure": "极致黑白哑光硬盒 + 立体纸山茶花丝带封结",
+      "style_archetype": "永恒黑白山茶花极简",
+      "palette": {
+        "ground_hex": "#141414",
+        "secondary_hex": "#FFFFFF",
+        "accent_hex": "#C8A460",
+        "ink_hex": "#FFFFFF",
+        "ratio": "64/28/4/4"
+      },
+      "typography": {
+        "hierarchy": "经典几何无衬线标 → 一朵白山茶花 → 黑色粗缎带",
+        "font_style": "永恒几何无衬线",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "黑白绝对对比中轴",
+        "whitespace_pct": 74,
+        "focal_pct": 16,
+        "margin_pct": 18
+      },
+      "hero_visual": "极简黑白盒面点缀一朵手工纸山茶花构筑百年不变的法式优雅巅峰",
+      "craft_materials": ["极致哑光黑卡纸", "手工白纸山茶花", "印字黑白罗纹带"],
+      "aesthetic_takeaway": "以一朵具象自然符号（山茶花）柔和极致冷酷的黑白几何盒体",
+      "anti_pattern_avoided": "避免过度繁杂多余色彩打破百年黑白权威"
+    },
+    {
+      "id": "I20-048",
+      "rank": 48,
+      "project_name": "RJC Responsible Silver & Lab Diamond Box",
+      "brand": "Contemporary Lab-Grown Diamond",
+      "studio_or_designer": "London Sustainable Jewelry Studio",
+      "source_platform": "World Brand Design Society",
+      "year_or_award": "2024 Sustainable Jewelry Feature",
+      "region": "UK",
+      "box_structure": "再生菌丝体/压制棉纸轻量戒盒",
+      "style_archetype": "培育钻石未来零碳",
+      "palette": {
+        "ground_hex": "#EEF2F0",
+        "secondary_hex": "#2A3E38",
+        "accent_hex": "#8AB0A0",
+        "ink_hex": "#1C2421",
+        "ratio": "66/20/8/6"
+      },
+      "typography": {
+        "hierarchy": "冷静几何无衬线 → 零冲突认证徽标 → 证书暗槽",
+        "font_style": "现代科技无衬线",
+        "scale_ratio": 1.5
+      },
+      "layout": {
+        "grid_type": "纯净低碳对齐栅格",
+        "whitespace_pct": 70,
+        "focal_pct": 18,
+        "margin_pct": 16
+      },
+      "hero_visual": "与“零开采冲突环保钻石”价值观深度统一的极简再生植物纸材戒盒",
+      "craft_materials": ["再生棉绒环保纸", "菌丝/纸浆模塑槽", "植物油墨微印"],
+      "aesthetic_takeaway": "新一代培育钻石用透明伦理材料与轻量美感重构Z世代求婚观念",
+      "anti_pattern_avoided": "避免高碳足迹传统重型塑胶皮革盒与环保理念自相矛盾"
+    },
+    {
+      "id": "I20-049",
+      "rank": 49,
+      "project_name": "ZCOOL 站酷精选：丝巾折纸信封礼盒",
+      "brand": "当代设计师丝巾配饰（站酷案例）",
+      "studio_or_designer": "ZCOOL 精选独立品牌工作室",
+      "source_platform": "ZCOOL 站酷精选",
+      "year_or_award": "2023-2024 站酷高赞配饰",
+      "region": "China",
+      "box_structure": "扁平艺术信封折盒 + 火漆蜡封",
+      "style_archetype": "浪漫书信火漆仪式",
+      "palette": {
+        "ground_hex": "#F5EFE6",
+        "secondary_hex": "#8C2D2D",
+        "accent_hex": "#C8A460",
+        "ink_hex": "#261F1B",
+        "ratio": "64/20/10/6"
+      },
+      "typography": {
+        "hierarchy": "典雅手写题签 → 火漆印章中心 → 极简留白",
+        "font_style": "法式人文衬线",
+        "scale_ratio": 1.52
+      },
+      "layout": {
+        "grid_type": "信封三角折线中轴",
+        "whitespace_pct": 66,
+        "focal_pct": 20,
+        "margin_pct": 16
+      },
+      "hero_visual": "用拆开一封珍藏情书的仪式感包裹真丝方巾，火漆印章点亮视觉重心",
+      "craft_materials": ["棉麻肌理特种纸", "复古手工火漆蜡", "薄雾拷贝衬纸"],
+      "aesthetic_takeaway": "丝巾极轻柔扁平，书信折盒比厚方盒更贴合产品属性且更具诗意",
+      "anti_pattern_avoided": "避免过度空旷的大正方形盒子需要塞满揉皱纸团填充"
+    },
+    {
+      "id": "I20-050",
+      "rank": 50,
+      "project_name": "Topawards Asia Tactile Accessory Paper Case",
+      "brand": "Japanese Artisanal Accessory Brand",
+      "studio_or_designer": "Tokyo Minimal Packaging Studio",
+      "source_platform": "Topawards Asia",
+      "year_or_award": "Topawards Asia Archive",
+      "region": "Japan",
+      "box_structure": "日式和纸无胶折盒配细麻绳结",
+      "style_archetype": "日式侘寂手作配饰",
+      "palette": {
+        "ground_hex": "#E6E0D6",
+        "secondary_hex": "#4A4642",
+        "accent_hex": "#8C785E",
+        "ink_hex": "#211F1C",
+        "ratio": "70/18/6/6"
+      },
+      "typography": {
+        "hierarchy": "极简压印微标 → 粗纤维和纸纹理 → 极少日文注",
+        "font_style": "纤细明朝体",
+        "scale_ratio": 1.42
+      },
+      "layout": {
+        "grid_type": "侘寂非对称静谧",
+        "whitespace_pct": 76,
+        "focal_pct": 12,
+        "margin_pct": 18
+      },
+      "hero_visual": "粗糙温润的手抄和纸与一根细麻绳呈现无可替代的东方手作静谧温度",
+      "craft_materials": ["越前手抄和纸", "天然亚麻细绳", "无墨盲压凹印"],
+      "aesthetic_takeaway": "极致克制的自然材质触感让人在拆绳瞬间自然放慢呼吸",
+      "anti_pattern_avoided": "避免工业流水线塑料封膜剥夺手感交流"
+    }
+  ]
+}

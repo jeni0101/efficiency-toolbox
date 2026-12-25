@@ -1,0 +1,1828 @@
+{
+  "industry_id": "I17",
+  "industry_name": "营养保健与OTC大健康",
+  "industry_name_en": "Vitamins, Supplements & OTC Healthcare",
+  "sector": "大健康宠物文创与珠宝配饰",
+  "plugin_category_mapping": "health",
+  "sample_count": 50,
+  "industry_aesthetic_dna": {
+    "dominant_styles": [
+      "去医疗恐惧的新式临床极简（Clinical Warmth）",
+      "可续充环保实验室风（Refillable Apothecary）",
+      "新中式轻奢滋补美学（Modern Eastern Tonic）",
+      "情绪功能色块胶囊派（Benefit-Coded Color Block）",
+      "周期表与模块信息栅格（Scientific Grid System）",
+      "触觉无障碍包容式护理（Inclusive Tactile Care）"
+    ],
+    "signature_palettes": [
+      {
+        "name": "纯净临床暖白",
+        "ground": "#F6F5F0",
+        "secondary": "#E5E2D9",
+        "accent": "#2E5A4C",
+        "ink": "#1C1E1C",
+        "usage_ratio": "65/20/10/5"
+      },
+      {
+        "name": "植物森林深绿",
+        "ground": "#143528",
+        "secondary": "#264F3D",
+        "accent": "#C8E08B",
+        "ink": "#F4F5EE",
+        "usage_ratio": "60/22/10/8"
+      },
+      {
+        "name": "明晰阳光维C黄",
+        "ground": "#FFFFFF",
+        "secondary": "#F5D042",
+        "accent": "#1E3B70",
+        "ink": "#181A1F",
+        "usage_ratio": "55/25/12/8"
+      },
+      {
+        "name": "东方深海青蓝",
+        "ground": "#0F2B46",
+        "secondary": "#E8E4DC",
+        "accent": "#C9A66B",
+        "ink": "#F7F6F2",
+        "usage_ratio": "55/28/10/7"
+      },
+      {
+        "name": "去污名粉雾莫兰迪",
+        "ground": "#F2ECE6",
+        "secondary": "#DFC4B8",
+        "accent": "#8F4A3E",
+        "ink": "#292220",
+        "usage_ratio": "62/22/10/6"
+      }
+    ],
+    "typography_system": {
+      "cjk_display": "现代黑体/新宋体几何重构（思源黑体 Medium、方正兰亭黑、克制现代楷体/宋体用于老字号焕新）",
+      "latin_display": "新格罗特无衬线或药房衬线（Neue Haas Grotesk、Söhne、Editorial New、GT America）",
+      "body": "等宽数据字体配高易读无衬线（IBM Plex Mono / Inter / 思源黑体 Regular）",
+      "scale_ratio": "1.618 / 1.414 信息分级清晰",
+      "tracking_rule": "药理成分/剂量/批次采用 +0.04em 等宽排布，标题紧凑 -0.02em，中文滋补品名 +0.08em 至 +0.15em 营造呼吸感"
+    },
+    "grid_and_whitespace": {
+      "recommended_grid": "12列瑞士药典信息栅格或3×3功效分区模块化网格",
+      "margin_pct": 12,
+      "whitespace_pct_range": "38%-64%",
+      "focal_area_pct": 30
+    },
+    "box_structures": [
+      "可续充绿色/琥珀色厚壁玻璃瓶 + 菌丝体/模压纸浆托盘",
+      "按日分装抽取式日历盒（Daily Sachet Dispenser）",
+      "大口碗型高精白料钻石切割玻璃瓶（鲜炖滋补）",
+      "FSC认证无胶折叠卡纸外盒 + 防误食铝箔泡罩",
+      "双腔分离锁鲜液态瓶盖/冻干独立小罐",
+      "便携药贴式/口香糖式扁平滑盖铝盒"
+    ],
+    "craft_finishes": [
+      "触觉盲文压凸与高对比丝网印刷",
+      "亚光触感膜与大豆植物油墨平印",
+      "克制亚金/电化铝冷烫与深压凹",
+      "双层回收瓦楞纸板原浆模塑内衬",
+      "紫外线阻隔琥珀色玻璃与可降解Bio-resin瓶盖"
+    ],
+    "compliance_icons": [
+      "蓝帽保健食品标志/OTC红绿标位预留区",
+      "GMP/NSF/USP/Non-GMO/Vegan极简线框徽标",
+      "营养成分表（Supplement Facts）标准等宽网格",
+      "过敏原提示与每日推荐摄入量图标",
+      "盲文与老年大字剂量警示标识"
+    ],
+    "anti_patterns": [
+      "过度医疗恐惧感与警示性荧光大红大蓝堆砌",
+      "传统保健品土豪金祥云配劣质人体发光3D渲染图",
+      "药盒正面挤满超小号功效宣传词缺乏视觉锚点",
+      "不可回收的多层复合塑料瓶身搭配过度发泡棉托盘",
+      "忽略老年及低视力用户的微小字号与难开压旋瓶盖"
+    ],
+    "prompt_keywords_zh": [
+      "临床温暖极简",
+      "科学透明感",
+      "功效色块编码",
+      "可续充玻璃瓶",
+      "新中式轻奢滋补",
+      "无障碍触感压凸",
+      "瑞士药典信息栅格",
+      "FSC环保纸浆模塑",
+      "等宽成分数据排版",
+      "去污名化日化美学"
+    ],
+    "prompt_keywords_en": [
+      "clinical warmth minimalism",
+      "apothecary refillable glass",
+      "benefit-coded color blocking",
+      "Swiss pharma grid",
+      "accessible tactile embossing",
+      "monospace supplement facts",
+      "modern eastern tonic luxury",
+      "de-stigmatized wellness packaging",
+      "mycelium molded pulp tray",
+      "FSC uncoated matte board"
+    ]
+  },
+  "samples": [
+    {
+      "id": "I17-001",
+      "rank": 1,
+      "project_name": "Tilt Beauty Inclusive Packaging System",
+      "brand": "Tilt Beauty",
+      "studio_or_designer": "Established",
+      "source_platform": "Pentawards",
+      "year_or_award": "2025 Diamond - Best of Show",
+      "region": "USA",
+      "box_structure": "人体工学防滑卡扣管体+高易读折叠纸盒",
+      "style_archetype": "无障碍包容护理极简",
+      "palette": {
+        "ground_hex": "#F5F2EC",
+        "secondary_hex": "#D8D2C8",
+        "accent_hex": "#1B4B73",
+        "ink_hex": "#15171A",
+        "ratio": "60/22/10/8"
+      },
+      "typography": {
+        "hierarchy": "大字号高对比标题 → 盲文触感辅助层 → 清晰步骤说明",
+        "font_style": "高x-height人文无衬线",
+        "scale_ratio": 1.62
+      },
+      "layout": {
+        "grid_type": "双栏高对比功能栅格",
+        "whitespace_pct": 48,
+        "focal_pct": 32,
+        "margin_pct": 12
+      },
+      "hero_visual": "为低视力与关节慢性疼痛人群设计的波浪防滑握持结构与大字号清晰指示",
+      "craft_materials": ["触觉压凸", "哑光无涂层FSC卡纸", "植物油墨印刷"],
+      "aesthetic_takeaway": "把医学级包容性直接转化为现代高级美学符号，消除特殊人群心理落差",
+      "anti_pattern_avoided": "避免冰冷医疗辅具感与极小号难以辨识的合规说明"
+    },
+    {
+      "id": "I17-002",
+      "rank": 2,
+      "project_name": "Aizome Wastecare Medical-Grade System",
+      "brand": "Aizome",
+      "studio_or_designer": "Serviceplan Group",
+      "source_platform": "Pentawards",
+      "year_or_award": "2024 Platinum - Body, Health & Beauty",
+      "region": "Germany",
+      "box_structure": "无胶多层回收瓦楞纸板药用安瓿保护盒",
+      "style_archetype": "工业环保再生临床风",
+      "palette": {
+        "ground_hex": "#C8B8A2",
+        "secondary_hex": "#23364B",
+        "accent_hex": "#7D8B6F",
+        "ink_hex": "#1E1A16",
+        "ratio": "58/24/10/8"
+      },
+      "typography": {
+        "hierarchy": "粗体科学编号 → 副标材质来源 → 精密等宽数据",
+        "font_style": "新格罗特无衬线 + 等宽体",
+        "scale_ratio": 1.5
+      },
+      "layout": {
+        "grid_type": "实验室报告式非对称栅格",
+        "whitespace_pct": 44,
+        "focal_pct": 34,
+        "margin_pct": 10
+      },
+      "hero_visual": "纺织工业废水再生的天然染料墨水印制在裸露层叠纸板截面",
+      "craft_materials": ["层叠回收瓦楞纸", "天然植物废水墨水", "无胶折耳锁扣"],
+      "aesthetic_takeaway": "环保废料本身即最具说服力的视觉叙事与皮肤安全信任背书",
+      "anti_pattern_avoided": "避免漂白过度与虚伪绿色树叶贴图"
+    },
+    {
+      "id": "I17-003",
+      "rank": 3,
+      "project_name": "Ritual Essential Multivitamin Clear System",
+      "brand": "Ritual",
+      "studio_or_designer": "Practice Inc.",
+      "source_platform": "The Dieline / Behance",
+      "year_or_award": "2022-2024 标杆案例",
+      "region": "USA",
+      "box_structure": "透明微珠缓释胶囊可视再生PET圆瓶",
+      "style_archetype": "透明临床极简主义",
+      "palette": {
+        "ground_hex": "#FFFFFF",
+        "secondary_hex": "#F4D125",
+        "accent_hex": "#1C2E59",
+        "ink_hex": "#141821",
+        "ratio": "62/18/12/8"
+      },
+      "typography": {
+        "hierarchy": "极简品牌字标 → 阶段功效主标题 → 可溯源成分清单",
+        "font_style": "几何无衬线",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "居中对称克制栅格",
+        "whitespace_pct": 56,
+        "focal_pct": 28,
+        "margin_pct": 14
+      },
+      "hero_visual": "透出瓶内悬液金黄色微珠缓释胶囊的产品本体构成第一视觉焦点",
+      "craft_materials": ["100%再生rPET透明瓶", "极简丝网白墨直印", "FSC再生纸快递盒"],
+      "aesthetic_takeaway": "用产品本身（透明胶囊）代替夸张功效宣传图建立供应链信任",
+      "anti_pattern_avoided": "避免不透明白色塑料桶隐藏廉价成分质感"
+    },
+    {
+      "id": "I17-004",
+      "rank": 4,
+      "project_name": "AG1 Essentialist Nutrition System",
+      "brand": "AG1 (Athletic Greens)",
+      "studio_or_designer": "Creech & The New Company",
+      "source_platform": "The Dieline / It's Nice That",
+      "year_or_award": "2023 Brand Identity Refresh",
+      "region": "USA / New Zealand",
+      "box_structure": "哑光墨绿直立拉链软袋 + 配套金属储粉罐",
+      "style_archetype": "本质主义精密运动健康",
+      "palette": {
+        "ground_hex": "#0F3124",
+        "secondary_hex": "#1E4D3A",
+        "accent_hex": "#BFE073",
+        "ink_hex": "#F5F7F0",
+        "ratio": "64/20/10/6"
+      },
+      "typography": {
+        "hierarchy": "超宽字标AG1 → 75种营养素副标 → 严谨表格化底标",
+        "font_style": "高张力定制无衬线",
+        "scale_ratio": 1.8
+      },
+      "layout": {
+        "grid_type": "瑞士工业左对齐栅格",
+        "whitespace_pct": 50,
+        "focal_pct": 30,
+        "margin_pct": 12
+      },
+      "hero_visual": "大面积深林墨绿实体色面仅以高反差白色AG1字标与荧光嫩绿微点破局",
+      "craft_materials": ["哑光软触感铝塑阻隔袋", "阳极氧化哑光罐体", "不锈钢定量勺"],
+      "aesthetic_takeaway": "用极度克制的单色霸权将复杂配方降维成一眼识别的日常仪式符号",
+      "anti_pattern_avoided": "避免绿色粉末健康品常见的廉价蔬果飞溅摄影"
+    },
+    {
+      "id": "I17-005",
+      "rank": 5,
+      "project_name": "Seed DS-01 Daily Synbiotic Refill System",
+      "brand": "Seed",
+      "studio_or_designer": "Blond / Landscape / Ecovative Design",
+      "source_platform": "The Dieline / Red Dot",
+      "year_or_award": "2023 Sustainable Packaging Icon",
+      "region": "USA",
+      "box_structure": "可续充绿色玻璃瓶 + 菌丝体缓冲托盘 + 可降解补充袋",
+      "style_archetype": "生物科学可持续奢简",
+      "palette": {
+        "ground_hex": "#2A5C43",
+        "secondary_hex": "#EBE6DA",
+        "accent_hex": "#6BA37E",
+        "ink_hex": "#1B2922",
+        "ratio": "52/30/10/8"
+      },
+      "typography": {
+        "hierarchy": "生物学术编码DS-01 → 菌株功能细体字 → 科学引用脚注",
+        "font_style": "精密等宽体 + 极细衬线",
+        "scale_ratio": 1.41
+      },
+      "layout": {
+        "grid_type": "学术论文式分栏栅格",
+        "whitespace_pct": 58,
+        "focal_pct": 24,
+        "margin_pct": 14
+      },
+      "hero_visual": "半透明翠绿柱状玻璃瓶置于原色蘑菇菌丝体模塑缓冲槽中",
+      "craft_materials": ["菌丝体可堆肥托盘", "重型避光绿玻璃瓶", "海藻基可溶于水补充膜"],
+      "aesthetic_takeaway": "让包装材料与益生菌“共生生态”品牌哲学完全统一",
+      "anti_pattern_avoided": "避免益生菌冷藏泡沫箱与一次性塑料药瓶堆积"
+    },
+    {
+      "id": "I17-006",
+      "rank": 6,
+      "project_name": "Care/of Personalized Vitamin Packs",
+      "brand": "Care/of",
+      "studio_or_designer": "High Tide & Derrick Lin",
+      "source_platform": "Packaging of the World / The Dieline",
+      "year_or_award": "2022 Classic DTC Icon",
+      "region": "USA",
+      "box_structure": "抽取式个性化日历外盒 + 30袋可降解定制姓名小包",
+      "style_archetype": "温暖人文色彩分类",
+      "palette": {
+        "ground_hex": "#FAF6F0",
+        "secondary_hex": "#E87A4E",
+        "accent_hex": "#275D8A",
+        "ink_hex": "#212121",
+        "ratio": "58/20/14/8"
+      },
+      "typography": {
+        "hierarchy": "手写温度问候语 → 功效大写简称 → 极简剂量表",
+        "font_style": "圆润几何无衬线 + 趣味微图标",
+        "scale_ratio": 1.5
+      },
+      "layout": {
+        "grid_type": "卡片式模块栅格",
+        "whitespace_pct": 46,
+        "focal_pct": 32,
+        "margin_pct": 10
+      },
+      "hero_visual": "印有消费者名字与幽默日常寄语的高辨识度独立日服小袋",
+      "craft_materials": ["可堆肥植物基膜材", "FSC未涂布哑光纸盒", "柔和专色胶印"],
+      "aesthetic_takeaway": "通过个性化微文案与抽取动作把“吃药提醒”变成情感陪伴",
+      "anti_pattern_avoided": "避免冰冷药剂师手写贴纸与大瓶混放造成的漏服"
+    },
+    {
+      "id": "I17-007",
+      "rank": 7,
+      "project_name": "Thorne Brand & Supplement Refresh",
+      "brand": "Thorne",
+      "studio_or_designer": "BUCK & Droga5",
+      "source_platform": "Behance / Brand New",
+      "year_or_award": "2024 Rebrand",
+      "region": "USA",
+      "box_structure": "医研级防潮HDPE瓶身 + 哑光标签矩阵",
+      "style_archetype": "现代科学循证极简",
+      "palette": {
+        "ground_hex": "#F8F9FA",
+        "secondary_hex": "#1B2A38",
+        "accent_hex": "#3B7D6E",
+        "ink_hex": "#11161C",
+        "ratio": "64/20/10/6"
+      },
+      "typography": {
+        "hierarchy": "精准黑体品类主名 → 临床认证徽标 → 高密度科学背书",
+        "font_style": "锐利新格罗特无衬线",
+        "scale_ratio": 1.62
+      },
+      "layout": {
+        "grid_type": "12列严格临床栅格",
+        "whitespace_pct": 52,
+        "focal_pct": 28,
+        "margin_pct": 12
+      },
+      "hero_visual": "高精准几何色条区分运动表现、免疫、代谢三大科学管线",
+      "craft_materials": ["防紫外线哑光药瓶", "压纹标签纸", "NSF认证专色印标"],
+      "aesthetic_takeaway": "用克制的比例尺与留白把临床检测数据转化为高级权威感",
+      "anti_pattern_avoided": "避免夸张健身肌肉图与红黑爆裂促销贴"
+    },
+    {
+      "id": "I17-008",
+      "rank": 8,
+      "project_name": "Hims & Hers Daily Wellness Apothecary",
+      "brand": "Hims & Hers",
+      "studio_or_designer": "Partners & Spade & Branch Creative",
+      "source_platform": "The Dieline / Packaging Strategies",
+      "year_or_award": "2022-2024 DTC Benchmark",
+      "region": "USA",
+      "box_structure": "定制几何斜切磨砂瓶体 + 柔和粉陶抽屉外盒",
+      "style_archetype": "去污名软陶极简药房",
+      "palette": {
+        "ground_hex": "#E6D5CC",
+        "secondary_hex": "#B75C4A",
+        "accent_hex": "#2B3F3B",
+        "ink_hex": "#231F1D",
+        "ratio": "56/24/12/8"
+      },
+      "typography": {
+        "hierarchy": "经典衬线品牌标 → 极简小写品名 → 药房标准背标",
+        "font_style": "现代过渡衬线体",
+        "scale_ratio": 1.48
+      },
+      "layout": {
+        "grid_type": "居中对称沙龙陈列栅格",
+        "whitespace_pct": 55,
+        "focal_pct": 26,
+        "margin_pct": 14
+      },
+      "hero_visual": "如同北欧陶艺花瓶般柔和哑光的瓶体造型消除隐私健康产品尴尬",
+      "craft_materials": ["软触感喷涂再生塑料", "模切卡纸内托", "微凹烫哑黑"],
+      "aesthetic_takeaway": "把脱发、睡眠、两性等隐私OTC品包装为可自信摆放的浴室美学器物",
+      "anti_pattern_avoided": "避免私密药房暗箱土气包装与羞耻感表述"
+    },
+    {
+      "id": "I17-009",
+      "rank": 9,
+      "project_name": "Lemme Vitamin Gummies Retro Candy Jars",
+      "brand": "Lemme",
+      "studio_or_designer": "DE-YAN",
+      "source_platform": "The Dieline / Behance",
+      "year_or_award": "2023 Pop Wellness Highlight",
+      "region": "USA",
+      "box_structure": "复古糖果玻璃罐启发透明广口瓶 + 金属质感彩盖",
+      "style_archetype": "复古糖果波普保健",
+      "palette": {
+        "ground_hex": "#FCE8EF",
+        "secondary_hex": "#7CC79E",
+        "accent_hex": "#5E3B8C",
+        "ink_hex": "#1F1426",
+        "ratio": "52/24/16/8"
+      },
+      "typography": {
+        "hierarchy": "定制弧线复古衬线 → 大胆功效主词 → 简洁软糖数量",
+        "font_style": "定制复古膨胀衬线体",
+        "scale_ratio": 1.65
+      },
+      "layout": {
+        "grid_type": "复古标签框对称布局",
+        "whitespace_pct": 40,
+        "focal_pct": 38,
+        "margin_pct": 10
+      },
+      "hero_visual": "如复古糖果铺陈列般饱和明亮的透明果胶罐体与色彩编码铝盖",
+      "craft_materials": ["100%PCR透明罐身", "定制色彩珠光瓶盖", "局部UV亮膜标签"],
+      "aesthetic_takeaway": "以糖果情绪记忆降低年轻人对功能性膳食补充剂的排斥感",
+      "anti_pattern_avoided": "避免沉闷老旧药店货架色调与生硬功效图标"
+    },
+    {
+      "id": "I17-010",
+      "rank": 10,
+      "project_name": "Olly Vibrant Benefit-Coded Gummy Bottles",
+      "brand": "Olly",
+      "studio_or_designer": "Partners & Spade / Yard NYC",
+      "source_platform": "The Dieline / Retail Classic",
+      "year_or_award": "2022-2024 Retail Leader",
+      "region": "USA",
+      "box_structure": "可堆叠方形防潮糖果罐 + 半透明白帽",
+      "style_archetype": "高饱和功效色块派",
+      "palette": {
+        "ground_hex": "#FFFFFF",
+        "secondary_hex": "#6C4C9B",
+        "accent_hex": "#F5A623",
+        "ink_hex": "#231F20",
+        "ratio": "50/28/14/8"
+      },
+      "typography": {
+        "hierarchy": "超大号功效动词(Sleep/Calm) → 简短口味副标 → 简洁字标",
+        "font_style": "粗体亲和几何无衬线",
+        "scale_ratio": 1.75
+      },
+      "layout": {
+        "grid_type": "货架冲击力满幅色带布局",
+        "whitespace_pct": 38,
+        "focal_pct": 40,
+        "margin_pct": 8
+      },
+      "hero_visual": "一色一功效的彩虹墙式方形瓶陈列阵列",
+      "craft_materials": ["方形再生PET罐体", "可叠放卡口结构盖", "专色满版热缩膜"],
+      "aesthetic_takeaway": "以“解决什么问题”代替“含什么化学名”重构零售货架第一眼转化",
+      "anti_pattern_avoided": "避免以复杂拉丁维生素化学名作为主标题"
+    },
+    {
+      "id": "I17-011",
+      "rank": 11,
+      "project_name": "Moon Juice Adaptogen Cosmic Apothecary",
+      "brand": "Moon Juice",
+      "studio_or_designer": "Forest",
+      "source_platform": "The Dieline / BP&O",
+      "year_or_award": "2022-2024 Cult Wellness",
+      "region": "USA",
+      "box_structure": "UV阻隔茶色/磨砂玻璃广口罐 + 定制金属盖",
+      "style_archetype": "神秘草本现代药房",
+      "palette": {
+        "ground_hex": "#F1EBE1",
+        "secondary_hex": "#5C4033",
+        "accent_hex": "#C8A96A",
+        "ink_hex": "#1E1915",
+        "ratio": "56/24/12/8"
+      },
+      "typography": {
+        "hierarchy": "宇宙感衬线大写主名 → 适应原草本副标 → 极简用量指南",
+        "font_style": "高对比古典衬线体",
+        "scale_ratio": 1.6
+      },
+      "layout": {
+        "grid_type": "古典居中铭牌栅格",
+        "whitespace_pct": 52,
+        "focal_pct": 28,
+        "margin_pct": 12
+      },
+      "hero_visual": "温润陶土与金属哑光衬托出适应原草本的精致生活方式气质",
+      "craft_materials": ["厚壁再生玻璃罐", "压纹棉纸标签", "烫哑金细线框"],
+      "aesthetic_takeaway": "融合古典草本药剂学与加州奢华健康文化形成极强品牌护城河",
+      "anti_pattern_avoided": "避免陈旧有机店牛皮纸杂乱手绘标签"
+    },
+    {
+      "id": "I17-012",
+      "rank": 12,
+      "project_name": "Perelel Stage-Specific Women's Vitamins",
+      "brand": "Perelel",
+      "studio_or_designer": "Marika Creative",
+      "source_platform": "The Dieline / Behance",
+      "year_or_award": "2023-2024 Wellness Packaging",
+      "region": "USA",
+      "box_structure": "磁吸翻盖分段礼盒 + 日抛独立密封包",
+      "style_archetype": "温柔妇产医研极简",
+      "palette": {
+        "ground_hex": "#F6F1EA",
+        "secondary_hex": "#DEC2B8",
+        "accent_hex": "#2F4842",
+        "ink_hex": "#262320",
+        "ratio": "60/22/10/8"
+      },
+      "typography": {
+        "hierarchy": "孕期阶段明确标识 → 医生配方背书 → 日服勾选栏",
+        "font_style": "优雅现代衬线 + 干净无衬线",
+        "scale_ratio": 1.5
+      },
+      "layout": {
+        "grid_type": "阶段分栏秩序栅格",
+        "whitespace_pct": 54,
+        "focal_pct": 26,
+        "margin_pct": 12
+      },
+      "hero_visual": "用从粉雾米到鼠尾草绿的温柔梯度直观区分备孕至产后各周期",
+      "craft_materials": ["FSC软触特种纸盒", "无铝箔可降解日包", "盲压凹品牌标"],
+      "aesthetic_takeaway": "用母性共情温度消除孕产期服用多种药丸的焦虑与记忆负担",
+      "anti_pattern_avoided": "避免刺眼粉色卡通孕妇剪影与药片散装混乱"
+    },
+    {
+      "id": "I17-013",
+      "rank": 13,
+      "project_name": "Cymbiotika Liposomal Liquid Pouch System",
+      "brand": "Cymbiotika",
+      "studio_or_designer": "Fields Design",
+      "source_platform": "The Dieline / WBDS",
+      "year_or_award": "2024 Rebrand & Retail Rollout",
+      "region": "USA",
+      "box_structure": "撕口即饮脂质体液态条包 + 抽拉硬纸陈列盒",
+      "style_archetype": "自然大地功能精致派",
+      "palette": {
+        "ground_hex": "#EAE4DA",
+        "secondary_hex": "#5E6B52",
+        "accent_hex": "#C26D4A",
+        "ink_hex": "#1F1D1A",
+        "ratio": "56/24/12/8"
+      },
+      "typography": {
+        "hierarchy": "醒目脂质体活性词 → 简约条包排布 → 剂量图标栏",
+        "font_style": "几何现代无衬线",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "条列式秩序网格",
+        "whitespace_pct": 48,
+        "focal_pct": 32,
+        "margin_pct": 11
+      },
+      "hero_visual": "整齐列队的哑光大地色撕拉式液态条包营造高端咖啡包级精致感",
+      "craft_materials": ["高阻隔哑光条包", "FSC棉纹外箱", "植物基哑光覆膜"],
+      "aesthetic_takeaway": "把难吞咽的液态营养油升级为随时随地可撕开的轻奢生活体验",
+      "anti_pattern_avoided": "避免油腻渗漏滴管瓶与晦涩生物术语堆叠"
+    },
+    {
+      "id": "I17-014",
+      "rank": 14,
+      "project_name": "Vial Daily Multivitamin Modular System",
+      "brand": "Vial",
+      "studio_or_designer": "Presentable",
+      "source_platform": "Pentawards / The Dieline / WBDS",
+      "year_or_award": "2024 Multi-Award Winner",
+      "region": "India",
+      "box_structure": "模块化试管型日服玻璃管组合盒",
+      "style_archetype": "建筑秩序实验室风",
+      "palette": {
+        "ground_hex": "#F3F2EE",
+        "secondary_hex": "#2B2D2F",
+        "accent_hex": "#D45D3E",
+        "ink_hex": "#151618",
+        "ratio": "62/18/12/8"
+      },
+      "typography": {
+        "hierarchy": "冷静编号主标 → 精密参数栏 → 竖向功能标签",
+        "font_style": "工业等宽 + 新格罗特体",
+        "scale_ratio": 1.5
+      },
+      "layout": {
+        "grid_type": "建筑模块等分栅格",
+        "whitespace_pct": 54,
+        "focal_pct": 28,
+        "margin_pct": 12
+      },
+      "hero_visual": "玻璃安瓿/试管阵列的透明秩序感赋予每日营养摄取仪式感",
+      "craft_materials": ["硼硅酸盐玻璃管", "再生纸槽内衬", "单色丝印文字"],
+      "aesthetic_takeaway": "以极简克制的工业试管美学取代传统恐惧型制药视觉",
+      "anti_pattern_avoided": "避免夸张医疗十字标识与恐吓性病症警告版式"
+    },
+    {
+      "id": "I17-015",
+      "rank": 15,
+      "project_name": "AEVUM Longevity Supplement Luxury System",
+      "brand": "AEVUM",
+      "studio_or_designer": "Greatergood Brands",
+      "source_platform": "World Brand Design Society",
+      "year_or_award": "2024 Featured Winner",
+      "region": "UK",
+      "box_structure": "双层磁吸精装长寿补剂盒 + 厚底磨砂罐",
+      "style_archetype": "克制静奢长寿科学",
+      "palette": {
+        "ground_hex": "#191A1C",
+        "secondary_hex": "#2E3034",
+        "accent_hex": "#C8B38E",
+        "ink_hex": "#F2EFE9",
+        "ratio": "60/22/10/8"
+      },
+      "typography": {
+        "hierarchy": "拉宽衬线品牌名 → 冷静抗衰编号 → 极细成分表",
+        "font_style": "优雅雕版衬线体",
+        "scale_ratio": 1.62
+      },
+      "layout": {
+        "grid_type": "黄金比例居中栅格",
+        "whitespace_pct": 60,
+        "focal_pct": 24,
+        "margin_pct": 15
+      },
+      "hero_visual": "如瑞士名表礼盒般沉静深邃的炭黑与哑光香槟金细线",
+      "craft_materials": ["深色染色棉特种纸", "微压凹烫香槟金", "重型磨砂玻璃"],
+      "aesthetic_takeaway": "将前沿抗衰细胞科技翻译为静奢级时间与典藏美学",
+      "anti_pattern_avoided": "避免科幻蓝光DNA螺旋线与廉价保健品逆龄夸张口号"
+    },
+    {
+      "id": "I17-016",
+      "rank": 16,
+      "project_name": "SRW Laboratories Cellular Health System",
+      "brand": "SRW Laboratories",
+      "studio_or_designer": "SRW Design Team",
+      "source_platform": "iF Design Award",
+      "year_or_award": "iF Design Award Winner",
+      "region": "New Zealand",
+      "box_structure": "模块抽拉盒 + 统一柱形防潮瓶阵列",
+      "style_archetype": "元素周期表科学矩阵",
+      "palette": {
+        "ground_hex": "#FFFFFF",
+        "secondary_hex": "#E8ECF0",
+        "accent_hex": "#1D6FA5",
+        "ink_hex": "#18222C",
+        "ratio": "58/22/14/6"
+      },
+      "typography": {
+        "hierarchy": "超大号双字母代码(Cel1/Cel2) → 细胞机制小字 → 标准成分栏",
+        "font_style": "科学几何无衬线",
+        "scale_ratio": 1.7
+      },
+      "layout": {
+        "grid_type": "元素周期表方格矩阵",
+        "whitespace_pct": 48,
+        "focal_pct": 34,
+        "margin_pct": 10
+      },
+      "hero_visual": "借鉴元素周期表的字母缩写与冷暖色带建立细胞级健康导航系统",
+      "craft_materials": ["FSC亚光白卡盒", "UV阻隔PET瓶", "专色印刷色标"],
+      "aesthetic_takeaway": "极高门槛的细胞衰老科学通过直观编码系统实现秒懂选购",
+      "anti_pattern_avoided": "避免冗长晦涩的学术术语密布正面造成认知过载"
+    },
+    {
+      "id": "I17-017",
+      "rank": 17,
+      "project_name": "TCI Condensed Lutein Liquid Supplement",
+      "brand": "TCI Co., Ltd.",
+      "studio_or_designer": "TCI Design Team",
+      "source_platform": "iF Design Award",
+      "year_or_award": "2022 iF Design Award Winner",
+      "region": "Taiwan, China",
+      "box_structure": "高浓缩液体玻璃小瓶 + FSC环保折叠纸卡",
+      "style_archetype": "人文适老功能极简",
+      "palette": {
+        "ground_hex": "#F8F6F1",
+        "secondary_hex": "#F0A83C",
+        "accent_hex": "#2F5246",
+        "ink_hex": "#24221F",
+        "ratio": "58/22/12/8"
+      },
+      "typography": {
+        "hierarchy": "高清晰度主品名 → 护眼数据徽章 → 易读剂量提示",
+        "font_style": "人文无衬线",
+        "scale_ratio": 1.5
+      },
+      "layout": {
+        "grid_type": "清晰单轴信息流布局",
+        "whitespace_pct": 50,
+        "focal_pct": 30,
+        "margin_pct": 12
+      },
+      "hero_visual": "琥珀金叶黄素液态浓缩可视化窗口解决老年人吞咽药丸困难",
+      "craft_materials": ["可回收小容量玻璃瓶", "FSC环保外卡", "大豆油墨印刷"],
+      "aesthetic_takeaway": "从“液体剂型解决吞咽痛点”出发让结构本身成为最大卖点",
+      "anti_pattern_avoided": "避免传统眼球解剖图带来的视觉不适与压迫感"
+    },
+    {
+      "id": "I17-018",
+      "rank": 18,
+      "project_name": "Jang Daewon Health Supplement Line",
+      "brand": "Daewon Pharmaceutical",
+      "studio_or_designer": "Daewon Design Studio",
+      "source_platform": "iF Design Award",
+      "year_or_award": "2022 iF Design Award Winner",
+      "region": "South Korea",
+      "box_structure": "彩条分类折叠纸盒 + 独立条包/瓶装系列",
+      "style_archetype": "韩系亲和印章图标派",
+      "palette": {
+        "ground_hex": "#FAFAFA",
+        "secondary_hex": "#4B9E8A",
+        "accent_hex": "#E66A4E",
+        "ink_hex": "#22252A",
+        "ratio": "58/22/12/8"
+      },
+      "typography": {
+        "hierarchy": "经典印章品牌标 → 直观器官简笔图标 → 明快韩文品类词",
+        "font_style": "亲和几何无衬线",
+        "scale_ratio": 1.5
+      },
+      "layout": {
+        "grid_type": "徽标居中+底部色带栅格",
+        "whitespace_pct": 46,
+        "focal_pct": 32,
+        "margin_pct": 11
+      },
+      "hero_visual": "传统印章Logo背书搭配极简直观的肠胃、护眼、骨骼、肝脏几何图标",
+      "craft_materials": ["环保白卡折盒", "局部压凸图标", "哑光覆膜"],
+      "aesthetic_takeaway": "用印章信任度融合年轻化图标语言化解传统药企老气感",
+      "anti_pattern_avoided": "避免冰冷晦涩的西药英文缩写矩阵"
+    },
+    {
+      "id": "I17-019",
+      "rank": 19,
+      "project_name": "Nutriversum Vitamin & Supplement 53-SKU Redesign",
+      "brand": "Nutriversum",
+      "studio_or_designer": "Nutriversum Design Team",
+      "source_platform": "Red Dot Design Award",
+      "year_or_award": "Red Dot Product Design Winner",
+      "region": "Hungary",
+      "box_structure": "多国合规统一柱瓶 + 柔和色编码标签",
+      "style_archetype": "多语种合规秩序极简",
+      "palette": {
+        "ground_hex": "#F4F5F6",
+        "secondary_hex": "#6CA0B5",
+        "accent_hex": "#E57A5B",
+        "ink_hex": "#1E2328",
+        "ratio": "60/20/12/8"
+      },
+      "typography": {
+        "hierarchy": "清晰大写功效名 → 图标化营养素提示 → 多国法规对齐背标",
+        "font_style": "清晰现代无衬线",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "严谨跨境多语言网格",
+        "whitespace_pct": 48,
+        "focal_pct": 30,
+        "margin_pct": 12
+      },
+      "hero_visual": "在满足35国严格法规前提下保持53个SKU如家具般柔和协调的视觉家族感",
+      "craft_materials": ["可回收哑光HDPE瓶", "微凸图标工艺", "无毒油墨印刷"],
+      "aesthetic_takeaway": "证明极度严苛的多国合规药典文字依然能排布得干净从容",
+      "anti_pattern_avoided": "避免密密麻麻的多国语言贴纸破坏正面设计平衡"
+    },
+    {
+      "id": "I17-020",
+      "rank": 20,
+      "project_name": "hiPURE Nutritional Supplements",
+      "brand": "hiPURE",
+      "studio_or_designer": "MUTABOR",
+      "source_platform": "Red Dot Design Award",
+      "year_or_award": "Red Dot Award Winner",
+      "region": "Germany",
+      "box_structure": "极简德系硬质圆筒罐 + 精准撕拉封签",
+      "style_archetype": "德系纯净精密极简",
+      "palette": {
+        "ground_hex": "#FFFFFF",
+        "secondary_hex": "#E0E6ED",
+        "accent_hex": "#1A56DB",
+        "ink_hex": "#111827",
+        "ratio": "66/18/10/6"
+      },
+      "typography": {
+        "hierarchy": "锐利几何字标 → 纯度数字高亮 → 德语精准注脚",
+        "font_style": "德系新格罗特无衬线",
+        "scale_ratio": 1.6
+      },
+      "layout": {
+        "grid_type": "严格瑞士网格系统",
+        "whitespace_pct": 60,
+        "focal_pct": 24,
+        "margin_pct": 14
+      },
+      "hero_visual": "大量冷调高纯净留白搭配极少精准几何色块传达高纯度营养概念",
+      "craft_materials": ["哑光金属铝罐", "FSC卡纸外盒", "精准套准专色印刷"],
+      "aesthetic_takeaway": "德系工程美学以克制与秩序构建无可挑剔的纯度与品质感",
+      "anti_pattern_avoided": "避免过度装饰性渐变与无效发光粒子"
+    },
+    {
+      "id": "I17-021",
+      "rank": 21,
+      "project_name": "Science Only (So.) Supplement Identity",
+      "brand": "Science Only (So.)",
+      "studio_or_designer": "Red Dot Studio",
+      "source_platform": "World Brand Design Society",
+      "year_or_award": "2024/2025 Recognition",
+      "region": "USA",
+      "box_structure": "临床透明标签玻璃瓶 + 单色卡纸外盒",
+      "style_archetype": "硬核循证透明主义",
+      "palette": {
+        "ground_hex": "#F7F7F5",
+        "secondary_hex": "#2B2B2B",
+        "accent_hex": "#2C6E49",
+        "ink_hex": "#141414",
+        "ratio": "64/20/8/8"
+      },
+      "typography": {
+        "hierarchy": "缩写符号So. → 剂量数据大字 → 文献编号脚注",
+        "font_style": "等宽数据字体 + 无衬线",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "表格化循证栅格",
+        "whitespace_pct": 54,
+        "focal_pct": 28,
+        "margin_pct": 12
+      },
+      "hero_visual": "剔除一切市场营销花哨修辞，直接把FDA合规剂量与科学数据放在封面",
+      "craft_materials": ["可回收药用玻璃", "哑光未涂布标签", "黑墨精细印刷"],
+      "aesthetic_takeaway": "透明与理性的数据排版本身即是反营销时代的最高级信任武器",
+      "anti_pattern_avoided": "避免伪科学营销噱头与煽情广告词"
+    },
+    {
+      "id": "I17-022",
+      "rank": 22,
+      "project_name": "小仙炖鲜炖燕窝钻石底碗瓶",
+      "brand": "小仙炖",
+      "studio_or_designer": "洛可可创新设计集团 (LKK Design)",
+      "source_platform": "ZCOOL 站酷 / FoodTalks",
+      "year_or_award": "2022-2024 新中式滋补标杆",
+      "region": "China",
+      "box_structure": "大口碗型高精白料钻石切割底玻璃瓶 + 冷链泡沫环保箱",
+      "style_archetype": "新中式轻奢悦己滋补",
+      "palette": {
+        "ground_hex": "#FBF8F3",
+        "secondary_hex": "#D8C6A8",
+        "accent_hex": "#9E3430",
+        "ink_hex": "#2B231E",
+        "ratio": "60/22/10/8"
+      },
+      "typography": {
+        "hierarchy": "典雅竖排汉字品名 → 15天短保提示 → 细腻滋补脚注",
+        "font_style": "清秀现代宋体",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "居中竖向留白瓶标",
+        "whitespace_pct": 56,
+        "focal_pct": 28,
+        "margin_pct": 13
+      },
+      "hero_visual": "玫瑰钻型切割瓶底折射莹润燕窝质感，大口碗型适配女性单手握持不卡勺",
+      "craft_materials": ["高精白料无铅玻璃", "微烫哑金瓶标", "C2M定制冷链礼盒"],
+      "aesthetic_takeaway": "以人机工学瓶型解决“卡勺”痛点，同时将传统补品转化为轻奢日用消费品",
+      "anti_pattern_avoided": "避免传统大红大紫礼盒过度奢华与细颈罐体难以挖取"
+    },
+    {
+      "id": "I17-023",
+      "rank": 23,
+      "project_name": "官栈即食花胶品牌重塑与礼盒",
+      "brand": "官栈",
+      "studio_or_designer": "黑封面设计 (ABCD) & 潘虎包装设计实验室",
+      "source_platform": "iF Design Award / ZCOOL 站酷",
+      "year_or_award": "iF Design Award Winner",
+      "region": "China",
+      "box_structure": "即食碗罐 + 半圆波浪结构礼盒",
+      "style_archetype": "东方深海现代轻滋补",
+      "palette": {
+        "ground_hex": "#0E2D4C",
+        "secondary_hex": "#EDEAE2",
+        "accent_hex": "#D0AE73",
+        "ink_hex": "#F5F4F0",
+        "ratio": "56/26/10/8"
+      },
+      "typography": {
+        "hierarchy": "现代书法力量字标 → 清晰克重/胶原数据 → 极简中英文混排",
+        "font_style": "现代书法重构 + 几何无衬线",
+        "scale_ratio": 1.68
+      },
+      "layout": {
+        "grid_type": "海浪弧线分割秩序布局",
+        "whitespace_pct": 48,
+        "focal_pct": 32,
+        "margin_pct": 12
+      },
+      "hero_visual": "沉稳深海蓝搭配几何半圆海浪意象精准转译高端海洋鱼胶滋补基因",
+      "craft_materials": ["特种纹理触感卡纸", "精密烫金击凸", "阻隔锁鲜碗盖"],
+      "aesthetic_takeaway": "传统珍稀食材通过国际化的海蓝与几何韵律摆脱“老派干货店”印象",
+      "anti_pattern_avoided": "避免腥味廉价海产摄影与土气金红龙凤边框"
+    },
+    {
+      "id": "I17-024",
+      "rank": 24,
+      "project_name": "万益蓝 WonderLab 小胖瓶与益生菌系列",
+      "brand": "万益蓝 WonderLab",
+      "studio_or_designer": "E2W Studio",
+      "source_platform": "A' Design Award / ZCOOL 站酷",
+      "year_or_award": "A' Design Award Packaging Winner",
+      "region": "China",
+      "box_structure": "标志性宽肩小胖瓶 + 欧普几何折叠外盒",
+      "style_archetype": "波普欧普科学营养",
+      "palette": {
+        "ground_hex": "#1B45B4",
+        "secondary_hex": "#FFFFFF",
+        "accent_hex": "#FF6A3D",
+        "ink_hex": "#111A2C",
+        "ratio": "50/28/14/8"
+      },
+      "typography": {
+        "hierarchy": "Lab理性缩写 → 活菌数超大数字 → 鲜明口味标签",
+        "font_style": "几何现代无衬线",
+        "scale_ratio": 1.72
+      },
+      "layout": {
+        "grid_type": "欧普艺术条纹韵律栅格",
+        "whitespace_pct": 40,
+        "focal_pct": 38,
+        "margin_pct": 10
+      },
+      "hero_visual": "高饱和电光蓝与动感几何视觉打破保健品货架沉闷感",
+      "craft_materials": ["高质感哑光磨砂瓶", "局部UV亮面", "铝箔锁活冻干杯盖"],
+      "aesthetic_takeaway": "将理性科学Lab与感性玩趣Wonder融合，极致优化电商主图点击率",
+      "anti_pattern_avoided": "避免益生菌常见的冰冷酸奶白蓝同质化视觉"
+    },
+    {
+      "id": "I17-025",
+      "rank": 25,
+      "project_name": "999 三九便携中成药颗粒包装",
+      "brand": "华润三九 (999)",
+      "studio_or_designer": "+1 Design",
+      "source_platform": "Pentawards / Good Design Award",
+      "year_or_award": "Good Design Award & Pentawards Shortlist",
+      "region": "China",
+      "box_structure": "便利贴式随身撕取扁平中药颗粒盒",
+      "style_archetype": "青年轻便新中药",
+      "palette": {
+        "ground_hex": "#F5F3EE",
+        "secondary_hex": "#2B6E52",
+        "accent_hex": "#D94E3B",
+        "ink_hex": "#1D1F1D",
+        "ratio": "58/22/12/8"
+      },
+      "typography": {
+        "hierarchy": "清晰中药功能词 → 极简剂量图形 → 合规药理说明",
+        "font_style": "现代几何黑体",
+        "scale_ratio": 1.5
+      },
+      "layout": {
+        "grid_type": "便携卡片模块栅格",
+        "whitespace_pct": 50,
+        "focal_pct": 30,
+        "margin_pct": 11
+      },
+      "hero_visual": "借鉴便利贴随手撕拉结构的极薄单次剂包重构年轻人随身中药体验",
+      "craft_materials": ["防潮铝塑易撕小包", "薄型卡纸折套", "大豆油墨印刷"],
+      "aesthetic_takeaway": "结构微创新赋予传统苦味中成药“无负担随身携带”的新场景",
+      "anti_pattern_avoided": "避免笨重巨大药盒与渗漏撒粉的手撕纸袋"
+    },
+    {
+      "id": "I17-026",
+      "rank": 26,
+      "project_name": "Jin Ming Pian OTC TCM Tablets",
+      "brand": "Jin Ming Pian",
+      "studio_or_designer": "Qian Chi",
+      "source_platform": "A' Design Award",
+      "year_or_award": "A' Design Award Winner",
+      "region": "China",
+      "box_structure": "OTC法规标准折叠纸盒 + 极简古籍插画窗",
+      "style_archetype": "本草纲目现代极简",
+      "palette": {
+        "ground_hex": "#F2ECE1",
+        "secondary_hex": "#4E5F4C",
+        "accent_hex": "#A64B38",
+        "ink_hex": "#221F1A",
+        "ratio": "62/20/10/8"
+      },
+      "typography": {
+        "hierarchy": "典雅竖排药名 → OTC右上合规角标 → 清晰说明栏",
+        "font_style": "人文宋体配精简黑体",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "古典书页框式留白网格",
+        "whitespace_pct": 54,
+        "focal_pct": 28,
+        "margin_pct": 12
+      },
+      "hero_visual": "提炼《本草纲目》线描草本精华融入严苛OTC监管留白框体中",
+      "craft_materials": ["再生本草纹特种纸", "哑光激凸线稿", "OTC合规双色印制"],
+      "aesthetic_takeaway": "在极度受限的OTC监管框架里依然能用线稿与纸感传递东方医药底蕴",
+      "anti_pattern_avoided": "避免庸俗中成药亮面荧光红绿满版压字"
+    },
+    {
+      "id": "I17-027",
+      "rank": 27,
+      "project_name": "Bead Children's Medicine Packaging",
+      "brand": "Concept / Children's OTC",
+      "studio_or_designer": "Zou Hu & Miao Jingyi",
+      "source_platform": "A' Design Award",
+      "year_or_award": "A' Design Award Winner",
+      "region": "China",
+      "box_structure": "瓶盖内置果味爆珠交互式儿童液体药瓶",
+      "style_archetype": "童趣游戏化去恐惧OTC",
+      "palette": {
+        "ground_hex": "#FFFFFF",
+        "secondary_hex": "#FF9F43",
+        "accent_hex": "#48B5A3",
+        "ink_hex": "#2C2E33",
+        "ratio": "56/22/14/8"
+      },
+      "typography": {
+        "hierarchy": "圆润大字药名 → 步骤趣味图示 → 清晰剂量刻度",
+        "font_style": "圆体无衬线",
+        "scale_ratio": 1.5
+      },
+      "layout": {
+        "grid_type": "分步漫画引导栅格",
+        "whitespace_pct": 46,
+        "focal_pct": 34,
+        "margin_pct": 11
+      },
+      "hero_visual": "旋盖释放果味爆珠中和苦药味的趣味物理结构设计",
+      "craft_materials": ["儿童安全压旋盖", "食品级PP透明腔", "圆角环保卡纸盒"],
+      "aesthetic_takeaway": "用结构趣味性消解儿童“怕吃苦药”的真实心理与行为痛点",
+      "anti_pattern_avoided": "避免成人苦涩暗沉药瓶或过度玩具化造成儿童误服"
+    },
+    {
+      "id": "I17-028",
+      "rank": 28,
+      "project_name": "matsukiyo Drugstore Private Label OTC",
+      "brand": "matsukiyo (松本清)",
+      "studio_or_designer": "Matsumoto Kiyoshi In-house",
+      "source_platform": "Pentawards",
+      "year_or_award": "Pentawards Multi-Winner",
+      "region": "Japan",
+      "box_structure": "标准化药妆店陈列折叠纸盒 + 极简外贴瓶",
+      "style_archetype": "日式高识别秩序药妆",
+      "palette": {
+        "ground_hex": "#F8F8F8",
+        "secondary_hex": "#222222",
+        "accent_hex": "#FFE100",
+        "ink_hex": "#161616",
+        "ratio": "56/22/14/8"
+      },
+      "typography": {
+        "hierarchy": "超大号极简症状词 → 几何线条图标 → 清晰日文说明",
+        "font_style": "现代日文黑体 + 粗体欧文",
+        "scale_ratio": 1.65
+      },
+      "layout": {
+        "grid_type": "强对比信息模块栅格",
+        "whitespace_pct": 48,
+        "focal_pct": 32,
+        "margin_pct": 10
+      },
+      "hero_visual": "彻底清除日本药妆店视觉噪音，用极简黑白黄排版让患者一秒拿对药",
+      "craft_materials": ["单色印刷白卡盒", "哑光环保油墨", "防伪封口贴"],
+      "aesthetic_takeaway": "在极度嘈杂的货架中，“最安静清晰的包装”反而赢得最高转化",
+      "anti_pattern_avoided": "避免日系传统药妆满版爆炸贴与荧光惊叹号"
+    },
+    {
+      "id": "I17-029",
+      "rank": 29,
+      "project_name": "Smart Pill Pocket Compliance Pack",
+      "brand": "Palladio Group",
+      "studio_or_designer": "Palladio Group & Partners",
+      "source_platform": "Red Dot Design Award",
+      "year_or_award": "Red Dot Award Winner",
+      "region": "Italy",
+      "box_structure": "书本式按周排布合规用药折叠泡罩夹",
+      "style_archetype": "患者友好精工医药",
+      "palette": {
+        "ground_hex": "#F4F7FA",
+        "secondary_hex": "#2A648F",
+        "accent_hex": "#4EB89B",
+        "ink_hex": "#1A232D",
+        "ratio": "60/22/10/8"
+      },
+      "typography": {
+        "hierarchy": "清晰星期/早晚标识 → 大号剂量指示 → 医生叮嘱区",
+        "font_style": "高易读无衬线",
+        "scale_ratio": 1.48
+      },
+      "layout": {
+        "grid_type": "日历矩阵交互栅格",
+        "whitespace_pct": 46,
+        "focal_pct": 34,
+        "margin_pct": 11
+      },
+      "hero_visual": "将冷冰冰的铝箔板升级为可追踪服药依从性的折叠护套结构",
+      "craft_materials": ["医用级易撕泡罩", "触感压痕护卡", "智能NFC/日历指示"],
+      "aesthetic_takeaway": "包装结构本身承担“慢病管理陪伴者”功能，显著减少漏服误服",
+      "anti_pattern_avoided": "避免散乱无序的铝箔板与模糊褪色喷码"
+    },
+    {
+      "id": "I17-030",
+      "rank": 30,
+      "project_name": "Personalised Medicine Concept (PMC)",
+      "brand": "ACG",
+      "studio_or_designer": "ACG Design Lab",
+      "source_platform": "Red Dot Design Award",
+      "year_or_award": "Red Dot Award Winner",
+      "region": "India / Global",
+      "box_structure": "精密微粒胶囊定制配给盒",
+      "style_archetype": "精密微生态制药",
+      "palette": {
+        "ground_hex": "#EEF1F4",
+        "secondary_hex": "#1E3A5F",
+        "accent_hex": "#E07A5F",
+        "ink_hex": "#191E24",
+        "ratio": "58/24/10/8"
+      },
+      "typography": {
+        "hierarchy": "定制码标识 → 微粒组成图表 → 剂量说明",
+        "font_style": "科技等宽无衬线",
+        "scale_ratio": 1.5
+      },
+      "layout": {
+        "grid_type": "精密模块化比例栅格",
+        "whitespace_pct": 52,
+        "focal_pct": 30,
+        "margin_pct": 12
+      },
+      "hero_visual": "可视化微粒缓释配比图形直观传达千人千面精准给药概念",
+      "craft_materials": ["防潮高精度卡盒", "无铝高阻隔罩", "精密激光编码"],
+      "aesthetic_takeaway": "以简洁的数据可视化降低个体化制药的认知门槛",
+      "anti_pattern_avoided": "避免复杂医学化学结构式铺满封面"
+    },
+    {
+      "id": "I17-031",
+      "rank": 31,
+      "project_name": "汤臣倍健维满C年轻化包装",
+      "brand": "汤臣倍健 (By-Health)",
+      "studio_or_designer": "立场设计",
+      "source_platform": "ZCOOL 站酷",
+      "year_or_award": "2022-2023 站酷精选案例",
+      "region": "China",
+      "box_structure": "鲜亮柑橘黄方圆瓶 + 极简高辨识纸盒",
+      "style_archetype": "维C鲜活符号极简",
+      "palette": {
+        "ground_hex": "#F7C62F",
+        "secondary_hex": "#FFFFFF",
+        "accent_hex": "#E85D2A",
+        "ink_hex": "#1D1B18",
+        "ratio": "52/30/10/8"
+      },
+      "typography": {
+        "hierarchy": "超大号C符号主标 → 针叶樱桃/含量数据 → 简洁副标",
+        "font_style": "粗体现代几何无衬线",
+        "scale_ratio": 1.75
+      },
+      "layout": {
+        "grid_type": "超级符号居中聚焦",
+        "whitespace_pct": 44,
+        "focal_pct": 38,
+        "margin_pct": 10
+      },
+      "hero_visual": "极简鲜明的大号字母“C”与阳光黄底色形成跨渠道一眼识别资产",
+      "craft_materials": ["UV阻隔彩色瓶", "哑光白墨丝印", "FSC卡纸外盒"],
+      "aesthetic_takeaway": "传统国民VDS巨头用超级单字母与纯净色块成功打通年轻线上货架",
+      "anti_pattern_avoided": "避免传统蓝白药瓶配写实橙子爆炸切片"
+    },
+    {
+      "id": "I17-032",
+      "rank": 32,
+      "project_name": "汤臣倍健 Hirun 护跑者系列",
+      "brand": "汤臣倍健 (Hirun)",
+      "studio_or_designer": "知尖品牌设计",
+      "source_platform": "ZCOOL 站酷 / 行业发布",
+      "year_or_award": "2022 运动营养包装",
+      "region": "China",
+      "box_structure": "便携条状能量软胶囊盒 + 动感斜切拉口",
+      "style_archetype": "硬核机能运动营养",
+      "palette": {
+        "ground_hex": "#181C22",
+        "secondary_hex": "#2F3744",
+        "accent_hex": "#FF5526",
+        "ink_hex": "#F5F7FA",
+        "ratio": "58/22/12/8"
+      },
+      "typography": {
+        "hierarchy": "斜体速度感主标 → 关节/耐力数据 → 清晰场景提示",
+        "font_style": "动感倾斜无衬线",
+        "scale_ratio": 1.65
+      },
+      "layout": {
+        "grid_type": "斜向动势分割网格",
+        "whitespace_pct": 42,
+        "focal_pct": 36,
+        "margin_pct": 10
+      },
+      "hero_visual": "炭黑底色搭配警示橙速度斜线传达专业跑者骨骼与体能防护感",
+      "craft_materials": ["耐磨哑光卡盒", "防汗铝箔条包", "局部亮UV条纹"],
+      "aesthetic_takeaway": "将保健品逻辑彻底切换至运动机能装备语言以契合跑者圈层",
+      "anti_pattern_avoided": "避免传统氨糖钙片的中老年苍老色调与生硬关节透视图"
+    },
+    {
+      "id": "I17-033",
+      "rank": 33,
+      "project_name": "同仁堂新中式年轻化滋补系列",
+      "brand": "北京同仁堂",
+      "studio_or_designer": "李华清等营销设计机构",
+      "source_platform": "ZCOOL 站酷 / 商业案例",
+      "year_or_award": "2022-2023 老字号焕新",
+      "region": "China",
+      "box_structure": "模块化双层礼盒 + 便携独立茶饮/阿胶小罐",
+      "style_archetype": "百年老字号现代模块化",
+      "palette": {
+        "ground_hex": "#F3EDE2",
+        "secondary_hex": "#7E2020",
+        "accent_hex": "#C49E5A",
+        "ink_hex": "#231E1A",
+        "ratio": "54/26/12/8"
+      },
+      "typography": {
+        "hierarchy": "经典老字号匾额标 → 现代宋体品名 → 扁平草本图解",
+        "font_style": "传统楷体匾额 + 现代宋体",
+        "scale_ratio": 1.6
+      },
+      "layout": {
+        "grid_type": "对称牌匾与模块栏结合",
+        "whitespace_pct": 46,
+        "focal_pct": 32,
+        "margin_pct": 12
+      },
+      "hero_visual": "保留经典朱红与古金品牌基因，大幅削减繁杂底纹转向扁平几何秩序",
+      "craft_materials": ["特种棉麻纹理纸", "烫哑金匾额", "纸浆模塑内托"],
+      "aesthetic_takeaway": "老字号焕新需保留高信赖核心资产（红/金/匾额），同时重做留白与结构",
+      "anti_pattern_avoided": "避免满版祥云回纹导致电商小图糊成一团"
+    },
+    {
+      "id": "I17-034",
+      "rank": 34,
+      "project_name": "东阿阿胶低聚肽石榴液",
+      "brand": "东阿阿胶",
+      "studio_or_designer": "洛可可创新设计集团 (LKK Design)",
+      "source_platform": "LKK Design / ZCOOL 站酷",
+      "year_or_award": "2022-2023 滋补饮创新",
+      "region": "China",
+      "box_structure": "纤细曲线即饮玻瓶 + 翻盖礼盒阵列",
+      "style_archetype": "柔美东方口服液饮",
+      "palette": {
+        "ground_hex": "#FDF5F3",
+        "secondary_hex": "#B43742",
+        "accent_hex": "#D7B27A",
+        "ink_hex": "#2B1E1F",
+        "ratio": "54/26/12/8"
+      },
+      "typography": {
+        "hierarchy": "现代细宋体品名 → 成分活性数字 → 优雅英译",
+        "font_style": "纤细人文宋体",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "居中竖排轻盈排版",
+        "whitespace_pct": 50,
+        "focal_pct": 30,
+        "margin_pct": 12
+      },
+      "hero_visual": "如红宝石般透亮的石榴红液体与现代纤细玻璃瓶形成视觉吸引力",
+      "craft_materials": ["高透即饮玻璃瓶", "珠光特种外盒", "精细烫玫瑰金"],
+      "aesthetic_takeaway": "把厚重熬煮阿胶块翻译成都市女性通勤即饮的轻盈果味美容饮",
+      "anti_pattern_avoided": "避免黑褐色沉闷胶块联想与厚重木盒"
+    },
+    {
+      "id": "I17-035",
+      "rank": 35,
+      "project_name": "仁和克快好常备药零售体系升级",
+      "brand": "仁和药业",
+      "studio_or_designer": "洛可可创新设计集团 (LKK Design)",
+      "source_platform": "LKK Design 官网案例",
+      "year_or_award": "2022-2023 OTC焕新",
+      "region": "China",
+      "box_structure": "高清晰终端货架OTC折叠药盒",
+      "style_archetype": "国民亲和高效OTC",
+      "palette": {
+        "ground_hex": "#FFFFFF",
+        "secondary_hex": "#D93A2B",
+        "accent_hex": "#F5A623",
+        "ink_hex": "#1E2228",
+        "ratio": "56/24/12/8"
+      },
+      "typography": {
+        "hierarchy": "大号易读品名 → 明确对症标识 → 合规药典底栏",
+        "font_style": "厚重高识别黑体",
+        "scale_ratio": 1.62
+      },
+      "layout": {
+        "grid_type": "模块化药房快识网格",
+        "whitespace_pct": 42,
+        "focal_pct": 36,
+        "margin_pct": 10
+      },
+      "hero_visual": "统一家族色带区分感冒、止咳、退热子系列提升药店远距识读速度",
+      "craft_materials": ["药用级白卡纸盒", "合规双面覆膜", "清晰喷码预留区"],
+      "aesthetic_takeaway": "大众OTC的核心审美是“慌乱时刻1秒找对药”的效率秩序美",
+      "anti_pattern_avoided": "避免字号层级扁平导致药房柜台难以区分剂量"
+    },
+    {
+      "id": "I17-036",
+      "rank": 36,
+      "project_name": "片仔癀草本健康支线包装升级",
+      "brand": "片仔癀",
+      "studio_or_designer": "冠道营销策划",
+      "source_platform": "行业设计案例发布",
+      "year_or_award": "2022-2023 老字号衍生线",
+      "region": "China",
+      "box_structure": "八角/方正国韵防伪外盒 + 草本礼盒",
+      "style_archetype": "宫廷典雅防伪国风",
+      "palette": {
+        "ground_hex": "#FAF6EE",
+        "secondary_hex": "#9E7C3C",
+        "accent_hex": "#2B5B4A",
+        "ink_hex": "#241E16",
+        "ratio": "56/24/12/8"
+      },
+      "typography": {
+        "hierarchy": "典雅金石篆书标 → 清晰功能名 → 细腻草本注记",
+        "font_style": "传统金石篆印 + 现代黑体",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "中轴对称礼仪栅格",
+        "whitespace_pct": 48,
+        "focal_pct": 30,
+        "margin_pct": 12
+      },
+      "hero_visual": "延续历史金印防伪纹样并辅以现代青绿草本留白区平衡庄重与亲切",
+      "craft_materials": ["防伪微雕纹特种纸", "局部击凸烫金", "结构卡扣内衬"],
+      "aesthetic_takeaway": "在保留国家级中药防伪信任感的同时打开日化与草本轻健康边界",
+      "anti_pattern_avoided": "避免失去经典识别资产盲目追逐街头潮牌风"
+    },
+    {
+      "id": "I17-037",
+      "rank": 37,
+      "project_name": "LemonBox Daily Personalized Vitamin Pack",
+      "brand": "LemonBox",
+      "studio_or_designer": "LemonBox In-house Design",
+      "source_platform": "Behance / DTC Showcase",
+      "year_or_award": "2022-2024 定制营养标杆",
+      "region": "China / USA",
+      "box_structure": "明黄抽拉盒 + 30袋定制姓名透明小包",
+      "style_archetype": "硅谷科技透明定制",
+      "palette": {
+        "ground_hex": "#FFFFFF",
+        "secondary_hex": "#F7D348",
+        "accent_hex": "#2B2D33",
+        "ink_hex": "#1B1D21",
+        "ratio": "62/20/10/8"
+      },
+      "typography": {
+        "hierarchy": "定制用户昵称 → 每日剂量序号 → 透明药丸目录",
+        "font_style": "干净科技无衬线",
+        "scale_ratio": 1.5
+      },
+      "layout": {
+        "grid_type": "列表卡片式清晰栅格",
+        "whitespace_pct": 54,
+        "focal_pct": 26,
+        "margin_pct": 12
+      },
+      "hero_visual": "阳光柠檬黄边框包裹的每日独立透明小包，印有服用者名字与贴心提示",
+      "craft_materials": ["高透环保铝塑袋", "FSC白卡抽取盒", "精细热敏定制喷印"],
+      "aesthetic_takeaway": "透明可视每颗胶囊与专属姓名将营养补充剂变成极客级日常习惯",
+      "anti_pattern_avoided": "避免千篇一律的公版药瓶毫无情感与科技互动感"
+    },
+    {
+      "id": "I17-038",
+      "rank": 38,
+      "project_name": "Minayo Smile Sunflower Functional Gummies",
+      "brand": "Minayo",
+      "studio_or_designer": "Minayo Creative Team",
+      "source_platform": "FoodTalks / ZCOOL 站酷",
+      "year_or_award": "2022-2023 功能软糖爆款",
+      "region": "China",
+      "box_structure": "太阳花异形防潮软糖罐 + 清新铝箔补充袋",
+      "style_archetype": "阳光治愈情绪软糖",
+      "palette": {
+        "ground_hex": "#FFF9EB",
+        "secondary_hex": "#FFCB2E",
+        "accent_hex": "#3B77BC",
+        "ink_hex": "#26231F",
+        "ratio": "52/26/14/8"
+      },
+      "typography": {
+        "hierarchy": "微笑图标字标 → 大号功能果味词 → 简洁含量数据",
+        "font_style": "圆润亲和无衬线",
+        "scale_ratio": 1.6
+      },
+      "layout": {
+        "grid_type": "中心太阳花辐射构图",
+        "whitespace_pct": 44,
+        "focal_pct": 36,
+        "margin_pct": 10
+      },
+      "hero_visual": "具象太阳花笑脸符号赋予铁剂、钙、维C等传统保健品轻快零食情绪",
+      "craft_materials": ["哑光环保罐体", "防潮铝箔袋", "鲜明专色印刷"],
+      "aesthetic_takeaway": "“把营养做成让人开心的每日小甜点”直击年轻人零心理负担需求",
+      "anti_pattern_avoided": "避免补铁补钙产品的铁锈味与晦暗医药联想"
+    },
+    {
+      "id": "I17-039",
+      "rank": 39,
+      "project_name": "BuffX Functional Gummy Tech Box",
+      "brand": "BuffX",
+      "studio_or_designer": "BuffX Design Studio",
+      "source_platform": "ZCOOL 站酷 / FBIF",
+      "year_or_award": "2022-2023 Z世代功能食品",
+      "region": "China",
+      "box_structure": "游戏卡带灵感翻盖方盒 + 独立条装",
+      "style_archetype": "赛博游戏增益机能风",
+      "palette": {
+        "ground_hex": "#1B1F2A",
+        "secondary_hex": "#45F0A5",
+        "accent_hex": "#7D5CFF",
+        "ink_hex": "#F2F6FC",
+        "ratio": "54/22/16/8"
+      },
+      "typography": {
+        "hierarchy": "像素/几何Buff主标 → 场景标签(熬夜/社交) → 参数条",
+        "font_style": "硬核科技几何无衬线",
+        "scale_ratio": 1.65
+      },
+      "layout": {
+        "grid_type": "游戏UI状态面板栅格",
+        "whitespace_pct": 40,
+        "focal_pct": 38,
+        "margin_pct": 10
+      },
+      "hero_visual": "将功能软糖包装为“人生游戏加Buff道具”的状态条视觉语言",
+      "craft_materials": ["触感黑卡纸", "镭射局部冷烫", "防压模内吸塑"],
+      "aesthetic_takeaway": "精准借用Z世代游戏“叠Buff”亚文化重新定义功能保健场景",
+      "anti_pattern_avoided": "避免枯燥的熬夜护肝病症恐吓插画"
+    },
+    {
+      "id": "I17-040",
+      "rank": 40,
+      "project_name": "Swisse Ultiboost Global Shelf System",
+      "brand": "Swisse",
+      "studio_or_designer": "Swisse Global Brand Team",
+      "source_platform": "Retail Benchmark / Global Press",
+      "year_or_award": "2022-2024 全球经典",
+      "region": "Australia",
+      "box_structure": "高密度白瓶/琥珀玻璃瓶 + 标志红彩丝带标签",
+      "style_archetype": "澳式科学阳光透明风",
+      "palette": {
+        "ground_hex": "#FFFFFF",
+        "secondary_hex": "#D2232A",
+        "accent_hex": "#1D428A",
+        "ink_hex": "#1E2228",
+        "ratio": "58/22/12/8"
+      },
+      "typography": {
+        "hierarchy": "经典红色横带标 → 清晰核心成分大字 → 药典级背标",
+        "font_style": "干净现代无衬线",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "强识别斜/横色带网格",
+        "whitespace_pct": 46,
+        "focal_pct": 32,
+        "margin_pct": 10
+      },
+      "hero_visual": "大面积洁白底衬上高对比品牌红标签与底部色彩功效条形成全球认知",
+      "craft_materials": ["可回收HDPE瓶", "防伪铝封口", "光亮覆膜标签"],
+      "aesthetic_takeaway": "超多SKU情况下维持高度统一的“白底+色带”锚点是药房陈列王牌",
+      "anti_pattern_avoided": "避免不同单品各自为战丧失货架品牌集群效应"
+    },
+    {
+      "id": "I17-041",
+      "rank": 41,
+      "project_name": "Blackmores Natural Health Apothecary",
+      "brand": "Blackmores (澳佳宝)",
+      "studio_or_designer": "Blackmores Brand Studio",
+      "source_platform": "Global Retail Benchmark",
+      "year_or_award": "2022-2024 经典自然药房",
+      "region": "Australia",
+      "box_structure": "经典琥珀色避光玻璃瓶 + 蓝色圆顶识别盖",
+      "style_archetype": "经典草本避光琥珀风",
+      "palette": {
+        "ground_hex": "#5E381B",
+        "secondary_hex": "#FAF6EE",
+        "accent_hex": "#1F6FA8",
+        "ink_hex": "#1C242B",
+        "ratio": "48/30/14/8"
+      },
+      "typography": {
+        "hierarchy": "经典圆弧品牌标 → 明确营养素名称 → 温和草本副标",
+        "font_style": "古典衬线 + 清晰无衬线",
+        "scale_ratio": 1.5
+      },
+      "layout": {
+        "grid_type": "传统药房铭牌对称布局",
+        "whitespace_pct": 46,
+        "focal_pct": 32,
+        "margin_pct": 11
+      },
+      "hero_visual": "厚重琥珀色避光玻璃搭配清新草本插画与标志蓝盖构建百年信任",
+      "craft_materials": ["100%可回收琥珀玻璃", "金属/环保蓝瓶盖", "哑光纸标签"],
+      "aesthetic_takeaway": "天然琥珀避光玻璃既承担真实护成分功能又是不可替代的品牌资产",
+      "anti_pattern_avoided": "避免鱼油/维E等易氧化营养品采用无遮光劣质透明薄瓶"
+    },
+    {
+      "id": "I17-042",
+      "rank": 42,
+      "project_name": "燕之屋碗燕高端礼盒系列",
+      "brand": "燕之屋",
+      "studio_or_designer": "燕之屋品牌设计团队",
+      "source_platform": "ZCOOL 站酷 / 国内零售标杆",
+      "year_or_award": "2022-2024 高端滋补",
+      "region": "China",
+      "box_structure": "双层磁吸精装大礼盒 + 瓷感即食碗",
+      "style_archetype": "东方瓷白金韵礼赠",
+      "palette": {
+        "ground_hex": "#F8F6F2",
+        "secondary_hex": "#C8A460",
+        "accent_hex": "#8B2626",
+        "ink_hex": "#2A241E",
+        "ratio": "58/22/12/8"
+      },
+      "typography": {
+        "hierarchy": "飘逸宋体品名 → 溯源码认证区 → 优雅副标",
+        "font_style": "现代宋体配书法题字",
+        "scale_ratio": 1.62
+      },
+      "layout": {
+        "grid_type": "礼仪中轴对称布局",
+        "whitespace_pct": 52,
+        "focal_pct": 28,
+        "margin_pct": 13
+      },
+      "hero_visual": "温润瓷白碗型与精细烫金燕羽纹样营造高端中式礼品仪式感",
+      "craft_materials": ["哑光艺术卡纸", "立体激凸烫金", "食品级阻隔碗盖"],
+      "aesthetic_takeaway": "礼赠市场中“洁净瓷白+克制金线”比浓艳红金更具高客单价气质",
+      "anti_pattern_avoided": "避免反光亮面金箔过度铺满显俗气"
+    },
+    {
+      "id": "I17-043",
+      "rank": 43,
+      "project_name": "BAND-AID First Aid Concept Packaging",
+      "brand": "Concept (First Aid / Bandages)",
+      "studio_or_designer": "ELISAVA Design School",
+      "source_platform": "Pentawards",
+      "year_or_award": "Pentawards Student Award Winner",
+      "region": "Spain",
+      "box_structure": "可单手抽取无塑纸质急救创可贴盒",
+      "style_archetype": "极简人道主义无塑急救",
+      "palette": {
+        "ground_hex": "#F4F0E8",
+        "secondary_hex": "#D94436",
+        "accent_hex": "#2E343B",
+        "ink_hex": "#1B1E22",
+        "ratio": "62/18/12/8"
+      },
+      "typography": {
+        "hierarchy": "清晰红十字简化符号 → 尺寸图标矩阵 → 简洁使用说明",
+        "font_style": "锐利几何无衬线",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "功能优先瑞士栅格",
+        "whitespace_pct": 56,
+        "focal_pct": 26,
+        "margin_pct": 12
+      },
+      "hero_visual": "去塑化抽拉纸仓结构让受伤单手也能瞬间取出干净创可贴",
+      "craft_materials": ["100%可回收未漂白卡纸", "单色红墨印刷", "无胶折口"],
+      "aesthetic_takeaway": "急救包装的最高美学是受伤慌乱下的单手操作可靠性",
+      "anti_pattern_avoided": "避免双层难撕塑料包装阻碍紧急救护"
+    },
+    {
+      "id": "I17-044",
+      "rank": 44,
+      "project_name": "BELLEESSE Aesthetic Medicine Mask Pack",
+      "brand": "BELLEESSE",
+      "studio_or_designer": "Holycow Design",
+      "source_platform": "Topawards Asia",
+      "year_or_award": "Topawards Asia Winner",
+      "region": "Taiwan, China",
+      "box_structure": "院线级无菌独立膜盒 + 精密折页内托",
+      "style_archetype": "医美临床静谧奢简",
+      "palette": {
+        "ground_hex": "#F7F8F9",
+        "secondary_hex": "#CBD5DE",
+        "accent_hex": "#2A4C65",
+        "ink_hex": "#1E262E",
+        "ratio": "64/20/10/6"
+      },
+      "typography": {
+        "hierarchy": "极细拉宽英文名 → 临床编号标注 → 冷静参数说明",
+        "font_style": "高雅极细无衬线",
+        "scale_ratio": 1.5
+      },
+      "layout": {
+        "grid_type": "极简水平留白栅格",
+        "whitespace_pct": 62,
+        "focal_pct": 22,
+        "margin_pct": 15
+      },
+      "hero_visual": "冷白纸感与克制蓝灰压凹呈现术后修复院线级纯净与安全感",
+      "craft_materials": ["微纹特种白卡", "深度无墨盲压凹", "医用级铝箔内袋"],
+      "aesthetic_takeaway": "医美健康品最忌吵闹，以静谧无菌纸感建立专家级信赖",
+      "anti_pattern_avoided": "避免医美护肤品常见的夸张闪钻银箔与廉价医院塑料风"
+    },
+    {
+      "id": "I17-045",
+      "rank": 45,
+      "project_name": "GE Wellness Moisturizing Soufflé Soap",
+      "brand": "GE Wellness",
+      "studio_or_designer": "HI (NY)",
+      "source_platform": "Topawards Asia",
+      "year_or_award": "Topawards Asia Winner",
+      "region": "Japan / USA",
+      "box_structure": "舒芙蕾质感轻柔折盒 + 极简防潮内衬",
+      "style_archetype": "日式治愈健康触感",
+      "palette": {
+        "ground_hex": "#F4F1EA",
+        "secondary_hex": "#E3DCD0",
+        "accent_hex": "#6E7F72",
+        "ink_hex": "#2B2D2A",
+        "ratio": "64/22/8/6"
+      },
+      "typography": {
+        "hierarchy": "轻盈居中标题 → 日英双语微注 → 简洁印章码",
+        "font_style": "柔和人文无衬线",
+        "scale_ratio": 1.45
+      },
+      "layout": {
+        "grid_type": "禅意大留白居中栅格",
+        "whitespace_pct": 64,
+        "focal_pct": 20,
+        "margin_pct": 16
+      },
+      "hero_visual": "如呼吸般柔软的素白特种纸触感直接隐喻肌肤温和护理体验",
+      "craft_materials": ["软棉特种纸", "细腻压凹工艺", "无塑环保内纸"],
+      "aesthetic_takeaway": "把触觉柔软度前置到外盒纸材选择上形成打开前的预期共鸣",
+      "anti_pattern_avoided": "避免高光硬挺铜版纸带来的冰冷摩擦感"
+    },
+    {
+      "id": "I17-046",
+      "rank": 46,
+      "project_name": "Goli Apple Cider Vinegar Gummy Bottle",
+      "brand": "Goli Nutrition",
+      "studio_or_designer": "Goli In-house Design",
+      "source_platform": "The Dieline / Global CPG",
+      "year_or_award": "2022-2024 Retail Phenomenon",
+      "region": "Canada / USA",
+      "box_structure": "红白标志圆瓶 + 易抓握浮雕瓶盖",
+      "style_archetype": "高辨识大众健康波普",
+      "palette": {
+        "ground_hex": "#C8232C",
+        "secondary_hex": "#FFFFFF",
+        "accent_hex": "#F5D76E",
+        "ink_hex": "#1F1F1F",
+        "ratio": "52/32/8/8"
+      },
+      "typography": {
+        "hierarchy": "标志白字Goli → 简洁果醋苹果简图 → 醒目无麸质图标",
+        "font_style": "干净圆润无衬线",
+        "scale_ratio": 1.6
+      },
+      "layout": {
+        "grid_type": "高对比色块居中排版",
+        "whitespace_pct": 40,
+        "focal_pct": 38,
+        "margin_pct": 10
+      },
+      "hero_visual": "极具辨识度的经典苹果红整瓶色块在药房货架形成超级视觉锤",
+      "craft_materials": ["100%可回收PET瓶", "哑光热缩全包膜", "白色旋盖"],
+      "aesthetic_takeaway": "在成分极易被模仿的软糖赛道，纯正单色超级瓶体创造极强货架记忆",
+      "anti_pattern_avoided": "避免写实酸涩醋瓶图片让消费者抗拒入口口感"
+    },
+    {
+      "id": "I17-047",
+      "rank": 47,
+      "project_name": "五个女博士胶原蛋白饮礼盒",
+      "brand": "五个女博士",
+      "studio_or_designer": "品牌内部设计 & 合作包装工作室",
+      "source_platform": "国内新消费/兴趣电商标杆",
+      "year_or_award": "2023-2024 口服美容爆款",
+      "region": "China",
+      "box_structure": "双层拉手硬盒 + 纤细深色避光玻璃小瓶",
+      "style_archetype": "医研数据口服美容",
+      "palette": {
+        "ground_hex": "#F8F3F5",
+        "secondary_hex": "#C84B6E",
+        "accent_hex": "#2B3A4E",
+        "ink_hex": "#1E1B1E",
+        "ratio": "52/26/14/8"
+      },
+      "typography": {
+        "hierarchy": "大号科研背书主标 → 胶原肽含量数字 → 简洁服用周期",
+        "font_style": "锐利现代无衬线",
+        "scale_ratio": 1.65
+      },
+      "layout": {
+        "grid_type": "科研数字卡片网格",
+        "whitespace_pct": 42,
+        "focal_pct": 36,
+        "margin_pct": 10
+      },
+      "hero_visual": "强调科研剂量数值（如6000mg胶原肽）搭配避光瓶强化活性可信度",
+      "craft_materials": ["避光琥珀小瓶", "特种哑光礼盒", "防撞蜂窝纸内托"],
+      "aesthetic_takeaway": "口服美容通过“剂量可视化+医研色彩”建立专业信任与强功效认知",
+      "anti_pattern_avoided": "避免廉价网红粉色水蜜桃插画削弱科研公信力"
+    },
+    {
+      "id": "I17-048",
+      "rank": 48,
+      "project_name": "Vapsula Modular Wellness Dispenser Concept",
+      "brand": "Vapsula",
+      "studio_or_designer": "Re-Sources / Industrial Design Studio",
+      "source_platform": "The Dieline / Concept Awards",
+      "year_or_award": "2024 Structural Innovation",
+      "region": "Europe",
+      "box_structure": "咖啡胶囊启发式营养舱补充盒 + 台面分装器",
+      "style_archetype": "家电化日常营养仪式",
+      "palette": {
+        "ground_hex": "#ECEAE4",
+        "secondary_hex": "#4A5A50",
+        "accent_hex": "#D4884B",
+        "ink_hex": "#1F201D",
+        "ratio": "58/24/10/8"
+      },
+      "typography": {
+        "hierarchy": "胶囊编码大字 → 极简功效圆点 → 简洁回收说明",
+        "font_style": "几何现代无衬线",
+        "scale_ratio": 1.5
+      },
+      "layout": {
+        "grid_type": "工业网格阵列",
+        "whitespace_pct": 52,
+        "focal_pct": 30,
+        "margin_pct": 12
+      },
+      "hero_visual": "借鉴精品咖啡胶囊机体验，把每日维生素变为餐桌小家电美学物件",
+      "craft_materials": ["可回收铝制营养舱", "原浆纸托外盒", "单色精印标签"],
+      "aesthetic_takeaway": "跨界借鉴咖啡机与厨房电器交互，解决多种药瓶杂乱堆放台面的痛点",
+      "anti_pattern_avoided": "避免台面摆满七八个色彩冲突的塑料药罐"
+    },
+    {
+      "id": "I17-049",
+      "rank": 49,
+      "project_name": "Morrama Compostable Wellness Concept",
+      "brand": "Shellworks / Morrama Partnership",
+      "studio_or_designer": "Morrama",
+      "source_platform": "Dieline Awards / Pentawards",
+      "year_or_award": "2024 Sustainable Health Leader",
+      "region": "UK",
+      "box_structure": "Vivomer家庭可堆肥生物基容器 + 无胶折卡",
+      "style_archetype": "生物基零塑健康未来",
+      "palette": {
+        "ground_hex": "#EDE8DF",
+        "secondary_hex": "#9AA395",
+        "accent_hex": "#3B4A3E",
+        "ink_hex": "#1E221D",
+        "ratio": "60/22/10/8"
+      },
+      "typography": {
+        "hierarchy": "极简压凸品牌名 → 材质生物周期图 → 零塑说明",
+        "font_style": "极简人文无衬线",
+        "scale_ratio": 1.48
+      },
+      "layout": {
+        "grid_type": "有机对称留白栅格",
+        "whitespace_pct": 58,
+        "focal_pct": 24,
+        "margin_pct": 14
+      },
+      "hero_visual": "保留生物聚合物天然微瑕质感的温润壳体传达真实零塑环保力",
+      "craft_materials": ["Vivomer家庭可堆肥生物材料", "无油墨直接压凸", "植物纤维外托"],
+      "aesthetic_takeaway": "前沿生物材质本身的温润微颗粒手感是无法被普通塑料模仿的高级感",
+      "anti_pattern_avoided": "避免过度光亮喷漆掩盖生物环保材质的自然本真"
+    },
+    {
+      "id": "I17-050",
+      "rank": 50,
+      "project_name": "NAIA Natural Wellness Noto Series",
+      "brand": "NAIA",
+      "studio_or_designer": "NAIA Design Team",
+      "source_platform": "Topawards Asia",
+      "year_or_award": "Topawards Asia Winner",
+      "region": "Japan",
+      "box_structure": "米糠与竹炭副产色调环保折盒 + 极简玻璃瓶",
+      "style_archetype": "在地风土循环疗愈",
+      "palette": {
+        "ground_hex": "#E6E0D6",
+        "secondary_hex": "#4E4A45",
+        "accent_hex": "#9C8364",
+        "ink_hex": "#211F1C",
+        "ratio": "60/24/8/8"
+      },
+      "typography": {
+        "hierarchy": "极简等宽品牌标 → 产地风土副标 → 日式克制说明",
+        "font_style": "日式明朝体 + 几何欧文",
+        "scale_ratio": 1.45
+      },
+      "layout": {
+        "grid_type": "日式禅意留白网格",
+        "whitespace_pct": 62,
+        "focal_pct": 22,
+        "margin_pct": 15
+      },
+      "hero_visual": "直接取自能登半岛酒糟、米糠、炭粉的大地灰米自然色泽叙事",
+      "craft_materials": ["米糠混合再生纸", "极简植物墨水", "可回收厚玻璃"],
+      "aesthetic_takeaway": "以副产物再生与风土色系建立极具情感温度的健康疗愈故事",
+      "anti_pattern_avoided": "避免标准化高白度工业包装切断与自然产地的联系"
+    }
+  ]
+}

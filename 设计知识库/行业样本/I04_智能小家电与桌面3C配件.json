@@ -1,0 +1,2096 @@
+{
+  "industry_id": "I04",
+  "industry_name": "智能小家电与桌面3C配件",
+  "industry_name_en": "Smart Small Appliances & Desktop 3C Accessories",
+  "sector": "消费电子与科技硬件",
+  "plugin_category_mapping": "appliance",
+  "sample_count": 50,
+  "industry_aesthetic_dna": {
+    "dominant_styles": [
+      "博朗德系功能极简风",
+      "日式静奢生活器物风",
+      "无塑环保牛皮原浆风",
+      "透明赛博极客充能风",
+      "北欧温润家居美学风",
+      "交互叙事礼盒风",
+      "轻奢个护美学风"
+    ],
+    "signature_palettes": [
+      {
+        "name": "博朗极简暖白",
+        "ground": "#F5F4F0",
+        "secondary": "#DAD7D0",
+        "accent": "#E85D04",
+        "ink": "#1C1B19",
+        "usage_ratio": "74:16:4:6"
+      },
+      {
+        "name": "安克海蓝极简白",
+        "ground": "#F8F9FA",
+        "secondary": "#E2E6EA",
+        "accent": "#00A7E1",
+        "ink": "#181C20",
+        "usage_ratio": "72:16:6:6"
+      },
+      {
+        "name": "回收牛皮环保原色",
+        "ground": "#CEBFA9",
+        "secondary": "#B09E85",
+        "accent": "#2E3A2F",
+        "ink": "#1E1B17",
+        "usage_ratio": "74:16:5:5"
+      },
+      {
+        "name": "戴森深灰工业金属",
+        "ground": "#1E1F23",
+        "secondary": "#34373E",
+        "accent": "#C9B087",
+        "ink": "#F4F5F6",
+        "usage_ratio": "68:20:6:6"
+      },
+      {
+        "name": "闪极赛博透明暗灰",
+        "ground": "#18191C",
+        "secondary": "#2E3138",
+        "accent": "#FFCC00",
+        "ink": "#F2F4F7",
+        "usage_ratio": "66:20:8:6"
+      }
+    ],
+    "typography_system": {
+      "cjk_display": "思源黑体 / 汉仪旗黑 / 苹方-简（克制清晰、居家温和感）",
+      "latin_display": "Futura / Akzidenz-Grotesk / Neue Haas Grotesk / Inter / DIN",
+      "body": "Inter Regular / SF Pro Text / 思源黑体 Regular",
+      "scale_ratio": "1 : 0.44 : 0.24（产品主名 : 核心功能卖点如140W GaN : 电气合规）",
+      "tracking_rule": "拉丁小家电副标 +0.06em 至 +0.12em；功率数字紧致 -0.02em 显干练"
+    },
+    "grid_and_whitespace": {
+      "recommended_grid": "瑞士 12 列功能网格 / 日式器物留白中轴网格",
+      "margin_pct": 9,
+      "whitespace_pct_range": [
+        48,
+        72
+      ],
+      "focal_area_pct": 32
+    },
+    "box_structures": [
+      "100%无复合纯纸浆模塑外buffer一体化箱（BenQ 投影仪金奖基准）",
+      "功能复用环保纸盒（纸盒变柔光灯罩 oraimo / 变家具 Samsung）",
+      "易提拉防弯腰托盘箱（LG CordZero / 大件小家电）",
+      "永久复用奢华收纳硬盒（Dyson Supersonic / Airwrap）",
+      "极简FSC挂卡盒 + 大豆油墨直印（Anker / Belkin / UGREEN）",
+      "植纤环保花盆复用礼盒（Laifen 徕芬 Wave）",
+      "抽拉交互叙事纸盒（Anker PowerLine+ III 拉车隐喻）",
+      "模块化组合磁吸电池盒（QLON / Sharge）"
+    ],
+    "craft_finishes": [
+      "100%非复合防水纸浆模塑（免胶无额外填充）",
+      "未漂白再生牛皮纸单色水性油墨直印",
+      "局部光油UV凸显金属拉丝/陶瓷釉面/透明外壳",
+      "精细盲压击凸/压凹产品几何轮廓",
+      "大豆油墨/植物基低VOC油墨",
+      "二维码数字说明书替代厚纸手册",
+      "植绒/棉感特种礼盒面纸（高端个护吹风机）",
+      "FSC认证可降解纸质挂孔取代塑料吊钩"
+    ],
+    "compliance_icons": [
+      "功率与快充标识（如 65W / 100W / 140W GaN / PD 3.1）",
+      "CE / FCC / UL / PSE / CCC 安全认证",
+      "Qi2 / MagSafe / Thunderbolt 4 / USB4 兼容标",
+      "能效等级 / IPX防水 / 航空可携带Wh标识（充电宝）",
+      "FSC 环保纸张与可回收分类标识",
+      "RoHS / WEEE 电子废弃物图标",
+      "电压电流参数表（集中背面底部清晰排布）",
+      "低噪音 dB / 负离子 / 吸力 Pa 核心单一指标（克制）"
+    ],
+    "anti_patterns": [
+      "传统牛皮家电箱印满粗糙红蓝促销大字与杂乱线稿",
+      "重型小家电依赖易碎飞屑的EPS白色发泡聚苯乙烯",
+      "充电器与数据线正面堆满10个以上快充协议小黄标",
+      "高光覆膜塑料挂卡与极难剪开的超声波热封吸塑壳",
+      "忽略内部多刷头/多线材收纳，打开杂乱无序",
+      "小家电盒子毫无留白，渲染图硬生生顶满四边",
+      "过度装饰虚浮金色欧式花纹违背现代家居极简精神"
+    ],
+    "prompt_keywords_zh": [
+      "极简智能小家电包装",
+      "博朗德系功能网格",
+      "日式静奢原木米白礼盒",
+      "100%一体纸浆模塑防震箱",
+      "无塑FSC牛皮纸单色印刷",
+      "桌面氮化镓快充极简白盒",
+      "优雅留白家居器物摄影",
+      "透明赛博充电宝暗灰礼盒",
+      "二维码极简信息层级",
+      "大豆油墨自然纤维肌理",
+      "柔和漫射日光影棚光",
+      "高精度工业产品渲染"
+    ],
+    "prompt_keywords_en": [
+      "minimalist smart home appliance packaging",
+      "Braun Dieter Rams functional grid",
+      "Japanese quiet luxury home object box",
+      "100% mono-material molded pulp protective box",
+      "plastic-free FSC kraft box single-color print",
+      "clean desktop GaN charger white retail box",
+      "generous whitespace editorial product photography",
+      "cyberpunk translucent power bank dark box",
+      "QR code minimal info hierarchy",
+      "soy ink natural paper fiber texture",
+      "soft diffused daylight studio lighting",
+      "crisp industrial hardware rendering"
+    ]
+  },
+  "samples": [
+    {
+      "id": "I04-001",
+      "rank": 1,
+      "project_name": "BenQ Projector Mono-Material Molded Pulp Packaging",
+      "brand": "BenQ",
+      "studio_or_designer": "BenQ Lifestyle Design Center",
+      "source_platform": "iF Design Award / IDSA IDEA / G-Mark",
+      "year_or_award": "iF Gold Award & IDEA Winner",
+      "region": "中国台湾",
+      "box_structure": "外箱与缓冲一体化非复合全纸浆模塑箱",
+      "style_archetype": "无塑环保牛皮原浆风",
+      "palette": {
+        "ground_hex": "#D5C8B5",
+        "secondary_hex": "#B5A68F",
+        "accent_hex": "#4B2E83",
+        "ink_hex": "#211E1A",
+        "ratio": "76:14:5:5"
+      },
+      "typography": {
+        "hierarchy": "极简压凹结构纹理 / 少量清晰搬运图标",
+        "font_style": "严谨工程无衬线体",
+        "scale_ratio": "1:0.44:0.22"
+      },
+      "layout": {
+        "grid_type": "工程力学筋位对称结构",
+        "whitespace_pct": 70,
+        "focal_pct": 24,
+        "margin_pct": 10
+      },
+      "hero_visual": "零胶水、零额外填充垫，仅用单一防水纸浆模塑结构通过严苛跌落测试并减少80%塑料",
+      "craft_materials": [
+        "100%非复合防水纸浆模塑",
+        "零胶水一体扣合",
+        "内凹省力提手",
+        "极少水性单色油墨"
+      ],
+      "aesthetic_takeaway": "全生命周期环保结构工程的巅峰——“外箱即缓冲，材料零混合”，斩获全球大满贯金奖。",
+      "anti_pattern_avoided": "彻底消除投影仪行业长期依赖的大块EPE发泡塑料与多层彩盒嵌套。"
+    },
+    {
+      "id": "I04-002",
+      "rank": 2,
+      "project_name": "Opal Tadpole 4K Webcam All-Paper Molded Pulp Packaging",
+      "brand": "Opal Camera",
+      "studio_or_designer": "Zenpack",
+      "source_platform": "Pentawards / Dieline Awards",
+      "year_or_award": "2024 Pentawards Silver & Dieline 3rd",
+      "region": "美国",
+      "box_structure": "极简全纸浆双层隐藏线缆模塑小盒",
+      "style_archetype": "博朗德系功能极简风",
+      "palette": {
+        "ground_hex": "#EAE6DF",
+        "secondary_hex": "#CBC5BA",
+        "accent_hex": "#1B1B1D",
+        "ink_hex": "#19191B",
+        "ratio": "76:14:5:5"
+      },
+      "typography": {
+        "hierarchy": "极简盲压logo / 精致贴标封口",
+        "font_style": "瑞士新格罗特斯克体",
+        "scale_ratio": "1:0.40:0.20"
+      },
+      "layout": {
+        "grid_type": "雕塑级极简圆润居中",
+        "whitespace_pct": 72,
+        "focal_pct": 24,
+        "margin_pct": 11
+      },
+      "hero_visual": "双层纸浆模塑将纤细编织线材巧妙隐藏于下层暗格，打开顶盖仅见如首饰般纯净摄像头",
+      "craft_materials": [
+        "100%全纸浆模塑外壳",
+        "无塑双层隐藏绕线结构",
+        "零覆膜触感原浆",
+        "极简纸质封签"
+      ],
+      "aesthetic_takeaway": "高质感配件盒不必厚重繁复，巧妙的“藏线结构”让开箱第一眼极其治愈整洁。",
+      "anti_pattern_avoided": "避免带线USB配件打开时一团乱麻纠缠的糟糕体验。"
+    },
+    {
+      "id": "I04-003",
+      "rank": 3,
+      "project_name": "Anker PowerLine+ III Interactive Pull-Action Packaging",
+      "brand": "Anker",
+      "studio_or_designer": "Anker Design Team",
+      "source_platform": "iF Design Award",
+      "year_or_award": "iF Design Award Winner",
+      "region": "中国",
+      "box_structure": "交互抽拉式叙事纸盒（拉线拽车隐喻）",
+      "style_archetype": "交互叙事礼盒风",
+      "palette": {
+        "ground_hex": "#16181A",
+        "secondary_hex": "#2D3136",
+        "accent_hex": "#00A7E1",
+        "ink_hex": "#F4F6F8",
+        "ratio": "70:18:6:6"
+      },
+      "typography": {
+        "hierarchy": "单黑油墨精简标题 / 压凸拉线互动箭头",
+        "font_style": "干净几何无衬线",
+        "scale_ratio": "1:0.44:0.24"
+      },
+      "layout": {
+        "grid_type": "互动抽拉横向动线网格",
+        "whitespace_pct": 58,
+        "focal_pct": 34,
+        "margin_pct": 9
+      },
+      "hero_visual": "借数据线防弹纤维超强拉力卖点，用户在抽出内盒时如“用数据线拉动一辆汽车”般会心一笑",
+      "craft_materials": [
+        "FSC认证哑黑卡纸",
+        "单色黑油墨极简印刷",
+        "精细凹凸压纹",
+        "交互抽拉机关"
+      ],
+      "aesthetic_takeaway": "把枯燥的技术参数（承重/耐弯折）翻译成消费者指尖上的有趣物理交互体验。",
+      "anti_pattern_avoided": "避免传统数据线塑料袋包装只印“快充耐用”干瘪字样。"
+    },
+    {
+      "id": "I04-004",
+      "rank": 4,
+      "project_name": "oraimo 27000mAh Power Bank Light-Diffuser Eco Packaging",
+      "brand": "oraimo",
+      "studio_or_designer": "oraimo Mobile Design Team",
+      "source_platform": "iF Design Award",
+      "year_or_award": "iF Design Award Winner",
+      "region": "中国/非洲市场",
+      "box_structure": "可变身应急台灯柔光罩的牛皮瓦楞盒",
+      "style_archetype": "无塑环保牛皮原浆风",
+      "palette": {
+        "ground_hex": "#C8B192",
+        "secondary_hex": "#2A2622",
+        "accent_hex": "#7CC02D",
+        "ink_hex": "#1C1A17",
+        "ratio": "72:16:6:6"
+      },
+      "typography": {
+        "hierarchy": "清晰剪影步骤图标 / 柔和品牌绿",
+        "font_style": "无障碍高可读无衬线",
+        "scale_ratio": "1:0.48:0.26"
+      },
+      "layout": {
+        "grid_type": "功能复用折叠图解网格",
+        "whitespace_pct": 56,
+        "focal_pct": 32,
+        "margin_pct": 8
+      },
+      "hero_visual": "专为非洲偏远缺电社区设计，充电宝盒子展开即可套在照明灯上充当柔和扩散灯罩",
+      "craft_materials": [
+        "未漂白再生牛皮瓦楞",
+        "单色环保水性墨",
+        "免胶折光透光结构",
+        "无塑环保内衬"
+      ],
+      "aesthetic_takeaway": "最伟大的设计总是带着深切的人文关怀，让包装本身直接改善欠发达用户的夜生活。",
+      "anti_pattern_avoided": "避免无意义的过度奢华彩印包装徒增运输浪费。"
+    },
+    {
+      "id": "I04-005",
+      "rank": 5,
+      "project_name": "MyComfyTech Headset Air Purifier Stand Packaging",
+      "brand": "MyComfyTech",
+      "studio_or_designer": "Zenpack",
+      "source_platform": "iF Design Award",
+      "year_or_award": "iF Design Award Winner",
+      "region": "美国",
+      "box_structure": "内衬缓冲可变身桌面支架的可持续纸盒",
+      "style_archetype": "博朗德系功能极简风",
+      "palette": {
+        "ground_hex": "#E6E4DE",
+        "secondary_hex": "#C5C2BA",
+        "accent_hex": "#3B7A57",
+        "ink_hex": "#1E1F1D",
+        "ratio": "72:16:6:6"
+      },
+      "typography": {
+        "hierarchy": "清晰转化图示 / 极简现代标题",
+        "font_style": "简洁几何无衬线",
+        "scale_ratio": "1:0.44:0.24"
+      },
+      "layout": {
+        "grid_type": "结构转化双态示意网格",
+        "whitespace_pct": 60,
+        "focal_pct": 30,
+        "margin_pct": 9
+      },
+      "hero_visual": "精准计算的模压缓冲内胆卸下后，直接翻转成为优雅的穿戴空气净化器桌面展示底座",
+      "craft_materials": [
+        "高密模压再生纸纤维",
+        "零塑料全纸结构",
+        "极简水性印刷",
+        "双功能底座造型"
+      ],
+      "aesthetic_takeaway": "设计内衬时多想一步“用户桌上是不是刚好缺个支架？”，即可让废料变成贴心附件。",
+      "anti_pattern_avoided": "避免大体积保护内托拆完即成为无用垃圾。"
+    },
+    {
+      "id": "I04-006",
+      "rank": 6,
+      "project_name": "Laifen Wave Electric Toothbrush Eco-Planter Packaging",
+      "brand": "Laifen (徕芬)",
+      "studio_or_designer": "Laifen Industrial Design Team",
+      "source_platform": "Red Dot / iF Design Award",
+      "year_or_award": "2024 Red Dot & iF Packaging Winner",
+      "region": "中国",
+      "box_structure": "全植物纤维模塑礼盒（可复用为花盆）",
+      "style_archetype": "日式静奢生活器物风",
+      "palette": {
+        "ground_hex": "#E5DFD5",
+        "secondary_hex": "#C7BFB2",
+        "accent_hex": "#2A2B2E",
+        "ink_hex": "#1C1B19",
+        "ratio": "76:14:5:5"
+      },
+      "typography": {
+        "hierarchy": "极简压凹laifen标 / 零冗余色彩印刷",
+        "font_style": "克制现代无衬线",
+        "scale_ratio": "1:0.42:0.22"
+      },
+      "layout": {
+        "grid_type": "温润器物极简留白网格",
+        "whitespace_pct": 70,
+        "focal_pct": 24,
+        "margin_pct": 11
+      },
+      "hero_visual": "全植物纤维压制的细腻洁净盒身兼顾高端科技阻尼手感，拆箱后可二次利用作微型桌面花盆",
+      "craft_materials": [
+        "100%植物纤维模塑",
+        "细节压花工艺",
+        "模块化刷头内托",
+        "无覆膜可持续材料"
+      ],
+      "aesthetic_takeaway": "把个护小家电做成“连包装都能摆进阳台的器物”，同时包揽红点与iF双料包装大奖。",
+      "anti_pattern_avoided": "避免传统电动牙刷塑料吸塑壳与满盒蓝光气泡水宣传图。"
+    },
+    {
+      "id": "I04-007",
+      "rank": 7,
+      "project_name": "Samsung Upcycling Eco-Packaging (Dot-Matrix Furniture)",
+      "brand": "Samsung",
+      "studio_or_designer": "Samsung Design Team",
+      "source_platform": "iF Design Award / IDSA IDEA",
+      "year_or_award": "iF Gold & IDEA Silver Winner",
+      "region": "韩国",
+      "box_structure": "点阵裁切参考瓦楞箱（可变身猫窝/杂志架）",
+      "style_archetype": "无塑环保牛皮原浆风",
+      "palette": {
+        "ground_hex": "#C8B293",
+        "secondary_hex": "#9F8B70",
+        "accent_hex": "#1B1B1D",
+        "ink_hex": "#1C1A17",
+        "ratio": "76:14:5:5"
+      },
+      "typography": {
+        "hierarchy": "简洁点阵矩阵 / 角落二维码图纸引导",
+        "font_style": "现代等宽无衬线",
+        "scale_ratio": "1:0.44:0.22"
+      },
+      "layout": {
+        "grid_type": "等距点阵家具剪裁网格",
+        "whitespace_pct": 66,
+        "focal_pct": 26,
+        "margin_pct": 9
+      },
+      "hero_visual": "在标准瓦楞纸箱表面预印极简点阵与扫码指引，用户可轻松切割重组为猫窝、茶几或杂志架",
+      "craft_materials": [
+        "厚型高强环保瓦楞纸",
+        "单色黑色点阵油墨",
+        "零额外附件成本",
+        "QR电子拼装图纸"
+      ],
+      "aesthetic_takeaway": "全球现象级可持续升级典范——只多印一层黑点矩阵，便让千万只家电纸箱重获新生。",
+      "anti_pattern_avoided": "避免大体积家电运输箱一次性废弃填埋。"
+    },
+    {
+      "id": "I04-008",
+      "rank": 8,
+      "project_name": "Samsung BESPOKE Lifestyle Appliance Packaging Series",
+      "brand": "Samsung",
+      "studio_or_designer": "Samsung Design Team",
+      "source_platform": "iF Design Award",
+      "year_or_award": "iF Design Award Winner",
+      "region": "韩国",
+      "box_structure": "高定定制配色现代家居礼盒系列",
+      "style_archetype": "北欧温润家居美学风",
+      "palette": {
+        "ground_hex": "#E7DDD2",
+        "secondary_hex": "#9BA8A1",
+        "accent_hex": "#2A2B2E",
+        "ink_hex": "#1E1C1A",
+        "ratio": "64:24:6:6"
+      },
+      "typography": {
+        "hierarchy": "宽字距极简BESPOKE / 精致单色轮廓",
+        "font_style": "SamsungOne",
+        "scale_ratio": "1:0.42:0.22"
+      },
+      "layout": {
+        "grid_type": "建筑色块家居网格",
+        "whitespace_pct": 62,
+        "focal_pct": 30,
+        "margin_pct": 10
+      },
+      "hero_visual": "将冷冰冰的传统白电外箱转化为呼应莫兰迪定制面板的温润家居视觉，引发开箱期待",
+      "craft_materials": [
+        "环保再生纸板",
+        "莫兰迪专色印纹",
+        "哑光保护涂层",
+        "精准瓦楞缓冲内构"
+      ],
+      "aesthetic_takeaway": "定制化家居电器从外箱第一眼就应传达“融入你家装修配色”的温润审美。",
+      "anti_pattern_avoided": "避免工厂感粗黑大字参数表直接裸露在美观家居箱外。"
+    },
+    {
+      "id": "I04-009",
+      "rank": 9,
+      "project_name": "Philips Domestic Appliances Sustainable Kraft Packaging",
+      "brand": "Philips (Versuni)",
+      "studio_or_designer": "Versuni / Philips Design Team",
+      "source_platform": "iF Design Award",
+      "year_or_award": "iF Design Award Winner",
+      "region": "荷兰",
+      "box_structure": "100%再生本色牛皮纸全球通用降墨箱",
+      "style_archetype": "无塑环保牛皮原浆风",
+      "palette": {
+        "ground_hex": "#CEBFA9",
+        "secondary_hex": "#A99880",
+        "accent_hex": "#0B5ED7",
+        "ink_hex": "#1E1C19",
+        "ratio": "76:14:5:5"
+      },
+      "typography": {
+        "hierarchy": "极简线稿产品图 / 统一全球通用排版",
+        "font_style": "Centrale Sans",
+        "scale_ratio": "1:0.44:0.24"
+      },
+      "layout": {
+        "grid_type": "清爽德荷信息秩序网格",
+        "whitespace_pct": 60,
+        "focal_pct": 30,
+        "margin_pct": 9
+      },
+      "hero_visual": "大幅削减油墨面积，直接印于100%回收本色牛皮箱，内袋全改再生纸并启用线上电子手册",
+      "craft_materials": [
+        "100%再生牛皮瓦楞纸",
+        "极低耗墨水性印刷",
+        "纸质附件内袋替代塑料",
+        "线上二维码手册"
+      ],
+      "aesthetic_takeaway": "家电巨头绿色转型标杆：通过“减墨+去彩膜+通用多语版式”兼顾环保与供应链极致降本。",
+      "anti_pattern_avoided": "避免高耗墨满版覆光膜彩盒与厚重多国语言纸质废册。"
+    },
+    {
+      "id": "I04-010",
+      "rank": 10,
+      "project_name": "Philips Shaver Series 9000 Precision Packaging",
+      "brand": "Philips",
+      "studio_or_designer": "Philips Design Team",
+      "source_platform": "iF Design Award",
+      "year_or_award": "iF Design Award Winner",
+      "region": "荷兰",
+      "box_structure": "暗黑精密男士理容结构礼盒",
+      "style_archetype": "戴森深灰工业金属",
+      "palette": {
+        "ground_hex": "#16191E",
+        "secondary_hex": "#2B313B",
+        "accent_hex": "#0085CA",
+        "ink_hex": "#F2F5F8",
+        "ratio": "68:20:6:6"
+      },
+      "typography": {
+        "hierarchy": "左侧清晰系列数字9000 / 刀头结构微距线",
+        "font_style": "Centrale Sans",
+        "scale_ratio": "1:0.46:0.24"
+      },
+      "layout": {
+        "grid_type": "瑞士工业结构视觉网格",
+        "whitespace_pct": 54,
+        "focal_pct": 36,
+        "margin_pct": 8
+      },
+      "hero_visual": "摒弃杂乱剃须泡沫广告感，用干净精准图形语言直述多向浮动刀头与精钢工艺",
+      "craft_materials": [
+        "FSC认证哑光深灰卡纸",
+        "局部光油UV突出刀头金属",
+        "模压纸纤维托盘",
+        "克制蓝线点缀"
+      ],
+      "aesthetic_takeaway": "男士高端理容硬件应靠“精密剃须机械结构美学”建立信赖感，而非油腻模特海报。",
+      "anti_pattern_avoided": "避免老式模特笑脸大图与满屏“贴面舒适”夸张标贴。"
+    },
+    {
+      "id": "I04-011",
+      "rank": 11,
+      "project_name": "LG CordZero ART Series Easy-Lift Vacuum Packaging",
+      "brand": "LG",
+      "studio_or_designer": "LG Electronics Design Team",
+      "source_platform": "iF Design Award",
+      "year_or_award": "iF Design Award Winner",
+      "region": "韩国",
+      "box_structure": "易提拉省力托盘箱 + 可改造配件收纳盒",
+      "style_archetype": "北欧温润家居美学风",
+      "palette": {
+        "ground_hex": "#EDEAE4",
+        "secondary_hex": "#C8C2B8",
+        "accent_hex": "#A50034",
+        "ink_hex": "#1E1C1A",
+        "ratio": "72:16:6:6"
+      },
+      "typography": {
+        "hierarchy": "明确手拉提手图示 / 极简系列字标",
+        "font_style": "LG Smart 无衬线",
+        "scale_ratio": "1:0.44:0.24"
+      },
+      "layout": {
+        "grid_type": "人体工学开箱动线网格",
+        "whitespace_pct": 58,
+        "focal_pct": 32,
+        "margin_pct": 9
+      },
+      "hero_visual": "解决无线吸尘器长柄大件难取出痛点，附设顺滑提拉纸托盘及可转换长期挂壁配件盒",
+      "craft_materials": [
+        "高强再生瓦楞",
+        "易提拉结构纸托盘",
+        "可变收纳配件盒",
+        "极简水性油墨"
+      ],
+      "aesthetic_takeaway": "真正以人为本的大件小家电包装，会优先优化“不用弯腰硬拽出箱”的物理动作。",
+      "anti_pattern_avoided": "避免多配件塞得密不透风导致用户划伤箱体和手指。"
+    },
+    {
+      "id": "I04-012",
+      "rank": 12,
+      "project_name": "Xenon E.V. Home Charger Mono-Ink Eco Packaging",
+      "brand": "SIMON",
+      "studio_or_designer": "SIMON Holding Design Team",
+      "source_platform": "iF Design Award",
+      "year_or_award": "iF Design Award Winner",
+      "region": "西班牙",
+      "box_structure": "100%可回收单色水性油墨工业充电桩盒",
+      "style_archetype": "博朗德系功能极简风",
+      "palette": {
+        "ground_hex": "#D7CEBF",
+        "secondary_hex": "#B4AA99",
+        "accent_hex": "#1B1B1D",
+        "ink_hex": "#1B1B1D",
+        "ratio": "76:14:5:5"
+      },
+      "typography": {
+        "hierarchy": "极简建筑几何轮廓 / 清晰安装QR码",
+        "font_style": "严谨瑞士无衬线",
+        "scale_ratio": "1:0.44:0.22"
+      },
+      "layout": {
+        "grid_type": "欧系工业建筑模数网格",
+        "whitespace_pct": 66,
+        "focal_pct": 26,
+        "margin_pct": 9
+      },
+      "hero_visual": "用零塑料单一纸材与极简黑色水性线条诠释清洁能源美学，彻底摆脱五金建材箱土气",
+      "craft_materials": [
+        "100%可回收原色纸板",
+        "单色黑色水性油墨",
+        "零塑料折构保护垫",
+        "极简安装图标"
+      ],
+      "aesthetic_takeaway": "连家用墙面充电桩这种重工业五金都能借单一水性墨+留白晋升为欧洲建筑设计奖宠儿。",
+      "anti_pattern_avoided": "避免粗犷红蓝闪电警示图案破坏智能家居高端定位。"
+    },
+    {
+      "id": "I04-013",
+      "rank": 13,
+      "project_name": "QLON Modular Power Bank Packaging System",
+      "brand": "QLON",
+      "studio_or_designer": "Soyuz²",
+      "source_platform": "Packaging of the World",
+      "year_or_award": "Packaging of the World Featured",
+      "region": "国际",
+      "box_structure": "可拼接积木式模块充电宝纸盒",
+      "style_archetype": "博朗德系功能极简风",
+      "palette": {
+        "ground_hex": "#F3F3F0",
+        "secondary_hex": "#1C1D20",
+        "accent_hex": "#FF5C35",
+        "ink_hex": "#18181A",
+        "ratio": "68:18:8:6"
+      },
+      "typography": {
+        "hierarchy": "模块化几何拼接图形 / 清晰电量数字",
+        "font_style": "几何现代无衬线",
+        "scale_ratio": "1:0.48:0.24"
+      },
+      "layout": {
+        "grid_type": "模块化网格单元拼图",
+        "whitespace_pct": 54,
+        "focal_pct": 36,
+        "margin_pct": 8
+      },
+      "hero_visual": "多个独立电池模块小盒并置时图案完美拼接成整体视觉，精准映射USB磁吸扩容概念",
+      "craft_materials": [
+        "FSC认证挺括白卡",
+        "连续拼图专色印刷",
+        "哑光耐指纹涂层",
+        "极简内插槽"
+      ],
+      "aesthetic_takeaway": "当产品本身主打“模块化可扩展”时，让外盒货架陈列也能拼接组合是最高级呼应。",
+      "anti_pattern_avoided": "避免将模块化套装混装入普通长方黑盒子。"
+    },
+    {
+      "id": "I04-014",
+      "rank": 14,
+      "project_name": "PoKE Charge Travel Pocket Charger Packaging",
+      "brand": "PoKE Charge",
+      "studio_or_designer": "Featured Agency (POTW)",
+      "source_platform": "Packaging of the World",
+      "year_or_award": "Packaging of the World Featured",
+      "region": "美国",
+      "box_structure": "紧凑一体便携挂卡展示盒",
+      "style_archetype": "交互叙事礼盒风",
+      "palette": {
+        "ground_hex": "#1E2126",
+        "secondary_hex": "#EAECEF",
+        "accent_hex": "#00C49A",
+        "ink_hex": "#F4F6F8",
+        "ratio": "64:22:8:6"
+      },
+      "typography": {
+        "hierarchy": "简洁场景标语 / 干净正面实拍",
+        "font_style": "轻快无衬线体",
+        "scale_ratio": "1:0.46:0.24"
+      },
+      "layout": {
+        "grid_type": "便携功能三分法网格",
+        "whitespace_pct": 52,
+        "focal_pct": 36,
+        "margin_pct": 8
+      },
+      "hero_visual": "清晰展现口袋级无线充电+收纳一体场景，以轻盈青绿点缀传递无绳出行自由",
+      "craft_materials": [
+        "环保哑光白卡",
+        "局部光油UV突出产品",
+        "简约纸质挂耳",
+        "无胶折内托"
+      ],
+      "aesthetic_takeaway": "机场/零售差旅配件盒需要在3秒内说清“免带线轻松出行”核心场景价值。",
+      "anti_pattern_avoided": "避免塞满各种电流电压小表破坏第一眼直观理解。"
+    },
+    {
+      "id": "I04-015",
+      "rank": 15,
+      "project_name": "Bosch Plus Welcome Pack Power Bank Gift Box",
+      "brand": "Bosch",
+      "studio_or_designer": "RAM 360",
+      "source_platform": "Packaging of the World",
+      "year_or_award": "Packaging of the World Featured",
+      "region": "欧洲",
+      "box_structure": "硬质磁吸翻盖欢迎礼盒",
+      "style_archetype": "博朗德系功能极简风",
+      "palette": {
+        "ground_hex": "#F4F5F6",
+        "secondary_hex": "#1B2A38",
+        "accent_hex": "#E20015",
+        "ink_hex": "#181C20",
+        "ratio": "68:20:6:6"
+      },
+      "typography": {
+        "hierarchy": "左上博世红标 / 精密几何内衬对齐",
+        "font_style": "德系工业无衬线",
+        "scale_ratio": "1:0.44:0.24"
+      },
+      "layout": {
+        "grid_type": "严谨德系对称内舱网格",
+        "whitespace_pct": 56,
+        "focal_pct": 34,
+        "margin_pct": 9
+      },
+      "hero_visual": "将移动电源与会员卡嵌入精密模切深灰槽位，用克制博世红线呈现百年工业严谨礼遇",
+      "craft_materials": [
+        "重磅硬灰板磁吸盒",
+        "细纹哑光包纸",
+        "红专色内衬细边",
+        "精密切割内托"
+      ],
+      "aesthetic_takeaway": "B2B/企业礼品3C盒做到“严丝合缝且克制留白”，远比满盒堆印公司口号更有面子。",
+      "anti_pattern_avoided": "避免企业定制礼品常见的廉价亮面礼盒与粗糙烫金。"
+    },
+    {
+      "id": "I04-016",
+      "rank": 16,
+      "project_name": "Cactus Sustainable Appliances (Saguaro Kettle) Packaging",
+      "brand": "Cactus Appliances",
+      "studio_or_designer": "Concept Studio (WBDS)",
+      "source_platform": "World Brand Design Society",
+      "year_or_award": "WBDS Featured",
+      "region": "国际",
+      "box_structure": "沙漠植物肌理模块化可持续家电盒",
+      "style_archetype": "无塑环保牛皮原浆风",
+      "palette": {
+        "ground_hex": "#DCD3C4",
+        "secondary_hex": "#6E856B",
+        "accent_hex": "#C86D51",
+        "ink_hex": "#26231F",
+        "ratio": "66:20:8:6"
+      },
+      "typography": {
+        "hierarchy": "柔和有机衬线标题 / 极简线条植物标",
+        "font_style": "现代有机衬线混排",
+        "scale_ratio": "1:0.46:0.24"
+      },
+      "layout": {
+        "grid_type": "自然有机平衡留白网格",
+        "whitespace_pct": 62,
+        "focal_pct": 30,
+        "margin_pct": 9
+      },
+      "hero_visual": "从索诺拉沙漠仙人掌汲取色彩与省水环保理念，用陶土色与鼠尾草绿营造治愈厨房气质",
+      "craft_materials": [
+        "再生植物纤维原纸",
+        "大豆油墨低饱和印刷",
+        "无塑模块化插格",
+        "触感未涂布面"
+      ],
+      "aesthetic_takeaway": "单身节能小家电正从“功能工具”进化为“情绪疗愈家居软装”，自然大地色系大行其道。",
+      "anti_pattern_avoided": "避免冷酷白电塑料感与炫目红蓝水温警示图。"
+    },
+    {
+      "id": "I04-017",
+      "rank": 17,
+      "project_name": "Xiaomi Mijia Smart Scent Diffuser Line-Art Packaging",
+      "brand": "Xiaomi Mijia (米家)",
+      "studio_or_designer": "Xiaomi Design Studio",
+      "source_platform": "iF Design Award",
+      "year_or_award": "iF Design Award Winner",
+      "region": "中国",
+      "box_structure": "极简白底细线插画方盒",
+      "style_archetype": "日式静奢生活器物风",
+      "palette": {
+        "ground_hex": "#F8F8F6",
+        "secondary_hex": "#E3E3DE",
+        "accent_hex": "#1B1B1D",
+        "ink_hex": "#1C1C1E",
+        "ratio": "76:14:5:5"
+      },
+      "typography": {
+        "hierarchy": "左上微标米家 / 正面简洁线稿与柔和阴影",
+        "font_style": "MiSans",
+        "scale_ratio": "1:0.42:0.22"
+      },
+      "layout": {
+        "grid_type": "清爽日式居家中轴网格",
+        "whitespace_pct": 68,
+        "focal_pct": 26,
+        "margin_pct": 11
+      },
+      "hero_visual": "纯白哑底配极具亲和力的细线插画与极简产品轮廓，瞬间融合进米家全屋生态美学",
+      "craft_materials": [
+        "FSC认证哑光白卡",
+        "细腻单色灰黑印刷",
+        "模压纸槽防震托",
+        "极简纸质封口"
+      ],
+      "aesthetic_takeaway": "米家能够跨数百个小家电SKU依然像同一家设计商店出品，靠的就是极致克制的白底线稿规范。",
+      "anti_pattern_avoided": "避免香氛类智能硬件滥用复杂花朵彩照破坏极简科技感。"
+    },
+    {
+      "id": "I04-018",
+      "rank": 18,
+      "project_name": "BREVRN x NASA Smart Home Candle Collection Packaging",
+      "brand": "BREVRN x NASA",
+      "studio_or_designer": "BREVRN Design Team",
+      "source_platform": "Dieline Awards",
+      "year_or_award": "2025 Dieline Best of Home & Other Markets",
+      "region": "美国",
+      "box_structure": "E瓦楞零塑料弹射机构环保礼盒",
+      "style_archetype": "戴森深灰工业金属",
+      "palette": {
+        "ground_hex": "#EAEAE6",
+        "secondary_hex": "#222428",
+        "accent_hex": "#FC3D21",
+        "ink_hex": "#18191B",
+        "ratio": "68:20:6:6"
+      },
+      "typography": {
+        "hierarchy": "经典NASA工程编号排版 / 红标点缀",
+        "font_style": "Helvetica / 航天等宽编号",
+        "scale_ratio": "1:0.44:0.22"
+      },
+      "layout": {
+        "grid_type": "航天工程档案网格",
+        "whitespace_pct": 60,
+        "focal_pct": 30,
+        "margin_pct": 9
+      },
+      "hero_visual": "完全摒弃泡沫与塑料，巧妙使用E瓦楞纸板“弹射内托机构”向NASA航天美学致敬",
+      "craft_materials": [
+        "轻量化E瓦楞纸板",
+        "零塑料零泡沫结构",
+        "创新纸质弹射托盘",
+        "克制航天红专色"
+      ],
+      "aesthetic_takeaway": "硬核工程机构感与家居香氛的梦幻跨界，证明结构机械动作本身即高级浪漫。",
+      "anti_pattern_avoided": "避免易碎金属陶瓷器物依赖厚重难分解的珍珠棉泡沫。"
+    },
+    {
+      "id": "I04-019",
+      "rank": 19,
+      "project_name": "Dyson Supersonic / Airwrap Keepsake Presentation Box",
+      "brand": "Dyson",
+      "studio_or_designer": "Dyson Packaging Engineering",
+      "source_platform": "Industry Benchmark / Luxury Tech",
+      "year_or_award": "2022-2024 奢华个护电器标杆",
+      "region": "英国",
+      "box_structure": "外保护环保瓦楞套箱 + 内层永久复用奢华收纳礼箱",
+      "style_archetype": "轻奢个护美学风",
+      "palette": {
+        "ground_hex": "#222633",
+        "secondary_hex": "#C8A986",
+        "accent_hex": "#A8557E",
+        "ink_hex": "#F4F2EE",
+        "ratio": "64:22:8:6"
+      },
+      "typography": {
+        "hierarchy": "极简dyson小标 / 整洁多风嘴矩阵陈列",
+        "font_style": "Futura几何无衬线",
+        "scale_ratio": "1:0.42:0.22"
+      },
+      "layout": {
+        "grid_type": "珠宝首饰箱对称收纳网格",
+        "whitespace_pct": 52,
+        "focal_pct": 38,
+        "margin_pct": 9
+      },
+      "hero_visual": "将多达6种磁吸造型风嘴有序安放于丝绒触感永久收纳箱内，外运箱全无塑高强纸板",
+      "craft_materials": [
+        "外层100%可回收重型瓦楞",
+        "内层软垫皮革/植绒收纳箱",
+        "精准磁吸风嘴槽",
+        "克制品牌金标"
+      ],
+      "aesthetic_takeaway": "高客单价个护电器用“一箱两用”（硬核无塑货运外箱 + 长期梳妆台收纳箱）成就奢华护城河。",
+      "anti_pattern_avoided": "避免众多复杂风嘴配件散装在塑料袋里无处安放。"
+    },
+    {
+      "id": "I04-020",
+      "rank": 20,
+      "project_name": "Balmuda The Toaster / The Kettle Minimalist Unboxing",
+      "brand": "Balmuda (巴慕达)",
+      "studio_or_designer": "Balmuda Design Team",
+      "source_platform": "Red Dot / iF Design Award",
+      "year_or_award": "2022-2024 日系小家电标杆",
+      "region": "日本",
+      "box_structure": "紧致极简哑光彩盒 + 精密折纸护角",
+      "style_archetype": "日式静奢生活器物风",
+      "palette": {
+        "ground_hex": "#F3F1EC",
+        "secondary_hex": "#232325",
+        "accent_hex": "#9E8D78",
+        "ink_hex": "#1C1B1A",
+        "ratio": "74:16:5:5"
+      },
+      "typography": {
+        "hierarchy": "极细BALMUDA宽字距居中 / 单色轮廓图",
+        "font_style": "优雅现代几何无衬线",
+        "scale_ratio": "1:0.40:0.20"
+      },
+      "layout": {
+        "grid_type": "留白禅意对称中轴",
+        "whitespace_pct": 68,
+        "focal_pct": 26,
+        "margin_pct": 11
+      },
+      "hero_visual": "被誉为“厨房家电里的Apple”，紧凑纸盒内每处配件卡位精准如瑞士钟表，开箱极具治愈感",
+      "craft_materials": [
+        "高挺度环保哑面纸板",
+        "精密折纸缓冲护套",
+        "细腻无反光印刷",
+        "极简纸质信封手册"
+      ],
+      "aesthetic_takeaway": "日式“物哀与匠心”体现在打开箱盖时没有一毫米松垮，每份说明书都装在素净信封里。",
+      "anti_pattern_avoided": "避免传统烤面包机纸箱印满金黄焦脆面包大卖场彩照。"
+    },
+    {
+      "id": "I04-021",
+      "rank": 21,
+      "project_name": "Braun Classic Functionalist Appliance Packaging",
+      "brand": "Braun (博朗)",
+      "studio_or_designer": "Braun Design Heritage",
+      "source_platform": "Design Classic / Red Dot",
+      "year_or_award": "功能主义历史标杆",
+      "region": "德国",
+      "box_structure": "瑞士网格纯白功能纸盒",
+      "style_archetype": "博朗德系功能极简风",
+      "palette": {
+        "ground_hex": "#F6F6F3",
+        "secondary_hex": "#DCDCD8",
+        "accent_hex": "#E85D04",
+        "ink_hex": "#181818",
+        "ratio": "76:14:4:6"
+      },
+      "typography": {
+        "hierarchy": "经典Akzidenz/Helvetica左对齐 / 清晰图标",
+        "font_style": "德系理性无衬线",
+        "scale_ratio": "1:0.42:0.22"
+      },
+      "layout": {
+        "grid_type": "经典瑞士不对称功能网格",
+        "whitespace_pct": 66,
+        "focal_pct": 28,
+        "margin_pct": 10
+      },
+      "hero_visual": "遵循Dieter Rams“少即更好”信条，白底配克制黑灰机身实拍与单一功能亮橙点缀",
+      "craft_materials": [
+        "环保白卡",
+        "哑光纯净底色",
+        "高精度产品平拍",
+        "可回收纸内托"
+      ],
+      "aesthetic_takeaway": "历经半个世纪依然不过时的黄金法则：准确、诚实、不打扰生活、零多余装饰。",
+      "anti_pattern_avoided": "避免浮夸营销词与破坏理性秩序的多彩装饰线。"
+    },
+    {
+      "id": "I04-022",
+      "rank": 22,
+      "project_name": "Anker MagGo / Prime GaN Eco FSC Packaging",
+      "brand": "Anker (安克)",
+      "studio_or_designer": "Anker Design Team",
+      "source_platform": "Red Dot / iF Design Award",
+      "year_or_award": "2023-2024 出海3C配件环保标杆",
+      "region": "中国",
+      "box_structure": "100%无塑FSC认证白蓝极简吊卡盒",
+      "style_archetype": "安克海蓝极简白",
+      "palette": {
+        "ground_hex": "#F8F9FA",
+        "secondary_hex": "#E2E6EA",
+        "accent_hex": "#00A7E1",
+        "ink_hex": "#181C20",
+        "ratio": "72:16:6:6"
+      },
+      "typography": {
+        "hierarchy": "顶部Anker蓝标 / 清晰140W大字 / 底部小图标",
+        "font_style": "现代几何无衬线",
+        "scale_ratio": "1:0.46:0.24"
+      },
+      "layout": {
+        "grid_type": "国际商超标准干净网格",
+        "whitespace_pct": 60,
+        "focal_pct": 32,
+        "margin_pct": 9
+      },
+      "hero_visual": "以100%可回收纸浆内托与大豆油墨打造极简高信任白盒，清爽海蓝成为全球快充信赖图腾",
+      "craft_materials": [
+        "100%可回收FSC纸板",
+        "大豆油墨印刷",
+        "模压纸浆内托",
+        "无塑纸质挂钩"
+      ],
+      "aesthetic_takeaway": "把高竞争的充电头做出国际化医疗级洁净与秩序，是安克溢价显著高于白牌的关键。",
+      "anti_pattern_avoided": "避免廉价3C挂卡堆砌“闪电快充/不伤机/防爆”大红标。"
+    },
+    {
+      "id": "I04-023",
+      "rank": 23,
+      "project_name": "Sharge (Shargeek) Storm2 Transparent Cyber Packaging",
+      "brand": "Sharge (闪极)",
+      "studio_or_designer": "Sharge Design Team",
+      "source_platform": "Red Dot / ZCOOL 站酷",
+      "year_or_award": "2023-2024 赛博极客充能标杆",
+      "region": "中国",
+      "box_structure": "暗灰哑面翻盖硬盒 + 透明机械视窗",
+      "style_archetype": "透明赛博极客充能风",
+      "palette": {
+        "ground_hex": "#18191C",
+        "secondary_hex": "#2E3138",
+        "accent_hex": "#FFCC00",
+        "ink_hex": "#F2F4F7",
+        "ratio": "66:20:8:6"
+      },
+      "typography": {
+        "hierarchy": "工业等宽参数表 / 黄色警示角标",
+        "font_style": "硬核工业等宽体",
+        "scale_ratio": "1:0.45:0.22"
+      },
+      "layout": {
+        "grid_type": "赛博透明工程蓝图网格",
+        "whitespace_pct": 50,
+        "focal_pct": 38,
+        "margin_pct": 8
+      },
+      "hero_visual": "暗灰硬壳盒搭配透明壳电路板结构微距与明黄警示线，致敬赛博朋克与极客仪器美学",
+      "craft_materials": [
+        "哑光深灰特种纸",
+        "局部UV电路纹理",
+        "精准防护泡棉内托",
+        "明黄专色细标"
+      ],
+      "aesthetic_takeaway": "通过将透明内部元件美学与克制暗灰黄框结合，让普通充电宝变成潮流极客大玩具。",
+      "anti_pattern_avoided": "避免廉价蓝紫赛博发光特效掩盖真实PCB结构美。"
+    },
+    {
+      "id": "I04-024",
+      "rank": 24,
+      "project_name": "Baseus Nomos / Blade Ultra-Thin GaN Packaging",
+      "brand": "Baseus (倍思)",
+      "studio_or_designer": "Baseus Design Center",
+      "source_platform": "Red Dot / ZCOOL 站酷",
+      "year_or_award": "2023-2024 站酷精选新锐配件",
+      "region": "中国",
+      "box_structure": "扁平抽屉硬盒 + 品牌明黄拉带",
+      "style_archetype": "安克海蓝极简白",
+      "palette": {
+        "ground_hex": "#F5F5F3",
+        "secondary_hex": "#1B1B1D",
+        "accent_hex": "#FFE200",
+        "ink_hex": "#18181A",
+        "ratio": "68:18:8:6"
+      },
+      "typography": {
+        "hierarchy": "简洁左上Baseus黄标 / 居中超薄充电器",
+        "font_style": "现代几何无衬线",
+        "scale_ratio": "1:0.46:0.24"
+      },
+      "layout": {
+        "grid_type": "轻盈留白对比网格",
+        "whitespace_pct": 58,
+        "focal_pct": 32,
+        "margin_pct": 9
+      },
+      "hero_visual": "在大幅留白哑面纸盒上仅以一抹明黄拉舌点亮年轻活力，清晰凸显氮化镓卡片式超薄轮廓",
+      "craft_materials": [
+        "FSC认证哑光白卡",
+        "局部高光UV",
+        "标志黄内衬抽拉舌",
+        "环保纸塑托盘"
+      ],
+      "aesthetic_takeaway": "年轻化平价3C品牌通过“纯白极简留白+品牌黄5%微点缀”，迅速摆脱昔日卖场杂乱感。",
+      "anti_pattern_avoided": "避免传统数码配件大面积亮黄满版铺底显刺眼。"
+    },
+    {
+      "id": "I04-025",
+      "rank": 25,
+      "project_name": "UGREEN Nexode Pro Robot / Desktop GaN Packaging",
+      "brand": "UGREEN (绿联)",
+      "studio_or_designer": "UGREEN Brand & Design Center",
+      "source_platform": "Red Dot / ZCOOL 站酷",
+      "year_or_award": "2023-2024 桌面充能美学标杆",
+      "region": "中国",
+      "box_structure": "深灰金属质感翻盖硬盒 + 环保纸托",
+      "style_archetype": "戴森深灰工业金属",
+      "palette": {
+        "ground_hex": "#F4F5F4",
+        "secondary_hex": "#2A2D2E",
+        "accent_hex": "#00B578",
+        "ink_hex": "#1A1D1C",
+        "ratio": "68:20:6:6"
+      },
+      "typography": {
+        "hierarchy": "清晰左上绿联标 / 右侧醒目功率与接口数",
+        "font_style": "现代科技无衬线",
+        "scale_ratio": "1:0.46:0.24"
+      },
+      "layout": {
+        "grid_type": "秩序感工具规格网格",
+        "whitespace_pct": 56,
+        "focal_pct": 34,
+        "margin_pct": 8
+      },
+      "hero_visual": "突出太空灰金属机身与Emoji萌趣数显屏反差，品牌翡翠绿仅克制作线条标识",
+      "craft_materials": [
+        "高挺度环保白卡",
+        "局部UV亮面机身",
+        "专色绿品牌微标",
+        "再生纸防震内托"
+      ],
+      "aesthetic_takeaway": "给枯燥桌面充电头注入一点温暖情绪（小机器人表情屏），包装顺势做干净衬托即可。",
+      "anti_pattern_avoided": "避免满屏罗列PD/QC/SCP/AFC十余个小黑框协议图标。"
+    },
+    {
+      "id": "I04-026",
+      "rank": 26,
+      "project_name": "Belkin BoostCharge Recycled Kraft Accessory Packaging",
+      "brand": "Belkin",
+      "studio_or_designer": "Belkin Industrial Design Team",
+      "source_platform": "Industry Sustainability Benchmark",
+      "year_or_award": "2023-2024 苹果生态配件环保标杆",
+      "region": "美国",
+      "box_structure": "紧凑无塑FSC纸卡吊盒 + 零塑拉封",
+      "style_archetype": "安克海蓝极简白",
+      "palette": {
+        "ground_hex": "#F7F7F5",
+        "secondary_hex": "#DEDFD9",
+        "accent_hex": "#00C853",
+        "ink_hex": "#1C1E1C",
+        "ratio": "74:14:6:6"
+      },
+      "typography": {
+        "hierarchy": "简洁顶部绿标belkin / 1:1无线充俯拍",
+        "font_style": "干净人文无衬线",
+        "scale_ratio": "1:0.42:0.22"
+      },
+      "layout": {
+        "grid_type": "Apple Store陈列标准网格",
+        "whitespace_pct": 64,
+        "focal_pct": 28,
+        "margin_pct": 10
+      },
+      "hero_visual": "严格对齐Apple Store极简环保墙标准，彻底取消塑料挂钩与PET窗口，大豆油墨清透干净",
+      "craft_materials": [
+        "100%无塑FSC再生纸板",
+        "纸质悬挂耳",
+        "大豆油墨印刷",
+        "精简纸纤维托"
+      ],
+      "aesthetic_takeaway": "想进驻顶级极简零售通道（如Apple Store），包装的克制留白与无塑合规是入场门票。",
+      "anti_pattern_avoided": "避免亮面黑底大功率荧光字破坏苹果店统一美学。"
+    },
+    {
+      "id": "I04-027",
+      "rank": 27,
+      "project_name": "Native Union Drop / Classic Cable Heritage Packaging",
+      "brand": "Native Union",
+      "studio_or_designer": "Native Union Design Studio",
+      "source_platform": "Behance / Design Retail Benchmark",
+      "year_or_award": "2022-2024 设计买手店标杆",
+      "region": "中国香港/法国",
+      "box_structure": "再生牛皮纹理优雅滑盒 + 编织质感展窗",
+      "style_archetype": "北欧温润家居美学风",
+      "palette": {
+        "ground_hex": "#EAE5DD",
+        "secondary_hex": "#2B2C2E",
+        "accent_hex": "#C87D55",
+        "ink_hex": "#1E1C1A",
+        "ratio": "70:18:6:6"
+      },
+      "typography": {
+        "hierarchy": "极简全大写字标 / 精致斜线编织暗纹",
+        "font_style": "法式现代几何无衬线",
+        "scale_ratio": "1:0.42:0.22"
+      },
+      "layout": {
+        "grid_type": "法式买手店留白网格",
+        "whitespace_pct": 64,
+        "focal_pct": 28,
+        "margin_pct": 10
+      },
+      "hero_visual": "将冰冷数据线与无线充变成可进驻伦敦Design Museum商店的质感时尚日用品",
+      "craft_materials": [
+        "100%再生棉感特种纸",
+        "编织斜纹盲压肌理",
+        "大豆油墨",
+        "纸质易拉防盗条"
+      ],
+      "aesthetic_takeaway": "给普通数据线配上“编织斜纹盲压+温暖陶土米色”，立刻具备礼品级溢价。",
+      "anti_pattern_avoided": "避免透明塑料袋卷一圈扎丝的廉价配件形态。"
+    },
+    {
+      "id": "I04-028",
+      "rank": 28,
+      "project_name": "Nomad Base One Max Leather & Metal Packaging",
+      "brand": "Nomad Goods",
+      "studio_or_designer": "Nomad Design Team",
+      "source_platform": "Behance / Industry Benchmark",
+      "year_or_award": "2022-2024 美式极简金属配件标杆",
+      "region": "美国",
+      "box_structure": "硬质翻盖黑盒 + 纸基精密托盘",
+      "style_archetype": "戴森深灰工业金属",
+      "palette": {
+        "ground_hex": "#1B1A19",
+        "secondary_hex": "#33312E",
+        "accent_hex": "#A67C52",
+        "ink_hex": "#F2EEE7",
+        "ratio": "68:20:6:6"
+      },
+      "typography": {
+        "hierarchy": "宽字距极简NOMAD / 底部铜金细线",
+        "font_style": "现代硬朗无衬线",
+        "scale_ratio": "1:0.42:0.22"
+      },
+      "layout": {
+        "grid_type": "沉稳对称建筑构图",
+        "whitespace_pct": 60,
+        "focal_pct": 32,
+        "margin_pct": 10
+      },
+      "hero_visual": "哑光炭黑底色搭配皮革棕色细线，凸显重量级玻璃与锌合金桌面充电座的扎实分量",
+      "craft_materials": [
+        "FSC认证哑黑纸板",
+        "古铜微烫工艺",
+        "模压纸浆护托",
+        "简约棉感防尘纸"
+      ],
+      "aesthetic_takeaway": "“金属+植鞣革”桌面好物最搭档的包装色彩，正是炭黑哑面配克制古铜棕。",
+      "anti_pattern_avoided": "避免用轻飘飘的亮白薄卡纸装高重量金属充电座。"
+    },
+    {
+      "id": "I04-029",
+      "rank": 29,
+      "project_name": "Twelve South HiRise 3 Deluxe MagSafe Stand Box",
+      "brand": "Twelve South",
+      "studio_or_designer": "Twelve South Design Team",
+      "source_platform": "Behance / Apple Retail Benchmark",
+      "year_or_award": "2023-2024 桌面美学配件标杆",
+      "region": "美国",
+      "box_structure": "紧凑素白翻盖盒 + 极简桌面场景线稿",
+      "style_archetype": "北欧温润家居美学风",
+      "palette": {
+        "ground_hex": "#F7F6F3",
+        "secondary_hex": "#DCDBD6",
+        "accent_hex": "#8B5E3C",
+        "ink_hex": "#1C1B1A",
+        "ratio": "72:16:6:6"
+      },
+      "typography": {
+        "hierarchy": "优雅简洁产品名 / 右上微标MagSafe",
+        "font_style": "现代人文无衬线",
+        "scale_ratio": "1:0.44:0.24"
+      },
+      "layout": {
+        "grid_type": "极简杂志编辑留白网格",
+        "whitespace_pct": 64,
+        "focal_pct": 28,
+        "margin_pct": 10
+      },
+      "hero_visual": "清晰展现充电底座在床头柜的优雅立姿，配柔和素白纸面营造安静舒适卧室氛围",
+      "craft_materials": [
+        "FSC认证哑光白卡",
+        "局部光油UV产品",
+        "模压纸纤维内托",
+        "极简纸封条"
+      ],
+      "aesthetic_takeaway": "床头/桌面配件包装的最高境界是让人第一眼就想“把它摆在我床头肯定很好看”。",
+      "anti_pattern_avoided": "避免冰冷蓝光电流动画渲染图破坏居家温情。"
+    },
+    {
+      "id": "I04-030",
+      "rank": 30,
+      "project_name": "Fellow Stagg EKG Electric Kettle Minimalist Box",
+      "brand": "Fellow",
+      "studio_or_designer": "Fellow Product Design Team",
+      "source_platform": "Red Dot / Behance",
+      "year_or_award": "2022-2024 精品咖啡电器标杆",
+      "region": "美国",
+      "box_structure": "哑黑/哑白建筑风方形硬盒",
+      "style_archetype": "日式静奢生活器物风",
+      "palette": {
+        "ground_hex": "#1B1B1D",
+        "secondary_hex": "#E8E6E0",
+        "accent_hex": "#C8A464",
+        "ink_hex": "#F4F2EE",
+        "ratio": "66:22:6:6"
+      },
+      "typography": {
+        "hierarchy": "优雅全大写FELLOW / 细线鹅颈壶轮廓",
+        "font_style": "建筑感几何无衬线",
+        "scale_ratio": "1:0.42:0.22"
+      },
+      "layout": {
+        "grid_type": "画廊雕塑居中构图",
+        "whitespace_pct": 64,
+        "focal_pct": 30,
+        "margin_pct": 10
+      },
+      "hero_visual": "如高定设计商店陈列盒般干净，哑黑纸面配精准鹅颈壶剪影与温控小数字微距",
+      "craft_materials": [
+        "重磅哑面特种卡纸",
+        "精致局部UV剪影",
+        "环保瓦楞模切护角",
+        "无多余塑袋"
+      ],
+      "aesthetic_takeaway": "把烧水壶卖出数千元设计溢价的秘密在于：从开箱第一秒就当它是桌面雕塑品来对待。",
+      "anti_pattern_avoided": "避免传统厨电箱印满“快速沸腾/保温24小时”促销卖点。"
+    },
+    {
+      "id": "I04-031",
+      "rank": 31,
+      "project_name": "Ember Mug 2 Temperature-Control Smart Cup Box",
+      "brand": "Ember",
+      "studio_or_designer": "Ember Design Team",
+      "source_platform": "Red Dot / Retail Benchmark",
+      "year_or_award": "2022-2024 智能饮品硬件标杆",
+      "region": "美国",
+      "box_structure": "正方形精装阻尼天地盖礼盒",
+      "style_archetype": "轻奢个护美学风",
+      "palette": {
+        "ground_hex": "#F5F4F0",
+        "secondary_hex": "#D8D6D0",
+        "accent_hex": "#1C1C1E",
+        "ink_hex": "#1C1C1E",
+        "ratio": "76:14:5:5"
+      },
+      "typography": {
+        "hierarchy": "极简居中ember小写字标 / 真实杯体比例",
+        "font_style": "优雅现代无衬线",
+        "scale_ratio": "1:0.40:0.22"
+      },
+      "layout": {
+        "grid_type": "奢品礼品绝对居中网格",
+        "whitespace_pct": 68,
+        "focal_pct": 26,
+        "margin_pct": 11
+      },
+      "hero_visual": "纯白暖灰纸盒仅以1:1俯仰角度展示哑光陶瓷涂层杯体与底部微光数字，成为节日送礼爆款",
+      "craft_materials": [
+        "高密灰板裱细纹白卡",
+        "局部哑/亮光泽对比",
+        "模压纸纤维杯托",
+        "极简纸质封签"
+      ],
+      "aesthetic_takeaway": "具备极强送礼属性的智能小物，必须直接以“免再包礼纸可直接送人”的标准设计外盒。",
+      "anti_pattern_avoided": "避免像普通保温杯那样使用薄脆易压瘪的普通瓦楞盒。"
+    },
+    {
+      "id": "I04-032",
+      "rank": 32,
+      "project_name": "Dreame X50 / High-Speed Hair Dryer Luxury Gift Box",
+      "brand": "Dreame (追觅)",
+      "studio_or_designer": "Dreame Design Center",
+      "source_platform": "IDSA IDEA / Red Dot / iF",
+      "year_or_award": "2024 国际三大奖个护礼盒标杆",
+      "region": "中国",
+      "box_structure": "高档绒布衬里烫金磁吸翻盖礼盒",
+      "style_archetype": "轻奢个护美学风",
+      "palette": {
+        "ground_hex": "#1A191D",
+        "secondary_hex": "#2E2B32",
+        "accent_hex": "#D4B07A",
+        "ink_hex": "#F5F1EA",
+        "ratio": "68:18:8:6"
+      },
+      "typography": {
+        "hierarchy": "精致烫金dreame字标 / 功能视觉极简化",
+        "font_style": "轻奢几何无衬线",
+        "scale_ratio": "1:0.42:0.22"
+      },
+      "layout": {
+        "grid_type": "奢品化妆品礼盒对称网格",
+        "whitespace_pct": 62,
+        "focal_pct": 30,
+        "margin_pct": 10
+      },
+      "hero_visual": "采用FSC循环环保底盒配高档绒感衬里与烫金标识，实现高速吹风机的香水礼盒级开箱",
+      "craft_materials": [
+        "FSC认证特种艺术纸",
+        "烫哑金微标",
+        "丝绒触感内托",
+        "无塑环保缓冲方案"
+      ],
+      "aesthetic_takeaway": "国产高速吹风机借高定美妆礼盒语境出海，在欧美节日礼品季极具竞争杀伤力。",
+      "anti_pattern_avoided": "避免传统小家电粗糙瓦楞外箱与大面积风速数字广告。"
+    },
+    {
+      "id": "I04-033",
+      "rank": 33,
+      "project_name": "Roborock S8 MaxV / Q Revo Sustainable Pulp Packaging",
+      "brand": "Roborock (石头科技)",
+      "studio_or_designer": "Roborock Design Team",
+      "source_platform": "Red Dot / ZCOOL 站酷",
+      "year_or_award": "2023-2024 智能清洁大件环保标杆",
+      "region": "中国",
+      "box_structure": "大件重型全纸浆模塑缓冲护箱 + 哑粉纸专色手册",
+      "style_archetype": "博朗德系功能极简风",
+      "palette": {
+        "ground_hex": "#D8CBB8",
+        "secondary_hex": "#2A2B2E",
+        "accent_hex": "#E04832",
+        "ink_hex": "#1C1A17",
+        "ratio": "72:18:5:5"
+      },
+      "typography": {
+        "hierarchy": "精密模切线稿扫地机轮廓 / 清晰步骤内板",
+        "font_style": "几何现代无衬线",
+        "scale_ratio": "1:0.44:0.24"
+      },
+      "layout": {
+        "grid_type": "清晰层级工程装卸网格",
+        "whitespace_pct": 58,
+        "focal_pct": 32,
+        "margin_pct": 9
+      },
+      "hero_visual": "针对扫地机与全能基站重型组件开发精密纸浆模塑内衬，内印快速开箱引导卡极简体贴",
+      "craft_materials": [
+        "环保纸浆模塑内衬",
+        "高强瓦楞原色外箱",
+        "哑粉纸专色说明卡",
+        "双侧稳固提手孔"
+      ],
+      "aesthetic_takeaway": "大件清洁电器的开箱痛点是“重、乱、泡沫屑”，用纸浆模塑+顶层引导卡即可根治。",
+      "anti_pattern_avoided": "避免碎屑满天的EPS发泡聚苯乙烯内块。"
+    },
+    {
+      "id": "I04-034",
+      "rank": 34,
+      "project_name": "Narwal Flow Robot Vacuum Architectural Packaging",
+      "brand": "Narwal (云鲸)",
+      "studio_or_designer": "Narwal Design Team",
+      "source_platform": "iF Design Award / Red Dot",
+      "year_or_award": "2024-2025 智能清洁标杆",
+      "region": "中国",
+      "box_structure": "简洁白暖双色重型箱 + 模块化提拉纸托",
+      "style_archetype": "北欧温润家居美学风",
+      "palette": {
+        "ground_hex": "#F4F2EE",
+        "secondary_hex": "#D5D0C7",
+        "accent_hex": "#1B6B5C",
+        "ink_hex": "#1C1D1B",
+        "ratio": "72:16:6:6"
+      },
+      "typography": {
+        "hierarchy": "温和品牌标识 / 干净流水线轮廓图形",
+        "font_style": "亲和几何无衬线",
+        "scale_ratio": "1:0.44:0.24"
+      },
+      "layout": {
+        "grid_type": "温柔家居对称网格",
+        "whitespace_pct": 62,
+        "focal_pct": 30,
+        "margin_pct": 9
+      },
+      "hero_visual": "跳脱重工业黑灰家电箱，以温润暖白与克制青绿呼应云鲸“解放双手美学家居”心智",
+      "craft_materials": [
+        "高强再生白面瓦楞",
+        "水性低饱和油墨",
+        "可回收纸基提拉护角",
+        "独立配件小纸盒"
+      ],
+      "aesthetic_takeaway": "面向家庭主理人的清洁机器人，包装温和洁净如家居软装更能激发开箱好感。",
+      "anti_pattern_avoided": "避免硬朗粗黑冰冷的工程机械箱既视感。"
+    },
+    {
+      "id": "I04-035",
+      "rank": 35,
+      "project_name": "JMGO N1 Series EPP Reusable Carrying Case Packaging",
+      "brand": "JMGO (坚果投影)",
+      "studio_or_designer": "JMGO Design Center",
+      "source_platform": "Golden Pin Design Award / Red Dot",
+      "year_or_award": "2023-2024 金点设计奖/创新包装标杆",
+      "region": "中国",
+      "box_structure": "可回收EPP一体化便携提手防护箱",
+      "style_archetype": "无塑环保牛皮原浆风",
+      "palette": {
+        "ground_hex": "#2A2C30",
+        "secondary_hex": "#45484F",
+        "accent_hex": "#E2E4E8",
+        "ink_hex": "#F4F5F7",
+        "ratio": "68:22:5:5"
+      },
+      "typography": {
+        "hierarchy": "极简压模凹印JMGO / 极简外纸腰封",
+        "font_style": "现代几何无衬线",
+        "scale_ratio": "1:0.42:0.22"
+      },
+      "layout": {
+        "grid_type": "工业模压几何对称构图",
+        "whitespace_pct": 64,
+        "focal_pct": 30,
+        "margin_pct": 9
+      },
+      "hero_visual": "直接将轻便坚固、可100%回收的EPP材质做成带提手露营收纳箱，取代一次性纸箱与内衬",
+      "craft_materials": [
+        "可回收高强度EPP环保发泡",
+        "一体化卡扣提手",
+        "极简纸腰封标贴",
+        "终身露营复用"
+      ],
+      "aesthetic_takeaway": "对于可带去露营的三色激光投影仪，本身就是手提箱的EPP包装堪称神来之笔。",
+      "anti_pattern_avoided": "避免拆完纸箱用户还得额外花钱买便携投影包。"
+    },
+    {
+      "id": "I04-036",
+      "rank": 36,
+      "project_name": "XGIMI Horizon / Halo Minimalist White Box",
+      "brand": "XGIMI (极米)",
+      "studio_or_designer": "XGIMI Design Team",
+      "source_platform": "Good Design Award / Red Dot",
+      "year_or_award": "2022-2024 投影硬件美学标杆",
+      "region": "中国",
+      "box_structure": "紧凑素白硬质天地盖 + 精密分格配件仓",
+      "style_archetype": "日式静奢生活器物风",
+      "palette": {
+        "ground_hex": "#F6F5F2",
+        "secondary_hex": "#DFDDD7",
+        "accent_hex": "#1B1B1D",
+        "ink_hex": "#18181A",
+        "ratio": "76:14:5:5"
+      },
+      "typography": {
+        "hierarchy": "极简微压凸XGIMI / 居中镜头微距图",
+        "font_style": "冷静几何无衬线",
+        "scale_ratio": "1:0.42:0.22"
+      },
+      "layout": {
+        "grid_type": "画册级极简留白网格",
+        "whitespace_pct": 68,
+        "focal_pct": 26,
+        "margin_pct": 11
+      },
+      "hero_visual": "精简外箱体积并大幅提升物流装载率，素白哑面衬托哈曼卡顿金属格栅与精密光学镜头",
+      "craft_materials": [
+        "FSC认证哑光白卡",
+        "精密环保内托",
+        "局部光油UV突出镜头",
+        "简洁提手绳"
+      ],
+      "aesthetic_takeaway": "智能投影仪包装去除了陈旧会议室器材风，彻底向Apple式客厅艺术品靠拢。",
+      "anti_pattern_avoided": "避免老式商用投影仪牛皮箱上的繁冗流明参数广告。"
+    },
+    {
+      "id": "I04-037",
+      "rank": 37,
+      "project_name": "Nanoleaf Lines / Shapes Geometric Hex Packaging",
+      "brand": "Nanoleaf",
+      "studio_or_designer": "Nanoleaf Design Team",
+      "source_platform": "Red Dot / Behance",
+      "year_or_award": "2022-2024 智能氛围灯标杆",
+      "region": "加拿大",
+      "box_structure": "纤薄正方/六角几何概念扁平盒",
+      "style_archetype": "北欧温润家居美学风",
+      "palette": {
+        "ground_hex": "#F6F6F6",
+        "secondary_hex": "#222326",
+        "accent_hex": "#00D68F",
+        "ink_hex": "#18191B",
+        "ratio": "64:18:12:6"
+      },
+      "typography": {
+        "hierarchy": "标志几何灯效渐变色带 / 清晰片数标",
+        "font_style": "轻盈现代无衬线",
+        "scale_ratio": "1:0.46:0.24"
+      },
+      "layout": {
+        "grid_type": "模块化几何拼接网格",
+        "whitespace_pct": 52,
+        "focal_pct": 38,
+        "margin_pct": 8
+      },
+      "hero_visual": "洁白底面优雅呈现克制光影墙面氛围，既传达RGB智能光效又绝不陷入低俗夜店风",
+      "craft_materials": [
+        "高挺度环保白卡",
+        "局部哑光UV对比",
+        "全纸板防磕碰隔槽",
+        "极简拼装示意内页"
+      ],
+      "aesthetic_takeaway": "氛围灯包装要在“彩光活力”和“居家品位”间精准拿捏——留白超过50%是防俗气法宝。",
+      "anti_pattern_avoided": "避免全黑底高饱和霓虹彩虹爆炸让人感觉廉价。"
+    },
+    {
+      "id": "I04-038",
+      "rank": 38,
+      "project_name": "Philips Hue Gradient Lightstrip & Bridge Packaging",
+      "brand": "Philips Hue (Signify)",
+      "studio_or_designer": "Signify Design Team",
+      "source_platform": "Red Dot / Retail Benchmark",
+      "year_or_award": "2022-2024 全球智能照明标杆",
+      "region": "荷兰",
+      "box_structure": "黑底柔光晕染扁平挂卡盒",
+      "style_archetype": "戴森深灰工业金属",
+      "palette": {
+        "ground_hex": "#16171A",
+        "secondary_hex": "#2E3036",
+        "accent_hex": "#FF8C42",
+        "ink_hex": "#F4F5F7",
+        "ratio": "62:20:12:6"
+      },
+      "typography": {
+        "hierarchy": "白色清晰hue标识 / 底部Matter兼容微标",
+        "font_style": "Centrale Sans",
+        "scale_ratio": "1:0.44:0.22"
+      },
+      "layout": {
+        "grid_type": "极简光环晕染居中网格",
+        "whitespace_pct": 56,
+        "focal_pct": 34,
+        "margin_pct": 9
+      },
+      "hero_visual": "柔和渐隐的落日暖橙与深紫光环温柔弥散在暗面纸盒上，一眼呈现“光的质感”而非灯泡",
+      "craft_materials": [
+        "FSC认证哑黑纸板",
+        "高精度渐变专色柔印",
+        "无塑料纸内托",
+        "环保纸挂钩"
+      ],
+      "aesthetic_takeaway": "智能照明卖的不是LED灯珠而是“光的情绪”，柔和光晕摄影远胜冰冷灯具白底图。",
+      "anti_pattern_avoided": "避免传统五金灯泡包装刺眼的明黄与瓦数大字报。"
+    },
+    {
+      "id": "I04-039",
+      "rank": 39,
+      "project_name": "LARQ Bottle PureVis UV-C Smart Bottle Cylinder Box",
+      "brand": "LARQ",
+      "studio_or_designer": "LARQ Design Team",
+      "source_platform": "Red Dot / Behance",
+      "year_or_award": "2022-2024 智能水杯美学标杆",
+      "region": "美国",
+      "box_structure": "高挺度硬质圆筒纸管礼盒",
+      "style_archetype": "轻奢个护美学风",
+      "palette": {
+        "ground_hex": "#F1F3F4",
+        "secondary_hex": "#C8D5DC",
+        "accent_hex": "#1E3A5F",
+        "ink_hex": "#182430",
+        "ratio": "70:16:8:6"
+      },
+      "typography": {
+        "hierarchy": "极简宽字距LARQ / 底部UV纯净微标",
+        "font_style": "现代优雅无衬线",
+        "scale_ratio": "1:0.42:0.22"
+      },
+      "layout": {
+        "grid_type": "圆柱纯净水面留白网格",
+        "whitespace_pct": 66,
+        "focal_pct": 28,
+        "margin_pct": 10
+      },
+      "hero_visual": "纯净海蓝与素白圆筒呼应杯身雕塑曲线，像高定矿泉水与精华液般洁净清透",
+      "craft_materials": [
+        "加厚螺旋卷制纸筒",
+        "阻尼纸盖精密配合",
+        "微压凹银色标",
+        "无塑纤维内圈"
+      ],
+      "aesthetic_takeaway": "智能水杯借高定美妆圆筒礼盒语境，让紫外线净化科技显得优雅且令人渴望。",
+      "anti_pattern_avoided": "避免冷冰冰医疗杀菌器械蓝白十字架视觉。"
+    },
+    {
+      "id": "I04-040",
+      "rank": 40,
+      "project_name": "Acaia Pearl / Lunar Precision Coffee Scale Box",
+      "brand": "Acaia",
+      "studio_or_designer": "Acaia Design Team",
+      "source_platform": "Behance / Specialty Coffee Benchmark",
+      "year_or_award": "2022-2024 精密桌面秤标杆",
+      "region": "美国/中国台湾",
+      "box_structure": "极简哑白/哑黑精密阻尼天地盖",
+      "style_archetype": "日式静奢生活器物风",
+      "palette": {
+        "ground_hex": "#F5F4F0",
+        "secondary_hex": "#DDDCD7",
+        "accent_hex": "#1A1A1A",
+        "ink_hex": "#181818",
+        "ratio": "76:14:5:5"
+      },
+      "typography": {
+        "hierarchy": "极细居中acaia字标 / 正面极简线条",
+        "font_style": "瑞士极简无衬线",
+        "scale_ratio": "1:0.40:0.20"
+      },
+      "layout": {
+        "grid_type": "绝对纯粹比例中轴",
+        "whitespace_pct": 72,
+        "focal_pct": 22,
+        "margin_pct": 12
+      },
+      "hero_visual": "如实验室精密天平般零干扰纯白盒，仅以细微盲压勾勒电子秤方形轮廓",
+      "craft_materials": [
+        "FSC认证哑光白卡",
+        "精密盲压轮廓",
+        "环保减震纸槽",
+        "极简硅胶垫分层"
+      ],
+      "aesthetic_takeaway": "专业咖啡师圈层的终极审美就是极致纯粹——越克制越显精密与权威。",
+      "anti_pattern_avoided": "避免传统厨房秤花哨蔬菜沙拉摄影背景。"
+    },
+    {
+      "id": "I04-041",
+      "rank": 41,
+      "project_name": "Google Nest Learning Thermostat (4th Gen) Eco Box",
+      "brand": "Google Nest",
+      "studio_or_designer": "Google Hardware Design Team",
+      "source_platform": "iF Design Award / Retail Benchmark",
+      "year_or_award": "2024 温润智能家居标杆",
+      "region": "美国",
+      "box_structure": "圆角模压无塑纤维礼盒",
+      "style_archetype": "北欧温润家居美学风",
+      "palette": {
+        "ground_hex": "#F8F7F4",
+        "secondary_hex": "#E2DFD7",
+        "accent_hex": "#2B6CB0",
+        "ink_hex": "#202124",
+        "ratio": "74:16:4:6"
+      },
+      "typography": {
+        "hierarchy": "左上微标 / 正面1:1曲面表盘实拍",
+        "font_style": "Google Sans",
+        "scale_ratio": "1:0.42:0.22"
+      },
+      "layout": {
+        "grid_type": "温暖留白居中对称",
+        "whitespace_pct": 66,
+        "focal_pct": 28,
+        "margin_pct": 11
+      },
+      "hero_visual": "像精美机械腕表一样托举曲面镜面温控器，彻底消解传统暖通工程设备的塑料丑感",
+      "craft_materials": [
+        "100%无塑FSC再生纸",
+        "模压纸纤维底座",
+        "大豆油墨印刷",
+        "纸质易撕封"
+      ],
+      "aesthetic_takeaway": "Nest开创了“把丑陋墙壁工程件变成苹果级家居珠宝”的包装范式，至今无人超越。",
+      "anti_pattern_avoided": "避免传统温控器瓦楞纸箱配复杂接线图封面。"
+    },
+    {
+      "id": "I04-042",
+      "rank": 42,
+      "project_name": "Usmile P20 / Y10 Smart Oral Care Gift Packaging",
+      "brand": "usmile (笑容加)",
+      "studio_or_designer": "usmile Design Center",
+      "source_platform": "Red Dot / ZCOOL 站酷",
+      "year_or_award": "2023-2024 站酷精选/红点设计系",
+      "region": "中国",
+      "box_structure": "书本式莫兰迪色硬质礼盒",
+      "style_archetype": "轻奢个护美学风",
+      "palette": {
+        "ground_hex": "#E7DFD5",
+        "secondary_hex": "#C8BEB0",
+        "accent_hex": "#2E3A36",
+        "ink_hex": "#1E1C1A",
+        "ratio": "70:18:6:6"
+      },
+      "typography": {
+        "hierarchy": "纤细优雅英文标 / 温柔中文卖点",
+        "font_style": "现代轻盈无衬线",
+        "scale_ratio": "1:0.42:0.22"
+      },
+      "layout": {
+        "grid_type": "美妆礼盒柔和对称网格",
+        "whitespace_pct": 64,
+        "focal_pct": 28,
+        "margin_pct": 10
+      },
+      "hero_visual": "摒弃医疗牙膏感，借美妆护肤品柔和大地色与礼盒结构打造日常口腔美学仪式",
+      "craft_materials": [
+        "细纹触感艺术特种纸",
+        "精致烫哑金字",
+        "纸浆/吸塑环保替换内托",
+        "分格刷头小礼盒"
+      ],
+      "aesthetic_takeaway": "口腔护理小家电借美妆礼盒化视觉成功从日用百货迈入高毛利个人护理礼品赛道。",
+      "anti_pattern_avoided": "避免医院诊所风蓝白大字与牙齿X光结构示意图。"
+    },
+    {
+      "id": "I04-043",
+      "rank": 43,
+      "project_name": "MUJI Household Small Electronics Minimalist Box",
+      "brand": "MUJI (无印良品)",
+      "studio_or_designer": "MUJI Design Advisory Board",
+      "source_platform": "Good Design Award / Classic",
+      "year_or_award": "日式极简永恒标杆",
+      "region": "日本",
+      "box_structure": "原色未漂白瓦楞纸/素白硬盒",
+      "style_archetype": "无塑环保牛皮原浆风",
+      "palette": {
+        "ground_hex": "#EFECE6",
+        "secondary_hex": "#CFC9BE",
+        "accent_hex": "#7A1F24",
+        "ink_hex": "#2A2825",
+        "ratio": "78:14:3:5"
+      },
+      "typography": {
+        "hierarchy": "左上极简中文品名 / 极细单色产品图",
+        "font_style": "清晰日式黑体/无衬线",
+        "scale_ratio": "1:0.42:0.20"
+      },
+      "layout": {
+        "grid_type": "极端诚实留白瑞士网格",
+        "whitespace_pct": 72,
+        "focal_pct": 22,
+        "margin_pct": 11
+      },
+      "hero_visual": "极致“去品牌化”与零冗余装饰，只用黑白极简线稿与诚实材质静默融入任何生活空间",
+      "craft_materials": [
+        "再生未漂白纸板",
+        "单色环保墨",
+        "极简折纸缓冲内衬",
+        "零覆膜触感"
+      ],
+      "aesthetic_takeaway": "无印良品的至简法则：拿掉所有多余营销噪音后，诚实与安静本身就是顶级奢华。",
+      "anti_pattern_avoided": "避免高饱和色块与夸大广告标语争夺眼球。"
+    },
+    {
+      "id": "I04-044",
+      "rank": 44,
+      "project_name": "Panasonic Lamdash Palm-In Shaver Stone-Pulp Box",
+      "brand": "Panasonic",
+      "studio_or_designer": "Panasonic Design Team",
+      "source_platform": "Good Design Award (G-Mark) / Red Dot",
+      "year_or_award": "2023-2024 G-Mark Best 100 标杆",
+      "region": "日本",
+      "box_structure": "圆润鹅卵石感植物纤维无塑模压盒",
+      "style_archetype": "日式静奢生活器物风",
+      "palette": {
+        "ground_hex": "#DCD7CF",
+        "secondary_hex": "#BDB6AC",
+        "accent_hex": "#1B1B1D",
+        "ink_hex": "#1C1B19",
+        "ratio": "76:14:5:5"
+      },
+      "typography": {
+        "hierarchy": "极简压凹字标 / 素净单色腰封",
+        "font_style": "冷峻日系现代无衬线",
+        "scale_ratio": "1:0.40:0.20"
+      },
+      "layout": {
+        "grid_type": "自然石头同构居中构图",
+        "whitespace_pct": 72,
+        "focal_pct": 24,
+        "margin_pct": 11
+      },
+      "hero_visual": "为海岩纹理掌心剃须刀打造如日式茶器般温润的无塑纤维盒，触感极其惊艳",
+      "craft_materials": [
+        "高质感植物纤维模塑",
+        "无覆膜触感",
+        "极简纸腰封",
+        "100%无塑料内托"
+      ],
+      "aesthetic_takeaway": "当产品外观取法自然（鹅卵石/海洋矿物）时，同源纤维模塑包装是最动人的叙事延伸。",
+      "anti_pattern_avoided": "避免冰冷黑塑吸塑盒破坏掌心理容产品的自然温润感。"
+    },
+    {
+      "id": "I04-045",
+      "rank": 45,
+      "project_name": "Ecovacs DEEBOT X-Series Eco-Handle Appliance Box",
+      "brand": "Ecovacs (科沃斯)",
+      "studio_or_designer": "Ecovacs Design Center",
+      "source_platform": "Red Dot / iF Design Award",
+      "year_or_award": "2023-2024 清洁家电包装标杆",
+      "region": "中国",
+      "box_structure": "高强环保原浆瓦楞大箱 + 模块化双层托盘",
+      "style_archetype": "无塑环保牛皮原浆风",
+      "palette": {
+        "ground_hex": "#D2C5B3",
+        "secondary_hex": "#2A2B2E",
+        "accent_hex": "#1E6FD9",
+        "ink_hex": "#1C1A17",
+        "ratio": "72:18:5:5"
+      },
+      "typography": {
+        "hierarchy": "精细正面单线渲染图 / 清晰提拉图标",
+        "font_style": "简洁工业无衬线",
+        "scale_ratio": "1:0.44:0.24"
+      },
+      "layout": {
+        "grid_type": "稳重大件分层网格",
+        "whitespace_pct": 60,
+        "focal_pct": 30,
+        "margin_pct": 9
+      },
+      "hero_visual": "克制单色工业线描配合坚固双侧抠手与再生纸浆角垫，传递科技清洁家电环保担当",
+      "craft_materials": [
+        "高强度环保瓦楞",
+        "纸浆模塑角护垫",
+        "低耗墨水性印刷",
+        "顶层极简上手指南"
+      ],
+      "aesthetic_takeaway": "高重量大箱同样可以通过“低耗墨线稿+充足留白”展现一线国际家电体面。",
+      "anti_pattern_avoided": "避免大箱体印满花花绿绿促销功能贴标与廉价胶带。"
+    },
+    {
+      "id": "I04-046",
+      "rank": 46,
+      "project_name": "Tineco Floor One Wash Smart Cleaner Minimalist Box",
+      "brand": "Tineco (添可)",
+      "studio_or_designer": "Tineco Design Team",
+      "source_platform": "Red Dot / iF Design Award",
+      "year_or_award": "2023-2024 智能洗地机标杆",
+      "region": "中国",
+      "box_structure": "洁净白灰瓦楞提箱 + 清晰配件格",
+      "style_archetype": "北欧温润家居美学风",
+      "palette": {
+        "ground_hex": "#F1F1EE",
+        "secondary_hex": "#26282B",
+        "accent_hex": "#0085CA",
+        "ink_hex": "#1A1B1D",
+        "ratio": "70:18:6:6"
+      },
+      "typography": {
+        "hierarchy": "清爽左上TINECO标 / 底部清洁图标带",
+        "font_style": "现代几何无衬线",
+        "scale_ratio": "1:0.44:0.24"
+      },
+      "layout": {
+        "grid_type": "现代清爽三分网格",
+        "whitespace_pct": 58,
+        "focal_pct": 32,
+        "margin_pct": 9
+      },
+      "hero_visual": "干净白灰底衬托洗地机修长机身与智能屏光环，附设独立清晰配件与清洁液收纳格",
+      "craft_materials": [
+        "FSC认证瓦楞纸板",
+        "环保哑面印刷",
+        "精密模块化纸隔槽",
+        "易提拉结构"
+      ],
+      "aesthetic_takeaway": "洗地机多配件（滚刷/滤芯/清洗液）最需要的是清爽井然的“独立纸格收纳逻辑”。",
+      "anti_pattern_avoided": "避免打开大箱后液体瓶与金属手柄磕碰混乱。"
+    },
+    {
+      "id": "I04-047",
+      "rank": 47,
+      "project_name": "Xiaomi Mi Smart Air Purifier Minimalist Kraft Box",
+      "brand": "Xiaomi",
+      "studio_or_designer": "Xiaomi Design Studio",
+      "source_platform": "iF / Pentawards Shortlist",
+      "year_or_award": "经典环保家电包装标杆",
+      "region": "中国",
+      "box_structure": "极简原色牛皮高强瓦楞直立箱",
+      "style_archetype": "无塑环保牛皮原浆风",
+      "palette": {
+        "ground_hex": "#CBB697",
+        "secondary_hex": "#2A2520",
+        "accent_hex": "#FFFFFF",
+        "ink_hex": "#1E1A16",
+        "ratio": "78:14:4:4"
+      },
+      "typography": {
+        "hierarchy": "左上微标 / 单色黑线净化器正视图",
+        "font_style": "MiSans",
+        "scale_ratio": "1:0.44:0.22"
+      },
+      "layout": {
+        "grid_type": "垂直建筑对称构图",
+        "whitespace_pct": 66,
+        "focal_pct": 26,
+        "margin_pct": 10
+      },
+      "hero_visual": "极低印刷成本的纯单色黑线稿印于高挺度原色牛皮箱上，干净克制却极富现代识别度",
+      "craft_materials": [
+        "高强五层未漂白牛皮瓦楞",
+        "单一黑色环保水性墨",
+        "免胶折卡减震",
+        "顶部易提拉双孔"
+      ],
+      "aesthetic_takeaway": "改写了中国大家电包装历史——原来最省钱的原色牛皮纸箱也能因为留白与好线条变高级。",
+      "anti_pattern_avoided": "避免五颜六色满版森林瀑布宣传彩照。"
+    },
+    {
+      "id": "I04-048",
+      "rank": 48,
+      "project_name": "Xiaomi One Paper Box Universal Folding System",
+      "brand": "Xiaomi",
+      "studio_or_designer": "Xiaomi Design Studio",
+      "source_platform": "iF Design Award / G-Mark",
+      "year_or_award": "iF & Good Design Award Winner",
+      "region": "中国",
+      "box_structure": "一张纸折叠无胶一体通用包装系统",
+      "style_archetype": "无塑环保牛皮原浆风",
+      "palette": {
+        "ground_hex": "#ECEAE4",
+        "secondary_hex": "#C8C3B8",
+        "accent_hex": "#FF6900",
+        "ink_hex": "#1C1B19",
+        "ratio": "76:14:5:5"
+      },
+      "typography": {
+        "hierarchy": "极简折痕导引线 / 底部品牌标",
+        "font_style": "MiSans",
+        "scale_ratio": "1:0.42:0.22"
+      },
+      "layout": {
+        "grid_type": "单张展开刀模几何网格",
+        "whitespace_pct": 68,
+        "focal_pct": 24,
+        "margin_pct": 9
+      },
+      "hero_visual": "仅用一张连续裁切瓦楞/卡纸同时折叠出外盒与内部缓冲夹槽，跨多品类大幅降本减塑",
+      "craft_materials": [
+        "单一纸材一张成型",
+        "零胶水零多余内衬",
+        "降低组装工时与废料",
+        "极简环保墨印"
+      ],
+      "aesthetic_takeaway": "结构减法的极致境界：把内衬、底座与外箱融为同一张纸的几何折叠诗学。",
+      "anti_pattern_avoided": "避免小配件盒内嵌套3-4个独立塑料及硬卡内件。"
+    },
+    {
+      "id": "I04-049",
+      "rank": 49,
+      "project_name": "One iOS Lightning Portable Charger Urban Box",
+      "brand": "One",
+      "studio_or_designer": "Featured Designer (POTW)",
+      "source_platform": "Packaging of the World",
+      "year_or_award": "Packaging of the World Featured",
+      "region": "国际",
+      "box_structure": "超薄城市通勤卡片式抽屉小盒",
+      "style_archetype": "博朗德系功能极简风",
+      "palette": {
+        "ground_hex": "#F4F5F6",
+        "secondary_hex": "#1B1D20",
+        "accent_hex": "#FF4D4D",
+        "ink_hex": "#141618",
+        "ratio": "72:16:6:6"
+      },
+      "typography": {
+        "hierarchy": "极简超大数字1 / 纤细副标说明",
+        "font_style": "瑞士几何无衬线",
+        "scale_ratio": "1:0.48:0.24"
+      },
+      "layout": {
+        "grid_type": "都会极简几何居中网格",
+        "whitespace_pct": 64,
+        "focal_pct": 28,
+        "margin_pct": 10
+      },
+      "hero_visual": "纤薄如口香糖盒般的城市随身充电宝包装，强调日常口袋通勤的轻盈无感",
+      "craft_materials": [
+        "环保哑光白卡",
+        "精密薄型抽屉槽",
+        "局部专色红微点缀",
+        "无塑纸卡扣"
+      ],
+      "aesthetic_takeaway": "迷你随身3C配件包装应刻意做“薄”做“小”，强化轻巧随身第一触觉印象。",
+      "anti_pattern_avoided": "避免用过大的通用包装盒包裹超小应急电源。"
+    },
+    {
+      "id": "I04-050",
+      "rank": 50,
+      "project_name": "Lofree Touch / Retro Mini Desktop Fan Aesthetic Box",
+      "brand": "Lofree (洛斐)",
+      "studio_or_designer": "Lofree Design Lab",
+      "source_platform": "ZCOOL 站酷 / Red Dot",
+      "year_or_award": "2023-2024 站酷精选生活美学小家电",
+      "region": "中国",
+      "box_structure": "复古奶茶色天地盖硬盒 + 提手礼袋感",
+      "style_archetype": "日式静奢生活器物风",
+      "palette": {
+        "ground_hex": "#ECE3D5",
+        "secondary_hex": "#C8B8A2",
+        "accent_hex": "#B85D43",
+        "ink_hex": "#2A2420",
+        "ratio": "68:20:6:6"
+      },
+      "typography": {
+        "hierarchy": "复古精致衬线混排 / 留白治愈画风",
+        "font_style": "复古优雅无衬线",
+        "scale_ratio": "1:0.44:0.22"
+      },
+      "layout": {
+        "grid_type": "温和生活方式居中网格",
+        "whitespace_pct": 62,
+        "focal_pct": 30,
+        "margin_pct": 10
+      },
+      "hero_visual": "将桌面小风扇、温湿度计等琐碎配件统进奶茶杏与陶土棕治愈礼盒，颜值即桌面生产力",
+      "craft_materials": [
+        "FSC棉感暖米特种纸",
+        "低饱和专色套印",
+        "微压凸复古轮廓",
+        "双层稳固纸内托"
+      ],
+      "aesthetic_takeaway": "传统工具型小家电（风扇/台灯）一旦切换为治愈奶茶大地色系，立刻获得社交平台自传播力。",
+      "anti_pattern_avoided": "避免清凉薄荷绿水流气泡廉价暑期促销画风。"
+    }
+  ]
+}

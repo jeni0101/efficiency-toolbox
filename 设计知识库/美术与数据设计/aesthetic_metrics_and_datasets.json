@@ -1,0 +1,895 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-25",
+  "domain": "Design, Art Data Science, Print Engineering & Quantifiable Aesthetic Algorithms",
+  "target_runtime": "C# 5 (.NET Framework 4.8 / GDI+ / WPF, no unsafe) zero-dependency pure-math evaluator",
+  "datasets_catalog": [
+    {
+      "id": "DS-AVA",
+      "name": "AVA (Aesthetic Visual Analysis)",
+      "domain": "photography_aesthetics",
+      "authors_and_venue": "Murray, Marchesotti & Perronnin, CVPR 2012",
+      "source": "DPChallenge.com",
+      "scale": "~255,000 images (250k+); 78–500+ human votes per image",
+      "score_and_labels": {
+        "aesthetic_score": "1–10 vote distribution (mean μ and std σ; binary high/low split often μ > 5+σ vs μ < 5-σ)",
+        "semantic_tags": "66 semantic challenge categories (portraits, macro, architecture, landscape, etc.)",
+        "style_attributes": 14,
+        "style_examples": [
+          "Complementary Colors",
+          "Duotones",
+          "HDR",
+          "Motion Blur",
+          "Silhouette",
+          "Long Exposure",
+          "Macro",
+          "Soft Focus"
+        ]
+      },
+      "key_aesthetic_findings": [
+        "高审美图像在光影、色彩与构图三类经典摄影原则上呈现强统计聚集。",
+        "投票分布的方差 σ 本身反映了主观争议度，包装视觉应追求高 μ 低 σ（大众共识高质感）。",
+        "互补色、双色调、浅景深软焦与清晰主体分离是高分图像最稳定的低层特征。"
+      ],
+      "engine_application": "作为 D1(构图)、D4(色彩和谐)、D8(动态范围/过曝死黑检出) 的先验权重参考，并用“低争议度高质感”约束商业包装。"
+    },
+    {
+      "id": "DS-WIKIART",
+      "name": "WikiArt (ArtGAN Release)",
+      "domain": "fine_art_style",
+      "authors_and_venue": "Tan et al., ICIP 2016 / ArtGAN 2017",
+      "source": "WikiArt.org",
+      "scale": "~80,020–81,444 artworks across 1,119 artists",
+      "score_and_labels": {
+        "styles": "27 art styles (fully annotated across ~80k images: Baroque, Impressionism, Minimalism, Pop Art, Art Nouveau, Cubism, etc.)",
+        "genres": "10–11 genres (~60k annotated: landscape, portrait, still life, genre painting, etc.)",
+        "artists": "1,119 artists (~20k heavily represented artist annotations; common subsets use 129 primary classes)"
+      },
+      "key_aesthetic_findings": [
+        "艺术流派在色彩饱和度、笔触高频能量与构图平衡上存在可量化指纹（如极简主义低熵低饱和、波普艺术高对比纯色块、巴洛克强明暗对比）。",
+        "包装设计中“风格原型（Style Archetype）”可直接映射为色域分布与纹理频谱约束。"
+      ],
+      "engine_application": "用于建立包装风格原型的色彩与纹理先验（避免风格漂移与廉价混搭）。"
+    },
+    {
+      "id": "DS-BAM",
+      "name": "BAM (Behance Artistic Media)",
+      "domain": "contemporary_design_media",
+      "authors_and_venue": "Wilber et al., ICCV 2017 (Adobe Research & Cornell Tech)",
+      "source": "Behance.net portfolios",
+      "scale": "~65M raw images; ~2.5M auto-labeled (20 binary attributes); 393,000 human-verified; 74,000 with short text captions",
+      "score_and_labels": {
+        "media_attributes": [
+          "3D computer graphics",
+          "Comics",
+          "Oil painting",
+          "Pen & ink",
+          "Pencil sketches",
+          "Vector art",
+          "Watercolor"
+        ],
+        "other_facets": "Content/object classes + Emotion/mood attributes"
+      },
+      "key_aesthetic_findings": [
+        "设计作品与自然照片的底层统计分布显著不同：矢量平面具有更锐利的阶跃边缘与更少中间过渡色。",
+        "情绪属性（Mood）与介质（Media）共同决定消费者对品类的第一印象。"
+      ],
+      "engine_application": "区分“照片写实主视觉”与“矢量插画/3D渲染”两套负空间与边缘密度阈值，避免对矢量包装误判为过锐。"
+    },
+    {
+      "id": "DS-AADB",
+      "name": "AADB (Aesthetics and Attributes Database)",
+      "domain": "attribute_aesthetic_ranking",
+      "authors_and_venue": "Kong, Shen, Lin, Měch & Fowlkes, ECCV 2016",
+      "source": "Flickr (train 8,500 / val 500 / test 1,000)",
+      "scale": "10,000 RGB photos with 1–5 overall score + rater ID tracking",
+      "score_and_labels": {
+        "attributes_count": 11,
+        "signed_attributes_9": [
+          "Balancing Element",
+          "Color Harmony",
+          "Interesting Content",
+          "Shallow Depth of Field (DOF)",
+          "Good Lighting",
+          "Motion Blur",
+          "Object Emphasis",
+          "Rule of Thirds",
+          "Vivid Color"
+        ],
+        "binary_attributes_2": [
+          "Repetition",
+          "Symmetry"
+        ]
+      },
+      "key_aesthetic_findings": [
+        "将抽象“美感”解耦为 11 个可解释摄影属性，且区分正/负/无影响。",
+        "Object Emphasis、Good Lighting、Color Harmony 与 Balancing Element 是跨品类最稳定正向因子；无意 Motion Blur 强烈负相关。"
+      ],
+      "engine_application": "直接构成 100 分量化评分卡的核心构图与平衡维度（D1、D2、D4）。"
+    },
+    {
+      "id": "DS-PARA",
+      "name": "PARA (Personalized Image Aesthetics Assessment with Rich Attributes)",
+      "domain": "personalized_aesthetics",
+      "authors_and_venue": "Yang et al., CVPR 2022",
+      "source": "Curated multi-scene dataset rated by 438 subjects",
+      "scale": "31,220 images with rich multi-dimensional annotations and desensitized user profiles",
+      "score_and_labels": {
+        "image_oriented_objective_9": [
+          "Composition",
+          "Color",
+          "Light",
+          "Content Quality",
+          "Depth of Field",
+          "Object Emphasis",
+          "Aesthetics Score",
+          "Quality Score",
+          "Scene Category"
+        ],
+        "human_oriented_subjective_4": [
+          "Emotion",
+          "Interest (content preference & willingness to share)",
+          "Difficulty (difficulty of judgment)",
+          "Aesthetic (personalized aesthetic score)"
+        ]
+      },
+      "key_aesthetic_findings": [
+        "技术质量（Quality Score）与审美评分（Aesthetics Score）解耦：清晰无噪是必要条件但非充分条件。",
+        "高传播性设计（willingness to share）往往在清晰主题、适度判断难度与明确情绪调性之间取得平衡。"
+      ],
+      "engine_application": "启发“基础技术合格线（对比度/清晰度/印刷安全）”与“高阶审美加分项（平衡/留白/调性）”分层计分及反垃圾扣分机制。"
+    },
+    {
+      "id": "DS-TAD66K",
+      "name": "TAD66K (Theme and Aesthetics Dataset 66K)",
+      "domain": "theme_oriented_aesthetics",
+      "authors_and_venue": "He et al., IJCAI 2022 (TANet)",
+      "source": "Multi-theme photography benchmark",
+      "scale": "~66,000–66,327 images across 47 popular themes; >1,200 effective annotations per image on average",
+      "score_and_labels": {
+        "themes": 47,
+        "criteria": "Theme-specific evaluation criteria pairing semantic theme with aesthetic distributions"
+      },
+      "key_aesthetic_findings": [
+        "不存在“放之四海而皆准”的单一构图/饱和度阈值：不同主题/品类具有显著差异的审美权重。",
+        "极简护肤包装与国潮节令礼盒、电竞外设的理想负空间、明度基调与饱和度上限必须按主题动态参数化。"
+      ],
+      "engine_application": "为量化评分引擎引入 `style_preset` / `industry_profile` 参数化阈值覆盖表（如留白区间、色相簇数、TAC上限）。"
+    },
+    {
+      "id": "DS-LAION-AESTHETICS",
+      "name": "LAION-Aesthetics V2",
+      "domain": "web_scale_generative_quality",
+      "authors_and_venue": "LAION / Christoph Schuhmann et al., 2022",
+      "source": "Filtered from LAION-5B using CLIP ViT-L/14 (768-d) + 5-layer MLP",
+      "scale": "Subsets filtered at thresholds 6.0+, 6.5+ (high-aesthetic training backbone for diffusion models), 7.0+",
+      "score_and_labels": {
+        "predictor_architecture": "CLIP ViT-L/14 embedding (768) -> Linear(768,1024) -> 128 -> 64 -> 16 -> 1 (MSE regression)",
+        "training_mix": "SAC (Simulacra Aesthetic Captions) + LAION-Logos + AVA dataset",
+        "score_scale": "1–10 predicted aesthetic score"
+      },
+      "key_aesthetic_findings": [
+        "6.5+ 阈值能显著过滤网页垃圾图、低质文字水印图与失衡构图；LAION-Logos 项强化了对版式与图形文字干净度的敏感度。",
+        "纯靠神经网络黑盒易产生“AI油腻高饱和HDR偏好”，因此包装引擎必须用确定性排版/印刷/对比度规则反制 AI 垃圾感。"
+      ],
+      "engine_application": "确立 AI 生成主视觉后置质检思路：反塑料高光、反杂乱文字水印、强约束留白与可读性。"
+    },
+    {
+      "id": "DS-CRELLO",
+      "name": "Crello (Canvas Graphic Design Dataset)",
+      "domain": "vector_graphic_design",
+      "authors_and_venue": "Yamaguchi, ICCV 2021 (CanvasVAE)",
+      "source": "crello.com (VistaCreate)",
+      "scale": "23,182 clean single-page vector templates (train 18,714 / val 2,316 / test 2,331; HuggingFace cyberagent/crello ~23.3k)",
+      "score_and_labels": {
+        "element_cap": "Filtered to <= 50 ordered visual elements per canvas (preserving z-order)",
+        "attributes": ["left", "top", "width", "height", "opacity", "color", "angle", "text/font", "pre-rendered shape/image"],
+        "metadata_hierarchy": ["group (social/blog/print)", "format (IG post/banner/postcard)", "category (topic/domain)"]
+      },
+      "key_aesthetic_findings": [
+        "商业级单页平面设计的有效元素层级通常克制且具备明确 z-order（背景 -> 衬底/装饰 -> 主视觉 -> 文本 -> 标识）。",
+        "旋转角 angle 绝大多数为 0°（正交网格对齐），随意微倾斜是业余排版典型标志。"
+      ],
+      "engine_application": "约束包装正面与软件卡片的图层 z-order 结构、元素上限及 0° 正交基准对齐规则。"
+    },
+    {
+      "id": "DS-CGL",
+      "name": "CGL-Dataset (CGL-GAN)",
+      "domain": "ecommerce_poster_layout",
+      "authors_and_venue": "Zhou et al., IJCAI 2022 (arXiv:2205.00303)",
+      "source": "E-commerce advertising posters",
+      "scale": "60,548 manually annotated poster-layout training pairs",
+      "score_and_labels": {
+        "element_types_4": ["logo", "text", "underlay", "embellishment"],
+        "key_mechanism": "Global semantic + visual saliency/composition conditioning to avoid occluding hero product"
+      },
+      "key_aesthetic_findings": [
+        "所有高转化电商/包装海报可归约为 4 类功能图元：标识、文字、衬底（Underlay）、装饰（Embellishment）。",
+        "当文字必须置于复杂背景之上时，衬底（半透明蒙层/胶囊/色带）是保证可读性的标准工程解。"
+      ],
+      "engine_application": "直接定义包装引擎的 4 类布局元素类型与自动衬底触发策略（背景方差 σ_bg 超阈值时插入 scrim/underlay）。"
+    },
+    {
+      "id": "DS-POSTERLAYOUT",
+      "name": "PKU PosterLayout",
+      "domain": "content_aware_layout",
+      "authors_and_venue": "Hsu et al., CVPR 2023",
+      "source": "Real-world commercial posters with non-empty canvases",
+      "scale": "9,974 poster-layout pairs + 905 non-empty image canvases",
+      "score_and_labels": {
+        "graphic_metrics": ["Val↑ (validity)", "Ove↓ (non-underlay IoU overlap)", "Ali↓ (non-alignment)", "Undl↑ / Unds↑ (underlay effectiveness)"],
+        "content_aware_metrics": ["Uti↑ (non-salient area utilization)", "Occ↓ (salient object occlusion)", "Rea↓ (text unreadability over textured background)"]
+      },
+      "key_aesthetic_findings": [
+        "首次将平面评价严格拆分为“几何结构指标（Graphic）”与“内容感知指标（Content-Aware）”。",
+        "优质版式同时满足低重叠 Ove、低错位 Ali、低遮挡 Occ、低不可读 Rea 与高非显著区利用 Uti。"
+      ],
+      "engine_application": "直接映射为 D6（对齐熵与防重叠）与 D7（显著性避让）及 D5（文字背景杂乱度 Rea）的核心数学公式。"
+    },
+    {
+      "id": "DS-PUBLAYNET",
+      "name": "PubLayNet",
+      "domain": "document_layout",
+      "authors_and_venue": "Zhong et al., ICDAR 2019 (IBM)",
+      "source": "PubMed Central open-access scientific articles",
+      "scale": "~360,000 document page images",
+      "score_and_labels": {
+        "classes_5": ["text", "title", "list", "table", "figure"]
+      },
+      "key_aesthetic_findings": [
+        "高度结构化文档遵循严格栏网格、标题-正文层级对比与图文分离边界，对齐容差极小。"
+      ],
+      "engine_application": "指导包装背面成分表/参数表与插件 UI 参数面板的表格/列表排版节奏。"
+    },
+    {
+      "id": "DS-DOCLAYNET",
+      "name": "DocLayNet",
+      "domain": "multi_domain_document_layout",
+      "authors_and_venue": "IBM Research, KDD 2022",
+      "source": "Financial reports, patents, manuals, legal texts, tenders, science",
+      "scale": "80,863 manually hand-annotated pages",
+      "score_and_labels": {
+        "classes_11": [
+          "Caption",
+          "Footnote",
+          "Formula",
+          "List-item",
+          "Page-footer",
+          "Page-header",
+          "Picture",
+          "Section-header",
+          "Table",
+          "Text",
+          "Title"
+        ]
+      },
+      "key_aesthetic_findings": [
+        "真实商业文档（说明书、财报、法规页）依赖清晰的页眉/页脚/章节标题/脚注 4 层辅助骨架降低信息负荷。"
+      ],
+      "engine_application": "指导包装合规信息区（法规/净含量/条码脚注）与软件窗口 Header/Toolbar/Inspector/Footer 四层分区。"
+    },
+    {
+      "id": "DS-RICO",
+      "name": "Rico",
+      "domain": "mobile_ui_layout",
+      "authors_and_venue": "Deka et al., UIST 2017",
+      "source": "Android mobile applications",
+      "scale": "72,000+ unique UI screens and view hierarchies",
+      "score_and_labels": {
+        "content": "Screenshots, view hierarchies, user interaction traces"
+      },
+      "key_aesthetic_findings": [
+        "移动端高可用界面强依赖一致的间距韵律（4px/8px 基准网格）、明确的主操作锚点与可预测的导航区。"
+      ],
+      "engine_application": "提供插件工具栏/侧栏控件密度与 4/8px 网格间距规范。"
+    },
+    {
+      "id": "DS-CLAY",
+      "name": "CLAY",
+      "domain": "denoised_ui_layout",
+      "authors_and_venue": "Li et al., CHI 2022",
+      "source": "Denoised and human-annotated subset of Rico",
+      "scale": "59,555 human-annotated mobile screen layouts",
+      "score_and_labels": {
+        "classes": "Up to 24 UI element types (buttons, cards, lists, images, inputs, icons, labels, etc.)"
+      },
+      "key_aesthetic_findings": [
+        "原始抓取 UI 存在大量边界框噪音与重叠，清洗后强调控件语义清晰、容器边距统一与文本不溢出。"
+      ],
+      "engine_application": "指导插件 UI 状态组件（输入框、卡片、下拉、主次按钮）的一致圆角与内边距 token。"
+    },
+    {
+      "id": "DS-WEBUI",
+      "name": "WebUI",
+      "domain": "web_ui_layout",
+      "authors_and_venue": "Wu et al., CHI 2023",
+      "source": "Automatically rendered web pages across viewports",
+      "scale": "400,000 rendered web pages with DOM/style metadata",
+      "score_and_labels": {
+        "content": "Multi-viewport screenshots, computed CSS boxes, typography/color/hierarchy metadata"
+      },
+      "key_aesthetic_findings": [
+        "桌面端高分辨率界面的信息清晰度与留白呼吸感、表单组对齐及排版字重阶梯高度相关。"
+      ],
+      "engine_application": "直接支撑 `ui_aesthetic_tokens` 中的桌面工具窗尺寸、字号阶梯、留白比与分层灰阶。"
+    },
+    {
+      "id": "DS-ODONOVAN-COLOR",
+      "name": "Adobe Kuler & COLOURLovers Color Compatibility Dataset",
+      "domain": "color_palette_compatibility",
+      "authors_and_venue": "O'Donovan, Agarwala & Hertzmann, ACM SIGGRAPH 2011",
+      "source": "Adobe Kuler + COLOURLovers",
+      "scale": "Adobe Kuler: 104,426 5-color themes (46,137 filtered with >=2 ratings; 327,381 ratings from 22,376 users); COLOURLovers: 383,938 subset themes (from 1.6M raw)",
+      "score_and_labels": {
+        "palette_size": "Primarily 5-color ordered themes",
+        "metrics": "Explicit 1–5 star ratings (Kuler); views v and hearts/likes h (COLOURLovers); LASSO regression features in CIELAB/HSV"
+      },
+      "key_aesthetic_findings": [
+        "真实高赞配色并不死板贴合教科书几何角度，往往呈现“主色克制低/中饱和 + 明度阶梯明显 + 少量强调色提亮”的统计规律。",
+        "CIELAB 空间中的明度跨度与成对色差分布比单纯色相角更能预测用户评分。"
+      ],
+      "engine_application": "在 D4 色彩和谐度计算中同时结合 Matsuda 色相模板、明度阶梯差、饱和度收敛与 60-30-10 面积配比。"
+    },
+    {
+      "id": "DS-DESIGNSCAPE",
+      "name": "DesignScape / Single-Page Graphic Layout Principles",
+      "domain": "layout_energy_optimization",
+      "authors_and_venue": "O'Donovan, Agarwala & Hertzmann, IEEE TVCG 2014 / CHI 2015",
+      "source": "Curated single-page graphic designs + crowdsourced rankings",
+      "scale": "Empirical energy model over alignment, balance, white space, overlap, scale & visual flow",
+      "score_and_labels": {
+        "energy_terms": ["Alignment", "Visual Balance", "White Space", "Overlap", "Text Size/Importance", "Margins"]
+      },
+      "key_aesthetic_findings": [
+        "对齐（Alignment）、平衡（Balance）、负空间（White Space）与边距（Margin）可全部表述为连续可微的几何能量函数。",
+        "无需深度学习推理即可在毫秒级完成版式打分与自动微调。"
+      ],
+      "engine_application": "为 C# 零依赖评分引擎提供纯几何能量函数范式。"
+    },
+    {
+      "id": "DS-FOP-EYETRACKING",
+      "name": "Front-of-Pack Retail Eye-Tracking & Shelf Attention Benchmarks",
+      "domain": "packaging_visual_saliency",
+      "authors_and_venue": "Aggregated industry/academic studies (Tobii/EyeSee/RealEye POP literature)",
+      "source": "In-store & virtual shelf eye-tracking experiments",
+      "scale": "Cross-category POP visual fixation benchmarks (TTFF, Dwell Time, Scan Path)",
+      "score_and_labels": {
+        "metrics": ["Time to First Fixation (TTFF)", "Fixation Duration / Dwell Time", "Scan Path / Order of Fixation"],
+        "attention_windows": "2–3s overall shelf capture; ~1.5s brand+variant recognition cliff before cognitive overload"
+      },
+      "key_aesthetic_findings": [
+        "Layer 1 (1–2m): 强对比色块/独特轮廓实现 Pattern Interrupt（打断视觉惯性）。",
+        "Layer 2 (50–80cm, <=1.5s): 必须瞬间识别品牌名 + 品类/风味变体，否则发生认知放弃。",
+        "Layer 3 (驻留阶段): 利益点/卖点图标与合规信息仅在获得停留后被阅读，过重会干扰前两层。"
+      ],
+      "engine_application": "作为 D7 显著性三层扫描路径验证规则（L1 > L2 > L3 显著度递减）与反花哨角标扣分依据。"
+    }
+  ],
+  "color_and_print_reference_systems": {
+    "perceptual_color_systems": [
+      {
+        "system": "Munsell Color System",
+        "origin": "USA (Albert H. Munsell)",
+        "structure": "10 base hue sectors (5 principal + 5 intermediate, 100 fine steps); Value 0–10; Chroma",
+        "use_case": "工业级色彩校准、农业与制造业等距视觉阶梯"
+      },
+      {
+        "system": "PCCS (Practical Color Co-ordinate System)",
+        "origin": "Japan Color Research Institute, 1964",
+        "structure": "24 perceptually equidistant hues × 12 chromatic tones (vivid, bright, strong, deep, light, soft, dull, dark, pale, light grayish, grayish, dark grayish) + achromatic scale",
+        "use_case": "包装与商业视觉“同色调和谐（Tone-in-Tone）”与“同色相和谐（Hue-in-Hue）”快速配色"
+      },
+      {
+        "system": "NCS (Natural Color System)",
+        "origin": "Sweden / Europe (based on Hering opponent-color theory)",
+        "structure": "40 hues across Y/R/B/G quadrants; blackness (s) & chromaticness (c); 1,950 classic standard colors (modern expanded 2,050+)",
+        "use_case": "建筑、工业设计、高端极简包装材质与涂料对色"
+      },
+      {
+        "system": "Pantone (PMS) & Extended Gamut (ECG)",
+        "origin": "Pantone LLC",
+        "structure": "Standard 4-color CMYK simulates only ~55%–60% of solid PMS library within tight tolerances; 7-color CMYK+OGV (Extended Gamut Coated) covers ~85%–90%",
+        "use_case": "品牌专色与高端包装印刷（当 CMYK 模拟 ΔE00 > 3.5 时必须启用第5/6专色版）"
+      }
+    ],
+    "print_standards": {
+      "iso_standard": "ISO 12647-2 (Offset lithography, e.g., PSOcoated v3 / Fogra51); Flexo: ISO 12647-6; Gravure: ISO 12647-4",
+      "delta_e_2000_tolerances": {
+        "luxury_imperceptible": "< 1.0",
+        "commercial_brand_match": "1.0–2.0",
+        "spot_ink_mandatory_trigger": "> 3.5"
+      },
+      "cmyk_tac_limits_pct": {
+        "uncoated_kraft_recycled": 240,
+        "uncoated_offset_packaging": 280,
+        "standard_coated_fbb": 300,
+        "luxury_coated_high_density": 320
+      },
+      "packaging_box_standards": {
+        "FEFCO_corrugated": [
+          {"code": "0201", "name": "RSC Regular Slotted Carton", "use": "标准电商外箱/运输箱"},
+          {"code": "0427", "name": "Folder-Style Mailer (E-commerce Mailer)", "use": "免胶水带双侧翼飞机盒/订阅礼盒"}
+        ],
+        "ECMA_folding_carton": [
+          {"code": "A01", "name": "Open-ended Sleeve", "use": "无盖抽拉套筒"},
+          {"code": "A10/A15/A20", "name": "Tuck-End Series (STE / RTE)", "use": "双插盒/反插盒（化妆品、3C配件、茶饮主流）"},
+          {"code": "A60", "name": "Crash-Lock / Automatic Bottom", "use": "自动扣底盒（承重/快装产线）"},
+          {"code": "B00", "name": "Unglued Rectangular Trays / Telescopic", "use": "天地盖/无胶托盘"},
+          {"code": "C00/D00", "name": "Non-rectangular (Hex/Tri/Curved)", "use": "异形礼盒"},
+          {"code": "E00/F00/X00", "name": "Display / Integrated Partitions / Auxiliaries", "use": "陈列盒/内置卡槽/挂钩附件"}
+        ]
+      }
+    },
+    "contrast_formulas": {
+      "wcag_2_1": {
+        "linearize": "if c <= 0.04045 then c/12.92 else ((c+0.055)/1.055)^2.4",
+        "relative_luminance": "L = 0.2126*R + 0.7152*G + 0.0722*B",
+        "contrast_ratio": "CR = (max(L1,L2) + 0.05) / (min(L1,L2) + 0.05)",
+        "thresholds": {"AA_large_and_UI": 3.0, "AA_body": 4.5, "AAA_body": 7.0}
+      },
+      "apca_0_0_98G_4g": {
+        "constants": {
+          "mainTRC": 2.4,
+          "sRco": 0.2126729,
+          "sGco": 0.7151522,
+          "sBco": 0.0721750,
+          "blkThrs": 0.022,
+          "blkClmp": 1.414,
+          "deltaYmin": 0.0005,
+          "normBG": 0.56,
+          "normTXT": 0.57,
+          "revTXT": 0.62,
+          "revBG": 0.65,
+          "scaleBoW": 1.14,
+          "scaleWoB": 1.14,
+          "loBoWoffset": 0.027,
+          "loWoBoffset": 0.027,
+          "loClip": 0.1
+        },
+        "formula_steps": [
+          "Ys = sRco * (R/255)^mainTRC + sGco * (G/255)^mainTRC + sBco * (B/255)^mainTRC",
+          "if Ys <= blkThrs: Ys = Ys + (blkThrs - Ys)^blkClmp",
+          "if |Ybg - Ytxt| < deltaYmin: return Lc = 0",
+          "if Ybg > Ytxt (BoW / dark-on-light): Sapc = (Ybg^normBG - Ytxt^normTXT) * scaleBoW; Lc = (Sapc < loClip ? 0 : Sapc - loBoWoffset) * 100",
+          "else (WoB / light-on-dark): Sapc = (Ybg^revBG - Ytxt^revTXT) * scaleWoB; Lc = (Sapc > -loClip ? 0 : Sapc + loWoBoffset) * 100"
+        ],
+        "thresholds": {
+          "preferred_body_text": 90,
+          "minimum_body_text": 75,
+          "minimum_large_or_subfluent_text": 60,
+          "minimum_large_ui_or_bold_titles": 45,
+          "minimum_non_text_icons_dividers": 30
+        }
+      }
+    }
+  },
+  "matsuda_harmony_templates": [
+    {
+      "id": "i",
+      "name": "i 型（单色窄扇区 / Monochromatic）",
+      "description": "单一极窄色相扇区，适合极简护肤、科技硬件、茶礼与高定单色系包装。",
+      "sectors": [
+        { "center_offset_deg": 0.0, "width_pct_of_360": 5.0, "width_deg": 18.0, "half_width_deg": 9.0 }
+      ],
+      "harmony_character": "极致克制、高级统一、零视觉噪点",
+      "recommended_packaging_sectors": ["护肤院线", "消费电子", "极简茶礼"]
+    },
+    {
+      "id": "V",
+      "name": "V 型（类比宽扇区 / Analogous）",
+      "description": "单一较宽连续色相扇区，允许自然明暖渐变（如大地色系、茶棕系、森林绿系）。",
+      "sectors": [
+        { "center_offset_deg": 0.0, "width_pct_of_360": 26.0, "width_deg": 93.6, "half_width_deg": 46.8 }
+      ],
+      "harmony_character": "温和自然、情绪连续、耐看且富有层次",
+      "recommended_packaging_sectors": ["香氛", "咖啡", "有机食品", "中式糕点"]
+    },
+    {
+      "id": "L",
+      "name": "L 型（正交双扇区 / Compound Orthogonal）",
+      "description": "宽主扇区 + 90° 偏移窄点缀扇区，兼具整体统一与微妙碰撞。",
+      "sectors": [
+        { "center_offset_deg": 0.0, "width_pct_of_360": 22.0, "width_deg": 79.2, "half_width_deg": 39.6 },
+        { "center_offset_deg": 90.0, "width_pct_of_360": 5.0, "width_deg": 18.0, "half_width_deg": 9.0 }
+      ],
+      "harmony_character": "现代摩登、主次分明、带轻微视觉张力",
+      "recommended_packaging_sectors": ["新式茶饮", "精品零食", "设计感3C"]
+    },
+    {
+      "id": "I",
+      "name": "I 型（精准互补双窄扇区 / Strict Complementary）",
+      "description": "180° 对置的两个极窄色相扇区，对比鲜明但色相数量严格收敛。",
+      "sectors": [
+        { "center_offset_deg": 0.0, "width_pct_of_360": 5.0, "width_deg": 18.0, "half_width_deg": 9.0 },
+        { "center_offset_deg": 180.0, "width_pct_of_360": 5.0, "width_deg": 18.0, "half_width_deg": 9.0 }
+      ],
+      "harmony_character": "货架冲击力强、焦点瞬间锁定（注意控制 80:20 面积比防打架）",
+      "recommended_packaging_sectors": ["功能饮料", "精酿啤酒", "电竞外设"]
+    },
+    {
+      "id": "T",
+      "name": "T 型（半圆色盘 / Half-Disk Warm or Cool）",
+      "description": "占据半个色轮（180°），明确区分暖调家族或冷调家族。",
+      "sectors": [
+        { "center_offset_deg": 0.0, "width_pct_of_360": 50.0, "width_deg": 180.0, "half_width_deg": 90.0 }
+      ],
+      "harmony_character": "冷暖气质鲜明、包容度高（多插画/多原料食品常用）",
+      "recommended_packaging_sectors": ["农产干货", "节令综合礼盒", "糖果烘焙"]
+    },
+    {
+      "id": "Y",
+      "name": "Y 型（主宽+补窄 / Split Dominant-Accent Complementary）",
+      "description": "一个 93.6° 宽主色区配一个 180° 对向 18° 窄点缀色区，商业包装中最常用的黄金和谐型。",
+      "sectors": [
+        { "center_offset_deg": 0.0, "width_pct_of_360": 26.0, "width_deg": 93.6, "half_width_deg": 46.8 },
+        { "center_offset_deg": 180.0, "width_pct_of_360": 5.0, "width_deg": 18.0, "half_width_deg": 9.0 }
+      ],
+      "harmony_character": "稳重与活力的最佳平衡，点缀色天生不抢主调",
+      "recommended_packaging_sectors": ["全品类主流商业包装", "品牌UI主辅色系"]
+    },
+    {
+      "id": "X",
+      "name": "X 型（双宽互补 / Double-Wide Complementary）",
+      "description": "180° 对置的两个 93.6° 宽扇区，适合高表现力插画与节日冲击型包装。",
+      "sectors": [
+        { "center_offset_deg": 0.0, "width_pct_of_360": 26.0, "width_deg": 93.6, "half_width_deg": 46.8 },
+        { "center_offset_deg": 180.0, "width_pct_of_360": 26.0, "width_deg": 93.6, "half_width_deg": 46.8 }
+      ],
+      "harmony_character": "戏剧张力强、丰盛热闹（极易失控为花哨，需低明度或低饱和缓冲）",
+      "recommended_packaging_sectors": ["国潮彩妆", "年货节礼", "潮流IP联名"]
+    }
+  ],
+  "computable_aesthetic_rubric": {
+    "total_max_score": 100,
+    "score_formula": "FinalScore = Clamp(Sum(D1..D8) - Sum(TriggeredPenalties), 0, 100)",
+    "grades": [
+      { "grade": "S", "min_score": 90, "label": "大奖级/商业标杆" },
+      { "grade": "A", "min_score": 80, "label": "专业可交付" },
+      { "grade": "B", "min_score": 68, "label": "可用待精修" },
+      { "grade": "C", "min_score": 55, "label": "平庸/有明显硬伤" },
+      { "grade": "D", "min_score": 0, "label": "低质/土味警告（禁止直接出稿）" }
+    ],
+    "dimensions": [
+      {
+        "id": "D1",
+        "name": "构图与三分法/中心锚点",
+        "name_en": "Composition & Focal Placement",
+        "max_points": 14,
+        "dataset_basis": ["AVA", "AADB (Rule of Thirds, Object Emphasis, Symmetry)", "Datta 2006"],
+        "inputs": ["hero_bbox_norm (x,y,w,h) or saliency_centroid (cx,cy)", "layout_mode (asymmetric | symmetric)", "content_outer_margin_pct"],
+        "formula": "d_rot = min_{p in {(1/3,1/3),(2/3,1/3),(1/3,2/3),(2/3,2/3)}} sqrt((cx-p.x)^2 + (cy-p.y)^2); d_sym = sqrt((cx-0.5)^2 + (cy-0.46)^2); d_anchor = (layout_mode=='symmetric' ? d_sym : min(d_rot, 1.15*d_sym)); S_anchor = Clamp(1 - d_anchor / 0.30, 0, 1); S_margin = (margin_pct >= 0.05 && margin_pct <= 0.16) ? 1.0 : (margin_pct < 0.03 ? 0.0 : Clamp(1 - abs(margin_pct - 0.08)/0.12, 0.2, 1.0)); focal_area = hero.w * hero.h; S_scale = TriScore(focal_area, min=0.06, opt_lo=0.18, opt_hi=0.45, max=0.72); D1 = 14 * (0.50*S_anchor + 0.25*S_margin + 0.25*S_scale)",
+        "thresholds": {
+          "optimal_anchor_distance": "<= 0.08",
+          "optimal_margin_pct": "5%–16% (absolute floor 3%)",
+          "optimal_hero_area_pct": "18%–45%"
+        },
+        "csharp_zero_dep_notes": "纯浮点算术，无需第三方库；无明确 bbox 时使用灰度+边缘能量质心 (cx,cy)。"
+      },
+      {
+        "id": "D2",
+        "name": "视觉平衡与重心稳定度",
+        "name_en": "Visual Balance & Center-of-Mass Stability",
+        "max_points": 12,
+        "dataset_basis": ["AADB (Balancing Element)", "DesignScape (O'Donovan 2014)", "Ke 2006"],
+        "inputs": ["downsampled luminance/saliency mass grid M[y,x] (e.g. 64x64) or weighted rects"],
+        "formula": "Compute visual mass weight W(x,y) = Saliency(x,y) + 0.35*Chroma(x,y); sum_L, sum_R = mass left/right of x=0.5; sum_T, sum_B = mass top/bottom of y=0.46 (optical center); B_LR = 1 - |sum_L - sum_R| / max(sum_L + sum_R, 1e-5); B_TB = 1 - |sum_T - sum_B| / max(sum_T + sum_B, 1e-5); m_x = sum(x*W)/sum(W); m_y = sum(y*W)/sum(W); d_cm = sqrt((m_x-0.5)^2 + (m_y-0.46)^2); S_cm = Clamp(1 - d_cm / 0.25, 0, 1); D2 = 12 * (0.45*B_LR + 0.25*B_TB + 0.30*S_cm)",
+        "thresholds": {
+          "good_LR_symmetry": ">= 0.80",
+          "good_TB_optical_balance": ">= 0.72",
+          "max_allowed_cm_drift": "<= 0.12"
+        },
+        "csharp_zero_dep_notes": "将 Bitmap LockBits 降采样至 64x64 float[]，遍历 4096 像素耗时 < 1ms。"
+      },
+      {
+        "id": "D3",
+        "name": "负空间与覆盖率",
+        "name_en": "Negative Space & Coverage Ratio",
+        "max_points": 14,
+        "dataset_basis": ["Crello", "CGL-Dataset", "PosterLayout (Uti)", "DesignScape", "TAD66K"],
+        "inputs": ["canvas_area", "union_occupied_mask (elements or high-variance pixels)", "industry_style_preset"],
+        "formula": "Compute quiet-pixel ratio W_px = count(local_3x3_luma_std < 0.045 && sobel_mag < 0.08) / total_pixels; Compute layout whitespace W_box = 1 - union_area(foreground_bboxes) / canvas_area; W_eff = (has_bboxes ? 0.5*W_px + 0.5*W_box : W_px); S_ws = TrapezoidScore(W_eff, floor=ws_floor, opt_lo=ws_lo, opt_hi=ws_hi, ceil=ws_ceil); Compute Sobel edge density E = count(sobel_mag >= 0.15) / total_pixels; S_edge = TrapezoidScore(E, 0.005, 0.025, 0.13, 0.28); D3 = 14 * (0.75*S_ws + 0.25*S_edge)",
+        "thresholds": {
+          "minimal_luxury_packaging_ws": "40%–65% (floor 25%, ceil 85%)",
+          "mainstream_fmcg_packaging_ws": "25%–45% (floor 15%, ceil 72%)",
+          "ecommerce_promo_poster_ws": "15%–32% (floor 10%, ceil 55%)",
+          "software_ui_canvas_ws": "25%–45% (floor 18%, ceil 65%)",
+          "optimal_edge_density": "2.5%–13%"
+        },
+        "csharp_zero_dep_notes": "3x3 Sobel 与局部方差仅需单遍 int/float 数组卷积，零依赖实时计算。"
+      },
+      {
+        "id": "D4",
+        "name": "色彩和谐度与色域节制",
+        "name_en": "Color Harmony & Matsuda Template Fit",
+        "max_points": 15,
+        "dataset_basis": ["Cohen-Or 2006 (Matsuda i/V/L/I/T/Y/X)", "O'Donovan 2011 (Adobe Kuler & COLOURLovers)", "PCCS 12-tone"],
+        "inputs": ["HSV pixels (filtered S >= 0.12 && V >= 0.10) binned into 72 hue bins or quantized palette K<=8"],
+        "formula": "F_min = min_{m in {i,V,L,I,T,Y,X}, alpha in 0..358 step 2} [ sum_i w_i * S_i * min_arc_deg(H_i, sector(m, alpha)) / sum_i w_i ]; S_matsuda = Clamp(1 - F_min / 38.0, 0, 1); Let K_hue = count of hue clusters separated >= 25° each with area >= 3% of chromatic pixels; S_k = (K_hue <= 3 ? 1.0 : (K_hue == 4 ? 0.72 : Clamp(1 - (K_hue-3)*0.28, 0, 1))); Let sigma_SV = 0.5*std(S_accent) + 0.5*std(V_accent); S_pccs = Clamp(1 - max(0, sigma_SV - 0.18)/0.30, 0, 1); Let dom_ratio = top1_color_area + top2_color_area; S_603010 = Clamp((dom_ratio - 0.50) / 0.35, 0, 1); D4 = 15 * (0.45*S_matsuda + 0.25*S_k + 0.15*S_pccs + 0.15*S_603010)",
+        "thresholds": {
+          "matsuda_mean_deviation_deg": "<= 12° excellent, > 38° disharmonious",
+          "distinct_hue_clusters": "1–3 optimal, 4 acceptable, >=5 penalized",
+          "dominant_plus_secondary_area": ">= 85% (60-30-10 rule)"
+        },
+        "csharp_zero_dep_notes": "对 64x64 图像量化到 72 个色相桶，枚举 7 模板 × 180 旋转角共 1260 次轻量查表，耗时 < 2ms。"
+      },
+      {
+        "id": "D5",
+        "name": "排版层级与感知对比度",
+        "name_en": "Typography Hierarchy & Perceptual Contrast",
+        "max_points": 14,
+        "dataset_basis": ["WCAG 2.1", "APCA 0.0.98G-4g", "PubLayNet / DocLayNet", "Crello", "PosterLayout (Rea)"],
+        "inputs": ["text_elements[] (bbox, font_family, font_size_px, fg_rgb, avg_bg_rgb, bg_luma_std)"],
+        "formula": "For each text item t: compute WCAG CR_t and APCA |Lc_t|; item_read_t = 0.5*Clamp((CR_t-2.5)/(4.5-2.5),0,1) + 0.5*Clamp((|Lc_t|-45)/(75-45),0,1) (for large title >=24px use CR 3.0 / Lc 60 targets); bg_clean_t = Clamp(1 - max(0, bg_luma_std - 0.06)/0.14, 0, 1); S_read = area_or_weight_avg(0.70*item_read_t + 0.30*bg_clean_t); scale_ratio = max_size / min_body_size; S_scale = TrapezoidScore(scale_ratio, 1.10, opt_lo, opt_hi, max_scale); n_tiers = count_distinct_sizes(tol=10%); n_fonts = count_distinct_families; S_disc = (n_fonts <= 2 ? 1.0 : (n_fonts == 3 ? 0.65 : 0.25)) * (n_tiers >= 2 && n_tiers <= 4 ? 1.0 : (n_tiers == 1 ? 0.6 : Clamp(1-(n_tiers-4)*0.22, 0.2, 1))); D5 = 14 * (0.50*S_read + 0.25*S_scale + 0.25*S_disc)",
+        "thresholds": {
+          "body_contrast": "WCAG >= 4.5:1 AND APCA |Lc| >= 75 (90 preferred)",
+          "title_contrast": "WCAG >= 3.0:1 AND APCA |Lc| >= 60 (45 floor for huge bold)",
+          "scale_ratio_ui": "1.25–2.20",
+          "scale_ratio_packaging": "1.80–4.20",
+          "max_font_families": "<= 2 optimal, 3 max",
+          "bg_luma_std_under_text": "<= 0.06 clean, > 0.16 requires scrim/underlay"
+        },
+        "csharp_zero_dep_notes": "直接内联 APCA 0.0.98G-4g 全部 17 个常量与 Math.Pow，无任何外部字体解析库。"
+      },
+      {
+        "id": "D6",
+        "name": "网格对齐熵与防重叠",
+        "name_en": "Alignment Entropy & Collision Avoidance",
+        "max_points": 12,
+        "dataset_basis": ["PosterLayout (Ali, Ove, Val)", "LayoutGAN++", "RICO / CLAY / WebUI"],
+        "inputs": ["non_background_elements[] normalized rects (left, top, right, bottom, cx, cy, role)"],
+        "formula": "Collect 6 edge coords per element normalized to [0,1]; cluster vertical coords (L,cx,R) within eps=0.015 into bins of count c_j, compute normalized Shannon entropy H_x = -sum(p_j * ln(p_j)) / ln(max(N_edges,2)); similarly H_y; S_ent = 1 - 0.5*(H_x + H_y); Compute PosterLayout min misalignment Ali = avg_i min_{k!=i} min_edge_dist(i, k); S_ali = Clamp(1 - Ali / 0.045, 0, 1); Compute pairwise non-underlay IoU overlap Ove = max_or_avg(IoU(i,j)) excluding underlay-over-text pairs; S_ove = Clamp(1 - Ove / 0.06, 0, 1); Count unintended tilt angles (0 < |angle| % 90 < 15°); S_rot = Clamp(1 - 0.25*n_micro_tilt, 0, 1); D6 = 12 * (0.35*S_ent + 0.25*S_ali + 0.30*S_ove + 0.10*S_rot)",
+        "thresholds": {
+          "snap_tolerance_eps": "0.015 (1.5% of canvas dimension)",
+          "normalized_alignment_entropy": "<= 0.55 disciplined grid",
+          "non_underlay_overlap_IoU": "<= 0.01 clean, > 0.05 collision"
+        },
+        "csharp_zero_dep_notes": "矩形数组 O(N^2) 排序聚类，典型包装/UI 元素 N <= 50，耗时 < 0.1ms。"
+      },
+      {
+        "id": "D7",
+        "name": "显著性避让与3秒货架层级",
+        "name_en": "Saliency Avoidance & FOP 3-Second Hierarchy",
+        "max_points": 10,
+        "dataset_basis": ["CGL-Dataset", "PosterLayout (Occ, Uti)", "Eye-Tracking FOP 1.5s/3s Benchmarks"],
+        "inputs": ["hero_saliency_map S[y,x] in [0,1]", "text/logo/badge bboxes grouped by FOP layer (L1/L2/L3)"],
+        "formula": "Build zero-dep DoG/multi-scale contrast saliency map S = norm(0.45*Sobel + 0.30*|L-meanL| + 0.25*Sat) smoothed by 2-pass box blur + mild center prior (1 - 0.25*r^2); Compute hero occlusion Occ = mean(S[y,x] for (x,y) in Union(non_hero_text_and_badges)); S_occ = Clamp(1 - Occ / 0.40, 0, 1); Compute mean local contrast-salience proxy for Layer1 (Hero/Brand), Layer2 (Variant/Title), Layer3 (Claims/Compliance): S_hier = (E1 > E2 && E2 >= E3 ? 1.0 : (E1 > E3 ? 0.6 : 0.2)); Compute non-salient utility Uti (share of placed text/logo residing in S < 0.35); D7 = 10 * (0.45*S_occ + 0.30*S_hier + 0.25*Clamp(Uti/0.75,0,1))",
+        "thresholds": {
+          "hero_occlusion_Occ": "<= 0.12 excellent, <= 0.20 acceptable, > 0.35 severe",
+          "fop_hierarchy_rule": "Layer1 (Brand/Hero) > Layer2 (Variant/Product Name) >= Layer3 (Claims/Compliance)"
+        },
+        "csharp_zero_dep_notes": "两遍整数积分图 (Integral Image) 实现任意半径快速盒滤波与 DoG 显著图，零依赖 < 2ms。"
+      },
+      {
+        "id": "D8",
+        "name": "印刷工艺合规与色彩工程",
+        "name_en": "Print Production & Color Gamut Safety",
+        "max_points": 9,
+        "dataset_basis": ["ISO 12647-2 (ΔE00)", "CMYK TAC Standards", "Pantone CMYK vs ECG", "ECMA/FEFCO Bleed & Safe Zones"],
+        "inputs": ["pixels RGB[]", "substrate (uncoated_kraft | uncoated | coated_fbb | luxury_coated)", "trim_bleed_mm", "min_font_pt"],
+        "formula": "Convert sRGB to approximate CMYK with UCR/GCR: r'=R/255, g'=G/255, b'=B/255, K0=1-max(r',g',b'); k=Clamp(0.80*K0,0,1); C=(1-r'-k)/max(1-k,1e-4), M=(1-g'-k)/max(1-k,1e-4), Y=(1-b'-k)/max(1-k,1e-4); TAC = (C+M+Y+k)*100; Let tac_95 = 95th percentile TAC; S_tac = Clamp(1 - max(0, tac_95 - tac_limit)/60.0, 0, 1); Let oog_pct = % pixels with (HSV.S > 0.90 && HSV.V > 0.88 && hue in electric green/cyan/magenta [100..150, 165..200, 280..325]); S_gamut = Clamp(1 - oog_pct / 0.08, 0, 1); S_spec = (bleed_mm >= 3.0 ? 0.5 : 0.0) + (min_font_pt >= 5.0 ? 0.5 : 0.25); D8 = 9 * (0.45*S_tac + 0.30*S_gamut + 0.25*S_spec) (Note: for digital UI-only mode, substitute S_gamut + WCAG peak-glare check)",
+        "thresholds": {
+          "TAC_uncoated_kraft": "<= 240%",
+          "TAC_uncoated_offset": "<= 280%",
+          "TAC_coated_fbb": "<= 300%",
+          "TAC_luxury_coated": "<= 320%",
+          "bleed_mm": ">= 3.0 mm",
+          "inner_safe_margin_mm": ">= 5.0 mm",
+          "min_font_size_print": ">= 5pt positive / >= 6pt reverse-out"
+        },
+        "csharp_zero_dep_notes": "若需精准 ICC 转换可在离线构建期烘焙 17x17x17 LUT；默认 GCR 公式已满足零依赖实时预检。"
+      }
+    ]
+  },
+  "anti_trash_penalties": [
+    {
+      "id": "P01",
+      "name": "彩虹霓虹渐变垃圾感（AI廉价炫光）",
+      "trigger_rule": "distinct_high_sat_hues (S>0.68, area>=3%) >= 4 OR multi_stop_rainbow_gradient_detected",
+      "deduction": 12,
+      "severity": "critical",
+      "fix_hint": "将色相收敛至 Matsuda i/V/Y 模板，保留 <=3 个色相簇，背景降饱和至 S < 0.20。"
+    },
+    {
+      "id": "P02",
+      "name": "花底直压文字（零可读性）",
+      "trigger_rule": "any primary text bbox has bg_luma_std > 0.16 AND has_underlay_or_scrim == false",
+      "deduction": 10,
+      "severity": "critical",
+      "fix_hint": "在文字下方插入 55%–80% 不透明度纯色/渐变蒙层 (Underlay/Scrim) 或移至低方差负空间。"
+    },
+    {
+      "id": "P03",
+      "name": "正文低对比度",
+      "trigger_rule": "body_text APCA |Lc| < 60 OR WCAG CR < 4.5 (large title: |Lc| < 45 OR CR < 3.0)",
+      "deduction": 10,
+      "severity": "critical",
+      "fix_hint": "拉大前景与背景明度差，正文强制满足 WCAG >= 4.5:1 且 APCA |Lc| >= 75。"
+    },
+    {
+      "id": "P04",
+      "name": "立体浮雕/重外发光/滥用投影（土味 WordArt）",
+      "trigger_rule": "drop_shadow_blur_or_offset_excessive || outer_glow_on_text || bevel_emboss_count >= 1",
+      "deduction": 8,
+      "severity": "high",
+      "fix_hint": "去除彩边外发光、斜角浮雕与重黑投影；如确需层次，改用 1px 内描边或极低透明度环境光阴影。"
+    },
+    {
+      "id": "P05",
+      "name": "字体大杂烩",
+      "trigger_rule": "distinct_font_families > 3 OR distinct_font_sizes >= 6",
+      "deduction": 8,
+      "severity": "high",
+      "fix_hint": "限制为 1–2 套字体家族（标题+正文）与 3–4 级模块化字号阶梯。"
+    },
+    {
+      "id": "P06",
+      "name": "爆墨/死黑与印刷超色域荧光色",
+      "trigger_rule": "print_mode && (tac_95pct > substrate_tac_limit + 15 || oog_neon_pct > 0.08)",
+      "deduction": 9,
+      "severity": "high",
+      "fix_hint": "启用 GCR 黑版替代压降 TAC 至 <=280%/300%；荧光绿/品红/青替换为专色 Pantone 或压回 CMYK 安全色域。"
+    },
+    {
+      "id": "P07",
+      "name": "贴边窒息（安全边距崩塌）",
+      "trigger_rule": "any non-bleed text/logo element distance_to_trim < 0.03 * min(W, H)",
+      "deduction": 7,
+      "severity": "high",
+      "fix_hint": "确保文字、标识、条码距裁切边 >= 5%（包装实物至少 >= 5mm）。"
+    },
+    {
+      "id": "P08",
+      "name": "伪对齐微错位（差几像素最显廉价）",
+      "trigger_rule": "edge_pairs_with_gap_in (2px..6px) >= 3 OR unintended_micro_tilt_elements >= 1",
+      "deduction": 6,
+      "severity": "medium",
+      "fix_hint": "强制吸附到 4/8px 或 12 列网格基准线，非刻意装饰角度一律归零。"
+    },
+    {
+      "id": "P09",
+      "name": "角标/印章/促销贴纸泛滥",
+      "trigger_rule": "high_chroma_badge_or_seal_count >= 3 (competing with Layer 1 Brand/Hero)",
+      "deduction": 6,
+      "severity": "medium",
+      "fix_hint": "保留 <=2 枚核心认证或卖点标识，其余收纳至底部单色合规矩阵。"
+    },
+    {
+      "id": "P10",
+      "name": "AI 塑料高光与高频伪噪点",
+      "trigger_rule": "clipped_white_or_black_pct > 0.14 || high_freq_laplacian_noise_excess && dominant_purple_cyan_cast",
+      "deduction": 7,
+      "severity": "medium",
+      "fix_hint": "压制紫青偏色与过曝死白高光，统一为自然柔光棚拍或干净矢量平涂材质。"
+    },
+    {
+      "id": "P11",
+      "name": "严重遮挡主视觉（Hero Occlusion）",
+      "trigger_rule": "PosterLayout Occ > 0.35 on primary product/face saliency region",
+      "deduction": 9,
+      "severity": "critical",
+      "fix_hint": "把文案与标识迁移到低显著性负空间区域，保持主视觉 100% 关键识别部位无遮挡。"
+    },
+    {
+      "id": "P12",
+      "name": "元素相互碰撞重叠",
+      "trigger_rule": "max pairwise non-underlay IoU > 0.05",
+      "deduction": 8,
+      "severity": "high",
+      "fix_hint": "重新分配网格槽位，保证同级文本块与图形之间间距 >= 1 个基准间距单位。"
+    }
+  ],
+  "ui_aesthetic_tokens": {
+    "design_philosophy": "Swiss Industrial Utility — 冷静克制、低视觉噪音、4/8px 严格网格、双极性高对比度、无炫光无浮雕。",
+    "grid_and_spacing": {
+      "base_unit_px": 4,
+      "scale_px": {
+        "xs": 4,
+        "sm": 8,
+        "md": 12,
+        "lg": 16,
+        "xl": 24,
+        "2xl": 32,
+        "3xl": 48
+      },
+      "layout_chrome": {
+        "toolbar_height_px": 44,
+        "sidebar_width_px": 248,
+        "inspector_width_px": 300,
+        "section_gap_px": 16,
+        "control_height_px": 32,
+        "control_height_compact_px": 28,
+        "window_padding_px": 16,
+        "target_whitespace_pct": "28%–42%"
+      }
+    },
+    "radii_px": {
+      "none": 0,
+      "xs": 4,
+      "sm": 6,
+      "md": 8,
+      "lg": 12,
+      "pill": 999
+    },
+    "borders_and_elevation": {
+      "hairline_width_px": 1,
+      "focus_ring_width_px": 2,
+      "shadow_popover_css": "0 8px 24px rgba(15, 23, 42, 0.10)",
+      "shadow_card_flat": "none (prefer 1px subtle border + tonal surface shift over drop shadows)"
+    },
+    "typography": {
+      "cjk_stack": "Microsoft YaHei UI, HarmonyOS Sans SC, Noto Sans SC, Source Han Sans SC",
+      "latin_stack": "Segoe UI Variable, Inter, SF Pro Text, Segoe UI",
+      "mono_stack": "Cascadia Mono, JetBrains Mono, Consolas",
+      "scale_ratio": 1.2,
+      "sizes_px": {
+        "micro_meta": 11,
+        "body_compact": 12,
+        "body_default": 13,
+        "section_title": 14,
+        "panel_title": 16,
+        "page_title": 20,
+        "kpi_display": 26
+      },
+      "line_heights": {
+        "tight": 1.25,
+        "default": 1.45,
+        "relaxed": 1.6
+      },
+      "weights": {
+        "regular": 400,
+        "medium": 500,
+        "semibold": 600,
+        "bold": 700
+      }
+    },
+    "themes": {
+      "light_studio": {
+        "canvas_bg": "#F5F6F8",
+        "surface_primary": "#FFFFFF",
+        "surface_subtle": "#EEF0F4",
+        "border_hairline": "#DCE0E7",
+        "border_strong": "#B8C0CC",
+        "text_primary": "#14181F",
+        "text_secondary": "#4B5565",
+        "text_muted": "#5C6678",
+        "accent_primary": "#1D4ED8",
+        "accent_hover": "#1E40AF",
+        "accent_soft_bg": "#E8EEFF",
+        "semantic_success": "#157A4B",
+        "semantic_warning": "#A15C07",
+        "semantic_danger": "#B42318",
+        "semantic_info": "#0E6BA8"
+      },
+      "dark_studio": {
+        "canvas_bg": "#111318",
+        "surface_primary": "#181C23",
+        "surface_subtle": "#20252E",
+        "border_hairline": "#2B313D",
+        "border_strong": "#3F4756",
+        "text_primary": "#F3F4F6",
+        "text_secondary": "#C5CCD6",
+        "text_muted": "#9AA4B5",
+        "accent_primary": "#74A0FF",
+        "accent_hover": "#94B6FF",
+        "accent_soft_bg": "#1D2842",
+        "semantic_success": "#4AD68A",
+        "semantic_warning": "#F4C25B",
+        "semantic_danger": "#FF8A80",
+        "semantic_info": "#69C9F8"
+      }
+    },
+    "motion": {
+      "micro_ms": 120,
+      "standard_ms": 180,
+      "drawer_ms": 240,
+      "easing": "cubic-bezier(0.2, 0.0, 0.0, 1.0)"
+    },
+    "ui_anti_patterns": [
+      "禁止纯黑 #000000 配纯白 #FFFFFF 的刺眼高眩光组合（改用 #14181F/#F5F6F8 或 #F3F4F6/#111318）。",
+      "禁止在同一面板使用超过 1 个高饱和主按钮色。",
+      "禁止给每个卡片叠加模糊阴影和粗描边（二者只取其一，优先 1px 细线 + 明度微差）。",
+      "禁止中文正文字号低于 12px 或行高低于 1.35。",
+      "禁止彩虹渐变边框、玻璃拟态滥用以及无语义信息的装饰发光。"
+    ]
+  }
+}

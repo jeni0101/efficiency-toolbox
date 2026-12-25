@@ -1,0 +1,741 @@
+{
+  "schema_version": "1.0.0",
+  "generated_date": "2026-12-25",
+  "scope": "网格、版式、排版与包装结构 7 本经典著作结构化可编码规则集（适配 C# GDI+ 2D 排版引擎、刀版结构引擎与 WPF 明暗双主题 UI）",
+  "companion_markdown": "01_网格版式与包装结构七书精要.md",
+  "domain_enum": [
+    "grid",
+    "typography",
+    "packaging_hierarchy",
+    "structure",
+    "ui"
+  ],
+  "severity_enum": {
+    "critical": "红线违规（法规/物理不可生产/严重破坏可读性或结构坍塌）",
+    "major": "显著审美或信息层级缺陷（明显影响高级感、货架识别或阅读效率）",
+    "recommended": "进阶精修建议（提升精致度、韵律感与品牌完成度）"
+  },
+  "books": [
+    {
+      "id": "book_01_muller_brockmann",
+      "index": 1,
+      "title_en": "Grid Systems in Graphic Design",
+      "title_zh": "平面设计中的网格系统",
+      "author": "Josef Müller-Brockmann",
+      "first_published": 1981,
+      "role_and_scope": "瑞士国际主义排版风格基石，建立数学化、客观、可复用的模数网格与不等宽页边距体系。",
+      "core_concepts": [
+        "模数网格（8 / 20 / 32 fields）",
+        "不等宽页边距（视觉张力与重心）",
+        "槽距（Gutter / Zwischenräume）与版心（Satzspiegel）",
+        "行高与槽距严格锁定正文字号×行距整数倍",
+        "左对齐不对称动态平衡"
+      ],
+      "key_formulas": [
+        "FieldHeight = n * Leading",
+        "GutterY = k * Leading (k in {1, 2})",
+        "TypeAreaHeight = m * FieldHeight + (m - 1) * GutterY"
+      ],
+      "classic_cases": [
+        "Tonhalle Zürich Beethoven (1955)",
+        "Musica Viva series (1958-1972)",
+        "A4 20-field grid with 42 layout variations"
+      ],
+      "anti_patterns": [
+        "四边等距死板边距",
+        "列线与垂直基线脱钩的假网格",
+        "元素骑线漂移未吸附边界"
+      ]
+    },
+    {
+      "id": "book_02_bringhurst",
+      "index": 2,
+      "title_en": "The Elements of Typographic Style",
+      "title_zh": "字体排印风格要素",
+      "author": "Robert Bringhurst",
+      "first_published": 1992,
+      "role_and_scope": "古典与数字排印圣经，量化行长-行距-字距舒适三角、Van de Graaf 版心比率与音乐音程字号阶梯。",
+      "core_concepts": [
+        "理想行长（Latin 45-75 cpl，中值 66；CJK 22-38 字，中值 30）",
+        "比例行距（Latin 120%-145%；CJK 145%-175%）",
+        "词间距（1/4 em，最小 1/5 em）与全大写字距（+5%~+10%）",
+        "Van de Graaf 经典构图边距比 2:3:4:6",
+        "音乐音程模块化字号尺（1.125 / 1.25 / 1.333 / 1.414 / 1.5 / 1.618）"
+      ],
+      "key_formulas": [
+        "ScaleSize(step) = BaseSize * ratio^step",
+        "VanDeGraafMargins = inner:top:outer:bottom = 2:3:4:6",
+        "CJK_Measure_equiv ≈ Latin_Measure_cpl / 2"
+      ],
+      "classic_cases": [
+        "Renaissance octavo proportional page canon",
+        "Diatonic musical typographic scale"
+      ],
+      "anti_patterns": [
+        "长行通栏文字墙",
+        "小写正文随意拉宽字距",
+        "全大写短标零字距挤成黑块",
+        "单版面混用超过 3 套字体家族"
+      ]
+    },
+    {
+      "id": "book_03_samara",
+      "index": 3,
+      "title_en": "Making and Breaking the Grid",
+      "title_zh": "制造与打破网格",
+      "author": "Timothy Samara",
+      "first_published": 2002,
+      "role_and_scope": "打通理性守格与受控破格解构的实操教材，定义 4 类基础网格及解构策略（并辨析 Kimberly Elam 的 5 类构图体系）。",
+      "core_concepts": [
+        "四大基础网格：Manuscript / Column / Modular / Hierarchical",
+        "受控破格：切分错位、引入斜轴、局部破界叠压、尺度骤变、叙事驱动",
+        "互补辨析：Axial / Radial / Dilatational / Transitional / Bilateral 出自 Kimberly Elam《Typographic Systems》",
+        "守格率预算与破格手法数量上限"
+      ],
+      "key_formulas": [
+        "GridComplianceRatio = alignedElements / totalElements",
+        "Offset = ±0.5 * Gutter or ±0.5 * ColumnWidth"
+      ],
+      "classic_cases": [
+        "Swiss Modernism to Postmodern editorial deconstruction case studies",
+        "Cross-media print and UI hierarchical grids"
+      ],
+      "anti_patterns": [
+        "无底层网格的伪解构（随机摆位）",
+        "同时叠加 3 种以上破格手法导致失焦",
+        "对高奢/医药/工具 UI 错误施加潮流强解构"
+      ]
+    },
+    {
+      "id": "book_04_lupton",
+      "index": 4,
+      "title_en": "Thinking with Type",
+      "title_zh": "用字体思考",
+      "author": "Ellen Lupton",
+      "first_published": 2004,
+      "role_and_scope": "现代屏幕与印刷通用的 Letter / Text / Grid 三层排版教科书，聚焦字距微调、参差边缘、孤寡行、悬挂标点与基线网格。",
+      "core_concepts": [
+        "Letter-Text-Grid 三层架构",
+        "Kerning（字偶）与 Tracking（整体字距，全大写 +50~+100‰）",
+        "Baseline Grid 基线吸附",
+        "Rag（参差右缘）与 Widows/Orphans（孤寡行）治理",
+        "Optical Margin Alignment / 悬挂标点",
+        "5 维信息层级（字号、字重、颜色、间距、位置）"
+      ],
+      "key_formulas": [
+        "BaselineStep = round(BodySize * BodyLeadingRatio)",
+        "HeadingLineHeight = ceil(HeadingSize * 1.15 / BaselineStep) * BaselineStep"
+      ],
+      "classic_cases": [
+        "Grid & Baseline datum spreads",
+        "Rag & hierarchy comparison exercises"
+      ],
+      "anti_patterns": [
+        "超过 3 行的正文全段居中",
+        "末行单字/孤行挂尾",
+        "窄栏强制两端对齐产生白河",
+        "滥用多维度同时强调（红+粗+下划线+描边+阴影）"
+      ]
+    },
+    {
+      "id": "book_05_klimchuk_krasovec",
+      "index": 5,
+      "title_en": "Packaging Design: Successful Product Branding from Concept to Shelf",
+      "title_zh": "包装设计：从概念到货架",
+      "author": "Marianne Rosner Klimchuk & Sandra A. Krasovec",
+      "first_published": 2006,
+      "role_and_scope": "商业包装全链路经典，建立 PDP 视觉层级、货架三距（3m/1m/手持）识别规律、3 秒货架测试与法规合规要求。",
+      "core_concepts": [
+        "PDP（主要展示面）L1 / L2 / L3 三级视觉层级",
+        "货架三距法则：10ft(~3m) 冲击区 / 3ft(~1m) 评估区 / 手持转化区",
+        "3 秒货架识别测试（我是谁/卖什么/有何不同）",
+        "品牌资产（Brand Equity）与货架品牌墙（Brand Blocking）",
+        "法规交叉校核：FDA 21 CFR 101.105 & 中国国标 GB 7718"
+      ],
+      "key_formulas": [
+        "MinCapHeight_mm ≈ Distance_mm * 0.0029 (min) to Distance_mm * 0.006 (comfortable)",
+        "FDA_PDP_LowerZone <= 0.30 * PDP_Height"
+      ],
+      "classic_cases": [
+        "Retail brand blocking shelf simulations",
+        "Consumer product line color-coding architecture"
+      ],
+      "anti_patterns": [
+        "主次倒挂（所有卖点与 Logo 同等放大）",
+        "4K 屏放大 400% 设计忽略物理毫米字高",
+        "脱离货架背景色做纯白隐形包装"
+      ]
+    },
+    {
+      "id": "book_06_paul_jackson",
+      "index": 6,
+      "title_en": "Structural Packaging: Design Your Own Boxes and 3D Forms",
+      "title_zh": "结构包装设计",
+      "author": "Paul Jackson",
+      "first_published": 2012,
+      "role_and_scope": "纸工程与折纸几何经典，系统教授由 3D 变形推导一体成型展开图（Net）、自锁结构及纸厚补偿工程标准。",
+      "core_concepts": [
+        "11 步完美展开图（Net）推导法",
+        "立方体变形（切面/拉伸/扭转/单双曲面）",
+        "常见闭合与锁扣（糊口、摩擦插锁、卡扣、舌锁、自锁底）",
+        "压痕（Scoring）、纸纤维丝缕（Grain）与纸厚卡规（Caliper t）",
+        "ECMA（折叠卡盒）与 FEFCO（瓦楞箱）工业标准衔接"
+      ],
+      "key_formulas": [
+        "OuterDim = InnerDim + n * t",
+        "TuckWidth = PanelLength - 3 * t",
+        "GlueFlapWidth = 12..15mm (carton), offset = +1.0 * t, miter = 45deg"
+      ],
+      "classic_cases": [
+        "Deformed cube one-piece self-locking nets",
+        "ECMA A20.20 Reverse Tuck End & FEFCO 0201 / 0427"
+      ],
+      "anti_patterns": [
+        "忽略纸板厚度 t 的零厚度展开图",
+        "糊口胶舌满印覆膜/上 UV 导致脱胶",
+        "关键文字横跨压痕折线",
+        "展开图顶/底/背面方向向量倒置"
+      ]
+    },
+    {
+      "id": "book_07_williams_sasaki",
+      "index": 7,
+      "title_en": "The Non-Designer's Design Book & Principles of Layout Design",
+      "title_zh": "写给大家看的设计书（CRAP）× 版式设计原理（佐佐木刚士）",
+      "author": "Robin Williams & Takeshi Sasaki（佐佐木刚士）",
+      "first_published": 1994,
+      "role_and_scope": "合并西方 5 秒快检法则（CRAP：对比/重复/对齐/亲密性）与东方精细量化标尺（版面率/跳跃率/留白率/白银比/动线）。",
+      "core_concepts": [
+        "CRAP：Contrast / Repetition / Alignment / Proximity",
+        "版面率（Coverage Ratio）与留白率（Whitespace Ratio）",
+        "跳跃率（Jump Rate = 主标字号 / 正文字号）",
+        "白银分割（1:1.414，大和比）vs 黄金分割（1:1.618）",
+        "视觉动线（Z / F / N 字形）与 Before/After 对照优化"
+      ],
+      "key_formulas": [
+        "D_outer >= 2.0 * D_inner",
+        "WhitespaceRatio = 1.0 - CoverageRatio",
+        "JumpRate = HeroFontSize / BodyFontSize",
+        "SilverSplit = 0.414 / 0.586; GoldenSplit = 0.382 / 0.618"
+      ],
+      "classic_cases": [
+        "CRAP before-and-after business card & flyer critiques",
+        "Sasaki before-and-after Japanese editorial density & jump-rate comparisons"
+      ],
+      "anti_patterns": [
+        "暧昧微差（Wimpy contrast，如 12pt vs 13pt）",
+        "四边划框套娃症（用框线替代亲密留白）",
+        "高奢品错套高版面率促销风",
+        "懒惰全居中丢失阅读左锚点"
+      ]
+    }
+  ],
+  "quick_reference_tables": {
+    "modular_scales": [
+      { "name": "Major Second", "ratio": 1.125, "use_case": "紧凑工具 UI / 表格面板" },
+      { "name": "Minor Third", "ratio": 1.200, "use_case": "常规桌面 WPF UI" },
+      { "name": "Major Third", "ratio": 1.250, "use_case": "均衡包装信息面 / 卡片" },
+      { "name": "Perfect Fourth", "ratio": 1.333, "use_case": "清晰层级包装正面 / 宣传册" },
+      { "name": "Silver / Augmented Fourth", "ratio": 1.414, "use_case": "日式/东方包装 / A系列印刷" },
+      { "name": "Perfect Fifth", "ratio": 1.500, "use_case": "强冲击海报 / 主展示面" },
+      { "name": "Golden Ratio", "ratio": 1.618, "use_case": "极简高奢包装 / 封面" }
+    ],
+    "gb7718_net_weight_min_height_mm": [
+      { "condition": "Q <= 50 g or mL", "min_height_mm": 2.0 },
+      { "condition": "50 < Q <= 200 g or mL", "min_height_mm": 3.0 },
+      { "condition": "200 < Q <= 1000 g or mL", "min_height_mm": 4.0 },
+      { "condition": "Q > 1000 g or mL", "min_height_mm": 6.0 }
+    ],
+    "board_caliper_mm": [
+      { "material": "SBS / FBB / CCNB 250-400gsm", "min_mm": 0.30, "max_mm": 0.65, "default_mm": 0.45 },
+      { "material": "Heavy Card 450-600gsm", "min_mm": 0.65, "max_mm": 0.85, "default_mm": 0.75 },
+      { "material": "F/E-Flute Micro-corrugated", "min_mm": 0.80, "max_mm": 1.80, "default_mm": 1.50 },
+      { "material": "B/C-Flute Corrugated", "min_mm": 2.50, "max_mm": 4.00, "default_mm": 3.00 }
+    ],
+    "layout_density_by_positioning": [
+      { "positioning": "luxury_zen", "coverage_ratio": [0.15, 0.35], "whitespace_ratio": [0.65, 0.85], "jump_rate": [1.5, 2.5] },
+      { "positioning": "boutique_modern", "coverage_ratio": [0.35, 0.55], "whitespace_ratio": [0.45, 0.65], "jump_rate": [2.0, 3.5] },
+      { "positioning": "everyday_retail_or_ui", "coverage_ratio": [0.50, 0.68], "whitespace_ratio": [0.32, 0.50], "jump_rate": [2.2, 3.8] },
+      { "positioning": "promo_value", "coverage_ratio": [0.70, 0.88], "whitespace_ratio": [0.12, 0.30], "jump_rate": [3.5, 6.0] }
+    ],
+    "shelf_distance_zones": [
+      { "zone": "impact_3m", "distance_mm": 3000, "min_cap_height_mm": 9.0, "comfortable_cap_height_mm": 18.0, "elements": "品牌大色块、主标识轮廓、货架品牌墙" },
+      { "zone": "evaluation_1m", "distance_mm": 1000, "min_cap_height_mm": 3.0, "comfortable_cap_height_mm": 6.0, "elements": "品名、口味/规格变体、核心卖点" },
+      { "zone": "handheld_35cm", "distance_mm": 350, "min_cap_height_mm": 1.2, "comfortable_cap_height_mm": 1.8, "elements": "净含量、配料表、用法、压纹烫金触感" }
+    ]
+  },
+  "codable_rules": [
+    {
+      "rule_id": "GRD-001",
+      "source_book": "Josef Müller-Brockmann《Grid Systems in Graphic Design》",
+      "domain": "grid",
+      "quantitative_formula_or_threshold": "PDP 非等宽安全边距: left=right ∈ [0.06,0.12]*W, top ∈ [0.07,0.11]*H, bottom ∈ [0.09,0.14]*H, 且 bottom >= top; 书籍对页按 inner<top<outer<bottom",
+      "implementation_hint": "在 C# GridSpec.FromPanel(widthMm, heightMm, style) 中计算 SafeRect，默认 bottomMargin = topMargin * 1.20f 防止视觉下坠；禁止四边硬编码同一值。",
+      "severity": "major"
+    },
+    {
+      "rule_id": "GRD-002",
+      "source_book": "Josef Müller-Brockmann《Grid Systems in Graphic Design》",
+      "domain": "grid",
+      "quantitative_formula_or_threshold": "模数密度分档: 极简/PDP 主展示面使用 8 格(2x4 或 4x2); 常规信息面/电商卡使用 20 格(4x5); 复杂背标/营养表/参数区使用 32 格(4x8)",
+      "implementation_hint": "按面角色枚举 PanelRole { FrontPDP, Side, BackInfo, TopLid } 自动选择 (Cols, Rows)；每个元素以 GridSpan(col, colSpan, row, rowSpan) 声明位置。",
+      "severity": "major"
+    },
+    {
+      "rule_id": "GRD-003",
+      "source_book": "Josef Müller-Brockmann《Grid Systems in Graphic Design》",
+      "domain": "grid",
+      "quantitative_formula_or_threshold": "垂直网格耦合公式: FieldHeight = n * Leading, GutterY = k * Leading (k ∈ {1,2}), TypeAreaHeight = m*FieldHeight + (m-1)*GutterY",
+      "implementation_hint": "计算正文字号与行距得到 baselineStepPx 后，用 integer 倍数反推 rowHeightPx 与 gutterYPx，必要时微调上下外边距吸收余数像素。",
+      "severity": "major"
+    },
+    {
+      "rule_id": "GRD-004",
+      "source_book": "Josef Müller-Brockmann《Grid Systems in Graphic Design》",
+      "domain": "grid",
+      "quantitative_formula_or_threshold": "槽距比例: 印刷平面 GutterX ∈ [3.0, 6.0] mm 或 [1.0, 1.5] * BodyLeading; 误差容忍 <= 0.2mm (元素须吸附到列边界)",
+      "implementation_hint": "在布局求解器末尾运行 SnapToGrid(rect, grid, toleranceMm: 1.5f)，并在审查器中检测既不贴合列线也不跨满槽距的骑线漂移元素。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "GRD-005",
+      "source_book": "Timothy Samara《Making and Breaking the Grid》",
+      "domain": "grid",
+      "quantitative_formula_or_threshold": "按品牌基因匹配基础网格: 经典/高奢/医药 -> Manuscript 或 Bilateral; 现代/科技 -> Modular/Column/Axial; 常规包装 -> Hierarchical",
+      "implementation_hint": "在设计系统元数据(DesignSystemProfile)中添加 GridArchetype 字段，自动约束允许的对称/左对齐模式。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "GRD-006",
+      "source_book": "Timothy Samara《Making and Breaking the Grid》",
+      "domain": "grid",
+      "quantitative_formula_or_threshold": "80/20 破格预算: 常规/高奢/医药守格率 >= 0.95 且破格手法数 == 0; 潮流/手作/茶饮守格率 ∈ [0.75, 0.90] 且破格手法数 <= 2",
+      "implementation_hint": "给每个 RenderElement 标记 bool IsGridBreaker 与 BreakerType(Offset/Rotation/Overlap/Oversized); 渲染前校验上限，超限自动降级回守格。",
+      "severity": "major"
+    },
+    {
+      "rule_id": "GRD-007",
+      "source_book": "Timothy Samara《Making and Breaking the Grid》",
+      "domain": "grid",
+      "quantitative_formula_or_threshold": "受控破格参数量化: 偏移量 ∈ {±0.5*Gutter, ±0.5*ColWidth}; 印章微倾角 ∈ [-12°, -6°]∪[6°, 12°]; 禁止随机 1°~4° 似歪非歪倾角",
+      "implementation_hint": "旋转渲染前对 angle 进行离散档位吸附或拒绝 (0 < |angle| < 5°) 的非意图微倾。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "GRD-008",
+      "source_book": "佐佐木刚士《版式设计原理》",
+      "domain": "grid",
+      "quantitative_formula_or_threshold": "黄金/白银分割锚点: 东方/纸本/茶礼优先 SilverSplit (0.414, 0.586, 1:1.414); 西方/高奢优先 GoldenSplit (0.382, 0.618, 1:1.618)",
+      "implementation_hint": "在腰封、主视觉/标题分界线、开窗与印章落位辅助函数中使用 SplitByRatio(rect, ratio) 生成主分割线。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "GRD-009",
+      "source_book": "佐佐木刚士《版式设计原理》",
+      "domain": "grid",
+      "quantitative_formula_or_threshold": "留白率(WhitespaceRatio = 1 - CoverageRatio): 高奢禅意 [0.65,0.85]; 精品现代 [0.45,0.65]; 常规零售 [0.32,0.50]; 促销爆款 [0.12,0.30]",
+      "implementation_hint": "在 GDI+ 渲染阶段统计非背景有效内容包围盒合并面积占安全区/全版面面积的比率，若低于品类目标下限则触发删减卖点或增大外边距建议。",
+      "severity": "major"
+    },
+    {
+      "rule_id": "GRD-010",
+      "source_book": "Robin Williams《The Non-Designer's Design Book》",
+      "domain": "grid",
+      "quantitative_formula_or_threshold": "对齐轴收敛(Alignment): 全版面主要 X 轴对齐线聚类数 <= 4 条; 相差 ∈ [1, 3] px 或 [0.3, 1.0] mm 的近似对齐判定为失误",
+      "implementation_hint": "对所有元素的 Left / CenterX / Right 做 1D 聚类（容差 1mm），输出 alignmentAxesCount 与 nearMissPairs 供自动吸附和审查评分。",
+      "severity": "major"
+    },
+    {
+      "rule_id": "GRD-011",
+      "source_book": "Robin Williams《The Non-Designer's Design Book》",
+      "domain": "grid",
+      "quantitative_formula_or_threshold": "亲密性间距律(Proximity): 组间间距 D_outer >= 2.0 * D_inner (推荐 2.0x~3.0x)",
+      "implementation_hint": "在 LayoutBlock 容器中强制 gapBetweenGroups >= 2f * gapWithinGroup，取代无意义的 1px 四周描边矩形框。",
+      "severity": "major"
+    },
+    {
+      "rule_id": "GRD-012",
+      "source_book": "Robert Bringhurst《The Elements of Typographic Style》",
+      "domain": "grid",
+      "quantitative_formula_or_threshold": "经典 Van de Graaf 边距比(画册/折页/内页说明书): inner:top:outer:bottom = 2:3:4:6, 版心宽高均为页面 2/3",
+      "implementation_hint": "新增 BookletSpreadMarginPreset，对折页/品牌手册/内衬卡纸自动计算订口留白与拇指抓握底部余量。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "TYP-001",
+      "source_book": "Robert Bringhurst《The Elements of Typographic Style》",
+      "domain": "typography",
+      "quantitative_formula_or_threshold": "单栏理想行长(Measure): Latin ∈ [45, 75] cpl (中值 66); CJK ∈ [22, 38] 字/行 (包装背标建议 [14, 26] 字/行)",
+      "implementation_hint": "在 TextMeasureHelper 中按字符宽度权重（CJK=1.0, Latin=0.52）估算等值字数，超限时自动拆分为 2 栏或缩窄文本框宽度。",
+      "severity": "major"
+    },
+    {
+      "rule_id": "TYP-002",
+      "source_book": "Robert Bringhurst《The Elements of Typographic Style》",
+      "domain": "typography",
+      "quantitative_formula_or_threshold": "正文行距(LeadingRatio): Latin ∈ [1.20, 1.45]; CJK ∈ [1.45, 1.75]; 大号展示标题 ∈ [1.05, 1.25]",
+      "implementation_hint": "根据文本语言检测（CJK 占比 > 30% 视为中文模式）动态选择行距系数，避免用西文 1.2x 行距硬压中文段落。",
+      "severity": "critical"
+    },
+    {
+      "rule_id": "TYP-003",
+      "source_book": "Robert Bringhurst《The Elements of Typographic Style》",
+      "domain": "typography",
+      "quantitative_formula_or_threshold": "西文词间距(Word Spacing): 标准 0.25 em; 两端对齐最小弹性下限 >= 0.20 em",
+      "implementation_hint": "在自定义 GDI+ 逐词排版器中限制 spaceAdvance >= fontSize * 0.20f，避免挤压粘连；宽距超出 0.55em 时切换为左对齐防止白河。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "TYP-004",
+      "source_book": "Ellen Lupton《Thinking with Type》",
+      "domain": "typography",
+      "quantitative_formula_or_threshold": "追踪字距(Tracking): 全大写英文/小型大写 +0.05 ~ +0.10 em (+50~+100‰; <=8pt 可至 +0.15em); 超大展示西文(>=36pt) -0.01 ~ -0.03 em; 西文小写正文禁止随意拉宽(>0.02em)",
+      "implementation_hint": "在 DrawTextTracked(Graphics g, string text, Font font, float trackingEm) 中识别 IsAllCapsAscii(text) 自动补正字距，小写正文锁定 tracking=0。",
+      "severity": "major"
+    },
+    {
+      "rule_id": "TYP-005",
+      "source_book": "Robert Bringhurst《The Elements of Typographic Style》",
+      "domain": "typography",
+      "quantitative_formula_or_threshold": "模块化音程字号尺: Size(k) = Base * r^k, r ∈ {1.125, 1.200, 1.250, 1.333, 1.414, 1.500, 1.618}; 同一版面离散字号档位建议 <= 5 档",
+      "implementation_hint": "用 TypographicScale 类集中派生 Hero/Title/Subhead/Body/Caption/Micro 字号，淘汰零散手填浮点数。",
+      "severity": "major"
+    },
+    {
+      "rule_id": "TYP-006",
+      "source_book": "Robert Bringhurst《The Elements of Typographic Style》",
+      "domain": "typography",
+      "quantitative_formula_or_threshold": "字体家族数量上限: 同一包装/页面 <= 2 套主字体家族（至多 +1 套等宽数字字体）",
+      "implementation_hint": "在 DesignSystemProfile 中固定 DisplayFontFamily + BodyFontFamily + MonoNumericFontFamily，审查器发现 > 3 种字体时报错。",
+      "severity": "major"
+    },
+    {
+      "rule_id": "TYP-007",
+      "source_book": "Ellen Lupton《Thinking with Type》",
+      "domain": "typography",
+      "quantitative_formula_or_threshold": "基线网格吸附(Baseline Grid): BaselineStep = round(BodySize * BodyLeading), 各标题行高 = ceil(HeadingSize * 1.15 / BaselineStep) * BaselineStep",
+      "implementation_hint": "C# 排版引擎维护当前游标 Y，每次块推进执行 cursorY = SnapUp(cursorY, baselineStep) 确保跨栏文本基线绝对水平。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "TYP-008",
+      "source_book": "Ellen Lupton《Thinking with Type》",
+      "domain": "typography",
+      "quantitative_formula_or_threshold": "孤行/寡行消除(Widows & Orphans): 多行中文段落/副标题末行有效字数 >= 2（理想 >= 35% 行宽）; 英文末行 >= 5 字符或非单短词",
+      "implementation_hint": "实现 BalancedWrap(text, maxWidth)：若末行过短，尝试收缩 tracking 至 -0.02em 收进上一行，或均分两行长度使 Rag 柔和平衡。",
+      "severity": "major"
+    },
+    {
+      "rule_id": "TYP-009",
+      "source_book": "Ellen Lupton《Thinking with Type》",
+      "domain": "typography",
+      "quantitative_formula_or_threshold": "CJK 避头尾禁则(Kinsoku): 行首禁止 ，。、；：！？》」』）】; 行尾禁止 《「『（【; 禁止拆断连续数字+单位(如 500mL)",
+      "implementation_hint": "在自定义 C# 分行器中加入 IsNoLineStart(char) / IsNoLineEnd(char) 与 regex 保护令牌（数字+单位、英文单词）。",
+      "severity": "critical"
+    },
+    {
+      "rule_id": "TYP-010",
+      "source_book": "Ellen Lupton《Thinking with Type》",
+      "domain": "typography",
+      "quantitative_formula_or_threshold": "悬挂标点(Optical Margin Alignment): 行首开引号/书名号向外探出 [0.40, 0.60] * em",
+      "implementation_hint": "在 DrawParagraph 中检测行首属于 '“‘《「『' 时，将绘制 X 偏移 -0.45f * fontSize，保证正文视觉左缘笔直如刀切。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "TYP-011",
+      "source_book": "Ellen Lupton《Thinking with Type》",
+      "domain": "typography",
+      "quantitative_formula_or_threshold": "对齐纪律: 正文行数 >= 3 时禁止使用居中对齐，强制左对齐(Flush-Left, Ragged-Right); 仅 <= 2 行短标或经典对称酒茶徽标允许居中",
+      "implementation_hint": "渲染前校验 if (lineCount >= 3 && align == Center) 发出 major 告警并默认回退至 Left。",
+      "severity": "major"
+    },
+    {
+      "rule_id": "TYP-012",
+      "source_book": "Ellen Lupton《Thinking with Type》",
+      "domain": "typography",
+      "quantitative_formula_or_threshold": "窄栏禁用两端对齐: Latin < 35 cpl 或 CJK 混排长英文词时强制左对齐，避免词间白河(rivers)",
+      "implementation_hint": "在自动对齐策略中检测 lineMeasureCpl < 35 时关闭 Justify 开关。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "TYP-013",
+      "source_book": "Robin Williams《The Non-Designer's Design Book》",
+      "domain": "typography",
+      "quantitative_formula_or_threshold": "拒绝暧昧对比(No Wimpy Contrast): 相邻层级字号比禁止落在 (1.02, 1.18) 区间; 要么同级依靠位置/留白，要么 >= 1.25x (或字重差 >= 200)",
+      "implementation_hint": "在审查器检查任意两类角色字号比 ratio = max/min，若 1.02 < ratio < 1.18 且字重差 < 200 且颜色相同，标记为对比不足。",
+      "severity": "major"
+    },
+    {
+      "rule_id": "TYP-014",
+      "source_book": "佐佐木刚士《版式设计原理》",
+      "domain": "typography",
+      "quantitative_formula_or_threshold": "跳跃率(JumpRate = HeroFontSize / BodyFontSize): 高奢禅意 [1.5,2.5]; 精品现代 [2.0,3.5]; 零售 [2.2,3.8]; 促销 [3.5,6.0]",
+      "implementation_hint": "根据品类定位计算 targetJumpRateRange；若过高（高奢出现 6x 夸张大字）或过低（促销只有 1.3x），自动给出比例校准建议。",
+      "severity": "major"
+    },
+    {
+      "rule_id": "TYP-015",
+      "source_book": "Ellen Lupton《Thinking with Type》",
+      "domain": "typography",
+      "quantitative_formula_or_threshold": "强调预算约束: 单一文本元素禁止同时叠加超过 2 种强调属性（如 变色+加粗+下划线+描边+阴影）",
+      "implementation_hint": "StyleToken 中以位掩码统计 activeEmphasisCount，若 >= 3 则剔除下划线/外描边/重阴影等冗余廉价效果。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "TYP-016",
+      "source_book": "Robert Bringhurst《The Elements of Typographic Style》",
+      "domain": "typography",
+      "quantitative_formula_or_threshold": "中文高端短标题雅致字距: 3~6 字东方/礼盒主标题允许 +0.10 ~ +0.25 em; 常规正文字距 ∈ [0.00, +0.03] em",
+      "implementation_hint": "仅当 role == HeroTitle && IsCjk(text) && charCount <= 6 && style == LuxuryOrZen 时启用宽字距；否则严格收回正文区间。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "PKG-001",
+      "source_book": "Marianne Rosner Klimchuk & Sandra A. Krasovec《Packaging Design》",
+      "domain": "packaging_hierarchy",
+      "quantitative_formula_or_threshold": "PDP 三级信息层级槽位: L1(品牌+主品名) > L2(变体+主视觉+核心卖点) > L3(浪漫文案/认证/净含量); 核心卖点数量 <= 3 条",
+      "implementation_hint": "在模型层显式区分 HierarchyLevel { L1, L2, L3 } 并校验 L1FontSize > L2FontSize > L3FontSize；若正面卖点 > 3 条则溢出迁移至侧面/背面。",
+      "severity": "critical"
+    },
+    {
+      "rule_id": "PKG-002",
+      "source_book": "Marianne Rosner Klimchuk & Sandra A. Krasovec《Packaging Design》",
+      "domain": "packaging_hierarchy",
+      "quantitative_formula_or_threshold": "3 米远距识别(Impact Zone, 3000mm): 主品牌/核心大字舒适字高 >= 18mm (小盒最低 >= 9mm 或按盒高比例 >= 10%)",
+      "implementation_hint": "依据物理盒尺寸换算像素(px = mm/25.4*dpi)，在 3m 缩略模拟图中验证主标识高度与与背景对比度。",
+      "severity": "major"
+    },
+    {
+      "rule_id": "PKG-003",
+      "source_book": "Marianne Rosner Klimchuk & Sandra A. Krasovec《Packaging Design》",
+      "domain": "packaging_hierarchy",
+      "quantitative_formula_or_threshold": "1 米中距评估(Evaluation Zone, 1000mm): 品名与口味/规格变体舒适字高 >= 6mm (最低 >= 3mm)",
+      "implementation_hint": "在渲染后校验 Variant 文本实际字高(mm)，低于 3mm 时提示用户放大变体层级或缩减修饰词。",
+      "severity": "major"
+    },
+    {
+      "rule_id": "PKG-004",
+      "source_book": "Marianne Rosner Klimchuk & Sandra A. Krasovec《Packaging Design》",
+      "domain": "packaging_hierarchy",
+      "quantitative_formula_or_threshold": "手持近距(Handheld Zone, 350mm): 普通说明文字最小字高 >= 1.8mm (x-height >= 1.2mm), 低于此阈值极易糊版难读",
+      "implementation_hint": "设定硬下限 MinPrintFontSizePt ≈ 5.5pt~6pt (对应中文约 1.9~2.1mm)，防止 300DPI 导出或胶印网点丢失。",
+      "severity": "critical"
+    },
+    {
+      "rule_id": "PKG-005",
+      "source_book": "Marianne Rosner Klimchuk & Sandra A. Krasovec《Packaging Design》",
+      "domain": "packaging_hierarchy",
+      "quantitative_formula_or_threshold": "中国国标 GB 7718 净含量字符最小高度: Q<=50g/mL -> >=2mm; 50<Q<=200 -> >=3mm; 200<Q<=1000 -> >=4mm; Q>1000 -> >=6mm; 且与食品名称同版面",
+      "implementation_hint": "解析净含量数值与单位（如 '250g'/'500mL'）得到 Q，自动查表校验字高(mm)与是否与 ProductName 同属 PDP；不达标标红阻断导出。",
+      "severity": "critical"
+    },
+    {
+      "rule_id": "PKG-006",
+      "source_book": "Marianne Rosner Klimchuk & Sandra A. Krasovec《Packaging Design》",
+      "domain": "packaging_hierarchy",
+      "quantitative_formula_or_threshold": "美国 FDA 21 CFR 101.105 净含量规范(出口美标): 须位于 PDP 底部 30% 区域内、大致平行于容器底边、含美制+公制双单位",
+      "implementation_hint": "当 ExportMarket == US 时校验 netWeightRect.Top >= pdpRect.Top + 0.70 * pdpRect.Height 且 rotation == 0°；提示补充 oz/fl oz。",
+      "severity": "critical"
+    },
+    {
+      "rule_id": "PKG-007",
+      "source_book": "Marianne Rosner Klimchuk & Sandra A. Krasovec《Packaging Design》",
+      "domain": "packaging_hierarchy",
+      "quantitative_formula_or_threshold": "PDP 面积分配基准: 品牌与品名区 [20%,35%]; 主视觉与留白呼吸区 [35%,55%]; 变体/卖点与底部法规 [15%,25%]",
+      "implementation_hint": "对模板的 TopBand / CenterHero / BottomMeta 高度比率设置合理约束范围，避免文字区吞噬主视觉。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "PKG-008",
+      "source_book": "Marianne Rosner Klimchuk & Sandra A. Krasovec《Packaging Design》",
+      "domain": "packaging_hierarchy",
+      "quantitative_formula_or_threshold": "多 SKU 系列一致性(Brand Blocking): 冻结 Logo 位置、字体家族、网格与主色占比(>=60%); 仅允许替换 AccentColor + VariantLabel + HeroAsset",
+      "implementation_hint": "支持 MasterTemplate + VariantOverrides 数据结构，生成系列口味时锁定骨架字段，保证货架并排形成品牌色墙。",
+      "severity": "major"
+    },
+    {
+      "rule_id": "PKG-009",
+      "source_book": "Marianne Rosner Klimchuk & Sandra A. Krasovec《Packaging Design》",
+      "domain": "packaging_hierarchy",
+      "quantitative_formula_or_threshold": "3 秒货架测试(视觉焦点数量): 唯一主焦点(1 Hero Visual) + 唯一主品牌锚点(1 Brand Anchor), 避免 >= 3 个同权重竞夺点",
+      "implementation_hint": "结合面积×对比度计算各块视觉权重(salienceWeight)，检验前 2 名以外元素的权重是否均 < 第 1 名的 55%。",
+      "severity": "major"
+    },
+    {
+      "rule_id": "PKG-010",
+      "source_book": "佐佐木刚士《版式设计原理》",
+      "domain": "packaging_hierarchy",
+      "quantitative_formula_or_threshold": "图文面积比例按品类分流: 情绪型(香氛/美妆/礼盒) 图 60%~80% : 文 20%~40%; 理性说明型(保健/食品背标) 图 20%~40% : 文 60%~80%",
+      "implementation_hint": "校验渲染器实际生成的 imageArea / textArea 比值是否匹配当前品类 archetype，防止“礼盒塞满说明字”或“功能页无信息”。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "PKG-011",
+      "source_book": "Marianne Rosner Klimchuk & Sandra A. Krasovec《Packaging Design》",
+      "domain": "packaging_hierarchy",
+      "quantitative_formula_or_threshold": "货架背景反差测试: 包装外边缘主色需与典型亮白/浅灰货架背景保持可辨轮廓（避免纯白无描边无暗块主体在白底隐形）",
+      "implementation_hint": "在货架模拟预览中分别叠置浅灰(#ECEEF1)与暖木(#B89B76)货架底板，检测边缘亮度差，低反差时建议增加极细品牌色边线或底带。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "STR-001",
+      "source_book": "Paul Jackson《Structural Packaging》",
+      "domain": "structure",
+      "quantitative_formula_or_threshold": "纸厚/卡规补偿(Caliper t): 外径/叠压转换 OuterDim = InnerDim + n * t; 单道 90° 折叠中性轴偏移 ≈ 0.35t~0.45t (厚卡按 0.5t~1.0t 预留)",
+      "implementation_hint": "DielineGeometrySpec 接收 CaliperMm (卡纸 0.30~0.65, 微瓦楞 0.8~1.8, B/C坑 2.5~4.0)，禁止硬编码零厚度矩形拼接展开图。",
+      "severity": "critical"
+    },
+    {
+      "rule_id": "STR-002",
+      "source_book": "Paul Jackson《Structural Packaging》",
+      "domain": "structure",
+      "quantitative_formula_or_threshold": "糊口胶舌(Glue Flap): 卡盒标准宽 [12, 15] mm (微盒 >= 8mm, 瓦楞外箱 [25, 35] mm); 压线退让 +1.0*t (厚板 +1.5*t); 上下端 45° 倒角斜切",
+      "implementation_hint": "参数化生成梯形糊口多边形，并在数据结构中标记 IsGlueNoPrintZone=true。",
+      "severity": "critical"
+    },
+    {
+      "rule_id": "STR-003",
+      "source_book": "Paul Jackson《Structural Packaging》",
+      "domain": "structure",
+      "quantitative_formula_or_threshold": "糊口禁印/禁覆膜区(Glue Knock-out): 粘合区域必须留白（剔除 UV/光油/覆膜），避免脱胶散架",
+      "implementation_hint": "导出 PDF/刀模预览层时为糊口区域渲染淡斜线禁印提示并默认不铺满版背景色；打印预检发现文本/色块落入糊口时告警。",
+      "severity": "critical"
+    },
+    {
+      "rule_id": "STR-004",
+      "source_book": "Paul Jackson《Structural Packaging》",
+      "domain": "structure",
+      "quantitative_formula_or_threshold": "插舌宽度扣减(Tuck Flap): W_tuck = PanelLength - 3 * t (每侧避让 1.5*t, 轻卡至少总扣 >= 1.0mm); 圆角半径 R ∈ [3, 6] mm",
+      "implementation_hint": "在 ECMA A20.20 反向/正向插口盒生成器中应用该扣减公式，避免插舌与两侧防尘翼碰撞鼓包。",
+      "severity": "critical"
+    },
+    {
+      "rule_id": "STR-005",
+      "source_book": "Paul Jackson《Structural Packaging》",
+      "domain": "structure",
+      "quantitative_formula_or_threshold": "防尘翼净空与高度(Dust Flap): 压线肩部避空切口 [0.5, 1.0] mm; 高度 ∈ [0.45, 0.55] * BoxWidth",
+      "implementation_hint": "生成防尘翼时在折根处插入 0.8mm 切口退让并限制高度不超过盒宽 0.55 倍，防止双翼互顶。",
+      "severity": "major"
+    },
+    {
+      "rule_id": "STR-006",
+      "source_book": "Paul Jackson《Structural Packaging》",
+      "domain": "structure",
+      "quantitative_formula_or_threshold": "印刷出血与安全区: 刀线外出血(Bleed) 卡盒 >= 3.0mm (瓦楞箱 >= 5.0mm); 刀线与压痕线内安全距(Safety) >= 3.0mm (建议 4~5mm)",
+      "implementation_hint": "C# 渲染器将背景色/底纹/满版图延展至 BleedRect，而将全部文本/徽章/二维码钳制在 SafetyRect 内。",
+      "severity": "critical"
+    },
+    {
+      "rule_id": "STR-007",
+      "source_book": "Paul Jackson《Structural Packaging》",
+      "domain": "structure",
+      "quantitative_formula_or_threshold": "跨压痕禁字: 关键文字、条码与小号合规信息不得横跨任何 Crease Line（两侧各保留 >= 2.5~3.0mm 避让带）",
+      "implementation_hint": "布局求解器逐元素与全部 CreaseSegments 做矩形-线段膨胀碰撞检测，命中则告警或自动移回所属面板。",
+      "severity": "critical"
+    },
+    {
+      "rule_id": "STR-008",
+      "source_book": "Paul Jackson《Structural Packaging》",
+      "domain": "structure",
+      "quantitative_formula_or_threshold": "展开图面方向向量(Face Up Vector): 反向插口盒/翻盖盒等结构中顶盖、插舌或背面在 2D 展开态可能为 180° 倒置",
+      "implementation_hint": "在 PanelDefinition 中显式存储 float ContentRotationDeg (0/90/180/270)，渲染各面内容前先 ApplyFaceTransform，确保 3D 折叠后所有文字正立。",
+      "severity": "critical"
+    },
+    {
+      "rule_id": "STR-009",
+      "source_book": "Paul Jackson《Structural Packaging》",
+      "domain": "structure",
+      "quantitative_formula_or_threshold": "刀模标准语义色与线型: Cut(裁切)=实线洋红/红; Crease(压痕)=虚线青/绿; Bleed=外虚线; GlueZone=斜纹禁印提示; 刀模层不随印品 CMYK 叠印",
+      "implementation_hint": "将刀模叠加层与印品位图层彻底解耦（单独 RenderDielineOverlay 方法），导出印刷图时支持一键关闭辅助线。",
+      "severity": "major"
+    },
+    {
+      "rule_id": "STR-010",
+      "source_book": "Paul Jackson《Structural Packaging》",
+      "domain": "structure",
+      "quantitative_formula_or_threshold": "300 DPI 物理毫米换算精度: px = mm / 25.4 * dpi; 标准印刷导出 dpi >= 300 (小字药盒/精印建议 350~400)",
+      "implementation_hint": "统一使用 UnitConverter.MmToPx(mm, dpi) 与 PtToPx(pt, dpi)，禁止在导出管线中混用屏幕 96DPI 常量与印刷 300DPI。",
+      "severity": "critical"
+    },
+    {
+      "rule_id": "UI-001",
+      "source_book": "Josef Müller-Brockmann《Grid Systems in Graphic Design》",
+      "domain": "ui",
+      "quantitative_formula_or_threshold": "WPF 空间模数网格: 基于 4px/8px 递增步长 (Spacing ∈ {4, 8, 12, 16, 20, 24, 32} px), 避免出现 7px/11px/13px/19px 任意值",
+      "implementation_hint": "在 theme.xaml 中固化 SpaceXS=4, SpaceSM=8, SpaceMD=12, SpaceLG=16, SpaceXL=24 Thickness 资源键并全面引用。",
+      "severity": "major"
+    },
+    {
+      "rule_id": "UI-002",
+      "source_book": "Robert Bringhurst《The Elements of Typographic Style》",
+      "domain": "ui",
+      "quantitative_formula_or_threshold": "WPF 界面字号音程: 推荐 Minor Third(1.2) 或紧凑 Major Second(1.125) -> 11 / 12 / 14 / 16 / 20 / 24 px; 正文 >= 12px, 辅助 >= 11px",
+      "implementation_hint": "在 Theme.cs / theme.xaml 定义 FontCaption(11), FontBody(12-13), FontSubhead(14-15), FontTitle(18-20), FontHero(24) 并保留 ClearType 清晰度。",
+      "severity": "major"
+    },
+    {
+      "rule_id": "UI-003",
+      "source_book": "Robert Bringhurst《The Elements of Typographic Style》",
+      "domain": "ui",
+      "quantitative_formula_or_threshold": "数值参数等宽对齐: 毫米尺寸、DPI、RGB/CMYK、缩放比例等动态数字启用 Tabular Numerals 防止拖动滑块时横跳",
+      "implementation_hint": "对数值 TextBlock 设置 Typography.NumeralAlignment=\"Tabular\" 或使用 Consolas/Cascadia Mono 显示坐标读数。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "UI-004",
+      "source_book": "Robin Williams《The Non-Designer's Design Book》",
+      "domain": "ui",
+      "quantitative_formula_or_threshold": "去“套娃边框”: 用背景层级差(Surface0/1/2)与间距(D_outer >= 2 * D_inner)分组，同一区域嵌套实线边框层数 <= 2",
+      "implementation_hint": "审视 XAML 属性面板，将三层及以上 1px SolidBorder 改为无边框透明分组 + 20~24px 分组顶距 + 1px 淡水平分割线。",
+      "severity": "major"
+    },
+    {
+      "rule_id": "UI-005",
+      "source_book": "Robin Williams《The Non-Designer's Design Book》",
+      "domain": "ui",
+      "quantitative_formula_or_threshold": "单屏主 CTA 唯一对比: 每个工作区视图最多 1 个高饱和实心主按钮(Primary)，其余操作退化为 Secondary 描边或 Ghost 按钮",
+      "implementation_hint": "明确区隔 PrimaryButtonStyle（例如 Export/Generate）与 SecondaryButtonStyle/GhostButtonStyle，杜绝一排 5 个实心大色块按钮。",
+      "severity": "major"
+    },
+    {
+      "rule_id": "UI-006",
+      "source_book": "Robin Williams《The Non-Designer's Design Book》",
+      "domain": "ui",
+      "quantitative_formula_or_threshold": "WPF 表单亲密与对齐节奏: Label-Input 间距 ∈ [4,6] px, 字段行距 ∈ [12,16] px, 大分组间距 ∈ [20,24] px; 统一左标签列宽",
+      "implementation_hint": "在属性表单 Grid 中使用 SharedSizeGroup 或固定第一列宽(如 84~100px)确保所有输入框左缘连成一条直线。",
+      "severity": "major"
+    },
+    {
+      "rule_id": "UI-007",
+      "source_book": "Timothy Samara《Making and Breaking the Grid》",
+      "domain": "ui",
+      "quantitative_formula_or_threshold": "工具 UI 严禁破格: 采用稳固 Hierarchical Grid（顶栏+左导航/预设+中画布+右检查器），仅悬浮 HUD/气泡允许受控叠压(带圆角+轻阴影)",
+      "implementation_hint": "保证主工作区画布面积占比 >= 50%，检查器面板折叠/宽度可控，不做花哨斜切装饰。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "UI-008",
+      "source_book": "Marianne Rosner Klimchuk & Sandra A. Krasovec《Packaging Design》",
+      "domain": "ui",
+      "quantitative_formula_or_threshold": "3 秒认知自检与多距审图工具: UI 打开 3 秒内须辨识①当前盒型尺寸 ②主画布 ③导出主操作; 预览栏提供 1:1 / 1m / 3m 缩放档",
+      "implementation_hint": "在预览工具条集成 1:1 手持 / 1m 货架 / 3m 远观 / 灰度 四个快捷审图按钮，将货架评估标准直接产品化。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "UI-009",
+      "source_book": "佐佐木刚士《版式设计原理》",
+      "domain": "ui",
+      "quantitative_formula_or_threshold": "工具面板留白率目标 ∈ [0.30, 0.45]; 圆角档位 <= 3 档(如 4/8/12px); 线宽 <= 2 档(1px/1.5px)",
+      "implementation_hint": "结合明暗双主题验证面板呼吸感，保持高信息效率的同时避免塞满压迫感，重复使用统一 RadiusSmall/RadiusMedium Token。",
+      "severity": "recommended"
+    },
+    {
+      "rule_id": "UI-010",
+      "source_book": "Ellen Lupton《Thinking with Type》",
+      "domain": "ui",
+      "quantitative_formula_or_threshold": "UI 层级退化与 ClearType 保护: 辅助元信息通过降明度(保持对比度 >= 4.5:1)退后，禁止缩到 < 11px 或开启模糊降分辨率渲染",
+      "implementation_hint": "WPF 根容器保留 UseLayoutRounding=\"True\"、SnapsToDevicePixels=\"True\"、TextOptions.TextFormattingMode=\"Display\" 与 ClearType。",
+      "severity": "critical"
+    }
+  ]
+}

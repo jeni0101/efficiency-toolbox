@@ -10,28 +10,26 @@ using System.Windows.Input;
 using System.Windows.Markup;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using System.Windows.Shapes;
 using Microsoft.Win32;
 using Toolbox.Core;
-using Forms = System.Windows.Forms;
 
 namespace Toolbox.PackagingDesign
 {
     /// <summary>
     /// 「包装设计」外部插件主视图（加载嵌入资源 PackagingDesignView.xaml）。
-    /// 集成了自由提示词主导工作流、16 枚标准矢量认证图标图库、60fps 多光标协同绘制画板、
-    /// 以及中转站优先（默认 gpt-image-2.6）自定义生图模型面板。
+    /// 统一 6px 建筑感输入体系，零冗余控件与调试角标，支持：精修产品图 -> 生成平面位图 -> 排版优化与矢量转曲。
     /// </summary>
     public sealed class PackagingDesignView : UserControl
     {
         private const double NarrowBreakpoint = 840.0;
+        private const double RightPanelWidth = 344.0;
 
         private readonly PackagingDesignSession _session;
         private readonly UserControl _root;
         private readonly InlineBanner _banner;
         private readonly PackagingCollabCanvas _collabCanvas;
 
-        private readonly Dictionary<string, Button> _categoryChipBtns = new Dictionary<string, Button>(StringComparer.OrdinalIgnoreCase);
-        private readonly Dictionary<string, Button> _layoutTemplateBtns = new Dictionary<string, Button>(StringComparer.OrdinalIgnoreCase);
         private readonly Dictionary<string, Button> _certTileBtns = new Dictionary<string, Button>(StringComparer.OrdinalIgnoreCase);
 
         // Layout & drawer controls
@@ -48,8 +46,9 @@ namespace Toolbox.PackagingDesign
         private Button _importDielineJsonBtn;
         private RadioButton _viewModeFlatBtn;
         private RadioButton _viewMode3DBtn;
-        private StackPanel _showDielineHost;
-        private CheckBox _showDielineToggle;
+        private Button _showDielineHostBtn;
+        private Border _showDielineDot;
+        private TextBlock _showDielineLabel;
         private Button _replayCollabBtn;
         private Border _bannerHost;
 
@@ -61,7 +60,6 @@ namespace Toolbox.PackagingDesign
         private Grid _collabOverlayHost;
         private Border _emptyStatePanel;
         private TextBlock _emptyStateTitle;
-        private TextBlock _emptyStateSubtitle;
         private Button _emptySyncBtn;
         private Button _emptyQuickFlatBtn;
         private Border _dropOverlay;
@@ -80,7 +78,7 @@ namespace Toolbox.PackagingDesign
         private StackPanel _galleryStripPanel;
         private TextBlock _galleryEmptyText;
 
-        // Right 3-tab navigation (API settings live in unified 设置 → AI → 生图 API)
+        // Right 3-tab navigation
         private RadioButton _tabContent;
         private RadioButton _tabRefs;
         private RadioButton _tabGenerate;
@@ -89,67 +87,89 @@ namespace Toolbox.PackagingDesign
         private StackPanel _panelGenerate;
         private ScrollViewer _paramsScroll;
 
-        // Tab 1: Content (Prompt-first + Cert Library + Optional Layout/Style Inspiration)
+        // Tab 1: 设计
         private TextBox _briefPromptBox;
+        private TextBlock _briefPromptPlaceholder;
         private Button _clearBriefPromptBtn;
-        private Border _clarificationHintCard;
-        private TextBlock _clarificationHintTitle;
-        private TextBlock _clarificationHintDetail;
-        private WrapPanel _promptInspirationChipsPanel;
-        private Button _fillCategorySampleBtn;
-        private WrapPanel _categoryChipsPanel;
-        private TextBox _productNameBox;
-        private TextBox _modelCodeBox;
+        private Button _refreshFlatPreviewBtn;
+        private ComboBox _categoryCombo;
         private TextBox _brandNameBox;
+        private TextBox _productNameBox;
         private TextBox _taglineBox;
+        private Button _toggleMoreCopyBtn;
+        private TextBlock _moreCopyToggleLabel;
+        private StackPanel _moreCopyPanel;
+        private TextBox _modelCodeBox;
         private TextBox _sellingPointsBox;
         private TextBox _specSummaryBox;
         private TextBlock _certSelectedCountText;
         private Button _clearCertsBtn;
+        private Button _toggleCertGridBtn;
+        private WrapPanel _certActivePillsPanel;
+        private Border _certPickerDrawer;
         private WrapPanel _certPresetChipsPanel;
-        private WrapPanel _certIconsGridPanel;
-        private TextBlock _certSummaryText;
-        private WrapPanel _layoutTemplateChipsPanel;
-        private TextBlock _layoutTemplateDescText;
+        private System.Windows.Controls.Primitives.UniformGrid _certIconsGridPanel;
+        private CheckBox _includeBarcodeToggle;
+        private Button _toggleStyleSectionBtn;
+        private TextBlock _styleSectionToggleLabel;
+        private StackPanel _styleSectionPanel;
+        private ComboBox _layoutTemplateCombo;
         private ComboBox _visualStyleCombo;
-        private TextBlock _visualStyleDescText;
         private Button _clearColorsBtn;
         private WrapPanel _colorSwatchesPanel;
         private Border _primaryColorPreview;
         private TextBox _primaryColorBox;
         private Border _accentColorPreview;
         private TextBox _accentColorBox;
-        private Button _refreshFlatPreviewBtn;
-        private Button _saveDefaultsBtn;
 
-        // Tab 2: References
-        private CheckBox _attachDielineRefToggle;
-        private Image _dielineBlueprintThumb;
-        private TextBlock _dielineRefTitle;
-        private TextBlock _dielineRefMeta;
-        private Button _refSyncDielineBtn;
-        private Border _productPhotoDropCard;
+        // Tab 2: 素材
         private TextBlock _productPhotoCountText;
         private Button _addProductPhotoBtn;
+        private Border _productPhotoDropCard;
+        private TextBlock _productPhotoEmptyHint;
         private StackPanel _productPhotoListPanel;
-        private Border _logoDropCard;
+        private Border _retouchCompareCard;
+        private Border _retouchStatusBadge;
+        private TextBlock _retouchStatusBadgeText;
+        private TextBlock _retouchCompareMeta;
+        private RadioButton _retouchShowAfterBtn;
+        private RadioButton _retouchShowBeforeBtn;
+        private Button _clearRetouchBtn;
+        private Border _retouchStudioMatFrame;
+        private Image _retouchCompareImage;
+        private Button _retouchProductBtn;
+        private ContentControl _retouchProductIcon;
+        private TextBlock _retouchProductLabel;
         private TextBlock _logoCountText;
         private Button _addLogoBtn;
+        private Border _logoDropCard;
+        private TextBlock _logoEmptyHint;
         private StackPanel _logoListPanel;
-        private Border _styleRefDropCard;
         private TextBlock _styleRefCountText;
         private Button _addStyleRefBtn;
-        private StackPanel _styleRefListPanel;
+        private Border _styleRefDropCard;
+        private TextBlock _styleRefEmptyHint;
+        private WrapPanel _styleRefListPanel;
         private Button _clearAllRefsBtn;
 
-        // Tab 3: Generate
+        // Tab 3: 生成
         private Border _apiStatusBanner;
-        private Border _genApiStatusIcon;
+        private Ellipse _engineStatusDot;
         private TextBlock _genApiStatusTitle;
-        private TextBlock _genApiStatusDetail;
         private Button _openImageApiSettingsBtn;
-        private RadioButton _genModeFlatBtn;
-        private RadioButton _genMode3DBtn;
+        private ComboBox _relayModelCombo;
+        private Border _step1Dot;
+        private TextBlock _step1DotText;
+        private TextBlock _step1StatusText;
+        private Button _step1RunBtn;
+        private Border _step2Dot;
+        private TextBlock _step2DotText;
+        private TextBlock _step2StatusText;
+        private Button _step2RunBtn;
+        private Border _step3Dot;
+        private TextBlock _step3DotText;
+        private TextBlock _step3StatusText;
+        private Button _step3RunBtn;
         private StackPanel _angleSection;
         private ComboBox _renderAngleCombo;
         private ComboBox _aspectRatioCombo;
@@ -158,12 +178,16 @@ namespace Toolbox.PackagingDesign
         private RadioButton _variant2Btn;
         private RadioButton _variant3Btn;
         private RadioButton _variant4Btn;
+        private CheckBox _outlineTextToggle;
+        private CheckBox _embedBitmapToggle;
+        private CheckBox _vectorizeMotifsToggle;
+        private Button _togglePromptPreviewBtn;
+        private TextBlock _promptPreviewToggleLabel;
+        private StackPanel _promptPreviewPanel;
         private Button _autoBuildPromptBtn;
         private TextBox _promptPreviewBox;
 
         // Pinned footer
-        private Button _outputDirCompactBtn;
-        private TextBlock _outputDirLabel;
         private TextBlock _footerSummaryText;
         private Button _generatePrimaryBtn;
         private ContentControl _generatePrimaryIcon;
@@ -175,12 +199,26 @@ namespace Toolbox.PackagingDesign
         private bool _narrowMode;
         private bool _isDraggingCanvas;
         private Point _dragAnchor;
+        private bool _isMoreCopyExpanded;
+        private bool _isCertPickerExpanded;
+        private bool _isStyleSectionExpanded;
+        private bool _isPromptPreviewExpanded;
+        private bool _showRetouchedPreview = true;
         private bool _userEditedCompiledPrompt;
         private string _compiledPromptOverride = "";
         private BitmapSource _currentCanvasBitmap;
         private byte[] _lastDecodedCanvasBytes;
-        private byte[] _lastDecodedBlueprintBytes;
+        private byte[] _lastDecodedRetouchBytes;
+        private BitmapSource _cachedRetouchBitmap;
+        private string _lastRetouchOrigPath = "";
+        private BitmapSource _cachedRetouchOrigBitmap;
         private Rect _lastArtboardViewportRect = Rect.Empty;
+
+        // Live Host AI-Turn Collaboration State
+        private IAiActivityHost _aiActivityHost;
+        private bool _subscribedToAiActivity;
+        private bool _isHostAiTurnRunning;
+        private bool _isViewLoaded;
 
         public PackagingDesignSession Session { get { return _session; } }
         public PackagingCollabCanvas CollabCanvas { get { return _collabCanvas; } }
@@ -207,8 +245,14 @@ namespace Toolbox.PackagingDesign
 
             ResolveElements();
             ConfigureIcons();
+            UpdateStudioMatBackdrop();
             PopulateStaticControls();
             WireEvents();
+
+            _aiActivityHost = _session.ResolveAiActivityHost();
+            Loaded += OnViewLoaded;
+            Unloaded += OnViewUnloaded;
+            SubscribeHostAiActivity();
 
             UiTheme.ThemeChanged += OnThemeChanged;
             _session.SessionUpdated += OnSessionUpdated;
@@ -217,10 +261,6 @@ namespace Toolbox.PackagingDesign
             UpdateResponsiveLayout();
         }
 
-        /// <summary>
-        /// 供自动化测试与视觉截图审查调用的确定性协同画板推进入口：
-        /// 在当前画板上启动多光标协同绘制并步进至指定秒数（例如 0.85s）。
-        /// </summary>
         public void StartCollabDemoForAudit(double stepSeconds, bool liveAiMode = false)
         {
             if (_detached || _collabCanvas == null)
@@ -228,6 +268,7 @@ namespace Toolbox.PackagingDesign
 
             SyncReduceMotionToCollabCanvas();
             _collabCanvas.SetReduceMotion(false);
+            SyncEnabledAgentsToCollabCanvas();
             LayoutCanvasArtwork();
 
             Rect artRect = ResolveArtboardViewportRect();
@@ -237,15 +278,22 @@ namespace Toolbox.PackagingDesign
             List<string> certCodes = _session.GetActiveCertificationCodes();
 
             if (liveAiMode)
-            {
                 _collabCanvas.StartLiveAiMode(_session.Dieline, normRect, title, certCodes, delegate { _collabCanvas.StopImmediate(); });
-            }
             else
-            {
                 _collabCanvas.PlayDesignShowcase(_session.Dieline, normRect, title, certCodes, null, null);
-            }
 
             _collabCanvas.StepForAudit(stepSeconds);
+        }
+
+        public void SimulateHostAiActivityForAudit(bool isBusy, string phaseText, double stepSeconds = -1.0)
+        {
+            if (_detached || _collabCanvas == null)
+                return;
+
+            ApplyHostAiActivity(isBusy, phaseText, true);
+
+            if (stepSeconds >= 0.0 && _collabCanvas.IsAnimating)
+                _collabCanvas.StepForAudit(stepSeconds);
         }
 
         public void SelectRightTabForAudit(string tabKey)
@@ -274,8 +322,9 @@ namespace Toolbox.PackagingDesign
             _importDielineJsonBtn = Find<Button>("ImportDielineJsonBtn");
             _viewModeFlatBtn = Find<RadioButton>("ViewModeFlatBtn");
             _viewMode3DBtn = Find<RadioButton>("ViewMode3DBtn");
-            _showDielineHost = Find<StackPanel>("ShowDielineHost");
-            _showDielineToggle = Find<CheckBox>("ShowDielineToggle");
+            _showDielineHostBtn = Find<Button>("ShowDielineHostBtn");
+            _showDielineDot = Find<Border>("ShowDielineDot");
+            _showDielineLabel = Find<TextBlock>("ShowDielineLabel");
             _replayCollabBtn = Find<Button>("ReplayCollabBtn");
             _bannerHost = Find<Border>("BannerHost");
             if (_bannerHost != null) _bannerHost.Child = _banner;
@@ -293,7 +342,6 @@ namespace Toolbox.PackagingDesign
             }
             _emptyStatePanel = Find<Border>("EmptyStatePanel");
             _emptyStateTitle = Find<TextBlock>("EmptyStateTitle");
-            _emptyStateSubtitle = Find<TextBlock>("EmptyStateSubtitle");
             _emptySyncBtn = Find<Button>("EmptySyncBtn");
             _emptyQuickFlatBtn = Find<Button>("EmptyQuickFlatBtn");
             _dropOverlay = Find<Border>("DropOverlay");
@@ -319,64 +367,89 @@ namespace Toolbox.PackagingDesign
             _panelGenerate = Find<StackPanel>("PanelGenerate");
             _paramsScroll = Find<ScrollViewer>("ParamsScroll");
 
+            // Tab 1: 设计
             _briefPromptBox = Find<TextBox>("BriefPromptBox");
+            _briefPromptPlaceholder = Find<TextBlock>("BriefPromptPlaceholder");
             _clearBriefPromptBtn = Find<Button>("ClearBriefPromptBtn");
-            _clarificationHintCard = Find<Border>("ClarificationHintCard");
-            _clarificationHintTitle = Find<TextBlock>("ClarificationHintTitle");
-            _clarificationHintDetail = Find<TextBlock>("ClarificationHintDetail");
-            _promptInspirationChipsPanel = Find<WrapPanel>("PromptInspirationChipsPanel");
-            _fillCategorySampleBtn = Find<Button>("FillCategorySampleBtn");
-            _categoryChipsPanel = Find<WrapPanel>("CategoryChipsPanel");
-            _productNameBox = Find<TextBox>("ProductNameBox");
-            _modelCodeBox = Find<TextBox>("ModelCodeBox");
+            _refreshFlatPreviewBtn = Find<Button>("RefreshFlatPreviewBtn");
+            _categoryCombo = Find<ComboBox>("CategoryCombo");
             _brandNameBox = Find<TextBox>("BrandNameBox");
+            _productNameBox = Find<TextBox>("ProductNameBox");
             _taglineBox = Find<TextBox>("TaglineBox");
+            _toggleMoreCopyBtn = Find<Button>("ToggleMoreCopyBtn");
+            _moreCopyToggleLabel = Find<TextBlock>("MoreCopyToggleLabel");
+            _moreCopyPanel = Find<StackPanel>("MoreCopyPanel");
+            _modelCodeBox = Find<TextBox>("ModelCodeBox");
             _sellingPointsBox = Find<TextBox>("SellingPointsBox");
             _specSummaryBox = Find<TextBox>("SpecSummaryBox");
             _certSelectedCountText = Find<TextBlock>("CertSelectedCountText");
             _clearCertsBtn = Find<Button>("ClearCertsBtn");
+            _toggleCertGridBtn = Find<Button>("ToggleCertGridBtn");
+            _certActivePillsPanel = Find<WrapPanel>("CertActivePillsPanel");
+            _certPickerDrawer = Find<Border>("CertPickerDrawer");
             _certPresetChipsPanel = Find<WrapPanel>("CertPresetChipsPanel");
-            _certIconsGridPanel = Find<WrapPanel>("CertIconsGridPanel");
-            _certSummaryText = Find<TextBlock>("CertSummaryText");
-            _layoutTemplateChipsPanel = Find<WrapPanel>("LayoutTemplateChipsPanel");
-            _layoutTemplateDescText = Find<TextBlock>("LayoutTemplateDescText");
+            _certIconsGridPanel = Find<System.Windows.Controls.Primitives.UniformGrid>("CertIconsGridPanel");
+            _includeBarcodeToggle = Find<CheckBox>("IncludeBarcodeToggle");
+            _toggleStyleSectionBtn = Find<Button>("ToggleStyleSectionBtn");
+            _styleSectionToggleLabel = Find<TextBlock>("StyleSectionToggleLabel");
+            _styleSectionPanel = Find<StackPanel>("StyleSectionPanel");
+            _layoutTemplateCombo = Find<ComboBox>("LayoutTemplateCombo");
             _visualStyleCombo = Find<ComboBox>("VisualStyleCombo");
-            _visualStyleDescText = Find<TextBlock>("VisualStyleDescText");
             _clearColorsBtn = Find<Button>("ClearColorsBtn");
             _colorSwatchesPanel = Find<WrapPanel>("ColorSwatchesPanel");
             _primaryColorPreview = Find<Border>("PrimaryColorPreview");
             _primaryColorBox = Find<TextBox>("PrimaryColorBox");
             _accentColorPreview = Find<Border>("AccentColorPreview");
             _accentColorBox = Find<TextBox>("AccentColorBox");
-            _refreshFlatPreviewBtn = Find<Button>("RefreshFlatPreviewBtn");
-            _saveDefaultsBtn = Find<Button>("SaveDefaultsBtn");
 
-            _attachDielineRefToggle = Find<CheckBox>("AttachDielineRefToggle");
-            _dielineBlueprintThumb = Find<Image>("DielineBlueprintThumb");
-            _dielineRefTitle = Find<TextBlock>("DielineRefTitle");
-            _dielineRefMeta = Find<TextBlock>("DielineRefMeta");
-            _refSyncDielineBtn = Find<Button>("RefSyncDielineBtn");
-            _productPhotoDropCard = Find<Border>("ProductPhotoDropCard");
+            // Tab 2: 素材
             _productPhotoCountText = Find<TextBlock>("ProductPhotoCountText");
             _addProductPhotoBtn = Find<Button>("AddProductPhotoBtn");
+            _productPhotoDropCard = Find<Border>("ProductPhotoDropCard");
+            _productPhotoEmptyHint = Find<TextBlock>("ProductPhotoEmptyHint");
             _productPhotoListPanel = Find<StackPanel>("ProductPhotoListPanel");
-            _logoDropCard = Find<Border>("LogoDropCard");
+            _retouchCompareCard = Find<Border>("RetouchCompareCard");
+            _retouchStatusBadge = Find<Border>("RetouchStatusBadge");
+            _retouchStatusBadgeText = Find<TextBlock>("RetouchStatusBadgeText");
+            _retouchCompareMeta = Find<TextBlock>("RetouchCompareMeta");
+            _retouchShowAfterBtn = Find<RadioButton>("RetouchShowAfterBtn");
+            _retouchShowBeforeBtn = Find<RadioButton>("RetouchShowBeforeBtn");
+            _clearRetouchBtn = Find<Button>("ClearRetouchBtn");
+            _retouchStudioMatFrame = Find<Border>("RetouchStudioMatFrame");
+            _retouchCompareImage = Find<Image>("RetouchCompareImage");
+            _retouchProductBtn = Find<Button>("RetouchProductBtn");
+            _retouchProductIcon = Find<ContentControl>("RetouchProductIcon");
+            _retouchProductLabel = Find<TextBlock>("RetouchProductLabel");
             _logoCountText = Find<TextBlock>("LogoCountText");
             _addLogoBtn = Find<Button>("AddLogoBtn");
+            _logoDropCard = Find<Border>("LogoDropCard");
+            _logoEmptyHint = Find<TextBlock>("LogoEmptyHint");
             _logoListPanel = Find<StackPanel>("LogoListPanel");
-            _styleRefDropCard = Find<Border>("StyleRefDropCard");
             _styleRefCountText = Find<TextBlock>("StyleRefCountText");
             _addStyleRefBtn = Find<Button>("AddStyleRefBtn");
-            _styleRefListPanel = Find<StackPanel>("StyleRefListPanel");
+            _styleRefDropCard = Find<Border>("StyleRefDropCard");
+            _styleRefEmptyHint = Find<TextBlock>("StyleRefEmptyHint");
+            _styleRefListPanel = Find<WrapPanel>("StyleRefListPanel");
             _clearAllRefsBtn = Find<Button>("ClearAllRefsBtn");
 
+            // Tab 3: 生成
             _apiStatusBanner = Find<Border>("ApiStatusBanner");
-            _genApiStatusIcon = Find<Border>("GenApiStatusIcon");
+            _engineStatusDot = Find<Ellipse>("EngineStatusDot");
             _genApiStatusTitle = Find<TextBlock>("GenApiStatusTitle");
-            _genApiStatusDetail = Find<TextBlock>("GenApiStatusDetail");
             _openImageApiSettingsBtn = Find<Button>("OpenImageApiSettingsBtn");
-            _genModeFlatBtn = Find<RadioButton>("GenModeFlatBtn");
-            _genMode3DBtn = Find<RadioButton>("GenMode3DBtn");
+            _relayModelCombo = Find<ComboBox>("RelayModelCombo");
+            _step1Dot = Find<Border>("Step1Dot");
+            _step1DotText = Find<TextBlock>("Step1DotText");
+            _step1StatusText = Find<TextBlock>("Step1StatusText");
+            _step1RunBtn = Find<Button>("Step1RunBtn");
+            _step2Dot = Find<Border>("Step2Dot");
+            _step2DotText = Find<TextBlock>("Step2DotText");
+            _step2StatusText = Find<TextBlock>("Step2StatusText");
+            _step2RunBtn = Find<Button>("Step2RunBtn");
+            _step3Dot = Find<Border>("Step3Dot");
+            _step3DotText = Find<TextBlock>("Step3DotText");
+            _step3StatusText = Find<TextBlock>("Step3StatusText");
+            _step3RunBtn = Find<Button>("Step3RunBtn");
             _angleSection = Find<StackPanel>("AngleSection");
             _renderAngleCombo = Find<ComboBox>("RenderAngleCombo");
             _aspectRatioCombo = Find<ComboBox>("AspectRatioCombo");
@@ -385,101 +458,118 @@ namespace Toolbox.PackagingDesign
             _variant2Btn = Find<RadioButton>("Variant2Btn");
             _variant3Btn = Find<RadioButton>("Variant3Btn");
             _variant4Btn = Find<RadioButton>("Variant4Btn");
+            _outlineTextToggle = Find<CheckBox>("OutlineTextToggle");
+            _embedBitmapToggle = Find<CheckBox>("EmbedBitmapToggle");
+            _vectorizeMotifsToggle = Find<CheckBox>("VectorizeMotifsToggle");
+            _togglePromptPreviewBtn = Find<Button>("TogglePromptPreviewBtn");
+            _promptPreviewToggleLabel = Find<TextBlock>("PromptPreviewToggleLabel");
+            _promptPreviewPanel = Find<StackPanel>("PromptPreviewPanel");
             _autoBuildPromptBtn = Find<Button>("AutoBuildPromptBtn");
             _promptPreviewBox = Find<TextBox>("PromptPreviewBox");
 
-            _outputDirCompactBtn = Find<Button>("OutputDirCompactBtn");
-            _outputDirLabel = Find<TextBlock>("OutputDirLabel");
+            // Pinned footer
             _footerSummaryText = Find<TextBlock>("FooterSummaryText");
             _generatePrimaryBtn = Find<Button>("GeneratePrimaryBtn");
             _generatePrimaryIcon = Find<ContentControl>("GeneratePrimaryIcon");
             _generatePrimaryLabel = Find<TextBlock>("GeneratePrimaryLabel");
 
-            // Isolate RadioButton GroupNames strictly per task session
+            // Isolate RadioButton GroupNames per task session
             string gid = _session.TaskId;
             if (_viewModeFlatBtn != null) _viewModeFlatBtn.GroupName = "PackViewMode_" + gid;
             if (_viewMode3DBtn != null) _viewMode3DBtn.GroupName = "PackViewMode_" + gid;
             if (_tabContent != null) _tabContent.GroupName = "PackRightTabs_" + gid;
             if (_tabRefs != null) _tabRefs.GroupName = "PackRightTabs_" + gid;
             if (_tabGenerate != null) _tabGenerate.GroupName = "PackRightTabs_" + gid;
-            if (_genModeFlatBtn != null) _genModeFlatBtn.GroupName = "PackGenMode_" + gid;
-            if (_genMode3DBtn != null) _genMode3DBtn.GroupName = "PackGenMode_" + gid;
             if (_variant1Btn != null) _variant1Btn.GroupName = "PackVariants_" + gid;
             if (_variant2Btn != null) _variant2Btn.GroupName = "PackVariants_" + gid;
             if (_variant3Btn != null) _variant3Btn.GroupName = "PackVariants_" + gid;
             if (_variant4Btn != null) _variant4Btn.GroupName = "PackVariants_" + gid;
+            if (_retouchShowAfterBtn != null) _retouchShowAfterBtn.GroupName = "PackRetouchCompare_" + gid;
+            if (_retouchShowBeforeBtn != null) _retouchShowBeforeBtn.GroupName = "PackRetouchCompare_" + gid;
         }
 
         private void ConfigureIcons()
         {
             Border dielineBadgeIcon = Find<Border>("DielineBadgeIcon");
             if (dielineBadgeIcon != null)
-                dielineBadgeIcon.Child = UiTheme.BuildStrokeIcon("IconGeoDieline", 14, "IconDefaultBrush");
+                dielineBadgeIcon.Child = UiTheme.BuildStrokeIcon("IconGeoDieline", 13, "IconDefaultBrush");
 
             Border replayIcon = Find<Border>("ReplayCollabIcon");
             if (replayIcon != null)
-                replayIcon.Child = UiTheme.BuildStrokeIcon("IconGeoSparkleSmall", 13, "IconDefaultBrush");
+                replayIcon.Child = UiTheme.BuildStrokeIcon("IconGeoSparkleSmall", 13, "IconMutedBrush");
 
             ContentControl toggleParamsIcon = Find<ContentControl>("ToggleParamsIcon");
             if (toggleParamsIcon != null)
-                toggleParamsIcon.Content = UiTheme.BuildStrokeIcon("IconGeoPanelRight", 15, "IconDefaultBrush");
+                toggleParamsIcon.Content = UiTheme.BuildStrokeIcon("IconGeoPanelRight", 14, "IconDefaultBrush");
 
             Border emptyIconHost = Find<Border>("EmptyStateIconHost");
             if (emptyIconHost != null)
-                emptyIconHost.Child = UiTheme.BuildStrokeIcon("IconGeoPackDesign", 30, "IconMutedBrush");
+                emptyIconHost.Child = UiTheme.BuildStrokeIcon("IconGeoPackDesign", 26, "IconMutedBrush");
 
             if (_closeDrawerBtn != null)
-                UiTheme.ConfigureIconButton(_closeDrawerBtn, "IconGeoClose", 13, "收起右侧参数面板", null, "IconDefaultBrush");
+                UiTheme.ConfigureIconButton(_closeDrawerBtn, "IconGeoClose", 12, "收起面板", null, "IconDefaultBrush");
             if (_zoomOutBtn != null)
-                UiTheme.ConfigureIconButton(_zoomOutBtn, "IconGeoMinus", 13, "缩小预览", null, "IconDefaultBrush");
+                UiTheme.ConfigureIconButton(_zoomOutBtn, "IconGeoMinus", 12, "缩小", null, "IconDefaultBrush");
             if (_zoomInBtn != null)
-                UiTheme.ConfigureIconButton(_zoomInBtn, "IconGeoPlus", 13, "放大预览", null, "IconDefaultBrush");
+                UiTheme.ConfigureIconButton(_zoomInBtn, "IconGeoPlus", 12, "放大", null, "IconDefaultBrush");
             if (_openOutputDirBtn != null)
-                UiTheme.ConfigureIconButton(_openOutputDirBtn, "IconGeoFolder", 14, "打开输出目录", null, "IconDefaultBrush");
-
-            ContentControl outDirIcon = Find<ContentControl>("OutputDirIcon");
-            if (outDirIcon != null)
-                outDirIcon.Content = UiTheme.BuildStrokeIcon("IconGeoFolder", 14, "IconMutedBrush");
-
+                UiTheme.ConfigureIconButton(_openOutputDirBtn, "IconGeoFolder", 13, "打开输出目录", null, "IconDefaultBrush");
+            if (_clearRetouchBtn != null)
+                UiTheme.ConfigureIconButton(_clearRetouchBtn, "IconGeoClose", 10, "清除精修图", null, "IconMutedBrush");
+            if (_retouchProductIcon != null)
+                _retouchProductIcon.Content = UiTheme.BuildStrokeIcon("IconGeoSparkleSmall", 13, "IconPrimaryBrush");
             if (_generatePrimaryIcon != null)
                 _generatePrimaryIcon.Content = UiTheme.BuildStrokeIcon("IconGeoSparkle", 15, "PrimaryBtnFg");
 
             if (_syncDielineBtn != null)
                 AutomationProperties.SetName(_syncDielineBtn, "同步当前包装刀线");
             if (_replayCollabBtn != null)
-                AutomationProperties.SetName(_replayCollabBtn, "演示多光标协同绘制");
+                AutomationProperties.SetName(_replayCollabBtn, "演示协同绘制");
             if (_generatePrimaryBtn != null)
-                AutomationProperties.SetName(_generatePrimaryBtn, "AI 生成刀线平面稿");
+                AutomationProperties.SetName(_generatePrimaryBtn, "生成平面位图");
+        }
+
+        /// <summary>
+        /// Renders a subtle theme-responsive studio transparency checkerboard inside the product retouch preview mat
+        /// so transparent-alpha retouched product cutouts read clearly without a harsh stark-white or pitch-black box.
+        /// </summary>
+        private void UpdateStudioMatBackdrop()
+        {
+            if (_retouchStudioMatFrame == null)
+                return;
+
+            Brush tileA = UiTheme.Brush(UiTheme.IsDark ? "SurfaceBg" : "CanvasBg");
+            Brush tileB = UiTheme.Brush(UiTheme.IsDark ? "SurfaceElevatedBg" : "SurfaceElevatedBg");
+
+            DrawingGroup dg = new DrawingGroup();
+            dg.Children.Add(new GeometryDrawing(tileA, null, new RectangleGeometry(new Rect(0, 0, 14, 14))));
+            GeometryGroup checks = new GeometryGroup();
+            checks.Children.Add(new RectangleGeometry(new Rect(0, 0, 7, 7)));
+            checks.Children.Add(new RectangleGeometry(new Rect(7, 7, 7, 7)));
+            dg.Children.Add(new GeometryDrawing(tileB, null, checks));
+            dg.Freeze();
+
+            DrawingBrush checker = new DrawingBrush(dg);
+            checker.TileMode = TileMode.Tile;
+            checker.Viewport = new Rect(0, 0, 14, 14);
+            checker.ViewportUnits = BrushMappingMode.Absolute;
+            checker.Freeze();
+
+            _retouchStudioMatFrame.Background = checker;
         }
 
         private void PopulateStaticControls()
         {
-            // 1. Category chips
-            if (_categoryChipsPanel != null)
+            if (_categoryCombo != null)
             {
-                _categoryChipsPanel.Children.Clear();
-                _categoryChipBtns.Clear();
+                _categoryCombo.Items.Clear();
                 for (int i = 0; i < PackagingPresets.Categories.Length; i++)
                 {
                     ProductCategoryPreset cat = PackagingPresets.Categories[i];
-                    Button chip = new Button
-                    {
-                        Content = cat.ShortChipLabel,
-                        Height = 26,
-                        Padding = new Thickness(9, 0, 9, 0),
-                        Margin = new Thickness(0, 0, 5, 5),
-                        FontSize = 11.5,
-                        ToolTip = cat.DisplayName + "（点击切换品类并自动补全参考文案与默认认证）"
-                    };
-                    chip.SetResourceReference(FrameworkElement.StyleProperty, "SecondaryButtonCompact");
-                    string capturedKey = cat.Key;
-                    chip.Click += delegate { OnCategoryChipClicked(capturedKey); };
-                    _categoryChipBtns[cat.Key] = chip;
-                    _categoryChipsPanel.Children.Add(chip);
+                    _categoryCombo.Items.Add(new ComboBoxItem { Content = cat.DisplayName, Tag = cat.Key });
                 }
             }
 
-            // 2. Certification Regional Presets + 16 Authentic Vector Icon Tiles
             if (_certPresetChipsPanel != null)
             {
                 _certPresetChipsPanel.Children.Clear();
@@ -489,13 +579,13 @@ namespace Toolbox.PackagingDesign
                     Button presetBtn = new Button
                     {
                         Content = cp.Name,
-                        Height = 23,
-                        Padding = new Thickness(8, 0, 8, 0),
-                        Margin = new Thickness(0, 0, 5, 5),
+                        Height = 22,
+                        Padding = new Thickness(7, 0, 7, 0),
+                        Margin = new Thickness(0, 0, 4, 4),
                         FontSize = 11,
-                        ToolTip = "一键勾选：" + PackagingCertIcons.FormatShortCodes(cp.IconIds)
+                        ToolTip = PackagingCertIcons.FormatShortCodes(cp.IconIds)
                     };
-                    presetBtn.SetResourceReference(FrameworkElement.StyleProperty, "GhostButtonCompact");
+                    presetBtn.SetResourceReference(FrameworkElement.StyleProperty, "InspectorToolbarButton");
                     string presetKey = cp.Key;
                     presetBtn.Click += delegate
                     {
@@ -505,45 +595,27 @@ namespace Toolbox.PackagingDesign
                     _certPresetChipsPanel.Children.Add(presetBtn);
                 }
             }
-
             RebuildCertIconTiles();
 
-            // 3. Optional Layout Archetype Chips (starts with 跟随提示词（自由）!)
-            if (_layoutTemplateChipsPanel != null)
+            if (_layoutTemplateCombo != null)
             {
-                _layoutTemplateChipsPanel.Children.Clear();
-                _layoutTemplateBtns.Clear();
+                _layoutTemplateCombo.Items.Clear();
                 for (int i = 0; i < PackagingPresets.LayoutTemplates.Length; i++)
                 {
                     LayoutTemplatePreset tpl = PackagingPresets.LayoutTemplates[i];
-                    string chipText = string.IsNullOrWhiteSpace(tpl.Tag)
-                        ? tpl.DisplayName
-                        : (tpl.DisplayName + " · " + tpl.Tag);
-                    Button btn = new Button
-                    {
-                        Content = chipText,
-                        Height = 26,
-                        Padding = new Thickness(9, 0, 9, 0),
-                        Margin = new Thickness(0, 0, 5, 5),
-                        FontSize = 11.5,
-                        ToolTip = tpl.Description
-                    };
-                    btn.SetResourceReference(FrameworkElement.StyleProperty, "SecondaryButtonCompact");
-                    string capturedKey = tpl.Key;
-                    btn.Click += delegate { OnLayoutTemplateChipClicked(capturedKey); };
-                    _layoutTemplateBtns[tpl.Key] = btn;
-                    _layoutTemplateChipsPanel.Children.Add(btn);
+                    string label = PackagingPresets.IsPromptDriven(tpl.Key) ? "自动" : tpl.DisplayName;
+                    _layoutTemplateCombo.Items.Add(new ComboBoxItem { Content = label, Tag = tpl.Key });
                 }
             }
 
-            // 4. Optional Visual styles dropdown & color theme swatches
             if (_visualStyleCombo != null)
             {
                 _visualStyleCombo.Items.Clear();
                 for (int i = 0; i < PackagingPresets.VisualStyles.Length; i++)
                 {
                     VisualStylePreset st = PackagingPresets.VisualStyles[i];
-                    _visualStyleCombo.Items.Add(new ComboBoxItem { Content = st.DisplayName, Tag = st.Key });
+                    string label = PackagingPresets.IsPromptDriven(st.Key) ? "自动" : st.DisplayName;
+                    _visualStyleCombo.Items.Add(new ComboBoxItem { Content = label, Tag = st.Key });
                 }
             }
 
@@ -555,19 +627,17 @@ namespace Toolbox.PackagingDesign
                     VisualStylePreset st = PackagingPresets.VisualStyles[i];
                     if (PackagingPresets.IsPromptDriven(st.Key))
                         continue;
-                    Button swatchBtn = BuildColorSwatchButton(st);
-                    _colorSwatchesPanel.Children.Add(swatchBtn);
+                    _colorSwatchesPanel.Children.Add(BuildColorSwatchButton(st));
                 }
             }
 
-            // 5. Render angles (quiet secondary), aspect ratios, output sizes
             if (_renderAngleCombo != null)
             {
                 _renderAngleCombo.Items.Clear();
                 for (int i = 0; i < PackagingPresets.RenderAngles.Length; i++)
                 {
                     RenderAnglePreset a = PackagingPresets.RenderAngles[i];
-                    _renderAngleCombo.Items.Add(new ComboBoxItem { Content = a.DisplayName, Tag = a.Key });
+                    _renderAngleCombo.Items.Add(new ComboBoxItem { Content = a.ShortLabel, Tag = a.Key });
                 }
             }
 
@@ -584,11 +654,52 @@ namespace Toolbox.PackagingDesign
                 for (int i = 0; i < PackagingPresets.OutputSizes.Length; i++)
                     _outputSizeCombo.Items.Add(PackagingPresets.OutputSizes[i]);
             }
+
+            PopulateRelayModelsDropdown();
+        }
+
+        private void PopulateRelayModelsDropdown()
+        {
+            if (_relayModelCombo == null)
+                return;
+
+            List<string> models = _session.ApiConfig.GetAllSuggestedModels();
+            string activeModel = string.IsNullOrWhiteSpace(_session.ApiConfig.Model)
+                ? PackagingApiConfigStore.DefaultImageModel
+                : _session.ApiConfig.Model.Trim();
+
+            bool foundActive = false;
+            for (int i = 0; i < models.Count; i++)
+            {
+                if (string.Equals(models[i], activeModel, StringComparison.OrdinalIgnoreCase))
+                {
+                    foundActive = true;
+                    break;
+                }
+            }
+            if (!foundActive && !string.IsNullOrWhiteSpace(activeModel))
+                models.Insert(0, activeModel);
+
+            bool prev = _syncingUi;
+            _syncingUi = true;
+            try
+            {
+                _relayModelCombo.Items.Clear();
+                for (int i = 0; i < models.Count; i++)
+                    _relayModelCombo.Items.Add(models[i]);
+                SelectComboByString(_relayModelCombo, activeModel);
+            }
+            finally
+            {
+                _syncingUi = prev;
+            }
         }
 
         private void RebuildCertIconTiles()
         {
-            if (_certIconsGridPanel == null) return;
+            if (_certIconsGridPanel == null)
+                return;
+
             _certIconsGridPanel.Children.Clear();
             _certTileBtns.Clear();
 
@@ -599,16 +710,22 @@ namespace Toolbox.PackagingDesign
 
                 Button tile = new Button
                 {
-                    Width = 72,
-                    Height = 46,
-                    Padding = new Thickness(4, 3, 4, 3),
-                    Margin = new Thickness(0, 0, 5, 5),
-                    ToolTip = info.Code + " · " + info.Name + "（" + info.Category + " / " + info.Region + "）\n" + info.Description
+                    HorizontalAlignment = HorizontalAlignment.Stretch,
+                    Height = 40,
+                    Padding = new Thickness(3, 2, 3, 2),
+                    Margin = new Thickness(2),
+                    ToolTip = info.Code + " · " + info.Name
                 };
                 tile.SetResourceReference(
                     FrameworkElement.StyleProperty,
-                    selected ? "PrimaryButtonCompact" : "SecondaryButtonCompact");
-                AutomationProperties.SetName(tile, "认证图标 " + info.Code + " " + info.Name);
+                    selected ? "PrimaryButtonCompact" : "InspectorToolbarButton");
+                if (!selected)
+                {
+                    tile.SetResourceReference(Control.BackgroundProperty, "DrawerSurfaceBg");
+                    tile.SetResourceReference(Control.BorderBrushProperty, "BorderBrushSubtle");
+                    tile.BorderThickness = new Thickness(1);
+                }
+                AutomationProperties.SetName(tile, "认证图标 " + info.Code);
 
                 StackPanel stack = new StackPanel
                 {
@@ -618,7 +735,7 @@ namespace Toolbox.PackagingDesign
                 };
 
                 Brush iconBrush = UiTheme.Brush(selected ? "PrimaryBtnFg" : "IconPrimaryBrush");
-                FrameworkElement vec = PackagingCertIcons.CreateWpfPreviewElement(info.Id, iconBrush, 18.0);
+                FrameworkElement vec = PackagingCertIcons.CreateWpfPreviewElement(info.Id, iconBrush, 15.0);
                 if (vec != null)
                 {
                     vec.HorizontalAlignment = HorizontalAlignment.Center;
@@ -629,7 +746,7 @@ namespace Toolbox.PackagingDesign
                 TextBlock codeLbl = new TextBlock
                 {
                     Text = info.Code,
-                    FontSize = 10,
+                    FontSize = 10.5,
                     FontWeight = selected ? FontWeights.Medium : FontWeights.Normal,
                     HorizontalAlignment = HorizontalAlignment.Center,
                     TextTrimming = TextTrimming.CharacterEllipsis
@@ -651,20 +768,55 @@ namespace Toolbox.PackagingDesign
                 _certIconsGridPanel.Children.Add(tile);
             }
 
-            UpdateCertSummaryLabels();
+            RebuildActiveCertPills();
         }
 
-        private void UpdateCertSummaryLabels()
+        private void RebuildActiveCertPills()
         {
             List<string> activeIds = _session.Brief != null ? _session.Brief.GetEffectiveCertificationIds() : new List<string>();
             if (_certSelectedCountText != null)
-                _certSelectedCountText.Text = "已选 " + activeIds.Count + " 项";
-            if (_certSummaryText != null)
+                _certSelectedCountText.Text = activeIds.Count.ToString(CultureInfo.InvariantCulture);
+
+            if (_certActivePillsPanel == null)
+                return;
+            _certActivePillsPanel.Children.Clear();
+
+            if (activeIds.Count == 0)
             {
-                if (activeIds.Count == 0)
-                    _certSummaryText.Text = "未勾选认证标识（点击上方预设或任意图标即可排入背面合规区与 1:1 SVG）";
-                else
-                    _certSummaryText.Text = "当前已选：" + PackagingCertIcons.FormatShortCodes(activeIds) + "（同步至 2D 平面稿、1:1 SVG 与 AI 提示词）";
+                TextBlock emptyLbl = new TextBlock
+                {
+                    Text = "未选择",
+                    FontSize = 11.5,
+                    Margin = new Thickness(1, 2, 0, 2)
+                };
+                emptyLbl.SetResourceReference(TextBlock.ForegroundProperty, "TextMutedBrush");
+                _certActivePillsPanel.Children.Add(emptyLbl);
+                return;
+            }
+
+            for (int i = 0; i < activeIds.Count; i++)
+            {
+                string id = activeIds[i];
+                CertificationIconInfo info = PackagingCertIcons.FindById(id);
+                string code = info != null && !string.IsNullOrWhiteSpace(info.Code) ? info.Code : id.ToUpperInvariant();
+
+                Button pill = new Button
+                {
+                    Content = code,
+                    Height = 22,
+                    Padding = new Thickness(8, 0, 8, 0),
+                    Margin = new Thickness(0, 0, 4, 4),
+                    FontSize = 11,
+                    ToolTip = info != null ? (info.Name + "（点击移除）") : "点击移除"
+                };
+                pill.SetResourceReference(FrameworkElement.StyleProperty, "SecondaryButtonCompact");
+                string capturedId = id;
+                pill.Click += delegate
+                {
+                    _session.ToggleCertificationIcon(capturedId);
+                    TriggerFlatRefreshWithCollab(false);
+                };
+                _certActivePillsPanel.Children.Add(pill);
             }
         }
 
@@ -672,19 +824,22 @@ namespace Toolbox.PackagingDesign
         {
             Button btn = new Button
             {
-                Height = 25,
-                Padding = new Thickness(7, 0, 8, 0),
-                Margin = new Thickness(0, 0, 5, 5),
-                ToolTip = "应用参考配色：" + style.DisplayName + "（" + style.PrimaryColorHex + " / " + style.AccentColorHex + "）"
+                Height = 24,
+                Padding = new Thickness(6, 0, 7, 0),
+                Margin = new Thickness(0, 0, 4, 4),
+                BorderThickness = new Thickness(1),
+                ToolTip = style.DisplayName + " (" + style.PrimaryColorHex + " / " + style.AccentColorHex + ")"
             };
-            btn.SetResourceReference(FrameworkElement.StyleProperty, "SecondaryButtonCompact");
+            btn.SetResourceReference(FrameworkElement.StyleProperty, "InspectorToolbarButton");
+            btn.SetResourceReference(Control.BackgroundProperty, "SurfaceBg");
+            btn.SetResourceReference(Control.BorderBrushProperty, "BorderBrushSubtle");
 
             StackPanel row = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
 
             Border primaryDot = new Border
             {
-                Width = 10,
-                Height = 10,
+                Width = 9,
+                Height = 9,
                 CornerRadius = new CornerRadius(0),
                 BorderThickness = new Thickness(1),
                 Margin = new Thickness(0, 0, 2, 0),
@@ -695,8 +850,8 @@ namespace Toolbox.PackagingDesign
 
             Border accentDot = new Border
             {
-                Width = 10,
-                Height = 10,
+                Width = 9,
+                Height = 9,
                 CornerRadius = new CornerRadius(0),
                 BorderThickness = new Thickness(1),
                 Margin = new Thickness(0, 0, 5, 0),
@@ -747,25 +902,30 @@ namespace Toolbox.PackagingDesign
                 _viewModeFlatBtn.Checked += delegate
                 {
                     if (_syncingUi) return;
+                    _session.Brief.Mode = PackagingGenerationMode.FlatDielineArtwork;
                     _session.ViewMode = PackagingGenerationMode.FlatDielineArtwork;
+                    _userEditedCompiledPrompt = false;
+                    UpdateGenerateTabControls();
+                    UpdateBusyAndCtaState();
                 };
             if (_viewMode3DBtn != null)
                 _viewMode3DBtn.Checked += delegate
                 {
                     if (_syncingUi) return;
+                    _session.Brief.Mode = PackagingGenerationMode.Studio3DMockup;
                     _session.ViewMode = PackagingGenerationMode.Studio3DMockup;
+                    _userEditedCompiledPrompt = false;
+                    UpdateGenerateTabControls();
+                    UpdateBusyAndCtaState();
                 };
-            if (_showDielineToggle != null)
-                _showDielineToggle.Click += delegate
+            if (_showDielineHostBtn != null)
+                _showDielineHostBtn.Click += delegate
                 {
                     if (_syncingUi) return;
-                    _session.ShowDielineOverlay = _showDielineToggle.IsChecked == true;
+                    _session.ShowDielineOverlay = !_session.ShowDielineOverlay;
                 };
             if (_replayCollabBtn != null)
-                _replayCollabBtn.Click += delegate
-                {
-                    PlayCollabShowcaseOnCanvas(false);
-                };
+                _replayCollabBtn.Click += delegate { PlayCollabShowcaseOnCanvas(false); };
             if (_toggleParamsBtn != null)
                 _toggleParamsBtn.Click += delegate
                 {
@@ -788,8 +948,7 @@ namespace Toolbox.PackagingDesign
 
             // Empty state actions
             if (_emptySyncBtn != null) _emptySyncBtn.Click += delegate { HandleSyncDielineClick(); };
-            if (_emptyQuickFlatBtn != null)
-                _emptyQuickFlatBtn.Click += delegate { TriggerFlatRefreshWithCollab(true); };
+            if (_emptyQuickFlatBtn != null) _emptyQuickFlatBtn.Click += delegate { TriggerFlatRefreshWithCollab(true); };
 
             // Canvas pan & zoom
             if (_previewViewport != null)
@@ -807,9 +966,9 @@ namespace Toolbox.PackagingDesign
             if (_zoomResetBtn != null) _zoomResetBtn.Click += delegate { FitView(); };
             if (_fitBtn != null) _fitBtn.Click += delegate { FitView(); };
 
-            // Quick export buttons
-            if (_exportFlatBtn != null) _exportFlatBtn.Click += delegate { HandleExportFlatClick(); };
-            if (_exportCurrentBtn != null) _exportCurrentBtn.Click += delegate { HandleExportCurrentClick(); };
+            // Bottom quick export buttons
+            if (_exportFlatBtn != null) _exportFlatBtn.Click += delegate { HandleExportCurvedSvgClick(); };
+            if (_exportCurrentBtn != null) _exportCurrentBtn.Click += delegate { HandleExportPngClick(); };
             if (_openOutputDirBtn != null) _openOutputDirBtn.Click += delegate { _session.OpenFolderPath(null); };
 
             // Right 3 tabs
@@ -817,43 +976,112 @@ namespace Toolbox.PackagingDesign
             if (_tabRefs != null) _tabRefs.Checked += delegate { SwitchRightTab("refs"); };
             if (_tabGenerate != null) _tabGenerate.Checked += delegate { SwitchRightTab("generate"); };
 
-            // Tab 1: Content
+            // Tab 1: 设计
             if (_briefPromptBox != null)
                 _briefPromptBox.TextChanged += delegate
                 {
+                    UpdateBriefPlaceholderVisibility();
                     if (_syncingUi) return;
                     _session.Brief.CustomPrompt = _briefPromptBox.Text ?? "";
                     _userEditedCompiledPrompt = false;
                     _compiledPromptOverride = "";
-                    UpdateClarificationHintCard();
                 };
             if (_clearBriefPromptBtn != null)
                 _clearBriefPromptBtn.Click += delegate
                 {
                     _session.Brief.CustomPrompt = "";
+                    _session.Brief.BriefConfirmedByUser = false;
                     _userEditedCompiledPrompt = false;
                     _compiledPromptOverride = "";
                     if (_briefPromptBox != null) _briefPromptBox.Text = "";
-                    UpdateClarificationHintCard();
+                    UpdateBriefPlaceholderVisibility();
                 };
-            if (_fillCategorySampleBtn != null)
-                _fillCategorySampleBtn.Click += delegate
+            if (_refreshFlatPreviewBtn != null)
+                _refreshFlatPreviewBtn.Click += delegate
                 {
-                    _session.ApplyCategoryPreset(_session.Brief.CategoryKey, true);
+                    ReadContentInputsIntoBrief();
                     TriggerFlatRefreshWithCollab(true);
-                    _session.NotifyToast("已填充参考文案与默认认证标识并刷新预览", ToastLevel.Success);
                 };
-            if (_productNameBox != null) _productNameBox.TextChanged += delegate { OnBriefTextEdited(); };
-            if (_modelCodeBox != null) _modelCodeBox.TextChanged += delegate { OnBriefTextEdited(); };
+            if (_categoryCombo != null)
+                _categoryCombo.SelectionChanged += delegate
+                {
+                    if (_syncingUi) return;
+                    ComboBoxItem item = _categoryCombo.SelectedItem as ComboBoxItem;
+                    if (item != null && item.Tag is string)
+                    {
+                        ReadContentInputsIntoBrief();
+                        _session.ApplyCategoryPreset((string)item.Tag, IsBriefUsingSampleOrEmpty());
+                        TriggerFlatRefreshWithCollab(false);
+                    }
+                };
+
             if (_brandNameBox != null) _brandNameBox.TextChanged += delegate { OnBriefTextEdited(); };
+            if (_productNameBox != null) _productNameBox.TextChanged += delegate { OnBriefTextEdited(); };
             if (_taglineBox != null) _taglineBox.TextChanged += delegate { OnBriefTextEdited(); };
+            if (_modelCodeBox != null) _modelCodeBox.TextChanged += delegate { OnBriefTextEdited(); };
             if (_sellingPointsBox != null) _sellingPointsBox.TextChanged += delegate { OnBriefTextEdited(); };
             if (_specSummaryBox != null) _specSummaryBox.TextChanged += delegate { OnBriefTextEdited(); };
+
+            if (_toggleMoreCopyBtn != null)
+                _toggleMoreCopyBtn.Click += delegate
+                {
+                    _isMoreCopyExpanded = !_isMoreCopyExpanded;
+                    if (_moreCopyPanel != null) _moreCopyPanel.Visibility = _isMoreCopyExpanded ? Visibility.Visible : Visibility.Collapsed;
+                    if (_moreCopyToggleLabel != null) _moreCopyToggleLabel.Text = _isMoreCopyExpanded ? "收起" : "展开";
+                };
+
             if (_clearCertsBtn != null)
                 _clearCertsBtn.Click += delegate
                 {
                     _session.ClearCertifications();
                     TriggerFlatRefreshWithCollab(false);
+                };
+            if (_toggleCertGridBtn != null)
+                _toggleCertGridBtn.Click += delegate
+                {
+                    _isCertPickerExpanded = !_isCertPickerExpanded;
+                    if (_certPickerDrawer != null) _certPickerDrawer.Visibility = _isCertPickerExpanded ? Visibility.Visible : Visibility.Collapsed;
+                    if (_toggleCertGridBtn != null) _toggleCertGridBtn.Content = _isCertPickerExpanded ? "收起" : "选择";
+                };
+            if (_includeBarcodeToggle != null)
+                _includeBarcodeToggle.Click += delegate
+                {
+                    if (_syncingUi) return;
+                    _session.Brief.IncludeBarcode = _includeBarcodeToggle.IsChecked == true;
+                    _session.IsDirty = true;
+                    TriggerFlatRefreshWithCollab(false);
+                };
+
+            if (_toggleStyleSectionBtn != null)
+                _toggleStyleSectionBtn.Click += delegate
+                {
+                    _isStyleSectionExpanded = !_isStyleSectionExpanded;
+                    if (_styleSectionPanel != null) _styleSectionPanel.Visibility = _isStyleSectionExpanded ? Visibility.Visible : Visibility.Collapsed;
+                    if (_styleSectionToggleLabel != null) _styleSectionToggleLabel.Text = _isStyleSectionExpanded ? "收起" : "展开";
+                };
+            if (_layoutTemplateCombo != null)
+                _layoutTemplateCombo.SelectionChanged += delegate
+                {
+                    if (_syncingUi) return;
+                    ComboBoxItem item = _layoutTemplateCombo.SelectedItem as ComboBoxItem;
+                    if (item != null && item.Tag is string)
+                    {
+                        string key = (string)item.Tag;
+                        bool syncStyle = !PackagingPresets.IsPromptDriven(key) && string.IsNullOrWhiteSpace(_session.Brief.CustomPrompt);
+                        _session.ApplyLayoutTemplate(key, syncStyle);
+                        TriggerFlatRefreshWithCollab(false);
+                    }
+                };
+            if (_visualStyleCombo != null)
+                _visualStyleCombo.SelectionChanged += delegate
+                {
+                    if (_syncingUi) return;
+                    ComboBoxItem item = _visualStyleCombo.SelectedItem as ComboBoxItem;
+                    if (item != null && item.Tag is string)
+                    {
+                        _session.ApplyVisualStyle((string)item.Tag, true);
+                        TriggerFlatRefreshWithCollab(false);
+                    }
                 };
             if (_clearColorsBtn != null)
                 _clearColorsBtn.Click += delegate
@@ -861,6 +1089,7 @@ namespace Toolbox.PackagingDesign
                     _session.Brief.PrimaryColorHex = "";
                     _session.Brief.AccentColorHex = "";
                     _session.Brief.StyleKey = PackagingPresets.PromptDrivenKey;
+                    _session.Brief.LayoutTemplateKey = PackagingPresets.PromptDrivenKey;
                     SyncAllFromSession(false);
                     TriggerFlatRefreshWithCollab(false);
                 };
@@ -878,74 +1107,62 @@ namespace Toolbox.PackagingDesign
                     _session.Brief.AccentColorHex = (_accentColorBox.Text ?? "").Trim();
                     UpdateColorSwatchPreviews();
                 };
-            if (_visualStyleCombo != null)
-                _visualStyleCombo.SelectionChanged += delegate
-                {
-                    if (_syncingUi) return;
-                    ComboBoxItem item = _visualStyleCombo.SelectedItem as ComboBoxItem;
-                    if (item != null && item.Tag is string)
-                    {
-                        _session.ApplyVisualStyle((string)item.Tag, true);
-                        UpdateVisualStyleDescription();
-                        TriggerFlatRefreshWithCollab(true);
-                    }
-                };
-            if (_refreshFlatPreviewBtn != null)
-                _refreshFlatPreviewBtn.Click += delegate
-                {
-                    ReadContentInputsIntoBrief();
-                    TriggerFlatRefreshWithCollab(true);
-                };
-            if (_saveDefaultsBtn != null)
-                _saveDefaultsBtn.Click += delegate
-                {
-                    ReadContentInputsIntoBrief();
-                    _session.SaveCurrentAsPluginDefaults();
-                };
 
-            // Tab 2: References
-            if (_attachDielineRefToggle != null)
-                _attachDielineRefToggle.Click += delegate
-                {
-                    if (_syncingUi) return;
-                    _session.Brief.AttachDielineBlueprintAsRef = _attachDielineRefToggle.IsChecked == true;
-                    UpdatePromptBoxPreview();
-                };
-            if (_refSyncDielineBtn != null) _refSyncDielineBtn.Click += delegate { HandleSyncDielineClick(); };
+            // Tab 2: 素材
             if (_addProductPhotoBtn != null) _addProductPhotoBtn.Click += delegate { PromptAddReferenceImages(ReferenceImageRole.ProductPhoto, true); };
+            if (_retouchProductBtn != null) _retouchProductBtn.Click += delegate { HandleRetouchProductClick(); };
+            if (_retouchShowAfterBtn != null)
+                _retouchShowAfterBtn.Checked += delegate
+                {
+                    _showRetouchedPreview = true;
+                    UpdateRetouchCompareImage();
+                };
+            if (_retouchShowBeforeBtn != null)
+                _retouchShowBeforeBtn.Checked += delegate
+                {
+                    _showRetouchedPreview = false;
+                    UpdateRetouchCompareImage();
+                };
+            if (_clearRetouchBtn != null)
+                _clearRetouchBtn.Click += delegate
+                {
+                    _session.ClearRetouchedProduct();
+                    _session.NotifyToast("已清除精修图", ToastLevel.Info);
+                };
             if (_addLogoBtn != null) _addLogoBtn.Click += delegate { PromptAddReferenceImages(ReferenceImageRole.BrandLogo, false); };
             if (_addStyleRefBtn != null) _addStyleRefBtn.Click += delegate { PromptAddReferenceImages(ReferenceImageRole.StyleReference, true); };
             if (_clearAllRefsBtn != null)
                 _clearAllRefsBtn.Click += delegate
                 {
                     _session.ClearReferenceImages(null);
-                    _session.NotifyToast("已清空全部参考图", ToastLevel.Info);
+                    _session.ClearRetouchedProduct();
+                    _session.NotifyToast("已清空素材", ToastLevel.Info);
                 };
 
             WireRoleDropCard(_productPhotoDropCard, ReferenceImageRole.ProductPhoto);
             WireRoleDropCard(_logoDropCard, ReferenceImageRole.BrandLogo);
             WireRoleDropCard(_styleRefDropCard, ReferenceImageRole.StyleReference);
 
-            // Tab 3: Generate
+            // Tab 3: 生成
             if (_openImageApiSettingsBtn != null) _openImageApiSettingsBtn.Click += delegate { _session.OpenUnifiedImageApiSettings(); };
-            if (_genModeFlatBtn != null)
-                _genModeFlatBtn.Checked += delegate
+            if (_relayModelCombo != null)
+                _relayModelCombo.SelectionChanged += delegate
                 {
-                    if (_syncingUi) return;
+                    if (_syncingUi || _relayModelCombo.SelectedItem == null) return;
+                    string chosen = Convert.ToString(_relayModelCombo.SelectedItem, CultureInfo.InvariantCulture);
+                    if (string.IsNullOrWhiteSpace(chosen)) return;
+                    ApplySelectedRelayModel(chosen.Trim());
+                };
+
+            if (_step1RunBtn != null) _step1RunBtn.Click += delegate { HandleRetouchProductClick(); };
+            if (_step2RunBtn != null)
+                _step2RunBtn.Click += delegate
+                {
                     _session.Brief.Mode = PackagingGenerationMode.FlatDielineArtwork;
-                    _userEditedCompiledPrompt = false;
-                    UpdateGenerateTabControls();
-                    UpdateBusyAndCtaState();
+                    HandlePrimaryGenerateClick();
                 };
-            if (_genMode3DBtn != null)
-                _genMode3DBtn.Checked += delegate
-                {
-                    if (_syncingUi) return;
-                    _session.Brief.Mode = PackagingGenerationMode.Studio3DMockup;
-                    _userEditedCompiledPrompt = false;
-                    UpdateGenerateTabControls();
-                    UpdateBusyAndCtaState();
-                };
+            if (_step3RunBtn != null) _step3RunBtn.Click += delegate { HandleOptimizeAndOutlineClick(); };
+
             if (_renderAngleCombo != null)
                 _renderAngleCombo.SelectionChanged += delegate
                 {
@@ -976,6 +1193,38 @@ namespace Toolbox.PackagingDesign
             if (_variant2Btn != null) _variant2Btn.Checked += delegate { SetVariantCountFromUi(2); };
             if (_variant3Btn != null) _variant3Btn.Checked += delegate { SetVariantCountFromUi(3); };
             if (_variant4Btn != null) _variant4Btn.Checked += delegate { SetVariantCountFromUi(4); };
+
+            if (_outlineTextToggle != null)
+                _outlineTextToggle.Click += delegate
+                {
+                    if (_syncingUi) return;
+                    _session.Brief.EnableVectorCurveExport = _outlineTextToggle.IsChecked == true;
+                    _session.IsDirty = true;
+                };
+            if (_embedBitmapToggle != null)
+                _embedBitmapToggle.Click += delegate
+                {
+                    if (_syncingUi) return;
+                    _session.Brief.EmbedHighResBitmapInSvg = _embedBitmapToggle.IsChecked == true;
+                    _session.IsDirty = true;
+                };
+            if (_vectorizeMotifsToggle != null)
+                _vectorizeMotifsToggle.Click += delegate
+                {
+                    if (_syncingUi) return;
+                    _session.Brief.EnableMotifVectorization = _vectorizeMotifsToggle.IsChecked == true;
+                    _session.IsDirty = true;
+                };
+
+            if (_togglePromptPreviewBtn != null)
+                _togglePromptPreviewBtn.Click += delegate
+                {
+                    _isPromptPreviewExpanded = !_isPromptPreviewExpanded;
+                    if (_promptPreviewPanel != null) _promptPreviewPanel.Visibility = _isPromptPreviewExpanded ? Visibility.Visible : Visibility.Collapsed;
+                    if (_promptPreviewToggleLabel != null) _promptPreviewToggleLabel.Text = _isPromptPreviewExpanded ? "收起" : "展开";
+                    if (_isPromptPreviewExpanded)
+                        UpdatePromptBoxPreview();
+                };
             if (_autoBuildPromptBtn != null)
                 _autoBuildPromptBtn.Click += delegate
                 {
@@ -983,7 +1232,6 @@ namespace Toolbox.PackagingDesign
                     _userEditedCompiledPrompt = false;
                     _compiledPromptOverride = "";
                     UpdatePromptBoxPreview();
-                    _session.NotifyToast("已按当前提示词、刀线与认证图标刷新完整生图指令", ToastLevel.Info);
                 };
             if (_promptPreviewBox != null)
                 _promptPreviewBox.TextChanged += delegate
@@ -994,8 +1242,220 @@ namespace Toolbox.PackagingDesign
                 };
 
             // Pinned footer
-            if (_outputDirCompactBtn != null) _outputDirCompactBtn.Click += delegate { PromptChooseOutputFolder(); };
             if (_generatePrimaryBtn != null) _generatePrimaryBtn.Click += delegate { HandlePrimaryGenerateClick(); };
+        }
+
+        private void ApplySelectedRelayModel(string modelName)
+        {
+            if (string.IsNullOrWhiteSpace(modelName))
+                return;
+            try
+            {
+                if (_session.Settings != null)
+                {
+                    _session.Settings.ImageModel = modelName;
+                    _session.Settings.SaveImageApiSettings(true);
+                }
+                else
+                {
+                    _session.ApiConfig.Model = modelName;
+                }
+            }
+            catch
+            {
+                _session.ApiConfig.Model = modelName;
+            }
+            UpdateGenerateApiStatusCard();
+            SyncFooterUi();
+        }
+
+        private void UpdateBriefPlaceholderVisibility()
+        {
+            if (_briefPromptPlaceholder == null || _briefPromptBox == null)
+                return;
+            _briefPromptPlaceholder.Visibility = string.IsNullOrEmpty(_briefPromptBox.Text)
+                ? Visibility.Visible
+                : Visibility.Collapsed;
+        }
+
+        private void UpdateDielineToggleVisuals()
+        {
+            bool isFlat = _session.ViewMode == PackagingGenerationMode.FlatDielineArtwork;
+            if (_showDielineHostBtn != null)
+            {
+                _showDielineHostBtn.Visibility = isFlat ? Visibility.Visible : Visibility.Collapsed;
+                _showDielineHostBtn.Tag = _session.ShowDielineOverlay ? "Active" : null;
+            }
+            if (_showDielineDot != null)
+            {
+                _showDielineDot.SetResourceReference(
+                    Border.BackgroundProperty,
+                    _session.ShowDielineOverlay ? "SuccessBrush" : "TextDisabledBrush");
+            }
+            if (_showDielineLabel != null)
+            {
+                _showDielineLabel.SetResourceReference(
+                    TextBlock.ForegroundProperty,
+                    _session.ShowDielineOverlay ? "TextPrimaryBrush" : "TextMutedBrush");
+            }
+        }
+
+        // ==================== Live Host AI-Turn Multi-Cursor Collaboration ====================
+
+        private void SubscribeHostAiActivity()
+        {
+            if (_detached || _subscribedToAiActivity)
+                return;
+            if (_aiActivityHost == null)
+                _aiActivityHost = _session.ResolveAiActivityHost();
+            if (_aiActivityHost == null)
+                return;
+
+            _aiActivityHost.AiActivityChanged += OnHostAiActivityChanged;
+            _subscribedToAiActivity = true;
+        }
+
+        private void UnsubscribeHostAiActivity()
+        {
+            if (!_subscribedToAiActivity || _aiActivityHost == null)
+                return;
+            _aiActivityHost.AiActivityChanged -= OnHostAiActivityChanged;
+            _subscribedToAiActivity = false;
+        }
+
+        internal void SyncHostAiActivityOnActivated()
+        {
+            if (_detached)
+                return;
+            SubscribeHostAiActivity();
+            if (_aiActivityHost != null && _aiActivityHost.IsAiBusy && (IsLoaded || _isViewLoaded))
+            {
+                ApplyHostAiActivity(true, _aiActivityHost.CurrentAiPhaseText, false);
+            }
+        }
+
+        private void OnViewLoaded(object sender, RoutedEventArgs e)
+        {
+            if (_detached)
+                return;
+            _isViewLoaded = true;
+            SubscribeHostAiActivity();
+
+            if (_aiActivityHost != null && _aiActivityHost.IsAiBusy)
+            {
+                ApplyHostAiActivity(true, _aiActivityHost.CurrentAiPhaseText, false);
+            }
+        }
+
+        private void OnViewUnloaded(object sender, RoutedEventArgs e)
+        {
+            _isViewLoaded = false;
+            _isHostAiTurnRunning = false;
+            UnsubscribeHostAiActivity();
+            if (_collabCanvas != null)
+                _collabCanvas.StopImmediate();
+        }
+
+        private void OnHostAiActivityChanged(bool isBusy, string phaseText)
+        {
+            if (_detached)
+                return;
+
+            if (Dispatcher.CheckAccess())
+                HandleHostAiActivityOnUi(isBusy, phaseText);
+            else
+                Dispatcher.BeginInvoke(new Action(delegate { HandleHostAiActivityOnUi(isBusy, phaseText); }));
+        }
+
+        private void HandleHostAiActivityOnUi(bool isBusy, string phaseText)
+        {
+            if (_detached)
+                return;
+            if (!IsLoaded && !_isViewLoaded)
+                return;
+
+            ApplyHostAiActivity(isBusy, phaseText, false);
+        }
+
+        private void ApplyHostAiActivity(bool isBusy, string phaseText, bool forceMotionForAudit)
+        {
+            if (_detached || _collabCanvas == null)
+                return;
+
+            if (isBusy)
+            {
+                _isHostAiTurnRunning = true;
+
+                if (forceMotionForAudit)
+                {
+                    _collabCanvas.SetReduceMotion(false);
+                }
+                else
+                {
+                    SyncReduceMotionToCollabCanvas();
+                    if (_collabCanvas.ReduceMotion)
+                        return;
+                }
+
+                if (_session.IsBusy || _collabCanvas.IsLiveAiMode)
+                {
+                    if (_collabCanvas.IsLiveAiMode)
+                    {
+                        LayoutCanvasArtwork();
+                        _collabCanvas.SetArtboardViewportRect(ResolveArtboardViewportRect());
+                        _collabCanvas.UpdateLiveGeometry(
+                            _session.Dieline,
+                            ComputeCurrentNormalizedDielineRect(),
+                            _session.GetActiveCertificationCodes());
+                        _collabCanvas.UpdateLivePhaseText(phaseText);
+                    }
+                    return;
+                }
+
+                LayoutCanvasArtwork();
+                SyncEnabledAgentsToCollabCanvas();
+                _collabCanvas.SetArtboardViewportRect(ResolveArtboardViewportRect());
+                _collabCanvas.StartLiveAiMode(
+                    _session.Dieline,
+                    ComputeCurrentNormalizedDielineRect(),
+                    _session.GetActiveDesignTitleForCollab(),
+                    _session.GetActiveCertificationCodes(),
+                    delegate
+                    {
+                        if (_session.IsBusy)
+                            _session.CancelWork();
+                        if (_aiActivityHost != null && _aiActivityHost.IsAiBusy)
+                            _aiActivityHost.RequestStopAiTurn();
+                        _isHostAiTurnRunning = false;
+                        if (_collabCanvas != null)
+                            _collabCanvas.StopImmediate();
+                    });
+
+                if (!string.IsNullOrWhiteSpace(phaseText))
+                    _collabCanvas.UpdateLivePhaseText(phaseText);
+            }
+            else
+            {
+                bool wasRunning = _isHostAiTurnRunning;
+                _isHostAiTurnRunning = false;
+
+                if (_session.IsBusy)
+                    return;
+
+                if (_collabCanvas.IsLiveAiMode || (wasRunning && _collabCanvas.IsAnimating))
+                {
+                    _collabCanvas.FinishWithReveal(
+                        delegate
+                        {
+                            if (!_detached)
+                            {
+                                RefreshPreviewCanvas(false);
+                                RebuildGalleryStrip();
+                            }
+                        },
+                        null);
+                }
+            }
         }
 
         // ==================== Multi-Cursor Collaborative Canvas Integration ====================
@@ -1013,6 +1473,13 @@ namespace Toolbox.PackagingDesign
             {
             }
             _collabCanvas.SetReduceMotion(reduce);
+        }
+
+        private void SyncEnabledAgentsToCollabCanvas()
+        {
+            if (_collabCanvas == null || _session.Brief == null)
+                return;
+            _collabCanvas.SetEnabledAgents(_session.Brief.EnabledAgentKeys);
         }
 
         private Rect ResolveArtboardViewportRect()
@@ -1046,7 +1513,8 @@ namespace Toolbox.PackagingDesign
         private void TriggerFlatRefreshWithCollab(bool playChoreography)
         {
             ReadContentInputsIntoBrief();
-            if (!playChoreography || _collabCanvas == null || _session.IsBusy)
+            bool liveAiActive = _session.IsBusy || _isHostAiTurnRunning || (_collabCanvas != null && _collabCanvas.IsLiveAiMode);
+            if (!playChoreography || _collabCanvas == null || liveAiActive)
             {
                 FlatArtworkRenderResult instant = _session.RenderOfflineFlatPreview(true, true);
                 if (instant != null && _currentCanvasBitmap == null)
@@ -1059,18 +1527,18 @@ namespace Toolbox.PackagingDesign
 
         private void PlayCollabShowcaseOnCanvas(bool renderNewFlatAtMidpoint)
         {
-            if (_detached || _collabCanvas == null || _session.IsBusy)
+            if (_detached || _collabCanvas == null || _session.IsBusy || _isHostAiTurnRunning || _collabCanvas.IsLiveAiMode)
                 return;
 
             SyncReduceMotionToCollabCanvas();
             if (renderNewFlatAtMidpoint && _session.LatestFlatRender == null)
             {
-                // Ensure an initial artboard image exists so the cursors visibly draw onto the dieline immediately
                 _session.RenderOfflineFlatPreview(true, true);
                 FitView();
             }
 
             LayoutCanvasArtwork();
+            SyncEnabledAgentsToCollabCanvas();
             _collabCanvas.SetArtboardViewportRect(ResolveArtboardViewportRect());
             Rect normRect = ComputeCurrentNormalizedDielineRect();
             string title = _session.GetActiveDesignTitleForCollab();
@@ -1118,47 +1586,38 @@ namespace Toolbox.PackagingDesign
                     _viewModeFlatBtn.IsChecked = _session.ViewMode == PackagingGenerationMode.FlatDielineArtwork;
                 if (_viewMode3DBtn != null)
                     _viewMode3DBtn.IsChecked = _session.ViewMode == PackagingGenerationMode.Studio3DMockup;
-                if (_showDielineToggle != null)
-                    _showDielineToggle.IsChecked = _session.ShowDielineOverlay;
-                if (_showDielineHost != null)
-                    _showDielineHost.Visibility = _session.ViewMode == PackagingGenerationMode.FlatDielineArtwork
-                        ? Visibility.Visible
-                        : Visibility.Collapsed;
+                UpdateDielineToggleVisuals();
 
                 // Right tab active state
                 SyncActiveRightTabVisuals();
 
-                // Tab 1: Content
+                // Tab 1: 设计
                 PackagingBrief b = _session.Brief;
                 SetTextIfDifferent(_briefPromptBox, b.CustomPrompt);
-                HighlightActiveCategoryChip(b.CategoryKey);
-                HighlightActiveLayoutTemplateChip(b.LayoutTemplateKey);
-                SetTextIfDifferent(_productNameBox, b.ProductName);
-                SetTextIfDifferent(_modelCodeBox, b.ModelCode);
+                UpdateBriefPlaceholderVisibility();
+                SelectComboByTag(_categoryCombo, b.CategoryKey);
                 SetTextIfDifferent(_brandNameBox, b.BrandName);
+                SetTextIfDifferent(_productNameBox, b.ProductName);
                 SetTextIfDifferent(_taglineBox, b.Tagline);
+                SetTextIfDifferent(_modelCodeBox, b.ModelCode);
                 SetTextIfDifferent(_sellingPointsBox, b.SellingPoints);
                 SetTextIfDifferent(_specSummaryBox, b.SpecSummary);
+                if (_includeBarcodeToggle != null)
+                    _includeBarcodeToggle.IsChecked = b.IncludeBarcode;
+                SelectComboByTag(_layoutTemplateCombo, b.LayoutTemplateKey);
                 SelectComboByTag(_visualStyleCombo, b.StyleKey);
-                UpdateVisualStyleDescription();
-                UpdateLayoutTemplateDescription();
                 SetTextIfDifferent(_primaryColorBox, b.PrimaryColorHex);
                 SetTextIfDifferent(_accentColorBox, b.AccentColorHex);
                 UpdateColorSwatchPreviews();
                 RebuildCertIconTiles();
-                UpdateClarificationHintCard();
+                SyncEnabledAgentsToCollabCanvas();
 
-                // Tab 2: References
-                if (_attachDielineRefToggle != null)
-                    _attachDielineRefToggle.IsChecked = b.AttachDielineBlueprintAsRef;
-                UpdateDielineRefPreview();
+                // Tab 2: 素材
                 RebuildReferenceLists();
+                UpdateRetouchSectionUi();
 
-                // Tab 3: Generate
-                if (_genModeFlatBtn != null)
-                    _genModeFlatBtn.IsChecked = b.Mode == PackagingGenerationMode.FlatDielineArtwork;
-                if (_genMode3DBtn != null)
-                    _genMode3DBtn.IsChecked = b.Mode == PackagingGenerationMode.Studio3DMockup;
+                // Tab 3: 生成
+                PopulateRelayModelsDropdown();
                 SelectComboByTag(_renderAngleCombo, b.AngleKey);
                 SelectComboByString(_aspectRatioCombo, b.AspectRatio);
                 SelectComboByString(_outputSizeCombo, b.OutputSize);
@@ -1167,11 +1626,18 @@ namespace Toolbox.PackagingDesign
                 if (_variant2Btn != null) _variant2Btn.IsChecked = (vc == 2);
                 if (_variant3Btn != null) _variant3Btn.IsChecked = (vc == 3);
                 if (_variant4Btn != null) _variant4Btn.IsChecked = (vc == 4);
+                if (_outlineTextToggle != null)
+                    _outlineTextToggle.IsChecked = b.EnableVectorCurveExport;
+                if (_embedBitmapToggle != null)
+                    _embedBitmapToggle.IsChecked = b.EmbedHighResBitmapInSvg;
+                if (_vectorizeMotifsToggle != null)
+                    _vectorizeMotifsToggle.IsChecked = b.EnableMotifVectorization;
                 UpdateGenerateTabControls();
                 UpdateGenerateApiStatusCard();
+                UpdatePipelineStripUi();
 
-                // Footer & output dir
-                SyncOutputDirAndFooterUi();
+                // Footer
+                SyncFooterUi();
                 UpdateBusyAndCtaState();
 
                 if (resetViewport)
@@ -1187,6 +1653,16 @@ namespace Toolbox.PackagingDesign
 
             RefreshPreviewCanvas(resetViewport);
             RebuildGalleryStrip();
+
+            if (_collabCanvas != null && _collabCanvas.IsLiveAiMode)
+            {
+                _collabCanvas.UpdateLiveGeometry(
+                    _session.Dieline,
+                    ComputeCurrentNormalizedDielineRect(),
+                    _session.GetActiveCertificationCodes());
+                if (_session.IsBusy && !string.IsNullOrWhiteSpace(_session.BusyMessage))
+                    _collabCanvas.UpdateLivePhaseText(_session.BusyMessage);
+            }
         }
 
         private void SyncActiveRightTabVisuals()
@@ -1208,117 +1684,12 @@ namespace Toolbox.PackagingDesign
             if (string.Equals(_session.ActiveRightTab, "generate", StringComparison.Ordinal))
             {
                 UpdateGenerateApiStatusCard();
-                UpdatePromptBoxPreview();
+                UpdatePipelineStripUi();
+                if (_isPromptPreviewExpanded)
+                    UpdatePromptBoxPreview();
             }
             if (_paramsScroll != null)
                 _paramsScroll.ScrollToTop();
-        }
-
-        private void UpdateClarificationHintCard()
-        {
-            if (_clarificationHintCard == null) return;
-            DesignClarificationResult clar = _session.EvaluateClarifications();
-            if (clar == null || !clar.NeedsClarification)
-            {
-                _clarificationHintCard.Visibility = Visibility.Collapsed;
-                return;
-            }
-
-            _clarificationHintCard.Visibility = Visibility.Visible;
-            if (_clarificationHintTitle != null)
-                _clarificationHintTitle.Text = string.IsNullOrWhiteSpace(clar.Summary)
-                    ? "自由提示词待补充（点下方灵感 1 键填入）："
-                    : clar.Summary;
-
-            if (_clarificationHintDetail != null)
-            {
-                if (clar.Questions != null && clar.Questions.Count > 0)
-                {
-                    int show = Math.Min(2, clar.Questions.Count);
-                    List<string> lines = new List<string>();
-                    for (int i = 0; i < show; i++)
-                        lines.Add("• " + clar.Questions[i]);
-                    _clarificationHintDetail.Text = string.Join("\n", lines.ToArray());
-                    _clarificationHintDetail.Visibility = Visibility.Visible;
-                }
-                else
-                {
-                    _clarificationHintDetail.Visibility = Visibility.Collapsed;
-                }
-            }
-
-            if (_promptInspirationChipsPanel != null)
-            {
-                _promptInspirationChipsPanel.Children.Clear();
-                if (clar.SuggestedPrompts != null)
-                {
-                    for (int i = 0; i < clar.SuggestedPrompts.Count && i < 3; i++)
-                    {
-                        string promptText = clar.SuggestedPrompts[i];
-                        string shortLbl = promptText.Length > 18 ? (promptText.Substring(0, 18) + "…") : promptText;
-                        Button chip = new Button
-                        {
-                            Content = shortLbl,
-                            Height = 24,
-                            Padding = new Thickness(8, 0, 8, 0),
-                            Margin = new Thickness(0, 0, 5, 4),
-                            FontSize = 11,
-                            ToolTip = "点击填入：" + promptText
-                        };
-                        chip.SetResourceReference(FrameworkElement.StyleProperty, "SecondaryButtonCompact");
-                        chip.Click += delegate
-                        {
-                            _session.Brief.CustomPrompt = promptText;
-                            _userEditedCompiledPrompt = false;
-                            _compiledPromptOverride = "";
-                            if (_briefPromptBox != null) _briefPromptBox.Text = promptText;
-                            UpdateClarificationHintCard();
-                            TriggerFlatRefreshWithCollab(true);
-                        };
-                        _promptInspirationChipsPanel.Children.Add(chip);
-                    }
-                }
-            }
-        }
-
-        private void HighlightActiveCategoryChip(string activeKey)
-        {
-            foreach (KeyValuePair<string, Button> kv in _categoryChipBtns)
-            {
-                bool active = string.Equals(kv.Key, activeKey, StringComparison.OrdinalIgnoreCase);
-                kv.Value.SetResourceReference(
-                    FrameworkElement.StyleProperty,
-                    active ? "PrimaryButtonCompact" : "SecondaryButtonCompact");
-            }
-        }
-
-        private void HighlightActiveLayoutTemplateChip(string activeKey)
-        {
-            string eff = string.IsNullOrWhiteSpace(activeKey) ? PackagingPresets.PromptDrivenKey : activeKey;
-            foreach (KeyValuePair<string, Button> kv in _layoutTemplateBtns)
-            {
-                bool active = string.Equals(kv.Key, eff, StringComparison.OrdinalIgnoreCase);
-                kv.Value.SetResourceReference(
-                    FrameworkElement.StyleProperty,
-                    active ? "PrimaryButtonCompact" : "SecondaryButtonCompact");
-            }
-        }
-
-        private void OnCategoryChipClicked(string categoryKey)
-        {
-            ReadContentInputsIntoBrief();
-            bool shouldOverwrite = IsBriefUsingSampleOrEmpty();
-            _session.ApplyCategoryPreset(categoryKey, shouldOverwrite);
-            TriggerFlatRefreshWithCollab(true);
-        }
-
-        private void OnLayoutTemplateChipClicked(string layoutKey)
-        {
-            ReadContentInputsIntoBrief();
-            bool syncStyle = !PackagingPresets.IsPromptDriven(layoutKey)
-                && string.IsNullOrWhiteSpace(_session.Brief.CustomPrompt);
-            _session.ApplyLayoutTemplate(layoutKey, syncStyle);
-            TriggerFlatRefreshWithCollab(true);
         }
 
         private bool IsBriefUsingSampleOrEmpty()
@@ -1341,7 +1712,7 @@ namespace Toolbox.PackagingDesign
             if (_syncingUi) return;
             ReadContentInputsIntoBrief();
             _session.IsDirty = true;
-            SyncOutputDirAndFooterUi();
+            SyncFooterUi();
         }
 
         private void ReadContentInputsIntoBrief()
@@ -1356,27 +1727,6 @@ namespace Toolbox.PackagingDesign
             if (_specSummaryBox != null) _session.Brief.SpecSummary = (_specSummaryBox.Text ?? "").Trim();
             if (_primaryColorBox != null) _session.Brief.PrimaryColorHex = (_primaryColorBox.Text ?? "").Trim();
             if (_accentColorBox != null) _session.Brief.AccentColorHex = (_accentColorBox.Text ?? "").Trim();
-        }
-
-        private void UpdateLayoutTemplateDescription()
-        {
-            if (_layoutTemplateDescText == null) return;
-            LayoutTemplatePreset tpl = PackagingPresets.GetLayoutTemplate(_session.Brief.LayoutTemplateKey);
-            _layoutTemplateDescText.Text = tpl != null ? (tpl.Description ?? "") : "";
-        }
-
-        private void UpdateVisualStyleDescription()
-        {
-            if (_visualStyleDescText == null) return;
-            VisualStylePreset st = PackagingPresets.GetVisualStyle(_session.Brief.StyleKey);
-            if (st == null)
-            {
-                _visualStyleDescText.Text = "";
-                return;
-            }
-            _visualStyleDescText.Text = string.IsNullOrWhiteSpace(st.FinishDescription)
-                ? (st.Description ?? "")
-                : (st.Description + " · " + st.FinishDescription);
         }
 
         private void UpdateColorSwatchPreviews()
@@ -1426,23 +1776,17 @@ namespace Toolbox.PackagingDesign
                 if (_artworkFrame != null) _artworkFrame.Visibility = Visibility.Collapsed;
                 if (_emptyStatePanel != null) _emptyStatePanel.Visibility = Visibility.Visible;
 
-                if (_session.ViewMode == PackagingGenerationMode.Studio3DMockup)
+                if (_emptyStateTitle != null)
                 {
-                    if (_emptyStateTitle != null) _emptyStateTitle.Text = "暂无 3D 预览图";
-                    if (_emptyStateSubtitle != null)
-                        _emptyStateSubtitle.Text = "当前版本重点聚焦 2D 刀线平面包装设计；你可以切回「刀线平面稿」体验矢量排版、认证图标库与中转站 AI 生图。";
-                }
-                else
-                {
-                    if (_emptyStateTitle != null) _emptyStateTitle.Text = "同步刀线开始 2D 平面包装设计";
-                    if (_emptyStateSubtitle != null)
-                        _emptyStateSubtitle.Text = "一键读取当前「包装刀线」结构，自由输入设计提示词并勾选认证图标，即时生成刀线平面排版或调用中转 API（默认 gpt-image-2.6）生成高清包装稿。";
+                    _emptyStateTitle.Text = _session.ViewMode == PackagingGenerationMode.Studio3DMockup
+                        ? "暂无 3D 预览"
+                        : "同步刀线开始设计";
                 }
 
                 if (_canvasMetaText != null)
                 {
-                    _canvasMetaText.Text = "滚轮缩放 (25%–500%) · 拖拽平移 · 双击复位";
-                    _canvasMetaText.ToolTip = _canvasMetaText.Text;
+                    _canvasMetaText.Text = "";
+                    _canvasMetaText.ToolTip = null;
                 }
                 UpdateZoomLabel();
                 return;
@@ -1463,9 +1807,9 @@ namespace Toolbox.PackagingDesign
 
             if (_canvasMetaText != null)
             {
-                string meta = string.IsNullOrWhiteSpace(caption) ? "就绪 · 滚轮缩放 · 拖拽平移" : caption;
+                string meta = BuildConciseCanvasMeta(caption);
                 _canvasMetaText.Text = meta;
-                _canvasMetaText.ToolTip = meta;
+                _canvasMetaText.ToolTip = string.IsNullOrWhiteSpace(caption) ? (string.IsNullOrEmpty(meta) ? null : meta) : caption;
             }
 
             if (resetViewport)
@@ -1475,6 +1819,45 @@ namespace Toolbox.PackagingDesign
             }
             LayoutCanvasArtwork();
             UpdateZoomLabel();
+        }
+
+        private string BuildConciseCanvasMeta(string rawCaption)
+        {
+            List<string> segs = new List<string>();
+
+            // 1. Dimensions (e.g., 2200×1950)
+            if (_currentCanvasBitmap != null && _currentCanvasBitmap.PixelWidth > 0 && _currentCanvasBitmap.PixelHeight > 0)
+            {
+                segs.Add(_currentCanvasBitmap.PixelWidth.ToString(CultureInfo.InvariantCulture)
+                    + "×"
+                    + _currentCanvasBitmap.PixelHeight.ToString(CultureInfo.InvariantCulture));
+            }
+
+            // 2. Source / model name
+            PackagingDesignResult sel = _session.SelectedResult;
+            if (sel != null && !string.IsNullOrWhiteSpace(sel.ModelName))
+            {
+                string m = sel.ModelName.Trim();
+                if (!string.Equals(m, "标准包装版面", StringComparison.Ordinal))
+                    segs.Add(m);
+            }
+            else if (_session.HasGeneratedFlatBitmap && _session.LatestFlatBitmap != null && !string.IsNullOrWhiteSpace(_session.LatestFlatBitmap.ModelName))
+            {
+                segs.Add(_session.LatestFlatBitmap.ModelName.Trim());
+            }
+
+            // 3. Curve path count
+            if (_session.HasCurvedSvgOutput)
+            {
+                int totalCurves = _session.LastOutlinedCurveCount + _session.LastVectorizedMotifCount;
+                if (totalCurves > 0)
+                    segs.Add(totalCurves.ToString(CultureInfo.InvariantCulture) + " 曲线");
+            }
+
+            if (segs.Count > 0)
+                return string.Join(" · ", segs.ToArray());
+
+            return string.IsNullOrWhiteSpace(rawCaption) ? "" : rawCaption.Trim();
         }
 
         private void LayoutCanvasArtwork()
@@ -1606,7 +1989,7 @@ namespace Toolbox.PackagingDesign
             _galleryStripPanel.Children.Clear();
             IList<PackagingDesignResult> items = _session.Gallery;
             if (_galleryCountText != null)
-                _galleryCountText.Text = items.Count + " 张";
+                _galleryCountText.Text = items.Count.ToString(CultureInfo.InvariantCulture);
             if (_galleryEmptyText != null)
                 _galleryEmptyText.Visibility = items.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
 
@@ -1617,19 +2000,19 @@ namespace Toolbox.PackagingDesign
 
                 Border card = new Border
                 {
-                    Width = 96,
+                    Width = 92,
                     Padding = new Thickness(4),
                     Margin = new Thickness(0, 0, 8, 0),
                     BorderThickness = new Thickness(isSelected ? 1.5 : 1.0),
                     Cursor = Cursors.Hand,
                     SnapsToDevicePixels = true
                 };
-                card.SetResourceReference(Border.CornerRadiusProperty, "RadiusInner");
-                card.SetResourceReference(Border.BackgroundProperty, isSelected ? "SelectedBg" : "DrawerSurfaceBg");
-                card.SetResourceReference(Border.BorderBrushProperty, isSelected ? "FocusRingBrush" : "BorderBrushSubtle");
+                card.SetResourceReference(Border.CornerRadiusProperty, "RadiusField");
+                card.SetResourceReference(Border.BackgroundProperty, isSelected ? "SelectedBg" : "SurfaceElevatedBg");
+                card.SetResourceReference(Border.BorderBrushProperty, isSelected ? "BorderBrushStrong" : "BorderBrushSubtle");
 
                 Grid cardGrid = new Grid();
-                cardGrid.RowDefinitions.Add(new RowDefinition { Height = new GridLength(46) });
+                cardGrid.RowDefinitions.Add(new RowDefinition { Height = new GridLength(42) });
                 cardGrid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
 
                 Border thumbBox = new Border
@@ -1638,18 +2021,67 @@ namespace Toolbox.PackagingDesign
                     ClipToBounds = true
                 };
                 thumbBox.SetResourceReference(Border.BackgroundProperty, "CanvasBg");
+                Grid thumbOverlay = new Grid();
                 byte[] thumbBytes = PackagingDesignSession.ReadResultBytes(rec);
                 BitmapSource thumbBmp = PackagingDesignSession.DecodeBitmapSource(thumbBytes, 140);
                 if (thumbBmp != null)
                 {
-                    Image img = new Image
-                    {
-                        Source = thumbBmp,
-                        Stretch = Stretch.Uniform
-                    };
+                    Image img = new Image { Source = thumbBmp, Stretch = Stretch.Uniform };
                     RenderOptions.SetBitmapScalingMode(img, BitmapScalingMode.HighQuality);
-                    thumbBox.Child = img;
+                    thumbOverlay.Children.Add(img);
                 }
+
+                string modeShort;
+                string badgeBgKey;
+                string badgeBorderKey;
+                string badgeFgKey;
+                if (rec.Mode == PackagingGenerationMode.Studio3DMockup)
+                {
+                    modeShort = "3D";
+                    badgeBgKey = "WarningSoftBrush";
+                    badgeBorderKey = "WarningBorderBrush";
+                    badgeFgKey = "WarningBrush";
+                }
+                else if (rec.IsOfflineLayout)
+                {
+                    modeShort = "排版";
+                    badgeBgKey = "InfoSoftBrush";
+                    badgeBorderKey = "InfoBorderBrush";
+                    badgeFgKey = "InfoBrush";
+                }
+                else
+                {
+                    modeShort = "AI";
+                    badgeBgKey = "SuccessSoftBrush";
+                    badgeBorderKey = "SuccessBorderBrush";
+                    badgeFgKey = "SuccessBrush";
+                }
+
+                Border modeBadge = new Border
+                {
+                    HorizontalAlignment = HorizontalAlignment.Left,
+                    VerticalAlignment = VerticalAlignment.Bottom,
+                    Margin = new Thickness(3, 0, 0, 3),
+                    Padding = new Thickness(4, 1, 4, 1),
+                    BorderThickness = new Thickness(1),
+                    IsHitTestVisible = false,
+                    SnapsToDevicePixels = true
+                };
+                modeBadge.SetResourceReference(Border.CornerRadiusProperty, "RadiusField");
+                modeBadge.SetResourceReference(Border.BackgroundProperty, badgeBgKey);
+                modeBadge.SetResourceReference(Border.BorderBrushProperty, badgeBorderKey);
+                TextBlock modeBadgeText = new TextBlock
+                {
+                    Text = modeShort,
+                    FontSize = 10,
+                    FontWeight = FontWeights.Medium,
+                    VerticalAlignment = VerticalAlignment.Center
+                };
+                modeBadgeText.SetResourceReference(TextBlock.ForegroundProperty, badgeFgKey);
+                modeBadge.Child = modeBadgeText;
+                thumbOverlay.Children.Add(modeBadge);
+
+                thumbBox.Child = thumbOverlay;
                 Grid.SetRow(thumbBox, 0);
                 cardGrid.Children.Add(thumbBox);
 
@@ -1660,10 +2092,10 @@ namespace Toolbox.PackagingDesign
                     HorizontalAlignment = HorizontalAlignment.Right,
                     VerticalAlignment = VerticalAlignment.Top,
                     Margin = new Thickness(0, 2, 2, 0),
-                    ToolTip = "移除此条历史记录"
+                    ToolTip = "移除"
                 };
                 delBtn.SetResourceReference(FrameworkElement.StyleProperty, "IconButtonCompact");
-                UiTheme.ConfigureIconButton(delBtn, "IconGeoClose", 9, "删除历史缩略图", null, "IconDefaultBrush");
+                UiTheme.ConfigureIconButton(delBtn, "IconGeoClose", 9, "删除记录", null, "IconDefaultBrush");
                 string delId = rec.Id;
                 delBtn.Click += delegate(object s, RoutedEventArgs ev)
                 {
@@ -1673,13 +2105,12 @@ namespace Toolbox.PackagingDesign
                 Grid.SetRow(delBtn, 0);
                 cardGrid.Children.Add(delBtn);
 
-                string tag = rec.Mode == PackagingGenerationMode.Studio3DMockup
-                    ? "3D 预览"
-                    : (rec.IsOfflineLayout ? "2D 排版" : "2D AI");
                 TextBlock meta = new TextBlock
                 {
-                    Text = tag + " · " + rec.Timestamp.ToString("HH:mm", CultureInfo.InvariantCulture),
+                    Text = rec.Timestamp.ToString("HH:mm", CultureInfo.InvariantCulture),
                     FontSize = 10.5,
+                    FontWeight = isSelected ? FontWeights.Medium : FontWeights.Normal,
+                    HorizontalAlignment = HorizontalAlignment.Center,
                     Margin = new Thickness(2, 3, 2, 0),
                     TextTrimming = TextTrimming.CharacterEllipsis
                 };
@@ -1689,59 +2120,36 @@ namespace Toolbox.PackagingDesign
 
                 card.Child = cardGrid;
                 string pickId = rec.Id;
-                card.MouseLeftButtonDown += delegate
-                {
-                    _session.SelectGalleryItem(pickId);
-                };
+                card.MouseLeftButtonDown += delegate { _session.SelectGalleryItem(pickId); };
 
                 _galleryStripPanel.Children.Add(card);
             }
         }
 
-        // ==================== References Tab ====================
-
-        private void UpdateDielineRefPreview()
-        {
-            if (_session.HasDieline)
-            {
-                if (_dielineRefTitle != null)
-                    _dielineRefTitle.Text = _session.FormatDielineBadgeText();
-                if (_dielineRefMeta != null)
-                    _dielineRefMeta.Text = "展开 " + PackagingDesignSession.FormatMm(_session.Dieline.FlatWidthMm)
-                        + "×" + PackagingDesignSession.FormatMm(_session.Dieline.FlatHeightMm) + " mm";
-
-                byte[] bp = _session.Dieline.BlueprintPngBytes;
-                if (bp != null && bp.Length > 0 && !ReferenceEquals(bp, _lastDecodedBlueprintBytes))
-                {
-                    _lastDecodedBlueprintBytes = bp;
-                    if (_dielineBlueprintThumb != null)
-                        _dielineBlueprintThumb.Source = PackagingDesignSession.DecodeBitmapSource(bp, 140);
-                }
-            }
-            else
-            {
-                _lastDecodedBlueprintBytes = null;
-                if (_dielineBlueprintThumb != null) _dielineBlueprintThumb.Source = null;
-                if (_dielineRefTitle != null) _dielineRefTitle.Text = "尚未同步刀线结构图";
-                if (_dielineRefMeta != null) _dielineRefMeta.Text = "点击右侧「同步」或顶部「导入刀线.json」";
-            }
-        }
+        // ==================== Tab 2: Assets & Product Retouching ====================
 
         private void RebuildReferenceLists()
         {
-            RebuildRoleRefList(ReferenceImageRole.ProductPhoto, _productPhotoListPanel, _productPhotoCountText, "产品图");
-            RebuildRoleRefList(ReferenceImageRole.BrandLogo, _logoListPanel, _logoCountText, "Logo");
-            RebuildRoleRefList(ReferenceImageRole.StyleReference, _styleRefListPanel, _styleRefCountText, "风格参考");
+            RebuildCompactRefRows(ReferenceImageRole.ProductPhoto, _productPhotoListPanel, _productPhotoCountText, _productPhotoEmptyHint);
+            RebuildCompactRefRows(ReferenceImageRole.BrandLogo, _logoListPanel, _logoCountText, _logoEmptyHint);
+            RebuildStyleRefGrid();
+
+            if (_clearAllRefsBtn != null)
+                _clearAllRefsBtn.Visibility = (_session.ReferenceImages.Count > 0 || _session.HasRetouchedProduct)
+                    ? Visibility.Visible
+                    : Visibility.Collapsed;
         }
 
-        private void RebuildRoleRefList(ReferenceImageRole role, StackPanel host, TextBlock countLabel, string roleTag)
+        private void RebuildCompactRefRows(ReferenceImageRole role, StackPanel host, TextBlock countLabel, TextBlock emptyHint)
         {
             if (host == null) return;
             host.Children.Clear();
 
             List<ReferenceImageItem> items = _session.GetReferenceImagesByRole(role);
             if (countLabel != null)
-                countLabel.Text = items.Count + " 张";
+                countLabel.Text = items.Count.ToString(CultureInfo.InvariantCulture);
+            if (emptyHint != null)
+                emptyHint.Visibility = items.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
 
             for (int i = 0; i < items.Count; i++)
             {
@@ -1749,10 +2157,10 @@ namespace Toolbox.PackagingDesign
                 Border rowBorder = new Border
                 {
                     Padding = new Thickness(6),
-                    Margin = new Thickness(0, 0, 0, 6),
+                    Margin = new Thickness(0, 0, 0, i < items.Count - 1 ? 6 : 0),
                     BorderThickness = new Thickness(1)
                 };
-                rowBorder.SetResourceReference(Border.CornerRadiusProperty, "RadiusInner");
+                rowBorder.SetResourceReference(Border.CornerRadiusProperty, "RadiusField");
                 rowBorder.SetResourceReference(Border.BackgroundProperty, "DrawerSurfaceBg");
                 rowBorder.SetResourceReference(Border.BorderBrushProperty, "BorderBrushSubtle");
 
@@ -1763,8 +2171,8 @@ namespace Toolbox.PackagingDesign
 
                 Border thumbWrap = new Border
                 {
-                    Width = 42,
-                    Height = 42,
+                    Width = 36,
+                    Height = 36,
                     CornerRadius = new CornerRadius(0),
                     Margin = new Thickness(0, 0, 8, 0),
                     ClipToBounds = true
@@ -1785,7 +2193,7 @@ namespace Toolbox.PackagingDesign
                 StackPanel info = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
                 TextBlock nameText = new TextBlock
                 {
-                    Text = string.IsNullOrWhiteSpace(item.Label) ? Path.GetFileName(item.FilePath) : item.Label,
+                    Text = string.IsNullOrWhiteSpace(item.Label) ? System.IO.Path.GetFileName(item.FilePath) : item.Label,
                     FontSize = 12,
                     FontWeight = FontWeights.Medium,
                     TextTrimming = TextTrimming.CharacterEllipsis
@@ -1793,41 +2201,231 @@ namespace Toolbox.PackagingDesign
                 nameText.SetResourceReference(TextBlock.ForegroundProperty, "TextPrimaryBrush");
                 info.Children.Add(nameText);
 
-                string sub = roleTag;
                 if (item.PixelWidth > 0 && item.PixelHeight > 0)
-                    sub += " · " + item.PixelWidth + "×" + item.PixelHeight;
-                TextBlock subText = new TextBlock
                 {
-                    Text = sub,
-                    FontSize = 11,
-                    Margin = new Thickness(0, 2, 0, 0),
-                    TextTrimming = TextTrimming.CharacterEllipsis
-                };
-                subText.SetResourceReference(TextBlock.ForegroundProperty, "TextMutedBrush");
-                info.Children.Add(subText);
+                    TextBlock dimText = new TextBlock
+                    {
+                        Text = item.PixelWidth + "×" + item.PixelHeight,
+                        FontSize = 10.5,
+                        Margin = new Thickness(0, 1, 0, 0)
+                    };
+                    dimText.SetResourceReference(TextBlock.ForegroundProperty, "TextMutedBrush");
+                    info.Children.Add(dimText);
+                }
                 Grid.SetColumn(info, 1);
                 g.Children.Add(info);
 
                 Button delBtn = new Button
                 {
-                    Width = 26,
-                    Height = 26,
-                    Margin = new Thickness(6, 0, 0, 0),
+                    Width = 24,
+                    Height = 24,
+                    Padding = new Thickness(0),
+                    Margin = new Thickness(4, 0, 0, 0),
                     VerticalAlignment = VerticalAlignment.Center,
-                    ToolTip = "移除参考图"
+                    ToolTip = "移除"
                 };
-                delBtn.SetResourceReference(FrameworkElement.StyleProperty, "IconButtonCompact");
-                UiTheme.ConfigureIconButton(delBtn, "IconGeoTrash", 12, "移除参考图", null, "IconMutedBrush");
+                delBtn.SetResourceReference(FrameworkElement.StyleProperty, "InspectorToolbarButton");
+                UiTheme.ConfigureIconButton(delBtn, "IconGeoTrash", 12, "移除图片", null, "IconMutedBrush");
                 string capturedId = item.Id;
-                delBtn.Click += delegate
-                {
-                    _session.RemoveReferenceImage(capturedId);
-                };
+                delBtn.Click += delegate { _session.RemoveReferenceImage(capturedId); };
                 Grid.SetColumn(delBtn, 2);
                 g.Children.Add(delBtn);
 
                 rowBorder.Child = g;
                 host.Children.Add(rowBorder);
+            }
+        }
+
+        private void RebuildStyleRefGrid()
+        {
+            if (_styleRefListPanel == null)
+                return;
+            _styleRefListPanel.Children.Clear();
+
+            List<ReferenceImageItem> items = _session.GetReferenceImagesByRole(ReferenceImageRole.StyleReference);
+            if (_styleRefCountText != null)
+                _styleRefCountText.Text = items.Count.ToString(CultureInfo.InvariantCulture);
+            if (_styleRefEmptyHint != null)
+                _styleRefEmptyHint.Visibility = items.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+
+            for (int i = 0; i < items.Count; i++)
+            {
+                ReferenceImageItem item = items[i];
+                Border tile = new Border
+                {
+                    Width = 88,
+                    Height = 66,
+                    Margin = new Thickness(0, 0, 6, 6),
+                    CornerRadius = new CornerRadius(0),
+                    BorderThickness = new Thickness(1),
+                    ClipToBounds = true,
+                    ToolTip = string.IsNullOrWhiteSpace(item.Label) ? System.IO.Path.GetFileName(item.FilePath) : item.Label
+                };
+                tile.SetResourceReference(Border.BackgroundProperty, "CanvasBg");
+                tile.SetResourceReference(Border.BorderBrushProperty, "BorderBrushSubtle");
+
+                Grid cell = new Grid();
+                BitmapSource bmp = !string.IsNullOrWhiteSpace(item.FilePath)
+                    ? PackagingDesignSession.DecodeBitmapFromFile(item.FilePath, 140)
+                    : PackagingDesignSession.DecodeBitmapSource(item.InlineBytes, 140);
+                if (bmp != null)
+                {
+                    Image img = new Image { Source = bmp, Stretch = Stretch.UniformToFill };
+                    RenderOptions.SetBitmapScalingMode(img, BitmapScalingMode.HighQuality);
+                    cell.Children.Add(img);
+                }
+
+                Border delWrap = new Border
+                {
+                    Width = 18,
+                    Height = 18,
+                    HorizontalAlignment = HorizontalAlignment.Right,
+                    VerticalAlignment = VerticalAlignment.Top,
+                    Margin = new Thickness(0, 3, 3, 0),
+                    Opacity = 0.88
+                };
+                delWrap.SetResourceReference(Border.CornerRadiusProperty, "RadiusSegment");
+                delWrap.SetResourceReference(Border.BackgroundProperty, "CanvasToolBg");
+
+                Button delBtn = new Button
+                {
+                    Width = 18,
+                    Height = 18,
+                    ToolTip = "移除"
+                };
+                delBtn.SetResourceReference(FrameworkElement.StyleProperty, "IconButtonCompact");
+                UiTheme.ConfigureIconButton(delBtn, "IconGeoClose", 9, "移除参考图", null, "CanvasTextBrush");
+                string capturedId = item.Id;
+                delBtn.Click += delegate { _session.RemoveReferenceImage(capturedId); };
+                delWrap.Child = delBtn;
+                cell.Children.Add(delWrap);
+
+                tile.Child = cell;
+                _styleRefListPanel.Children.Add(tile);
+            }
+        }
+
+        private void UpdateRetouchSectionUi()
+        {
+            bool hasProduct = _session.HasReferenceRole(ReferenceImageRole.ProductPhoto);
+            bool isRetouching = _session.IsRetouchingProduct;
+            bool hasRetouched = _session.HasRetouchedProduct && _session.LatestRetouchedProduct != null;
+
+            if (_retouchProductBtn != null)
+            {
+                _retouchProductBtn.IsEnabled = !isRetouching && !_session.IsBusy;
+                if (hasProduct && !hasRetouched)
+                {
+                    _retouchProductBtn.SetResourceReference(FrameworkElement.StyleProperty, "PrimaryButtonCompact");
+                    _retouchProductBtn.ClearValue(Control.BackgroundProperty);
+                    _retouchProductBtn.ClearValue(Control.BorderBrushProperty);
+                    _retouchProductBtn.ClearValue(Control.BorderThicknessProperty);
+                }
+                else
+                {
+                    _retouchProductBtn.SetResourceReference(FrameworkElement.StyleProperty, "InspectorToolbarButton");
+                    _retouchProductBtn.SetResourceReference(Control.BackgroundProperty, "SurfaceBg");
+                    _retouchProductBtn.SetResourceReference(Control.BorderBrushProperty, "BorderBrushSubtle");
+                    _retouchProductBtn.BorderThickness = new Thickness(1);
+                }
+            }
+            if (_retouchProductIcon != null)
+            {
+                string brushKey = (hasProduct && !hasRetouched) ? "PrimaryBtnFg" : "IconPrimaryBrush";
+                _retouchProductIcon.Content = UiTheme.BuildStrokeIcon("IconGeoSparkleSmall", 13, brushKey);
+            }
+            if (_retouchProductLabel != null)
+            {
+                _retouchProductLabel.SetResourceReference(
+                    TextBlock.ForegroundProperty,
+                    (hasProduct && !hasRetouched) ? "PrimaryBtnFg" : "TextPrimaryBrush");
+                if (isRetouching)
+                    _retouchProductLabel.Text = "精修中…";
+                else if (hasRetouched)
+                    _retouchProductLabel.Text = "重新精修";
+                else
+                    _retouchProductLabel.Text = "精修产品图";
+            }
+
+            if (_retouchStatusBadge != null)
+                _retouchStatusBadge.Visibility = hasRetouched ? Visibility.Visible : Visibility.Collapsed;
+            if (_retouchStatusBadgeText != null)
+                _retouchStatusBadgeText.Text = "已精修";
+
+            if (_retouchCompareCard != null)
+                _retouchCompareCard.Visibility = hasRetouched ? Visibility.Visible : Visibility.Collapsed;
+
+            if (hasRetouched)
+            {
+                RetouchedProductAsset asset = _session.LatestRetouchedProduct;
+                if (_retouchCompareMeta != null)
+                {
+                    _retouchCompareMeta.Text = (asset.Width > 0 && asset.Height > 0)
+                        ? (asset.Width + "×" + asset.Height)
+                        : "";
+                }
+                if (_retouchShowAfterBtn != null) _retouchShowAfterBtn.IsChecked = _showRetouchedPreview;
+                if (_retouchShowBeforeBtn != null) _retouchShowBeforeBtn.IsChecked = !_showRetouchedPreview;
+                UpdateRetouchCompareImage();
+            }
+            else if (_retouchCompareImage != null)
+            {
+                _retouchCompareImage.Source = null;
+                _lastDecodedRetouchBytes = null;
+                _cachedRetouchBitmap = null;
+            }
+        }
+
+        private void UpdateRetouchCompareImage()
+        {
+            if (_retouchCompareImage == null)
+                return;
+
+            RetouchedProductAsset asset = _session.LatestRetouchedProduct;
+            if (asset == null)
+            {
+                _retouchCompareImage.Source = null;
+                return;
+            }
+
+            if (_showRetouchedPreview)
+            {
+                byte[] bytes = asset.ImageBytes;
+                if ((bytes == null || bytes.Length == 0) && !string.IsNullOrWhiteSpace(asset.RetouchedFilePath) && File.Exists(asset.RetouchedFilePath))
+                {
+                    try { bytes = File.ReadAllBytes(asset.RetouchedFilePath); }
+                    catch { bytes = null; }
+                }
+                if (bytes != null && !ReferenceEquals(bytes, _lastDecodedRetouchBytes))
+                {
+                    _lastDecodedRetouchBytes = bytes;
+                    _cachedRetouchBitmap = PackagingDesignSession.DecodeBitmapSource(bytes, 360);
+                }
+                _retouchCompareImage.Source = _cachedRetouchBitmap;
+            }
+            else
+            {
+                string srcPath = asset.SourceFilePath ?? "";
+                if (string.IsNullOrWhiteSpace(srcPath))
+                {
+                    List<ReferenceImageItem> prods = _session.GetReferenceImagesByRole(ReferenceImageRole.ProductPhoto);
+                    if (prods.Count > 0)
+                        srcPath = prods[0].FilePath ?? "";
+                }
+                if (!string.Equals(srcPath, _lastRetouchOrigPath, StringComparison.OrdinalIgnoreCase))
+                {
+                    _lastRetouchOrigPath = srcPath;
+                    _cachedRetouchOrigBitmap = !string.IsNullOrWhiteSpace(srcPath)
+                        ? PackagingDesignSession.DecodeBitmapFromFile(srcPath, 360)
+                        : null;
+                    if (_cachedRetouchOrigBitmap == null)
+                    {
+                        List<ReferenceImageItem> prods = _session.GetReferenceImagesByRole(ReferenceImageRole.ProductPhoto);
+                        if (prods.Count > 0 && prods[0].InlineBytes != null)
+                            _cachedRetouchOrigBitmap = PackagingDesignSession.DecodeBitmapSource(prods[0].InlineBytes, 360);
+                    }
+                }
+                _retouchCompareImage.Source = _cachedRetouchOrigBitmap;
             }
         }
 
@@ -1856,7 +2454,7 @@ namespace Toolbox.PackagingDesign
             {
                 if (_session.HasDieline && _session.ViewMode == PackagingGenerationMode.FlatDielineArtwork)
                     TriggerFlatRefreshWithCollab(true);
-                _session.NotifyToast("已添加 " + added + " 张" + ReferenceImageItem.GetRoleDisplayName(role), ToastLevel.Success);
+                _session.NotifyToast("已添加 " + added + " 张图片", ToastLevel.Success);
             }
         }
 
@@ -1897,27 +2495,29 @@ namespace Toolbox.PackagingDesign
                 {
                     if (_session.HasDieline && _session.ViewMode == PackagingGenerationMode.FlatDielineArtwork)
                         TriggerFlatRefreshWithCollab(true);
-                    _session.NotifyToast("已添加 " + added + " 张" + ReferenceImageItem.GetRoleDisplayName(role), ToastLevel.Success);
+                    _session.NotifyToast("已添加 " + added + " 张图片", ToastLevel.Success);
                 }
                 e.Handled = true;
             };
         }
 
-        // ==================== Generate Tab ====================
+        // ==================== Tab 3: Generate & Connected 3-Step Pipeline ====================
 
         private void UpdateGenerateTabControls()
         {
-            bool is3D = _session.Brief.Mode == PackagingGenerationMode.Studio3DMockup;
+            bool is3D = _session.ViewMode == PackagingGenerationMode.Studio3DMockup
+                || _session.Brief.Mode == PackagingGenerationMode.Studio3DMockup;
             if (_angleSection != null)
                 _angleSection.Visibility = is3D ? Visibility.Visible : Visibility.Collapsed;
-            UpdatePromptBoxPreview();
+            if (_isPromptPreviewExpanded)
+                UpdatePromptBoxPreview();
         }
 
         private void SetVariantCountFromUi(int count)
         {
             if (_syncingUi) return;
             _session.Brief.VariantCount = count;
-            SyncOutputDirAndFooterUi();
+            SyncFooterUi();
         }
 
         private void UpdatePromptBoxPreview()
@@ -1942,47 +2542,126 @@ namespace Toolbox.PackagingDesign
 
         private void UpdateGenerateApiStatusCard()
         {
-            if (_apiStatusBanner == null) return;
-
             bool ready = _session.HasEffectiveApiKey();
-            PackagingProviderPresetInfo preset = PackagingApiConfigStore.GetPreset(_session.ApiConfig.ProviderPreset);
             string model = string.IsNullOrWhiteSpace(_session.ApiConfig.Model)
                 ? PackagingApiConfigStore.DefaultImageModel
                 : _session.ApiConfig.Model.Trim();
-            string providerLabel = preset != null && !string.IsNullOrWhiteSpace(preset.DisplayName)
-                ? preset.DisplayName
-                : (_session.ApiConfig.ProviderPreset ?? "中转站");
+
+            if (_engineStatusDot != null)
+                _engineStatusDot.SetResourceReference(Shape.FillProperty, ready ? "SuccessBrush" : "WarningBrush");
 
             if (ready)
             {
-                _apiStatusBanner.SetResourceReference(Border.BackgroundProperty, "SuccessSoftBrush");
-                _apiStatusBanner.SetResourceReference(Border.BorderBrushProperty, "SuccessBorderBrush");
-                if (_genApiStatusIcon != null)
-                    _genApiStatusIcon.Child = UiTheme.BuildStrokeIcon("IconGeoCheckCircle", 16, "SuccessBrush");
-
                 if (_genApiStatusTitle != null)
-                    _genApiStatusTitle.Text = "生图 API 已就绪 · " + model;
-                if (_genApiStatusDetail != null)
-                    _genApiStatusDetail.Text = providerLabel + "（" + _session.ResolveEffectiveApiKeySource() + "）";
+                    _genApiStatusTitle.Text = "已就绪 · " + model;
                 if (_openImageApiSettingsBtn != null)
                     _openImageApiSettingsBtn.Content = "更改设置";
             }
             else
             {
-                _apiStatusBanner.SetResourceReference(Border.BackgroundProperty, "WarningSoftBrush");
-                _apiStatusBanner.SetResourceReference(Border.BorderBrushProperty, "WarningBorderBrush");
-                if (_genApiStatusIcon != null)
-                    _genApiStatusIcon.Child = UiTheme.BuildStrokeIcon("IconGeoAlert", 16, "WarningBrush");
                 if (_genApiStatusTitle != null)
-                    _genApiStatusTitle.Text = "未配置生图 API Key";
-                if (_genApiStatusDetail != null)
-                    _genApiStatusDetail.Text = "离线 2D 排版仍可正常使用 · 可前往「设置 → AI → 生图 API」配置";
+                    _genApiStatusTitle.Text = "未配置";
                 if (_openImageApiSettingsBtn != null)
                     _openImageApiSettingsBtn.Content = "前往设置配置";
             }
         }
 
-        // ==================== Primary Actions & Export ====================
+        private void UpdatePipelineStripUi()
+        {
+            bool busy = _session.IsBusy;
+            bool hasProduct = _session.HasReferenceRole(ReferenceImageRole.ProductPhoto);
+            bool retouchDone = _session.HasRetouchedProduct;
+            bool flatDone = _session.HasGeneratedFlatBitmap;
+            bool curveDone = _session.HasCurvedSvgOutput;
+
+            // Step 1: 产品图精修
+            SetStepDotStyle(_step1Dot, _step1DotText, retouchDone, _session.IsRetouchingProduct);
+            if (_step1StatusText != null)
+            {
+                if (_session.IsRetouchingProduct) _step1StatusText.Text = "精修中…";
+                else if (retouchDone) _step1StatusText.Text = "已精修";
+                else if (hasProduct) _step1StatusText.Text = "可精修";
+                else _step1StatusText.Text = "未上传";
+            }
+            if (_step1RunBtn != null)
+            {
+                _step1RunBtn.IsEnabled = !busy;
+                _step1RunBtn.Content = retouchDone ? "重修" : "精修";
+            }
+
+            // Step 2: 平面位图生成
+            bool isGenFlat = busy && !_session.IsRetouchingProduct && !_session.IsOptimizingCurves;
+            SetStepDotStyle(_step2Dot, _step2DotText, flatDone, isGenFlat);
+            if (_step2StatusText != null)
+            {
+                if (isGenFlat)
+                    _step2StatusText.Text = "生成中…";
+                else if (flatDone && _session.LatestFlatBitmap != null && _session.LatestFlatBitmap.Width > 0)
+                    _step2StatusText.Text = _session.LatestFlatBitmap.Width + "×" + _session.LatestFlatBitmap.Height;
+                else if (flatDone)
+                    _step2StatusText.Text = "已生成";
+                else
+                    _step2StatusText.Text = "待生成";
+            }
+            if (_step2RunBtn != null)
+            {
+                _step2RunBtn.IsEnabled = !busy;
+                _step2RunBtn.Content = flatDone ? "重绘" : "生成";
+            }
+
+            // Step 3: 排版优化转曲
+            SetStepDotStyle(_step3Dot, _step3DotText, curveDone, _session.IsOptimizingCurves);
+            if (_step3StatusText != null)
+            {
+                int totalCurves = _session.LastOutlinedCurveCount + _session.LastVectorizedMotifCount;
+                if (_session.IsOptimizingCurves)
+                    _step3StatusText.Text = "转曲中…";
+                else if (curveDone && totalCurves > 0)
+                    _step3StatusText.Text = totalCurves + " 曲线";
+                else if (curveDone)
+                    _step3StatusText.Text = "已转曲";
+                else
+                    _step3StatusText.Text = "待优化";
+            }
+            if (_step3RunBtn != null)
+            {
+                _step3RunBtn.IsEnabled = !busy;
+                _step3RunBtn.Content = "转曲";
+            }
+        }
+
+        private static void SetStepDotStyle(Border dot, TextBlock dotText, bool completed, bool active)
+        {
+            if (dot != null)
+            {
+                if (completed)
+                {
+                    dot.SetResourceReference(Border.BackgroundProperty, "SelectedBg");
+                    dot.SetResourceReference(Border.BorderBrushProperty, "BorderBrushStrong");
+                }
+                else if (active)
+                {
+                    dot.SetResourceReference(Border.BackgroundProperty, "PrimaryBtnBg");
+                    dot.SetResourceReference(Border.BorderBrushProperty, "PrimaryBtnBg");
+                }
+                else
+                {
+                    dot.SetResourceReference(Border.BackgroundProperty, "DrawerSurfaceBg");
+                    dot.SetResourceReference(Border.BorderBrushProperty, "BorderBrushSubtle");
+                }
+            }
+            if (dotText != null)
+            {
+                if (active)
+                    dotText.SetResourceReference(TextBlock.ForegroundProperty, "PrimaryBtnFg");
+                else if (completed)
+                    dotText.SetResourceReference(TextBlock.ForegroundProperty, "TextPrimaryBrush");
+                else
+                    dotText.SetResourceReference(TextBlock.ForegroundProperty, "TextMutedBrush");
+            }
+        }
+
+        // ==================== Pipeline Actions & Export ====================
 
         private void HandleSyncDielineClick()
         {
@@ -1995,15 +2674,15 @@ namespace Toolbox.PackagingDesign
             }
             else
             {
-                ShowBanner("未检测到已打开的包装刀线，可先前往「包装刀线」生成盒型，或导入本地 .json 刀线文件。", ToastLevel.Warning, "导入刀线.json", delegate { PromptImportDielineJson(); });
+                ShowBanner("未检测到当前包装刀线", ToastLevel.Warning, "导入 JSON", delegate { PromptImportDielineJson(); });
             }
         }
 
         private void PromptImportDielineJson()
         {
             OpenFileDialog dlg = new OpenFileDialog();
-            dlg.Title = "选择包装刀线参数文件 (.json)";
-            dlg.Filter = "包装刀线参数 (*.json)|*.json|所有文件 (*.*)|*.*";
+            dlg.Title = "选择包装刀线文件 (.json)";
+            dlg.Filter = "刀线参数 (*.json)|*.json|所有文件 (*.*)|*.*";
             if (dlg.ShowDialog() != true)
                 return;
 
@@ -2015,6 +2694,80 @@ namespace Toolbox.PackagingDesign
             }
         }
 
+        private async void HandleRetouchProductClick()
+        {
+            if (_session.IsBusy)
+                return;
+
+            if (!_session.HasReferenceRole(ReferenceImageRole.ProductPhoto))
+            {
+                SwitchRightTab("refs");
+                _session.NotifyToast("请先上传产品图", ToastLevel.Info);
+                return;
+            }
+
+            _session.ReloadApiConfigFromDisk();
+            if (!_session.HasEffectiveApiKey())
+            {
+                ShowBanner("未配置图像引擎密钥", ToastLevel.Warning, "前往设置", delegate { _session.OpenUnifiedImageApiSettings(); });
+                _session.OpenUnifiedImageApiSettings();
+                return;
+            }
+
+            HideBanner();
+            StartLiveCollabIfVisible("精修产品图");
+
+            RetouchedProductAsset retouched = await _session.RetouchProductPhotoAsync(
+                null,
+                _session.Brief != null ? _session.Brief.ProductRetouchStyle : "studio_clean",
+                null,
+                CancellationToken.None);
+
+            if (_detached) return;
+
+            if (retouched != null)
+            {
+                _showRetouchedPreview = true;
+                FinishOrStopCollab(true);
+                _session.NotifyToast("产品图精修完成", ToastLevel.Success);
+            }
+            else
+            {
+                if (_collabCanvas != null) _collabCanvas.StopImmediate();
+                string err = !string.IsNullOrWhiteSpace(_session.LastPipelineError) ? _session.LastPipelineError : "产品图精修失败";
+                ShowBanner(err, ToastLevel.Error, "检查设置", delegate { _session.OpenUnifiedImageApiSettings(); });
+                _session.NotifyToast(err, ToastLevel.Error);
+            }
+        }
+
+        private async void HandleOptimizeAndOutlineClick()
+        {
+            if (_session.IsBusy)
+                return;
+
+            ReadContentInputsIntoBrief();
+            HideBanner();
+            StartLiveCollabIfVisible("优化排版并转曲");
+
+            FlatArtworkRenderResult res = await _session.OptimizeBitmapAndOutlineCurvesAsync(false, null, CancellationToken.None);
+            if (_detached) return;
+
+            if (res != null)
+            {
+                FinishOrStopCollab(false);
+                int totalCurves = res.OutlinedCurvePathCount + res.VectorizedMotifPathCount;
+                if (totalCurves <= 0)
+                    totalCurves = _session.LastOutlinedCurveCount + _session.LastVectorizedMotifCount;
+                _session.NotifyToast(totalCurves > 0 ? ("排版转曲完成 · " + totalCurves + " 曲线") : "排版转曲完成", ToastLevel.Success);
+            }
+            else
+            {
+                if (_collabCanvas != null) _collabCanvas.StopImmediate();
+                string err = !string.IsNullOrWhiteSpace(_session.LastPipelineError) ? _session.LastPipelineError : "排版转曲失败";
+                _session.NotifyToast(err, ToastLevel.Error);
+            }
+        }
+
         private async void HandlePrimaryGenerateClick()
         {
             if (_session.IsBusy)
@@ -2022,7 +2775,7 @@ namespace Toolbox.PackagingDesign
                 _session.CancelWork();
                 if (_collabCanvas != null)
                     _collabCanvas.StopImmediate();
-                _session.NotifyToast("正在停止当前生图任务…", ToastLevel.Info);
+                _session.NotifyToast("已停止生成", ToastLevel.Info);
                 return;
             }
 
@@ -2031,35 +2784,13 @@ namespace Toolbox.PackagingDesign
 
             if (!_session.HasEffectiveApiKey())
             {
-                ShowBanner("尚未配置生图 API 密钥，请前往「设置 → AI → 生图 API」填入中转 Key（默认模型 gpt-image-2.6）后重试。", ToastLevel.Warning, "前往设置配置", delegate
-                {
-                    _session.OpenUnifiedImageApiSettings();
-                });
-                _session.NotifyToast("尚未配置生图 API Key，请在「设置 → AI → 生图 API」中配置", ToastLevel.Warning);
+                ShowBanner("未配置图像引擎密钥", ToastLevel.Warning, "前往设置", delegate { _session.OpenUnifiedImageApiSettings(); });
                 _session.OpenUnifiedImageApiSettings();
                 return;
             }
 
             HideBanner();
-
-            // Launch live 60fps 4-cursor collaborative drawing over the visible artboard!
-            SyncReduceMotionToCollabCanvas();
-            if (_session.LatestFlatRender == null && _session.HasDieline)
-            {
-                _session.RenderOfflineFlatPreview(false, true);
-                FitView();
-            }
-            LayoutCanvasArtwork();
-            if (_collabCanvas != null)
-            {
-                _collabCanvas.SetArtboardViewportRect(ResolveArtboardViewportRect());
-                _collabCanvas.StartLiveAiMode(
-                    _session.Dieline,
-                    ComputeCurrentNormalizedDielineRect(),
-                    _session.GetActiveDesignTitleForCollab(),
-                    _session.GetActiveCertificationCodes(),
-                    delegate { _session.CancelWork(); });
-            }
+            StartLiveCollabIfVisible("生成平面位图");
 
             string promptOverride = _userEditedCompiledPrompt && !string.IsNullOrWhiteSpace(_compiledPromptOverride)
                 ? _compiledPromptOverride
@@ -2070,26 +2801,9 @@ namespace Toolbox.PackagingDesign
 
             if (resp != null && resp.Success)
             {
-                if (_collabCanvas != null && _collabCanvas.IsAnimating)
-                {
-                    _collabCanvas.FinishWithReveal(
-                        delegate
-                        {
-                            if (!_detached)
-                            {
-                                RefreshPreviewCanvas(true);
-                                RebuildGalleryStrip();
-                            }
-                        },
-                        null);
-                }
-                else
-                {
-                    FitView();
-                }
-
-                string note = !string.IsNullOrWhiteSpace(resp.AssistantNote) ? (" · " + resp.AssistantNote) : "";
-                _session.NotifyToast("已生成 " + (resp.Images != null ? resp.Images.Count : 0) + " 张包装设计稿" + note, ToastLevel.Success);
+                FinishOrStopCollab(true);
+                int count = resp.Images != null ? resp.Images.Count : 0;
+                _session.NotifyToast("已生成 " + count + " 张设计稿", ToastLevel.Success);
             }
             else
             {
@@ -2097,39 +2811,76 @@ namespace Toolbox.PackagingDesign
                     _collabCanvas.StopImmediate();
                 if (resp != null && !string.IsNullOrWhiteSpace(resp.ErrorMessage))
                 {
-                    ShowBanner("生图未完成：" + resp.ErrorMessage, ToastLevel.Error, "检查生图 API 设置", delegate { _session.OpenUnifiedImageApiSettings(); });
+                    ShowBanner(resp.ErrorMessage, ToastLevel.Error, "检查设置", delegate { _session.OpenUnifiedImageApiSettings(); });
                     _session.NotifyToast(resp.ErrorMessage, ToastLevel.Error);
                 }
             }
         }
 
-        private void HandleExportFlatClick()
+        private void StartLiveCollabIfVisible(string phaseText)
+        {
+            SyncReduceMotionToCollabCanvas();
+            if (_session.LatestFlatRender == null && _session.HasDieline)
+            {
+                _session.RenderOfflineFlatPreview(false, true);
+                FitView();
+            }
+            LayoutCanvasArtwork();
+            SyncEnabledAgentsToCollabCanvas();
+            if (_collabCanvas != null)
+            {
+                _collabCanvas.SetArtboardViewportRect(ResolveArtboardViewportRect());
+                _collabCanvas.StartLiveAiMode(
+                    _session.Dieline,
+                    ComputeCurrentNormalizedDielineRect(),
+                    _session.GetActiveDesignTitleForCollab(),
+                    _session.GetActiveCertificationCodes(),
+                    delegate { _session.CancelWork(); });
+                if (!string.IsNullOrWhiteSpace(phaseText))
+                    _collabCanvas.UpdateLivePhaseText(phaseText);
+            }
+        }
+
+        private void FinishOrStopCollab(bool resetViewport)
+        {
+            if (_isHostAiTurnRunning)
+            {
+                RefreshPreviewCanvas(resetViewport);
+                RebuildGalleryStrip();
+            }
+            else if (_collabCanvas != null && _collabCanvas.IsAnimating)
+            {
+                _collabCanvas.FinishWithReveal(
+                    delegate
+                    {
+                        if (!_detached)
+                        {
+                            RefreshPreviewCanvas(resetViewport);
+                            RebuildGalleryStrip();
+                        }
+                    },
+                    null);
+            }
+            else
+            {
+                if (resetViewport) FitView();
+                else RefreshPreviewCanvas(false);
+            }
+        }
+
+        private void HandleExportCurvedSvgClick()
         {
             try
             {
                 ReadContentInputsIntoBrief();
-                PackagingExportResult res = _session.ExportFlatPackageNow();
+                bool useCurves = _session.Brief == null || _session.Brief.EnableVectorCurveExport;
+                PackagingExportResult res = useCurves
+                    ? _session.ExportCurvedSvgPackageNow()
+                    : _session.ExportFlatPackageNow();
                 if (res != null)
                 {
-                    ShowBanner("已导出平面稿 PNG 与含矢量认证图标的 1:1 mm SVG 至：" + res.OutputDirectory, ToastLevel.Success, "打开目录", delegate { _session.OpenFolderPath(res.OutputDirectory); });
-                    _session.NotifyToast("已导出平面稿 PNG/SVG（" + res.WrittenFiles.Count + " 个文件）", ToastLevel.Success);
-                }
-            }
-            catch (Exception ex)
-            {
-                _session.NotifyToast("导出平面稿失败：" + ex.Message, ToastLevel.Error);
-            }
-        }
-
-        private void HandleExportCurrentClick()
-        {
-            try
-            {
-                PackagingExportResult res = _session.ExportCurrentPreviewNow();
-                if (res != null)
-                {
-                    ShowBanner("已导出当前设计图至：" + res.OutputDirectory, ToastLevel.Success, "打开目录", delegate { _session.OpenFolderPath(res.OutputDirectory); });
-                    _session.NotifyToast("已导出当前设计图", ToastLevel.Success);
+                    ShowBanner("已导出转曲 SVG", ToastLevel.Success, "打开目录", delegate { _session.OpenFolderPath(res.OutputDirectory); });
+                    _session.NotifyToast("已导出转曲 SVG", ToastLevel.Success);
                 }
             }
             catch (Exception ex)
@@ -2138,42 +2889,40 @@ namespace Toolbox.PackagingDesign
             }
         }
 
-        private void PromptChooseOutputFolder()
+        private void HandleExportPngClick()
         {
-            using (Forms.FolderBrowserDialog dlg = new Forms.FolderBrowserDialog())
+            try
             {
-                dlg.Description = "选择包装设计输出根目录";
-                if (!string.IsNullOrWhiteSpace(_session.OutputRoot) && Directory.Exists(_session.OutputRoot))
-                    dlg.SelectedPath = _session.OutputRoot;
-                if (dlg.ShowDialog() == Forms.DialogResult.OK && !string.IsNullOrWhiteSpace(dlg.SelectedPath))
+                ReadContentInputsIntoBrief();
+                PackagingExportResult res = _session.ExportCurrentPreviewNow();
+                if (res != null)
                 {
-                    _session.OutputRoot = dlg.SelectedPath;
-                    SyncOutputDirAndFooterUi();
-                    _session.NotifyToast("已更新本任务输出目录", ToastLevel.Info);
+                    ShowBanner("已导出 PNG", ToastLevel.Success, "打开目录", delegate { _session.OpenFolderPath(res.OutputDirectory); });
+                    _session.NotifyToast("已导出 PNG", ToastLevel.Success);
                 }
+            }
+            catch (Exception ex)
+            {
+                _session.NotifyToast("导出失败：" + ex.Message, ToastLevel.Error);
             }
         }
 
-        private void SyncOutputDirAndFooterUi()
+        private void SyncFooterUi()
         {
-            string dir = _session.GetPackagingOutputRoot();
-            if (_outputDirLabel != null)
-                _outputDirLabel.Text = ShortenMiddle(dir, 36);
-            if (_outputDirCompactBtn != null)
-                _outputDirCompactBtn.ToolTip = "当前输出目录：" + dir + "\n点击更改输出目录";
+            if (_footerSummaryText == null)
+                return;
 
-            if (_footerSummaryText != null)
-            {
-                List<string> segs = new List<string>();
-                if (_session.HasDieline)
-                    segs.Add((_session.Dieline.BoxCode ?? "刀线") + " " + PackagingDesignSession.FormatDimensions(_session.Dieline));
-                else
-                    segs.Add("未同步刀线");
-                int certCount = _session.Brief != null ? _session.Brief.GetEffectiveCertificationIds().Count : 0;
-                segs.Add(certCount + " 项认证");
-                segs.Add(_session.ApiConfig.Model ?? PackagingApiConfigStore.DefaultImageModel);
-                _footerSummaryText.Text = string.Join(" · ", segs.ToArray());
-            }
+            List<string> segs = new List<string>();
+            if (_session.HasDieline)
+                segs.Add((_session.Dieline.BoxCode ?? "刀线") + " " + PackagingDesignSession.FormatDimensions(_session.Dieline));
+            else
+                segs.Add("未同步刀线");
+
+            string model = string.IsNullOrWhiteSpace(_session.ApiConfig.Model)
+                ? PackagingApiConfigStore.DefaultImageModel
+                : _session.ApiConfig.Model.Trim();
+            segs.Add(model);
+            _footerSummaryText.Text = string.Join(" · ", segs.ToArray());
         }
 
         private void UpdateBusyAndCtaState()
@@ -2197,8 +2946,8 @@ namespace Toolbox.PackagingDesign
                 if (_generatePrimaryLabel != null)
                 {
                     _generatePrimaryLabel.Text = _session.Brief.Mode == PackagingGenerationMode.FlatDielineArtwork
-                        ? "AI 生成刀线平面稿"
-                        : "AI 生成 3D 预览";
+                        ? "生成平面位图"
+                        : "生成 3D 预览";
                 }
             }
         }
@@ -2271,7 +3020,7 @@ namespace Toolbox.PackagingDesign
                 Grid.SetColumn(_rightPanel, 0);
                 Grid.SetColumnSpan(_rightPanel, 2);
                 _rightPanel.HorizontalAlignment = HorizontalAlignment.Right;
-                _rightPanel.Width = Math.Min(364.0, Math.Max(290.0, width - 32.0));
+                _rightPanel.Width = Math.Min(RightPanelWidth, Math.Max(290.0, width - 32.0));
                 _rightPanel.Visibility = _session.IsRightPanelOpen ? Visibility.Visible : Visibility.Collapsed;
                 if (_drawerBackdrop != null)
                     _drawerBackdrop.Visibility = _session.IsRightPanelOpen ? Visibility.Visible : Visibility.Collapsed;
@@ -2284,7 +3033,7 @@ namespace Toolbox.PackagingDesign
                 Grid.SetColumnSpan(_rightPanel, 1);
                 _rightPanel.HorizontalAlignment = HorizontalAlignment.Stretch;
                 _rightPanel.Width = double.NaN;
-                _rightPanelCol.Width = _session.IsRightPanelOpen ? new GridLength(364.0) : new GridLength(0);
+                _rightPanelCol.Width = _session.IsRightPanelOpen ? new GridLength(RightPanelWidth) : new GridLength(0);
                 _rightPanel.Visibility = _session.IsRightPanelOpen ? Visibility.Visible : Visibility.Collapsed;
                 if (_drawerBackdrop != null)
                     _drawerBackdrop.Visibility = Visibility.Collapsed;
@@ -2299,8 +3048,12 @@ namespace Toolbox.PackagingDesign
             Dispatcher.BeginInvoke(new Action(delegate
             {
                 if (_detached) return;
+                UpdateStudioMatBackdrop();
+                UpdateDielineToggleVisuals();
                 RebuildCertIconTiles();
+                UpdateRetouchSectionUi();
                 UpdateGenerateApiStatusCard();
+                UpdatePipelineStripUi();
                 UpdateBusyAndCtaState();
                 RebuildGalleryStrip();
             }));
@@ -2310,6 +3063,11 @@ namespace Toolbox.PackagingDesign
         {
             if (_detached) return;
             _detached = true;
+            _isViewLoaded = false;
+            _isHostAiTurnRunning = false;
+            Loaded -= OnViewLoaded;
+            Unloaded -= OnViewUnloaded;
+            UnsubscribeHostAiActivity();
             if (_collabCanvas != null)
                 _collabCanvas.StopImmediate();
             UiTheme.ThemeChanged -= OnThemeChanged;
@@ -2351,14 +3109,6 @@ namespace Toolbox.PackagingDesign
                     return;
                 }
             }
-        }
-
-        private static string ShortenMiddle(string text, int maxLen)
-        {
-            if (string.IsNullOrEmpty(text) || text.Length <= maxLen)
-                return text ?? "";
-            int keep = Math.Max(6, (maxLen - 1) / 2);
-            return text.Substring(0, keep) + "…" + text.Substring(text.Length - keep);
         }
     }
 }

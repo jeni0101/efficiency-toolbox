@@ -22,9 +22,15 @@ namespace Toolbox.PackagingDesign
     /// </summary>
     public sealed class PackagingCollabCanvas : Grid
     {
-        private const int CursorCount = 4;
+        private const int CursorCount = 5;
         private const int TypoLineCount = 5;
         private const int CertSlotCount = 3;
+
+        private const int AgentIdxLayout = 0;      // layout_grid -> 构图
+        private const int AgentIdxGraphics = 1;    // graphics_icons -> 视觉
+        private const int AgentIdxTypography = 2;  // typography -> 排版
+        private const int AgentIdxCompliance = 3;  // compliance_spec -> 规范
+        private const int AgentIdxColor = 4;       // color_craft -> 配色
 
         private const double ShowcaseDurationSec = 1.70;
         private const double ShowcaseMidpointSec = 0.78;
@@ -109,7 +115,7 @@ namespace Toolbox.PackagingDesign
         private readonly Rectangle[] _typoLines;
         private readonly Rectangle _typoCaret;
 
-        // Designer 3: 工艺 (#D97706 Warm Slate-Amber) — 1px alignment corner brackets + quiet micro cert tag + baseline guide
+        // Designer 3: 规范 (#D97706 Warm Slate-Amber) — 1px alignment corner brackets + quiet micro cert tag + baseline guide
         private readonly Line _certBaseGuide;
         private readonly Rectangle _certFocusFill;
         private readonly Line[] _certBrackets;
@@ -117,8 +123,17 @@ namespace Toolbox.PackagingDesign
         private readonly TextBlock _certMicroText;
         private readonly TranslateTransform _certMicroTranslate;
 
-        // 4 Sleek Figma Multiplayer Cursors
+        // Designer 4: 配色 (#E11D48 Refined Studio Carmine) — 1px cross-fold color band frame + 4.5x4.5 handles + 60/30/10 swatch pill
+        private readonly Line _colorCrossGuide;
+        private readonly Rectangle _colorBandBox;
+        private readonly Rectangle[] _colorBandHandles;
+        private readonly Border _colorMicroTag;
+        private readonly TextBlock _colorMicroText;
+        private readonly TranslateTransform _colorMicroTranslate;
+
+        // 5 Sleek Figma Multiplayer Specialist Cursors (dynamically toggled per enabled design agent!)
         private readonly CursorVisual[] _cursors;
+        private readonly bool[] _agentEnabled = new bool[] { true, true, true, true, true };
 
         // Pre-allocated Per-Frame Buffers (Zero Heap Allocations at 60-120fps)
         private readonly Point[] _frameTargets = new Point[CursorCount];
@@ -167,6 +182,7 @@ namespace Toolbox.PackagingDesign
         private bool _midpointFired;
         private bool _revealImageFired;
         private string _styleTitle = "";
+        private string _livePhaseTextOverride = "";
         private string[] _activeCertCodes = new string[] { "CE", "FCC", "RoHS" };
 
         private Action _onStopRequested;
@@ -195,6 +211,11 @@ namespace Toolbox.PackagingDesign
             get { return _mode == CanvasMode.LiveAi; }
         }
 
+        public string LivePhaseText
+        {
+            get { return _pillTitleText != null ? (_pillTitleText.Text ?? "") : ""; }
+        }
+
         public int ActiveCursorCount
         {
             get
@@ -203,7 +224,13 @@ namespace Toolbox.PackagingDesign
                     return 0;
                 if (_mode == CanvasMode.LiveAi && GetEffectiveReduceMotion())
                     return 0;
-                return CursorCount;
+                int count = 0;
+                for (int i = 0; i < CursorCount; i++)
+                {
+                    if (_agentEnabled[i])
+                        count++;
+                }
+                return count;
             }
         }
 
@@ -239,12 +266,13 @@ namespace Toolbox.PackagingDesign
             // Default fallback panels
             ResolvePanelTargets(null);
 
-            // 4 refined, low-glare studio hues & concise 2-char Figma labels
+            // 5 refined, low-glare studio hues & concise 2-char Figma specialist labels
             _cursors = new CursorVisual[CursorCount];
-            _cursors[0] = CreateCursorModel(0, "构图", MakeColor(255, 37, 99, 235));   // #2563EB Refined Cobalt // plugin-lint: allow-canvas-color
-            _cursors[1] = CreateCursorModel(1, "视觉", MakeColor(255, 124, 58, 237));  // #7C3AED Soft Indigo Violet // plugin-lint: allow-canvas-color
-            _cursors[2] = CreateCursorModel(2, "排版", MakeColor(255, 13, 148, 136));  // #0D9488 Muted Teal // plugin-lint: allow-canvas-color
-            _cursors[3] = CreateCursorModel(3, "工艺", MakeColor(255, 217, 119, 6));   // #D97706 Warm Slate-Amber // plugin-lint: allow-canvas-color
+            _cursors[AgentIdxLayout] = CreateCursorModel(AgentIdxLayout, "构图", MakeColor(255, 37, 99, 235));       // #2563EB Refined Cobalt // plugin-lint: allow-canvas-color
+            _cursors[AgentIdxGraphics] = CreateCursorModel(AgentIdxGraphics, "视觉", MakeColor(255, 124, 58, 237));  // #7C3AED Soft Indigo Violet // plugin-lint: allow-canvas-color
+            _cursors[AgentIdxTypography] = CreateCursorModel(AgentIdxTypography, "排版", MakeColor(255, 13, 148, 136)); // #0D9488 Muted Teal // plugin-lint: allow-canvas-color
+            _cursors[AgentIdxCompliance] = CreateCursorModel(AgentIdxCompliance, "规范", MakeColor(255, 217, 119, 6));  // #D97706 Warm Slate-Amber // plugin-lint: allow-canvas-color
+            _cursors[AgentIdxColor] = CreateCursorModel(AgentIdxColor, "配色", MakeColor(255, 225, 29, 72));         // #E11D48 Refined Carmine // plugin-lint: allow-canvas-color
 
             // ---------- Layer 0: Crisp Vector Drafting Canvas ----------
             _drawingLayer = new Canvas();
@@ -379,6 +407,40 @@ namespace Toolbox.PackagingDesign
             _certMicroTag.IsHitTestVisible = false;
             _certMicroTag.Opacity = 0.0;
             _drawingLayer.Children.Add(_certMicroTag);
+
+            // ---------- Designer 4: 配色 (1px Cross-Fold Band Frame + 4.5x4.5 Handles + 60/30/10 Micro Tag) ----------
+            _colorCrossGuide = CreateHairlineGuide(_cursors[AgentIdxColor].GuideBrush, 0.75);
+            _drawingLayer.Children.Add(_colorCrossGuide);
+
+            _colorBandBox = CreateSelectionFrame(_cursors[AgentIdxColor]);
+            _drawingLayer.Children.Add(_colorBandBox);
+
+            _colorBandHandles = CreateCornerHandles(_cursors[AgentIdxColor]);
+            for (int i = 0; i < 4; i++)
+                _drawingLayer.Children.Add(_colorBandHandles[i]);
+
+            _colorMicroTranslate = new TranslateTransform();
+            _colorMicroText = new TextBlock();
+            _colorMicroText.Text = "60/30/10";
+            _colorMicroText.FontSize = 9.0;
+            _colorMicroText.FontWeight = FontWeights.Medium;
+            _colorMicroText.Foreground = _microInkFgBrush;
+            _colorMicroText.VerticalAlignment = VerticalAlignment.Center;
+            _colorMicroText.SetResourceReference(TextBlock.FontFamilyProperty, "UiMonoFontFamily");
+            TextOptions.SetTextFormattingMode(_colorMicroText, TextFormattingMode.Display);
+
+            _colorMicroTag = new Border();
+            _colorMicroTag.Height = 16.0;
+            _colorMicroTag.Background = _microInkBgBrush;
+            _colorMicroTag.BorderBrush = _microInkRimBrush;
+            _colorMicroTag.BorderThickness = new Thickness(0.75);
+            _colorMicroTag.CornerRadius = new CornerRadius(4.0); // plugin-lint: allow-radius
+            _colorMicroTag.Padding = new Thickness(5.0, 0.0, 5.0, 0.0);
+            _colorMicroTag.Child = _colorMicroText;
+            _colorMicroTag.RenderTransform = _colorMicroTranslate;
+            _colorMicroTag.IsHitTestVisible = false;
+            _colorMicroTag.Opacity = 0.0;
+            _drawingLayer.Children.Add(_colorMicroTag);
 
             // ---------- Delicate 1px Hairline Placement Ripple Rings (28% -> 0%) ----------
             for (int i = 0; i < CursorCount; i++)
@@ -538,6 +600,40 @@ namespace Toolbox.PackagingDesign
 
         // ==================== Public API (100% Backward-Compatible) ====================
 
+        /// <summary>
+        /// Dynamically updates which specialist design sub-agents are visible and active on the collaborative canvas
+        /// (color_craft / layout_grid / typography / graphics_icons / compliance_spec).
+        /// </summary>
+        public void SetEnabledAgents(IList<string> enabledAgentKeys)
+        {
+            if (enabledAgentKeys == null)
+            {
+                for (int i = 0; i < CursorCount; i++)
+                    _agentEnabled[i] = true;
+            }
+            else
+            {
+                for (int i = 0; i < CursorCount; i++)
+                    _agentEnabled[i] = false;
+
+                for (int i = 0; i < enabledAgentKeys.Count; i++)
+                {
+                    string norm = PackagingDesignAgentKeys.NormalizeKey(enabledAgentKeys[i]);
+                    if (norm == PackagingDesignAgentKeys.LayoutGrid) _agentEnabled[AgentIdxLayout] = true;
+                    else if (norm == PackagingDesignAgentKeys.GraphicsIcons) _agentEnabled[AgentIdxGraphics] = true;
+                    else if (norm == PackagingDesignAgentKeys.Typography) _agentEnabled[AgentIdxTypography] = true;
+                    else if (norm == PackagingDesignAgentKeys.ComplianceSpec) _agentEnabled[AgentIdxCompliance] = true;
+                    else if (norm == PackagingDesignAgentKeys.ColorCraft) _agentEnabled[AgentIdxColor] = true;
+                }
+            }
+
+            if (_mode != CanvasMode.Idle)
+            {
+                _lastPhaseIndex = -1;
+                RenderFrame(_elapsedSec, 0.0, true);
+            }
+        }
+
         public void SetReduceMotion(bool reduceMotion)
         {
             _reduceMotionOverride = reduceMotion;
@@ -638,6 +734,7 @@ namespace Toolbox.PackagingDesign
             _elapsedSec = 0.0;
             _lastClockSec = 0.0;
             _lastPhaseIndex = -1;
+            _livePhaseTextOverride = "";
             _midpointFired = false;
             _revealImageFired = false;
 
@@ -737,6 +834,7 @@ namespace Toolbox.PackagingDesign
             _elapsedSec = 0.0;
             _lastClockSec = 0.0;
             _lastPhaseIndex = -1;
+            _livePhaseTextOverride = "";
             _midpointFired = false;
             _revealImageFired = false;
 
@@ -758,6 +856,34 @@ namespace Toolbox.PackagingDesign
             ResetCursorKinematics();
             RenderFrame(0.0, 0.0, true);
             HookRendering();
+        }
+
+        /// <summary>
+        /// Smoothly updates the monochrome top capsule phase text while Live AI mode is active
+        /// without resetting cursor positions, spring velocity, or the active rendering clock.
+        /// </summary>
+        public void UpdateLivePhaseText(string phaseText)
+        {
+            _livePhaseTextOverride = NormalizeLivePhaseText(phaseText);
+            if (_mode == CanvasMode.LiveAi)
+            {
+                ApplyLivePillTitle(_lastPhaseIndex >= 0 ? _lastPhaseIndex : 0);
+            }
+        }
+
+        /// <summary>
+        /// Smoothly updates panel targets and certification tags while Live AI mode is running
+        /// (e.g., when the AI syncs a new dieline or refreshes the artwork underneath) without
+        /// stopping or resetting the 4 gliding Figma cursors.
+        /// </summary>
+        public void UpdateLiveGeometry(DielineDesignSnapshot dieline, Rect normalizedArtRect, IList<string> certCodes)
+        {
+            if (_mode != CanvasMode.LiveAi)
+                return;
+
+            ApplyGeometryInputs(dieline, normalizedArtRect);
+            if (certCodes != null && certCodes.Count > 0)
+                ApplyMetadataInputs(_styleTitle, certCodes);
         }
 
         public void StopImmediate()
@@ -969,6 +1095,7 @@ namespace Toolbox.PackagingDesign
             UnhookRendering();
             _mode = CanvasMode.Idle;
             _auditManualMode = false;
+            _livePhaseTextOverride = "";
             _onStopRequested = null;
             _onMidpointApplyImage = null;
             _onRevealImageReady = null;
@@ -1085,8 +1212,11 @@ namespace Toolbox.PackagingDesign
             PanelBox? left = null;
             PanelBox? right = null;
             PanelBox? top = null;
+            PanelBox? lid = null;
+            PanelBox? baseZone = null;
             PanelBox? largest = null;
             PanelBox? secondLargest = null;
+            List<PanelBox> subBoxes = new List<PanelBox>();
 
             for (int i = 0; i < zones.Count; i++)
             {
@@ -1112,25 +1242,74 @@ namespace Toolbox.PackagingDesign
                 }
 
                 string role = (z.Role ?? "").Trim().ToLowerInvariant();
-                if (role == "front" && !front.HasValue)
+                if ((role == "front" || role == "sleeve_front") && !front.HasValue)
                     front = pb;
-                else if (role == "back" && !back.HasValue)
+                else if ((role == "back" || role == "sleeve_back") && !back.HasValue)
                     back = pb;
                 else if (role == "left" && !left.HasValue)
                     left = pb;
                 else if (role == "right" && !right.HasValue)
                     right = pb;
-                else if ((role == "top" || role == "lid" || role == "spine") && !top.HasValue)
+                else if ((role == "top" || role == "spine") && !top.HasValue)
                     top = pb;
+                else if (role == "lid" && !lid.HasValue)
+                    lid = pb;
+                else if ((role == "base" || role == "tray_base") && !baseZone.HasValue)
+                    baseZone = pb;
+                else if (role == "sub_box")
+                    subBoxes.Add(pb);
+            }
+
+            if (subBoxes.Count > 0)
+            {
+                // Multi-part nested gift box (e.g. N13: lid + base + 6 sub-boxes):
+                // distribute all 4 gliding cursors cleanly across lid, base, and sub-boxes.
+                if (front.HasValue)
+                    _panelFront = front.Value;
+                else if (lid.HasValue)
+                    _panelFront = lid.Value;
+                else if (largest.HasValue)
+                    _panelFront = largest.Value;
+
+                if (baseZone.HasValue)
+                    _panelRight = baseZone.Value;
+                else if (right.HasValue)
+                    _panelRight = right.Value;
+                else
+                    _panelRight = subBoxes[0];
+
+                if (back.HasValue)
+                    _panelBack = back.Value;
+                else
+                    _panelBack = subBoxes[subBoxes.Count >= 2 ? 1 : 0];
+
+                if (left.HasValue)
+                    _panelLeft = left.Value;
+                else
+                    _panelLeft = subBoxes[subBoxes.Count - 1];
+
+                if (top.HasValue)
+                    _panelTop = top.Value;
+                else if (subBoxes.Count >= 3)
+                    _panelTop = subBoxes[2];
+                else if (baseZone.HasValue)
+                    _panelTop = baseZone.Value;
+                else
+                    _panelTop = MakeSubPanel(_panelFront, 0.08, 0.04, 0.84, 0.22);
+                return;
             }
 
             if (front.HasValue)
                 _panelFront = front.Value;
+            else if (lid.HasValue)
+                _panelFront = lid.Value;
             else if (largest.HasValue)
                 _panelFront = largest.Value;
 
             if (back.HasValue)
                 _panelBack = back.Value;
+            else if (baseZone.HasValue)
+                _panelBack = baseZone.Value;
             else if (secondLargest.HasValue)
                 _panelBack = secondLargest.Value;
             else
@@ -1148,6 +1327,8 @@ namespace Toolbox.PackagingDesign
 
             if (top.HasValue)
                 _panelTop = top.Value;
+            else if (lid.HasValue && front.HasValue)
+                _panelTop = lid.Value;
             else
                 _panelTop = MakeSubPanel(_panelFront, 0.08, 0.04, 0.84, 0.22);
         }
@@ -1198,40 +1379,85 @@ namespace Toolbox.PackagingDesign
             {
                 u = Clamp(elapsedSec / ShowcaseRevealStartSec, 0.0, 1.0);
                 entranceAlpha = EaseOutCubic(Clamp(elapsedSec / 0.16, 0.0, 1.0));
-                phaseIdx = Math.Min(3, (int)(u * 4.0));
+                phaseIdx = Math.Min(CursorCount - 1, (int)(u * CursorCount));
             }
             else
             {
                 double cycleT = elapsedSec % LiveCycleDurationSec;
                 u = cycleT / LiveCycleDurationSec;
                 entranceAlpha = EaseOutCubic(Clamp(elapsedSec / 0.24, 0.0, 1.0));
-                phaseIdx = Math.Min(3, (int)(u * 4.0));
+                phaseIdx = Math.Min(CursorCount - 1, (int)(u * CursorCount));
             }
 
             _drawingLayer.Opacity = entranceAlpha;
             UpdatePillForMode(phaseIdx);
             UpdatePillMotion(elapsedSec);
 
-            // Staggered, airy 4-designer choreography:
-            // Only 1-2 crisp 1px frames emphasized at any instant while other cursors glide gracefully across distinct panels!
-            UpdateDesigner0Composition(
-                sheet, frontPx, topPx, u,
-                out _frameTargets[0], out _framePresses[0], out _frameRippleBuckets[0], out _frameRipplePhases[0]);
+            // Staggered, airy 5-specialist choreography:
+            // Only enabled specialists render their sleek Figma cursors & 1px vector overlays!
+            if (_agentEnabled[AgentIdxLayout])
+            {
+                UpdateDesigner0Composition(
+                    sheet, frontPx, topPx, u,
+                    out _frameTargets[AgentIdxLayout], out _framePresses[AgentIdxLayout], out _frameRippleBuckets[AgentIdxLayout], out _frameRipplePhases[AgentIdxLayout]);
+            }
+            else
+            {
+                HideDesigner0Composition();
+            }
 
-            UpdateDesigner1Visual(
-                sheet, frontPx, rightPx, u,
-                out _frameTargets[1], out _framePresses[1], out _frameRippleBuckets[1], out _frameRipplePhases[1]);
+            if (_agentEnabled[AgentIdxGraphics])
+            {
+                UpdateDesigner1Visual(
+                    sheet, frontPx, rightPx, u,
+                    out _frameTargets[AgentIdxGraphics], out _framePresses[AgentIdxGraphics], out _frameRippleBuckets[AgentIdxGraphics], out _frameRipplePhases[AgentIdxGraphics]);
+            }
+            else
+            {
+                HideDesigner1Visual();
+            }
 
-            UpdateDesigner2Typography(
-                sheet, backPx, leftPx, u,
-                out _frameTargets[2], out _framePresses[2], out _frameRippleBuckets[2], out _frameRipplePhases[2]);
+            if (_agentEnabled[AgentIdxTypography])
+            {
+                UpdateDesigner2Typography(
+                    sheet, backPx, leftPx, u,
+                    out _frameTargets[AgentIdxTypography], out _framePresses[AgentIdxTypography], out _frameRippleBuckets[AgentIdxTypography], out _frameRipplePhases[AgentIdxTypography]);
+            }
+            else
+            {
+                HideDesigner2Typography();
+            }
 
-            UpdateDesigner3Craft(
-                sheet, backPx, u,
-                out _frameTargets[3], out _framePresses[3], out _frameRippleBuckets[3], out _frameRipplePhases[3]);
+            if (_agentEnabled[AgentIdxCompliance])
+            {
+                UpdateDesigner3Craft(
+                    sheet, backPx, u,
+                    out _frameTargets[AgentIdxCompliance], out _framePresses[AgentIdxCompliance], out _frameRippleBuckets[AgentIdxCompliance], out _frameRipplePhases[AgentIdxCompliance]);
+            }
+            else
+            {
+                HideDesigner3Craft();
+            }
+
+            if (_agentEnabled[AgentIdxColor])
+            {
+                UpdateDesigner4ColorCraft(
+                    sheet, frontPx, rightPx, topPx, u,
+                    out _frameTargets[AgentIdxColor], out _framePresses[AgentIdxColor], out _frameRippleBuckets[AgentIdxColor], out _frameRipplePhases[AgentIdxColor]);
+            }
+            else
+            {
+                HideDesigner4ColorCraft();
+            }
 
             for (int i = 0; i < CursorCount; i++)
             {
+                if (!_agentEnabled[i])
+                {
+                    _cursors[i].Root.Opacity = 0.0;
+                    _cursors[i].RippleRing.Opacity = 0.0;
+                    continue;
+                }
                 UpdateCursorKinematics(
                     _cursors[i],
                     sheet, frontPx, backPx, leftPx, rightPx, topPx,
@@ -1724,6 +1950,139 @@ namespace Toolbox.PackagingDesign
             _certMicroTag.Opacity = bracketEmphasis > 0.45 ? Clamp(bracketEmphasis * 1.15, 0.78, 0.94) : 0.0;
         }
 
+        // ---------- Designer 4: 配色 (#E11D48 Refined Carmine) — Cross-Fold 60/30/10 Band & Material Alignment ----------
+        private void UpdateDesigner4ColorCraft(
+            Rect sheet,
+            Rect frontPx,
+            Rect rightPx,
+            Rect topPx,
+            double u,
+            out Point cursorPos,
+            out double clickPress,
+            out int rippleBucket,
+            out double ripplePhase)
+        {
+            double bandY = frontPx.Y + frontPx.Height * 0.70;
+            double bandH = Math.Max(14.0, frontPx.Height * 0.16);
+            double bandLeft = frontPx.X + frontPx.Width * 0.06;
+            double bandRight = Math.Min(sheet.Right - 8.0, Math.Max(frontPx.Right, rightPx.Right) - 4.0);
+            double bandW = Math.Max(28.0, bandRight - bandLeft);
+
+            Point topLeftRest = new Point(topPx.X + topPx.Width * 0.18, topPx.Y + topPx.Height * 0.46);
+            Point topRightRest = new Point(topPx.X + topPx.Width * 0.68, topPx.Y + topPx.Height * 0.56);
+
+            double drawProg = 0.0;
+            double emphasis = 0.0;
+            double guideAlpha = 0.0;
+            clickPress = 0.0;
+            rippleBucket = 0;
+            ripplePhase = -1.0;
+
+            if (u < 0.22)
+            {
+                // Calm glide across top lid substrate before 构图 arrives there
+                double s = EaseInOutCubic(u / 0.22);
+                cursorPos = EvalArcBezier(topLeftRest, topRightRest, -8.0, s);
+            }
+            else if (u < 0.30)
+            {
+                // Arc smoothly down to cross-fold Y=72% datum rail start
+                double s = EaseInOutCubic((u - 0.22) / 0.08);
+                cursorPos = EvalArcBezier(topRightRest, new Point(bandLeft, bandY), 16.0, s);
+                drawProg = 0.14 * s;
+                emphasis = 0.35 * s;
+            }
+            else if (u < 0.54)
+            {
+                // Active crisp 1px cross-fold color-band sweep across Front -> Right Spine
+                double s = EaseInOutCubic((u - 0.30) / 0.24);
+                drawProg = 0.14 + 0.86 * s;
+                cursorPos = new Point(bandLeft + bandW * drawProg, bandY + bandH * 0.65);
+                clickPress = 0.40;
+                emphasis = 0.84;
+                guideAlpha = 0.32 * SmoothPulse((u - 0.34) / 0.24);
+            }
+            else if (u < 0.68)
+            {
+                // Snap lock + hairline ripple
+                double s = EaseOutCubic((u - 0.54) / 0.14);
+                drawProg = 1.0;
+                emphasis = 0.84 - 0.56 * s;
+                guideAlpha = 0.28 * (1.0 - s);
+                if (s < 0.68)
+                {
+                    rippleBucket = 20;
+                    ripplePhase = s / 0.68;
+                    clickPress = ClickPulse(ripplePhase);
+                }
+                Point endPt = new Point(bandLeft + bandW, bandY + bandH * 0.65);
+                Point restPt = new Point(bandLeft + bandW * 0.62, bandY + bandH * 0.45);
+                cursorPos = EvalArcBezier(endPt, restPt, -8.0, s);
+            }
+            else
+            {
+                // Soft fade & smooth return to top lid substrate
+                double s = EaseInOutCubic((u - 0.68) / 0.32);
+                drawProg = 1.0;
+                emphasis = 0.28 * (1.0 - s);
+                Point restPt = new Point(bandLeft + bandW * 0.62, bandY + bandH * 0.45);
+                cursorPos = EvalArcBezier(restPt, topLeftRest, -18.0, s);
+            }
+
+            if (emphasis > 0.01 && drawProg > 0.02)
+            {
+                double curW = Math.Max(10.0, bandW * drawProg);
+                PositionSelectionFrame(_colorBandBox, _colorBandHandles, bandLeft, bandY, curW, bandH, emphasis);
+                SetLine(_colorCrossGuide, Math.Max(sheet.X, bandLeft - 14.0), bandY, Math.Min(sheet.Right, bandLeft + curW + 14.0), bandY, guideAlpha);
+                _colorMicroTranslate.X = Clamp(bandLeft + curW - 52.0, sheet.X + 4.0, Math.Max(sheet.X + 4.0, sheet.Right - 58.0));
+                _colorMicroTranslate.Y = Math.Max(sheet.Y + 4.0, bandY - 19.0);
+                _colorMicroTag.Opacity = emphasis > 0.38 ? Clamp(emphasis * 1.1, 0.78, 0.92) : 0.0;
+            }
+            else
+            {
+                HideDesigner4ColorCraft();
+            }
+        }
+
+        private void HideDesigner0Composition()
+        {
+            HideSelectionFrame(_compBox, _compHandles);
+            _compSmartGuideH.Opacity = 0.0;
+            _compSmartGuideV.Opacity = 0.0;
+            _compDimBadge.Opacity = 0.0;
+        }
+
+        private void HideDesigner1Visual()
+        {
+            HideSelectionFrame(_visualBox, _visualHandles);
+            _visualGuideH.Opacity = 0.0;
+            _visualGuideV.Opacity = 0.0;
+        }
+
+        private void HideDesigner2Typography()
+        {
+            HideSelectionFrame(_typoBox, _typoHandles);
+            for (int i = 0; i < TypoLineCount; i++)
+                _typoLines[i].Opacity = 0.0;
+            _typoCaret.Opacity = 0.0;
+        }
+
+        private void HideDesigner3Craft()
+        {
+            _certBaseGuide.Opacity = 0.0;
+            _certFocusFill.Opacity = 0.0;
+            for (int i = 0; i < 8; i++)
+                _certBrackets[i].Opacity = 0.0;
+            _certMicroTag.Opacity = 0.0;
+        }
+
+        private void HideDesigner4ColorCraft()
+        {
+            HideSelectionFrame(_colorBandBox, _colorBandHandles);
+            _colorCrossGuide.Opacity = 0.0;
+            _colorMicroTag.Opacity = 0.0;
+        }
+
         // ==================== Critically-Damped Spring Kinematics & Hairline Ripples ====================
 
         private void UpdateCursorKinematics(
@@ -1897,7 +2256,7 @@ namespace Toolbox.PackagingDesign
                 }
                 return EvalArcBezier(sideBot, new Point(backTypo.X + backTypo.Width * 0.24, backTypo.Y + backTypo.Height * 0.24), -16.0, EaseInOutCubic((u - 0.84) / 0.16));
             }
-            else
+            if (index == 3)
             {
                 Rect rail = new Rect(backPx.X + backPx.Width * 0.09, backPx.Y + backPx.Height * 0.72, backPx.Width * 0.82, Math.Max(26.0, backPx.Height * 0.19));
                 double slotW = rail.Width / CertSlotCount;
@@ -1915,6 +2274,28 @@ namespace Toolbox.PackagingDesign
                     return (activeSlot > 0 && slotU < 0.36) ? EvalArcBezier(prevPt, targetPt, -10.0, EaseInOutCubic(slotU / 0.36)) : targetPt;
                 }
                 return EvalArcBezier(new Point(rail.X + slotW * (CertSlotCount - 0.5), cy), new Point(rail.Right - slotW * 0.35, cy + 4.0), 8.0, EaseInOutCubic((u - 0.88) / 0.12));
+            }
+            else
+            {
+                double bandY = frontPx.Y + frontPx.Height * 0.70;
+                double bandH = Math.Max(14.0, frontPx.Height * 0.16);
+                double bandLeft = frontPx.X + frontPx.Width * 0.06;
+                double bandRight = Math.Max(frontPx.Right, rightPx.Right) - 4.0;
+                double bandW = Math.Max(28.0, bandRight - bandLeft);
+                Point topLeftRest = new Point(topPx.X + topPx.Width * 0.18, topPx.Y + topPx.Height * 0.46);
+                Point topRightRest = new Point(topPx.X + topPx.Width * 0.68, topPx.Y + topPx.Height * 0.56);
+                if (u < 0.22)
+                    return EvalArcBezier(topLeftRest, topRightRest, -8.0, EaseInOutCubic(u / 0.22));
+                if (u < 0.30)
+                    return EvalArcBezier(topRightRest, new Point(bandLeft, bandY), 16.0, EaseInOutCubic((u - 0.22) / 0.08));
+                if (u < 0.54)
+                {
+                    double p = 0.14 + 0.86 * EaseInOutCubic((u - 0.30) / 0.24);
+                    return new Point(bandLeft + bandW * p, bandY + bandH * 0.65);
+                }
+                if (u < 0.68)
+                    return EvalArcBezier(new Point(bandLeft + bandW, bandY + bandH * 0.65), new Point(bandLeft + bandW * 0.62, bandY + bandH * 0.45), -8.0, EaseOutCubic((u - 0.54) / 0.14));
+                return EvalArcBezier(new Point(bandLeft + bandW * 0.62, bandY + bandH * 0.45), topLeftRest, -18.0, EaseInOutCubic((u - 0.68) / 0.32));
             }
         }
 
@@ -1956,6 +2337,11 @@ namespace Toolbox.PackagingDesign
             for (int i = 0; i < CursorCount; i++)
             {
                 CursorVisual cv = _cursors[i];
+                if (!_agentEnabled[i])
+                {
+                    cv.Root.Opacity = 0.0;
+                    continue;
+                }
                 double dx = cv.PosX - cx;
                 double dy = cv.PosY - cy;
                 double len = Math.Sqrt(dx * dx + dy * dy);
@@ -1976,31 +2362,77 @@ namespace Toolbox.PackagingDesign
 
         private void UpdatePillForMode(int phaseIndex)
         {
-            if (phaseIndex == _lastPhaseIndex)
+            int resolvedIdx = ResolveEnabledPhaseIndex(phaseIndex);
+            if (resolvedIdx == _lastPhaseIndex)
                 return;
-            _lastPhaseIndex = phaseIndex;
+            _lastPhaseIndex = resolvedIdx;
 
-            string phaseName;
-            if (phaseIndex == 0) phaseName = "构图对齐";
-            else if (phaseIndex == 1) phaseName = "视觉聚焦";
-            else if (phaseIndex == 2) phaseName = "排版精修";
-            else phaseName = "工艺校检";
-
-            _pillAccentDot.Fill = _cursors[Math.Max(0, Math.Min(CursorCount - 1, phaseIndex))].AccentBrush;
+            _pillAccentDot.Fill = _cursors[Math.Max(0, Math.Min(CursorCount - 1, resolvedIdx))].AccentBrush;
 
             if (_mode == CanvasMode.LiveAi)
             {
-                _pillTitleText.Text = GetEffectiveReduceMotion()
-                    ? "AI 生成中"
-                    : ("协同绘制中 · " + phaseName);
-                _pillSubText.Visibility = Visibility.Collapsed;
+                ApplyLivePillTitle(resolvedIdx);
             }
             else
             {
-                _pillTitleText.Text = "协同绘制 · " + phaseName;
+                _pillTitleText.Text = "协同绘制 · " + GetDefaultCyclePhaseName(resolvedIdx);
                 _pillSubText.Text = "点击跳过";
                 _pillSubText.Visibility = Visibility.Visible;
             }
+        }
+
+        private int ResolveEnabledPhaseIndex(int rawIndex)
+        {
+            int idx = Math.Max(0, Math.Min(CursorCount - 1, rawIndex));
+            if (_agentEnabled[idx])
+                return idx;
+            for (int offset = 1; offset < CursorCount; offset++)
+            {
+                int cand = (idx + offset) % CursorCount;
+                if (_agentEnabled[cand])
+                    return cand;
+            }
+            return 0;
+        }
+
+        private void ApplyLivePillTitle(int phaseIndex)
+        {
+            bool reduced = GetEffectiveReduceMotion();
+            if (!string.IsNullOrEmpty(_livePhaseTextOverride))
+            {
+                if (_livePhaseTextOverride.StartsWith("协同绘制", StringComparison.Ordinal))
+                    _pillTitleText.Text = _livePhaseTextOverride;
+                else
+                    _pillTitleText.Text = (reduced ? "AI 处理中 · " : "协同绘制中 · ") + _livePhaseTextOverride;
+            }
+            else
+            {
+                _pillTitleText.Text = reduced
+                    ? "AI 生成中"
+                    : ("协同绘制中 · " + GetDefaultCyclePhaseName(phaseIndex));
+            }
+            _pillSubText.Visibility = Visibility.Collapsed;
+        }
+
+        private static string GetDefaultCyclePhaseName(int phaseIndex)
+        {
+            if (phaseIndex == AgentIdxLayout) return "构图对齐";
+            if (phaseIndex == AgentIdxGraphics) return "视觉图标";
+            if (phaseIndex == AgentIdxTypography) return "字体排版";
+            if (phaseIndex == AgentIdxCompliance) return "印前规范";
+            return "配色材质";
+        }
+
+        private static string NormalizeLivePhaseText(string raw)
+        {
+            if (string.IsNullOrWhiteSpace(raw))
+                return "";
+            string s = raw.Replace('\r', ' ').Replace('\n', ' ').Trim();
+            while (s.IndexOf("  ", StringComparison.Ordinal) >= 0)
+                s = s.Replace("  ", " ");
+            if (s.Length > 26)
+                s = s.Substring(0, 25).TrimEnd() + "…";
+            return s;
         }
 
         private void UpdatePillMotion(double elapsedSec)

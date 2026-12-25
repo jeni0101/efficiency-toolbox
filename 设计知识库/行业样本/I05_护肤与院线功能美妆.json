@@ -1,0 +1,2066 @@
+{
+  "industry_id": "I05",
+  "industry_name": "护肤与院线功能美妆",
+  "industry_name_en": "Skincare & Clinical Cosmeceuticals",
+  "sector": "美妆个护与香氛",
+  "plugin_category_mapping": "skincare",
+  "sample_count": 50,
+  "industry_aesthetic_dna": {
+    "dominant_styles": [
+      "临床实验室极简主义（Lab-Chic Clinical Minimalism）",
+      "药剂师琥珀瓶人文风（Apothecary Archival）",
+      "静音奢华生物科技风（Quiet Luxury Biotech）",
+      "无塑再生环保纸浆叙事（Circular Eco-Sculpture）",
+      "东方植萃温润留白美学（Modern Eastern Botanical Zen）",
+      "色块化屏障功能科普风（Color-Coded Barrier Pop）"
+    ],
+    "signature_palettes": [
+      {
+        "name": "无菌临床白与钛银",
+        "ground": "#F6F7F5",
+        "secondary": "#E2E5E1",
+        "accent": "#3C5E8C",
+        "ink": "#1C2126",
+        "usage_ratio": "68:18:8:6"
+      },
+      {
+        "name": "药房琥珀棕与原纸米",
+        "ground": "#EFE8DC",
+        "secondary": "#7A4824",
+        "accent": "#3B4A3F",
+        "ink": "#1E1B18",
+        "usage_ratio": "60:22:8:10"
+      },
+      {
+        "name": "钴蓝抗衰与古铜金",
+        "ground": "#163063",
+        "secondary": "#244785",
+        "accent": "#B98B56",
+        "ink": "#F4F2EE",
+        "usage_ratio": "62:20:10:8"
+      },
+      {
+        "name": "海洋翡翠与冷白瓷",
+        "ground": "#F3F5F2",
+        "secondary": "#2D5A52",
+        "accent": "#C9B07A",
+        "ink": "#182421",
+        "usage_ratio": "64:20:6:10"
+      },
+      {
+        "name": "山茶木质与再生原浆",
+        "ground": "#E8E1D6",
+        "secondary": "#C5C9BF",
+        "accent": "#7A8C72",
+        "ink": "#2A2825",
+        "usage_ratio": "58:22:10:10"
+      },
+      {
+        "name": "雪肌琉璃与冰透灰蓝",
+        "ground": "#EFF3F6",
+        "secondary": "#C7D6E2",
+        "accent": "#1E4B7A",
+        "ink": "#16222E",
+        "usage_ratio": "66:18:9:7"
+      }
+    ],
+    "typography_system": {
+      "cjk_display": "纤细高重心现代黑体 / 定制瘦长宋体（如思源黑体 Light-Medium、方正悠宋、观夏系定制宋），字距微扩营造学术感与清冷感",
+      "latin_display": "新格罗特无衬线体或人文几何衬线（如 Neue Haas Grotesk、Helvetica Now、Suisse Int'l、Didot/Baskerville 药房变体）",
+      "body": "高可读性等宽数据体或小字号无衬线（IBM Plex Mono / Inter / 思源黑体 Regular），明确突出活性成分百分比与 pH 值",
+      "scale_ratio": 1.618,
+      "tracking_rule": "拉丁全大写副标字距 +0.08em 至 +0.18em；成分百分比与规格数字采用等宽对齐（tabular-nums）；中文主标字距 +0.04em 至 +0.12em"
+    },
+    "grid_and_whitespace": {
+      "recommended_grid": "12列瑞士科学网格 / 中轴药剂师标签网格（含底部横线数据栏）",
+      "margin_pct": 10.5,
+      "whitespace_pct_range": [
+        38,
+        62
+      ],
+      "focal_area_pct": 32
+    },
+    "box_structures": [
+      "单管竖向管盒（带内折卡槽固定滴管瓶）",
+      "无胶水插舌再生纸盒（Glueless Origami Carton）",
+      "可替换内芯双层重壁膏霜罐（Refillable Heavy-Wall Jar）",
+      "真空按压双腔精华外盒（Dual-Chamber Airless Box）",
+      "干湿植物纤维湿压模塑纸托翻盖盒（Ecoform Molded Pulp Clamshell）",
+      "防紫外琥珀玻璃滴管瓶直装筒盒",
+      "斜开磁吸临床疗程礼盒（含安瓶分格纸衬）",
+      "极薄无外箱瓦楞直邮自保护盒（Ship-Ready Layered Corrugate）"
+    ],
+    "craft_finishes": [
+      "FSC 未涂布棉感特种纸 + 大豆植物油墨印刷",
+      "盲压击凸分子结构/活性百分比（Blind Deboss / Emboss）",
+      "极细哑光冷烫银/香槟金（Matte Foil Stamping）",
+      "触感哑光橡胶漆 / 磨砂釉面玻璃喷涂（Soft-Touch / Frosted Spray）",
+      "PCR 再生塑料与 LiquiForm 吹灌一体减塑工艺",
+      "原木边角料余材加工瓶盖（Upcycled Wood Cap）",
+      "单一材质 HDPE/PP/铝制可回收结构",
+      "局部逆向 UV 与细微点阵压纹增强抓握阻尼"
+    ],
+    "compliance_icons": [
+      "INCI 全成分表与活性成分浓度标识",
+      "PAO 开封后使用期限图标（6M / 12M）",
+      "FSC 森林认证与可回收标志（Möbius Loop / 铝/玻璃回收号）",
+      "Vegan / Cruelty-Free 纯素无动物实验标",
+      "敏感肌/皮肤科医生测试认证（Dermatologist Tested）",
+      "中国 NMPA 备案号 / 净含量（e 30 mL / 1.0 fl. oz.）",
+      "盲文压印标识（无障碍设计趋势）"
+    ],
+    "anti_patterns": [
+      "避免大面积高饱和荧光粉/霓虹色稀释院线功效信任感",
+      "避免过度金属电镀镜像镜面与多层无意义塑料内托造成过度包装反感",
+      "避免将功效名称、英文装饰、印章徽章同时堆砌至无呼吸感（留白低于 25%）",
+      "避免使用廉价闪粉、夸张水滴 3D 渲染替代克制的成分可视化与微距材质表现",
+      "避免忽视滴管/真空泵防光氧化功能与标签在浴室潮湿环境的耐水抗油表现"
+    ],
+    "prompt_keywords_zh": [
+      "临床实验室极简",
+      "成分可视化排版",
+      "药剂师琥珀玻璃",
+      "静音奢华哑光",
+      "棉感特种纸盲压",
+      "可替换内芯结构",
+      "留白 45%-55%",
+      "瑞士科学网格",
+      "东方植萃温润",
+      "生物科技冷调光影",
+      "低饱和灰白与鼠尾草绿",
+      "植物油墨环保"
+    ],
+    "prompt_keywords_en": [
+      "clinical lab-chic skincare packaging",
+      "apothecary amber glass dropper",
+      "quiet luxury biotech cosmetic box",
+      "swiss typographic grid label",
+      "blind deboss uncoated cotton paper",
+      "refillable heavy-wall cream jar",
+      "high whitespace minimalist layout",
+      "active ingredient percentage hierarchy",
+      "molded bamboo pulp clamshell",
+      "frosted matte glass soft diffused lighting",
+      "FSC soy ink sustainable carton",
+      "tactile ceramic glaze finish"
+    ]
+  },
+  "samples": [
+    {
+      "id": "I05-001",
+      "rank": 1,
+      "project_name": "AIZOME WASTECARE™ 纺织废水再生护肤包装",
+      "brand": "AIZOME",
+      "studio_or_designer": "Serviceplan Group SE & Co. KG",
+      "source_platform": "Pentawards",
+      "year_or_award": "2024 Platinum Winner (Body, Health & Beauty)",
+      "region": "Japan / Germany",
+      "box_structure": "多层再生瓦楞无外箱直邮自保护折盒",
+      "style_archetype": "数据驱动生化环保风",
+      "palette": {
+        "ground_hex": "#C9B99F",
+        "secondary_hex": "#1F355E",
+        "accent_hex": "#3B5F9E",
+        "ink_hex": "#1B2230",
+        "ratio": "64:20:8:8"
+      },
+      "typography": {
+        "hierarchy": "生化点线图表 > 品牌标识 > 成分数据栏",
+        "font_style": "功能等宽体 + 极简无衬线",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "生化数据轴网格",
+        "whitespace_pct": 44,
+        "focal_pct": 36,
+        "margin_pct": 9.0
+      },
+      "hero_visual": "以纺织染色废水提炼的蓝染生化成分转化为点阵与线段分子图表",
+      "craft_materials": [
+        "100% 再生瓦楞纸板",
+        "纯植物基油墨",
+        "零胶水折叠锁扣",
+        "无塑外箱一体结构"
+      ],
+      "aesthetic_takeaway": "将原本的工业废料叙事转译为高辨识度的数据可视化图形，证明极端环保材料同样能呈现顶级奢品级智慧感。",
+      "anti_pattern_avoided": "避免了环保品牌常见的粗糙牛皮纸堆砌绿叶图标，改用精准的蓝染科学图表建立信任。"
+    },
+    {
+      "id": "I05-002",
+      "rank": 2,
+      "project_name": "SEKKISEI BLUE 雪肌精蓝系整体护肤包装",
+      "brand": "KOSÉ（高丝）",
+      "studio_or_designer": "KOSÉ Design Team",
+      "source_platform": "Pentawards / Red Dot",
+      "year_or_award": "2025 Pentawards Gold & Red Dot Best of the Best",
+      "region": "Japan",
+      "box_structure": "模块化磁砖堆叠感圆角方盒与直壁玻璃瓶",
+      "style_archetype": "日式自然疗愈极简风",
+      "palette": {
+        "ground_hex": "#EEF3F6",
+        "secondary_hex": "#B7CBE0",
+        "accent_hex": "#2A5885",
+        "ink_hex": "#1C2A39",
+        "ratio": "66:18:10:6"
+      },
+      "typography": {
+        "hierarchy": "水平居中品牌名 > 细体系列副标 > 底部容量",
+        "font_style": "轻盈现代无衬线",
+        "scale_ratio": 1.5
+      },
+      "layout": {
+        "grid_type": "中心对称呼吸网格",
+        "whitespace_pct": 58,
+        "focal_pct": 24,
+        "margin_pct": 12.0
+      },
+      "hero_visual": "受传统和室陶砖与水波灵感启发的模块化堆叠轮廓与渐透蓝白釉感",
+      "craft_materials": [
+        "低塑含量磨砂玻璃",
+        "柔感哑光环保纸盒",
+        "盲压几何边线",
+        "可替换内芯瓶"
+      ],
+      "aesthetic_takeaway": "通过克制的器物比例与柔和的灰蓝阶梯，将经典雪肌精从功效美白升级为身心共鸣的当代生活方式护肤。",
+      "anti_pattern_avoided": "摒弃了传统日系美白线过度刺眼的镜面亮白与强反光烫蓝工艺。"
+    },
+    {
+      "id": "I05-003",
+      "rank": 3,
+      "project_name": "KOMtainer 海带生物质可持续护肤容器",
+      "brand": "Shiseido KOMtainer",
+      "studio_or_designer": "Shiseido Creative (Takuho Sasaki)",
+      "source_platform": "Pentawards",
+      "year_or_award": "2024 Bronze Winner",
+      "region": "Japan",
+      "box_structure": "模压海带皮质感一体翻盖容器",
+      "style_archetype": "未来生物材料实验风",
+      "palette": {
+        "ground_hex": "#3B4236",
+        "secondary_hex": "#5C6352",
+        "accent_hex": "#A89F88",
+        "ink_hex": "#EFECE4",
+        "ratio": "55:25:10:10"
+      },
+      "typography": {
+        "hierarchy": "表面模压暗纹识别 > 极小无墨文字",
+        "font_style": "极简几何无衬线",
+        "scale_ratio": 1.4
+      },
+      "layout": {
+        "grid_type": "器物雕塑一体布局",
+        "whitespace_pct": 62,
+        "focal_pct": 26,
+        "margin_pct": 14.0
+      },
+      "hero_visual": "经浸泡塑形后的天然海带呈现出类鞣制皮革的深橄榄有机肌理",
+      "craft_materials": [
+        "可生物降解日本昆布/海带",
+        "无石化塑料结构",
+        "纯物理模压成型"
+      ],
+      "aesthetic_takeaway": "以食材级海洋生物质替代皮革与塑料，重新定义高端护肤容器的触觉与生命周期。",
+      "anti_pattern_avoided": "避免了依赖化学胶膜模拟天然纹理的伪环保做法。"
+    },
+    {
+      "id": "I05-004",
+      "rank": 4,
+      "project_name": "Oquist Cosmetics 手工赤陶无水护肤雕塑瓶",
+      "brand": "Oquist Cosmetics",
+      "studio_or_designer": "Oquist In-House / Swedish Ceramicists",
+      "source_platform": "Pentawards / Beauty Design Awards",
+      "year_or_award": "2023 Pentawards Winner",
+      "region": "Sweden",
+      "box_structure": "可重复填充赤陶雕塑罐与本色棉纸礼盒",
+      "style_archetype": "北欧生态奢华雕塑风",
+      "palette": {
+        "ground_hex": "#E7DDD2",
+        "secondary_hex": "#B86E52",
+        "accent_hex": "#6E4B3A",
+        "ink_hex": "#2B211C",
+        "ratio": "52:30:8:10"
+      },
+      "typography": {
+        "hierarchy": "极简衬线品牌 > 陶土器物号 > 用量说明",
+        "font_style": "北欧现代人文衬线",
+        "scale_ratio": 1.6
+      },
+      "layout": {
+        "grid_type": "非对称雕塑重心网格",
+        "whitespace_pct": 54,
+        "focal_pct": 30,
+        "margin_pct": 11.5
+      },
+      "hero_visual": "如现代艺术雕塑般的手工素烧赤陶外罐，搭配无水浓缩膏体",
+      "craft_materials": [
+        "手工烧制赤陶",
+        "FSC 无漂白棉纸",
+        "可降解蜡封/纸内衬"
+      ],
+      "aesthetic_takeaway": "让护肤瓶身彻底脱离浴室塑料堆，成为客厅茶几上的永久摆件，抬升品牌复购溢价。",
+      "anti_pattern_avoided": "避免了无水浓缩护肤为了凸显纯净而退回到冰冷医用白管。"
+    },
+    {
+      "id": "I05-005",
+      "rank": 5,
+      "project_name": "SkinCeuticals 修丽可科学实验室瓶身重塑",
+      "brand": "SkinCeuticals",
+      "studio_or_designer": "Pentagram",
+      "source_platform": "Pentagram Portfolio / Industry Icon",
+      "year_or_award": "Clinical Packaging Benchmark",
+      "region": "USA",
+      "box_structure": "防紫外透明/琥珀玻璃滴管瓶与白色卡纸管盒",
+      "style_archetype": "院线处方级临床风",
+      "palette": {
+        "ground_hex": "#FFFFFF",
+        "secondary_hex": "#D8DFE5",
+        "accent_hex": "#0082B4",
+        "ink_hex": "#1B2329",
+        "ratio": "70:12:10:8"
+      },
+      "typography": {
+        "hierarchy": "产品核心代号（C E FERULIC）> 功效分类色条 > 品牌标",
+        "font_style": "锐利几何无衬线",
+        "scale_ratio": 1.75
+      },
+      "layout": {
+        "grid_type": "左侧对齐处方标签网格",
+        "whitespace_pct": 42,
+        "focal_pct": 38,
+        "margin_pct": 8.5
+      },
+      "hero_visual": "借鉴烧杯与试管刻度的严谨比例线条与高对比成分标签",
+      "craft_materials": [
+        "高阻光玻璃滴管",
+        "哑光覆膜铜版卡纸",
+        "防滑医疗级滴头",
+        "精细丝网印"
+      ],
+      "aesthetic_takeaway": "将院线科研背书压缩为极易辨识的实验标签与分类色带，建立抗氧化精华品类的绝对视觉权威。",
+      "anti_pattern_avoided": "避免了奢华线惯用的花体装饰与金边，保持纯粹医学严谨度。"
+    },
+    {
+      "id": "I05-006",
+      "rank": 6,
+      "project_name": "The Ordinary 成分透明临床滴管系列",
+      "brand": "The Ordinary (DECIEM)",
+      "studio_or_designer": "DECIEM In-House Design",
+      "source_platform": "The Dieline Feature / Global Icon",
+      "year_or_award": "Modern Clinical Benchmark",
+      "region": "Canada",
+      "box_structure": "紧凑直壁单支卡纸盒与磨砂玻璃滴管瓶",
+      "style_archetype": "去营销化化学数据单风",
+      "palette": {
+        "ground_hex": "#F8F8F7",
+        "secondary_hex": "#DFDFDC",
+        "accent_hex": "#232323",
+        "ink_hex": "#121212",
+        "ratio": "76:12:4:8"
+      },
+      "typography": {
+        "hierarchy": "成分浓度（Niacinamide 10% + Zinc 1%）> 作用描述 > 品牌小字",
+        "font_style": "人文无衬线体（Raleway/Helvetica 气质）",
+        "scale_ratio": 1.8
+      },
+      "layout": {
+        "grid_type": "单栏左对齐资料卡网格",
+        "whitespace_pct": 46,
+        "focal_pct": 35,
+        "margin_pct": 9.0
+      },
+      "hero_visual": "把配方原料名与精确百分比直接放大为主视觉，零修饰纯文字排版",
+      "craft_materials": [
+        "未覆膜白卡特种纸",
+        "UV 阻隔琥珀/透明玻璃",
+        "微哑光丝印标签",
+        "黑色丁基胶头"
+      ],
+      "aesthetic_takeaway": "反奢华极简与彻底透明的成分命名法彻底改写全球功效护肤的包装话语体系。",
+      "anti_pattern_avoided": "杜绝了模糊的形容词宣称与无意义的植物插画装饰。"
+    },
+    {
+      "id": "I05-007",
+      "rank": 7,
+      "project_name": "Aesop 琥珀药剂瓶与节庆纹理礼盒",
+      "brand": "Aesop（伊索）",
+      "studio_or_designer": "Commission Studio / Ward Studio / Aesop In-House",
+      "source_platform": "The Dieline / Design Benchmark",
+      "year_or_award": "Global Apothecary Icon",
+      "region": "Australia / UK",
+      "box_structure": "琥珀色 PET/玻璃瓶配抽屉式棉纸节庆硬盒",
+      "style_archetype": "知识分子药房排版风",
+      "palette": {
+        "ground_hex": "#EFE9DC",
+        "secondary_hex": "#6E3B19",
+        "accent_hex": "#2E3A30",
+        "ink_hex": "#181614",
+        "ratio": "56:28:6:10"
+      },
+      "typography": {
+        "hierarchy": "等高全大写衬线/无衬线标题 > 密排叙事正文 > 黑色底部色块",
+        "font_style": "经典瑞士新格罗特体 + 文学衬线",
+        "scale_ratio": 1.45
+      },
+      "layout": {
+        "grid_type": "双区色块横线分割标签网格",
+        "whitespace_pct": 36,
+        "focal_pct": 42,
+        "margin_pct": 8.0
+      },
+      "hero_visual": "高密度但极具韵律的黑色药剂师排版标签裹覆琥珀紫外防护瓶身",
+      "craft_materials": [
+        "97% PCR 再生琥珀瓶",
+        "哑光防水特种标签纸",
+        "无漂白纸浆内托",
+        "极细大豆油墨印刷"
+      ],
+      "aesthetic_takeaway": "以建筑与文学般的严谨文字编排赋予日用护肤瓶身强烈的文化厚重感与陈列秩序感。",
+      "anti_pattern_avoided": "避免了浮夸的彩色瓶身和卖点气泡贴纸。"
+    },
+    {
+      "id": "I05-008",
+      "rank": 8,
+      "project_name": "BYOMA 屏障修护方瓶色彩系统",
+      "brand": "BYOMA",
+      "studio_or_designer": "Pearlfisher",
+      "source_platform": "Pentawards",
+      "year_or_award": "2022 Silver Winner (Body, Health & Beauty)",
+      "region": "UK",
+      "box_structure": "可平铺运输无浪费圆角方瓶与单层彩卡盒",
+      "style_archetype": "多巴胺临床友好风",
+      "palette": {
+        "ground_hex": "#F7F5F2",
+        "secondary_hex": "#FF5D9E",
+        "accent_hex": "#2F80ED",
+        "ink_hex": "#141414",
+        "ratio": "48:24:18:10"
+      },
+      "typography": {
+        "hierarchy": "加粗圆润无衬线主标 > 屏障成分矩阵 > 功能说明",
+        "font_style": "现代几何无衬线",
+        "scale_ratio": 1.65
+      },
+      "layout": {
+        "grid_type": "模块化色块拼接网格",
+        "whitespace_pct": 34,
+        "focal_pct": 40,
+        "margin_pct": 7.5
+      },
+      "hero_visual": "突破药妆灰白套路的高明度撞色方瓶，在开架货架形成极强视觉锚点",
+      "craft_materials": [
+        "100% 可回收单一材质 PP",
+        "可拆解泵头结构",
+        "环保大豆油墨印刷"
+      ],
+      "aesthetic_takeaway": "证明皮肤屏障科学也可以年轻、直观、充满乐趣，并以方形结构显著提升仓储与运输效率。",
+      "anti_pattern_avoided": "打破了传统修护护肤沉闷医疗感导致 Z 世代距离感的问题。"
+    },
+    {
+      "id": "I05-009",
+      "rank": 9,
+      "project_name": "Exponent Beauty 精密保鲜分装双腔系统",
+      "brand": "Exponent Beauty",
+      "studio_or_designer": "Tomorrow Lab / Bartlett Brands / Wormser Group",
+      "source_platform": "Dieline Awards",
+      "year_or_award": "2023 Best of Sustainability Award",
+      "region": "USA",
+      "box_structure": "按压即混可替换粉液双腔精密器皿与结构礼盒",
+      "style_archetype": "精密工业生物科技风",
+      "palette": {
+        "ground_hex": "#F4F1EC",
+        "secondary_hex": "#D9C3B0",
+        "accent_hex": "#4A5A6A",
+        "ink_hex": "#1E2226",
+        "ratio": "62:20:10:8"
+      },
+      "typography": {
+        "hierarchy": "活性分子名称 > 剂量旋转刻度 > 极简品牌标",
+        "font_style": "高雅科技感无衬线",
+        "scale_ratio": 1.6
+      },
+      "layout": {
+        "grid_type": "同心圆工业刻度布局",
+        "whitespace_pct": 48,
+        "focal_pct": 34,
+        "margin_pct": 10.0
+      },
+      "hero_visual": "如精密实验室量杯般的可旋转按压底座，现用现混高活性 VC/A醇粉末",
+      "craft_materials": [
+        "厚壁玻璃内仓",
+        "可回收铝/生物树脂外壳",
+        "FSC 压纹纸内托"
+      ],
+      "aesthetic_takeaway": "结构即功效宣称，用直观的物理现配仪式让消费者真切感知成分活性保鲜。",
+      "anti_pattern_avoided": "避免了高活性成分仍采用易氧化普通敞口罐。"
+    },
+    {
+      "id": "I05-010",
+      "rank": 10,
+      "project_name": "OMY Laboratories 个性化数字色码护肤系统",
+      "brand": "OMY Laboratories",
+      "studio_or_designer": "Wedge",
+      "source_platform": "Dieline Awards",
+      "year_or_award": "2024 Editor's Choice",
+      "region": "Canada",
+      "box_structure": "模块化可替换数字编码滴管/按压套盒",
+      "style_archetype": "数字编号定制极简风",
+      "palette": {
+        "ground_hex": "#F6F4EF",
+        "secondary_hex": "#E3D6CB",
+        "accent_hex": "#3E6B5E",
+        "ink_hex": "#1F1E1C",
+        "ratio": "64:18:10:8"
+      },
+      "typography": {
+        "hierarchy": "超大步骤编号 > 定制配方代码 > 说明文字",
+        "font_style": "温润人文无衬线",
+        "scale_ratio": 1.85
+      },
+      "layout": {
+        "grid_type": "编号驱动模块网格",
+        "whitespace_pct": 52,
+        "focal_pct": 30,
+        "margin_pct": 10.0
+      },
+      "hero_visual": "以柔和色带和醒目数字编码简化复杂的个性化护肤步骤",
+      "craft_materials": [
+        "可替换内胆铝塑袋",
+        "FSC 哑光卡纸盒",
+        "低饱和专色丝印"
+      ],
+      "aesthetic_takeaway": "用杂志级清晰的数字和色码系统消解定制护肤的学习门槛。",
+      "anti_pattern_avoided": "避免了冷冰冰的医院化条形码与难以阅读的超小字配方表。"
+    },
+    {
+      "id": "I05-011",
+      "rank": 11,
+      "project_name": "SkinOffice 无塑竹蔗模塑纸浆 clamshell 包装",
+      "brand": "SkinOffice",
+      "studio_or_designer": "Knoll Printing & Packaging",
+      "source_platform": "Dieline Awards",
+      "year_or_award": "2024 Sustainable Design Winner",
+      "region": "USA / Europe",
+      "box_structure": "100% 无塑湿压竹蔗纤维贝壳式翻盖硬盒",
+      "style_archetype": "原生纤维雕塑环保风",
+      "palette": {
+        "ground_hex": "#EAE6DE",
+        "secondary_hex": "#D2CCC2",
+        "accent_hex": "#4E4D48",
+        "ink_hex": "#22211F",
+        "ratio": "68:20:6:6"
+      },
+      "typography": {
+        "hierarchy": "模压盲凸品牌标 > 极简纸带腰封信息",
+        "font_style": "几何现代无衬线",
+        "scale_ratio": 1.5
+      },
+      "layout": {
+        "grid_type": "浮雕居中雕塑网格",
+        "whitespace_pct": 60,
+        "focal_pct": 25,
+        "margin_pct": 13.0
+      },
+      "hero_visual": "温润细腻的竹纤维与甘蔗渣模塑一体成型盒壳，呈现如石灰石般的触感",
+      "craft_materials": [
+        "Knoll Ecoform 竹蔗模塑纸浆",
+        "零塑料/零磁铁",
+        "卡扣式纸结构"
+      ],
+      "aesthetic_takeaway": "在彻底去除塑料、海绵和隐形磁铁后，依然凭借精准模具曲面实现顶奢级开合手感。",
+      "anti_pattern_avoided": "避免了粗陋蛋托般的廉价纸浆表面质感。"
+    },
+    {
+      "id": "I05-012",
+      "rank": 12,
+      "project_name": "Boomii 鹅卵石铝壳固体精华膏包装",
+      "brand": "Boomii",
+      "studio_or_designer": "Zenpack",
+      "source_platform": "Pentawards",
+      "year_or_award": "2025 Bronze Winner (Sustainable Design)",
+      "region": "USA",
+      "box_structure": "可复用鹅卵石造型压铸铝盒配环保补充装",
+      "style_archetype": "自然流体极简金属风",
+      "palette": {
+        "ground_hex": "#E3E4E6",
+        "secondary_hex": "#A9B0B5",
+        "accent_hex": "#54635C",
+        "ink_hex": "#1B1E20",
+        "ratio": "56:28:8:8"
+      },
+      "typography": {
+        "hierarchy": "激光蚀刻极简标 > 外盒环保压纹",
+        "font_style": "现代人文无衬线",
+        "scale_ratio": 1.45
+      },
+      "layout": {
+        "grid_type": "中心自然曲面布局",
+        "whitespace_pct": 58,
+        "focal_pct": 28,
+        "margin_pct": 12.5
+      },
+      "hero_visual": "仿溪水冲刷鹅卵石的有机圆润喷砂铝壳，自带冰凉镇静触感",
+      "craft_materials": [
+        "阳极氧化再生铝",
+        "微珠喷砂表面",
+        "FSC 无胶纸盒"
+      ],
+      "aesthetic_takeaway": "通过模拟天然石头的握持曲率与金属冷感，提升随身护肤膏的情感依赖。",
+      "anti_pattern_avoided": "避免了塑料旋管唇膏式的轻浮廉价感。"
+    },
+    {
+      "id": "I05-013",
+      "rank": 13,
+      "project_name": "Augustinus Bader 钴蓝细胞科技真空瓶",
+      "brand": "Augustinus Bader",
+      "studio_or_designer": "The Sunshine Company / In-House",
+      "source_platform": "Fast Company / Luxury Benchmark",
+      "year_or_award": "Prestige Skincare Icon",
+      "region": "Germany / UK",
+      "box_structure": "重壁钴蓝古铜金属真空按压瓶与暗蓝精装硬盒",
+      "style_archetype": "静音奢华生物医学风",
+      "palette": {
+        "ground_hex": "#0E2A5C",
+        "secondary_hex": "#1B3F7D",
+        "accent_hex": "#C29258",
+        "ink_hex": "#F5F2EB",
+        "ratio": "62:18:12:8"
+      },
+      "typography": {
+        "hierarchy": "经典罗马体品牌名 > 古铜线框 > 极简功效词",
+        "font_style": "优雅古典衬线体",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "经典中轴奢品网格",
+        "whitespace_pct": 50,
+        "focal_pct": 32,
+        "margin_pct": 11.0
+      },
+      "hero_visual": "高饱和深邃钴蓝与暖古铜金属按压头的冷暖奢华对撞",
+      "craft_materials": [
+        "电镀古铜金属环",
+        "高遮光深蓝烤漆玻璃/真空泵",
+        "触感暗蓝特种纸",
+        "哑光烫金"
+      ],
+      "aesthetic_takeaway": "将严谨的干细胞医生背书以殿堂级宝石蓝+古铜色呈现，打造超高识别度品牌色资产。",
+      "anti_pattern_avoided": "避免了医药背景品牌陷入苍白无辨识度的纯白瓶海。"
+    },
+    {
+      "id": "I05-014",
+      "rank": 14,
+      "project_name": "La Mer 海蓝之谜经典奇迹面霜陶瓷感罐",
+      "brand": "La Mer",
+      "studio_or_designer": "Benard Creative / Hugo & Marie (Holiday)",
+      "source_platform": "Luxury Packaging Archive",
+      "year_or_award": "Prestige Skincare Benchmark",
+      "region": "USA",
+      "box_structure": "重壁乳白蛋白石玻璃罐与海藻绿精装硬盒",
+      "style_archetype": "殿堂级海洋奢护风",
+      "palette": {
+        "ground_hex": "#F4F3EE",
+        "secondary_hex": "#1D4A42",
+        "accent_hex": "#C8B37E",
+        "ink_hex": "#162C28",
+        "ratio": "60:24:8:8"
+      },
+      "typography": {
+        "hierarchy": "古典衬线大写品牌 > 翡翠底色英文副标 > 底部容量",
+        "font_style": "经典法国衬线体",
+        "scale_ratio": 1.58
+      },
+      "layout": {
+        "grid_type": "对称古典碑刻网格",
+        "whitespace_pct": 48,
+        "focal_pct": 30,
+        "margin_pct": 11.0
+      },
+      "hero_visual": "厚重瓷白罐身搭配标志性海沫绿带与克制微金镶边，传递深海修护仪典感",
+      "craft_materials": [
+        "仿瓷重壁玻璃/蛋白石罐",
+        "精细凸版压纹纸",
+        "哑光烫浅金",
+        "高密天鹅绒内衬"
+      ],
+      "aesthetic_takeaway": "器物份量感、温润瓷质与唯一海沫绿色带形成跨越数十年的顶奢心智。",
+      "anti_pattern_avoided": "避免了高光大面积金箔与浮夸波浪纹破坏高级感。"
+    },
+    {
+      "id": "I05-015",
+      "rank": 15,
+      "project_name": "SK-II 神仙水磨砂绯红限定与基础视觉系统",
+      "brand": "SK-II",
+      "studio_or_designer": "Bruce Mau Design / FutureBrand / Studio Haus",
+      "source_platform": "Global Prestige Archive",
+      "year_or_award": "Japanese Luxury Icon",
+      "region": "Japan",
+      "box_structure": "修长圆柱磨砂玻璃瓶配镜面红/白卡盒",
+      "style_archetype": "东方锋锐红白奢简风",
+      "palette": {
+        "ground_hex": "#FAFAFA",
+        "secondary_hex": "#A6192E",
+        "accent_hex": "#C9B1B5",
+        "ink_hex": "#1D1D1F",
+        "ratio": "60:26:6:8"
+      },
+      "typography": {
+        "hierarchy": "锐利宽距 SK-II 徽标 > 垂直流线瓶体 > 极简 Pitera 说明",
+        "font_style": "定制锐角现代无衬线",
+        "scale_ratio": 1.68
+      },
+      "layout": {
+        "grid_type": "极简中轴垂直比例网格",
+        "whitespace_pct": 56,
+        "focal_pct": 28,
+        "margin_pct": 12.0
+      },
+      "hero_visual": "半透明磨砂白玻璃与浓烈波尔多深红形成瞬间视觉识别与通透肌肤隐喻",
+      "craft_materials": [
+        "酸蚀磨砂玻璃",
+        "高光深红烤漆瓶盖",
+        "金属丝网印",
+        "压纹红白珠光卡"
+      ],
+      "aesthetic_takeaway": "单一标志性深红与磨砂留白的极致配比，使经典神仙水成为全球护肤最具辨识度的瓶型之一。",
+      "anti_pattern_avoided": "避免了繁复日式樱花印满基础瓶身而削弱科学酵素心智。"
+    },
+    {
+      "id": "I05-016",
+      "rank": 16,
+      "project_name": "Dr. Barbara Sturm 分子护肤银白实验室系列",
+      "brand": "Dr. Barbara Sturm",
+      "studio_or_designer": "In-House / Sturm Creative Team",
+      "source_platform": "Fast Company / Prestige Clinical",
+      "year_or_award": "Clinical Luxury Benchmark",
+      "region": "Germany",
+      "box_structure": "哑光乳白磨砂滴管瓶与极简银白竖盒",
+      "style_archetype": "冷冽分子美学实验室风",
+      "palette": {
+        "ground_hex": "#F5F6F7",
+        "secondary_hex": "#D0D4D8",
+        "accent_hex": "#6C757D",
+        "ink_hex": "#1A1D20",
+        "ratio": "72:16:6:6"
+      },
+      "typography": {
+        "hierarchy": "大字号英文产品名 > 细线分割 > 医师背书标",
+        "font_style": "经典瑞士中性无衬线",
+        "scale_ratio": 1.6
+      },
+      "layout": {
+        "grid_type": "左对齐极简处方栏",
+        "whitespace_pct": 54,
+        "focal_pct": 30,
+        "margin_pct": 10.5
+      },
+      "hero_visual": "纯白磨砂玻璃与拉丝银灰的极致冷静对比，塑造抗炎分子科学感",
+      "craft_materials": [
+        "哑光白烤漆玻璃",
+        "电镀银拉丝滴管颈",
+        "无涂布纯白卡纸",
+        "压凹细线"
+      ],
+      "aesthetic_takeaway": "去除一切冗余色彩，只靠材质纯度与精准间距就撑起高客单临床美学。",
+      "anti_pattern_avoided": "避免了廉价医疗蓝十字与密集警示文字破坏奢华感。"
+    },
+    {
+      "id": "I05-017",
+      "rank": 17,
+      "project_name": "Drunk Elephant 醉象撞色真空按压瓶",
+      "brand": "Drunk Elephant",
+      "studio_or_designer": "In-House / Sephora Disruptor Team",
+      "source_platform": "Beauty Packaging / Industry Case",
+      "year_or_award": "Cult Skincare Packaging Icon",
+      "region": "USA",
+      "box_structure": "不透明荧光盖真空按压圆柱瓶配几何贴纸风外盒",
+      "style_archetype": "波普活力功能派",
+      "palette": {
+        "ground_hex": "#FFFFFF",
+        "secondary_hex": "#FF6A13",
+        "accent_hex": "#00B4D8",
+        "ink_hex": "#181818",
+        "ratio": "62:18:12:8"
+      },
+      "typography": {
+        "hierarchy": "大象线条 Icon > 趣味产品名 > 底部 pH 值信息",
+        "font_style": "圆润几何无衬线",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "居中 icon + 底部色带网格",
+        "whitespace_pct": 44,
+        "focal_pct": 34,
+        "margin_pct": 9.0
+      },
+      "hero_visual": "纯白不透明防光筒身配高饱和橙/粉/绿瓶盖，兼顾功能区分与社交传播",
+      "craft_materials": [
+        "遮光 PP 真空泵体",
+        "高饱和色母注塑盖",
+        "哑光覆膜卡纸盒"
+      ],
+      "aesthetic_takeaway": "在不牺牲避光真空保鲜的前提下，用大胆撞色打破丝芙兰货架的沉闷白瓶矩阵。",
+      "anti_pattern_avoided": "避免了透明滴管导致 VC 与视黄醇快速失活。"
+    },
+    {
+      "id": "I05-018",
+      "rank": 18,
+      "project_name": "Shiseido Eudermine 红色蜜露 LiquiForm 替换瓶",
+      "brand": "SHISEIDO",
+      "studio_or_designer": "Shiseido Creative",
+      "source_platform": "WorldStar / PCD Innovation",
+      "year_or_award": "2024 WorldStar Winner",
+      "region": "Japan",
+      "box_structure": "LiquiForm 吹灌一体可替换双层玻璃/再生树脂瓶",
+      "style_archetype": "结构减塑先锋奢华风",
+      "palette": {
+        "ground_hex": "#F7F4F2",
+        "secondary_hex": "#8B1C24",
+        "accent_hex": "#C8A9A1",
+        "ink_hex": "#1D1617",
+        "ratio": "58:28:6:8"
+      },
+      "typography": {
+        "hierarchy": "历史手写传承标识 > 极简瓶肩线条 > 日英双语容量",
+        "font_style": "定制复古人文衬线 + 现代无衬线",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "竖向雕塑留白网格",
+        "whitespace_pct": 55,
+        "focal_pct": 28,
+        "margin_pct": 11.5
+      },
+      "hero_visual": "深绯红色替换内胆悬浮于透明外瓶中，塑料用量骤降 92%",
+      "craft_materials": [
+        "LiquiForm 吹灌一体技术",
+        "再生玻璃外瓶",
+        "极薄 PET 替换芯"
+      ],
+      "aesthetic_takeaway": "把减塑科技直接转化为瓶中红宝石般的悬浮光影美感。",
+      "anti_pattern_avoided": "避免了环保补充袋给人“降级简配”的心理落差。"
+    },
+    {
+      "id": "I05-019",
+      "rank": 19,
+      "project_name": "BAUM 资生堂余材橡木护肤瓶系列",
+      "brand": "BAUM (Shiseido)",
+      "studio_or_designer": "Shiseido Creative / Karimoku Furniture",
+      "source_platform": "Good Design Award",
+      "year_or_award": "Good Design Award Winner",
+      "region": "Japan",
+      "box_structure": "家具厂边角橡木瓶盖配再生玻璃瓶",
+      "style_archetype": "森系侘寂工艺共生风",
+      "palette": {
+        "ground_hex": "#ECE7DC",
+        "secondary_hex": "#8C6D46",
+        "accent_hex": "#4E5D47",
+        "ink_hex": "#23201B",
+        "ratio": "54:26:10:10"
+      },
+      "typography": {
+        "hierarchy": "宽距极简衬线品牌 > 日文植物注记 > 环保百分比",
+        "font_style": "纤细现代衬线",
+        "scale_ratio": 1.5
+      },
+      "layout": {
+        "grid_type": "自然黄金比例垂直网格",
+        "whitespace_pct": 56,
+        "focal_pct": 30,
+        "margin_pct": 11.5
+      },
+      "hero_visual": "每一颗橡木瓶盖都保留天然独特的木纹结节，呼应“与树木共生”理念",
+      "craft_materials": [
+        "Karimoku 家具厂再生橡木",
+        "植物基生物塑料",
+        "未漂白再生纸盒"
+      ],
+      "aesthetic_takeaway": "将工业边角料木作工艺与护肤器物结合，创造无可复制的个体温度。",
+      "anti_pattern_avoided": "避免了塑料木纹水转印带来的虚假自然感。"
+    },
+    {
+      "id": "I05-020",
+      "rank": 20,
+      "project_name": "ON&DO 五岛山茶无棱椭圆护肤系列",
+      "brand": "ON&DO (MTG)",
+      "studio_or_designer": "SAYURI STUDIO, INC. (Sayuri Shoji)",
+      "source_platform": "Topawards Asia",
+      "year_or_award": "Topawards Asia Winner",
+      "region": "Japan",
+      "box_structure": "无胶水折叠纸盒与山茶果卵形哑光容器",
+      "style_archetype": "温润自然人体工学风",
+      "palette": {
+        "ground_hex": "#F1ECE5",
+        "secondary_hex": "#D5C6B8",
+        "accent_hex": "#8B5E4A",
+        "ink_hex": "#2C2420",
+        "ratio": "62:20:10:8"
+      },
+      "typography": {
+        "hierarchy": "柔和双行圆角字标 > 极简功效词 > 底部环保标",
+        "font_style": "轻盈圆润无衬线",
+        "scale_ratio": 1.48
+      },
+      "layout": {
+        "grid_type": "居中无棱对称网格",
+        "whitespace_pct": 58,
+        "focal_pct": 26,
+        "margin_pct": 12.0
+      },
+      "hero_visual": "受五岛山茶果实启发的无棱角椭圆瓶体，单手握持温和舒缓",
+      "craft_materials": [
+        "软触感哑光再生树脂",
+        "无胶水卡扣纸盒",
+        "可替换内芯结构"
+      ],
+      "aesthetic_takeaway": "将“温护肤”概念从触觉、视觉到无胶环保开箱体验全面统一。",
+      "anti_pattern_avoided": "避免了锋利直角与冷硬冰霜质感与温润护肤定位冲突。"
+    },
+    {
+      "id": "I05-021",
+      "rank": 21,
+      "project_name": "athletia 植物衍生环保洁净护肤系列",
+      "brand": "athletia (Kanebo)",
+      "studio_or_designer": "SAYURI STUDIO, INC.",
+      "source_platform": "Topawards Asia",
+      "year_or_award": "Topawards Asia Winner",
+      "region": "Japan",
+      "box_structure": "直壁循环玻璃瓶与大地灰绿哑光纸盒",
+      "style_archetype": "都市动态洁净美学风",
+      "palette": {
+        "ground_hex": "#EAE9E4",
+        "secondary_hex": "#7D8B7B",
+        "accent_hex": "#4B5949",
+        "ink_hex": "#1E221D",
+        "ratio": "58:24:10:8"
+      },
+      "typography": {
+        "hierarchy": "流畅小写无衬线品牌 > 核心能量标识 > 循环材料注记",
+        "font_style": "当代几何无衬线",
+        "scale_ratio": 1.52
+      },
+      "layout": {
+        "grid_type": "左对齐节奏感网格",
+        "whitespace_pct": 52,
+        "focal_pct": 28,
+        "margin_pct": 10.5
+      },
+      "hero_visual": "高比例回收绿玻璃折射自然日光，传达律动与平衡的能量感",
+      "craft_materials": [
+        "90% 再生绿调玻璃",
+        "甘蔗植物基塑料",
+        "FSC 再生棉感盒"
+      ],
+      "aesthetic_takeaway": "用克制的低饱和绿灰调与通透玻璃折射率定义新一代动静皆宜的洁净美妆。",
+      "anti_pattern_avoided": "避免了“有机草本”常见的杂乱手绘藤蔓。"
+    },
+    {
+      "id": "I05-022",
+      "rank": 22,
+      "project_name": "MQURE derma× 精准皮肤学极简包装",
+      "brand": "MQURE derma×",
+      "studio_or_designer": "kokon inc.",
+      "source_platform": "Topawards Asia",
+      "year_or_award": "Topawards Asia Winner",
+      "region": "Japan",
+      "box_structure": "理性网格单品卡盒与磨砂泵瓶",
+      "style_archetype": "精准药妆系统化风",
+      "palette": {
+        "ground_hex": "#F7F8F9",
+        "secondary_hex": "#DDE2E8",
+        "accent_hex": "#2A547E",
+        "ink_hex": "#182028",
+        "ratio": "68:16:10:6"
+      },
+      "typography": {
+        "hierarchy": "×符号科学主标 > 模块功效标签 > 成分矩阵",
+        "font_style": "精密无衬线 + 数字等宽",
+        "scale_ratio": 1.6
+      },
+      "layout": {
+        "grid_type": "严密瑞士矩阵网格",
+        "whitespace_pct": 50,
+        "focal_pct": 30,
+        "margin_pct": 10.0
+      },
+      "hero_visual": "高度一致的系统化白底排版配合微小蓝灰索引条，像科学档案盒般有序",
+      "craft_materials": [
+        "哑光白卡特种纸",
+        "UV 微浮雕编号",
+        "可回收单体塑料瓶"
+      ],
+      "aesthetic_takeaway": "在药妆开架复杂SKU场景中，以统一网格与极简符号实现瞬间辨认。",
+      "anti_pattern_avoided": "避免了各单品风格散乱导致货架失去品牌凝聚力。"
+    },
+    {
+      "id": "I05-023",
+      "rank": 23,
+      "project_name": "SHIKARI 零添加有机曲面护肤系列",
+      "brand": "SHIKARI",
+      "studio_or_designer": "Yohei Kuwano Design Studio",
+      "source_platform": "Topawards Asia",
+      "year_or_award": "Topawards Asia Winner",
+      "region": "Japan",
+      "box_structure": "自然流线曲面罐体与素色无印刷过度卡盒",
+      "style_archetype": "纯净有机弧度风",
+      "palette": {
+        "ground_hex": "#F4F0EA",
+        "secondary_hex": "#CFC5B9",
+        "accent_hex": "#5E5A54",
+        "ink_hex": "#25221E",
+        "ratio": "66:20:8:6"
+      },
+      "typography": {
+        "hierarchy": "极简宽字距大写标 > 日文细体副标",
+        "font_style": "纤细现代无衬线",
+        "scale_ratio": 1.45
+      },
+      "layout": {
+        "grid_type": "中心自然呼吸网格",
+        "whitespace_pct": 60,
+        "focal_pct": 24,
+        "margin_pct": 13.0
+      },
+      "hero_visual": "柔和起伏的容器曲面反射温暖漫射光，表达“无添加与真实肌肤”",
+      "craft_materials": [
+        "生物基磨砂罐",
+        "未涂布再生纸",
+        "无墨击凸 logo"
+      ],
+      "aesthetic_takeaway": "用触觉弧面与光影代替繁冗语言，安静传达纯净无刺激承诺。",
+      "anti_pattern_avoided": "避免了刺眼的荧光纯白与工业感锐角。"
+    },
+    {
+      "id": "I05-024",
+      "rank": 24,
+      "project_name": "ORBIS Cleanence 洁净美肌可持续包装",
+      "brand": "ORBIS Corporation",
+      "studio_or_designer": "ORBIS / Yoshida CW",
+      "source_platform": "iF Design Award",
+      "year_or_award": "2024 iF Design Award Winner",
+      "region": "Japan",
+      "box_structure": "减量轻量化单壁泵瓶与环保折盒",
+      "style_archetype": "日式功能减量化极简风",
+      "palette": {
+        "ground_hex": "#F5F7F6",
+        "secondary_hex": "#CBE0DC",
+        "accent_hex": "#3B7A75",
+        "ink_hex": "#1B2827",
+        "ratio": "66:18:10:6"
+      },
+      "typography": {
+        "hierarchy": "品牌名 > 简洁功能词 > 减塑标识",
+        "font_style": "清晰无衬线体",
+        "scale_ratio": 1.5
+      },
+      "layout": {
+        "grid_type": "直观功能分区网格",
+        "whitespace_pct": 54,
+        "focal_pct": 26,
+        "margin_pct": 10.5
+      },
+      "hero_visual": "圆润易按压的减塑轻壁瓶身搭配清爽薄荷灰绿识别带",
+      "craft_materials": [
+        "轻量化再生 PET",
+        "简化标签贴",
+        "无过度覆膜环保纸盒"
+      ],
+      "aesthetic_takeaway": "兼顾日常浴室高频单手操作体验与全链路减塑设计。",
+      "anti_pattern_avoided": "避免了过度厚重双层瓶壳造成的隐形塑料浪费。"
+    },
+    {
+      "id": "I05-025",
+      "rank": 25,
+      "project_name": "IROIKU 调色板双格肌底精华包装",
+      "brand": "IROIKU (KOSÉ)",
+      "studio_or_designer": "KOSÉ Design Team",
+      "source_platform": "Red Dot Design Award",
+      "year_or_award": "2023 Red Dot Winner",
+      "region": "Japan",
+      "box_structure": "并列双正方形色卡式精华瓶",
+      "style_archetype": "色彩模块化理趣风",
+      "palette": {
+        "ground_hex": "#F8F6F3",
+        "secondary_hex": "#E7CFC6",
+        "accent_hex": "#6E90B0",
+        "ink_hex": "#202226",
+        "ratio": "60:18:14:8"
+      },
+      "typography": {
+        "hierarchy": "几何方格色块 > 简短数字色号 > 细体品牌标",
+        "font_style": "几何现代无衬线",
+        "scale_ratio": 1.5
+      },
+      "layout": {
+        "grid_type": "双格并列几何网格",
+        "whitespace_pct": 48,
+        "focal_pct": 36,
+        "margin_pct": 9.5
+      },
+      "hero_visual": "如艺术色卡般并排的透明与色调双格，直观提示肤色修整效果",
+      "craft_materials": [
+        "透明/半透玻璃瓶",
+        "极简纸卡套",
+        "无多余覆膜印刷"
+      ],
+      "aesthetic_takeaway": "将护肤与彩妆色修正功能视觉化为优雅的几何色板。",
+      "anti_pattern_avoided": "避免了传统隔离霜土气的米黄色斜纹底。"
+    },
+    {
+      "id": "I05-026",
+      "rank": 26,
+      "project_name": "POLA Cosmology 太空灵感挤压式护肤软管",
+      "brand": "POLA",
+      "studio_or_designer": "POLA Design Team",
+      "source_platform": "JPDA / Japan Packaging Archive",
+      "year_or_award": "JPDA Featured Winner",
+      "region": "Japan",
+      "box_structure": "太空失重环境单手可挤压一体柔管",
+      "style_archetype": "航天未来主义极简风",
+      "palette": {
+        "ground_hex": "#E6E8EC",
+        "secondary_hex": "#A9B4C2",
+        "accent_hex": "#23395B",
+        "ink_hex": "#161B22",
+        "ratio": "56:24:12:8"
+      },
+      "typography": {
+        "hierarchy": "未来感无衬线主标 > 轨道细线 > 用法图标",
+        "font_style": "科技感几何无衬线",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "轴对称舱体工程网格",
+        "whitespace_pct": 52,
+        "focal_pct": 30,
+        "margin_pct": 10.5
+      },
+      "hero_visual": "兼具柔和握持弹性与冷峻钛银光泽的失重护肤软管",
+      "craft_materials": [
+        "柔性阻隔复合材料",
+        "防漏旋压喷嘴",
+        "哑光珠光涂层"
+      ],
+      "aesthetic_takeaway": "将极端太空环境研发背书转化为日常触手可及的柔和太空舱器具。",
+      "anti_pattern_avoided": "避免了科幻风格流于俗套的黑色荧光霓虹。"
+    },
+    {
+      "id": "I05-027",
+      "rank": 27,
+      "project_name": "N°1 de Chanel 红山茶花滚珠按摩眼霜",
+      "brand": "CHANEL",
+      "studio_or_designer": "Chanel Parfums Beauté Design Studio",
+      "source_platform": "PCD Innovation Awards",
+      "year_or_award": "2025 PCD Innovation Award Winner",
+      "region": "France",
+      "box_structure": "红山茶弧面玻璃瓶配冷感旋转滚珠头",
+      "style_archetype": "高定生态摩登风",
+      "palette": {
+        "ground_hex": "#F8F6F4",
+        "secondary_hex": "#B91C2C",
+        "accent_hex": "#1B1B1B",
+        "ink_hex": "#141414",
+        "ratio": "54:28:8:10"
+      },
+      "typography": {
+        "hierarchy": "大号 N°1 > DE CHANEL 副标 > 细线边框",
+        "font_style": "香奈儿经典几何无衬线",
+        "scale_ratio": 1.7
+      },
+      "layout": {
+        "grid_type": "垂直中心轴高定网格",
+        "whitespace_pct": 50,
+        "focal_pct": 32,
+        "margin_pct": 11.0
+      },
+      "hero_visual": "剔除镀膜重金属改用深红漆面玻璃配精准旋转降温涂抹头",
+      "craft_materials": [
+        "轻量化环保玻璃",
+        "生物基山茶花壳瓶盖",
+        "金属精密滚珠头",
+        "有机墨水直印"
+      ],
+      "aesthetic_takeaway": "高定奢品在大幅削减塑化外盒与油墨的同时，依然靠比例与标志色保持极强权势感。",
+      "anti_pattern_avoided": "避免了用冗余塑封膜与厚重纸内衬制造伪奢华。"
+    },
+    {
+      "id": "I05-028",
+      "rank": 28,
+      "project_name": "La Prairie Life Matrix 生命矩阵高奢面霜罐",
+      "brand": "La Prairie",
+      "studio_or_designer": "La Prairie Design Studio",
+      "source_platform": "PCD Innovation Awards",
+      "year_or_award": "2025 PCD Innovation Award Winner",
+      "region": "Switzerland",
+      "box_structure": "包豪斯几何金属铝质重罐与可替换内芯",
+      "style_archetype": "瑞士包豪斯奢华建筑风",
+      "palette": {
+        "ground_hex": "#1F2226",
+        "secondary_hex": "#8F969E",
+        "accent_hex": "#D5DBE0",
+        "ink_hex": "#F4F5F7",
+        "ratio": "56:24:12:8"
+      },
+      "typography": {
+        "hierarchy": "宽距无衬线品牌 > 建筑感水平分割线",
+        "font_style": "瑞士新格罗特体",
+        "scale_ratio": 1.52
+      },
+      "layout": {
+        "grid_type": "精准建筑对称网格",
+        "whitespace_pct": 55,
+        "focal_pct": 30,
+        "margin_pct": 12.0
+      },
+      "hero_visual": "高度凝练的金属银灰与深曜石建筑切割面，致敬瑞士现代主义",
+      "craft_materials": [
+        "再生阳极氧化铝外壳",
+        "玻璃可替换内胆",
+        "高精度倒角拉丝"
+      ],
+      "aesthetic_takeaway": "将包豪斯几何美学与瑞士精密金属工艺融于面霜器皿，树立高奢替换罐新标杆。",
+      "anti_pattern_avoided": "避免了浮华雕花宝石装饰掩盖瑞士科技基因。"
+    },
+    {
+      "id": "I05-029",
+      "rank": 29,
+      "project_name": "Clarins 双萃精华双管精密调节泵瓶",
+      "brand": "Clarins（娇韵诗）",
+      "studio_or_designer": "Clarins In-House Packaging Studio",
+      "source_platform": "PCD Innovation Awards",
+      "year_or_award": "2025 Special Jury Prize",
+      "region": "France",
+      "box_structure": "水油双腔琥珀双管可旋钮调节泵瓶",
+      "style_archetype": "经典法式植萃科技风",
+      "palette": {
+        "ground_hex": "#FAF7F2",
+        "secondary_hex": "#B55D1E",
+        "accent_hex": "#C82333",
+        "ink_hex": "#231F1D",
+        "ratio": "54:28:10:8"
+      },
+      "typography": {
+        "hierarchy": "双滴水油图形 > Double Serum 主标 > 剂量旋转标识",
+        "font_style": "优雅现代衬线 + 无衬线",
+        "scale_ratio": 1.62
+      },
+      "layout": {
+        "grid_type": "双管对称中轴网格",
+        "whitespace_pct": 44,
+        "focal_pct": 38,
+        "margin_pct": 9.5
+      },
+      "hero_visual": "透明琥珀水油双重液体透射光感，配合顶部精密可调大小滴旋钮",
+      "craft_materials": [
+        "双层环保回收材料",
+        "无盖旋转锁定泵头",
+        "减少 68% 塑料内胆"
+      ],
+      "aesthetic_takeaway": "透明展示核心水油双重配方美学，把交互调节旋钮做成无外盖环保巧思。",
+      "anti_pattern_avoided": "避免了遮光不透明外观浪费招牌金棕双萃液体视觉张力。"
+    },
+    {
+      "id": "I05-030",
+      "rank": 30,
+      "project_name": "Chanel Sublimage La Crème 金砖可替换罐",
+      "brand": "CHANEL",
+      "studio_or_designer": "Chanel / Saverglass / Pochet",
+      "source_platform": "PCD Innovation Awards",
+      "year_or_award": "2024 PCD Innovation Award Winner",
+      "region": "France",
+      "box_structure": "重壁玻璃方罐配可取出香槟金旅行替换内胆",
+      "style_archetype": "极简金砖典藏风",
+      "palette": {
+        "ground_hex": "#F7F4EE",
+        "secondary_hex": "#C8A96A",
+        "accent_hex": "#1B1A19",
+        "ink_hex": "#1A1816",
+        "ratio": "58:24:10:8"
+      },
+      "typography": {
+        "hierarchy": "黑色衬线方块标识 > 极细香槟金内胆反光",
+        "font_style": "经典几何无衬线",
+        "scale_ratio": 1.5
+      },
+      "layout": {
+        "grid_type": "纯净正方形比例网格",
+        "whitespace_pct": 60,
+        "focal_pct": 28,
+        "margin_pct": 12.5
+      },
+      "hero_visual": "如光影立方体般的厚玻璃外罩包裹可便携拿取的阳极氧化金内芯",
+      "craft_materials": [
+        "超白高透重壁玻璃",
+        "阳极氧化金替换铝杯",
+        "FSC 压纹特种卡盒"
+      ],
+      "aesthetic_takeaway": "把替换装升级为可独立带出门的贵金属旅行盒，颠覆环保降级认知。",
+      "anti_pattern_avoided": "避免了廉价白色 PP 替换塑料内碗破坏开盖仪式。"
+    },
+    {
+      "id": "I05-031",
+      "rank": 31,
+      "project_name": "Dermalogica Clear Start Greenis 精准定量瓶",
+      "brand": "Dermalogica",
+      "studio_or_designer": "Coradin / Dermalogica",
+      "source_platform": "PCD Innovation Awards",
+      "year_or_award": "2024 PCD Innovation Award Winner",
+      "region": "USA / France",
+      "box_structure": "精密硅胶定量按压管配无菌闭环尖嘴",
+      "style_archetype": "年轻院线高效功能风",
+      "palette": {
+        "ground_hex": "#FFFFFF",
+        "secondary_hex": "#D4F0F7",
+        "accent_hex": "#00A3C4",
+        "ink_hex": "#1B262C",
+        "ratio": "64:18:12:6"
+      },
+      "typography": {
+        "hierarchy": "清晰功效动词 > 青年院线色块 > 净含量",
+        "font_style": "现代人文无衬线",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "清爽功能标签网格",
+        "whitespace_pct": 46,
+        "focal_pct": 32,
+        "margin_pct": 9.0
+      },
+      "hero_visual": "干净的医学蓝白配色搭配创新精准点涂式软阀定量头",
+      "craft_materials": [
+        "Coradin Greenis 专利软阀",
+        "单一材质可回收管",
+        "FSC 环保纸盒"
+      ],
+      "aesthetic_takeaway": "将院线祛痘的精准卫生需求通过直观尖嘴结构传递给年轻消费者。",
+      "anti_pattern_avoided": "避免了粗暴油腻的传统药膏锡管与恐吓式暗疮视觉。"
+    },
+    {
+      "id": "I05-032",
+      "rank": 32,
+      "project_name": "Plenaire 柔和粉彩伦理纯净护肤",
+      "brand": "Plenaire",
+      "studio_or_designer": "Pentagram",
+      "source_platform": "Pentagram Portfolio",
+      "year_or_award": "Design Benchmark",
+      "region": "UK",
+      "box_structure": "柔和莫兰迪粉彩哑光纸盒与柔管",
+      "style_archetype": "Z世代柔感纯净美学",
+      "palette": {
+        "ground_hex": "#F7F1ED",
+        "secondary_hex": "#D9C3C7",
+        "accent_hex": "#8AA29E",
+        "ink_hex": "#2F2C2A",
+        "ratio": "62:20:10:8"
+      },
+      "typography": {
+        "hierarchy": "优雅弧度定制无衬线品牌 > 柔和英文描述",
+        "font_style": "现代优雅无衬线",
+        "scale_ratio": 1.52
+      },
+      "layout": {
+        "grid_type": "中心柔边呼吸网格",
+        "whitespace_pct": 54,
+        "focal_pct": 28,
+        "margin_pct": 11.5
+      },
+      "hero_visual": "以低饱和陶土粉、鼠尾草灰绿营造毫不费力的沐浴后松弛感",
+      "craft_materials": [
+        "甘蔗渣生物基软管",
+        "FSC 哑光粉彩卡纸",
+        "植物油墨印刷"
+      ],
+      "aesthetic_takeaway": "去除了临床焦虑感，用温润粉彩与触感环保包装建立自我接纳的情绪护肤语言。",
+      "anti_pattern_avoided": "避免了针对年轻肌肤常见的焦虑营销文字和过度尖锐的实验室冷色。"
+    },
+    {
+      "id": "I05-033",
+      "rank": 33,
+      "project_name": "ICD Beauty 首尔生物科技磁吸模块包装",
+      "brand": "ICD Beauty (Incellderm)",
+      "studio_or_designer": "Pentagram",
+      "source_platform": "Pentagram Portfolio",
+      "year_or_award": "2024 Rebrand & Packaging",
+      "region": "South Korea / USA",
+      "box_structure": "模块化磁吸建筑方盒与深 amber/黑曜玻璃瓶",
+      "style_archetype": "韩系前沿生物科技建筑风",
+      "palette": {
+        "ground_hex": "#F2F0EC",
+        "secondary_hex": "#C8B8A2",
+        "accent_hex": "#2B2D30",
+        "ink_hex": "#161719",
+        "ratio": "58:22:10:10"
+      },
+      "typography": {
+        "hierarchy": "加粗几何 ICD 标识 > 科学步骤标号",
+        "font_style": "现代宽肩几何无衬线",
+        "scale_ratio": 1.65
+      },
+      "layout": {
+        "grid_type": "建筑模块咬合网格",
+        "whitespace_pct": 52,
+        "focal_pct": 30,
+        "margin_pct": 10.5
+      },
+      "hero_visual": "精准磁吸拼接的雕塑感圆柱与方体，诠释细胞重塑科技",
+      "craft_materials": [
+        "精密磁吸金属环",
+        "高遮光厚壁玻璃",
+        "哑光微压纹特种纸"
+      ],
+      "aesthetic_takeaway": "将韩系医美科技线从繁复金色玻璃重塑为兼具雕塑感与秩序美的国际化奢品。",
+      "anti_pattern_avoided": "避免了传统院线直供产品笨重老气的亮面电镀塑料。"
+    },
+    {
+      "id": "I05-034",
+      "rank": 34,
+      "project_name": "Rhode 充气感单色极简护唇及护肤管",
+      "brand": "rhode skin",
+      "studio_or_designer": "Rhode In-House / Hailey Bieber Creative",
+      "source_platform": "Global Cult Beauty",
+      "year_or_award": "Viral Minimalist Benchmark",
+      "region": "USA",
+      "box_structure": "软触感哑光灰白宽体软管与圆润单色卡盒",
+      "style_archetype": "水光肌充气极简主义",
+      "palette": {
+        "ground_hex": "#E9E7E4",
+        "secondary_hex": "#CFCAC5",
+        "accent_hex": "#9E9791",
+        "ink_hex": "#222120",
+        "ratio": "68:20:6:6"
+      },
+      "typography": {
+        "hierarchy": "全小写宽体无衬线 rhode > 极小居中说明",
+        "font_style": "现代微胖几何无衬线",
+        "scale_ratio": 1.48
+      },
+      "layout": {
+        "grid_type": "极端居中单色网格",
+        "whitespace_pct": 62,
+        "focal_pct": 24,
+        "margin_pct": 12.5
+      },
+      "hero_visual": "像枕头般充气圆润的哑光高级灰轮廓，专为社媒握持自拍优化",
+      "craft_materials": [
+        "Soft-Touch 哑光 PE 管",
+        "PCR 再生塑料",
+        "极简素灰压凹纸盒"
+      ],
+      "aesthetic_takeaway": "以统一的暖灰单色矩阵与软润触感制造极高“Quiet Viral”社媒记忆点。",
+      "anti_pattern_avoided": "避免了明星自创品牌常见的亮粉闪钻与头像堆砌。"
+    },
+    {
+      "id": "I05-035",
+      "rank": 35,
+      "project_name": "Summer Fridays 铝管润唇膜与舒缓面霜",
+      "brand": "Summer Fridays",
+      "studio_or_designer": "Summer Fridays In-House",
+      "source_platform": "The Dieline / Beauty Cult Icon",
+      "year_or_award": "Modern Lifestyle Benchmark",
+      "region": "USA",
+      "box_structure": "可卷压复古铝管配柔雾色彩识别盒",
+      "style_archetype": "松弛度假极简疗愈风",
+      "palette": {
+        "ground_hex": "#F7F3EE",
+        "secondary_hex": "#B7CEDC",
+        "accent_hex": "#A26A5B",
+        "ink_hex": "#25211E",
+        "ratio": "62:20:10:8"
+      },
+      "typography": {
+        "hierarchy": "柔和人文斜体/无衬线主标 > 气味色带 > 底部容量",
+        "font_style": "简洁圆润无衬线",
+        "scale_ratio": 1.5
+      },
+      "layout": {
+        "grid_type": "竖向柔边对称网格",
+        "whitespace_pct": 52,
+        "focal_pct": 30,
+        "margin_pct": 11.0
+      },
+      "hero_visual": "标志性天蓝/焦糖可卷折药膏铝管与温柔奶油白留白搭配",
+      "craft_materials": [
+        "可回收金属铝管",
+        "哑光覆膜卡纸",
+        "斜切硅胶涂抹头"
+      ],
+      "aesthetic_takeaway": "将挤压皱褶的自然生活痕迹融入美学，把功能涂抹转化为周五傍晚的松弛仪式。",
+      "anti_pattern_avoided": "避免了高反光 PVC 软管缺乏高级触感。"
+    },
+    {
+      "id": "I05-036",
+      "rank": 36,
+      "project_name": "Dieux 透明供应链复用铝管及硅胶眼膜盒",
+      "brand": "Dieux Skin",
+      "studio_or_designer": "Dieux In-House / Atomic No. 8",
+      "source_platform": "Beauty Packaging / Indie Icon",
+      "year_or_award": "Clean Clinical Benchmark",
+      "region": "USA",
+      "box_structure": "复古扁平铝盒（复用眼膜）配直白说明纸盒",
+      "style_archetype": "坦诚临床复古实验室风",
+      "palette": {
+        "ground_hex": "#F6F3EA",
+        "secondary_hex": "#264B3C",
+        "accent_hex": "#B84C2C",
+        "ink_hex": "#1B1B19",
+        "ratio": "60:22:10:8"
+      },
+      "typography": {
+        "hierarchy": "高辨识度衬线标题 > 透明成分实证栏",
+        "font_style": "复古编辑衬线 + 无衬线",
+        "scale_ratio": 1.62
+      },
+      "layout": {
+        "grid_type": "报刊分栏实证网格",
+        "whitespace_pct": 42,
+        "focal_pct": 36,
+        "margin_pct": 9.0
+      },
+      "hero_visual": "可无限清洗复用的极薄铁盒与直白标明临床验证周期的标签系统",
+      "craft_materials": [
+        "100% 可回收铝管与铁盒",
+        "FSC 再生卡纸",
+        "无过度外层塑封"
+      ],
+      "aesthetic_takeaway": "用坦率透明的数据文案与复古药房铁盒建立极具人格魅力的科学口碑。",
+      "anti_pattern_avoided": "避免了“无菌零风险”式的假装完美与漂绿空话。"
+    },
+    {
+      "id": "I05-037",
+      "rank": 37,
+      "project_name": "Paula's Choice 宝拉珍选功效色码焕肤系列",
+      "brand": "Paula's Choice",
+      "studio_or_designer": "Paula's Choice Creative / Pearlfisher (Refresh)",
+      "source_platform": "Beauty Packaging",
+      "year_or_award": "Global Clinical Icon",
+      "region": "USA",
+      "box_structure": "雾面锥肩功能塑瓶配直筒单盒",
+      "style_archetype": "理性功能色码导航风",
+      "palette": {
+        "ground_hex": "#3B4046",
+        "secondary_hex": "#667483",
+        "accent_hex": "#45A5C9",
+        "ink_hex": "#F7F8FA",
+        "ratio": "58:22:12:8"
+      },
+      "typography": {
+        "hierarchy": "大字号 2% BHA 核心数字 > 功能色带 > 品牌小标",
+        "font_style": "高可读几何无衬线",
+        "scale_ratio": 1.75
+      },
+      "layout": {
+        "grid_type": "层级分明功能色带网格",
+        "whitespace_pct": 40,
+        "focal_pct": 38,
+        "margin_pct": 8.5
+      },
+      "hero_visual": "经典炭灰水杨酸瓶颈配简洁白字成分浓度，一眼定位功效",
+      "craft_materials": [
+        "高比例 PCR 可回收塑料",
+        "防渗漏翻转尖嘴盖",
+        "简洁哑光纸盒"
+      ],
+      "aesthetic_takeaway": "通过系统色码（蓝=保湿、灰=抗老、绿=舒缓）大幅降低多步骤功效护肤的选择摩擦。",
+      "anti_pattern_avoided": "避免了复杂花哨的插画混淆消费者对酸类浓度的辨识。"
+    },
+    {
+      "id": "I05-038",
+      "rank": 38,
+      "project_name": "MUJI 无印良品敏感肌 100% 再生瓶系列",
+      "brand": "MUJI（无印良品）",
+      "studio_or_designer": "Ryohin Keikaku Design Studio",
+      "source_platform": "Good Design Award",
+      "year_or_award": "Good Design Award Winner",
+      "region": "Japan",
+      "box_structure": "无外盒直装半透明 100% 再生 PET 方肩瓶",
+      "style_archetype": "终极减法日常实用风",
+      "palette": {
+        "ground_hex": "#F4F5F3",
+        "secondary_hex": "#DEE2DC",
+        "accent_hex": "#7A1F2B",
+        "ink_hex": "#2A2B2A",
+        "ratio": "78:14:2:6"
+      },
+      "typography": {
+        "hierarchy": "极小对齐品类名称 > 无修饰成分背标",
+        "font_style": "日系简洁黑体（Hiragino / 思源）",
+        "scale_ratio": 1.35
+      },
+      "layout": {
+        "grid_type": "无装饰左对齐实用网格",
+        "whitespace_pct": 62,
+        "focal_pct": 20,
+        "margin_pct": 11.0
+      },
+      "hero_visual": "剥离品牌大 logo 的透明简洁圆柱/方瓶，直接展现内容物液位与澄澈感",
+      "craft_materials": [
+        "100% 再生 PET 瓶体",
+        "可替换压泵",
+        "极简纸贴/直印"
+      ],
+      "aesthetic_takeaway": "去品牌化的“这样就好”哲学使包装无缝融入任何家居浴室空间。",
+      "anti_pattern_avoided": "杜绝了过度印刷油墨、多余彩盒与一次性难拆泵头。"
+    },
+    {
+      "id": "I05-039",
+      "rank": 39,
+      "project_name": "IPSA 茵芙莎流金水与 ME 自律乳雕塑瓶",
+      "brand": "IPSA (Shiseido)",
+      "studio_or_designer": "Shiseido Creative / IPSA Design",
+      "source_platform": "JPDA / Good Design Archive",
+      "year_or_award": "Japanese Iconic Skincare",
+      "region": "Japan",
+      "box_structure": "流线不对称波纹高透瓶与纯白哑光盒",
+      "style_archetype": "清透建筑光影极简风",
+      "palette": {
+        "ground_hex": "#F5F7F8",
+        "secondary_hex": "#D7E0E6",
+        "accent_hex": "#4E5B66",
+        "ink_hex": "#1B2126",
+        "ratio": "72:16:6:6"
+      },
+      "typography": {
+        "hierarchy": "编号 ME 1–8 > 极细英文 IPSA > 垂直容量",
+        "font_style": "极简宽距无衬线",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "流体光影极简留白网格",
+        "whitespace_pct": 60,
+        "focal_pct": 26,
+        "margin_pct": 12.0
+      },
+      "hero_visual": "随角度折射出如水波流动的澄净瓶身曲线，隐喻肌肤水油平衡",
+      "craft_materials": [
+        "高透光学感树脂/玻璃",
+        "极细单色丝网印",
+        "无覆膜白卡外盒"
+      ],
+      "aesthetic_takeaway": "将极简透明度与微妙的非对称曲面结合，赋予爽肤水强烈的艺术品识别度。",
+      "anti_pattern_avoided": "避免了浓重喷色遮蔽原本清澈透明的水状质地。"
+    },
+    {
+      "id": "I05-040",
+      "rank": 40,
+      "project_name": "THREE 平衡自然烟灰磨砂瓶系列",
+      "brand": "THREE (POLA Orbis)",
+      "studio_or_designer": "THREE Creative Team",
+      "source_platform": "JPDA / Beauty Archive",
+      "year_or_award": "Holistic J-Beauty Icon",
+      "region": "Japan",
+      "box_structure": "烟灰雾面直角厚壁方瓶与灰卡折盒",
+      "style_archetype": "都市无性别自然奢简风",
+      "palette": {
+        "ground_hex": "#E3E1DD",
+        "secondary_hex": "#7D7B76",
+        "accent_hex": "#464441",
+        "ink_hex": "#1D1C1B",
+        "ratio": "56:26:10:8"
+      },
+      "typography": {
+        "hierarchy": "纤细全大写 THREE > 垂直细线 > 英文副标",
+        "font_style": "极简几何无衬线",
+        "scale_ratio": 1.5
+      },
+      "layout": {
+        "grid_type": "严格直角瑞士留白网格",
+        "whitespace_pct": 54,
+        "focal_pct": 28,
+        "margin_pct": 11.0
+      },
+      "hero_visual": "标志性的冷调烟灰半透磨砂厚玻璃，透出内部温润精油色泽",
+      "craft_materials": [
+        "半透烟灰磨砂玻璃",
+        "哑光再生灰卡",
+        "极细单色白/黑印刷"
+      ],
+      "aesthetic_takeaway": "彻底打破“天然植萃=绿色牛皮纸”刻板印象，用都会冷灰赋予植物芳疗高级中性感。",
+      "anti_pattern_avoided": "避免了过多草本插图削弱高端现代零售气场。"
+    },
+    {
+      "id": "I05-041",
+      "rank": 41,
+      "project_name": "POLA APEX 定制皮肤科学包装系统",
+      "brand": "POLA",
+      "studio_or_designer": "POLA Design Team",
+      "source_platform": "Red Dot Design Award",
+      "year_or_award": "2025 Red Dot Winner (Brands & Communication)",
+      "region": "Japan",
+      "box_structure": "建筑感渐层圆柱瓶与精密模块外盒",
+      "style_archetype": "个性化高阶科学奢华风",
+      "palette": {
+        "ground_hex": "#F1F0EE",
+        "secondary_hex": "#B4AFA9",
+        "accent_hex": "#4F4640",
+        "ink_hex": "#1E1A18",
+        "ratio": "62:22:8:8"
+      },
+      "typography": {
+        "hierarchy": "清晰 APEX 主标 > 定制皮肤数字编码 > 成分行",
+        "font_style": "当代精准无衬线",
+        "scale_ratio": 1.58
+      },
+      "layout": {
+        "grid_type": "科学档案模块网格",
+        "whitespace_pct": 52,
+        "focal_pct": 30,
+        "margin_pct": 11.0
+      },
+      "hero_visual": "温润中性石色渐变玻璃瓶搭配严密对齐的皮肤定制代码体系",
+      "craft_materials": [
+        "再生环保喷砂玻璃",
+        "极简纸基内托",
+        "精准数码可变码印刷"
+      ],
+      "aesthetic_takeaway": "在高度定制化的万级配方组合中维持如雕塑展览般一致的视觉秩序。",
+      "anti_pattern_avoided": "避免了过度个性化的杂乱配色损害顶级百货专柜调性。"
+    },
+    {
+      "id": "I05-042",
+      "rank": 42,
+      "project_name": "Sulwhasoo 雪花秀月亮瓷瓶润燥精华",
+      "brand": "Sulwhasoo（雪花秀）",
+      "studio_or_designer": "Amorepacific Design Studio",
+      "source_platform": "Global K-Beauty Icon",
+      "year_or_award": "2023–2024 Global Rebrand Icon",
+      "region": "South Korea",
+      "box_structure": "白瓷质感琥珀渐层瓶配温润宣纸触感盒",
+      "style_archetype": "韩系传统白瓷当代转译风",
+      "palette": {
+        "ground_hex": "#F4F0E8",
+        "secondary_hex": "#C86A2E",
+        "accent_hex": "#3B281E",
+        "ink_hex": "#1E1A17",
+        "ratio": "60:24:8:8"
+      },
+      "typography": {
+        "hierarchy": "标志性橙色/棕色现代无衬线 > 留白大面积陶瓷瓶肩",
+        "font_style": "当代优雅人文无衬线",
+        "scale_ratio": 1.6
+      },
+      "layout": {
+        "grid_type": "中心器物极简留白网格",
+        "whitespace_pct": 58,
+        "focal_pct": 28,
+        "margin_pct": 12.0
+      },
+      "hero_visual": "灵感源自朝鲜白瓷月亮罐的圆融瓶肩与暖琥珀人参玻璃折射",
+      "craft_materials": [
+        "高质感哑光陶瓷喷涂玻璃",
+        "温润棉感特种卡纸",
+        "极简压凹工艺"
+      ],
+      "aesthetic_takeaway": "去掉传统厚重金字与繁体药罐标签，保留东方器物神韵并实现国际化年轻化跃升。",
+      "anti_pattern_avoided": "避免了老气中草药金红雕花限制年轻全球受众。"
+    },
+    {
+      "id": "I05-043",
+      "rank": 43,
+      "project_name": "HBN 抗衰亮肤「真功效」冷峻实验室系列",
+      "brand": "HBN",
+      "studio_or_designer": "HBN In-House Brand Design",
+      "source_platform": "A' Design Award / Red Dot",
+      "year_or_award": "A' Design Award Silver & Red Dot Winner",
+      "region": "China",
+      "box_structure": "高阻光真空泵瓶配暗调金属感竖向硬盒",
+      "style_archetype": "硬核成分酸性未来感",
+      "palette": {
+        "ground_hex": "#1D2024",
+        "secondary_hex": "#3C4249",
+        "accent_hex": "#D4A359",
+        "ink_hex": "#F4F2EE",
+        "ratio": "60:22:10:8"
+      },
+      "typography": {
+        "hierarchy": "醒目 HBN 宽体标 > 功效双成分标识 > 实验数据注记",
+        "font_style": "锋利科技无衬线 + 等宽数字",
+        "scale_ratio": 1.65
+      },
+      "layout": {
+        "grid_type": "瑞士工业工程网格",
+        "whitespace_pct": 44,
+        "focal_pct": 36,
+        "margin_pct": 9.5
+      },
+      "hero_visual": "冷峻深曜石与琥珀金/钛银高对比真空包材，凸显视黄醇与熊果苷抗光氧化",
+      "craft_materials": [
+        "高阻隔暗色真空玻璃/泵体",
+        "金属触感特种纸",
+        "哑光局部烫金",
+        "精密击凸"
+      ],
+      "aesthetic_takeaway": "用暗调科学实验室美学精准区隔大众快消国货，稳固“真功效”技术信任。",
+      "anti_pattern_avoided": "避免了平价成分党常见的廉价纯白塑料贴纸感。"
+    },
+    {
+      "id": "I05-044",
+      "rank": 44,
+      "project_name": "UNISKIN 优时颜双圆柱雕塑感精华包装",
+      "brand": "UNISKIN（优时颜）",
+      "studio_or_designer": "UNISKIN In-House Design",
+      "source_platform": "Red Dot Design Award",
+      "year_or_award": "Red Dot Award (Brands & Communication)",
+      "region": "China",
+      "box_structure": "错位双圆柱几何容器配极简冷灰套盒",
+      "style_archetype": "几何雕塑理性护肤风",
+      "palette": {
+        "ground_hex": "#F1F0EE",
+        "secondary_hex": "#C8C6C2",
+        "accent_hex": "#2F353B",
+        "ink_hex": "#191B1E",
+        "ratio": "64:20:8:8"
+      },
+      "typography": {
+        "hierarchy": "垂直对齐品牌标 > 极简医学编号",
+        "font_style": "理性几何无衬线",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "错位几何轴心网格",
+        "whitespace_pct": 54,
+        "focal_pct": 30,
+        "margin_pct": 11.0
+      },
+      "hero_visual": "将双圆柱错位叠加出如当代雕塑般的剪影比例，传递科学分龄理性之美",
+      "craft_materials": [
+        "哑光烤漆玻璃",
+        "电镀铝盖",
+        "FSC 灰白压纹卡纸",
+        "无墨击凸"
+      ],
+      "aesthetic_takeaway": "用极简几何形态差异化建立中国皮肤基因科学品牌的独特轮廓资产。",
+      "anti_pattern_avoided": "避免了千篇一律的公模圆滴管瓶失去记忆点。"
+    },
+    {
+      "id": "I05-045",
+      "rank": 45,
+      "project_name": "Wanqian 万千婉润保湿面霜景德镇梅花瓷罐",
+      "brand": "Wanqian（万千）",
+      "studio_or_designer": "Banwea Brand Design (Shanghai)",
+      "source_platform": "Pentawards / Dieline Feature",
+      "year_or_award": "Pentawards Shortlist / Winner Directory",
+      "region": "China",
+      "box_structure": "开片釉景德镇梅花形陶瓷面霜罐配素白礼盒",
+      "style_archetype": "新中式瓷器器物美学风",
+      "palette": {
+        "ground_hex": "#F2EFE8",
+        "secondary_hex": "#D7DBD6",
+        "accent_hex": "#8B9E94",
+        "ink_hex": "#222522",
+        "ratio": "64:22:8:6"
+      },
+      "typography": {
+        "hierarchy": "器物梅瓣轮廓 > 极细中英小标",
+        "font_style": "雅致现代宋体",
+        "scale_ratio": 1.48
+      },
+      "layout": {
+        "grid_type": "梅花五瓣放射居中网格",
+        "whitespace_pct": 58,
+        "focal_pct": 30,
+        "margin_pct": 12.0
+      },
+      "hero_visual": "以景德镇冰裂开片釉打造梅花轮廓罐体，融合宋瓷触感与当代保湿护肤",
+      "craft_materials": [
+        "景德镇开片釉白瓷",
+        "木质/哑光白内盖",
+        "宣纸纹理无胶盒"
+      ],
+      "aesthetic_takeaway": "不靠龙凤纹样，而是以瓷器釉面与极简花形轮廓完成东方高阶护肤表达。",
+      "anti_pattern_avoided": "避免了廉价转印青花图案与塑料仿瓷质感。"
+    },
+    {
+      "id": "I05-046",
+      "rank": 46,
+      "project_name": "PROYA 珀莱雅红宝石与双抗早C晚A包装体系",
+      "brand": "PROYA（珀莱雅）",
+      "studio_or_designer": "PROYA Design Studio",
+      "source_platform": "ZCOOL / Pentawards Ecosystem",
+      "year_or_award": "C-Beauty Efficacy Benchmark",
+      "region": "China",
+      "box_structure": "渐透厚壁真空按压圆柱瓶配几何烫银盒",
+      "style_archetype": "摩登功效渐变科技风",
+      "palette": {
+        "ground_hex": "#F5F2F0",
+        "secondary_hex": "#8C2232",
+        "accent_hex": "#C87A40",
+        "ink_hex": "#1D1B1A",
+        "ratio": "52:26:14:8"
+      },
+      "typography": {
+        "hierarchy": "品牌标识 > 双抗/红宝石核心中文 > 活性成分行",
+        "font_style": "现代锐利黑体 + 细无衬线英文",
+        "scale_ratio": 1.62
+      },
+      "layout": {
+        "grid_type": "中心对称双段渐层网格",
+        "whitespace_pct": 44,
+        "focal_pct": 34,
+        "margin_pct": 9.5
+      },
+      "hero_visual": "琥珀橙（早C）与酒红（晚A）的高级哑光渐变形成鲜明昼夜功效 CP",
+      "craft_materials": [
+        "渐变喷涂哑光真空瓶",
+        "替换内胆结构",
+        "触感膜特种卡",
+        "细腻哑光烫银"
+      ],
+      "aesthetic_takeaway": "将早C晚A科学护肤公式转译为极易记忆的色彩双生视觉资产。",
+      "anti_pattern_avoided": "避免了传统大众国货过度堆叠卖点金边导致专柜档次受限。"
+    },
+    {
+      "id": "I05-047",
+      "rank": 47,
+      "project_name": "Winona 薇诺娜特护霜纯净医研包装",
+      "brand": "Winona（薇诺娜）",
+      "studio_or_designer": "Winona Brand Design Team",
+      "source_platform": "ZCOOL / Industry Icon",
+      "year_or_award": "China Dermocosmetic Icon",
+      "region": "China",
+      "box_structure": "无菌真空按压软管/尖嘴瓶与白红极简纸盒",
+      "style_archetype": "皮肤学级严谨修护风",
+      "palette": {
+        "ground_hex": "#FFFFFF",
+        "secondary_hex": "#EBF0F2",
+        "accent_hex": "#C82333",
+        "ink_hex": "#1D2429",
+        "ratio": "72:14:8:6"
+      },
+      "typography": {
+        "hierarchy": "经典红标/品牌名 > 敏感肌修护功效词 > 成分数据",
+        "font_style": "高可读临床黑体",
+        "scale_ratio": 1.58
+      },
+      "layout": {
+        "grid_type": "医学处方式左右对齐网格",
+        "whitespace_pct": 52,
+        "focal_pct": 28,
+        "margin_pct": 10.0
+      },
+      "hero_visual": "大面积纯净医研白配克制的红/灰标识条，传递零刺激皮肤科信赖感",
+      "craft_materials": [
+        "阻光真空防回流软管",
+        "哑光纯净白卡",
+        "细微压纹抗菌感膜"
+      ],
+      "aesthetic_takeaway": "以极度克制的医学白底和严谨信息层级赢得敏感肌人群长期安心感。",
+      "anti_pattern_avoided": "避免了花哨高饱和装饰引起过敏肌消费者心理不安。"
+    },
+    {
+      "id": "I05-048",
+      "rank": 48,
+      "project_name": "谷雨光感雪肌节气植萃包装体系",
+      "brand": "谷雨（Grain Rain）",
+      "studio_or_designer": "谷雨视觉设计团队 / 本土合作工作室",
+      "source_platform": "ZCOOL 站酷精选",
+      "year_or_award": "C-Beauty Botanical Benchmark",
+      "region": "China",
+      "box_structure": "温润瓷白磨砂玻璃瓶配节气淡彩压纹盒",
+      "style_archetype": "东方节气植萃清雅风",
+      "palette": {
+        "ground_hex": "#F7F5F0",
+        "secondary_hex": "#DCE3D9",
+        "accent_hex": "#7D9280",
+        "ink_hex": "#252925",
+        "ratio": "64:20:10:6"
+      },
+      "typography": {
+        "hierarchy": "秀丽瘦宋品牌名 > 二十四节气诗意注记 > 成分百分比",
+        "font_style": "定制现代清雅宋体",
+        "scale_ratio": 1.54
+      },
+      "layout": {
+        "grid_type": "东方中轴留白对称网格",
+        "whitespace_pct": 56,
+        "focal_pct": 26,
+        "margin_pct": 11.5
+      },
+      "hero_visual": "融合光甘草定植萃概念与雨后青天白瓷釉光的温润光影渐变",
+      "craft_materials": [
+        "白瓷质感烤漆玻璃",
+        "棉感艺术特种纸",
+        "淡彩击凸节气纹",
+        "哑光烫浅银"
+      ],
+      "aesthetic_takeaway": "将节气人文意境与温和植萃亮白功效自然结合，形成高辨识度新中式护肤语言。",
+      "anti_pattern_avoided": "避免了堆砌古装人物与俗艳红金国潮纹样。"
+    },
+    {
+      "id": "I05-049",
+      "rank": 49,
+      "project_name": "LAN 兰 时光兰花以油养肤禅意瓶",
+      "brand": "LAN（兰）",
+      "studio_or_designer": "LAN Brand Design Team",
+      "source_platform": "ZCOOL 站酷精选",
+      "year_or_award": "Facial Oil Category Icon",
+      "region": "China",
+      "box_structure": "厚壁水滴弧面玻璃油瓶配极简米白抽盒",
+      "style_archetype": "现代东方禅意芳疗风",
+      "palette": {
+        "ground_hex": "#F4EFE6",
+        "secondary_hex": "#D4C2A5",
+        "accent_hex": "#7E6743",
+        "ink_hex": "#26211B",
+        "ratio": "60:22:10:8"
+      },
+      "typography": {
+        "hierarchy": "LAN 宽距衬线 > 雅致中文小标 > 油液色泽视觉",
+        "font_style": "现代人文衬线 + 纤细宋体",
+        "scale_ratio": 1.5
+      },
+      "layout": {
+        "grid_type": "极简留白雕塑中心网格",
+        "whitespace_pct": 58,
+        "focal_pct": 28,
+        "margin_pct": 12.0
+      },
+      "hero_visual": "晶莹金黄色精华油透过厚重曲面玻璃产生琥珀般的温润折射",
+      "craft_materials": [
+        "超白高透厚底玻璃",
+        "防漏定量滴管",
+        "棉质纹理纸盒",
+        "无墨盲压"
+      ],
+      "aesthetic_takeaway": "用克制的东方器物比例放大精华油本身的光泽情绪价值。",
+      "anti_pattern_avoided": "避免了暗沉廉价棕色小瓶掩盖油液金澈质感。"
+    },
+    {
+      "id": "I05-050",
+      "rank": 50,
+      "project_name": "东边野兽 云南灵芝草本疗愈实验包装",
+      "brand": "东边野兽（East West Beauty）",
+      "studio_or_designer": "东边野兽内部创意团队 / 独立共创设计师",
+      "source_platform": "ZCOOL 站酷精选 / Design Media",
+      "year_or_award": "Independent C-Beauty Icon",
+      "region": "China",
+      "box_structure": "深琥珀回收玻璃罐配肌理粗纸环保卡盒",
+      "style_archetype": "在地人文草本实验风",
+      "palette": {
+        "ground_hex": "#E9E3D8",
+        "secondary_hex": "#5E4632",
+        "accent_hex": "#7E3C2B",
+        "ink_hex": "#1E1B18",
+        "ratio": "56:24:10:10"
+      },
+      "typography": {
+        "hierarchy": "杂志感中英混排标题 > 产地经纬度与菌株故事",
+        "font_style": "文艺衬线体 + 现代黑体",
+        "scale_ratio": 1.58
+      },
+      "layout": {
+        "grid_type": "人文期刊非对称网格",
+        "whitespace_pct": 46,
+        "focal_pct": 34,
+        "margin_pct": 10.0
+      },
+      "hero_visual": "如独立出版物般的产地记录标签与泥土陶釉质感容器",
+      "craft_materials": [
+        "高比例再生琥珀玻璃",
+        "含植物纤维肌理特种纸",
+        "大豆油墨印刷",
+        "可复用布袋/纸筒"
+      ],
+      "aesthetic_takeaway": "把护肤包装做成承载西南风土人文与可持续哲学的当代独立杂志。",
+      "anti_pattern_avoided": "避免了中药材土气包装或无灵魂的工业白罐。"
+    }
+  ]
+}

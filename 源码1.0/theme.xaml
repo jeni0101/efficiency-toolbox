@@ -16,7 +16,9 @@
     <CornerRadius x:Key="RadiusSegment">15</CornerRadius>
     <CornerRadius x:Key="RadiusTab">15</CornerRadius>
     <CornerRadius x:Key="RadiusControl">16</CornerRadius>
+    <CornerRadius x:Key="RadiusCard">14</CornerRadius>
     <CornerRadius x:Key="RadiusInner">10</CornerRadius>
+    <CornerRadius x:Key="RadiusField">6</CornerRadius>
 
     <!-- Dimensions & Typography Scale -->
     <sys:Double x:Key="CompactTopBarHeight">44</sys:Double>
@@ -118,8 +120,8 @@
     <!-- Typography & Monochrome Icon Tokens -->
     <SolidColorBrush x:Key="TextPrimaryBrush" Color="#F4F4F5"/>
     <SolidColorBrush x:Key="TextSecondaryBrush" Color="#B4B4BC"/>
-    <SolidColorBrush x:Key="PlaceholderBrush" Color="#9898A2"/>
-    <SolidColorBrush x:Key="TextMutedBrush" Color="#9E9EA8"/>
+    <SolidColorBrush x:Key="PlaceholderBrush" Color="#A6A6B2"/>
+    <SolidColorBrush x:Key="TextMutedBrush" Color="#A8A8B4"/>
     <SolidColorBrush x:Key="TextDisabledBrush" Color="#63636B"/>
 
     <SolidColorBrush x:Key="IconPrimaryBrush" Color="#F4F4F5"/>
@@ -153,6 +155,23 @@
     <SolidColorBrush x:Key="AiPrefillBg" Color="#323236"/>
     <SolidColorBrush x:Key="AiPrefillBorder" Color="#5E5E67"/>
     <SolidColorBrush x:Key="AiPrefillText" Color="#F4F4F5"/>
+
+    <!-- AI Execution Timeline (Obsidian Ultra-Subtle Spine & Monochrome Architectural Nodes) -->
+    <SolidColorBrush x:Key="TimelineRailBrush" Color="#26FFFFFF"/>
+    <SolidColorBrush x:Key="TimelineSeparatorBrush" Color="#14FFFFFF"/>
+    <SolidColorBrush x:Key="TimelineNodeBg" Color="#26262A"/>
+    <SolidColorBrush x:Key="TimelineNodeStrokeSuccess" Color="#9CA3AF"/>
+    <SolidColorBrush x:Key="TimelineNodeFillSuccess" Color="#2C2C32"/>
+    <SolidColorBrush x:Key="TimelineNodeStrokeNeutral" Color="#787886"/>
+    <SolidColorBrush x:Key="TimelineNodeStrokeRunning" Color="#F4F4F5"/>
+    <SolidColorBrush x:Key="TimelineNodeStrokeWarning" Color="#D8AE62"/>
+    <SolidColorBrush x:Key="TimelineNodeStrokeDanger" Color="#DF7872"/>
+    <SolidColorBrush x:Key="TimelineDetailSurfaceBg" Color="#212126"/>
+    <SolidColorBrush x:Key="TimelineRowHoverBg" Color="#2D2D34"/>
+    <SolidColorBrush x:Key="TimelineMediaCardBg" Color="#222227"/>
+    <SolidColorBrush x:Key="TimelineMediaWellBg" Color="#1A1A1F"/>
+    <SolidColorBrush x:Key="TimelineMediaBorderBrush" Color="#1CFFFFFF"/>
+    <SolidColorBrush x:Key="UserMessageBorderBrush" Color="#16FFFFFF"/>
 
     <!-- Toggle, Scrollbar & Backdrop -->
     <SolidColorBrush x:Key="ToggleTrackOffBg" Color="#3A3A40"/>
@@ -307,7 +326,7 @@
             <Setter.Value>
                 <ControlTemplate>
                     <Border Margin="-2"
-                            CornerRadius="12"
+                            CornerRadius="{StaticResource RadiusCard}"
                             BorderThickness="2"
                             BorderBrush="{DynamicResource FocusRingBrush}"
                             Background="Transparent"
@@ -323,7 +342,7 @@
             <Setter.Value>
                 <ControlTemplate>
                     <Border Margin="-2"
-                            CornerRadius="18"
+                            CornerRadius="{StaticResource RadiusButtonPrimary}"
                             BorderThickness="2"
                             BorderBrush="{DynamicResource FocusRingBrush}"
                             Background="Transparent"
@@ -339,7 +358,7 @@
             <Setter.Value>
                 <ControlTemplate>
                     <Border Margin="-2"
-                            CornerRadius="20"
+                            CornerRadius="{StaticResource RadiusButtonPrimary}"
                             BorderThickness="2"
                             BorderBrush="{DynamicResource FocusRingBrush}"
                             Background="Transparent"
@@ -468,7 +487,7 @@
         <Setter Property="Background" Value="{DynamicResource SurfaceBg}"/>
         <Setter Property="BorderBrush" Value="Transparent"/>
         <Setter Property="BorderThickness" Value="0"/>
-        <Setter Property="CornerRadius" Value="16"/>
+        <Setter Property="CornerRadius" Value="{StaticResource RadiusCard}"/>
         <Setter Property="Padding" Value="16"/>
         <Setter Property="SnapsToDevicePixels" Value="True"/>
     </Style>
@@ -477,16 +496,16 @@
         <Setter Property="Background" Value="{DynamicResource SurfaceElevatedBg}"/>
         <Setter Property="BorderBrush" Value="{DynamicResource MenuBorderBrush}"/>
         <Setter Property="BorderThickness" Value="1"/>
-        <Setter Property="CornerRadius" Value="16"/>
+        <Setter Property="CornerRadius" Value="{StaticResource RadiusCard}"/>
         <Setter Property="Padding" Value="16"/>
         <Setter Property="SnapsToDevicePixels" Value="True"/>
     </Style>
 
     <Style x:Key="SubtleCardBorder" TargetType="Border">
-        <Setter Property="Background" Value="{DynamicResource InputBg}"/>
-        <Setter Property="BorderBrush" Value="Transparent"/>
-        <Setter Property="BorderThickness" Value="0"/>
-        <Setter Property="CornerRadius" Value="16"/>
+        <Setter Property="Background" Value="{DynamicResource SurfaceElevatedBg}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderBrushSubtle}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="{StaticResource RadiusCard}"/>
         <Setter Property="Padding" Value="12"/>
         <Setter Property="SnapsToDevicePixels" Value="True"/>
     </Style>
@@ -496,7 +515,7 @@
         <Setter Property="Background" Value="{DynamicResource ComposerBg}"/>
         <Setter Property="BorderBrush" Value="{DynamicResource ComposerBorderBrush}"/>
         <Setter Property="BorderThickness" Value="1"/>
-        <Setter Property="CornerRadius" Value="19"/>
+        <Setter Property="CornerRadius" Value="{StaticResource RadiusComposer}"/>
         <Setter Property="Padding" Value="14,3,5,3"/>
         <Setter Property="SnapsToDevicePixels" Value="True"/>
         <Style.Triggers>
@@ -512,7 +531,7 @@
     <Style x:Key="UserMessageBubble" TargetType="Border">
         <Setter Property="Background" Value="{DynamicResource UserMessageBg}"/>
         <Setter Property="BorderThickness" Value="0"/>
-        <Setter Property="CornerRadius" Value="16"/>
+        <Setter Property="CornerRadius" Value="{StaticResource RadiusCard}"/>
         <Setter Property="Padding" Value="14,9"/>
         <Setter Property="SnapsToDevicePixels" Value="True"/>
     </Style>
@@ -521,7 +540,7 @@
         <Setter Property="Height" Value="34"/>
         <Setter Property="Background" Value="{DynamicResource CanvasToolBg}"/>
         <Setter Property="BorderThickness" Value="0"/>
-        <Setter Property="CornerRadius" Value="17"/>
+        <Setter Property="CornerRadius" Value="{StaticResource RadiusButtonPrimary}"/>
         <Setter Property="Padding" Value="6,0"/>
         <Setter Property="SnapsToDevicePixels" Value="True"/>
     </Style>
@@ -551,7 +570,7 @@
         <Setter Property="Background" Value="{DynamicResource HoverBg}"/>
         <Setter Property="BorderBrush" Value="Transparent"/>
         <Setter Property="BorderThickness" Value="0"/>
-        <Setter Property="CornerRadius" Value="8"/>
+        <Setter Property="CornerRadius" Value="{StaticResource RadiusPanel}"/>
         <Setter Property="Padding" Value="6,1"/>
         <Setter Property="VerticalAlignment" Value="Center"/>
     </Style>
@@ -578,19 +597,19 @@
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
                     <Border x:Name="face"
-                            CornerRadius="16"
+                            CornerRadius="{StaticResource RadiusControl}"
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
                             SnapsToDevicePixels="True">
                         <Grid>
                             <Border x:Name="hoverLayer"
-                                    CornerRadius="16"
+                                    CornerRadius="{StaticResource RadiusControl}"
                                     Background="{DynamicResource SecondaryBtnHoverBg}"
                                     Opacity="0"
                                     IsHitTestVisible="False"/>
                             <Border x:Name="pressLayer"
-                                    CornerRadius="16"
+                                    CornerRadius="{StaticResource RadiusControl}"
                                     Background="{DynamicResource SecondaryBtnPressedBg}"
                                     Opacity="0"
                                     IsHitTestVisible="False"/>
@@ -650,7 +669,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
                     <Border x:Name="face"
-                            CornerRadius="18"
+                            CornerRadius="{StaticResource RadiusButtonPrimary}"
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
@@ -691,7 +710,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
                     <Border x:Name="face"
-                            CornerRadius="16"
+                            CornerRadius="{StaticResource RadiusControl}"
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
@@ -753,7 +772,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
                     <Border x:Name="face"
-                            CornerRadius="18"
+                            CornerRadius="{StaticResource RadiusButtonPrimary}"
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
@@ -798,7 +817,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
                     <Border x:Name="face"
-                            CornerRadius="16"
+                            CornerRadius="{StaticResource RadiusControl}"
                             Background="{TemplateBinding Background}"
                             Padding="{TemplateBinding Padding}"
                             SnapsToDevicePixels="True">
@@ -850,7 +869,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
                     <Border x:Name="face"
-                            CornerRadius="10"
+                            CornerRadius="{StaticResource RadiusInner}"
                             Background="{TemplateBinding Background}"
                             Padding="{TemplateBinding Padding}"
                             SnapsToDevicePixels="True">
@@ -877,6 +896,241 @@
         </Setter>
     </Style>
 
+    <!-- Refined AI Execution Timeline Interactive Micro-Controls (Quiet Default, Tactile Hover) -->
+    <Style x:Key="TimelineHeaderRowButton" TargetType="Button">
+        <Setter Property="FontFamily" Value="{DynamicResource UiFontFamily}"/>
+        <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>
+        <Setter Property="TextOptions.TextRenderingMode" Value="ClearType"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Height" Value="23"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="FontWeight" Value="Medium"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Padding" Value="5,0,5,0"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}"/>
+        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="FocusVisualStyle" Value="{StaticResource FocusRingStyle}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="face"
+                            CornerRadius="6"
+                            Background="{TemplateBinding Background}"
+                            Padding="{TemplateBinding Padding}"
+                            SnapsToDevicePixels="True">
+                        <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                          TextElement.Foreground="{TemplateBinding Foreground}"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="face" Property="Background" Value="{DynamicResource TimelineRowHoverBg}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="face" Property="Background" Value="{DynamicResource ActiveBg}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="TimelineMicroButton" TargetType="Button">
+        <Setter Property="FontFamily" Value="{DynamicResource UiFontFamily}"/>
+        <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>
+        <Setter Property="TextOptions.TextRenderingMode" Value="ClearType"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Height" Value="20"/>
+        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="FontWeight" Value="Normal"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Padding" Value="6,0,5,0"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}"/>
+        <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="FocusVisualStyle" Value="{StaticResource FocusRingStyle}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="face"
+                            CornerRadius="5"
+                            Background="{TemplateBinding Background}"
+                            Padding="{TemplateBinding Padding}"
+                            SnapsToDevicePixels="True">
+                        <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                          TextElement.Foreground="{TemplateBinding Foreground}"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="face" Property="Background" Value="{DynamicResource TimelineRowHoverBg}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="face" Property="Background" Value="{DynamicResource ActiveBg}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="TimelineActionLinkButton" TargetType="Button">
+        <Setter Property="FontFamily" Value="{DynamicResource UiFontFamily}"/>
+        <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>
+        <Setter Property="TextOptions.TextRenderingMode" Value="ClearType"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Height" Value="21"/>
+        <Setter Property="FontSize" Value="11.5"/>
+        <Setter Property="FontWeight" Value="Normal"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Padding" Value="5,0,6,0"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}"/>
+        <Setter Property="HorizontalContentAlignment" Value="Left"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="FocusVisualStyle" Value="{StaticResource FocusRingStyle}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="face"
+                            CornerRadius="5"
+                            Background="{TemplateBinding Background}"
+                            Padding="{TemplateBinding Padding}"
+                            SnapsToDevicePixels="True">
+                        <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                          TextElement.Foreground="{TemplateBinding Foreground}"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="face" Property="Background" Value="{DynamicResource TimelineRowHoverBg}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="face" Property="Background" Value="{DynamicResource ActiveBg}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Floating Centered Scroll-To-Bottom Pill (Elevated Surface, Never Clashes With Timeline Chrome) -->
+    <Style x:Key="TimelineScrollToBottomPill" TargetType="Button">
+        <Setter Property="FontFamily" Value="{DynamicResource UiFontFamily}"/>
+        <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>
+        <Setter Property="TextOptions.TextRenderingMode" Value="ClearType"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Height" Value="26"/>
+        <Setter Property="FontSize" Value="11.5"/>
+        <Setter Property="FontWeight" Value="Normal"/>
+        <Setter Property="Background" Value="{DynamicResource SurfaceElevatedBg}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource MenuBorderBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Padding" Value="10,0,10,0"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}"/>
+        <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="FocusVisualStyle" Value="{StaticResource PillFocusRingStyle}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="face"
+                            CornerRadius="13"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            Padding="{TemplateBinding Padding}"
+                            SnapsToDevicePixels="True">
+                        <Border.Effect>
+                            <DropShadowEffect BlurRadius="10" ShadowDepth="2" Direction="270" Opacity="0.22" Color="{DynamicResource ShadowColor}"/>
+                        </Border.Effect>
+                        <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                          TextElement.Foreground="{TemplateBinding Foreground}"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="face" Property="Background" Value="{DynamicResource HoverBg}"/>
+                            <Setter TargetName="face" Property="BorderBrush" Value="{DynamicResource BorderBrushStrong}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="face" Property="Background" Value="{DynamicResource ActiveBg}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Architectural Inspector Toolbar Button (H=28, R=6, Quiet Default -> Subtle Bordered Hover) -->
+    <Style x:Key="InspectorToolbarButton" TargetType="Button">
+        <Setter Property="FontFamily" Value="{DynamicResource UiFontFamily}"/>
+        <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>
+        <Setter Property="TextOptions.TextRenderingMode" Value="ClearType"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Height" Value="28"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="FontWeight" Value="Normal"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderBrush" Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Padding" Value="9,0"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}"/>
+        <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="FocusVisualStyle" Value="{StaticResource FocusRingStyle}"/>
+        <Setter Property="SnapsToDevicePixels" Value="True"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="face"
+                            CornerRadius="{StaticResource RadiusField}"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            Padding="{TemplateBinding Padding}"
+                            SnapsToDevicePixels="True">
+                        <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                          TextElement.Foreground="{TemplateBinding Foreground}"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="face" Property="Background" Value="{DynamicResource HoverBg}"/>
+                            <Setter TargetName="face" Property="BorderBrush" Value="{DynamicResource BorderBrushSubtle}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="face" Property="Background" Value="{DynamicResource ActiveBg}"/>
+                            <Setter TargetName="face" Property="BorderBrush" Value="{DynamicResource BorderBrushStrong}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
+                        </Trigger>
+                        <Trigger Property="Tag" Value="Active">
+                            <Setter TargetName="face" Property="Background" Value="{DynamicResource SelectedBg}"/>
+                            <Setter TargetName="face" Property="BorderBrush" Value="{DynamicResource BorderBrushSubtle}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
+                            <Setter Property="FontWeight" Value="Medium"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="face" Property="Opacity" Value="0.42"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
     <!-- Danger Pill Buttons (Guaranteed Contrast with TextOnDangerBrush in Both Dark & Light) -->
     <Style x:Key="DangerButton" TargetType="Button">
         <Setter Property="FontFamily" Value="{DynamicResource UiFontFamily}"/>
@@ -895,7 +1149,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
                     <Border x:Name="face"
-                            CornerRadius="16"
+                            CornerRadius="{StaticResource RadiusControl}"
                             Background="{TemplateBinding Background}"
                             SnapsToDevicePixels="True">
                         <ContentPresenter Margin="{TemplateBinding Padding}"
@@ -929,7 +1183,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
                     <Border x:Name="face"
-                            CornerRadius="18"
+                            CornerRadius="{StaticResource RadiusButtonPrimary}"
                             Background="{TemplateBinding Background}"
                             SnapsToDevicePixels="True">
                         <ContentPresenter Margin="{TemplateBinding Padding}"
@@ -958,7 +1212,7 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
-                    <Border x:Name="face" CornerRadius="16" Background="Transparent" Padding="{TemplateBinding Padding}">
+                    <Border x:Name="face" CornerRadius="{StaticResource RadiusControl}" Background="Transparent" Padding="{TemplateBinding Padding}">
                         <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" TextElement.Foreground="{TemplateBinding Foreground}"/>
                     </Border>
                     <ControlTemplate.Triggers>
@@ -993,7 +1247,7 @@
                 <ControlTemplate TargetType="Button">
                     <Border x:Name="circle"
                             Width="28" Height="28"
-                            CornerRadius="14"
+                            CornerRadius="{StaticResource RadiusCard}"
                             Background="{TemplateBinding Background}"
                             SnapsToDevicePixels="True">
                         <ContentPresenter x:Name="glyphHost"
@@ -1037,7 +1291,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
                     <Border x:Name="face"
-                            CornerRadius="16"
+                            CornerRadius="{StaticResource RadiusControl}"
                             Background="{TemplateBinding Background}"
                             SnapsToDevicePixels="True">
                         <ContentPresenter HorizontalAlignment="Center"
@@ -1081,7 +1335,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
                     <Border x:Name="face"
-                            CornerRadius="17"
+                            CornerRadius="{StaticResource RadiusButtonPrimary}"
                             Background="{TemplateBinding Background}"
                             SnapsToDevicePixels="True">
                         <ContentPresenter HorizontalAlignment="Center"
@@ -1122,7 +1376,7 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
-                    <Border x:Name="face" CornerRadius="16" Background="{TemplateBinding Background}" SnapsToDevicePixels="True">
+                    <Border x:Name="face" CornerRadius="{StaticResource RadiusControl}" Background="{TemplateBinding Background}" SnapsToDevicePixels="True">
                         <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" TextElement.Foreground="{TemplateBinding Foreground}"/>
                     </Border>
                     <ControlTemplate.Triggers>
@@ -1143,7 +1397,7 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
-                    <Border x:Name="face" CornerRadius="16" Background="{TemplateBinding Background}" SnapsToDevicePixels="True">
+                    <Border x:Name="face" CornerRadius="{StaticResource RadiusControl}" Background="{TemplateBinding Background}" SnapsToDevicePixels="True">
                         <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" TextElement.Foreground="{TemplateBinding Foreground}"/>
                     </Border>
                     <ControlTemplate.Triggers>
@@ -1182,7 +1436,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
                     <Border x:Name="pill"
-                            CornerRadius="15"
+                            CornerRadius="{StaticResource RadiusSegment}"
                             Background="{TemplateBinding Background}"
                             Padding="{TemplateBinding Padding}"
                             SnapsToDevicePixels="True">
@@ -1224,7 +1478,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
                     <Border x:Name="face"
-                            CornerRadius="14"
+                            CornerRadius="{StaticResource RadiusCard}"
                             Background="{TemplateBinding Background}"
                             Padding="{TemplateBinding Padding}"
                             SnapsToDevicePixels="True">
@@ -1262,7 +1516,7 @@
                     <Border x:Name="Tile"
                             Background="{DynamicResource InputBg}"
                             BorderThickness="0"
-                            CornerRadius="16"
+                            CornerRadius="{StaticResource RadiusControl}"
                             Padding="14,12"
                             SnapsToDevicePixels="True">
                         <ContentPresenter/>
@@ -1300,7 +1554,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
                     <Border x:Name="Tab"
-                            CornerRadius="18"
+                            CornerRadius="{StaticResource RadiusButtonPrimary}"
                             Padding="{TemplateBinding Padding}"
                             Background="{TemplateBinding Background}"
                             SnapsToDevicePixels="True">
@@ -1341,7 +1595,7 @@
                     <Grid Width="36" Height="36" Background="Transparent" SnapsToDevicePixels="True">
                         <Border x:Name="circleBg"
                                 Width="34" Height="34"
-                                CornerRadius="17"
+                                CornerRadius="{StaticResource RadiusButtonPrimary}"
                                 Background="{TemplateBinding Background}"
                                 HorizontalAlignment="Center"
                                 VerticalAlignment="Center"/>
@@ -1397,7 +1651,7 @@
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="16"
+                            CornerRadius="{StaticResource RadiusControl}"
                             SnapsToDevicePixels="True">
                         <Grid>
                             <Grid.ColumnDefinitions>
@@ -1529,6 +1783,66 @@
         <Setter Property="AcceptsReturn" Value="True"/>
     </Style>
 
+    <!-- Architectural Inspector Inputs (Unified R=6, H=30, Crisp 1px Border & Focus Ring) -->
+    <Style x:Key="InspectorTextBox" TargetType="TextBox">
+        <Setter Property="FontFamily" Value="{DynamicResource UiFontFamily}"/>
+        <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>
+        <Setter Property="TextOptions.TextRenderingMode" Value="ClearType"/>
+        <Setter Property="Height" Value="30"/>
+        <Setter Property="FontSize" Value="12.5"/>
+        <Setter Property="Padding" Value="9,0"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="Background" Value="{DynamicResource InputBg}"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
+        <Setter Property="CaretBrush" Value="{DynamicResource TextPrimaryBrush}"/>
+        <Setter Property="SelectionBrush" Value="{DynamicResource SelectedBg}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderBrushSubtle}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="SnapsToDevicePixels" Value="True"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TextBox">
+                    <Border x:Name="frame"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{StaticResource RadiusField}"
+                            SnapsToDevicePixels="True">
+                        <ScrollViewer x:Name="PART_ContentHost"
+                                      Margin="0"
+                                      VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="frame" Property="Background" Value="{DynamicResource InputFocusBg}"/>
+                            <Setter TargetName="frame" Property="BorderBrush" Value="{DynamicResource BorderBrushStrong}"/>
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="frame" Property="Background" Value="{DynamicResource InputFocusBg}"/>
+                            <Setter TargetName="frame" Property="BorderBrush" Value="{DynamicResource FocusRingBrush}"/>
+                        </Trigger>
+                        <Trigger Property="Tag" Value="Error">
+                            <Setter TargetName="frame" Property="BorderBrush" Value="{DynamicResource DangerBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.45"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="InspectorMultilineTextBox" TargetType="TextBox" BasedOn="{StaticResource InspectorTextBox}">
+        <Setter Property="Height" Value="Auto"/>
+        <Setter Property="MinHeight" Value="68"/>
+        <Setter Property="Padding" Value="10,8"/>
+        <Setter Property="VerticalContentAlignment" Value="Top"/>
+        <Setter Property="TextWrapping" Value="Wrap"/>
+        <Setter Property="AcceptsReturn" Value="True"/>
+    </Style>
+
     <!-- Transparent Inner TextBox for the 7.0 Capsule Composer (00-输入框原图.png) -->
     <Style x:Key="ComposerTextBox" TargetType="TextBox">
         <Setter Property="FontFamily" Value="{DynamicResource UiFontFamily}"/>
@@ -1612,7 +1926,7 @@
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="16"
+                            CornerRadius="{StaticResource RadiusControl}"
                             SnapsToDevicePixels="True">
                         <Grid>
                             <Grid.ColumnDefinitions>
@@ -1704,7 +2018,7 @@
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="16"
+                            CornerRadius="{StaticResource RadiusControl}"
                             SnapsToDevicePixels="True">
                         <ScrollViewer x:Name="PART_ContentHost"
                                       VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
@@ -1879,13 +2193,13 @@
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Background="Transparent">
                         <Border x:Name="track"
                                 Width="36" Height="20"
-                                CornerRadius="10"
+                                CornerRadius="{StaticResource RadiusInner}"
                                 Background="{DynamicResource ToggleTrackOffBg}"
                                 VerticalAlignment="Center"
                                 SnapsToDevicePixels="True">
                             <Grid>
                                 <Border x:Name="trackOn"
-                                        CornerRadius="10"
+                                        CornerRadius="{StaticResource RadiusInner}"
                                         Background="{DynamicResource ToggleTrackOnBg}"
                                         Opacity="0"/>
                                 <Ellipse x:Name="thumb"
@@ -1944,13 +2258,13 @@
                         <Border x:Name="track"
                                 Grid.Column="1"
                                 Width="36" Height="20"
-                                CornerRadius="10"
+                                CornerRadius="{StaticResource RadiusInner}"
                                 Background="{DynamicResource ToggleTrackOffBg}"
                                 VerticalAlignment="Center"
                                 SnapsToDevicePixels="True">
                             <Grid>
                                 <Border x:Name="trackOn"
-                                        CornerRadius="10"
+                                        CornerRadius="{StaticResource RadiusInner}"
                                         Background="{DynamicResource ToggleTrackOnBg}"
                                         Opacity="0"/>
                                 <Ellipse x:Name="thumb"
@@ -1992,9 +2306,9 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ToggleButton">
-                    <Border x:Name="track" Width="36" Height="20" CornerRadius="10" Background="{DynamicResource ToggleTrackOffBg}">
+                    <Border x:Name="track" Width="36" Height="20" CornerRadius="{StaticResource RadiusInner}" Background="{DynamicResource ToggleTrackOffBg}">
                         <Grid>
-                            <Border x:Name="trackOn" CornerRadius="10" Background="{DynamicResource ToggleTrackOnBg}" Opacity="0"/>
+                            <Border x:Name="trackOn" CornerRadius="{StaticResource RadiusInner}" Background="{DynamicResource ToggleTrackOnBg}" Opacity="0"/>
                             <Ellipse x:Name="thumb" Width="16" Height="16" Margin="2,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" Fill="{DynamicResource ToggleThumbBrush}">
                                 <Ellipse.RenderTransform>
                                     <TranslateTransform X="0"/>
@@ -2025,7 +2339,7 @@
         <Setter Property="Background" Value="{DynamicResource SegmentTrackBg}"/>
         <Setter Property="BorderBrush" Value="{DynamicResource DividerBrush}"/>
         <Setter Property="BorderThickness" Value="1"/>
-        <Setter Property="CornerRadius" Value="16"/>
+        <Setter Property="CornerRadius" Value="{StaticResource RadiusControl}"/>
         <Setter Property="Padding" Value="2"/>
         <Setter Property="MinHeight" Value="32"/>
         <Setter Property="SnapsToDevicePixels" Value="True"/>
@@ -2047,9 +2361,9 @@
             <Setter.Value>
                 <ControlTemplate TargetType="RadioButton">
                     <Grid Background="Transparent" SnapsToDevicePixels="True">
-                        <Border x:Name="hoverBg" CornerRadius="14" Background="{DynamicResource HoverBg}" Opacity="0" IsHitTestVisible="False"/>
+                        <Border x:Name="hoverBg" CornerRadius="{StaticResource RadiusCard}" Background="{DynamicResource HoverBg}" Opacity="0" IsHitTestVisible="False"/>
                         <Border x:Name="activePill"
-                                CornerRadius="14"
+                                CornerRadius="{StaticResource RadiusCard}"
                                 Background="{DynamicResource SegmentActiveBg}"
                                 Opacity="0"
                                 IsHitTestVisible="False"/>
@@ -2096,7 +2410,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="RadioButton">
                     <Grid Background="Transparent" SnapsToDevicePixels="True">
-                        <Border x:Name="hoverBg" CornerRadius="14" Background="{DynamicResource HoverBg}" Opacity="0" IsHitTestVisible="False"/>
+                        <Border x:Name="hoverBg" CornerRadius="{StaticResource RadiusCard}" Background="{DynamicResource HoverBg}" Opacity="0" IsHitTestVisible="False"/>
                         <ContentPresenter Margin="{TemplateBinding Padding}"
                                           VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
                                           HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
@@ -2136,8 +2450,8 @@
             <Setter.Value>
                 <ControlTemplate TargetType="RadioButton">
                     <Grid Background="Transparent" SnapsToDevicePixels="True">
-                        <Border x:Name="hoverBg" CornerRadius="15" Background="{DynamicResource HoverBg}" Opacity="0" IsHitTestVisible="False"/>
-                        <Border x:Name="activePill" CornerRadius="15" Background="{DynamicResource SelectedBg}" Opacity="0" IsHitTestVisible="False"/>
+                        <Border x:Name="hoverBg" CornerRadius="{StaticResource RadiusSegment}" Background="{DynamicResource HoverBg}" Opacity="0" IsHitTestVisible="False"/>
+                        <Border x:Name="activePill" CornerRadius="{StaticResource RadiusSegment}" Background="{DynamicResource SelectedBg}" Opacity="0" IsHitTestVisible="False"/>
                         <ContentPresenter Margin="{TemplateBinding Padding}"
                                           HorizontalAlignment="Center"
                                           VerticalAlignment="Center"
@@ -2218,7 +2532,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="RadioButton">
                     <Border x:Name="pill"
-                            CornerRadius="15"
+                            CornerRadius="{StaticResource RadiusSegment}"
                             Background="Transparent"
                             Padding="{TemplateBinding Padding}"
                             SnapsToDevicePixels="True">
@@ -2257,7 +2571,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="RadioButton">
                     <Border x:Name="Tab"
-                            CornerRadius="17"
+                            CornerRadius="{StaticResource RadiusButtonPrimary}"
                             Padding="12,0"
                             Background="Transparent"
                             SnapsToDevicePixels="True">
@@ -2294,7 +2608,7 @@
                     <Grid Width="36" Height="36" Background="Transparent" SnapsToDevicePixels="True">
                         <Border x:Name="Tab"
                                 Width="34" Height="34"
-                                CornerRadius="17"
+                                CornerRadius="{StaticResource RadiusButtonPrimary}"
                                 Background="Transparent"/>
                         <ContentPresenter VerticalAlignment="Center"
                                           HorizontalAlignment="Center"
@@ -2344,7 +2658,7 @@
                                             Background="{DynamicResource InputBg}"
                                             BorderThickness="2"
                                             BorderBrush="Transparent"
-                                            CornerRadius="16"
+                                            CornerRadius="{StaticResource RadiusControl}"
                                             SnapsToDevicePixels="True">
                                         <Path x:Name="arrow"
                                               Data="M0,0 L4,4 8,0"
@@ -2383,7 +2697,7 @@
                         </ToggleButton>
 
                         <Border x:Name="stateRing"
-                                CornerRadius="16"
+                                CornerRadius="{StaticResource RadiusControl}"
                                 BorderThickness="1.5"
                                 BorderBrush="Transparent"
                                 IsHitTestVisible="False"/>
@@ -2405,7 +2719,7 @@
                                PopupAnimation="None"
                                Focusable="False">
                             <Border x:Name="dropFrame"
-                                    CornerRadius="16"
+                                    CornerRadius="{StaticResource RadiusControl}"
                                     Margin="6,0,6,8"
                                     MinWidth="{TemplateBinding ActualWidth}"
                                     MaxHeight="{TemplateBinding MaxDropDownHeight}"
@@ -2448,6 +2762,132 @@
         <Setter Property="FontSize" Value="12"/>
     </Style>
 
+    <!-- Architectural Inspector ComboBox (Unified R=6, H=30, Matching InspectorTextBox) -->
+    <Style x:Key="InspectorComboBox" TargetType="ComboBox">
+        <Setter Property="FontFamily" Value="{DynamicResource UiFontFamily}"/>
+        <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>
+        <Setter Property="TextOptions.TextRenderingMode" Value="ClearType"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Height" Value="30"/>
+        <Setter Property="FontSize" Value="12.5"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
+        <Setter Property="Background" Value="{DynamicResource InputBg}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderBrushSubtle}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="MaxDropDownHeight" Value="280"/>
+        <Setter Property="FocusVisualStyle" Value="{StaticResource FocusRingStyle}"/>
+        <Setter Property="SnapsToDevicePixels" Value="True"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ComboBox">
+                    <Grid>
+                        <ToggleButton x:Name="PART_Toggle"
+                                      Focusable="False"
+                                      ClickMode="Press"
+                                      IsChecked="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}">
+                            <ToggleButton.Template>
+                                <ControlTemplate TargetType="ToggleButton">
+                                    <Border x:Name="wrap"
+                                            Background="{DynamicResource InputBg}"
+                                            BorderThickness="1"
+                                            BorderBrush="{DynamicResource BorderBrushSubtle}"
+                                            CornerRadius="{StaticResource RadiusField}"
+                                            SnapsToDevicePixels="True">
+                                        <Path x:Name="arrow"
+                                              Data="M0,0 L4,4 8,0"
+                                              Stroke="{DynamicResource IconDefaultBrush}"
+                                              StrokeThickness="1.35"
+                                              StrokeStartLineCap="Round"
+                                              StrokeEndLineCap="Round"
+                                              StrokeLineJoin="Round"
+                                              HorizontalAlignment="Right"
+                                              VerticalAlignment="Center"
+                                              Margin="0,0,10,0"
+                                              RenderTransformOrigin="0.5,0.5">
+                                            <Path.RenderTransform>
+                                                <RotateTransform Angle="0"/>
+                                            </Path.RenderTransform>
+                                        </Path>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="wrap" Property="Background" Value="{DynamicResource InputFocusBg}"/>
+                                            <Setter TargetName="wrap" Property="BorderBrush" Value="{DynamicResource BorderBrushStrong}"/>
+                                            <Setter TargetName="arrow" Property="Stroke" Value="{DynamicResource IconPrimaryBrush}"/>
+                                        </Trigger>
+                                        <Trigger Property="IsChecked" Value="True">
+                                            <Setter TargetName="wrap" Property="BorderBrush" Value="{DynamicResource FocusRingBrush}"/>
+                                            <Setter TargetName="wrap" Property="Background" Value="{DynamicResource InputFocusBg}"/>
+                                            <Setter TargetName="arrow" Property="Stroke" Value="{DynamicResource IconPrimaryBrush}"/>
+                                            <Setter TargetName="arrow" Property="RenderTransform">
+                                                <Setter.Value>
+                                                    <RotateTransform Angle="180"/>
+                                                </Setter.Value>
+                                            </Setter>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </ToggleButton.Template>
+                        </ToggleButton>
+
+                        <Border x:Name="stateRing"
+                                CornerRadius="{StaticResource RadiusField}"
+                                BorderThickness="1"
+                                BorderBrush="Transparent"
+                                IsHitTestVisible="False"/>
+
+                        <ContentPresenter Margin="9,0,26,0"
+                                          IsHitTestVisible="False"
+                                          VerticalAlignment="Center"
+                                          HorizontalAlignment="Left"
+                                          Content="{TemplateBinding SelectionBoxItem}"
+                                          ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                          ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}"
+                                          TextElement.Foreground="{TemplateBinding Foreground}"/>
+
+                        <Popup x:Name="PART_Popup"
+                               Placement="Bottom"
+                               VerticalOffset="4"
+                               IsOpen="{TemplateBinding IsDropDownOpen}"
+                               AllowsTransparency="True"
+                               PopupAnimation="None"
+                               Focusable="False">
+                            <Border x:Name="dropFrame"
+                                    CornerRadius="{StaticResource RadiusPanel}"
+                                    Margin="4,0,4,6"
+                                    MinWidth="{TemplateBinding ActualWidth}"
+                                    MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                                    Background="{DynamicResource MenuBg}"
+                                    Padding="4"
+                                    BorderBrush="{DynamicResource MenuBorderBrush}"
+                                    BorderThickness="1"
+                                    SnapsToDevicePixels="True">
+                                <Border.Effect>
+                                    <DropShadowEffect BlurRadius="14" ShadowDepth="3" Direction="270" Opacity="0.22" Color="{DynamicResource ShadowColor}"/>
+                                </Border.Effect>
+                                <ScrollViewer VerticalScrollBarVisibility="Auto"
+                                              HorizontalScrollBarVisibility="Disabled">
+                                    <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained"/>
+                                </ScrollViewer>
+                            </Border>
+                        </Popup>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                            <Setter TargetName="stateRing" Property="BorderBrush" Value="{DynamicResource FocusRingBrush}"/>
+                        </Trigger>
+                        <Trigger Property="Tag" Value="Error">
+                            <Setter TargetName="stateRing" Property="BorderBrush" Value="{DynamicResource DangerBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.45"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
     <Style TargetType="ComboBoxItem">
         <Setter Property="FontFamily" Value="{DynamicResource UiFontFamily}"/>
         <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>
@@ -2463,7 +2903,7 @@
                     <Border x:Name="op"
                             Padding="{TemplateBinding Padding}"
                             Background="Transparent"
-                            CornerRadius="10"
+                            CornerRadius="{StaticResource RadiusInner}"
                             SnapsToDevicePixels="True">
                         <Grid>
                             <Grid.ColumnDefinitions>
@@ -2540,7 +2980,7 @@
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="16"
+                            CornerRadius="{StaticResource RadiusControl}"
                             Padding="{TemplateBinding Padding}"
                             SnapsToDevicePixels="True">
                         <Border.Effect>
@@ -2567,7 +3007,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="MenuItem">
                     <Border x:Name="itemBg"
-                            CornerRadius="10"
+                            CornerRadius="{StaticResource RadiusInner}"
                             Background="Transparent"
                             Padding="{TemplateBinding Padding}"
                             SnapsToDevicePixels="True">
@@ -2637,7 +3077,7 @@
                                         Background="{DynamicResource MenuBg}"
                                         BorderBrush="{DynamicResource MenuBorderBrush}"
                                         BorderThickness="1"
-                                        CornerRadius="16"
+                                        CornerRadius="{StaticResource RadiusControl}"
                                         Padding="6">
                                     <Border.Effect>
                                         <DropShadowEffect BlurRadius="14" ShadowDepth="3" Direction="270" Opacity="0.22" Color="{DynamicResource ShadowColor}"/>
@@ -2680,7 +3120,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="ListBoxItem">
                     <Border x:Name="r"
-                            CornerRadius="16"
+                            CornerRadius="{StaticResource RadiusControl}"
                             Margin="0,2"
                             Background="Transparent"
                             Padding="12,8"
@@ -2853,7 +3293,7 @@
                     <Border Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="10"
+                            CornerRadius="{StaticResource RadiusInner}"
                             Padding="{TemplateBinding Padding}"
                             Margin="4"
                             SnapsToDevicePixels="True">

@@ -2750,27 +2750,87 @@ namespace Toolbox.Dieline
             }
             else if (fam == DielineStyleId.LidBase && net.Parts.Count >= 2)
             {
+                // Parts[0] = Outer Base ("底托"), Parts[1] = Top Lid ("上盖"), Parts[2..N] = Inner Sub-Boxes (e.g. N13 6 sub-boxes)
+                DielinePart basePart = net.Parts[0];
                 DielinePart lidPart = net.Parts[1];
+
                 double lfx = lidPart.Face.X - offsetX;
                 double lfy = lidPart.Face.Y - offsetY;
                 double lfw = lidPart.Face.Width;
                 double lfh = lidPart.Face.Height;
-                double lidH = spec.Lid > 0 ? spec.Lid : effH * 0.6;
+                double lidWallTop = Math.Max(0.0, lidPart.Face.Top - lidPart.Bounds.Top);
+                double lidWallBottom = Math.Max(0.0, lidPart.Bounds.Bottom - lidPart.Face.Bottom);
+                double lidWallLeft = Math.Max(0.0, lidPart.Face.Left - lidPart.Bounds.Left);
+                double lidWallRight = Math.Max(0.0, lidPart.Bounds.Right - lidPart.Face.Right);
+                double fallbackLidH = spec.Lid > 0 ? spec.Lid : effH * 0.6;
+                if (lidWallTop < 4.0) lidWallTop = fallbackLidH;
+                if (lidWallBottom < 4.0) lidWallBottom = fallbackLidH;
+                if (lidWallLeft < 4.0) lidWallLeft = fallbackLidH;
+                if (lidWallRight < 4.0) lidWallRight = fallbackLidH;
 
-                AddZoneClamped(zones, "front", "上盖主面 · 正面", lfx, lfy, lfw, lfh, "front", flatW, flatH);
-                AddZoneClamped(zones, "top", "上盖前侧边", lfx, lfy + lfh, lfw, lidH, "top", flatW, flatH);
-                AddZoneClamped(zones, "back", "上盖后侧边", lfx, lfy - lidH, lfw, lidH, "back", flatW, flatH);
-                AddZoneClamped(zones, "left", "上盖左侧边", lfx - lidH, lfy, lidH, lfh, "left", flatW, flatH);
-                AddZoneClamped(zones, "right", "上盖右侧边", lfx + lfw, lfy, lidH, lfh, "right", flatW, flatH);
-                AddZoneClamped(zones, "bottom", "底托主面", fx, fy, fw, fh, "bottom", flatW, flatH);
+                // Top Lid main hero face ("lid") + 4 walls ("lid_wall")
+                AddZoneClamped(zones, "lid_main", "上盖主面 · 正面", lfx, lfy, lfw, lfh, "lid", flatW, flatH);
+                AddZoneClamped(zones, "lid_wall_top", "上盖后侧边", lfx, lfy - lidWallTop, lfw, lidWallTop, "lid_wall", flatW, flatH);
+                AddZoneClamped(zones, "lid_wall_bottom", "上盖前侧边", lfx, lfy + lfh, lfw, lidWallBottom, "lid_wall", flatW, flatH);
+                AddZoneClamped(zones, "lid_wall_left", "上盖左侧边", lfx - lidWallLeft, lfy, lidWallLeft, lfh, "lid_wall", flatW, flatH);
+                AddZoneClamped(zones, "lid_wall_right", "上盖右侧边", lfx + lfw, lfy, lidWallRight, lfh, "lid_wall", flatW, flatH);
+
+                // Outer Base main face ("base") + 4 walls ("base_wall")
+                double bWallTop = Math.Max(0.0, basePart.Face.Top - basePart.Bounds.Top);
+                double bWallBottom = Math.Max(0.0, basePart.Bounds.Bottom - basePart.Face.Bottom);
+                double bWallLeft = Math.Max(0.0, basePart.Face.Left - basePart.Bounds.Left);
+                double bWallRight = Math.Max(0.0, basePart.Bounds.Right - basePart.Face.Right);
+                if (bWallTop < 4.0) bWallTop = effH;
+                if (bWallBottom < 4.0) bWallBottom = effH;
+                if (bWallLeft < 4.0) bWallLeft = effH;
+                if (bWallRight < 4.0) bWallRight = effH;
+
+                AddZoneClamped(zones, "base_main", "底托主面", fx, fy, fw, fh, "base", flatW, flatH);
+                AddZoneClamped(zones, "base_wall_top", "底托上侧壁", fx, fy - bWallTop, fw, bWallTop, "base_wall", flatW, flatH);
+                AddZoneClamped(zones, "base_wall_bottom", "底托下侧壁", fx, fy + fh, fw, bWallBottom, "base_wall", flatW, flatH);
+                AddZoneClamped(zones, "base_wall_left", "底托左侧壁", fx - bWallLeft, fy, bWallLeft, fh, "base_wall", flatW, flatH);
+                AddZoneClamped(zones, "base_wall_right", "底托右侧壁", fx + fw, fy, bWallRight, fh, "base_wall", flatW, flatH);
+
+                // Every inner sub-box (e.g. N13 6 mooncake sub-boxes -> Parts[2..7])
+                for (int si = 2; si < net.Parts.Count; si++)
+                {
+                    DielinePart sub = net.Parts[si];
+                    if (sub == null) continue;
+                    int num = si - 1;
+                    string numStr = num < 10 ? ("0" + num.ToString(CultureInfo.InvariantCulture)) : num.ToString(CultureInfo.InvariantCulture);
+                    string keyPrefix = "sub_box_" + num.ToString(CultureInfo.InvariantCulture);
+
+                    Rect subFace = (!sub.Face.IsEmpty && sub.Face.Width >= 4.0 && sub.Face.Height >= 4.0) ? sub.Face : sub.Bounds;
+                    double sfx = subFace.X - offsetX;
+                    double sfy = subFace.Y - offsetY;
+                    double sfw = subFace.Width;
+                    double sfh = subFace.Height;
+
+                    AddZoneClamped(zones, keyPrefix, "子盒 " + numStr, sfx, sfy, sfw, sfh, "sub_box", flatW, flatH);
+
+                    double swTop = Math.Max(0.0, subFace.Top - sub.Bounds.Top);
+                    double swBottom = Math.Max(0.0, sub.Bounds.Bottom - subFace.Bottom);
+                    double swLeft = Math.Max(0.0, subFace.Left - sub.Bounds.Left);
+                    double swRight = Math.Max(0.0, sub.Bounds.Right - subFace.Right);
+
+                    if (swTop >= 4.0)
+                        AddZoneClamped(zones, keyPrefix + "_top", "子盒 " + numStr + " 上侧壁", sfx, sfy - swTop, sfw, swTop, "sub_wall", flatW, flatH);
+                    if (swBottom >= 4.0)
+                        AddZoneClamped(zones, keyPrefix + "_bottom", "子盒 " + numStr + " 下侧壁", sfx, sfy + sfh, sfw, swBottom, "sub_wall", flatW, flatH);
+                    if (swLeft >= 4.0)
+                        AddZoneClamped(zones, keyPrefix + "_left", "子盒 " + numStr + " 左侧壁", sfx - swLeft, sfy, swLeft, sfh, "sub_wall", flatW, flatH);
+                    if (swRight >= 4.0)
+                        AddZoneClamped(zones, keyPrefix + "_right", "子盒 " + numStr + " 右侧壁", sfx + sfw, sfy, swRight, sfh, "sub_wall", flatW, flatH);
+                }
             }
             else if (fam == DielineStyleId.Book && net.Parts.Count >= 4)
             {
-                // Book box parts: 底托, 面板, 书脊, 背板, 外包纸
+                // Book box parts: 底托, 面板, 书脊, 背板, 外包纸 (plus optional 外套 on HX38)
                 DielinePart coverPart = net.Parts.FirstOrDefault(p => string.Equals(p.Name, "面板", StringComparison.Ordinal));
                 DielinePart spinePart = net.Parts.FirstOrDefault(p => string.Equals(p.Name, "书脊", StringComparison.Ordinal));
                 DielinePart backPart = net.Parts.FirstOrDefault(p => string.Equals(p.Name, "背板", StringComparison.Ordinal));
                 DielinePart wrapPart = net.Parts.FirstOrDefault(p => string.Equals(p.Name, "外包纸", StringComparison.Ordinal));
+                DielinePart sleevePart = net.Parts.FirstOrDefault(p => string.Equals(p.Name, "外套", StringComparison.Ordinal));
 
                 if (coverPart != null)
                     AddZoneClamped(zones, "front", "封面 · 面板", coverPart.Face.X - offsetX, coverPart.Face.Y - offsetY, coverPart.Face.Width, coverPart.Face.Height, "front", flatW, flatH);
@@ -2778,9 +2838,26 @@ namespace Toolbox.Dieline
                     AddZoneClamped(zones, "spine", "书脊", spinePart.Face.X - offsetX, spinePart.Face.Y - offsetY, spinePart.Face.Width, spinePart.Face.Height, "spine", flatW, flatH);
                 if (backPart != null)
                     AddZoneClamped(zones, "back", "封底 · 背板", backPart.Face.X - offsetX, backPart.Face.Y - offsetY, backPart.Face.Width, backPart.Face.Height, "back", flatW, flatH);
-                AddZoneClamped(zones, "bottom", "底托", fx, fy, fw, fh, "bottom", flatW, flatH);
+
+                // Base tray + 4 walls
+                double bWallTop = Math.Max(0.0, p0.Face.Top - p0.Bounds.Top);
+                double bWallBottom = Math.Max(0.0, p0.Bounds.Bottom - p0.Face.Bottom);
+                double bWallLeft = Math.Max(0.0, p0.Face.Left - p0.Bounds.Left);
+                double bWallRight = Math.Max(0.0, p0.Bounds.Right - p0.Face.Right);
+                AddZoneClamped(zones, "base_main", "底托", fx, fy, fw, fh, "base", flatW, flatH);
+                if (bWallTop >= 4.0)
+                    AddZoneClamped(zones, "base_wall_top", "底托上侧壁", fx, fy - bWallTop, fw, bWallTop, "base_wall", flatW, flatH);
+                if (bWallBottom >= 4.0)
+                    AddZoneClamped(zones, "base_wall_bottom", "底托下侧壁", fx, fy + fh, fw, bWallBottom, "base_wall", flatW, flatH);
+                if (bWallLeft >= 4.0)
+                    AddZoneClamped(zones, "base_wall_left", "底托左侧壁", fx - bWallLeft, fy, bWallLeft, fh, "base_wall", flatW, flatH);
+                if (bWallRight >= 4.0)
+                    AddZoneClamped(zones, "base_wall_right", "底托右侧壁", fx + fw, fy, bWallRight, fh, "base_wall", flatW, flatH);
+
                 if (wrapPart != null)
-                    AddZoneClamped(zones, "wrap", "外包纸展开", wrapPart.Face.X - offsetX, wrapPart.Face.Y - offsetY, wrapPart.Face.Width, wrapPart.Face.Height, "lid", flatW, flatH);
+                    AddZoneClamped(zones, "wrap", "外包纸展开", wrapPart.Face.X - offsetX, wrapPart.Face.Y - offsetY, wrapPart.Face.Width, wrapPart.Face.Height, "wrap", flatW, flatH);
+                if (sleevePart != null)
+                    AddZoneClamped(zones, "sleeve_front", "外套主面", sleevePart.Face.X - offsetX, sleevePart.Face.Y - offsetY, sleevePart.Face.Width, sleevePart.Face.Height, "lid", flatW, flatH);
             }
             else if (fam == DielineStyleId.Drawer && net.Parts.Count >= 2)
             {
@@ -2789,24 +2866,58 @@ namespace Toolbox.Dieline
                 double sfy = sleeve.Face.Y - offsetY;
                 double sfw = sleeve.Face.Width;
                 double sfh = sleeve.Face.Height;
-                AddZoneClamped(zones, "front", "外袖套 · 正面", sfx, sfy, sfw, sfh, "front", flatW, flatH);
-                if (sfx + sfw + effH <= sleeve.Bounds.Right - offsetX + 1.0)
-                    AddZoneClamped(zones, "right", "外袖套 · 侧面", sfx + sfw, sfy, effH, sfh, "right", flatW, flatH);
-                if (sfx + sfw + effH + sfw <= sleeve.Bounds.Right - offsetX + 1.0)
-                    AddZoneClamped(zones, "back", "外袖套 · 背面", sfx + sfw + effH, sfy, sfw, sfh, "back", flatW, flatH);
-                AddZoneClamped(zones, "bottom", "内抽屉底托", fx, fy, fw, fh, "bottom", flatW, flatH);
+                double sleeveRight = sleeve.Bounds.Right - offsetX;
+                double sleeveSide = Math.Max(8.0, effH + 2.0 * spec.Board + spec.Gap);
+                if (sfx + sfw + sleeveSide > sleeveRight + 1.5)
+                    sleeveSide = effH;
+
+                AddZoneClamped(zones, "sleeve_front", "外袖套 · 正面", sfx, sfy, sfw, sfh, "front", flatW, flatH);
+                if (sfx + sfw + sleeveSide <= sleeveRight + 1.5)
+                    AddZoneClamped(zones, "sleeve_side_1", "外袖套 · 右侧面", sfx + sfw, sfy, sleeveSide, sfh, "right", flatW, flatH);
+                if (sfx + sfw + sleeveSide + sfw <= sleeveRight + 1.5)
+                    AddZoneClamped(zones, "sleeve_back", "外袖套 · 背面", sfx + sfw + sleeveSide, sfy, sfw, sfh, "back", flatW, flatH);
+                if (sfx + 2.0 * sfw + 2.0 * sleeveSide <= sleeveRight + 1.5)
+                    AddZoneClamped(zones, "sleeve_side_2", "外袖套 · 左侧面", sfx + 2.0 * sfw + sleeveSide, sfy, sleeveSide, sfh, "left", flatW, flatH);
+
+                // Inner drawer tray + walls
+                AddZoneClamped(zones, "tray_base", "内抽屉底托", fx, fy, fw, fh, "base", flatW, flatH);
+                double tWallTop = Math.Max(0.0, p0.Face.Top - p0.Bounds.Top);
+                double tWallBottom = Math.Max(0.0, p0.Bounds.Bottom - p0.Face.Bottom);
+                double tWallLeft = Math.Max(0.0, p0.Face.Left - p0.Bounds.Left);
+                double tWallRight = Math.Max(0.0, p0.Bounds.Right - p0.Face.Right);
+                if (tWallTop >= 4.0)
+                    AddZoneClamped(zones, "tray_wall_top", "内抽屉上侧壁", fx, fy - tWallTop, fw, tWallTop, "base_wall", flatW, flatH);
+                if (tWallBottom >= 4.0)
+                    AddZoneClamped(zones, "tray_wall_bottom", "内抽屉下侧壁", fx, fy + fh, fw, tWallBottom, "base_wall", flatW, flatH);
+                if (tWallLeft >= 4.0)
+                    AddZoneClamped(zones, "tray_wall_left", "内抽屉左侧壁", fx - tWallLeft, fy, tWallLeft, fh, "base_wall", flatW, flatH);
+                if (tWallRight >= 4.0)
+                    AddZoneClamped(zones, "tray_wall_right", "内抽屉右侧壁", fx + fw, fy, tWallRight, fh, "base_wall", flatW, flatH);
             }
             else if (fam == DielineStyleId.Tray)
             {
-                AddZoneClamped(zones, "front", "底托主面", fx, fy, fw, fh, "front", flatW, flatH);
-                if (fy - bTop >= effH * 0.7)
-                    AddZoneClamped(zones, "top", "上侧壁", fx, fy - effH, fw, effH, "top", flatW, flatH);
-                if (bBottom - (fy + fh) >= effH * 0.7)
-                    AddZoneClamped(zones, "bottom", "下侧壁", fx, fy + fh, fw, effH, "bottom", flatW, flatH);
-                if (fx - bLeft >= effH * 0.7)
-                    AddZoneClamped(zones, "left", "左侧壁", fx - effH, fy, effH, fh, "left", flatW, flatH);
-                if (bRight - (fx + fw) >= effH * 0.7)
-                    AddZoneClamped(zones, "right", "右侧壁", fx + fw, fy, effH, fh, "right", flatW, flatH);
+                bool hasMultiParts = net.Parts.Count >= 2;
+                AddZoneClamped(zones, hasMultiParts ? "base_main" : "front", "底托主面", fx, fy, fw, fh, hasMultiParts ? "base" : "front", flatW, flatH);
+                string wallRole = hasMultiParts ? "base_wall" : "top";
+                if (fy - bTop >= effH * 0.65)
+                    AddZoneClamped(zones, hasMultiParts ? "base_wall_top" : "top", "上侧壁", fx, fy - effH, fw, effH, hasMultiParts ? "base_wall" : "top", flatW, flatH);
+                if (bBottom - (fy + fh) >= effH * 0.65)
+                    AddZoneClamped(zones, hasMultiParts ? "base_wall_bottom" : "bottom", "下侧壁", fx, fy + fh, fw, effH, hasMultiParts ? "base_wall" : "bottom", flatW, flatH);
+                if (fx - bLeft >= effH * 0.65)
+                    AddZoneClamped(zones, hasMultiParts ? "base_wall_left" : "left", "左侧壁", fx - effH, fy, effH, fh, hasMultiParts ? "base_wall" : "left", flatW, flatH);
+                if (bRight - (fx + fw) >= effH * 0.65)
+                    AddZoneClamped(zones, hasMultiParts ? "base_wall_right" : "right", "右侧壁", fx + fw, fy, effH, fh, hasMultiParts ? "base_wall" : "right", flatW, flatH);
+                if (wallRole == null) { }
+
+                // Optional dividers (e.g. N06 隔断盘盒)
+                for (int di = 1; di < net.Parts.Count; di++)
+                {
+                    DielinePart div = net.Parts[di];
+                    if (div == null) continue;
+                    Rect dr = (!div.Face.IsEmpty && div.Face.Width >= 4.0 && div.Face.Height >= 4.0) ? div.Face : div.Bounds;
+                    string dLabel = !string.IsNullOrWhiteSpace(div.Name) ? div.Name : ("隔板 " + di.ToString(CultureInfo.InvariantCulture));
+                    AddZoneClamped(zones, "divider_" + di.ToString(CultureInfo.InvariantCulture), dLabel, dr.X - offsetX, dr.Y - offsetY, dr.Width, dr.Height, "divider", flatW, flatH);
+                }
             }
             else if (fam == DielineStyleId.Reverse
                 || fam == DielineStyleId.Straight
@@ -2970,15 +3081,16 @@ namespace Toolbox.Dieline
                                 float zy = oy + (float)(z.YMm * scale);
                                 float zw = (float)(z.WidthMm * scale);
                                 float zh = (float)(z.HeightMm * scale);
-                                bool isFront = string.Equals(z.Role, "front", StringComparison.OrdinalIgnoreCase);
-                                g.FillRectangle(isFront ? frontTint : sideTint, zx, zy, zw, zh);
+                                bool isHero = string.Equals(z.Role, "front", StringComparison.OrdinalIgnoreCase)
+                                    || string.Equals(z.Role, "lid", StringComparison.OrdinalIgnoreCase);
+                                g.FillRectangle(isHero ? frontTint : sideTint, zx, zy, zw, zh);
 
                                 if (zw >= 36f && zh >= 20f && !string.IsNullOrWhiteSpace(z.Label))
                                 {
                                     float fontSize = Math.Max(8f, Math.Min(12.5f, Math.Min(zw * 0.14f, zh * 0.24f)));
-                                    using (Drawing.Font zf = new Drawing.Font("Microsoft YaHei UI", fontSize, isFront ? Drawing.FontStyle.Bold : Drawing.FontStyle.Regular, Drawing.GraphicsUnit.Pixel))
+                                    using (Drawing.Font zf = new Drawing.Font("Microsoft YaHei UI", fontSize, isHero ? Drawing.FontStyle.Bold : Drawing.FontStyle.Regular, Drawing.GraphicsUnit.Pixel))
                                     {
-                                        string txt = isFront ? (z.Label + " (FRONT)") : z.Label;
+                                        string txt = isHero ? (z.Label + " (HERO)") : z.Label;
                                         g.DrawString(txt, zf, lblBrush, new Drawing.RectangleF(zx + 2f, zy + 2f, zw - 4f, zh - 4f), sf);
                                     }
                                 }

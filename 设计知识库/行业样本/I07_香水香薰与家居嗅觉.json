@@ -1,0 +1,2059 @@
+{
+  "industry_id": "I07",
+  "industry_name": "香水香薰与家居嗅觉",
+  "industry_name_en": "Fine Fragrance, Niche Perfume & Home Scent",
+  "sector": "美妆个护与香氛",
+  "plugin_category_mapping": "fragrance",
+  "sample_count": 50,
+  "industry_aesthetic_dna": {
+    "dominant_styles": [
+      "北欧极简药瓶磁吸美学（Scandinavian Apothecary Monolith）",
+      "东方禅酷建筑解构风（BOLD-ZEN Architectural Brutalism）",
+      "巴黎古典椭圆形插画档案风（Parisian Archival Oval & Apothecary）",
+      "东方诗意陶瓷留白疗愈风（Modern Eastern Poetic Ceramic）",
+      "打字机工业实验标签风（Industrial Lab Specimen Label）",
+      "反叛失序先锋雕塑风（Deconstructed Avant-Garde Object）"
+    ],
+    "signature_palettes": [
+      {
+        "name": "奶油纸箱与丝带曜黑",
+        "ground": "#F2EBDD",
+        "secondary": "#E2D6C1",
+        "accent": "#8F7E66",
+        "ink": "#181715",
+        "usage_ratio": "68:16:6:10"
+      },
+      {
+        "name": "禅酷玄黑与生铁银灰",
+        "ground": "#161618",
+        "secondary": "#3A3C40",
+        "accent": "#B7A68F",
+        "ink": "#F2F0EC",
+        "usage_ratio": "62:20:8:10"
+      },
+      {
+        "name": "东方宣白与青瓷苔绿",
+        "ground": "#F4F1EA",
+        "secondary": "#C9D0C6",
+        "accent": "#5A6E5C",
+        "ink": "#20221F",
+        "usage_ratio": "64:20:8:8"
+      },
+      {
+        "name": "出版商黑白与正红线框",
+        "ground": "#F8F6F2",
+        "secondary": "#1A1A1A",
+        "accent": "#C81D25",
+        "ink": "#141414",
+        "usage_ratio": "60:22:10:8"
+      },
+      {
+        "name": "皇家蜡绿与古铜浮雕",
+        "ground": "#1B3B2D",
+        "secondary": "#2E5644",
+        "accent": "#C9A15A",
+        "ink": "#F4EFE2",
+        "usage_ratio": "58:22:12:8"
+      },
+      {
+        "name": "胶木琥珀与藏红花黄",
+        "ground": "#F3EDE2",
+        "secondary": "#D49B2A",
+        "accent": "#2E251F",
+        "ink": "#1C1815",
+        "usage_ratio": "58:24:10:8"
+      }
+    ],
+    "typography_system": {
+      "cjk_display": "修长高雅人文宋体 / 书法飞白与篆印字标（如观夏定制宋、闻献甲骨结绳标），以留白气韵替代直白堆砌",
+      "latin_display": "复古药房/打字机等宽体（Courier / American Typewriter）、高对比文学衬线（Garamond / Caslon / Didot）或极简无衬线（Futura / Helvetica）",
+      "body": "等宽实验室打印体记录前中后调、灌装日期、地点与调香师姓名，营造“私藏手稿/文学出版物”质感",
+      "scale_ratio": 1.6,
+      "tracking_rule": "拉丁古典大写品牌字距 +0.10em 至 +0.22em；打字机标签正文保持自然松弛行距 1.5；中文香调诗句竖排保持充裕行宽"
+    },
+    "grid_and_whitespace": {
+      "recommended_grid": "中心椭圆形徽章框网格 / 工业档案打印单网格 / 书籍封面比例对称网格",
+      "margin_pct": 11.5,
+      "whitespace_pct_range": [
+        42,
+        68
+      ],
+      "focal_area_pct": 30
+    },
+    "box_structures": [
+      "厚壁高透水晶玻璃扁瓶 + 磁吸电木黑盖（Weighted Magnetic Cap）",
+      "天地盖丝带抽屉精装礼盒配湿压纸浆托（Ribbon Rigid Box）",
+      "手工吹制釉面/粗陶烛杯配可复用黄铜熄火盖（Ceramic Vessel & Brass Lid）",
+      "湿压模塑纸浆海报展开式环保邮寄盒（Unfolding Molded Pulp Mailer）",
+      "可挂包饰便携香氛替换外壳（Wearable Charm Refillable）",
+      "原木滑动抽屉珍藏盒（Wooden Collector Box）",
+      "瓦楞纸筒/可降解纸管香氛蜡烛筒（Recycled Paper Cylinder）",
+      "复古铜版画折页试香书匣（Discovery Set Book Box）"
+    ],
+    "craft_finishes": [
+      "棉质/麻质未涂布特种纸贴标 + 手工撕边/毛边（Cotton Rag Label）",
+      "活字凸版印刷与深盲压压凹（Letterpress / Deep Blind Deboss）",
+      "高透玻璃厚底浮雕徽章与冷蚀磨砂（Glass Embossing / Acid Etch）",
+      "天然蜡封与麻绳/棉织带手系收口（Wax Seal & Cotton Ribbon）",
+      "天然原石/熔岩/水泥/陶瓷窑变肌理容器（Raw Stone / Ceramic Glaze）",
+      "手打可变信息打字机标签现场贴标仪式（On-Demand Personalized Label）",
+      "零塑料热缩膜与单一材质模塑纸内衬"
+    ],
+    "compliance_icons": [
+      "香型浓度标识（Eau de Parfum / Extrait / Eau de Toilette / Diffuser）",
+      "净含量公英制（50 mL / 1.7 fl. oz. 或 190 g / 6.5 oz.）",
+      "易燃品警示符号与蜡烛安全燃烧图标（Flame / Trim Wick）",
+      "酒精含量（e.g. 80% Vol.）及批次溯源码",
+      "可回收玻璃/金属盖分类图标",
+      "调香师署名与产地标注（Made in Grasse / France / China）"
+    ],
+    "anti_patterns": [
+      "避免使用廉价刺眼的荧光色塑料喷头与过度厚重的泡沫塑料内托",
+      "避免复制“金色蝴蝶结+渐变紫花瓣”的过时商场香水套路",
+      "避免香氛标签在精油渗漏后起泡脱胶、油墨晕染",
+      "避免为了追求奇异造型而导致瓶身重心不稳易倾倒碎裂",
+      "避免用冗长形容词海报遮蔽玻璃折射与嗅觉想象留白空间"
+    ],
+    "prompt_keywords_zh": [
+      "北欧极简厚底香水瓶",
+      "东方禅酷粗野雕塑",
+      "打字机定制实验室标签",
+      "巴黎复古椭圆铜版画",
+      "手工粗陶蜡烛器皿",
+      "宣白青瓷东方留白",
+      "黑磁吸圆球瓶盖",
+      "湿压纸浆展开礼盒",
+      "玻璃琥珀折射光影",
+      "高雅文学出版物排版",
+      "蜡封棉纸触感",
+      "家居空间雕塑摆件"
+    ],
+    "prompt_keywords_en": [
+      "niche perfume minimalist heavy glass",
+      "scandinavian apothecary magnetic cap",
+      "typewriter specimen personalized label",
+      "parisian archival oval crest label",
+      "zen brutalist architectural fragrance",
+      "handmade ceramic scented candle vessel",
+      "molded pulp unfolding eco mailer",
+      "editorial book-cover fragrance box",
+      "warm sunlit glass refraction shadows",
+      "cotton rag letterpress debossed label",
+      "collectible sculptural home scent",
+      "high whitespace quiet luxury perfume"
+    ]
+  },
+  "samples": [
+    {
+      "id": "I07-001",
+      "rank": 1,
+      "project_name": "L'Entropiste – Master of Disorder 反叛解构香水",
+      "brand": "L'Entropiste",
+      "studio_or_designer": "Centdegres (France)",
+      "source_platform": "Pentawards",
+      "year_or_award": "2025 Platinum Winner (Body, Health & Beauty)",
+      "region": "France",
+      "box_structure": "不对称解构切面厚壁玻璃瓶与错位印刷硬盒",
+      "style_archetype": "反叛失序先锋解构风",
+      "palette": {
+        "ground_hex": "#ECE8E1",
+        "secondary_hex": "#1B1B1E",
+        "accent_hex": "#C83E2B",
+        "ink_hex": "#161618",
+        "ratio": "56:24:12:8"
+      },
+      "typography": {
+        "hierarchy": "打破水平线的错位粗体字 > 实验熵增符号",
+        "font_style": "解构工业无衬线",
+        "scale_ratio": 1.72
+      },
+      "layout": {
+        "grid_type": "故意失衡反对称网格",
+        "whitespace_pct": 44,
+        "focal_pct": 38,
+        "margin_pct": 9.0
+      },
+      "hero_visual": "以“混乱熵增”颠覆经典法式香水对称美学，倾斜切面与不规则排印张力十足",
+      "craft_materials": [
+        "定制非对称模塑重玻璃",
+        "错位烫印哑光特种纸",
+        "环保纸塑内衬"
+      ],
+      "aesthetic_takeaway": "在千篇一律追求绝对优雅对称的法式沙龙香中，用克制的“失序建筑感”一举拿下 Pentawards 铂金。",
+      "anti_pattern_avoided": "避免了缺乏秩序感的真杂乱，所有倾斜切角均遵循精密美学比例。"
+    },
+    {
+      "id": "I07-002",
+      "rank": 2,
+      "project_name": "Avance 国际象棋雕塑系列概念香水",
+      "brand": "Avance",
+      "studio_or_designer": "Gentlebrand (Italy)",
+      "source_platform": "Pentawards",
+      "year_or_award": "2025 Winner (Professional Concepts)",
+      "region": "Italy",
+      "box_structure": "12款国际象棋棋子剪影雕塑玻璃瓶与棋盘礼盒",
+      "style_archetype": "暗喻雕塑收藏艺术风",
+      "palette": {
+        "ground_hex": "#F4F1EA",
+        "secondary_hex": "#1A1B1E",
+        "accent_hex": "#8F7B5C",
+        "ink_hex": "#18181A",
+        "ratio": "50:32:10:8"
+      },
+      "typography": {
+        "hierarchy": "象棋几何剪影 > 极细数字与策略注记",
+        "font_style": "经典意式现代衬线",
+        "scale_ratio": 1.54
+      },
+      "layout": {
+        "grid_type": "黑白棋盘矩阵陈列网格",
+        "whitespace_pct": 54,
+        "focal_pct": 32,
+        "margin_pct": 11.5
+      },
+      "hero_visual": "把 12 款限量香氛化身为可收藏的黑白国际象棋雕塑，象征理性与感性的博弈",
+      "craft_materials": [
+        "高精密异形厚壁玻璃",
+        "哑光黑/瓷白喷釉",
+        "棋盘纹特种纸礼盒"
+      ],
+      "aesthetic_takeaway": "以极强叙事隐喻赋予系列香水天然的成套收集欲与陈列剧场感。",
+      "anti_pattern_avoided": "避免了盲目具象卡通造型削弱高奢沙龙气质。"
+    },
+    {
+      "id": "I07-003",
+      "rank": 3,
+      "project_name": "BY FAR Daydream 可替换包挂时尚香氛",
+      "brand": "BY FAR",
+      "studio_or_designer": "Vincent Villeger (VV Creative)",
+      "source_platform": "Pentawards",
+      "year_or_award": "2023 Platinum & Pantone Best Use of Colour",
+      "region": "UK / Bulgaria",
+      "box_structure": "模块可替换时尚包挂彩扣外壳配亮色环保盒",
+      "style_archetype": "高饱时尚配饰互动风",
+      "palette": {
+        "ground_hex": "#F5EFE6",
+        "secondary_hex": "#E0457B",
+        "accent_hex": "#3B77BC",
+        "ink_hex": "#1B1A19",
+        "ratio": "48:24:18:10"
+      },
+      "typography": {
+        "hierarchy": "鲜明模块色彩外壳 > 压印品牌标",
+        "font_style": "时尚加粗几何无衬线",
+        "scale_ratio": 1.62
+      },
+      "layout": {
+        "grid_type": "色彩模块化积木网格",
+        "whitespace_pct": 42,
+        "focal_pct": 40,
+        "margin_pct": 9.0
+      },
+      "hero_visual": "将香水从梳妆台玻璃瓶解放为可自由更换色彩壳、香芯和挂带的随身时装包挂",
+      "craft_materials": [
+        "可循环替换金属/铝扣件",
+        "多色烤漆外罩",
+        "FSC 环保卡纸"
+      ],
+      "aesthetic_takeaway": "把嗅觉消费与穿搭社交货币深度绑定，成为可穿戴香氛的里程碑案例。",
+      "anti_pattern_avoided": "避免了传统便携滚珠瓶简陋塑料试用品感。"
+    },
+    {
+      "id": "I07-004",
+      "rank": 4,
+      "project_name": "Diptyque Le Culbuto 与 Les Essences 高定香",
+      "brand": "Diptyque",
+      "studio_or_designer": "Servaire & Co. / Mazarine Design",
+      "source_platform": "PCD Innovation Awards / Pentawards",
+      "year_or_award": "2025 PCD Innovation Winner & Pentawards Shortlist",
+      "region": "France",
+      "box_structure": "经典椭圆双面标厚玻璃瓶与不倒翁趣味扩香器",
+      "style_archetype": "巴黎插画档案诗意风",
+      "palette": {
+        "ground_hex": "#FAF7F2",
+        "secondary_hex": "#1B1B1D",
+        "accent_hex": "#7D705F",
+        "ink_hex": "#141414",
+        "ratio": "64:20:8:8"
+      },
+      "typography": {
+        "hierarchy": "招牌椭圆框错落拉丁字 > 钢笔植物素描插画",
+        "font_style": "定制复古文学衬线",
+        "scale_ratio": 1.56
+      },
+      "layout": {
+        "grid_type": "中心椭圆形徽章对称网格",
+        "whitespace_pct": 48,
+        "focal_pct": 34,
+        "margin_pct": 10.5
+      },
+      "hero_visual": "经典黑白椭圆签（白=淡香、黑=浓香）结合瓶内背面透视的细腻钢笔画风景",
+      "craft_materials": [
+        "厚底透明水晶玻璃",
+        "双面丝网印/特种棉贴",
+        "木质/重金属不倒翁底座",
+        "压纹礼袋"
+      ],
+      "aesthetic_takeaway": "百年沙龙最经典的视觉锤——一个椭圆与钢笔黑白线条，建立无惧潮流的巴黎人文气质。",
+      "anti_pattern_avoided": "避免了彩印照片式花朵标签削弱诗歌想象力。"
+    },
+    {
+      "id": "I07-005",
+      "rank": 5,
+      "project_name": "CK One Essence 湿压纸浆展开海报邮寄盒",
+      "brand": "Calvin Klein",
+      "studio_or_designer": "twelveNYC",
+      "source_platform": "Pentawards",
+      "year_or_award": "2025 Pentawards Sustainable Design Feature",
+      "region": "USA",
+      "box_structure": "瓶形定制湿压纸浆内托展开即变艺术海报盒",
+      "style_archetype": "二次生命零废工业极简风",
+      "palette": {
+        "ground_hex": "#E7E2D9",
+        "secondary_hex": "#C8C2B8",
+        "accent_hex": "#2A2B2E",
+        "ink_hex": "#161719",
+        "ratio": "66:20:8:6"
+      },
+      "typography": {
+        "hierarchy": "巨幅 ck 标志压印 > 展开式活动海报图形",
+        "font_style": "经典瑞士中性无衬线",
+        "scale_ratio": 1.75
+      },
+      "layout": {
+        "grid_type": "展开十字海报结构网格",
+        "whitespace_pct": 50,
+        "focal_pct": 34,
+        "margin_pct": 10.0
+      },
+      "hero_visual": "完全零塑料的瓶身仿形模塑纸浆，打开包装即无缝转化为值得张贴的艺术海报",
+      "craft_materials": [
+        "100% 可降解模塑纸浆",
+        "无塑大豆油墨",
+        "零胶水卡扣"
+      ],
+      "aesthetic_takeaway": "让 PR 礼盒从一次性拆后即扔变成二次展示艺术品，极致契合年轻环保价值观。",
+      "anti_pattern_avoided": "避免了过度奢华却无法回收的厚重磁铁亚克力宣发箱。"
+    },
+    {
+      "id": "I07-006",
+      "rank": 6,
+      "project_name": "Byredo 北欧极简磁吸圆盖香水瓶",
+      "brand": "Byredo",
+      "studio_or_designer": "Ben Gorham / Stockholm Design Aesthetics",
+      "source_platform": "Global Design Benchmark",
+      "year_or_award": "Modern Niche Perfume Icon",
+      "region": "Sweden / France",
+      "box_structure": "透明圆肩厚底瓶配重质电木黑半球磁吸盖",
+      "style_archetype": "北欧极简雕塑药剂瓶风",
+      "palette": {
+        "ground_hex": "#FFFFFF",
+        "secondary_hex": "#141414",
+        "accent_hex": "#E6E4E0",
+        "ink_hex": "#111111",
+        "ratio": "68:20:6:6"
+      },
+      "typography": {
+        "hierarchy": "加粗居中全大写 BYREDO > 极简香名 > 容量",
+        "font_style": "瑞士新格罗特无衬线",
+        "scale_ratio": 1.62
+      },
+      "layout": {
+        "grid_type": "纯白矩形标签居中黄金比例",
+        "whitespace_pct": 66,
+        "focal_pct": 22,
+        "margin_pct": 13.0
+      },
+      "hero_visual": "重磅圆顶纯黑磁吸盖吸合时的清脆“咔哒”声与毫无多余修饰的黑白标签",
+      "craft_materials": [
+        "超白厚底圆玻璃瓶",
+        "定制磁吸电木半球盖",
+        "未涂布纯白哑光标签"
+      ],
+      "aesthetic_takeaway": "证明极度纯粹的几何比例（圆球盖+圆柱肩+白方贴）配极佳阻尼音效就能成为跨时代图腾。",
+      "anti_pattern_avoided": "避免了所有多余烫金边框、香水色液染色与浮夸瓶身刻花。"
+    },
+    {
+      "id": "I07-007",
+      "rank": 7,
+      "project_name": "Le Labo 现场定制打字机实验室标签香水",
+      "brand": "Le Labo",
+      "studio_or_designer": "Mazarine (Pascalie Design)",
+      "source_platform": "Mazarine Portfolio / Global Icon",
+      "year_or_award": "Industrial Apothecary Benchmark",
+      "region": "USA / France",
+      "box_structure": "粗犷瓦楞纸盒配实验室药瓶与金属旋盖",
+      "style_archetype": "生工业手工药房档案风",
+      "palette": {
+        "ground_hex": "#EFE9DD",
+        "secondary_hex": "#C8B89E",
+        "accent_hex": "#3B3732",
+        "ink_hex": "#1B1917",
+        "ratio": "62:20:10:8"
+      },
+      "typography": {
+        "hierarchy": "香型名与原料数（SANTAL 33）> 灌装日期/地点/姓名",
+        "font_style": "复古打字机等宽体",
+        "scale_ratio": 1.54
+      },
+      "layout": {
+        "grid_type": "双栏处方档案打印网格",
+        "whitespace_pct": 38,
+        "focal_pct": 40,
+        "margin_pct": 8.5
+      },
+      "hero_visual": "将顾客姓名、购买城市与现场灌装日期实时打印在泛黄粗糙纸贴上的独一无二感",
+      "craft_materials": [
+        "未漂白瓦楞纸礼盒",
+        "复古棉质胶粘标签",
+        "金属拉丝铝盖",
+        "厚壁药剂玻璃瓶"
+      ],
+      "aesthetic_takeaway": "把最廉价的牛皮纸与打字机字体变成全球最具情绪价值的奢华“私人订制”符号。",
+      "anti_pattern_avoided": "避免了亮面过塑奢品礼盒剥离手工灌装的温度。"
+    },
+    {
+      "id": "I07-008",
+      "rank": 8,
+      "project_name": "Buly 1803 十九世纪水基香水与手写礼盒",
+      "brand": "Officine Universelle Buly",
+      "studio_or_designer": "Ramdane Touhami / Victoire de Taillac",
+      "source_platform": "Global Retail & Packaging Icon",
+      "year_or_award": "Heritage Revival Benchmark",
+      "region": "France",
+      "box_structure": "乳白仿古瓷瓶配手工大理石花纹包装纸与手写书法签",
+      "style_archetype": "十九世纪复古药铺博物志风",
+      "palette": {
+        "ground_hex": "#F4EFE4",
+        "secondary_hex": "#283E35",
+        "accent_hex": "#B48D4C",
+        "ink_hex": "#1D1915",
+        "ratio": "54:24:14:8"
+      },
+      "typography": {
+        "hierarchy": "复古铜版体店名 > 顾客姓名花体钢笔手写签",
+        "font_style": "十九世纪铜版手写体 + 衬线",
+        "scale_ratio": 1.58
+      },
+      "layout": {
+        "grid_type": "古典纹章对称版画网格",
+        "whitespace_pct": 36,
+        "focal_pct": 42,
+        "margin_pct": 8.5
+      },
+      "hero_visual": "牛奶白重质感瓷感瓶配金边压花古典插画与店员当场手写的花体姓名包装纸",
+      "craft_materials": [
+        "乳白厚质瓷感玻璃",
+        "金色压花古典包装纸",
+        "手写墨水定制贴",
+        "古典黄铜盖"
+      ],
+      "aesthetic_takeaway": "用极致的博物志复古浪漫与手工礼赠仪式，让人甘愿收藏每一张包装纸。",
+      "anti_pattern_avoided": "避免了冷冰冰的工业流水线贴标与廉价现代塑胶味。"
+    },
+    {
+      "id": "I07-009",
+      "rank": 9,
+      "project_name": "Jo Malone London 奶油箱与黑色罗缎丝带",
+      "brand": "Jo Malone London",
+      "studio_or_designer": "Jo Malone In-House / 1882 Ltd. (Editions)",
+      "source_platform": "Global Luxury Gift Icon",
+      "year_or_award": "Gifting Packaging Benchmark",
+      "region": "UK",
+      "box_structure": "标志性奶油压纹硬盒配手系黑罗缎丝带",
+      "style_archetype": "英伦克制礼赠经典风",
+      "palette": {
+        "ground_hex": "#F5EFE0",
+        "secondary_hex": "#171614",
+        "accent_hex": "#C4B497",
+        "ink_hex": "#171614",
+        "ratio": "72:16:6:6"
+      },
+      "typography": {
+        "hierarchy": "经典宽距黑框框线 > 奶油留白盒盖",
+        "font_style": "优雅英式现代衬线",
+        "scale_ratio": 1.52
+      },
+      "layout": {
+        "grid_type": "细黑线框对称中心网格",
+        "whitespace_pct": 66,
+        "focal_pct": 22,
+        "margin_pct": 13.0
+      },
+      "hero_visual": "几乎无需文字即可识别全球的奶油黄硬盒配十字黑色罗缎丝带蝴蝶结",
+      "craft_materials": [
+        "亚麻布纹特种卡纸",
+        "重磅黑色罗缎织带",
+        "方形厚底玻璃瓶",
+        "银镀金属球盖"
+      ],
+      "aesthetic_takeaway": "将拆丝带与黑绵纸的开箱动作打造为超越香水本身的全球礼赠社交硬通货。",
+      "anti_pattern_avoided": "避免了五彩斑斓季节色稀释奶油+黑的百年识别资产。"
+    },
+    {
+      "id": "I07-010",
+      "rank": 10,
+      "project_name": "Tamburins 蛋形香水与链条护手香膏",
+      "brand": "Tamburins",
+      "studio_or_designer": "Gentle Monster / IICOMBINED Creative",
+      "source_platform": "Global Viral K-Design",
+      "year_or_award": "Sculptural Fragrance Icon",
+      "region": "South Korea",
+      "box_structure": "蛋形握持便携香膏与黄铜链条软管礼盒",
+      "style_archetype": "超现实先锋空间艺术风",
+      "palette": {
+        "ground_hex": "#EFECE6",
+        "secondary_hex": "#B5A99B",
+        "accent_hex": "#2A2927",
+        "ink_hex": "#1B1A19",
+        "ratio": "58:24:10:8"
+      },
+      "typography": {
+        "hierarchy": "雕塑蛋形轮廓 > 极小蚀刻斜向字标",
+        "font_style": "纤细优雅衬线/无衬线",
+        "scale_ratio": 1.48
+      },
+      "layout": {
+        "grid_type": "纯粹器物雕塑中心布局",
+        "whitespace_pct": 62,
+        "focal_pct": 28,
+        "margin_pct": 13.0
+      },
+      "hero_visual": "将香水与护手霜转化为可握在掌心的蛋壳雕塑与可斜挎的黄铜链条艺术品",
+      "craft_materials": [
+        "柔触哑光蛋壳注塑",
+        "精密黄铜金属链环",
+        "浮雕无墨特种白盒"
+      ],
+      "aesthetic_takeaway": "继承 Gentle Monster 装置艺术基因，令每件嗅觉单品都成为展览级时尚配件。",
+      "anti_pattern_avoided": "避免了传统护手霜/香水瓶缺乏社媒视觉记忆钩子。"
+    },
+    {
+      "id": "I07-011",
+      "rank": 11,
+      "project_name": "Nonfiction 诗意大地色极简居家香氛",
+      "brand": "Nonfiction",
+      "studio_or_designer": "Nonfiction In-House Creative",
+      "source_platform": "Topawards / K-Lifestyle Icon",
+      "year_or_award": "Minimal Poetic Fragrance Icon",
+      "region": "South Korea",
+      "box_structure": "圆柱铝盖透明玻璃瓶配素雅暖米硬盒",
+      "style_archetype": "安静诗意大地生活风",
+      "palette": {
+        "ground_hex": "#F3EFE8",
+        "secondary_hex": "#D5C8B8",
+        "accent_hex": "#6E7A6C",
+        "ink_hex": "#262320",
+        "ratio": "64:20:8:8"
+      },
+      "typography": {
+        "hierarchy": "居中清晰英文标题 > 大地色细边标签框",
+        "font_style": "温润人文衬线 + 无衬线",
+        "scale_ratio": 1.5
+      },
+      "layout": {
+        "grid_type": "静谧中心留白对称网格",
+        "whitespace_pct": 60,
+        "focal_pct": 24,
+        "margin_pct": 12.5
+      },
+      "hero_visual": "低饱和鼠尾草绿、奶白、燕麦棕配色搭配温润哑光塑料/金属瓶盖",
+      "craft_materials": [
+        "FSC 再生哑光棉卡",
+        "透明高透药剂玻璃",
+        "微肌理纸贴"
+      ],
+      "aesthetic_takeaway": "捕捉现代人洗浴独处的安静时刻，成为韩系松弛生活美学范本。",
+      "anti_pattern_avoided": "避免了过度尖锐冷漠或浮华喧嚣的商业香氛包装。"
+    },
+    {
+      "id": "I07-012",
+      "rank": 12,
+      "project_name": "SHIRO 零修饰日系侘寂透明香水瓶",
+      "brand": "SHIRO",
+      "studio_or_designer": "SHIRO Design Studio",
+      "source_platform": "Good Design / J-Beauty Icon",
+      "year_or_award": "Wabi-Sabi Minimalist Icon",
+      "region": "Japan",
+      "box_structure": "极简直壁无外盒透明玻璃瓶与白灰细标",
+      "style_archetype": "侘寂纯净自然诚实风",
+      "palette": {
+        "ground_hex": "#F6F6F4",
+        "secondary_hex": "#D7DAD8",
+        "accent_hex": "#4D555E",
+        "ink_hex": "#1F2224",
+        "ratio": "72:16:6:6"
+      },
+      "typography": {
+        "hierarchy": "SHIRO 宽距清晰标 > 简洁香型副标",
+        "font_style": "极简几何无衬线",
+        "scale_ratio": 1.48
+      },
+      "layout": {
+        "grid_type": "极致留白居中直立网格",
+        "whitespace_pct": 68,
+        "focal_pct": 20,
+        "margin_pct": 14.0
+      },
+      "hero_visual": "大量采用无外包装盒（Ethical Direct）销售，直接展示清透如水玻璃瓶体",
+      "craft_materials": [
+        "高比例再生透明玻璃",
+        "可回收简洁塑料/铝喷头",
+        "零多余外彩盒选项"
+      ],
+      "aesthetic_takeaway": "极致诚实的减法哲学与透明度，让北海道天然香气成为唯一主角。",
+      "anti_pattern_avoided": "避免了重重叠叠三层硬纸盒与厚重塑料内衬。"
+    },
+    {
+      "id": "I07-013",
+      "rank": 13,
+      "project_name": "Frederic Malle 馥马尔文学出版商红黑香氛",
+      "brand": "Éditions de Parfums Frédéric Malle",
+      "studio_or_designer": "Made Thought / DLCOM",
+      "source_platform": "Made Thought Portfolio / Global Icon",
+      "year_or_award": "Editorial Perfume Benchmark",
+      "region": "France",
+      "box_structure": "厚底红黑书籍封套抽屉礼盒与圆柱药瓶",
+      "style_archetype": "知识分子出版商经典风",
+      "palette": {
+        "ground_hex": "#F6F4F0",
+        "secondary_hex": "#151517",
+        "accent_hex": "#C81C24",
+        "ink_hex": "#141416",
+        "ratio": "58:24:12:6"
+      },
+      "typography": {
+        "hierarchy": "香氛标题 > 调香师作者署名（如 Dominique Ropion）",
+        "font_style": "经典文学无衬线/衬线",
+        "scale_ratio": 1.56
+      },
+      "layout": {
+        "grid_type": "图书封面红框对称网格",
+        "whitespace_pct": 46,
+        "focal_pct": 34,
+        "margin_pct": 10.0
+      },
+      "hero_visual": "以“香氛出版社”概念将调香师姓名印于正中，黑圆柱瓶配标志性亮红细框",
+      "craft_materials": [
+        "经典正红哑光硬质抽盒",
+        "重磅黑胶木瓶盖",
+        "高纯度厚壁圆玻璃瓶"
+      ],
+      "aesthetic_takeaway": "首创把隐身幕后的调香师推为“图书作者”，令黑白红排版极具权威文学格调。",
+      "anti_pattern_avoided": "避免了奢华沙龙香水缺乏署名与文化深度。"
+    },
+    {
+      "id": "I07-014",
+      "rank": 14,
+      "project_name": "Serge Lutens 芦丹氏黑色摩天楼与钟形瓶",
+      "brand": "Serge Lutens",
+      "studio_or_designer": "Upside Creative / B12 Creative House",
+      "source_platform": "Luxury Fragrance Archive",
+      "year_or_award": "Gothic Poetic Perfume Icon",
+      "region": "France",
+      "box_structure": "高挑矩形扁瓶与手工蜡绳 Zelliges 限量盒",
+      "style_archetype": "暗黑哥特文学手稿风",
+      "palette": {
+        "ground_hex": "#121214",
+        "secondary_hex": "#F4EFE6",
+        "accent_hex": "#7D2027",
+        "ink_hex": "#F5F2EC",
+        "ratio": "62:24:8:6"
+      },
+      "typography": {
+        "hierarchy": "纤长锐利 SL 纹章 > 细密手稿诗意贴签",
+        "font_style": "古典哥特文学衬线",
+        "scale_ratio": 1.52
+      },
+      "layout": {
+        "grid_type": "垂直修长手稿对称网格",
+        "whitespace_pct": 54,
+        "focal_pct": 28,
+        "margin_pct": 11.5
+      },
+      "hero_visual": "棱角锐利的建筑扁瓶配合深邃酒红/琥珀香液与黑色打蜡绳系盒",
+      "craft_materials": [
+        "厚重棱角扁玻璃瓶",
+        "黑色打蜡手工棉绳",
+        "高密度哑光黑卡盒"
+      ],
+      "aesthetic_takeaway": "强烈的作者电影戏剧张力与神秘诗意，塑造不可复制的暗黑沙龙圣殿。",
+      "anti_pattern_avoided": "避免了迎合大众的轻浮甜美粉嫩色系。"
+    },
+    {
+      "id": "I07-015",
+      "rank": 15,
+      "project_name": "Penhaligon's 潘海利根兽首 Portraits 肖像系列",
+      "brand": "Penhaligon's",
+      "studio_or_designer": "Noreste Studio / Kristjana S Williams",
+      "source_platform": "Noreste Portfolio / Luxury Icon",
+      "year_or_award": "Storytelling Perfume Icon",
+      "region": "UK",
+      "box_structure": "重铸兽首黄铜盖玻璃瓶配版画戏剧礼盒",
+      "style_archetype": "英伦怪诞插画戏剧风",
+      "palette": {
+        "ground_hex": "#F4EFE6",
+        "secondary_hex": "#283B35",
+        "accent_hex": "#C49A48",
+        "ink_hex": "#1B1917",
+        "ratio": "46:26:18:10"
+      },
+      "typography": {
+        "hierarchy": "兽首雕塑金属盖 > 维多利亚拼贴版画盒面",
+        "font_style": "维多利亚古典衬线",
+        "scale_ratio": 1.6
+      },
+      "layout": {
+        "grid_type": "满版戏剧拼贴对称框格",
+        "whitespace_pct": 26,
+        "focal_pct": 46,
+        "margin_pct": 7.5
+      },
+      "hero_visual": "将英伦贵族八卦家族人物化身为精致黄铜鹿/虎/豹兽首与奇幻动植物拼贴插画",
+      "craft_materials": [
+        "失蜡铸造镀金兽首盖",
+        "高精度全彩艺术特种盒",
+        "深压凸边纹"
+      ],
+      "aesthetic_takeaway": "极富幽默感的 IP 故事世界观与沉甸甸的动物雕塑瓶盖造就全球现象级话题香水。",
+      "anti_pattern_avoided": "避免了传统百年老牌陷入枯燥陈旧的家族纹章。"
+    },
+    {
+      "id": "I07-016",
+      "rank": 16,
+      "project_name": "Maison Margiela Replica 棉签药瓶与木盒",
+      "brand": "Maison Margiela",
+      "studio_or_designer": "Made Thought / IDP Direct / Cosfibel",
+      "source_platform": "PCD Innovation Awards",
+      "year_or_award": "2024 PCD Innovation Award Winner",
+      "region": "France",
+      "box_structure": "粗棉布织标药剂瓶配可复用实木陈列盒",
+      "style_archetype": "解构记忆时装屋档案风",
+      "palette": {
+        "ground_hex": "#F6F4EF",
+        "secondary_hex": "#CFC5B4",
+        "accent_hex": "#1A1A1A",
+        "ink_hex": "#161616",
+        "ratio": "66:20:6:8"
+      },
+      "typography": {
+        "hierarchy": "粗斜纹棉标 > 地点/年份/记忆描述栏",
+        "font_style": "档案打字机等宽体",
+        "scale_ratio": 1.5
+      },
+      "layout": {
+        "grid_type": "织唛档案居中对齐网格",
+        "whitespace_pct": 52,
+        "focal_pct": 30,
+        "margin_pct": 10.5
+      },
+      "hero_visual": "无缝借用时装屋白棉布缝标与无盖棉绳喷头，将“慵懒周日”凝固成时空标本",
+      "craft_materials": [
+        "100% 棉质斜纹织标",
+        "缠绕白棉绳喷泵颈",
+        "可复用实木典藏盒",
+        "无塑特种纸盒"
+      ],
+      "aesthetic_takeaway": "把服装成衣标签直接移植到玻璃药瓶上，完成时装与香氛概念的最完美嫁接。",
+      "anti_pattern_avoided": "避免了传统奢牌香水必须配厚重镀金大盖的惯性。"
+    },
+    {
+      "id": "I07-017",
+      "rank": 17,
+      "project_name": "Trudon 皇家蜡厂祖母绿压纹玻璃香氛蜡烛",
+      "brand": "Trudon (Cire Trudon)",
+      "studio_or_designer": "Discipline Studio / European Glassmakers",
+      "source_platform": "Discipline Portfolio / Heritage Icon",
+      "year_or_award": "Historic Luxury Candle Icon",
+      "region": "France",
+      "box_structure": "手工吹制深绿波纹玻璃杯配皇家金箔浮雕标",
+      "style_archetype": "十七世纪凡尔赛皇家典雅风",
+      "palette": {
+        "ground_hex": "#183B2B",
+        "secondary_hex": "#2A5440",
+        "accent_hex": "#CCA156",
+        "ink_hex": "#F5EFE1",
+        "ratio": "58:20:14:8"
+      },
+      "typography": {
+        "hierarchy": "黄金皇家蜂徽盾标 > 拉丁铭文",
+        "font_style": "十七世纪古典罗马体",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "皇家盾徽正中对称网格",
+        "whitespace_pct": 48,
+        "focal_pct": 34,
+        "margin_pct": 10.5
+      },
+      "hero_visual": "手工吹制深祖母绿厚玻璃折射温暖烛光，配金箔香槟标尽显百年宫廷底蕴",
+      "craft_materials": [
+        "意大利托斯卡纳手工吹制玻璃",
+        "凹凸烫金香槟纹标签",
+        "压纹绿金特种硬盒"
+      ],
+      "aesthetic_takeaway": "380年历史的厚重感藏在玻璃微妙的气泡手工质感与克制盾形金标里。",
+      "anti_pattern_avoided": "避免了工业压模光滑亮绿杯体失去古董烛台灵魂。"
+    },
+    {
+      "id": "I07-018",
+      "rank": 18,
+      "project_name": "Santa Maria Novella 百年药房重构包装",
+      "brand": "Officina Profumo-Farmaceutica di Santa Maria Novella",
+      "studio_or_designer": "Formafantasma / Remida Studio",
+      "source_platform": "Designboom / Global Heritage Icon",
+      "year_or_award": "2024–2025 Creative Direction Icon",
+      "region": "Italy",
+      "box_structure": "历史药房压纹玻璃瓶配纸雕礼盒与经典蜡纹标",
+      "style_archetype": "文艺复兴药局当代复兴风",
+      "palette": {
+        "ground_hex": "#F3ECE0",
+        "secondary_hex": "#8D7B5E",
+        "accent_hex": "#33534A",
+        "ink_hex": "#1F1B17",
+        "ratio": "60:20:12:8"
+      },
+      "typography": {
+        "hierarchy": "经典佛罗伦萨徽章 > 历史年份 1221",
+        "font_style": "意式文艺复兴衬线",
+        "scale_ratio": 1.56
+      },
+      "layout": {
+        "grid_type": "历史文献对称框线网格",
+        "whitespace_pct": 46,
+        "focal_pct": 34,
+        "margin_pct": 10.0
+      },
+      "hero_visual": "经 Formafantasma 重新梳理建筑语言后，保留佛罗伦萨 800 年草药诗意且更趋当代克制",
+      "craft_materials": [
+        "浮雕历史玻璃瓶",
+        "FSC 压纹亚麻纸盒",
+        "黄铜色精密喷头",
+        "节庆纸艺雕花"
+      ],
+      "aesthetic_takeaway": "顶级设计团队接手百年老字号的教科书——既不推倒重来也不原地腐朽。",
+      "anti_pattern_avoided": "避免了抹杀历史肌理强行套用千篇一律冷白极简。"
+    },
+    {
+      "id": "I07-019",
+      "rank": 19,
+      "project_name": "Vilhelm Parfumerie 藏红花黄胶木圆盘瓶",
+      "brand": "Vilhelm Parfumerie",
+      "studio_or_designer": "Pierre Dinand",
+      "source_platform": "Global Packaging Icon",
+      "year_or_award": "Master Bottle Design Benchmark",
+      "region": "USA / France",
+      "box_structure": "旋转压纹厚重圆盘玻璃瓶配醒目藏红花黄盒",
+      "style_archetype": "复古胶木摩登藏红花风",
+      "palette": {
+        "ground_hex": "#E0A526",
+        "secondary_hex": "#F6F1E7",
+        "accent_hex": "#1A1918",
+        "ink_hex": "#171614",
+        "ratio": "48:34:10:8"
+      },
+      "typography": {
+        "hierarchy": "醒目藏红花黄框标 > 故事化香氛英文名",
+        "font_style": "精致现代衬线",
+        "scale_ratio": 1.58
+      },
+      "layout": {
+        "grid_type": "同心圆盘旋转对称布局",
+        "whitespace_pct": 44,
+        "focal_pct": 36,
+        "margin_pct": 10.0
+      },
+      "hero_visual": "包装传奇大师 Pierre Dinand 打造的波纹圆盘重玻璃配巴黎复古胶木黄标签",
+      "craft_materials": [
+        "重型定制波纹玻璃圆盘",
+        "磁吸亮黑厚盖",
+        "高饱和藏红花专色纸盒"
+      ],
+      "aesthetic_takeaway": "在满眼黑白极简的沙龙货架上，一抹充满故事温度的藏红花黄瞬间夺走所有目光。",
+      "anti_pattern_avoided": "避免了普通直筒方瓶难以凸显大师玻璃模具实力。"
+    },
+    {
+      "id": "I07-020",
+      "rank": 20,
+      "project_name": "Dries Van Noten 可替换混搭异材质香水瓶",
+      "brand": "Dries Van Noten (Puig)",
+      "studio_or_designer": "Stoelzle Masnières / DVN Studio",
+      "source_platform": "PCD Innovation Awards",
+      "year_or_award": "2023 PCD Innovation Award Winner",
+      "region": "Belgium / France",
+      "box_structure": "半透明玻璃与瓷器/木材上下拼合可替换瓶",
+      "style_archetype": "撞材质艺术品拼贴风",
+      "palette": {
+        "ground_hex": "#1F4F4E",
+        "secondary_hex": "#E6C7B2",
+        "accent_hex": "#C89B4C",
+        "ink_hex": "#F8F4ED",
+        "ratio": "44:30:16:10"
+      },
+      "typography": {
+        "hierarchy": "上下异材质碰撞视觉 > 极简竖向金属铭牌",
+        "font_style": "先锋时装无衬线",
+        "scale_ratio": 1.48
+      },
+      "layout": {
+        "grid_type": "上下二分异材质碰撞网格",
+        "whitespace_pct": 38,
+        "focal_pct": 44,
+        "margin_pct": 9.0
+      },
+      "hero_visual": "大胆将透明玻璃与陶瓷、彩绘金属、木纹上下对接，演绎“不可能的组合”",
+      "craft_materials": [
+        "Stoelzle 精密双拼玻璃",
+        "陶瓷漆面底座",
+        "FSC 压纹再生纸礼盒",
+        "螺旋补充系统"
+      ],
+      "aesthetic_takeaway": "通过上下材质截然相反的戏剧对撞，把每支香水瓶变成独一无二的设计家具。",
+      "anti_pattern_avoided": "避免了全系列换个贴纸颜色了事的懒惰扩展。"
+    },
+    {
+      "id": "I07-021",
+      "rank": 21,
+      "project_name": "Boy Smells 粉黑反性别香氛蜡烛与香水",
+      "brand": "Boy Smells",
+      "studio_or_designer": "General Idea Agency / Boy Smells Studio",
+      "source_platform": "Berlin Packaging / Cult Icon",
+      "year_or_award": "Genderful Candle Benchmark",
+      "region": "USA",
+      "box_structure": "亮黑玻璃烛杯配哑光千禧粉纸贴与粉盒",
+      "style_archetype": "反性别高对比千禧酷风",
+      "palette": {
+        "ground_hex": "#F4CED6",
+        "secondary_hex": "#141416",
+        "accent_hex": "#E88B9D",
+        "ink_hex": "#141416",
+        "ratio": "48:36:8:8"
+      },
+      "typography": {
+        "hierarchy": "加粗居中大写无衬线 BOY SMELLS > 粗黑香名",
+        "font_style": "锋利工业无衬线",
+        "scale_ratio": 1.65
+      },
+      "layout": {
+        "grid_type": "高对比撞色方正网格",
+        "whitespace_pct": 46,
+        "focal_pct": 36,
+        "margin_pct": 9.5
+      },
+      "hero_visual": "用冷酷高光黑玻璃对撞柔软哑光粉纸标，打破香氛“男古龙/女花香”刻板边界",
+      "craft_materials": [
+        "亮黑喷涂厚玻璃烛杯",
+        "哑光粉色棉感纸标",
+        "FSC 粉红硬纸盒"
+      ],
+      "aesthetic_takeaway": "极端简单低成本的粉黑对比却引爆全球“Genderful”文化符号。",
+      "anti_pattern_avoided": "避免了男香必须黑铁木头、女香必须柔粉玫瑰的陈旧二元论。"
+    },
+    {
+      "id": "I07-022",
+      "rank": 22,
+      "project_name": "Flamingo Estate 庄园复古植物版画香氛蜡烛",
+      "brand": "Flamingo Estate",
+      "studio_or_designer": "Flamingo Estate Creative Team",
+      "source_platform": "BeautyMatter Awards",
+      "year_or_award": "Best Brand Identity Winner",
+      "region": "USA",
+      "box_structure": "深色陶釉/玻璃烛杯配丰饶庄园植物压纹盒",
+      "style_archetype": "庄园自然丰饶博物志风",
+      "palette": {
+        "ground_hex": "#F4EEE3",
+        "secondary_hex": "#2B4A38",
+        "accent_hex": "#C85A3B",
+        "ink_hex": "#1E1B16",
+        "ratio": "46:26:18:10"
+      },
+      "typography": {
+        "hierarchy": "复古农庄年鉴大字 > 番茄/罗勒手绘插画",
+        "font_style": "复古编辑衬线 + 手写体",
+        "scale_ratio": 1.62
+      },
+      "layout": {
+        "grid_type": "古典年鉴插画边框网格",
+        "whitespace_pct": 32,
+        "focal_pct": 44,
+        "margin_pct": 8.0
+      },
+      "hero_visual": "把洛杉矶山坡果园的罗马番茄、迷迭香转化为浓烈油画感的复古植物礼盒",
+      "craft_materials": [
+        "高质感哑光艺术特种纸",
+        "植物大豆油墨印刷",
+        "深翠/陶土玻璃容器",
+        "凹凸压痕"
+      ],
+      "aesthetic_takeaway": "用极大丰饶感与真诚农庄故事突破清冷性冷淡垄断，令自然成为最高级奢侈。",
+      "anti_pattern_avoided": "避免了空洞抽象的“有机绿色叶片”图标。"
+    },
+    {
+      "id": "I07-023",
+      "rank": 23,
+      "project_name": "Astier de Villatte 巴黎手工白瓷香薰与线香",
+      "brand": "Astier de Villatte",
+      "studio_or_designer": "Benoit Astier de Villatte / Ivan Pericoli",
+      "source_platform": "Global Art & Scent Icon",
+      "year_or_award": "Artisanal Parisian Benchmark",
+      "region": "France",
+      "box_structure": "不规则乳白釉手工陶杯配 19 世纪铅字风纸盒",
+      "style_archetype": "奇珍柜不完美古董美学",
+      "palette": {
+        "ground_hex": "#F7F4EE",
+        "secondary_hex": "#D8D0C4",
+        "accent_hex": "#262321",
+        "ink_hex": "#1A1816",
+        "ratio": "68:16:8:8"
+      },
+      "typography": {
+        "hierarchy": "奇思怪想古典铜版画 > 铅字混排地名",
+        "font_style": "十九世纪古董铅字衬线",
+        "scale_ratio": 1.56
+      },
+      "layout": {
+        "grid_type": "古董印刷店排版网格",
+        "whitespace_pct": 44,
+        "focal_pct": 36,
+        "margin_pct": 9.5
+      },
+      "hero_visual": "带着细微黑陶底色与手工捏痕的白釉陶瓷器皿，宛如巴黎老古董铺奇珍",
+      "craft_materials": [
+        "巴黎工坊手工乳白釉陶",
+        "肌理棉纸礼盒",
+        "古董雕版线描印刷"
+      ],
+      "aesthetic_takeaway": "拥抱手工制作的不完美偶发肌理，赋予香薰器物无可复制的灵魂温度。",
+      "anti_pattern_avoided": "避免了机械模具零误差冷冰冰的量产白瓷。"
+    },
+    {
+      "id": "I07-024",
+      "rank": 24,
+      "project_name": "DECORTÉ AQ Eau de Parfum 雕塑花韵香水",
+      "brand": "DECORTÉ（黛珂）",
+      "studio_or_designer": "KOSÉ Design Team",
+      "source_platform": "Red Dot Design Award",
+      "year_or_award": "2025 Red Dot Winner (Product Design)",
+      "region": "Japan",
+      "box_structure": "多层流体浮雕花瓣玻璃瓶配珍珠白礼盒",
+      "style_archetype": "日式雕塑优雅光影奢华风",
+      "palette": {
+        "ground_hex": "#F6F3F0",
+        "secondary_hex": "#E0D7CF",
+        "accent_hex": "#A89B8F",
+        "ink_hex": "#211E1B",
+        "ratio": "64:20:10:6"
+      },
+      "typography": {
+        "hierarchy": "浮雕花影折射 > 极细 AQ 现代标",
+        "font_style": "优雅现代衬线",
+        "scale_ratio": 1.5
+      },
+      "layout": {
+        "grid_type": "中心花韵立体对称网格",
+        "whitespace_pct": 58,
+        "focal_pct": 30,
+        "margin_pct": 12.0
+      },
+      "hero_visual": "如白花徐徐绽放的立体玻璃浮雕切面，在不同日照下投射温柔光影",
+      "craft_materials": [
+        "高精度立体浮雕玻璃模具",
+        "珠光微纹特种纸盒",
+        "无色透明/淡香液"
+      ],
+      "aesthetic_takeaway": "无需多余印花色彩，单靠玻璃曲面的高精折射就把花香优雅情绪具象化。",
+      "anti_pattern_avoided": "避免了浓重粉紫色喷漆破坏玻璃纯净光泽。"
+    },
+    {
+      "id": "I07-025",
+      "rank": 25,
+      "project_name": "Daisy Wild 马克雅各布斯野生雏菊香水瓶",
+      "brand": "Marc Jacobs (Coty)",
+      "studio_or_designer": "Coty Packaging Team",
+      "source_platform": "PCD Innovation Awards",
+      "year_or_award": "2025 PCD Innovation Award Winner",
+      "region": "USA / France",
+      "box_structure": "可替换绿色花茎底座玻璃瓶配立体雏菊花束盖",
+      "style_archetype": "波普花束雕塑趣味风",
+      "palette": {
+        "ground_hex": "#E5F0DC",
+        "secondary_hex": "#3B7A4A",
+        "accent_hex": "#E8B931",
+        "ink_hex": "#1B281E",
+        "ratio": "50:26:16:8"
+      },
+      "typography": {
+        "hierarchy": "立体雕塑花束瓶盖 > 透明绿茎折射",
+        "font_style": "友好复古无衬线",
+        "scale_ratio": 1.6
+      },
+      "layout": {
+        "grid_type": "垂直花瓶雕塑居中网格",
+        "whitespace_pct": 44,
+        "focal_pct": 40,
+        "margin_pct": 9.5
+      },
+      "hero_visual": "把香水瓶变成一束插在清透玻璃花瓶里的野雏菊，并首创全系列可补充花瓶结构",
+      "craft_materials": [
+        "可替换绿色玻璃花瓶",
+        "再生树脂立体花瓣盖",
+        "FSC 环保绿盒"
+      ],
+      "aesthetic_takeaway": "兼顾极致网红视觉打卡与可持续可替换结构，延长经典 Daisy IP 生命力。",
+      "anti_pattern_avoided": "避免了纯玩具感廉价塑料而忽视透明玻璃折射质感。"
+    },
+    {
+      "id": "I07-026",
+      "rank": 26,
+      "project_name": "Cartier Déclaration 可替换减重玻璃香水",
+      "brand": "Cartier Parfums",
+      "studio_or_designer": "Cartier Design Studio",
+      "source_platform": "PCD Innovation Awards",
+      "year_or_award": "2025 PCD Innovation Award Winner",
+      "region": "France",
+      "box_structure": "心形切面透明重塑玻璃瓶配标志红金外盒",
+      "style_archetype": "法式珠宝架构经典风",
+      "palette": {
+        "ground_hex": "#F4F1EC",
+        "secondary_hex": "#8F1821",
+        "accent_hex": "#C8A45D",
+        "ink_hex": "#1A1715",
+        "ratio": "56:24:12:8"
+      },
+      "typography": {
+        "hierarchy": "建筑切面玻璃心形肩 > 极简经典 Cartier",
+        "font_style": "卡地亚经典手写/衬线",
+        "scale_ratio": 1.56
+      },
+      "layout": {
+        "grid_type": "建筑珠宝对称比例网格",
+        "whitespace_pct": 54,
+        "focal_pct": 30,
+        "margin_pct": 11.5
+      },
+      "hero_visual": "在大幅减少玻璃重量的同时保留经典珠宝心形双弧切面并升级可补充瓶口",
+      "craft_materials": [
+        "轻量化环保高透玻璃",
+        "精密卡扣可替换阀",
+        "标志性红金压纹盒"
+      ],
+      "aesthetic_takeaway": "高珠世家用精密光学切面实现环保减重与尊贵份量感的完美平衡。",
+      "anti_pattern_avoided": "避免了粗暴删减标志性瓶肩曲线导致失去经典基因。"
+    },
+    {
+      "id": "I07-027",
+      "rank": 27,
+      "project_name": "Valentino Anatomy of Dreams 高定香氛",
+      "brand": "Valentino (L'Oréal)",
+      "studio_or_designer": "L'Oréal Luxe Design Studio",
+      "source_platform": "PCD Innovation Awards",
+      "year_or_award": "2025 PCD Innovation Award Winner",
+      "region": "Italy / France",
+      "box_structure": "罗马宫殿铆钉方瓶配高定织带与压纹礼盒",
+      "style_archetype": "罗马宫殿建筑铆钉奢华风",
+      "palette": {
+        "ground_hex": "#F5EFE6",
+        "secondary_hex": "#D4C6B4",
+        "accent_hex": "#B48B4A",
+        "ink_hex": "#1D1916",
+        "ratio": "58:24:10:8"
+      },
+      "typography": {
+        "hierarchy": "大面积罗马石柱压纹玻璃 > 简洁白方贴签",
+        "font_style": "经典罗马衬线",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "古典方柱对称锚定网格",
+        "whitespace_pct": 52,
+        "focal_pct": 30,
+        "margin_pct": 11.0
+      },
+      "hero_visual": "如微缩罗马大理石宫殿门柱般排列整洁的铆钉方瓶与瓷感标签",
+      "craft_materials": [
+        "全玻璃立体铆钉压模",
+        "精密磁吸重盖",
+        "FSC 罗马石纹特种盒"
+      ],
+      "aesthetic_takeaway": "通过满瓶通透玻璃铆钉雕刻把时装屋DNA升华成极具光影美感的收藏级高定香。",
+      "anti_pattern_avoided": "避免了满瓶贴满廉价塑料假铆钉。"
+    },
+    {
+      "id": "I07-028",
+      "rank": 28,
+      "project_name": "Armani Code Le Parfum 可替换圆角方瓶",
+      "brand": "Giorgio Armani",
+      "studio_or_designer": "L'Oréal Packaging Team",
+      "source_platform": "PCD Innovation Awards",
+      "year_or_award": "2023 PCD Innovation Award Winner",
+      "region": "Italy / France",
+      "box_structure": "圆角正方形渐黑高透玻璃配银铭牌磁吸盖",
+      "style_archetype": "意式现代建筑男香极简风",
+      "palette": {
+        "ground_hex": "#141619",
+        "secondary_hex": "#33373E",
+        "accent_hex": "#B8BEC6",
+        "ink_hex": "#F2F4F7",
+        "ratio": "64:20:10:6"
+      },
+      "typography": {
+        "hierarchy": "纯黑渐透雕塑方块 > 极简银色铭牌",
+        "font_style": "现代优雅无衬线",
+        "scale_ratio": 1.54
+      },
+      "layout": {
+        "grid_type": "建筑圆角方对称网格",
+        "whitespace_pct": 56,
+        "focal_pct": 28,
+        "margin_pct": 11.5
+      },
+      "hero_visual": "优雅的软角正方形轮廓配可拆卸银色顶部徽标与极速环保补充口",
+      "craft_materials": [
+        "减玻璃环保黑漆渐变瓶",
+        "无胶可回收玻璃瓶身",
+        "拉丝铝磁吸盖"
+      ],
+      "aesthetic_takeaway": "使商业男香摆脱冗余浮夸棱角，大幅削减 38% 玻璃与 67% 金属消耗。",
+      "anti_pattern_avoided": "避免了传统商业男香过度笨重的金属包壳与不可拆结构。"
+    },
+    {
+      "id": "I07-029",
+      "rank": 29,
+      "project_name": "L'Or de J'adore 琉璃金雕塑瓶",
+      "brand": "Parfums Christian Dior",
+      "studio_or_designer": "Jean-Michel Othoniel / Dior Studio",
+      "source_platform": "PCD Innovation Awards",
+      "year_or_award": "2024 PCD Innovation Award Winner",
+      "region": "France",
+      "box_structure": "有机熔金雕塑瓶颈真我瓶与典藏硬盒",
+      "style_archetype": "当代珠宝艺术雕塑高定风",
+      "palette": {
+        "ground_hex": "#F7F3EB",
+        "secondary_hex": "#D2A748",
+        "accent_hex": "#9E772E",
+        "ink_hex": "#211B13",
+        "ratio": "54:28:10:8"
+      },
+      "typography": {
+        "hierarchy": "流动有机金属颈环 > 水晶玻璃液滴",
+        "font_style": "迪奥经典衬线",
+        "scale_ratio": 1.52
+      },
+      "layout": {
+        "grid_type": "水滴垂直雕塑居中网格",
+        "whitespace_pct": 56,
+        "focal_pct": 30,
+        "margin_pct": 12.0
+      },
+      "hero_visual": "雕塑家将传统环状金颈重塑为液态流动般的有机贵金属拥抱玻璃瓶颈",
+      "craft_materials": [
+        "失蜡感电镀流体金颈",
+        "高透轻量化水滴玻璃",
+        "白金压纹特种礼盒"
+      ],
+      "aesthetic_takeaway": "联手当代雕塑家重新唤醒经典瓶型生命力，令金颈成为视觉绝对焦点。",
+      "anti_pattern_avoided": "避免了单纯把经典款镀全金显得俗艳厚重。"
+    },
+    {
+      "id": "I07-030",
+      "rank": 30,
+      "project_name": "LBTY 利百特百年百货首发高定香氛",
+      "brand": "LBTY (Liberty London)",
+      "studio_or_designer": "Pentagram",
+      "source_platform": "Pentagram Portfolio",
+      "year_or_award": "2024 Luxury Launch Icon",
+      "region": "UK",
+      "box_structure": "雕塑压纹玻璃瓶配复古印花盖与深紫礼盒",
+      "style_archetype": "英伦档案印花奢品新锐风",
+      "palette": {
+        "ground_hex": "#F5EFE6",
+        "secondary_hex": "#4E2A4F",
+        "accent_hex": "#C49A48",
+        "ink_hex": "#1B161C",
+        "ratio": "54:24:14:8"
+      },
+      "typography": {
+        "hierarchy": "现代浓缩 LBTY 标 > 经典丝绸印花圆盖",
+        "font_style": "定制复古衬线 + 无衬线",
+        "scale_ratio": 1.6
+      },
+      "layout": {
+        "grid_type": "英伦对称纹章画框网格",
+        "whitespace_pct": 44,
+        "focal_pct": 38,
+        "margin_pct": 9.5
+      },
+      "hero_visual": "将 Liberty 百年档案丝绸印花融入雕塑感瓶盖与奢华紫金硬盒",
+      "craft_materials": [
+        "高精玻璃竖槽成型",
+        "艺术印花瓷感瓶盖",
+        "压纹暗紫特种卡盒"
+      ],
+      "aesthetic_takeaway": "以 Pentagram 精妙的现代排版梳理百年百货繁复印花遗产，实现高端商业焕新。",
+      "anti_pattern_avoided": "避免了把经典小碎花铺满整瓶造成视觉混乱。"
+    },
+    {
+      "id": "I07-031",
+      "rank": 31,
+      "project_name": "Echoes Candle & Scent Lab 极简可持续香氛",
+      "brand": "Echoes Lab",
+      "studio_or_designer": "Studio Born",
+      "source_platform": "Dieline / Pentawards",
+      "year_or_award": "Dieline & Pentawards Winner",
+      "region": "Turkey / International",
+      "box_structure": "哑光圆筒环保纸管与石膏质感蜡烛杯",
+      "style_archetype": "声波几何环保雕塑风",
+      "palette": {
+        "ground_hex": "#EAE6DE",
+        "secondary_hex": "#C8B8A6",
+        "accent_hex": "#3B4A42",
+        "ink_hex": "#1E1D1B",
+        "ratio": "62:20:10:8"
+      },
+      "typography": {
+        "hierarchy": "同心波纹压凹 > 极简无衬线信息块",
+        "font_style": "当代几何无衬线",
+        "scale_ratio": 1.54
+      },
+      "layout": {
+        "grid_type": "声波同心圆对称网格",
+        "whitespace_pct": 54,
+        "focal_pct": 30,
+        "margin_pct": 11.0
+      },
+      "hero_visual": "把气味扩散隐喻为空气中的回声涟漪压纹，覆盖天然再生纸筒包装",
+      "craft_materials": [
+        "FSC 再生圆纸筒",
+        "大豆植物油墨",
+        "多层盲压涟漪纹",
+        "可复用陶瓷杯"
+      ],
+      "aesthetic_takeaway": "让看不见的香气以触觉涟漪被手指提前“闻到”。",
+      "anti_pattern_avoided": "避免了用陈旧香草叶或火苗图标直白表达蜡烛品类。"
+    },
+    {
+      "id": "I07-032",
+      "rank": 32,
+      "project_name": "Antidote 胶囊奢华香氛蜡烛结构礼盒",
+      "brand": "Antidote",
+      "studio_or_designer": "DD.NYC®",
+      "source_platform": "Dieline Awards",
+      "year_or_award": "Dieline Winner / Recognition",
+      "region": "USA",
+      "box_structure": "精密几何多面体翻开硬盒与哑光黑烛杯",
+      "style_archetype": "现代暗黑几何解药风",
+      "palette": {
+        "ground_hex": "#1A1B1E",
+        "secondary_hex": "#33363D",
+        "accent_hex": "#D4A359",
+        "ink_hex": "#F4F2EE",
+        "ratio": "60:22:10:8"
+      },
+      "typography": {
+        "hierarchy": "锋利对称处方标题 > 烫金细线边框",
+        "font_style": "现代几何无衬线 + 衬线",
+        "scale_ratio": 1.58
+      },
+      "layout": {
+        "grid_type": "精密胶囊对称框架",
+        "whitespace_pct": 48,
+        "focal_pct": 34,
+        "margin_pct": 10.0
+      },
+      "hero_visual": "宛如都市情绪“解药”般严谨对称的深色哑光结构盒配温暖金边",
+      "craft_materials": [
+        "哑光黑特种触感卡",
+        "定制结构折叠内托",
+        "细腻哑光烫金"
+      ],
+      "aesthetic_takeaway": "通过精密的解构盒型和“情绪解药”命名，为常规蜡烛注入强社交礼赠动机。",
+      "anti_pattern_avoided": "避免了平庸四方普通纸盒缺乏开箱剧场感。"
+    },
+    {
+      "id": "I07-033",
+      "rank": 33,
+      "project_name": "BREVRN Apollo 11 太空叙事香氛蜡烛",
+      "brand": "BREVRN",
+      "studio_or_designer": "BREVRN Studio",
+      "source_platform": "Dieline Awards",
+      "year_or_award": "Dieline Award Winner",
+      "region": "USA",
+      "box_structure": "登月档案精装硬盒配重磅金属漆烛杯",
+      "style_archetype": "复古航天档案叙事风",
+      "palette": {
+        "ground_hex": "#E8E6E1",
+        "secondary_hex": "#1C2430",
+        "accent_hex": "#C85A32",
+        "ink_hex": "#15191F",
+        "ratio": "56:24:12:8"
+      },
+      "typography": {
+        "hierarchy": "NASA 风任务编号 > 等宽坐标数据",
+        "font_style": "航天工业无衬线 + 等宽",
+        "scale_ratio": 1.66
+      },
+      "layout": {
+        "grid_type": "航天任务卡模块化网格",
+        "whitespace_pct": 44,
+        "focal_pct": 36,
+        "margin_pct": 9.5
+      },
+      "hero_visual": "把阿波罗登月的火药、月球尘埃想象转译为精密航天任务编号包装",
+      "craft_materials": [
+        "特种棉感卡纸",
+        "专色航天橙/深海蓝印",
+        "可复用厚壁金属杯"
+      ],
+      "aesthetic_takeaway": "高概念嗅觉叙事配合精确工业编号，让蜡烛瞬间拥有博物馆商店级陈列魅力。",
+      "anti_pattern_avoided": "避免了太空题材滥用廉价黑底星空素材图。"
+    },
+    {
+      "id": "I07-034",
+      "rank": 34,
+      "project_name": "Soapsmith 伦敦街区插画家居香氛系列",
+      "brand": "Soapsmith",
+      "studio_or_designer": "Soapsmith Design / Collaborators",
+      "source_platform": "WBDS / Pentawards",
+      "year_or_award": "WBDS Silver & Pentawards Recognition",
+      "region": "UK",
+      "box_structure": "伦敦地标纹样精装圆筒/方盒配琥珀瓶",
+      "style_archetype": "都会街区叙事烫金插画风",
+      "palette": {
+        "ground_hex": "#1E2A38",
+        "secondary_hex": "#F4EFE6",
+        "accent_hex": "#CFA355",
+        "ink_hex": "#F6F2E9",
+        "ratio": "50:28:14:8"
+      },
+      "typography": {
+        "hierarchy": "街区名称大字 > 精细几何城市剪影",
+        "font_style": "现代英伦衬线",
+        "scale_ratio": 1.56
+      },
+      "layout": {
+        "grid_type": "满版地标几何框景网格",
+        "whitespace_pct": 32,
+        "focal_pct": 44,
+        "margin_pct": 8.0
+      },
+      "hero_visual": "以 Hackney、Soho 等伦敦真实街区气味记忆打造各具配色的烫金故事盒",
+      "craft_materials": [
+        "哑光深色艺术卡纸",
+        "烫哑金街区纹理",
+        "可回收琥珀玻璃"
+      ],
+      "aesthetic_takeaway": "城市地标记忆让系列产品成为极佳的伴手礼与空间故事载体。",
+      "anti_pattern_avoided": "避免了千篇一律的旅游纪念品粗俗照片拼接。"
+    },
+    {
+      "id": "I07-035",
+      "rank": 35,
+      "project_name": "The Aromatherapy Co. 芳疗精油家居扩香",
+      "brand": "The Aromatherapy Co.",
+      "studio_or_designer": "Onfire Design (New Zealand)",
+      "source_platform": "WBDS / Dieline",
+      "year_or_award": "WBDS & Dieline Winner",
+      "region": "New Zealand",
+      "box_structure": "天然药房琥珀藤条扩香瓶配手绘植萃盒",
+      "style_archetype": "南半球自然芳疗手作美学",
+      "palette": {
+        "ground_hex": "#F2ECE1",
+        "secondary_hex": "#4E6856",
+        "accent_hex": "#B56F4C",
+        "ink_hex": "#1E1B18",
+        "ratio": "56:24:12:8"
+      },
+      "typography": {
+        "hierarchy": "手绘植物水彩 > 优雅芳疗英文标",
+        "font_style": "柔和人文衬线",
+        "scale_ratio": 1.54
+      },
+      "layout": {
+        "grid_type": "植物标本对称插画网格",
+        "whitespace_pct": 42,
+        "focal_pct": 38,
+        "margin_pct": 9.5
+      },
+      "hero_visual": "以南半球原生植物手绘结合低饱和鼠尾草绿和温暖陶土色，治愈感充盈",
+      "craft_materials": [
+        "未涂布再生纸板",
+        "大豆植物油墨",
+        "琥珀回收玻璃扩香瓶"
+      ],
+      "aesthetic_takeaway": "精准平衡货架高辨识植物插画与温润有机疗愈气质。",
+      "anti_pattern_avoided": "避免了医疗精油那种冷冰冰的警告感贴签。"
+    },
+    {
+      "id": "I07-036",
+      "rank": 36,
+      "project_name": "Endemic Verse 小众植物香氛三重奏礼盒",
+      "brand": "Endemic Verse",
+      "studio_or_designer": "Tasarist",
+      "source_platform": "World Brand Design Society",
+      "year_or_award": "WBDS Award Winner",
+      "region": "Canada / International",
+      "box_structure": "三联结构折叠展示盒配圆柱玻璃瓶",
+      "style_archetype": "现代诗学结构包装风",
+      "palette": {
+        "ground_hex": "#EFE9DF",
+        "secondary_hex": "#5E6B5D",
+        "accent_hex": "#A86C4A",
+        "ink_hex": "#211E1A",
+        "ratio": "58:22:12:8"
+      },
+      "typography": {
+        "hierarchy": "诗行排版副标 > 精致衬线主标",
+        "font_style": "当代诗歌衬线体",
+        "scale_ratio": 1.52
+      },
+      "layout": {
+        "grid_type": "三联画屏对称展开网格",
+        "whitespace_pct": 48,
+        "focal_pct": 34,
+        "margin_pct": 10.0
+      },
+      "hero_visual": "像展开三联微型画作一样徐徐揭开三款地方原生香气体验",
+      "craft_materials": [
+        "FSC 艺术纹卡纸",
+        "盲压诗句边框",
+        "零塑料折叠内衬"
+      ],
+      "aesthetic_takeaway": "以结构展开节奏模仿前中后调徐徐释放的嗅觉体验。",
+      "anti_pattern_avoided": "避免了三支体验装随意塞进塑料泡沫槽的草率感。"
+    },
+    {
+      "id": "I07-037",
+      "rank": 37,
+      "project_name": "DedCool 中性无水功能香氛易拉/极简瓶",
+      "brand": "DedCool",
+      "studio_or_designer": "Métier Creative / ilovecreatives Studio",
+      "source_platform": "Indie Fragrance Benchmark",
+      "year_or_award": "Gen-Z Clean Scent Icon",
+      "region": "USA",
+      "box_structure": "复古扁平圆柱瓶配亮彩潮流纸盒与易拉铝罐",
+      "style_archetype": "加州复古松弛酷潮风",
+      "palette": {
+        "ground_hex": "#F5F2EC",
+        "secondary_hex": "#22201E",
+        "accent_hex": "#D94F38",
+        "ink_hex": "#161514",
+        "ratio": "56:22:14:8"
+      },
+      "typography": {
+        "hierarchy": "高辨识厚重无衬线数字 > 复古胶片感色彩",
+        "font_style": "加州复古几何无衬线",
+        "scale_ratio": 1.66
+      },
+      "layout": {
+        "grid_type": "松弛海报式左对齐网格",
+        "whitespace_pct": 40,
+        "focal_pct": 38,
+        "margin_pct": 8.5
+      },
+      "hero_visual": "把无性别香水、洗衣液和车载香氛统一成年轻叛逆的复古铝罐与粗体数字",
+      "craft_materials": [
+        "100% 可回收铝罐",
+        "可生物降解香氛盒",
+        "哑光厚卡大豆油墨"
+      ],
+      "aesthetic_takeaway": "将香水跨界延伸到洗涤和空间，用统一酷感视觉俘获 Z 世代。",
+      "anti_pattern_avoided": "避免了沙龙香高高在上的端着感和无趣性。"
+    },
+    {
+      "id": "I07-038",
+      "rank": 38,
+      "project_name": "19-69 跨文化年代色彩圆柱香水系列",
+      "brand": "19-69",
+      "studio_or_designer": "Johan Bergelin & Artisans",
+      "source_platform": "Global Niche Perfume Archive",
+      "year_or_award": "Counter-Culture Design Icon",
+      "region": "Sweden / Italy / France",
+      "box_structure": "全色漆面哑光圆柱玻璃瓶配手工漆面硬盒",
+      "style_archetype": "反主流年代色彩极简风",
+      "palette": {
+        "ground_hex": "#D95D39",
+        "secondary_hex": "#3B5B6E",
+        "accent_hex": "#E9D985",
+        "ink_hex": "#1A1918",
+        "ratio": "46:28:16:10"
+      },
+      "typography": {
+        "hierarchy": "大字年代/地名英文标 > 极简纯色柱体",
+        "font_style": "现代几何无衬线",
+        "scale_ratio": 1.6
+      },
+      "layout": {
+        "grid_type": "纯粹单色柱体居中网格",
+        "whitespace_pct": 54,
+        "focal_pct": 28,
+        "margin_pct": 11.5
+      },
+      "hero_visual": "以 1969 年反文化运动为灵感，每款香型对应一种浓烈复古漆色玻璃柱体",
+      "craft_materials": [
+        "全手工上漆玻璃瓶",
+        "无装饰纯色硬盒",
+        "金属刻字重盖"
+      ],
+      "aesthetic_takeaway": "当所有同品类都在做透明玻璃时，一整排浓烈哑光彩柱构成绝妙陈列雕塑。",
+      "anti_pattern_avoided": "避免了彩漆玻璃廉价亮面玩具感，严控哑光高级灰度。"
+    },
+    {
+      "id": "I07-039",
+      "rank": 39,
+      "project_name": "P.F. Candle Co. 复古琥珀罐牛皮标家居蜡烛",
+      "brand": "P.F. Candle Co.",
+      "studio_or_designer": "P.F. Candle Co. In-House",
+      "source_platform": "Global Indie Lifestyle Icon",
+      "year_or_award": "Everyday Apothecary Benchmark",
+      "region": "USA",
+      "box_structure": "经典琥珀玻璃旋盖罐配极简牛皮纸打字标",
+      "style_archetype": "加州手作平价药房美学",
+      "palette": {
+        "ground_hex": "#D4C2A5",
+        "secondary_hex": "#6E3F1C",
+        "accent_hex": "#C8A45D",
+        "ink_hex": "#1C1814",
+        "ratio": "52:30:10:8"
+      },
+      "typography": {
+        "hierarchy": "NO. 数字编号 > 大写粗体香型 > 净重",
+        "font_style": "经典复古工业等宽/无衬线",
+        "scale_ratio": 1.56
+      },
+      "layout": {
+        "grid_type": "双细线居中复古贴标网格",
+        "whitespace_pct": 42,
+        "focal_pct": 36,
+        "margin_pct": 9.0
+      },
+      "hero_visual": "琥珀药罐配黄铜色螺纹盖和再生牛皮贴，亲切百搭任何现代或复古家居",
+      "craft_materials": [
+        "琥珀回收玻璃罐",
+        "黄铜色金属旋盖",
+        "再生牛皮不干胶标签"
+      ],
+      "aesthetic_takeaway": "极高性价比的经典药罐组合，打造出全球独立家居店最常见的标志性单品。",
+      "anti_pattern_avoided": "避免了廉价大卖场彩色石蜡和亮面贴纸。"
+    },
+    {
+      "id": "I07-040",
+      "rank": 40,
+      "project_name": "Mad et Len 手工锻铁粗野香氛火山岩罐",
+      "brand": "Mad et Len",
+      "studio_or_designer": "Sandra Fuzier & Alexandre Piffaut",
+      "source_platform": "Design Museum / Niche Icon",
+      "year_or_award": "Raw Iron Artisanal Icon",
+      "region": "France",
+      "box_structure": "手工锤锻黑铁罐盛放天然火山岩扩香石",
+      "style_archetype": "暗黑原始工业侘寂风",
+      "palette": {
+        "ground_hex": "#1C1C1E",
+        "secondary_hex": "#3C3A38",
+        "accent_hex": "#7D5A3B",
+        "ink_hex": "#EFECE6",
+        "ratio": "64:20:8:8"
+      },
+      "typography": {
+        "hierarchy": "手贴极简黑底白字标 > 手工锤打铁纹",
+        "font_style": "粗犷工业无衬线",
+        "scale_ratio": 1.48
+      },
+      "layout": {
+        "grid_type": "原始材质重心居中布局",
+        "whitespace_pct": 56,
+        "focal_pct": 32,
+        "margin_pct": 12.0
+      },
+      "hero_visual": "由铁匠手工锤击成型的哑光黑铁罐装满浸油火山熔岩与琥珀树脂",
+      "craft_materials": [
+        "手工锻打氧化黑铁罐",
+        "天然火山熔岩/松香",
+        "深色棉纸手贴标"
+      ],
+      "aesthetic_takeaway": "完全抛弃玻璃和光泽感，以原始冷铁与岩石把家居香氛升华为艺术雕塑。",
+      "anti_pattern_avoided": "避免了工业机器喷黑铁皮显得廉价缺乏手工肌理。"
+    },
+    {
+      "id": "I07-041",
+      "rank": 41,
+      "project_name": "Rising Wave 男士清透流线香水包装",
+      "brand": "Rising Wave (FITS Corp)",
+      "studio_or_designer": "FITS Corporation Design",
+      "source_platform": "Pentawards",
+      "year_or_award": "Pentawards Bronze Winner",
+      "region": "Japan",
+      "box_structure": "流线海浪折射玻璃瓶配简约蓝白硬盒",
+      "style_archetype": "日系清透都市男香风",
+      "palette": {
+        "ground_hex": "#F2F6FA",
+        "secondary_hex": "#3B77A8",
+        "accent_hex": "#1B3B5A",
+        "ink_hex": "#16202A",
+        "ratio": "58:24:10:8"
+      },
+      "typography": {
+        "hierarchy": "清晰 RISINGWAVE 宽字标 > 海浪弧线瓶肩",
+        "font_style": "现代动感无衬线",
+        "scale_ratio": 1.56
+      },
+      "layout": {
+        "grid_type": "水平流线简洁对称网格",
+        "whitespace_pct": 54,
+        "focal_pct": 28,
+        "margin_pct": 11.0
+      },
+      "hero_visual": "精准克制的蓝白玻璃渐变折射感，传递轻盈不腻的海洋清新气息",
+      "craft_materials": [
+        "渐变喷涂透明玻璃",
+        "极简金属颈环",
+        "环保白卡盒"
+      ],
+      "aesthetic_takeaway": "把日本市场偏好清爽克制的男香特质准确转化为通透清爽的瓶身语言。",
+      "anti_pattern_avoided": "避免了欧美传统运动男香过于浮夸粗壮的塑料护壳。"
+    },
+    {
+      "id": "I07-042",
+      "rank": 42,
+      "project_name": "观夏 To Summer 东方植物香薰与陶瓷蜡烛",
+      "brand": "观夏（To Summer）",
+      "studio_or_designer": "观夏内部视觉团队 / 彭薇等艺术家共创",
+      "source_platform": "ZCOOL 站酷精选 / Design Media",
+      "year_or_award": "Chinese Eastern Fragrance Icon",
+      "region": "China",
+      "box_structure": "八棱陶瓷/厚玻璃晶石罐配宣白留白抽屉盒",
+      "style_archetype": "东方人文诗意留白疗愈风",
+      "palette": {
+        "ground_hex": "#F4F0E8",
+        "secondary_hex": "#D5D9D1",
+        "accent_hex": "#4E6151",
+        "ink_hex": "#21211E",
+        "ratio": "64:20:8:8"
+      },
+      "typography": {
+        "hierarchy": "定制修长瘦宋体「观夏」> 单字香气名（桂/昆）",
+        "font_style": "定制东方人文宋体",
+        "scale_ratio": 1.62
+      },
+      "layout": {
+        "grid_type": "文人宣纸留白中轴网格",
+        "whitespace_pct": 62,
+        "focal_pct": 24,
+        "margin_pct": 13.0
+      },
+      "hero_visual": "标志性的定制瘦宋体、温润八棱白瓷/黑木瓶盖与天然扩香晶石情绪组合",
+      "craft_materials": [
+        "定制窑烧釉面陶瓷",
+        "温润黑胡桃木/琉璃盖",
+        "棉感宣白特种纸盒",
+        "哑光压凹"
+      ],
+      "aesthetic_takeaway": "开创当代中国高端东方香氛视觉宇宙，用克制的文字气韵和器物留白赢得极高品牌溢价。",
+      "anti_pattern_avoided": "避免了传统中式薰香大红大金福禄寿符号堆砌。"
+    },
+    {
+      "id": "I07-043",
+      "rank": 43,
+      "project_name": "闻献 DOCUMENTS 禅酷重型建筑香水瓶",
+      "brand": "闻献（DOCUMENTS）",
+      "studio_or_designer": "闻献创意中心 / 孟昭然",
+      "source_platform": "ZCOOL / BrandStar / Global Media",
+      "year_or_award": "BOLD-ZEN Chinese Luxury Icon",
+      "region": "China",
+      "box_structure": "粗野主义重磅黑瓶配甲骨龟背结标志礼盒",
+      "style_archetype": "东方禅酷粗野建筑风",
+      "palette": {
+        "ground_hex": "#161618",
+        "secondary_hex": "#3B3C40",
+        "accent_hex": "#B5A38A",
+        "ink_hex": "#F3F0EA",
+        "ratio": "64:18:10:8"
+      },
+      "typography": {
+        "hierarchy": "龟背结甲骨几何标 > 厚重对称中英文",
+        "font_style": "锐利几何黑体 + 定制符号",
+        "scale_ratio": 1.66
+      },
+      "layout": {
+        "grid_type": "庙宇纪念碑式对称网格",
+        "whitespace_pct": 54,
+        "focal_pct": 32,
+        "margin_pct": 11.5
+      },
+      "hero_visual": "打破香水轻盈透明传统，以如寺庙柱础般厚重冷峻的黑灰建筑体块展现“禅酷”",
+      "craft_materials": [
+        "超厚重烤漆/暗黑玻璃",
+        "精密重金属盖",
+        "再生环保粗面特种盒",
+        "深盲压"
+      ],
+      "aesthetic_takeaway": "以极强雕塑厚重感开辟中国高奢香水全新美学范式，成为国际设计圈热议样本。",
+      "anti_pattern_avoided": "避免了模仿欧洲花香沙龙的纤弱细腰透明瓶。"
+    },
+    {
+      "id": "I07-044",
+      "rank": 44,
+      "project_name": "QíLI 麒李 天圆地方东方雕塑香水瓶",
+      "brand": "QíLI",
+      "studio_or_designer": "Banwea Brand Design (Shanghai)",
+      "source_platform": "Pentawards / Dieline / MUSE",
+      "year_or_award": "Pentawards Directory & Dieline / MUSE",
+      "region": "China",
+      "box_structure": "圆球雕塑盖配清透琥珀方瓶与极简套盒",
+      "style_archetype": "当代东方哲学几何风",
+      "palette": {
+        "ground_hex": "#F2ECE1",
+        "secondary_hex": "#C88A3B",
+        "accent_hex": "#2A2622",
+        "ink_hex": "#1E1B18",
+        "ratio": "56:26:10:8"
+      },
+      "typography": {
+        "hierarchy": "天圆地方几何比例 > 极细英文衬线",
+        "font_style": "现代人文衬线",
+        "scale_ratio": 1.52
+      },
+      "layout": {
+        "grid_type": "方圆同轴对称平衡网格",
+        "whitespace_pct": 58,
+        "focal_pct": 28,
+        "margin_pct": 12.0
+      },
+      "hero_visual": "凝练中国“天圆地方”哲学，让圆润质感雕塑盖与利落清透琥珀方瓶交融",
+      "craft_materials": [
+        "高精度超白厚底玻璃",
+        "特殊肌理球形瓶盖",
+        "棉感特种纸盒"
+      ],
+      "aesthetic_takeaway": "不靠字面国风元素，仅借几何关系便把东方哲思传递至全球评审视野。",
+      "anti_pattern_avoided": "避免了流于表面的祥云龙纹贴纸。"
+    },
+    {
+      "id": "I07-045",
+      "rank": 45,
+      "project_name": "Chasense 和谐之境 山水模塑环保香水盒",
+      "brand": "Chasense",
+      "studio_or_designer": "Tianjin ZRP / Chasense Creative",
+      "source_platform": "International Packaging Awards",
+      "year_or_award": "Sustainable Award Winner",
+      "region": "China",
+      "box_structure": "层叠山水起伏湿压环保纸浆香水礼盒",
+      "style_archetype": "生态山水纸雕美学",
+      "palette": {
+        "ground_hex": "#ECE7DE",
+        "secondary_hex": "#C8C2B8",
+        "accent_hex": "#4E6359",
+        "ink_hex": "#202421",
+        "ratio": "64:20:10:6"
+      },
+      "typography": {
+        "hierarchy": "纸浆浮雕山水等高线 > 极小雅致品牌印记",
+        "font_style": "极简细宋体",
+        "scale_ratio": 1.46
+      },
+      "layout": {
+        "grid_type": "横向山水起伏浮雕网格",
+        "whitespace_pct": 60,
+        "focal_pct": 28,
+        "margin_pct": 12.0
+      },
+      "hero_visual": "用可降解湿压纸浆精准塑出层峦叠嶂的中国山水轮廓，包裹内里香水瓶",
+      "craft_materials": [
+        "100% 甘蔗/竹纤维模塑纸浆",
+        "无胶无塑卡扣",
+        "天然本色纸感"
+      ],
+      "aesthetic_takeaway": "把环保纸浆功能内托直接升级为表达东方山水意境的外盒雕塑。",
+      "anti_pattern_avoided": "避免了印刷假山水图画配廉价泡沫塑料。"
+    },
+    {
+      "id": "I07-046",
+      "rank": 46,
+      "project_name": "melt season 沙龙香水当代极简瓶身",
+      "brand": "melt season",
+      "studio_or_designer": "melt season Creative / MLKK Collaborations",
+      "source_platform": "ZCOOL / Brand Media",
+      "year_or_award": "Contemporary C-Perfume Icon",
+      "region": "China",
+      "box_structure": "圆润透明流线玻璃瓶配温润米灰硬盒",
+      "style_archetype": "当代风物静谧沙龙风",
+      "palette": {
+        "ground_hex": "#F3EFE9",
+        "secondary_hex": "#D8CBB8",
+        "accent_hex": "#7D7062",
+        "ink_hex": "#221F1B",
+        "ratio": "64:20:8:8"
+      },
+      "typography": {
+        "hierarchy": "极简小写无衬线 > 细腻自然材质标签",
+        "font_style": "克制现代无衬线",
+        "scale_ratio": 1.5
+      },
+      "layout": {
+        "grid_type": "温柔中心留白网格",
+        "whitespace_pct": 60,
+        "focal_pct": 26,
+        "margin_pct": 12.5
+      },
+      "hero_visual": "柔和温润的透明弧面玻璃结合克制木纹/石感瓶盖，如外滩老洋房里的柔光",
+      "craft_materials": [
+        "高透弧面厚壁玻璃",
+        "天然感温润瓶盖",
+        "哑光未涂布特种纸"
+      ],
+      "aesthetic_takeaway": "以极度内敛细腻的当代审美重构中国风物沙龙香，具备国际买手店亲和力。",
+      "anti_pattern_avoided": "避免了刻意营造沉重悲情的暗黑中式符号。"
+    },
+    {
+      "id": "I07-047",
+      "rank": 47,
+      "project_name": "宇宙的猜想 雕塑原矿与琉璃艺术香氛",
+      "brand": "宇宙的猜想（Cosmic Speculation）",
+      "studio_or_designer": "Cosmic Speculation Design Team",
+      "source_platform": "ZCOOL / Pinkoi / Design Media",
+      "year_or_award": "Art-Object Fragrance Icon",
+      "region": "China",
+      "box_structure": "天然大理石/琉璃几何雕塑烛杯与建筑硬盒",
+      "style_archetype": "宇宙哲思雕塑艺术摆件风",
+      "palette": {
+        "ground_hex": "#EAE6E0",
+        "secondary_hex": "#5D6973",
+        "accent_hex": "#C8A464",
+        "ink_hex": "#1E2022",
+        "ratio": "52:26:12:10"
+      },
+      "typography": {
+        "hierarchy": "雕塑器物几何轮廓 > 极简天文坐标字标",
+        "font_style": "现代人文几何无衬线",
+        "scale_ratio": 1.52
+      },
+      "layout": {
+        "grid_type": "建筑雕塑重心居中网格",
+        "whitespace_pct": 54,
+        "focal_pct": 34,
+        "margin_pct": 11.5
+      },
+      "hero_visual": "致敬建筑大师高迪与原矿石肌理的异形烛杯，燃烧殆尽亦可作为家居花器",
+      "craft_materials": [
+        "仿原矿/天然大理石纹陶瓷",
+        "精铸黄铜/琉璃盖",
+        "压凹深灰硬礼盒"
+      ],
+      "aesthetic_takeaway": "成功把家居香氛转化为年轻中产客厅里“看得见的哲学雕塑品”。",
+      "anti_pattern_avoided": "避免了普通透明圆柱玻璃杯缺乏居家装饰留存价值。"
+    },
+    {
+      "id": "I07-048",
+      "rank": 48,
+      "project_name": "handhandhand 叁手时装织唛挂绳香氛",
+      "brand": "handhandhand（叁手香氛）",
+      "studio_or_designer": "Chinlun Shen & Founding Designers",
+      "source_platform": "ZCOOL / Fashion Retail Icon",
+      "year_or_award": "Fashion Buyer-Store Icon",
+      "region": "China",
+      "box_structure": "织唛布标透明方瓶配撞色织带挂绳盒",
+      "style_archetype": "时装买手店织唛混搭风",
+      "palette": {
+        "ground_hex": "#F1ECE4",
+        "secondary_hex": "#33544A",
+        "accent_hex": "#D4583B",
+        "ink_hex": "#1C1917",
+        "ratio": "54:24:14:8"
+      },
+      "typography": {
+        "hierarchy": "缝制布标字体 > 鲜明时装撞色织带",
+        "font_style": "先锋时装无衬线",
+        "scale_ratio": 1.58
+      },
+      "layout": {
+        "grid_type": "成衣织标左对齐网格",
+        "whitespace_pct": 46,
+        "focal_pct": 34,
+        "margin_pct": 9.5
+      },
+      "hero_visual": "引入时装成衣的织唛布标、金属挂扣与复古摩登配色，陈列感极像潮牌配饰",
+      "craft_materials": [
+        "定制织唛布标",
+        "尼龙/棉质撞色挂绳",
+        "哑光艺术纸套盒"
+      ],
+      "aesthetic_takeaway": "把深厚的时装广告背景彻底转化为极具识别度的买手店香氛配饰语言。",
+      "anti_pattern_avoided": "避免了千篇一律的黑白药瓶模仿。"
+    },
+    {
+      "id": "I07-049",
+      "rank": 49,
+      "project_name": "气味图书馆 凉白开回忆符号系列包装",
+      "brand": "气味图书馆（Scent Library）",
+      "studio_or_designer": "气味图书馆品牌设计中心 / 合作工作室",
+      "source_platform": "ZCOOL 站酷 / FMCG Case",
+      "year_or_award": "Chinese Pop Nostalgia Icon",
+      "region": "China",
+      "box_structure": "复古扁方瓶与国民怀旧铁杯/铝壶插画盒",
+      "style_archetype": "国民集体记忆波普生活风",
+      "palette": {
+        "ground_hex": "#F6F8FA",
+        "secondary_hex": "#3B82B8",
+        "accent_hex": "#E05A47",
+        "ink_hex": "#1B242B",
+        "ratio": "58:24:12:6"
+      },
+      "typography": {
+        "hierarchy": "醒目复古中文「凉白开」> 怀旧生活插画",
+        "font_style": "复古美术黑体",
+        "scale_ratio": 1.72
+      },
+      "layout": {
+        "grid_type": "大众记忆中心聚焦网格",
+        "whitespace_pct": 44,
+        "focal_pct": 38,
+        "margin_pct": 9.0
+      },
+      "hero_visual": "将中国国民共同记忆“烧开冷却的白开水”视觉化为清爽直白的日常趣味盒",
+      "craft_materials": [
+        "透明轻量圆/方玻璃瓶",
+        "怀旧专色印刷卡盒",
+        "简约铝制喷头"
+      ],
+      "aesthetic_takeaway": "精准击中大众情感记忆公约数，证明生活幽默感也能成就现象级爆款香水。",
+      "anti_pattern_avoided": "避免了强行装腔作势使用晦涩法语词令大众疏离。"
+    },
+    {
+      "id": "I07-050",
+      "rank": 50,
+      "project_name": "节气盒子 二十四节气东方草木日常香氛",
+      "brand": "节气盒子（Time Box）",
+      "studio_or_designer": "节气盒子品牌视觉团队",
+      "source_platform": "ZCOOL 站酷精选",
+      "year_or_award": "Modern Daily Scent Icon",
+      "region": "China",
+      "box_structure": "四时色彩纸抽套盒配磨砂玻璃扩香/蜡烛",
+      "style_archetype": "四时节气自然插画风",
+      "palette": {
+        "ground_hex": "#F5F1E8",
+        "secondary_hex": "#92A88E",
+        "accent_hex": "#C88A5B",
+        "ink_hex": "#252320",
+        "ratio": "58:22:12:8"
+      },
+      "typography": {
+        "hierarchy": "雅致节气汉字 > 细腻草木物候插画",
+        "font_style": "现代温润宋体",
+        "scale_ratio": 1.54
+      },
+      "layout": {
+        "grid_type": "时间刻度竖向排版网格",
+        "whitespace_pct": 48,
+        "focal_pct": 32,
+        "margin_pct": 10.0
+      },
+      "hero_visual": "以春生夏长秋收冬藏的二十四节气色谱串联草木植物香薰日历礼盒",
+      "craft_materials": [
+        "FSC 哑光艺术特种纸",
+        "淡彩植物丝印/压凹",
+        "可回收磨砂玻璃杯"
+      ],
+      "aesthetic_takeaway": "借用传统文化时间刻度天然形成四季复购节律与温馨礼赠心智。",
+      "anti_pattern_avoided": "避免了老套黄历大红大黄印刷缺乏都市家居适配度。"
+    }
+  ]
+}

@@ -32,6 +32,70 @@ namespace Toolbox.PackagingDesign
         OpenAiChatImage = 4
     }
 
+    public enum PackagingPipelineStage
+    {
+        NotStarted = 0,
+        AnalyzingBrief = 1,
+        RetouchingProduct = 2,
+        GeneratingFlatBitmap = 3,
+        OptimizingAndOutlining = 4,
+        Completed = 5
+    }
+
+    public static class PackagingDesignAgentKeys
+    {
+        public const string ColorCraft = "color_craft";
+        public const string LayoutGrid = "layout_grid";
+        public const string Typography = "typography";
+        public const string GraphicsIcons = "graphics_icons";
+        public const string ComplianceSpec = "compliance_spec";
+
+        public static readonly string[] AllKeys = new string[]
+        {
+            ColorCraft,
+            LayoutGrid,
+            Typography,
+            GraphicsIcons,
+            ComplianceSpec
+        };
+
+        public static string NormalizeKey(string raw)
+        {
+            if (string.IsNullOrWhiteSpace(raw))
+                return "";
+            string s = raw.Trim().ToLowerInvariant().Replace("-", "_").Replace(" ", "");
+            if (s == ColorCraft || s == "color" || s == "material" || s == "colorcraft" || s == "配色" || s == "配色材质" || s == "配色材质师")
+                return ColorCraft;
+            if (s == LayoutGrid || s == "layout" || s == "grid" || s == "layoutgrid" || s == "构图" || s == "版式" || s == "版式构图" || s == "版式构图师")
+                return LayoutGrid;
+            if (s == Typography || s == "type" || s == "font" || s == "typo" || s == "排版" || s == "字体" || s == "字体排版" || s == "字体排版师")
+                return Typography;
+            if (s == GraphicsIcons || s == "graphics" || s == "icons" || s == "visual" || s == "graphicsicons" || s == "视觉" || s == "图形" || s == "图标" || s == "图形图标" || s == "图形与图标师")
+                return GraphicsIcons;
+            if (s == ComplianceSpec || s == "compliance" || s == "spec" || s == "prepress" || s == "compliancespec" || s == "规范" || s == "工艺" || s == "印前" || s == "印前规范" || s == "合规规范师")
+                return ComplianceSpec;
+            return "";
+        }
+    }
+
+    public sealed class PackagingDesignAgentInfo
+    {
+        public string Key { get; set; }
+        public string DisplayName { get; set; }
+        public string CursorLabel { get; set; }
+        public string Summary { get; set; }
+        public string AccentColorHex { get; set; }
+
+        public PackagingDesignAgentInfo()
+        {
+            Key = "";
+            DisplayName = "";
+            CursorLabel = "";
+            Summary = "";
+            AccentColorHex = "#2563EB";
+        }
+    }
+
     public sealed class LayoutTemplatePreset
     {
         public string Key { get; set; }
@@ -44,9 +108,9 @@ namespace Toolbox.PackagingDesign
 
         public LayoutTemplatePreset()
         {
-            Key = "swiss_minimal";
-            DisplayName = "极简瑞士网格";
-            Tag = "Apple 感";
+            Key = "swiss_flagship";
+            DisplayName = "极简瑞士旗舰";
+            Tag = "Apple/B&O";
             Description = "";
             RecommendedStyleKey = "tech_white";
             PromptDirectionZh = "";
@@ -89,7 +153,7 @@ namespace Toolbox.PackagingDesign
             DefaultSellingPoints = "";
             DefaultSpecSummary = "";
             DefaultStyleKey = "tech_white";
-            DefaultLayoutTemplateKey = "swiss_minimal";
+            DefaultLayoutTemplateKey = "swiss_flagship";
             DefaultPrimaryColorHex = "#F5F7FA";
             DefaultAccentColorHex = "#2563EB";
             DefaultIncludeComplianceIcons = true;
@@ -160,6 +224,63 @@ namespace Toolbox.PackagingDesign
                 || string.Equals(key.Trim(), PromptDrivenKey, StringComparison.OrdinalIgnoreCase);
         }
 
+        public static readonly PackagingDesignAgentInfo[] DesignAgents = new PackagingDesignAgentInfo[]
+        {
+            new PackagingDesignAgentInfo
+            {
+                Key = PackagingDesignAgentKeys.ColorCraft,
+                DisplayName = "配色材质",
+                CursorLabel = "配色",
+                Summary = "60/30/10 印前克制配色、跨面色带、特种纸微颗粒与实拍光影融合",
+                AccentColorHex = "#E11D48"
+            },
+            new PackagingDesignAgentInfo
+            {
+                Key = PackagingDesignAgentKeys.LayoutGrid,
+                DisplayName = "版式构图",
+                CursorLabel = "构图",
+                Summary = "360° 跨折痕基准线、35%–48% 呼吸留白、实拍自动抠底与多子盒联动",
+                AccentColorHex = "#2563EB"
+            },
+            new PackagingDesignAgentInfo
+            {
+                Key = PackagingDesignAgentKeys.Typography,
+                DisplayName = "字体排版",
+                CursorLabel = "排版",
+                Summary = "主产品名第一视觉层级、规范 SI 单位、无语义断字与纯细线参数表",
+                AccentColorHex = "#0D9488"
+            },
+            new PackagingDesignAgentInfo
+            {
+                Key = PackagingDesignAgentKeys.GraphicsIcons,
+                DisplayName = "图形图标",
+                CursorLabel = "视觉",
+                Summary = "12 枚 1.5px 几何卖点微图标、建筑细线/暗纹水印与画册标贴（零假矢量产品）",
+                AccentColorHex = "#7C3AED"
+            },
+            new PackagingDesignAgentInfo
+            {
+                Key = PackagingDesignAgentKeys.ComplianceSpec,
+                DisplayName = "印前规范",
+                CursorLabel = "规范",
+                Summary = "6%–8% 折痕安全边距、零调试标签、底部矢量认证栏与 ISO 静区 EAN-13 条码",
+                AccentColorHex = "#D97706"
+            }
+        };
+
+        public static PackagingDesignAgentInfo GetDesignAgent(string key)
+        {
+            string norm = PackagingDesignAgentKeys.NormalizeKey(key);
+            if (string.IsNullOrEmpty(norm))
+                return null;
+            for (int i = 0; i < DesignAgents.Length; i++)
+            {
+                if (string.Equals(DesignAgents[i].Key, norm, StringComparison.OrdinalIgnoreCase))
+                    return DesignAgents[i];
+            }
+            return null;
+        }
+
         public static readonly string[] AspectRatios = new string[]
         {
             "1:1",
@@ -192,63 +313,63 @@ namespace Toolbox.PackagingDesign
             },
             new LayoutTemplatePreset
             {
-                Key = "swiss_minimal",
-                DisplayName = "极简瑞士网格",
-                Tag = "Apple 感",
-                Description = "大面积纯净呼吸留白、0.5px 极细分割线与清晰主产品视觉重心，呈现旗舰级克制美学",
-                RecommendedStyleKey = "tech_white",
-                PromptDirectionZh = "极简瑞士网格旗舰版式（Apple / Dieter Rams 级克制美学）：至少 45% 纯净呼吸留白，左上角克制品牌字标，中央高光精修产品主视觉配柔和投影，左下非对称主标题与紧凑副标，背面工整双栏规格表与合规认证栏",
-                PromptDirectionEn = "Apple / Swiss International Typographic Style grid: generous 45%+ negative space, crisp 0.5pt hairline rules, restrained top-left brand lockup, spotless centered product hero with soft studio contact shadow, clean asymmetric lower display title, structured 2-column back specification grid and aligned compliance footer"
+                Key = "neo_chinese_luxury",
+                DisplayName = "新中式轻奢礼盒",
+                Tag = "站酷/宋韵",
+                Description = "宣纸特种纸留白配 50% 居中圆月/山水主视觉、香槟金双细线回纹角标与多格母子盒联动编号",
+                RecommendedStyleKey = "fresh_guochao",
+                PromptDirectionZh = "新中式轻奢节庆/茶礼获奖版式（Pentawards 金奖 / 站酷精选宋韵美学）：宣纸米白特种纸 60% 主底配 30% 黛青/靛蓝大占比圆月或远山主视觉（占面高 48%–56%）、10% 香槟哑金双细线框与回纹角标、朱砂微印章与宋韵衬线大标题；母子多格礼盒中每只子盒配递进月相/纹样徽章与 01–06 编号封签",
+                PromptDirectionEn = "Award-winning Neo-Chinese luxury gift box system (Pentawards Gold / Song Dynasty editorial aesthetic): tactile rice-paper ground (60%) with commanding 48–56% centered celestial moon or layered ink-wash mountain centerpiece in deep indigo (30%), refined champagne-gold double-hairline frame with Song lattice corner brackets and tiny vermilion seal (10%), classical serif headline + wide-tracked English subtitle, sequential numbered sub-boxes"
             },
             new LayoutTemplatePreset
             {
-                Key = "modern_tech",
-                DisplayName = "现代科技机能",
-                Tag = "Anker/罗技感",
-                Description = "斜切几何色带搭配图标化参数胶囊与结构化参数矩阵，功能卖点一眼清晰可读",
+                Key = "swiss_flagship",
+                DisplayName = "极简瑞士旗舰",
+                Tag = "Apple/B&O",
+                Description = "大面积纯净呼吸留白、0.5pt 精密网格与 55%+ 居中产品主视觉，呈现旗舰级克制工业美学",
                 RecommendedStyleKey = "tech_white",
-                PromptDirectionZh = "现代消费电子机能版式（Anker / Logitech 零售货架标杆）：清晰斜切几何色带与精准色块分区，正面排布 2–3 枚极简功能参数胶囊徽章，侧面清晰型号标贴，背面分栏参数矩阵表格与高辨识条码合规区",
-                PromptDirectionEn = "Modern consumer-tech retail grid (Anker / Logitech flagship standard): crisp geometric accent band, modular spec pill badges highlighting core performance numbers, purposeful side-panel badge stack, structured spec matrix table and crisp compliance footer on back"
+                PromptDirectionZh = "极简瑞士旗舰工业版式（Apple / Bang & Olufsen / Nothing 国际标杆）：至少 40% 纯净陶瓷白/冷灰呼吸留白，0.5pt 精密工程细线与微点阵坐标，中央 54%–62% 高光精修产品主视觉配柔光接触阴影，3.5:1 清晰无衬线层级与 01/02/03 编号规格表",
+                PromptDirectionEn = "Flagship Swiss International Typographic Style (Apple / B&O / Nothing benchmark): generous 40%+ negative space on matte ceramic white, crisp 0.5pt precision hairlines and subtle micro dot-matrix, commanding 54–62% centered product hero with soft studio contact shadow, sharp 3.5:1 grotesque hierarchy and clean modular back spec matrix"
             },
             new LayoutTemplatePreset
             {
-                Key = "gaming_cyber",
+                Key = "cyber_esports",
                 DisplayName = "暗黑电竞机能",
-                Tag = "雷蛇感",
-                Description = "深曜石哑光黑底叠加精密瞄准角标、微弱光晕聚光灯与霓虹细线，硬核外设冲击力",
+                Tag = "Razer/电竞",
+                Description = "深曜石哑黑碳纤肌理叠加 24° 锐利几何斜切、聚光轮廓光晕与精密战术 HUD 角标",
                 RecommendedStyleKey = "gaming_dark",
-                PromptDirectionZh = "暗黑电竞机能外设版式（Razer / ROG 旗舰外设美学）：哑光黑卡暗纹点阵背景、四角精密战术瞄准线标、产品主体后方克制霓虹轮廓聚光灯、高对比无衬线粗体型号与性能参数条",
-                PromptDirectionEn = "Stealth esports peripheral layout (Razer / ROG flagship aesthetic): matte obsidian surface with subtle micro-dot technical texture, sharp corner targeting ticks, focused luminous rim halo behind product hero, high-contrast bold display typography and clean spec stat bars"
+                PromptDirectionZh = "暗黑电竞机能外设版式（Razer / Logitech G / Finalmouse 旗舰美学）：深曜石哑光黑卡配微碳纤点阵底纹、24° 激光斜切几何分区、产品主体后方 52%–60% 体积霓虹轮廓光晕、战术十字角标与等宽性能数据条（DPI/Hz/续航）",
+                PromptDirectionEn = "Stealth esports peripheral architecture (Razer / Logitech G / Finalmouse standard): matte obsidian cardstock with micro-carbon dot pattern, sharp 24-degree laser-cut geometric slash, luminous 52–60% radial rim halo behind dark hardware silhouette, crisp tactical HUD corner ticks and condensed tabular performance spec strip"
             },
             new LayoutTemplatePreset
             {
-                Key = "matte_luxury",
-                DisplayName = "轻奢杂志质感",
-                Tag = "B&O 感",
-                Description = "温润炭灰/香槟金双细线礼盒画框、宽字距居中编辑排版，如博物馆级精装礼盒",
+                Key = "editorial_beauty",
+                DisplayName = "轻奢杂志香氛",
+                Tag = "Aesop/观夏",
+                Description = "博物馆级居中海报标贴、温润砂岩棉纸肌理与极细建筑拱门植物线稿，高级克制留白",
                 RecommendedStyleKey = "matte_luxury",
-                PromptDirectionZh = "轻奢杂志级精装礼盒版式（Bang & Olufsen / Aesop 审美）：温润特种触感纸肌理、克制双细线烫金画框、宽字距优雅居中编辑排版与极大呼吸留白，杜绝廉价促销堆砌",
-                PromptDirectionEn = "Editorial luxury rigid-box layout (Bang & Olufsen / boutique flagship feel): warm tactile charcoal or sandstone specialty paper, ultra-fine metallic foil double-hairline frame, wide-tracked centered editorial typography, gallery-like breathing room"
+                PromptDirectionZh = "轻奢杂志香氛与美妆版式（Aesop / Byredo / 观夏 To Summer 审美）：温润砂岩棉白或哑墨特种纸、居中 68%×72% 极细双线海报标贴、0.8pt 建筑拱门与细腻植物/器物线稿（占面 48%–56%）、宽字距双语编目排版与批次编号",
+                PromptDirectionEn = "Editorial boutique beauty & fragrance layout (Aesop / Byredo / To Summer inspiration): uncoated cotton sandstone paper, museum-grade centered poster label card (68% x 72%) with fine 0.8pt double hairline rule, delicate architectural arch & continuous botanical line-art (48–56% scale), wide-tracked bilingual catalog typography and batch stamp"
             },
             new LayoutTemplatePreset
             {
-                Key = "industrial_grid",
-                DisplayName = "工业点阵设计",
-                Tag = "Nothing 感",
-                Description = "精密工程坐标刻度、微点阵底纹、01/02/03 编号参数导引与等宽工程字标",
-                RecommendedStyleKey = "tech_white",
-                PromptDirectionZh = "现代工业工程点阵版式（Nothing / Teenage Engineering 工业美学）：精密毫米坐标刻度、极细点阵底纹、01 / 02 / 03 序号参数导引线、等宽机械字体标题与克制高对比色块",
-                PromptDirectionEn = "Industrial dot-matrix engineering layout (Nothing / Teenage Engineering aesthetic): precision Swiss coordinate ticks, subtle micro dot-matrix pattern, numbered technical callouts (01 / 02 / 03), monospaced engineering header and stark high-contrast accent block"
+                Key = "bauhaus_pop",
+                DisplayName = "潮玩几何撞色",
+                Tag = "Pentawards",
+                Description = "60/30/10 包豪斯大胆几何色块跨面延展、大字号堆叠标题与高辨识圆形风味印章",
+                RecommendedStyleKey = "vibrant_pop",
+                PromptDirectionZh = "包豪斯几何撞色潮流版式（Pentawards 食品/精品咖啡/潮玩标杆）：暖奶油主底配柿红与克莱因蓝 60/30/10 强张力几何色块（半圆拱门与色带自然延伸至侧面）、紧行距大字号展示标题、醒目圆形风味/限定徽章与产地风味标签",
+                PromptDirectionEn = "Bold Bauhaus geometric color-blocking system (Pentawards Food & Specialty Coffee standard): warm cream base with interlocking vermilion and cobalt 60/30/10 geometric arches and stripes wrapping seamlessly onto side panels, massive stacked Swiss display type, oversized circular edition stamp and crisp tasting-note pills"
             },
             new LayoutTemplatePreset
             {
-                Key = "eco_kraft",
-                DisplayName = "自然环保牛皮",
-                Tag = "无印风",
-                Description = "原浆牛皮纸温润纤维肌理与单/双色大豆油墨克制排版，突出环保纸材与可持续标识",
+                Key = "craft_organic",
+                DisplayName = "自然环保手造",
+                Tag = "MUJI/环保",
+                Description = "原浆再生牛皮纤维肌理、单/双色深炭大豆油墨工程线框与工坊朱印，强调可持续触感",
                 RecommendedStyleKey = "kraft_eco",
-                PromptDirectionZh = "自然环保可持续版式（MUJI / 环保工业风）：真实原浆牛皮卡纸肌理、克制单色或双色深炭大豆油墨排版、清晰线性产品示意图、醒目 FSC 与环保可回收符号区",
-                PromptDirectionEn = "Natural sustainable kraft layout (MUJI / eco-industrial minimalism): tactile unbleached recycled kraft board tone, restrained 1-ink or 2-ink deep charcoal soy-ink typography, clean technical linework and prominent eco/recycling certification marks"
+                PromptDirectionZh = "自然环保手造可持续版式（MUJI / 环保再生纸浆标杆）：可见真实纤维的未漂白原浆牛皮卡纸、克制 1–2 色深炭大豆油墨双线工程标贴、50% 清晰单线产品/植物示意图、工坊朱红印章与醒目 FSC/环保可回收标识区",
+                PromptDirectionEn = "Natural sustainable artisan kraft layout (MUJI / eco-pulp benchmark): raw unbleached recycled kraft board with authentic visible organic fibers, restrained 1-to-2 ink deep charcoal soy-ink engineering stamp grid, clean 50% minimalist technical line emblem, subtle artisan red seal and prominent FSC/recycling certification strip"
             }
         };
 
@@ -412,7 +533,7 @@ namespace Toolbox.PackagingDesign
                 DefaultSellingPoints = "48dB 混合主动降噪\nHi-Res 金标无损音质\n蓝牙 5.4 双设备瞬连\n38 小时复合超长续航",
                 DefaultSpecSummary = "型号：AP-520 | 蓝牙：BT 5.4 | 驱动：12mm 镀钛动圈 | 接口：USB-C | 续航：38h",
                 DefaultStyleKey = "tech_white",
-                DefaultLayoutTemplateKey = "swiss_minimal",
+                DefaultLayoutTemplateKey = "swiss_flagship",
                 DefaultPrimaryColorHex = "#F5F7FA",
                 DefaultAccentColorHex = "#2563EB",
                 DefaultIncludeComplianceIcons = true,
@@ -434,7 +555,7 @@ namespace Toolbox.PackagingDesign
                 DefaultSellingPoints = "49g 无孔超轻机身\nPAW3950 旗舰传感器\n原生 8KHz 无线低延迟\n90 小时三模持久续航",
                 DefaultSpecSummary = "型号：VS-X1 PRO | 传感器：PAW3950 (30000 DPI) | 连接：2.4G/BT/有线 | 重量：49g",
                 DefaultStyleKey = "gaming_dark",
-                DefaultLayoutTemplateKey = "gaming_cyber",
+                DefaultLayoutTemplateKey = "cyber_esports",
                 DefaultPrimaryColorHex = "#121622",
                 DefaultAccentColorHex = "#00E5FF",
                 DefaultIncludeComplianceIcons = true,
@@ -456,7 +577,7 @@ namespace Toolbox.PackagingDesign
                 DefaultSellingPoints = "CNC 阳极氧化铝合金机身\n五层消音 Gasket 软弹结构\n全键热插拔 · 三模无线\n8000mAh 超长续航 RGB",
                 DefaultSpecSummary = "型号：KC-K75P | 配列：82键 75% | 连接：有线/2.4G/BT5.3 | 电池：8000mAh | 接口：USB-C",
                 DefaultStyleKey = "gaming_dark",
-                DefaultLayoutTemplateKey = "industrial_grid",
+                DefaultLayoutTemplateKey = "cyber_esports",
                 DefaultPrimaryColorHex = "#171B26",
                 DefaultAccentColorHex = "#7C5CFF",
                 DefaultIncludeComplianceIcons = true,
@@ -478,7 +599,7 @@ namespace Toolbox.PackagingDesign
                 DefaultSellingPoints = "单口 100W PD3.1 闪充\n20000mAh 符合民航标准\nTFT 智显实时功率\n九重温控安全防护",
                 DefaultSpecSummary = "型号：VC-100G | 额定能量：74Wh | USB-C1：100W Max | 协议：PD3.1/PPS/QC4+",
                 DefaultStyleKey = "tech_white",
-                DefaultLayoutTemplateKey = "modern_tech",
+                DefaultLayoutTemplateKey = "swiss_flagship",
                 DefaultPrimaryColorHex = "#F3F6FA",
                 DefaultAccentColorHex = "#0EA5E9",
                 DefaultIncludeComplianceIcons = true,
@@ -500,7 +621,7 @@ namespace Toolbox.PackagingDesign
                 DefaultSellingPoints = "1.43\" 蓝宝石高亮 AMOLED\n全天候心率血氧科学监测\n双频 L1+L5 独立 GPS\n5ATM 专业防水 14 天续航",
                 DefaultSpecSummary = "型号：CW-U2 | 屏幕：1.43\" AMOLED | 防水：5ATM | 连接：BT 5.3 + 双频 GPS",
                 DefaultStyleKey = "matte_luxury",
-                DefaultLayoutTemplateKey = "matte_luxury",
+                DefaultLayoutTemplateKey = "editorial_beauty",
                 DefaultPrimaryColorHex = "#1E1D22",
                 DefaultAccentColorHex = "#C8A464",
                 DefaultIncludeComplianceIcons = true,
@@ -522,7 +643,7 @@ namespace Toolbox.PackagingDesign
                 DefaultSellingPoints = "多重高纯天然植萃活性\n水感微囊质地一抹吸收\n无酒精无香精敏感肌友好\nFSC 环保精装触感礼盒",
                 DefaultSpecSummary = "净含量：50mL / 1.69 fl.oz | 保质期：36 个月 | 肤质：多种肤质适用",
                 DefaultStyleKey = "matte_luxury",
-                DefaultLayoutTemplateKey = "matte_luxury",
+                DefaultLayoutTemplateKey = "editorial_beauty",
                 DefaultPrimaryColorHex = "#F7F2EC",
                 DefaultAccentColorHex = "#B88B58",
                 DefaultIncludeComplianceIcons = true,
@@ -544,7 +665,7 @@ namespace Toolbox.PackagingDesign
                 DefaultSellingPoints = "明前早春嫩芽鲜爽甘醇\n充氮独立锁鲜小泡袋\n原产地直采农残零检出\n东方雅致环保茶礼盒",
                 DefaultSpecSummary = "净含量：150g（5g×30泡） | 配料：新鲜绿茶芽叶 | 储藏：阴凉干燥避光 | 保质期：18 个月",
                 DefaultStyleKey = "fresh_guochao",
-                DefaultLayoutTemplateKey = "eco_kraft",
+                DefaultLayoutTemplateKey = "neo_chinese_luxury",
                 DefaultPrimaryColorHex = "#F2F5F0",
                 DefaultAccentColorHex = "#2A7B64",
                 DefaultIncludeComplianceIcons = true,
@@ -566,7 +687,7 @@ namespace Toolbox.PackagingDesign
                 DefaultSellingPoints = "航空级 CNC 精密工艺\n即插即用全平台兼容\n低功耗静音稳定运行",
                 DefaultSpecSummary = "型号：SL-100 | 材质：铝合金 + ABS | 清单：主机 ×1、USB-C 线 ×1、说明书 ×1",
                 DefaultStyleKey = "tech_white",
-                DefaultLayoutTemplateKey = "swiss_minimal",
+                DefaultLayoutTemplateKey = "swiss_flagship",
                 DefaultPrimaryColorHex = "#F5F7FA",
                 DefaultAccentColorHex = "#2563EB",
                 DefaultIncludeComplianceIcons = true,
@@ -588,6 +709,22 @@ namespace Toolbox.PackagingDesign
             {
                 return LayoutTemplates[0];
             }
+
+            // Backward-compatible aliases for legacy template keys & natural keywords
+            string low = q.ToLowerInvariant();
+            if (low == "swiss_minimal" || low == "modern_tech" || low == "industrial_grid")
+                q = "swiss_flagship";
+            else if (low == "gaming_cyber")
+                q = "cyber_esports";
+            else if (low == "matte_luxury")
+                q = "editorial_beauty";
+            else if (low == "eco_kraft")
+                q = "craft_organic";
+            else if (low == "vibrant_pop" || low == "bauhaus" || q.IndexOf("包豪斯", StringComparison.OrdinalIgnoreCase) >= 0)
+                q = "bauhaus_pop";
+            else if (low == "neo_chinese" || low == "guochao" || q.IndexOf("新中式", StringComparison.OrdinalIgnoreCase) >= 0 || q.IndexOf("月饼", StringComparison.OrdinalIgnoreCase) >= 0 || q.IndexOf("宋韵", StringComparison.OrdinalIgnoreCase) >= 0)
+                q = "neo_chinese_luxury";
+
             for (int i = 0; i < LayoutTemplates.Length; i++)
             {
                 LayoutTemplatePreset t = LayoutTemplates[i];
@@ -975,6 +1112,7 @@ namespace Toolbox.PackagingDesign
     public sealed class PackagingBrief
     {
         private List<string> _selectedCertificationIds;
+        private List<string> _enabledAgentKeys;
 
         public string CategoryKey { get; set; }
         public string StyleKey { get; set; }
@@ -996,6 +1134,17 @@ namespace Toolbox.PackagingDesign
         public string AspectRatio { get; set; }
         public string OutputSize { get; set; }
         public int VariantCount { get; set; }
+        public string TextureMode { get; set; }
+        public string LayoutDirection { get; set; }
+        public bool BriefConfirmedByUser { get; set; }
+        public bool ReserveCleanZonesForVectorCurves { get; set; }
+        public bool OverlayTypographyOnHeroBitmap { get; set; }
+        public bool EnableVectorCurveExport { get; set; }
+        public bool EmbedHighResBitmapInSvg { get; set; }
+        public bool IncludeBarcode { get; set; }
+        public bool EnableMotifVectorization { get; set; }
+        public string ProductRetouchStyle { get; set; }
+        public string TargetMarket { get; set; }
 
         public List<string> SelectedCertificationIds
         {
@@ -1008,6 +1157,23 @@ namespace Toolbox.PackagingDesign
             set
             {
                 _selectedCertificationIds = NormalizeCertificationList(value);
+            }
+        }
+
+        public List<string> EnabledAgentKeys
+        {
+            get
+            {
+                if (_enabledAgentKeys == null)
+                    _enabledAgentKeys = new List<string>(PackagingDesignAgentKeys.AllKeys);
+                return _enabledAgentKeys;
+            }
+            set
+            {
+                if (value == null)
+                    _enabledAgentKeys = new List<string>(PackagingDesignAgentKeys.AllKeys);
+                else
+                    _enabledAgentKeys = NormalizeAgentKeyList(value);
             }
         }
 
@@ -1028,12 +1194,24 @@ namespace Toolbox.PackagingDesign
             AccentColorHex = "";
             IncludeComplianceIcons = true;
             _selectedCertificationIds = new List<string> { "ce", "fcc", "rohs", "weee", "bluetooth" };
+            _enabledAgentKeys = new List<string>(PackagingDesignAgentKeys.AllKeys);
             AttachDielineBlueprintAsRef = true;
             ShowDielineOverlayInFlat = true;
             CustomPrompt = "";
             AspectRatio = "自动匹配刀线";
             OutputSize = "1024x1024";
             VariantCount = 1;
+            TextureMode = "auto";
+            LayoutDirection = "auto";
+            BriefConfirmedByUser = false;
+            ReserveCleanZonesForVectorCurves = true;
+            OverlayTypographyOnHeroBitmap = true;
+            EnableVectorCurveExport = true;
+            EmbedHighResBitmapInSvg = true;
+            IncludeBarcode = true;
+            EnableMotifVectorization = true;
+            ProductRetouchStyle = "studio_clean";
+            TargetMarket = "";
         }
 
         public static PackagingBrief CreateDefaultForCategory(string categoryKey)
@@ -1157,6 +1335,95 @@ namespace Toolbox.PackagingDesign
             return true;
         }
 
+        public bool IsAgentEnabled(string key)
+        {
+            string norm = PackagingDesignAgentKeys.NormalizeKey(key);
+            if (string.IsNullOrEmpty(norm))
+                return false;
+            List<string> active = EnabledAgentKeys;
+            for (int i = 0; i < active.Count; i++)
+            {
+                if (string.Equals(active[i], norm, StringComparison.OrdinalIgnoreCase))
+                    return true;
+            }
+            return false;
+        }
+
+        public bool SetAgentEnabled(string key, bool on)
+        {
+            string norm = PackagingDesignAgentKeys.NormalizeKey(key);
+            if (string.IsNullOrEmpty(norm))
+                return false;
+
+            List<string> active = EnabledAgentKeys;
+            int idx = -1;
+            for (int i = 0; i < active.Count; i++)
+            {
+                if (string.Equals(active[i], norm, StringComparison.OrdinalIgnoreCase))
+                {
+                    idx = i;
+                    break;
+                }
+            }
+
+            if (on)
+            {
+                if (idx < 0)
+                    active.Add(norm);
+                return true;
+            }
+            if (idx >= 0)
+                active.RemoveAt(idx);
+            return false;
+        }
+
+        public void SetEnabledAgents(IEnumerable<string> keys)
+        {
+            if (keys == null)
+                _enabledAgentKeys = new List<string>(PackagingDesignAgentKeys.AllKeys);
+            else
+                _enabledAgentKeys = NormalizeAgentKeyList(keys);
+        }
+
+        public void SetEnabledAgentsFromCsv(string csv)
+        {
+            if (csv == null)
+                return;
+            string trimmed = csv.Trim();
+            if (trimmed.Length == 0 || string.Equals(trimmed, "none", StringComparison.OrdinalIgnoreCase))
+            {
+                _enabledAgentKeys = new List<string>();
+                return;
+            }
+            if (string.Equals(trimmed, "all", StringComparison.OrdinalIgnoreCase))
+            {
+                EnableAllAgents();
+                return;
+            }
+            string[] parts = trimmed.Split(new char[] { ',', '，', ';', '；', '|', ' ', '\t', '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries);
+            SetEnabledAgents(parts);
+        }
+
+        public void EnableAllAgents()
+        {
+            _enabledAgentKeys = new List<string>(PackagingDesignAgentKeys.AllKeys);
+        }
+
+        private static List<string> NormalizeAgentKeyList(IEnumerable<string> rawKeys)
+        {
+            List<string> list = new List<string>();
+            if (rawKeys == null)
+                return list;
+            HashSet<string> seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (string raw in rawKeys)
+            {
+                string norm = PackagingDesignAgentKeys.NormalizeKey(raw);
+                if (!string.IsNullOrEmpty(norm) && seen.Add(norm))
+                    list.Add(norm);
+            }
+            return list;
+        }
+
         public List<string> GetEffectiveCertificationIds()
         {
             if (!IncludeComplianceIcons)
@@ -1246,13 +1513,67 @@ namespace Toolbox.PackagingDesign
             copy.AccentColorHex = AccentColorHex ?? "";
             copy.IncludeComplianceIcons = IncludeComplianceIcons;
             copy.SelectedCertificationIds = _selectedCertificationIds != null ? new List<string>(_selectedCertificationIds) : new List<string>();
+            copy.EnabledAgentKeys = _enabledAgentKeys != null ? new List<string>(_enabledAgentKeys) : new List<string>(PackagingDesignAgentKeys.AllKeys);
             copy.AttachDielineBlueprintAsRef = AttachDielineBlueprintAsRef;
             copy.ShowDielineOverlayInFlat = ShowDielineOverlayInFlat;
             copy.CustomPrompt = CustomPrompt ?? "";
             copy.AspectRatio = AspectRatio ?? "自动匹配刀线";
             copy.OutputSize = OutputSize ?? "1024x1024";
             copy.VariantCount = GetClampedVariantCount();
+            copy.TextureMode = string.IsNullOrWhiteSpace(TextureMode) ? "auto" : TextureMode.Trim();
+            copy.LayoutDirection = string.IsNullOrWhiteSpace(LayoutDirection) ? "auto" : LayoutDirection.Trim();
+            copy.BriefConfirmedByUser = BriefConfirmedByUser;
+            copy.ReserveCleanZonesForVectorCurves = ReserveCleanZonesForVectorCurves;
+            copy.OverlayTypographyOnHeroBitmap = OverlayTypographyOnHeroBitmap;
+            copy.EnableVectorCurveExport = EnableVectorCurveExport;
+            copy.EmbedHighResBitmapInSvg = EmbedHighResBitmapInSvg;
+            copy.IncludeBarcode = IncludeBarcode;
+            copy.EnableMotifVectorization = EnableMotifVectorization;
+            copy.ProductRetouchStyle = string.IsNullOrWhiteSpace(ProductRetouchStyle) ? "studio_clean" : ProductRetouchStyle.Trim();
+            copy.TargetMarket = TargetMarket ?? "";
             return copy;
+        }
+    }
+
+    public sealed class DesignDirectionOption
+    {
+        public string Id { get; set; }
+        public string Title { get; set; }
+        public string Subtitle { get; set; }
+        public string PromptSnippet { get; set; }
+        public string TextureMode { get; set; }
+        public string LayoutDirection { get; set; }
+        public string PrimaryHex { get; set; }
+        public string AccentHex { get; set; }
+        public bool PreferAiCover { get; set; }
+
+        public DesignDirectionOption()
+        {
+            Id = "";
+            Title = "";
+            Subtitle = "";
+            PromptSnippet = "";
+            TextureMode = "auto";
+            LayoutDirection = "auto";
+            PrimaryHex = "";
+            AccentHex = "";
+            PreferAiCover = true;
+        }
+    }
+
+    public sealed class DesignInquiryQuestion
+    {
+        public string Key { get; set; }
+        public string Prompt { get; set; }
+        public List<string> Choices { get; set; }
+        public string SelectedChoice { get; set; }
+
+        public DesignInquiryQuestion()
+        {
+            Key = "";
+            Prompt = "";
+            Choices = new List<string>();
+            SelectedChoice = "";
         }
     }
 
@@ -1263,6 +1584,16 @@ namespace Toolbox.PackagingDesign
         public List<string> MissingHints { get; set; }
         public string Summary { get; set; }
         public List<string> SuggestedPrompts { get; set; }
+        public string MatchedIndustryId { get; set; }
+        public string MatchedIndustryName { get; set; }
+        public int ReadinessScore { get; set; }
+        public List<DesignInquiryQuestion> StructuredQuestions { get; set; }
+        public List<DesignDirectionOption> DirectionOptions { get; set; }
+        public bool HasUploadedProductPhoto { get; set; }
+        public bool NeedsProductRetouch { get; set; }
+        public bool BrandOrProductIsPlaceholder { get; set; }
+        public List<string> MissingCriticalFields { get; set; }
+        public string RecommendedPipelineSummary { get; set; }
 
         public DesignClarificationResult()
         {
@@ -1271,6 +1602,160 @@ namespace Toolbox.PackagingDesign
             MissingHints = new List<string>();
             Summary = "";
             SuggestedPrompts = new List<string>();
+            MatchedIndustryId = "";
+            MatchedIndustryName = "";
+            ReadinessScore = 0;
+            StructuredQuestions = new List<DesignInquiryQuestion>();
+            DirectionOptions = new List<DesignDirectionOption>();
+            HasUploadedProductPhoto = false;
+            NeedsProductRetouch = false;
+            BrandOrProductIsPlaceholder = false;
+            MissingCriticalFields = new List<string>();
+            RecommendedPipelineSummary = "";
+        }
+    }
+
+    public sealed class RetouchedProductAsset
+    {
+        public string Id { get; set; }
+        public string SourceReferenceId { get; set; }
+        public string SourceFilePath { get; set; }
+        public string RetouchedFilePath { get; set; }
+        public string StyleInstruction { get; set; }
+        public string ProviderName { get; set; }
+        public string ModelName { get; set; }
+        public int Width { get; set; }
+        public int Height { get; set; }
+        public long ElapsedMs { get; set; }
+        public string TimestampUtc { get; set; }
+
+        [ScriptIgnore]
+        public byte[] ImageBytes { get; set; }
+
+        public RetouchedProductAsset()
+        {
+            Id = Guid.NewGuid().ToString("N").Substring(0, 12);
+            SourceReferenceId = "";
+            SourceFilePath = "";
+            RetouchedFilePath = "";
+            StyleInstruction = "studio_clean";
+            ProviderName = "";
+            ModelName = "";
+            Width = 0;
+            Height = 0;
+            ElapsedMs = 0;
+            TimestampUtc = DateTime.UtcNow.ToString("O", CultureInfo.InvariantCulture);
+        }
+    }
+
+    public sealed class GeneratedFlatBitmapAsset
+    {
+        public string Id { get; set; }
+        public string BitmapFilePath { get; set; }
+        public string TargetPanelKey { get; set; }
+        public string PromptUsed { get; set; }
+        public string ProviderName { get; set; }
+        public string ModelName { get; set; }
+        public int Width { get; set; }
+        public int Height { get; set; }
+        public long ElapsedMs { get; set; }
+        public string TimestampUtc { get; set; }
+        public bool UsedRetouchedProduct { get; set; }
+
+        [ScriptIgnore]
+        public byte[] ImageBytes { get; set; }
+
+        public GeneratedFlatBitmapAsset()
+        {
+            Id = Guid.NewGuid().ToString("N").Substring(0, 12);
+            BitmapFilePath = "";
+            TargetPanelKey = "front";
+            PromptUsed = "";
+            ProviderName = "";
+            ModelName = "";
+            Width = 0;
+            Height = 0;
+            ElapsedMs = 0;
+            TimestampUtc = DateTime.UtcNow.ToString("O", CultureInfo.InvariantCulture);
+            UsedRetouchedProduct = false;
+        }
+    }
+
+    public sealed class BitmapZoneMetric
+    {
+        public string ZoneName { get; set; }
+        public double MeanLuminance { get; set; }
+        public double EdgeEnergy { get; set; }
+        public string MeanColorHex { get; set; }
+        public string RecommendedInkHex { get; set; }
+        public bool IsQuietZone { get; set; }
+        public bool NeedsSubtleScrim { get; set; }
+
+        public BitmapZoneMetric()
+        {
+            ZoneName = "";
+            MeanLuminance = 0.5;
+            EdgeEnergy = 0.0;
+            MeanColorHex = "#F5F5F7";
+            RecommendedInkHex = "#141416";
+            IsQuietZone = true;
+            NeedsSubtleScrim = false;
+        }
+    }
+
+    public sealed class BitmapLayoutOptimizationPlan
+    {
+        public string DominantGroundHex { get; set; }
+        public string ExtractedAccentHex { get; set; }
+        public string TitleInkHex { get; set; }
+        public string SubtitleInkHex { get; set; }
+        public bool IsDarkGround { get; set; }
+        public string HeaderPlacement { get; set; }
+        public bool UseSubtleHeaderScrim { get; set; }
+        public bool UseSubtleFooterScrim { get; set; }
+        public bool OverlayHeroTypography { get; set; }
+        public bool EmbeddedRetouchedProduct { get; set; }
+        public int OutlinedCurvePathCount { get; set; }
+        public int OutlinedTextBlockCount { get; set; }
+        public int VectorizedMotifPathCount { get; set; }
+        public double HeroFocalXFrac { get; set; }
+        public double HeroFocalYFrac { get; set; }
+        public double HeroFocalWFrac { get; set; }
+        public double HeroFocalHFrac { get; set; }
+        public bool HasBakedTypography { get; set; }
+        public bool UsedAiVisionAnalysis { get; set; }
+        public string AlignmentPreference { get; set; }
+        public BitmapZoneMetric TopZone { get; set; }
+        public BitmapZoneMetric MiddleZone { get; set; }
+        public BitmapZoneMetric BottomZone { get; set; }
+        public string Summary { get; set; }
+
+        public BitmapLayoutOptimizationPlan()
+        {
+            DominantGroundHex = "#F5F5F7";
+            ExtractedAccentHex = "#2563EB";
+            TitleInkHex = "#141416";
+            SubtitleInkHex = "#4B5563";
+            IsDarkGround = false;
+            HeaderPlacement = "top";
+            UseSubtleHeaderScrim = false;
+            UseSubtleFooterScrim = false;
+            OverlayHeroTypography = true;
+            EmbeddedRetouchedProduct = false;
+            OutlinedCurvePathCount = 0;
+            OutlinedTextBlockCount = 0;
+            VectorizedMotifPathCount = 0;
+            HeroFocalXFrac = 0.22;
+            HeroFocalYFrac = 0.26;
+            HeroFocalWFrac = 0.56;
+            HeroFocalHFrac = 0.48;
+            HasBakedTypography = false;
+            UsedAiVisionAnalysis = false;
+            AlignmentPreference = "center";
+            TopZone = new BitmapZoneMetric { ZoneName = "top" };
+            MiddleZone = new BitmapZoneMetric { ZoneName = "middle" };
+            BottomZone = new BitmapZoneMetric { ZoneName = "bottom" };
+            Summary = "";
         }
     }
 

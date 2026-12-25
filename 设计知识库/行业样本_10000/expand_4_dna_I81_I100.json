@@ -1,0 +1,3482 @@
+{
+  "schema_version": "expand_v1",
+  "group": "he-expand-4",
+  "range": "I81-I100",
+  "total_industries": 20,
+  "samples_per_industry": 100,
+  "total_samples": 2000,
+  "industries": [
+    {
+      "industry_id": "I81",
+      "category_key": "eyewear_sunglasses",
+      "display_name": "精品眼镜太阳镜与镜盒",
+      "display_name_en": "Boutique Eyewear & Sunglass Cases",
+      "legacy_bucket": "wearable",
+      "mapped_system_key": "swiss_flagship",
+      "preferred_topology": "quiet_luxury_emboss",
+      "preferred_typo_lockup": "condensed_allcaps_tracked",
+      "preferred_hero_mechanism": "material_texture_emboss",
+      "preferred_motif": "GeometricGrid",
+      "palette_a_name": "光学象牙与曜石黑",
+      "palette_a": [
+        "#F4F2EE",
+        "#242423",
+        "#B5945B",
+        "#1A1A18"
+      ],
+      "usage_ratio": "68:20:7:5",
+      "palette_b_name": "深空钛灰与冷银",
+      "palette_b": [
+        "#1E2023",
+        "#363A40",
+        "#C8CFD6",
+        "#F2F4F7"
+      ],
+      "whitespace_range": [
+        46.0,
+        70.0
+      ],
+      "focal_area_target_pct": 32.0,
+      "margin_pct": 9.0,
+      "type_scale": 1.5,
+      "default_substrate": "luxury_coated",
+      "max_tac": 300.0,
+      "matsuda": "i",
+      "kobayashi_mood_key": "quiet_luxury",
+      "recommended_grid": "Swiss 12-col optical grid",
+      "typography_cjk": "思源黑体 Medium",
+      "typography_latin": "Helvetica Neue / Didot",
+      "tracking_rule": "+0.18em all-caps brand mark",
+      "dominant_styles": [
+        "quiet_luxury_emboss",
+        "swiss_poster_grid",
+        "editorial_bleed_type"
+      ],
+      "box_structures": [
+        "翻盖磁吸镜盒",
+        "天地盖硬盒",
+        "抽屉式礼盒",
+        "折叠三角镜盒",
+        "套筒礼盒"
+      ],
+      "craft_finishes": [
+        "特种皮革纹纸+无色深压凹",
+        "哑银烫印+细纹布面",
+        "超纤植绒内衬+磁吸翻盖",
+        "激光微雕编号+UV局部光油"
+      ],
+      "compliance_icons": [
+        "UV400",
+        "CE",
+        "ISO 12312-1",
+        "FSC"
+      ],
+      "anti_patterns": [
+        "廉价高光塑封膜",
+        "过度拥挤的镜片参数贴纸",
+        "刺眼荧光色背景"
+      ],
+      "match_keywords": [
+        "眼镜",
+        "太阳镜",
+        "墨镜",
+        "镜盒",
+        "光学",
+        "eyewear",
+        "sunglasses",
+        "optical"
+      ],
+      "prompt_keywords_zh": [
+        "精品眼镜盒",
+        "太阳镜磁吸礼盒",
+        "建筑感光学包装",
+        "哑黑皮革纹压凹"
+      ],
+      "prompt_keywords_en": [
+        "boutique eyewear box",
+        "luxury sunglass case",
+        "minimal optical packaging",
+        "debossed leatherette"
+      ],
+      "sub_box_title_pool": [
+        "光影轮廓",
+        "钛金属工",
+        "琥珀板材",
+        "极简铰链",
+        "偏光视界",
+        "档案编号"
+      ],
+      "sub_box_subtitle_pool": [
+        "OPTICAL FORM",
+        "TITANIUM CRAFT",
+        "ACETATE TONE",
+        "HINGE SYSTEM",
+        "POLARIZED LENS",
+        "ARCHIVE SPEC"
+      ],
+      "clarification_questions": [
+        "镜盒材质偏硬壳皮革纹、特种纸还是环保模塑？",
+        "是否需要同时容纳折叠镜布、螺丝刀与防伪卡槽？"
+      ],
+      "suggested_prompts": [
+        "为手工钛架太阳镜设计瑞士极简哑灰磁吸镜盒",
+        "设计一款前卫墨镜礼盒，深炭黑棉纸配宽字距冷银烫印",
+        "板材光学镜抽屉盒，突出镜框型号编号与压凹质感"
+      ],
+      "top_topology_stats": {
+        "sample_count": 100,
+        "unique_brands": 20,
+        "dark_ground_pct": 25.0,
+        "avg_whitespace_pct": 58.83,
+        "avg_hero_mass_pct": 27.94,
+        "avg_type_mass_pct": 13.23,
+        "avg_margin_pct": 9.2,
+        "top_topologies": {
+          "quiet_luxury_emboss": 28,
+          "swiss_poster_grid": 24,
+          "editorial_bleed_type": 16,
+          "bauhaus_modular_poster": 10,
+          "window_cutout_theater": 8,
+          "monogram_pattern_frame": 8,
+          "split_color_poster": 6
+        },
+        "top_typo_lockups": {
+          "condensed_allcaps_tracked": 32,
+          "serif_contrast_editorial": 22,
+          "tabular_mono_data": 18,
+          "oversized_display_bleed": 14,
+          "giant_numeral_anchor": 8,
+          "stacked_bilingual_block": 6
+        },
+        "top_hero_mechanisms": {
+          "material_texture_emboss": 28,
+          "photo_studio": 24,
+          "super_typography": 18,
+          "monogram_emblem": 12,
+          "color_block_geometry": 10,
+          "data_infographic_spec": 8
+        },
+        "panel_continuity": {
+          "inner_lid_story": 28,
+          "wrap_band_360": 22,
+          "spine_index_code": 18,
+          "diecut_sleeve_reveal": 14,
+          "framed_back_spec": 10,
+          "bleed_edge_type": 8
+        },
+        "price_tier_distribution": {
+          "luxury": 35,
+          "masstige": 25,
+          "collectible": 20,
+          "mass": 15,
+          "premium": 5
+        },
+        "channel_distribution": {
+          "boutique_gift": 35,
+          "dtc_online": 20,
+          "global_retail": 20,
+          "luxury_retail": 10,
+          "gallery_drop": 10,
+          "sports_retail": 5
+        }
+      }
+    },
+    {
+      "industry_id": "I82",
+      "category_key": "footwear_sneakers",
+      "display_name": "限量球鞋与高端皮鞋鞋盒",
+      "display_name_en": "Limited Sneakers & Luxury Footwear Boxes",
+      "legacy_bucket": "custom",
+      "mapped_system_key": "editorial_beauty",
+      "preferred_topology": "editorial_bleed_type",
+      "preferred_typo_lockup": "oversized_display_bleed",
+      "preferred_hero_mechanism": "super_typography",
+      "preferred_motif": "SuperTypography",
+      "palette_a_name": "复古牛皮与信号橙",
+      "palette_a": [
+        "#E85D2A",
+        "#1C1B1A",
+        "#F4F1EC",
+        "#FFFFFF"
+      ],
+      "usage_ratio": "65:20:10:5",
+      "palette_b_name": "曜石黑与哑金编号",
+      "palette_b": [
+        "#141414",
+        "#292929",
+        "#C5A059",
+        "#F5F3EE"
+      ],
+      "whitespace_range": [
+        36.0,
+        60.0
+      ],
+      "focal_area_target_pct": 40.0,
+      "margin_pct": 7.0,
+      "type_scale": 1.85,
+      "default_substrate": "coated_fbb",
+      "max_tac": 300.0,
+      "matsuda": "V",
+      "kobayashi_mood_key": "dynamic",
+      "recommended_grid": "Editorial full-bleed drop grid",
+      "typography_cjk": "汉仪旗黑 75W",
+      "typography_latin": "Futura Bold / Neue Haas",
+      "tracking_rule": "-0.02em oversized display",
+      "dominant_styles": [
+        "editorial_bleed_type",
+        "quiet_luxury_emboss",
+        "split_color_poster"
+      ],
+      "box_structures": [
+        "翻盖抽屉鞋盒",
+        "重磅天地盖鞋盒",
+        "磁吸展示鞋盒",
+        "可折叠手提鞋箱",
+        "双层抽屉皮鞋盒"
+      ],
+      "craft_finishes": [
+        "瓦楞特种牛卡+单色丝印",
+        "哑黑软触膜+烫金尺码编号",
+        "模切透气孔+定制防潮雪梨纸",
+        "棉质防尘袋+烫银徽章"
+      ],
+      "compliance_icons": [
+        "FSC",
+        "Recycled Board",
+        "EU Size Chart",
+        "RFID"
+      ],
+      "anti_patterns": [
+        "过度脆弱易塌角薄卡",
+        "缺乏尺码侧标快速识别",
+        "廉价刺鼻油墨味"
+      ],
+      "match_keywords": [
+        "球鞋",
+        "皮鞋",
+        "鞋盒",
+        "运动鞋",
+        "靴子",
+        "sneaker",
+        "footwear",
+        "shoebox"
+      ],
+      "prompt_keywords_zh": [
+        "限量球鞋盒",
+        "手工皮鞋礼盒",
+        "抽屉式鞋盒",
+        "烫金编号极简"
+      ],
+      "prompt_keywords_en": [
+        "limited sneaker box",
+        "luxury dress shoe box",
+        "drawer footwear box",
+        "numbered minimal shoebox"
+      ],
+      "sub_box_title_pool": [
+        "限量编号",
+        "头层牛皮",
+        "鞋楦弧线",
+        "手工擦色",
+        "替换鞋带",
+        "防尘棉袋"
+      ],
+      "sub_box_subtitle_pool": [
+        "EDITION NO.",
+        "CALFSKIN",
+        "LAST PROFILE",
+        "PATINA FINISH",
+        "SPARE LACES",
+        "DUST BAG"
+      ],
+      "clarification_questions": [
+        "鞋盒定位街头限量抽屉盒还是手工皮鞋硬质天地盖？",
+        "是否需要预留雪梨纸、防尘袋与替换鞋带独立分格？"
+      ],
+      "suggested_prompts": [
+        "设计极简全黑高端小白鞋盒，侧边烫金唯一编码",
+        "复古跑鞋抽屉式鞋盒，使用牛卡灰配醒目橙色拉带",
+        "手工擦色牛津皮鞋礼盒，酒红布纹纸配英伦盾形烫印"
+      ],
+      "top_topology_stats": {
+        "sample_count": 100,
+        "unique_brands": 20,
+        "dark_ground_pct": 51.0,
+        "avg_whitespace_pct": 48.88,
+        "avg_hero_mass_pct": 34.77,
+        "avg_type_mass_pct": 16.35,
+        "avg_margin_pct": 7.2,
+        "top_topologies": {
+          "editorial_bleed_type": 24,
+          "quiet_luxury_emboss": 22,
+          "split_color_poster": 18,
+          "swiss_poster_grid": 14,
+          "bauhaus_modular_poster": 10,
+          "monogram_pattern_frame": 6,
+          "craft_stamp_woodcut": 6
+        },
+        "top_typo_lockups": {
+          "oversized_display_bleed": 28,
+          "giant_numeral_anchor": 22,
+          "tabular_mono_data": 20,
+          "condensed_allcaps_tracked": 18,
+          "serif_contrast_editorial": 8,
+          "stacked_bilingual_block": 4
+        },
+        "top_hero_mechanisms": {
+          "super_typography": 28,
+          "material_texture_emboss": 20,
+          "color_block_geometry": 20,
+          "photo_studio": 14,
+          "monogram_emblem": 10,
+          "data_infographic_spec": 8
+        },
+        "panel_continuity": {
+          "spine_index_code": 26,
+          "wrap_band_360": 22,
+          "inner_lid_story": 20,
+          "bleed_edge_type": 16,
+          "framed_back_spec": 10,
+          "diecut_sleeve_reveal": 6
+        },
+        "price_tier_distribution": {
+          "premium": 30,
+          "collectible": 25,
+          "luxury": 20,
+          "masstige": 15,
+          "mass": 10
+        },
+        "channel_distribution": {
+          "global_retail": 35,
+          "boutique_gift": 25,
+          "sports_retail": 20,
+          "luxury_retail": 10,
+          "gallery_drop": 5,
+          "dtc_online": 5
+        }
+      }
+    },
+    {
+      "industry_id": "I83",
+      "category_key": "intimates_loungewear",
+      "display_name": "贴身内衣袜子与家居服盒",
+      "display_name_en": "Intimates, Socks & Loungewear Boxes",
+      "legacy_bucket": "beauty",
+      "mapped_system_key": "craft_organic",
+      "preferred_topology": "quiet_luxury_emboss",
+      "preferred_typo_lockup": "serif_contrast_editorial",
+      "preferred_hero_mechanism": "material_texture_emboss",
+      "preferred_motif": "MaterialTexture",
+      "palette_a_name": "原棉奶杏与暖灰",
+      "palette_a": [
+        "#F6F1EA",
+        "#CFC4B6",
+        "#9E7E66",
+        "#332D28"
+      ],
+      "usage_ratio": "72:16:7:5",
+      "palette_b_name": "静谧雾粉与可可",
+      "palette_b": [
+        "#EFE3DF",
+        "#C9AFA8",
+        "#6B4F4A",
+        "#2E2220"
+      ],
+      "whitespace_range": [
+        48.0,
+        72.0
+      ],
+      "focal_area_target_pct": 28.0,
+      "margin_pct": 10.0,
+      "type_scale": 1.45,
+      "default_substrate": "uncoated_offset",
+      "max_tac": 260.0,
+      "matsuda": "L",
+      "kobayashi_mood_key": "calm",
+      "recommended_grid": "Soft editorial breathing grid",
+      "typography_cjk": "方正兰亭纤黑 / 思源宋体",
+      "typography_latin": "Cormorant Garamond / Inter",
+      "tracking_rule": "+0.12em soft tracked",
+      "dominant_styles": [
+        "quiet_luxury_emboss",
+        "flavor_series_matrix",
+        "swiss_poster_grid"
+      ],
+      "box_structures": [
+        "柔触抽屉礼盒",
+        "极简信封纸袋",
+        "翻盖磁吸内衣盒",
+        "多格分装袜子盒",
+        "套筒织物收纳盒"
+      ],
+      "craft_finishes": [
+        "未漂白棉浆纸+无色浮雕",
+        "大豆油墨柔和印刷+圆角模切",
+        "可降解磨砂内袋+丝带拉环",
+        "织物肌理压纹+哑金细字标"
+      ],
+      "compliance_icons": [
+        "OEKO-TEX 100",
+        "GOTS Organic",
+        "FSC",
+        "B Corp"
+      ],
+      "anti_patterns": [
+        "过度艳俗大面积裸露图",
+        "硬质尖锐塑料吸塑划伤织物",
+        "信息密集廉价大促标贴"
+      ],
+      "match_keywords": [
+        "内衣",
+        "文胸",
+        "内裤",
+        "袜子",
+        "家居服",
+        "睡衣",
+        "underwear",
+        "socks",
+        "loungewear"
+      ],
+      "prompt_keywords_zh": [
+        "贴身内衣盒",
+        "有机棉袜子礼盒",
+        "家居服收纳盒",
+        "原棉触感极简"
+      ],
+      "prompt_keywords_en": [
+        "intimates gift box",
+        "organic sock box",
+        "loungewear packaging",
+        "cotton tactile minimal"
+      ],
+      "sub_box_title_pool": [
+        "云感贴肤",
+        "长绒原棉",
+        "无痕剪裁",
+        "呼吸桑蚕",
+        "晨光居家",
+        "色彩日历"
+      ],
+      "sub_box_subtitle_pool": [
+        "SECOND SKIN",
+        "LONG STAPLE",
+        "SEAMLESS CUT",
+        "SILK BREATH",
+        "MORNING WEAR",
+        "COLOR WEEK"
+      ],
+      "clarification_questions": [
+        "礼盒是单件贴身衣物还是多双袜子/内裤组合装？",
+        "色调偏好原棉莫兰迪大地色还是趣味波普拼色？"
+      ],
+      "suggested_prompts": [
+        "为有机竹纤维男士内裤设计北欧极简抽屉盒",
+        "设计一款7日彩色棉袜分格礼盒，每格以柔和色块区分",
+        "真丝家居服天地盖礼盒，原棉特种纸搭配无色深压纹"
+      ],
+      "top_topology_stats": {
+        "sample_count": 100,
+        "unique_brands": 20,
+        "dark_ground_pct": 13.0,
+        "avg_whitespace_pct": 59.94,
+        "avg_hero_mass_pct": 27.17,
+        "avg_type_mass_pct": 12.89,
+        "avg_margin_pct": 10.2,
+        "top_topologies": {
+          "quiet_luxury_emboss": 28,
+          "flavor_series_matrix": 20,
+          "swiss_poster_grid": 16,
+          "window_cutout_theater": 12,
+          "split_color_poster": 10,
+          "bauhaus_modular_poster": 8,
+          "apothecary_label_grid": 6
+        },
+        "top_typo_lockups": {
+          "serif_contrast_editorial": 26,
+          "condensed_allcaps_tracked": 24,
+          "stacked_bilingual_block": 18,
+          "tabular_mono_data": 14,
+          "oversized_display_bleed": 10,
+          "giant_numeral_anchor": 8
+        },
+        "top_hero_mechanisms": {
+          "material_texture_emboss": 30,
+          "color_block_geometry": 20,
+          "photo_studio": 16,
+          "bespoke_illustration": 14,
+          "super_typography": 12,
+          "monogram_emblem": 8
+        },
+        "panel_continuity": {
+          "subbox_flavor_color_code": 26,
+          "inner_lid_story": 22,
+          "diecut_sleeve_reveal": 20,
+          "wrap_band_360": 16,
+          "framed_back_spec": 10,
+          "spine_index_code": 6
+        },
+        "price_tier_distribution": {
+          "masstige": 40,
+          "luxury": 35,
+          "premium": 20,
+          "mass": 5
+        },
+        "channel_distribution": {
+          "global_retail": 40,
+          "dtc_online": 25,
+          "boutique_gift": 20,
+          "luxury_retail": 10,
+          "sports_retail": 5
+        }
+      }
+    },
+    {
+      "industry_id": "I84",
+      "category_key": "accessories_slg",
+      "display_name": "丝巾领带皮带与小皮具",
+      "display_name_en": "Silk Scarves, Ties, Belts & SLGs",
+      "legacy_bucket": "jewelry_fashion",
+      "mapped_system_key": "neo_chinese_luxury",
+      "preferred_topology": "quiet_luxury_emboss",
+      "preferred_typo_lockup": "condensed_allcaps_tracked",
+      "preferred_hero_mechanism": "monogram_emblem",
+      "preferred_motif": "MonogramSeal",
+      "palette_a_name": "标志爱马仕橙与棕",
+      "palette_a": [
+        "#D96A26",
+        "#4A3222",
+        "#E5C185",
+        "#2B1E16"
+      ],
+      "usage_ratio": "68:18:8:6",
+      "palette_b_name": "尼罗蓝与古典金",
+      "palette_b": [
+        "#5E8DA3",
+        "#1F3042",
+        "#C9A66B",
+        "#F6F3ED"
+      ],
+      "whitespace_range": [
+        45.0,
+        68.0
+      ],
+      "focal_area_target_pct": 30.0,
+      "margin_pct": 10.0,
+      "type_scale": 1.55,
+      "default_substrate": "luxury_coated",
+      "max_tac": 300.0,
+      "matsuda": "I",
+      "kobayashi_mood_key": "classic",
+      "recommended_grid": "Centered heraldic luxury frame",
+      "typography_cjk": "方正小标宋简体",
+      "typography_latin": "Didot / Caslon Pro",
+      "tracking_rule": "+0.2em heritage crest",
+      "dominant_styles": [
+        "quiet_luxury_emboss",
+        "monogram_pattern_frame",
+        "oriental_scroll_plaque"
+      ],
+      "box_structures": [
+        "扁平天地盖丝巾盒",
+        "长条翻盖领带盒",
+        "皮带抽屉礼盒",
+        "卡包磁吸方盒",
+        "圆筒丝巾礼罐"
+      ],
+      "craft_finishes": [
+        "细粒皮革纹纸+烫金徽章",
+        "编织罗缎丝带+蜡封签",
+        "双层缓冲棉纸+手工包角",
+        "烫盲凹纹饰框线+丝绒托盘"
+      ],
+      "compliance_icons": [
+        "100% Mulberry Silk",
+        "Full-Grain Calfskin",
+        "Made in Italy/France",
+        "FSC"
+      ],
+      "anti_patterns": [
+        "廉价化纤光面丝带",
+        "过厚纸板导致盒盖难启",
+        "花哨促销贴纸破坏奢品气场"
+      ],
+      "match_keywords": [
+        "丝巾",
+        "领带",
+        "皮带",
+        "卡包",
+        "钱包",
+        "小皮具",
+        "scarf",
+        "tie",
+        "belt",
+        "wallet",
+        "SLG"
+      ],
+      "prompt_keywords_zh": [
+        "真丝丝巾扁盒",
+        "小皮具卡包礼盒",
+        "绅士领带长盒",
+        "皮革纹烫金"
+      ],
+      "prompt_keywords_en": [
+        "silk scarf flat box",
+        "small leather goods box",
+        "luxury tie gift box",
+        "foil crest rigid box"
+      ],
+      "sub_box_title_pool": [
+        "手工卷边",
+        "植鞣小牛",
+        "马具缝线",
+        "织锦纹样",
+        "黄铜扣件",
+        "典藏丝带"
+      ],
+      "sub_box_subtitle_pool": [
+        "HAND ROLLED",
+        "CALF LEATHER",
+        "SADDLE STITCH",
+        "JACQUARD",
+        "BRASS BUCKLE",
+        "BOLDUC RIBBON"
+      ],
+      "clarification_questions": [
+        "结构偏扁平天地盖方盒、圆筒丝巾罐还是长条皮带盒？",
+        "品牌视觉更倾向经典单色烫金徽章还是满版老花压纹？"
+      ],
+      "suggested_prompts": [
+        "设计经典扁平天地盖真丝丝巾方盒，暖橙细纹纸配深棕烫印",
+        "英伦绅士领带长条礼盒，尼罗蓝布纹纸配海军蓝罗缎丝带",
+        "极简意大利小皮具卡包盒，雾灰特种纸与建筑感黑边压线"
+      ],
+      "top_topology_stats": {
+        "sample_count": 100,
+        "unique_brands": 20,
+        "dark_ground_pct": 51.0,
+        "avg_whitespace_pct": 57.2,
+        "avg_hero_mass_pct": 29.11,
+        "avg_type_mass_pct": 13.69,
+        "avg_margin_pct": 10.2,
+        "top_topologies": {
+          "quiet_luxury_emboss": 30,
+          "monogram_pattern_frame": 24,
+          "swiss_poster_grid": 14,
+          "oriental_scroll_plaque": 12,
+          "editorial_bleed_type": 8,
+          "craft_stamp_woodcut": 6,
+          "split_color_poster": 6
+        },
+        "top_typo_lockups": {
+          "condensed_allcaps_tracked": 30,
+          "serif_contrast_editorial": 28,
+          "vertical_cjk_seal": 14,
+          "calligraphy_badge": 10,
+          "tabular_mono_data": 10,
+          "stacked_bilingual_block": 8
+        },
+        "top_hero_mechanisms": {
+          "monogram_emblem": 30,
+          "material_texture_emboss": 28,
+          "guilloche_pattern": 16,
+          "photo_studio": 10,
+          "super_typography": 10,
+          "bespoke_illustration": 6
+        },
+        "panel_continuity": {
+          "wrap_band_360": 28,
+          "inner_lid_story": 24,
+          "framed_back_spec": 18,
+          "spine_index_code": 12,
+          "bleed_edge_type": 10,
+          "diecut_sleeve_reveal": 8
+        },
+        "price_tier_distribution": {
+          "luxury": 60,
+          "collectible": 20,
+          "premium": 10,
+          "masstige": 10
+        },
+        "channel_distribution": {
+          "luxury_retail": 50,
+          "boutique_gift": 30,
+          "global_retail": 15,
+          "dtc_online": 5
+        }
+      }
+    },
+    {
+      "industry_id": "I85",
+      "category_key": "luxury_apparel_garment",
+      "display_name": "高端成衣与礼服防尘包装",
+      "display_name_en": "Luxury Apparel & Garment Protection Packaging",
+      "legacy_bucket": "custom",
+      "mapped_system_key": "swiss_flagship",
+      "preferred_topology": "quiet_luxury_emboss",
+      "preferred_typo_lockup": "condensed_allcaps_tracked",
+      "preferred_hero_mechanism": "material_texture_emboss",
+      "preferred_motif": "MinimalMonogram",
+      "palette_a_name": "美术馆灰白与墨黑",
+      "palette_a": [
+        "#F2F0EC",
+        "#282827",
+        "#8B8175",
+        "#1A1A19"
+      ],
+      "usage_ratio": "74:15:6:5",
+      "palette_b_name": "午夜藏青与哑银",
+      "palette_b": [
+        "#1A2230",
+        "#303D52",
+        "#C0C7D1",
+        "#F2F4F7"
+      ],
+      "whitespace_range": [
+        52.0,
+        76.0
+      ],
+      "focal_area_target_pct": 26.0,
+      "margin_pct": 11.0,
+      "type_scale": 1.4,
+      "default_substrate": "uncoated_offset",
+      "max_tac": 260.0,
+      "matsuda": "i",
+      "kobayashi_mood_key": "quiet_luxury",
+      "recommended_grid": "Architectural monochrome garment grid",
+      "typography_cjk": "思源黑体 Regular",
+      "typography_latin": "Optima / Helvetica Now",
+      "tracking_rule": "+0.22em couture spaced",
+      "dominant_styles": [
+        "quiet_luxury_emboss",
+        "swiss_poster_grid",
+        "editorial_bleed_type"
+      ],
+      "box_structures": [
+        "超大翻盖成衣盒",
+        "折叠手提礼服袋",
+        "重磅棉质防尘袋",
+        "磁吸衬衫收纳盒",
+        "牛皮纸挂装套"
+      ],
+      "craft_finishes": [
+        "未涂布美术纸+盲凹压印",
+        "编织棉绳提手+定制防潮雪梨纸",
+        "水洗杜邦纸防尘罩+拉链封口",
+        "哑光封口贴+手写尺寸卡"
+      ],
+      "compliance_icons": [
+        "FSC",
+        "Recycled Cotton",
+        "Acid-Free Tissue",
+        "OEKO-TEX"
+      ],
+      "anti_patterns": [
+        "廉价易破透明PVC防尘套",
+        "尖锐金属订书钉刮伤羊绒",
+        "过度花哨装饰遮蔽品牌留白"
+      ],
+      "match_keywords": [
+        "成衣",
+        "礼服",
+        "西装",
+        "衬衫",
+        "羊绒",
+        "防尘袋",
+        "衣袋",
+        "garment",
+        "apparel",
+        "couture"
+      ],
+      "prompt_keywords_zh": [
+        "成衣大号礼盒",
+        "羊绒衫防尘包装",
+        "礼服手提袋",
+        "美术馆级留白"
+      ],
+      "prompt_keywords_en": [
+        "apparel garment box",
+        "cashmere dust bag",
+        "couture garment cover",
+        "minimalist cloth bag"
+      ],
+      "sub_box_title_pool": [
+        "手工熨烫",
+        "防潮雪梨",
+        "雪松香片",
+        "定制衣架",
+        "洗涤养护",
+        "裁缝铭牌"
+      ],
+      "sub_box_subtitle_pool": [
+        "HAND PRESSED",
+        "ACID FREE",
+        "CEDAR SACHER",
+        "SHAPED HANGER",
+        "CARE GUIDE",
+        "TAILOR TAG"
+      ],
+      "clarification_questions": [
+        "成衣是平铺折叠硬盒（衬衫/羊绒）还是悬挂式防尘衣罩（西装/礼服）？",
+        "需要配合纸质提袋、雪松香片或无酸防潮纸吗？"
+      ],
+      "suggested_prompts": [
+        "设计羊绒大衣折叠超大天地盖盒，灰白美术纸配盲凹字标",
+        "高端定制西装无纺布/有机棉防尘袋，午夜蓝配细银丝印",
+        "时装周衬衫磁吸扁盒，内附无酸雪梨纸与复古织标护理卡"
+      ],
+      "top_topology_stats": {
+        "sample_count": 100,
+        "unique_brands": 20,
+        "dark_ground_pct": 37.0,
+        "avg_whitespace_pct": 65.09,
+        "avg_hero_mass_pct": 23.59,
+        "avg_type_mass_pct": 11.32,
+        "avg_margin_pct": 11.2,
+        "top_topologies": {
+          "quiet_luxury_emboss": 34,
+          "swiss_poster_grid": 24,
+          "editorial_bleed_type": 14,
+          "monogram_pattern_frame": 10,
+          "bauhaus_modular_poster": 8,
+          "window_cutout_theater": 6,
+          "split_color_poster": 4
+        },
+        "top_typo_lockups": {
+          "condensed_allcaps_tracked": 36,
+          "serif_contrast_editorial": 24,
+          "tabular_mono_data": 16,
+          "oversized_display_bleed": 10,
+          "stacked_bilingual_block": 8,
+          "giant_numeral_anchor": 6
+        },
+        "top_hero_mechanisms": {
+          "material_texture_emboss": 32,
+          "super_typography": 22,
+          "monogram_emblem": 16,
+          "photo_studio": 12,
+          "color_block_geometry": 10,
+          "data_infographic_spec": 8
+        },
+        "panel_continuity": {
+          "inner_lid_story": 30,
+          "wrap_band_360": 22,
+          "spine_index_code": 18,
+          "framed_back_spec": 12,
+          "bleed_edge_type": 10,
+          "diecut_sleeve_reveal": 8
+        },
+        "price_tier_distribution": {
+          "luxury": 55,
+          "collectible": 25,
+          "premium": 15,
+          "masstige": 5
+        },
+        "channel_distribution": {
+          "luxury_retail": 55,
+          "boutique_gift": 25,
+          "global_retail": 20
+        }
+      }
+    },
+    {
+      "industry_id": "I86",
+      "category_key": "wedding_favors",
+      "display_name": "婚庆喜糖与伴手礼定制",
+      "display_name_en": "Wedding Favors & Custom Bridal Gift Boxes",
+      "legacy_bucket": "food",
+      "mapped_system_key": "neo_chinese_luxury",
+      "preferred_topology": "quiet_luxury_emboss",
+      "preferred_typo_lockup": "serif_contrast_editorial",
+      "preferred_hero_mechanism": "monogram_emblem",
+      "preferred_motif": "MonogramSeal",
+      "palette_a_name": "珍珠象牙与香槟金",
+      "palette_a": [
+        "#F8F3EC",
+        "#E8D9C5",
+        "#C49E62",
+        "#3A2C22"
+      ],
+      "usage_ratio": "66:18:10:6",
+      "palette_b_name": "宫廷朱红与宣纸金",
+      "palette_b": [
+        "#A62626",
+        "#6D1919",
+        "#E5C687",
+        "#FAF3E8"
+      ],
+      "whitespace_range": [
+        42.0,
+        66.0
+      ],
+      "focal_area_target_pct": 32.0,
+      "margin_pct": 9.0,
+      "type_scale": 1.5,
+      "default_substrate": "luxury_coated",
+      "max_tac": 280.0,
+      "matsuda": "L",
+      "kobayashi_mood_key": "romantic",
+      "recommended_grid": "Symmetrical botanical seal grid",
+      "typography_cjk": "方正清刻本悦宋",
+      "typography_latin": "Cormorant / Snell Roundhand",
+      "tracking_rule": "+0.14em romantic crest",
+      "dominant_styles": [
+        "quiet_luxury_emboss",
+        "oriental_scroll_plaque",
+        "monogram_pattern_frame"
+      ],
+      "box_structures": [
+        "火漆信封喜糖盒",
+        "双开门礼盒",
+        "八角宫灯盒",
+        "翻盖磁吸伴手礼",
+        "丝带手提纸盒"
+      ],
+      "craft_finishes": [
+        "棉纸浮雕压花+手工火漆印章",
+        "香槟金双线烫印+半透硫酸纸腰封",
+        "真丝缎带蝴蝶结+珍珠母贝扣",
+        "新中式双喜剪纸镂空+珠光内衬"
+      ],
+      "compliance_icons": [
+        "Food Grade",
+        "FSC",
+        "Soy Ink",
+        "Custom Monogram"
+      ],
+      "anti_patterns": [
+        "刺眼大红高光塑料膜",
+        "过度拥挤廉价卡通双喜贴",
+        "易脱胶脆纸盒体"
+      ],
+      "match_keywords": [
+        "婚庆",
+        "喜糖",
+        "伴手礼",
+        "婚礼",
+        "喜饼",
+        "订婚",
+        "wedding",
+        "favor",
+        "bridal"
+      ],
+      "prompt_keywords_zh": [
+        "婚庆喜糖盒",
+        "新中式伴手礼",
+        "火漆印章棉纸",
+        "香槟金烫印"
+      ],
+      "prompt_keywords_en": [
+        "wedding favor box",
+        "bridal gift packaging",
+        "wax seal cotton box",
+        "champagne foil crest"
+      ],
+      "sub_box_title_pool": [
+        "良缘喜糖",
+        "佳偶茶礼",
+        "百年好合",
+        "定制喜饼",
+        "香薰信物",
+        "宾客谢卡"
+      ],
+      "sub_box_subtitle_pool": [
+        "SWEET UNION",
+        "TEA BLESSING",
+        "FOREVER LOVE",
+        "ARTISAN COOKIE",
+        "SCENTED TOKEN",
+        "THANK YOU"
+      ],
+      "clarification_questions": [
+        "风格偏向新中式朱红宫廷、法式浪漫棉纸还是极简现代香槟金？",
+        "盒内计划组合喜糖、茶叶、护手霜还是定制香薰？"
+      ],
+      "suggested_prompts": [
+        "设计新中式朱红双开门婚庆伴手礼盒，配哑金双喜暗纹与丝带",
+        "法式极简珍珠象牙喜糖盒，棉纸深压凹新人姓名缩写与火漆印",
+        "欧式花园婚礼手提伴手礼，半透硫酸纸腰封搭配植物水彩徽章"
+      ],
+      "top_topology_stats": {
+        "sample_count": 100,
+        "unique_brands": 20,
+        "dark_ground_pct": 26.0,
+        "avg_whitespace_pct": 54.69,
+        "avg_hero_mass_pct": 30.79,
+        "avg_type_mass_pct": 14.52,
+        "avg_margin_pct": 9.2,
+        "top_topologies": {
+          "quiet_luxury_emboss": 28,
+          "oriental_scroll_plaque": 24,
+          "monogram_pattern_frame": 18,
+          "window_cutout_theater": 10,
+          "craft_stamp_woodcut": 8,
+          "swiss_poster_grid": 6,
+          "split_color_poster": 6
+        },
+        "top_typo_lockups": {
+          "serif_contrast_editorial": 28,
+          "calligraphy_badge": 22,
+          "vertical_cjk_seal": 20,
+          "condensed_allcaps_tracked": 16,
+          "stacked_bilingual_block": 10,
+          "giant_numeral_anchor": 4
+        },
+        "top_hero_mechanisms": {
+          "monogram_emblem": 28,
+          "material_texture_emboss": 24,
+          "bespoke_illustration": 18,
+          "guilloche_pattern": 16,
+          "super_typography": 8,
+          "photo_studio": 6
+        },
+        "panel_continuity": {
+          "inner_lid_story": 28,
+          "wrap_band_360": 24,
+          "diecut_sleeve_reveal": 18,
+          "framed_back_spec": 14,
+          "subbox_flavor_color_code": 10,
+          "spine_index_code": 6
+        },
+        "price_tier_distribution": {
+          "luxury": 60,
+          "masstige": 20,
+          "premium": 15,
+          "collectible": 5
+        },
+        "channel_distribution": {
+          "boutique_gift": 55,
+          "luxury_retail": 20,
+          "global_retail": 15,
+          "dtc_online": 10
+        }
+      }
+    },
+    {
+      "industry_id": "I87",
+      "category_key": "corporate_gifts",
+      "display_name": "企业年礼商务定制与入职礼盒",
+      "display_name_en": "Corporate Gifts & Onboarding Welcome Kits",
+      "legacy_bucket": "custom",
+      "mapped_system_key": "swiss_flagship",
+      "preferred_topology": "swiss_poster_grid",
+      "preferred_typo_lockup": "condensed_allcaps_tracked",
+      "preferred_hero_mechanism": "color_block_geometry",
+      "preferred_motif": "GeometricGrid",
+      "palette_a_name": "深海商务蓝与暖灰",
+      "palette_a": [
+        "#1C2E45",
+        "#F0F2F5",
+        "#C49A5C",
+        "#182433"
+      ],
+      "usage_ratio": "64:20:10:6",
+      "palette_b_name": "曜石炭黑与极光蓝",
+      "palette_b": [
+        "#14181F",
+        "#252D3A",
+        "#3B82F6",
+        "#F4F6F9"
+      ],
+      "whitespace_range": [
+        40.0,
+        64.0
+      ],
+      "focal_area_target_pct": 34.0,
+      "margin_pct": 9.0,
+      "type_scale": 1.6,
+      "default_substrate": "coated_fbb",
+      "max_tac": 300.0,
+      "matsuda": "i",
+      "kobayashi_mood_key": "modern",
+      "recommended_grid": "Modular corporate bento grid",
+      "typography_cjk": "思源黑体 Bold / Regular",
+      "typography_latin": "Inter / Neue Haas Grotesk",
+      "tracking_rule": "+0.08em clean corporate",
+      "dominant_styles": [
+        "swiss_poster_grid",
+        "bauhaus_modular_poster",
+        "quiet_luxury_emboss"
+      ],
+      "box_structures": [
+        "模切内托入职箱",
+        "抽屉式企业年礼",
+        "飞机盒电商礼盒",
+        "双层磁吸商务箱",
+        "手提帆布工具箱"
+      ],
+      "craft_finishes": [
+        "哑膜重磅灰板+局部UV徽标",
+        "EVA/纸浆模塑精密卡槽",
+        "Pantone专色烫印腰封",
+        "内盖迎新信函插袋"
+      ],
+      "compliance_icons": [
+        "FSC",
+        "Recycled Pulp",
+        "Soy Ink",
+        "Customizable Logo"
+      ],
+      "anti_patterns": [
+        "内托松垮导致水杯笔记本磕碰",
+        "廉价塑料气味",
+        "过度堆砌公司口号标语"
+      ],
+      "match_keywords": [
+        "企业年礼",
+        "商务定制",
+        "入职礼盒",
+        "周年礼",
+        "员工礼盒",
+        "corporate",
+        "onboarding",
+        "welcome kit"
+      ],
+      "prompt_keywords_zh": [
+        "企业入职礼盒",
+        "商务定制年礼",
+        "模切分格内托",
+        "极简烫金徽标"
+      ],
+      "prompt_keywords_en": [
+        "onboarding welcome kit",
+        "corporate gift box",
+        "modular insert layout",
+        "branded executive box"
+      ],
+      "sub_box_title_pool": [
+        "随行保温",
+        "灵感手账",
+        "欢迎信函",
+        "工牌挂绳",
+        "能量茶歇",
+        "桌面徽章"
+      ],
+      "sub_box_subtitle_pool": [
+        "TUMBLER",
+        "NOTEBOOK",
+        "WELCOME NOTE",
+        "LANYARD",
+        "TEA BREAK",
+        "DESK BADGE"
+      ],
+      "clarification_questions": [
+        "礼盒定位新员工入职Welcome Kit、高层VIP年礼还是展会伴手礼？",
+        "内含物料是否包含保温杯、笔记本、U盘、文化衫或茶咖？"
+      ],
+      "suggested_prompts": [
+        "为科技公司设计新员工入职礼盒，深蓝哑面翻盖配精密模塑卡槽",
+        "极简建筑事务所商务年礼盒，灰白棉纸搭配黄铜色年份压印",
+        "互联网大厂周年庆双层抽屉礼盒，内盖印制品牌时间轴故事"
+      ],
+      "top_topology_stats": {
+        "sample_count": 100,
+        "unique_brands": 20,
+        "dark_ground_pct": 74.0,
+        "avg_whitespace_pct": 52.75,
+        "avg_hero_mass_pct": 32.12,
+        "avg_type_mass_pct": 15.13,
+        "avg_margin_pct": 9.2,
+        "top_topologies": {
+          "swiss_poster_grid": 30,
+          "bauhaus_modular_poster": 22,
+          "quiet_luxury_emboss": 18,
+          "split_color_poster": 12,
+          "cyber_tech_blueprint": 8,
+          "editorial_bleed_type": 6,
+          "oriental_scroll_plaque": 4
+        },
+        "top_typo_lockups": {
+          "condensed_allcaps_tracked": 28,
+          "tabular_mono_data": 24,
+          "stacked_bilingual_block": 20,
+          "giant_numeral_anchor": 14,
+          "oversized_display_bleed": 10,
+          "serif_contrast_editorial": 4
+        },
+        "top_hero_mechanisms": {
+          "color_block_geometry": 26,
+          "material_texture_emboss": 22,
+          "super_typography": 20,
+          "data_infographic_spec": 14,
+          "monogram_emblem": 12,
+          "photo_studio": 6
+        },
+        "panel_continuity": {
+          "inner_lid_story": 30,
+          "subbox_flavor_color_code": 22,
+          "wrap_band_360": 18,
+          "spine_index_code": 14,
+          "framed_back_spec": 10,
+          "diecut_sleeve_reveal": 6
+        },
+        "price_tier_distribution": {
+          "premium": 55,
+          "luxury": 30,
+          "masstige": 15
+        },
+        "channel_distribution": {
+          "corporate_b2b": 100
+        }
+      }
+    },
+    {
+      "industry_id": "I88",
+      "category_key": "seasonal_holiday_gifts",
+      "display_name": "圣诞新年万圣节主题礼盒",
+      "display_name_en": "Christmas, New Year & Halloween Gift Boxes",
+      "legacy_bucket": "food",
+      "mapped_system_key": "bauhaus_pop",
+      "preferred_topology": "window_cutout_theater",
+      "preferred_typo_lockup": "giant_numeral_anchor",
+      "preferred_hero_mechanism": "bespoke_illustration",
+      "preferred_motif": "IllustrationEmblem",
+      "palette_a_name": "圣诞森林绿与绯红",
+      "palette_a": [
+        "#1B4332",
+        "#9B2226",
+        "#E9C46A",
+        "#FAF6EE"
+      ],
+      "usage_ratio": "55:25:12:8",
+      "palette_b_name": "万圣南瓜橙与魅影黑",
+      "palette_b": [
+        "#D95D24",
+        "#1A1618",
+        "#7B2CBF",
+        "#FFF5EB"
+      ],
+      "whitespace_range": [
+        28.0,
+        52.0
+      ],
+      "focal_area_target_pct": 46.0,
+      "margin_pct": 7.0,
+      "type_scale": 1.8,
+      "default_substrate": "coated_fbb",
+      "max_tac": 300.0,
+      "matsuda": "Y",
+      "kobayashi_mood_key": "festive",
+      "recommended_grid": "Advent calendar window grid",
+      "typography_cjk": "汉仪尚巍手书 / 方正粗宋",
+      "typography_latin": "Playfair Display / Cooper",
+      "tracking_rule": "+0.04em festive display",
+      "dominant_styles": [
+        "window_cutout_theater",
+        "flavor_series_matrix",
+        "oriental_scroll_plaque"
+      ],
+      "box_structures": [
+        "24格倒数日历盒",
+        "书型展开插画盒",
+        "八角旋转灯笼盒",
+        "南瓜异形模切盒",
+        "多层阶梯礼盒"
+      ],
+      "craft_finishes": [
+        "全息镭射金箔+浮雕击凸",
+        "互动撕拉小窗模切",
+        "夜光特种油墨",
+        "立体纸雕 Pop-up 内构"
+      ],
+      "compliance_icons": [
+        "FSC",
+        "Food Grade",
+        "Recyclable",
+        "Limited Edition"
+      ],
+      "anti_patterns": [
+        "千篇一律廉价素材库雪花",
+        "倒数小窗撕拉卡顿破损",
+        "色彩浑浊缺乏节日亮度"
+      ],
+      "match_keywords": [
+        "圣诞",
+        "新年",
+        "新春",
+        "万圣节",
+        "中秋",
+        "倒数日历",
+        "christmas",
+        "halloween",
+        "advent",
+        "holiday"
+      ],
+      "prompt_keywords_zh": [
+        "圣诞倒数日历",
+        "新年立体插画盒",
+        "万圣节夜光模切",
+        "限定节日礼盒"
+      ],
+      "prompt_keywords_en": [
+        "advent calendar box",
+        "holiday pop-up gift",
+        "halloween diecut box",
+        "festive illustrated pack"
+      ],
+      "sub_box_title_pool": [
+        "十二夜礼",
+        "冬日松香",
+        "新春纳福",
+        "午夜奇遇",
+        "星光雪球",
+        "团圆茶果"
+      ],
+      "sub_box_subtitle_pool": [
+        "ADVENT DAY",
+        "PINE SCENT",
+        "LUCKY YEAR",
+        "SPOOKY NIGHT",
+        "SNOW GLOBE",
+        "FESTIVE TREAT"
+      ],
+      "clarification_questions": [
+        "目标节日是圣诞倒数日历、春节国风礼盒还是万圣节潮玩礼？",
+        "结构需要24格互动撕窗、立体纸雕还是异形罐/提灯？"
+      ],
+      "suggested_prompts": [
+        "设计圣诞24格倒数日历书型礼盒，森林绿底配金箔星辰插画",
+        "万圣节限量糖果盲盒，暗夜紫黑背景搭配南瓜橙夜光模切",
+        "农历新年立体展开插画礼盒，朱红与暖金演绎生肖瑞兽"
+      ],
+      "top_topology_stats": {
+        "sample_count": 100,
+        "unique_brands": 20,
+        "dark_ground_pct": 51.0,
+        "avg_whitespace_pct": 38.31,
+        "avg_hero_mass_pct": 41.96,
+        "avg_type_mass_pct": 19.73,
+        "avg_margin_pct": 7.2,
+        "top_topologies": {
+          "window_cutout_theater": 26,
+          "flavor_series_matrix": 22,
+          "oriental_scroll_plaque": 18,
+          "craft_stamp_woodcut": 12,
+          "split_color_poster": 10,
+          "bauhaus_modular_poster": 6,
+          "monogram_pattern_frame": 6
+        },
+        "top_typo_lockups": {
+          "giant_numeral_anchor": 26,
+          "oversized_display_bleed": 22,
+          "calligraphy_badge": 18,
+          "serif_contrast_editorial": 16,
+          "vertical_cjk_seal": 10,
+          "stacked_bilingual_block": 8
+        },
+        "top_hero_mechanisms": {
+          "bespoke_illustration": 38,
+          "color_block_geometry": 18,
+          "super_typography": 14,
+          "guilloche_pattern": 12,
+          "material_texture_emboss": 10,
+          "monogram_emblem": 8
+        },
+        "panel_continuity": {
+          "subbox_flavor_color_code": 28,
+          "inner_lid_story": 24,
+          "diecut_sleeve_reveal": 22,
+          "wrap_band_360": 12,
+          "bleed_edge_type": 8,
+          "spine_index_code": 6
+        },
+        "price_tier_distribution": {
+          "luxury": 40,
+          "masstige": 30,
+          "premium": 20,
+          "collectible": 5,
+          "mass": 5
+        },
+        "channel_distribution": {
+          "global_retail": 40,
+          "luxury_retail": 35,
+          "boutique_gift": 15,
+          "dtc_online": 5,
+          "gallery_drop": 5
+        }
+      }
+    },
+    {
+      "industry_id": "I89",
+      "category_key": "vinyl_books_editions",
+      "display_name": "黑胶唱片实体专辑与书籍礼盒",
+      "display_name_en": "Vinyl Record Box Sets & Art Book Slipcases",
+      "legacy_bucket": "custom",
+      "mapped_system_key": "editorial_beauty",
+      "preferred_topology": "swiss_poster_grid",
+      "preferred_typo_lockup": "oversized_display_bleed",
+      "preferred_hero_mechanism": "photo_studio",
+      "preferred_motif": "SuperTypography",
+      "palette_a_name": "档案黑曜与米白书脊",
+      "palette_a": [
+        "#181817",
+        "#F2ECE1",
+        "#D93829",
+        "#FFFFFF"
+      ],
+      "usage_ratio": "62:24:9:5",
+      "palette_b_name": "复古牛皮与爵士蓝",
+      "palette_b": [
+        "#F2ECE1",
+        "#203A5C",
+        "#C88A3B",
+        "#1A1918"
+      ],
+      "whitespace_range": [
+        38.0,
+        64.0
+      ],
+      "focal_area_target_pct": 38.0,
+      "margin_pct": 8.0,
+      "type_scale": 1.85,
+      "default_substrate": "uncoated_offset",
+      "max_tac": 280.0,
+      "matsuda": "I",
+      "kobayashi_mood_key": "classic",
+      "recommended_grid": "Swiss Criterion archival sleeve grid",
+      "typography_cjk": "方正标雅宋 / 思源宋体",
+      "typography_latin": "Futura / Akzidenz-Grotesk",
+      "tracking_rule": "+0.06em spine index",
+      "dominant_styles": [
+        "swiss_poster_grid",
+        "editorial_bleed_type",
+        "quiet_luxury_emboss"
+      ],
+      "box_structures": [
+        "重磅布面函套盒",
+        "侧开书型滑套",
+        "双折黑胶封套",
+        "手风琴折叠专辑",
+        "磁吸典藏画册箱"
+      ],
+      "craft_finishes": [
+        "特种亚麻装帧布+烫黑书脊",
+        "日系侧封 Obi 腰带纸",
+        "模切中心圆窗显露彩胶",
+        "手工丝网编号证书"
+      ],
+      "compliance_icons": [
+        "180g Heavyweight Vinyl",
+        "Limited Edition No.",
+        "FSC Archival",
+        "Gatefold"
+      ],
+      "anti_patterns": [
+        "薄软外封导致四角磕碰折痕",
+        "廉价PVC内袋产生静电划痕",
+        "忽略书脊编号与视觉序列感"
+      ],
+      "match_keywords": [
+        "黑胶",
+        "唱片",
+        "专辑",
+        "书籍",
+        "画册",
+        "函套",
+        "vinyl",
+        "album",
+        "book",
+        "slipcase"
+      ],
+      "prompt_keywords_zh": [
+        "黑胶唱片礼盒",
+        "布面精装函套",
+        "侧封Obi腰带",
+        "典藏书籍盒"
+      ],
+      "prompt_keywords_en": [
+        "vinyl record box set",
+        "linen book slipcase",
+        "obi strip sleeve",
+        "archival art edition"
+      ],
+      "sub_box_title_pool": [
+        "限量彩胶",
+        "手写歌词",
+        "典藏画册",
+        "编号证书",
+        "原声磁带",
+        "侧封腰带"
+      ],
+      "sub_box_subtitle_pool": [
+        "180G VINYL",
+        "LYRIC SHEET",
+        "ART BOOK",
+        "CERTIFIED NO.",
+        "CASSETTE TAPE",
+        "OBI STRIP"
+      ],
+      "clarification_questions": [
+        "规格是12寸黑胶重磅函套、精装摄影画册还是CD典藏礼盒？",
+        "是否需要保留中心圆形模切窗、日系侧封Obi腰带或布面烫金书脊？"
+      ],
+      "suggested_prompts": [
+        "设计爵士乐180克双黑胶典藏函套，亚麻布面配极简瑞士网格",
+        "独立音乐人限量实体专辑礼盒，模切圆窗显露彩胶与日系Obi腰带",
+        "当代摄影艺术精装画册函套，未涂布棉纸配无色深凹书名"
+      ],
+      "top_topology_stats": {
+        "sample_count": 100,
+        "unique_brands": 20,
+        "dark_ground_pct": 51.0,
+        "avg_whitespace_pct": 50.6,
+        "avg_hero_mass_pct": 33.58,
+        "avg_type_mass_pct": 15.82,
+        "avg_margin_pct": 8.2,
+        "top_topologies": {
+          "swiss_poster_grid": 30,
+          "editorial_bleed_type": 24,
+          "quiet_luxury_emboss": 16,
+          "window_cutout_theater": 12,
+          "bauhaus_modular_poster": 8,
+          "craft_stamp_woodcut": 6,
+          "split_color_poster": 4
+        },
+        "top_typo_lockups": {
+          "oversized_display_bleed": 26,
+          "tabular_mono_data": 22,
+          "condensed_allcaps_tracked": 18,
+          "serif_contrast_editorial": 16,
+          "giant_numeral_anchor": 10,
+          "stacked_bilingual_block": 8
+        },
+        "top_hero_mechanisms": {
+          "photo_studio": 26,
+          "super_typography": 24,
+          "bespoke_illustration": 18,
+          "material_texture_emboss": 14,
+          "color_block_geometry": 12,
+          "monogram_emblem": 6
+        },
+        "panel_continuity": {
+          "spine_index_code": 32,
+          "wrap_band_360": 20,
+          "diecut_sleeve_reveal": 18,
+          "inner_lid_story": 14,
+          "bleed_edge_type": 10,
+          "framed_back_spec": 6
+        },
+        "price_tier_distribution": {
+          "collectible": 40,
+          "luxury": 30,
+          "premium": 25,
+          "masstige": 5
+        },
+        "channel_distribution": {
+          "boutique_gift": 50,
+          "gallery_drop": 30,
+          "dtc_online": 15,
+          "global_retail": 5
+        }
+      }
+    },
+    {
+      "industry_id": "I90",
+      "category_key": "instrument_accessories",
+      "display_name": "乐器配件吉他弦与音频周边",
+      "display_name_en": "Instrument Accessories, Guitar Strings & Audio Gear",
+      "legacy_bucket": "earbuds",
+      "mapped_system_key": "cyber_esports",
+      "preferred_topology": "flavor_series_matrix",
+      "preferred_typo_lockup": "giant_numeral_anchor",
+      "preferred_hero_mechanism": "data_infographic_spec",
+      "preferred_motif": "DataSpecDiagram",
+      "palette_a_name": "舞台炭黑与电音橙",
+      "palette_a": [
+        "#18191C",
+        "#2A2D34",
+        "#F26419",
+        "#F5F6F8"
+      ],
+      "usage_ratio": "58:24:12:6",
+      "palette_b_name": "复古牛皮与琴弦金",
+      "palette_b": [
+        "#F2EDE3",
+        "#2C241E",
+        "#B88A44",
+        "#1C1814"
+      ],
+      "whitespace_range": [
+        28.0,
+        52.0
+      ],
+      "focal_area_target_pct": 42.0,
+      "margin_pct": 7.0,
+      "type_scale": 1.65,
+      "default_substrate": "coated_fbb",
+      "max_tac": 300.0,
+      "matsuda": "V",
+      "kobayashi_mood_key": "dynamic",
+      "recommended_grid": "Spec-coded gauge matrix grid",
+      "typography_cjk": "思源黑体 Bold",
+      "typography_latin": "DIN Condensed / Space Mono",
+      "tracking_rule": "+0.05em gauge spec",
+      "dominant_styles": [
+        "flavor_series_matrix",
+        "cyber_tech_blueprint",
+        "swiss_poster_grid"
+      ],
+      "box_structures": [
+        "飞机挂孔纸卡袋",
+        "防潮铝箔密封袋",
+        "翻盖磁吸拨片盒",
+        "瓦楞缓冲音频盒",
+        "复古牛皮纸琴弦封"
+      ],
+      "craft_finishes": [
+        "充氮铝箔防氧化内袋",
+        "环保无塑纸质挂孔卡",
+        "弦径张力色块编码",
+        "哑黑软触涂层+烫亮银参数"
+      ],
+      "compliance_icons": [
+        "Corrosion Resistant",
+        "Recycled Paper",
+        "Made in USA/Japan",
+        "CE"
+      ],
+      "anti_patterns": [
+        "过度多层塑料泡壳难撕开",
+        "弦径数字过小无法快速挑选",
+        "潮湿漏气导致新弦氧化生锈"
+      ],
+      "match_keywords": [
+        "吉他弦",
+        "琴弦",
+        "拨片",
+        "变调夹",
+        "效果器",
+        "乐器配件",
+        "音频周边",
+        "guitar strings",
+        "pedal",
+        "capo"
+      ],
+      "prompt_keywords_zh": [
+        "吉他弦防潮袋",
+        "音色张力色谱",
+        "音频周边盒",
+        "复古拨片铁盒"
+      ],
+      "prompt_keywords_en": [
+        "guitar string pack",
+        "gauge color-coded card",
+        "pro audio gear box",
+        "vintage pick tin"
+      ],
+      "sub_box_title_pool": [
+        "张力曲线",
+        "防氧化膜",
+        "磷青铜芯",
+        "六角钢芯",
+        "音色偏亮",
+        "替换配件"
+      ],
+      "sub_box_subtitle_pool": [
+        "TENSION MAP",
+        "VCI SEALED",
+        "PHOSPHOR",
+        "HEX CORE",
+        "BRIGHT TONE",
+        "SPARE PARTS"
+      ],
+      "clarification_questions": [
+        "品类是吉他弦平挂纸封、效果器/音频小硬件彩盒还是拨片收纳铁盒？",
+        "色板倾向琴弦高饱和张力色系还是专业录音室哑黑工业风？"
+      ],
+      "suggested_prompts": [
+        "设计极简环保吉他弦平挂包装，大字号弦径010-046色块编码",
+        "模拟复古吉他效果器硬质彩盒，哑黑底配荧光橙等宽电路图",
+        "手工黄铜拨片与变调夹小礼盒，复古牛皮纹卡配烫金徽章"
+      ],
+      "top_topology_stats": {
+        "sample_count": 100,
+        "unique_brands": 20,
+        "dark_ground_pct": 63.0,
+        "avg_whitespace_pct": 39.4,
+        "avg_hero_mass_pct": 41.21,
+        "avg_type_mass_pct": 19.39,
+        "avg_margin_pct": 7.2,
+        "top_topologies": {
+          "flavor_series_matrix": 24,
+          "cyber_tech_blueprint": 22,
+          "swiss_poster_grid": 20,
+          "craft_stamp_woodcut": 12,
+          "split_color_poster": 10,
+          "bauhaus_modular_poster": 6,
+          "quiet_luxury_emboss": 6
+        },
+        "top_typo_lockups": {
+          "giant_numeral_anchor": 26,
+          "tabular_mono_data": 24,
+          "condensed_allcaps_tracked": 20,
+          "oversized_display_bleed": 14,
+          "stacked_bilingual_block": 10,
+          "serif_contrast_editorial": 6
+        },
+        "top_hero_mechanisms": {
+          "data_infographic_spec": 28,
+          "super_typography": 22,
+          "color_block_geometry": 18,
+          "photo_studio": 14,
+          "bespoke_illustration": 10,
+          "material_texture_emboss": 8
+        },
+        "panel_continuity": {
+          "subbox_flavor_color_code": 26,
+          "framed_back_spec": 24,
+          "spine_index_code": 18,
+          "wrap_band_360": 14,
+          "diecut_sleeve_reveal": 10,
+          "inner_lid_story": 8
+        },
+        "price_tier_distribution": {
+          "premium": 45,
+          "luxury": 25,
+          "masstige": 20,
+          "collectible": 5,
+          "mass": 5
+        },
+        "channel_distribution": {
+          "global_retail": 65,
+          "boutique_gift": 25,
+          "gallery_drop": 5,
+          "dtc_online": 5
+        }
+      }
+    },
+    {
+      "industry_id": "I91",
+      "category_key": "fine_art_supplies",
+      "display_name": "艺术颜料画笔与专业美材",
+      "display_name_en": "Fine Art Pigments, Brushes & Professional Supplies",
+      "legacy_bucket": "custom",
+      "mapped_system_key": "bauhaus_pop",
+      "preferred_topology": "flavor_series_matrix",
+      "preferred_typo_lockup": "tabular_mono_data",
+      "preferred_hero_mechanism": "color_block_geometry",
+      "preferred_motif": "ColorBlock",
+      "palette_a_name": "美术馆亚麻与群青",
+      "palette_a": [
+        "#F6F3EC",
+        "#1E3A8A",
+        "#D97706",
+        "#1C1B19"
+      ],
+      "usage_ratio": "62:22:10:6",
+      "palette_b_name": "钴蓝镉红与纯黑",
+      "palette_b": [
+        "#1D1E20",
+        "#E63946",
+        "#2A6F97",
+        "#F8F7F4"
+      ],
+      "whitespace_range": [
+        36.0,
+        60.0
+      ],
+      "focal_area_target_pct": 38.0,
+      "margin_pct": 8.0,
+      "type_scale": 1.6,
+      "default_substrate": "uncoated_offset",
+      "max_tac": 280.0,
+      "matsuda": "Y",
+      "kobayashi_mood_key": "classic",
+      "recommended_grid": "Swatched pigment index grid",
+      "typography_cjk": "思源宋体 / 思源黑体",
+      "typography_latin": "Futura / Garamond Premier",
+      "tracking_rule": "+0.08em pigment code",
+      "dominant_styles": [
+        "flavor_series_matrix",
+        "apothecary_label_grid",
+        "swiss_poster_grid"
+      ],
+      "box_structures": [
+        "梧桐木颜料箱",
+        "金属铁盒水彩盘",
+        "分格画笔卷套",
+        "抽屉色粉木盒",
+        "纸浆内托颜料套装"
+      ],
+      "craft_finishes": [
+        "原木清漆+黄铜搭扣",
+        "实色色标索引贴",
+        "湿压纸浆笔槽",
+        "手工棉纸复古墨水标"
+      ],
+      "compliance_icons": [
+        "ASTM D-4236",
+        "Lightfastness I",
+        "AP Non-Toxic",
+        "FSC Wood"
+      ],
+      "anti_patterns": [
+        "缺乏色号与耐光等级标识",
+        "廉价塑料笔槽易折断",
+        "视觉过度花哨干扰颜料本身色彩"
+      ],
+      "match_keywords": [
+        "颜料",
+        "画笔",
+        "水彩",
+        "油画",
+        "美材",
+        "彩铅",
+        "马克笔",
+        "watercolor",
+        "pigment",
+        "brush",
+        "art supply"
+      ],
+      "prompt_keywords_zh": [
+        "专业水彩铁盒",
+        "艺术颜料色谱",
+        "梧桐木画材箱",
+        "复古墨水标签"
+      ],
+      "prompt_keywords_en": [
+        "fine art pigment box",
+        "watercolor tin set",
+        "artist wood chest",
+        "vintage ink label"
+      ],
+      "sub_box_title_pool": [
+        "群青色粉",
+        "耐光等级",
+        "貂毛画笔",
+        "冷压画纸",
+        "调色瓷盘",
+        "亚麻媒介"
+      ],
+      "sub_box_subtitle_pool": [
+        "ULTRAMARINE",
+        "LIGHTFAST",
+        "KOLINSKY",
+        "COLD PRESS",
+        "PALETTE",
+        "MEDIUM"
+      ],
+      "clarification_questions": [
+        "画材定位大师级木箱/铁盒珍藏套装还是学生/插画师日用分色盒？",
+        "需要突出色号矩阵、耐光性评级还是复古插画墨水标签？"
+      ],
+      "suggested_prompts": [
+        "设计大师级水彩颜料铁盒外包装，白底棉纸配高饱和色标编码矩阵",
+        "日本梧桐木油性彩铅礼盒，内托采用环保模塑纸浆",
+        "复古手绘墨水瓶礼盒，延续经典版画动物插图与药剂师标签网格"
+      ],
+      "top_topology_stats": {
+        "sample_count": 100,
+        "unique_brands": 20,
+        "dark_ground_pct": 23.0,
+        "avg_whitespace_pct": 47.2,
+        "avg_hero_mass_pct": 35.92,
+        "avg_type_mass_pct": 16.88,
+        "avg_margin_pct": 8.2,
+        "top_topologies": {
+          "flavor_series_matrix": 28,
+          "apothecary_label_grid": 20,
+          "swiss_poster_grid": 18,
+          "craft_stamp_woodcut": 12,
+          "bauhaus_modular_poster": 10,
+          "quiet_luxury_emboss": 8,
+          "window_cutout_theater": 4
+        },
+        "top_typo_lockups": {
+          "tabular_mono_data": 28,
+          "serif_contrast_editorial": 22,
+          "condensed_allcaps_tracked": 18,
+          "giant_numeral_anchor": 14,
+          "stacked_bilingual_block": 10,
+          "oversized_display_bleed": 8
+        },
+        "top_hero_mechanisms": {
+          "color_block_geometry": 28,
+          "bespoke_illustration": 22,
+          "data_infographic_spec": 18,
+          "material_texture_emboss": 12,
+          "photo_studio": 12,
+          "monogram_emblem": 8
+        },
+        "panel_continuity": {
+          "subbox_flavor_color_code": 30,
+          "framed_back_spec": 22,
+          "spine_index_code": 18,
+          "wrap_band_360": 14,
+          "inner_lid_story": 10,
+          "diecut_sleeve_reveal": 6
+        },
+        "price_tier_distribution": {
+          "luxury": 30,
+          "premium": 25,
+          "masstige": 20,
+          "mass": 15,
+          "collectible": 10
+        },
+        "channel_distribution": {
+          "global_retail": 45,
+          "boutique_gift": 40,
+          "luxury_retail": 5,
+          "gallery_drop": 5,
+          "dtc_online": 5
+        }
+      }
+    },
+    {
+      "industry_id": "I92",
+      "category_key": "vape_cigar_luxury",
+      "display_name": "电子烟雾化器与雪茄礼盒",
+      "display_name_en": "Luxury Cigar Humidors & Vape Pod Packaging",
+      "legacy_bucket": "custom",
+      "mapped_system_key": "neo_chinese_luxury",
+      "preferred_topology": "quiet_luxury_emboss",
+      "preferred_typo_lockup": "condensed_allcaps_tracked",
+      "preferred_hero_mechanism": "monogram_emblem",
+      "preferred_motif": "MonogramSeal",
+      "palette_a_name": "西班牙雪松与古金",
+      "palette_a": [
+        "#4A2E1B",
+        "#211610",
+        "#C89B4F",
+        "#F7F1E6"
+      ],
+      "usage_ratio": "60:22:10:8",
+      "palette_b_name": "硅谷曜石与雾银",
+      "palette_b": [
+        "#151618",
+        "#2B2D32",
+        "#A8B0BC",
+        "#F2F4F7"
+      ],
+      "whitespace_range": [
+        40.0,
+        66.0
+      ],
+      "focal_area_target_pct": 34.0,
+      "margin_pct": 9.0,
+      "type_scale": 1.6,
+      "default_substrate": "luxury_coated",
+      "max_tac": 320.0,
+      "matsuda": "I",
+      "kobayashi_mood_key": "quiet_luxury",
+      "recommended_grid": "Heritage humidor & tech sleeve grid",
+      "typography_cjk": "方正标雅宋 / 思源黑体",
+      "typography_latin": "Bodoni / Neue Haas Grotesk",
+      "tracking_rule": "+0.18em estate crest",
+      "dominant_styles": [
+        "quiet_luxury_emboss",
+        "monogram_pattern_frame",
+        "cyber_tech_blueprint"
+      ],
+      "box_structures": [
+        "西班牙雪松保湿木盒",
+        "钢琴漆翻盖雪茄箱",
+        "儿童安全锁扣抽屉",
+        "极简硅谷磁吸扁盒",
+        "铝管单支便携雪茄"
+      ],
+      "craft_finishes": [
+        "西班牙雪松木+黄铜铰链",
+        "高光钢琴漆+烫金盾徽",
+        "儿童锁按压机关",
+        "模塑碳灰纤维内托"
+      ],
+      "compliance_icons": [
+        "Child-Resistant",
+        "21+ Adult Only",
+        "Humidity 65-70%",
+        "Authentic Seal"
+      ],
+      "anti_patterns": [
+        "未预留法规警示区导致版面割裂",
+        "缺少防儿童开启结构",
+        "低质感塑料冒充木纹"
+      ],
+      "match_keywords": [
+        "雪茄",
+        "保湿盒",
+        "电子烟",
+        "雾化器",
+        "烟弹",
+        "cigar",
+        "humidor",
+        "vape",
+        "pod"
+      ],
+      "prompt_keywords_zh": [
+        "雪茄保湿木盒",
+        "钢琴漆烫金徽",
+        "雾化器极简盒",
+        "防儿童锁抽屉"
+      ],
+      "prompt_keywords_en": [
+        "cigar humidor box",
+        "piano lacquer crest",
+        "minimal vape kit box",
+        "child-resistant drawer"
+      ],
+      "sub_box_title_pool": [
+        "雪松陈化",
+        "年份烟叶",
+        "湿度均衡",
+        "手工卷制",
+        "雾化核心",
+        "童锁安全"
+      ],
+      "sub_box_subtitle_pool": [
+        "SPANISH CEDAR",
+        "AGED LEAF",
+        "HYGROMETER",
+        "HAND ROLLED",
+        "ATOMIZER",
+        "CHILD LOCK"
+      ],
+      "clarification_questions": [
+        "产品偏传统奢华雪茄保湿木盒还是极简科技电子雾化器套装？",
+        "是否需要兼顾儿童安全锁结构及区域强制健康警示留白区？"
+      ],
+      "suggested_prompts": [
+        "设计限量年份雪茄保湿木盒，西班牙雪松配高光黑漆与古铜徽章",
+        "极简消费电子风雾化器抽屉盒，哑灰软触膜搭配防儿童开启按扣",
+        "年度生肖主题雪茄收藏礼盒，深酒红漆面与精细烫金纹理"
+      ],
+      "top_topology_stats": {
+        "sample_count": 100,
+        "unique_brands": 20,
+        "dark_ground_pct": 61.0,
+        "avg_whitespace_pct": 53.44,
+        "avg_hero_mass_pct": 31.67,
+        "avg_type_mass_pct": 14.89,
+        "avg_margin_pct": 9.2,
+        "top_topologies": {
+          "quiet_luxury_emboss": 28,
+          "monogram_pattern_frame": 24,
+          "cyber_tech_blueprint": 16,
+          "swiss_poster_grid": 14,
+          "oriental_scroll_plaque": 8,
+          "craft_stamp_woodcut": 6,
+          "split_color_poster": 4
+        },
+        "top_typo_lockups": {
+          "condensed_allcaps_tracked": 28,
+          "serif_contrast_editorial": 26,
+          "tabular_mono_data": 18,
+          "vertical_cjk_seal": 10,
+          "calligraphy_badge": 10,
+          "giant_numeral_anchor": 8
+        },
+        "top_hero_mechanisms": {
+          "monogram_emblem": 28,
+          "material_texture_emboss": 24,
+          "guilloche_pattern": 16,
+          "photo_studio": 14,
+          "data_infographic_spec": 10,
+          "super_typography": 8
+        },
+        "panel_continuity": {
+          "inner_lid_story": 28,
+          "framed_back_spec": 24,
+          "wrap_band_360": 18,
+          "spine_index_code": 14,
+          "diecut_sleeve_reveal": 10,
+          "subbox_flavor_color_code": 6
+        },
+        "price_tier_distribution": {
+          "luxury": 35,
+          "collectible": 30,
+          "masstige": 20,
+          "premium": 15
+        },
+        "channel_distribution": {
+          "luxury_retail": 40,
+          "global_retail": 25,
+          "dtc_online": 20,
+          "boutique_gift": 10,
+          "gallery_drop": 5
+        }
+      }
+    },
+    {
+      "industry_id": "I93",
+      "category_key": "sexual_wellness",
+      "display_name": "成人健康与私密个护",
+      "display_name_en": "Sexual Wellness & Intimate Self-Care Packaging",
+      "legacy_bucket": "beauty",
+      "mapped_system_key": "editorial_beauty",
+      "preferred_topology": "quiet_luxury_emboss",
+      "preferred_typo_lockup": "serif_contrast_editorial",
+      "preferred_hero_mechanism": "material_texture_emboss",
+      "preferred_motif": "MaterialTexture",
+      "palette_a_name": "暖石陶白与曜石黑",
+      "palette_a": [
+        "#F4EFEA",
+        "#C4B6A9",
+        "#9B5A49",
+        "#24211F"
+      ],
+      "usage_ratio": "74:15:6:5",
+      "palette_b_name": "暗夜梅红与哑金",
+      "palette_b": [
+        "#351C24",
+        "#57323E",
+        "#CFA978",
+        "#F7F2EE"
+      ],
+      "whitespace_range": [
+        52.0,
+        76.0
+      ],
+      "focal_area_target_pct": 26.0,
+      "margin_pct": 11.0,
+      "type_scale": 1.45,
+      "default_substrate": "uncoated_offset",
+      "max_tac": 260.0,
+      "matsuda": "i",
+      "kobayashi_mood_key": "calm",
+      "recommended_grid": "Apothecary self-care editorial grid",
+      "typography_cjk": "思源宋体 / 思源黑体 Light",
+      "typography_latin": "Cormorant Garamond / Inter",
+      "tracking_rule": "+0.14em discreet luxury",
+      "dominant_styles": [
+        "quiet_luxury_emboss",
+        "apothecary_label_grid",
+        "swiss_poster_grid"
+      ],
+      "box_structures": [
+        "翻盖磁吸隐私盒",
+        "药剂师极简外盒",
+        "抽屉式丝绒托盒",
+        "可回收铝管润肤",
+        "哑面无字运输套"
+      ],
+      "craft_finishes": [
+        "未涂布暖白棉纸+盲凹压印",
+        "隐藏式隐私撕拉外封",
+        "丝绸质感柔触内衬",
+        "极简大豆油墨单色印刷"
+      ],
+      "compliance_icons": [
+        "Body-Safe Silicone",
+        "Dermatologist Tested",
+        "Discreet Shipping",
+        "CE/FDA"
+      ],
+      "anti_patterns": [
+        "低俗色情露骨人像摄影",
+        "廉价医院药房冰冷蓝白",
+        "外包装隐私保护不足"
+      ],
+      "match_keywords": [
+        "成人健康",
+        "私密",
+        "润滑液",
+        "避孕套",
+        "情趣",
+        "性健康",
+        "sexual wellness",
+        "intimate",
+        "lubricant",
+        "condom"
+      ],
+      "prompt_keywords_zh": [
+        "私密个护极简",
+        "沙龙感健康礼盒",
+        "暖白棉纸盲凹",
+        "药剂师排版"
+      ],
+      "prompt_keywords_en": [
+        "sexual wellness box",
+        "discreet intimate care",
+        "modern apothecary pack",
+        "sculptural self-care"
+      ],
+      "sub_box_title_pool": [
+        "亲肤硅胶",
+        "水基呵护",
+        "静谧夜礼",
+        "隐私护送",
+        "温柔触感",
+        "感官指南"
+      ],
+      "sub_box_subtitle_pool": [
+        "BODY SAFE",
+        "WATER BASED",
+        "NIGHT RITUAL",
+        "DISCREET BOX",
+        "SOFT TOUCH",
+        "SENSORY GUIDE"
+      ],
+      "clarification_questions": [
+        "定位偏北欧静奢美妆感、药剂师纯净极简还是都市摩登趣味礼盒？",
+        "需要强调电商无字隐私外箱与内盒陈列美感的双层切换吗？"
+      ],
+      "suggested_prompts": [
+        "为高端水基润滑液设计药剂师感极简盒，暖石白配克制细衬线",
+        "设计现代私密健康雕塑感礼盒，陶土粉棉纸与盲凹曲线纹样",
+        "无污名化都市避孕套礼盒，以极简日用品美学放心摆放床头"
+      ],
+      "top_topology_stats": {
+        "sample_count": 100,
+        "unique_brands": 20,
+        "dark_ground_pct": 25.0,
+        "avg_whitespace_pct": 65.32,
+        "avg_hero_mass_pct": 23.45,
+        "avg_type_mass_pct": 11.23,
+        "avg_margin_pct": 11.2,
+        "top_topologies": {
+          "quiet_luxury_emboss": 34,
+          "apothecary_label_grid": 24,
+          "swiss_poster_grid": 16,
+          "editorial_bleed_type": 10,
+          "split_color_poster": 8,
+          "bauhaus_modular_poster": 4,
+          "monogram_pattern_frame": 4
+        },
+        "top_typo_lockups": {
+          "serif_contrast_editorial": 28,
+          "condensed_allcaps_tracked": 26,
+          "tabular_mono_data": 20,
+          "stacked_bilingual_block": 14,
+          "oversized_display_bleed": 8,
+          "giant_numeral_anchor": 4
+        },
+        "top_hero_mechanisms": {
+          "material_texture_emboss": 32,
+          "super_typography": 22,
+          "photo_studio": 18,
+          "color_block_geometry": 14,
+          "monogram_emblem": 8,
+          "data_infographic_spec": 6
+        },
+        "panel_continuity": {
+          "inner_lid_story": 32,
+          "wrap_band_360": 20,
+          "framed_back_spec": 18,
+          "diecut_sleeve_reveal": 14,
+          "spine_index_code": 10,
+          "bleed_edge_type": 6
+        },
+        "price_tier_distribution": {
+          "luxury": 35,
+          "premium": 35,
+          "masstige": 15,
+          "mass": 15
+        },
+        "channel_distribution": {
+          "global_retail": 45,
+          "dtc_online": 40,
+          "boutique_gift": 10,
+          "luxury_retail": 5
+        }
+      }
+    },
+    {
+      "industry_id": "I94",
+      "category_key": "period_care",
+      "display_name": "女性经期护理与有机卫生巾",
+      "display_name_en": "Period Care & Organic Sanitary Packaging",
+      "legacy_bucket": "beauty",
+      "mapped_system_key": "bauhaus_pop",
+      "preferred_topology": "flavor_series_matrix",
+      "preferred_typo_lockup": "condensed_allcaps_tracked",
+      "preferred_hero_mechanism": "color_block_geometry",
+      "preferred_motif": "ColorBlock",
+      "palette_a_name": "温暖陶土与奶白",
+      "palette_a": [
+        "#F7F1EC",
+        "#D97F6C",
+        "#2A3D45",
+        "#241E1C"
+      ],
+      "usage_ratio": "64:20:10:6",
+      "palette_b_name": "鼠尾草绿与柔杏",
+      "palette_b": [
+        "#EBF0EA",
+        "#6C8873",
+        "#D8A47F",
+        "#1E2B22"
+      ],
+      "whitespace_range": [
+        42.0,
+        66.0
+      ],
+      "focal_area_target_pct": 34.0,
+      "margin_pct": 9.0,
+      "type_scale": 1.55,
+      "default_substrate": "uncoated_offset",
+      "max_tac": 260.0,
+      "matsuda": "L",
+      "kobayashi_mood_key": "calm",
+      "recommended_grid": "Absorbency droplet matrix grid",
+      "typography_cjk": "思源黑体 Medium",
+      "typography_latin": "Plus Jakarta Sans / Fraunces",
+      "tracking_rule": "+0.08em empathetic modern",
+      "dominant_styles": [
+        "flavor_series_matrix",
+        "split_color_poster",
+        "swiss_poster_grid"
+      ],
+      "box_structures": [
+        "环保无塑卫生棉盒",
+        "抽屉式卫浴收纳盒",
+        "可降解棉条纸筒",
+        "月事杯布袋礼盒",
+        "日夜拼色经期套盒"
+      ],
+      "craft_finishes": [
+        "100% FSC再生纸卡+大豆油墨",
+        "可降解玉米淀粉内膜",
+        "吸量水滴压纹色块区分",
+        "撕拉式卫浴展示开口"
+      ],
+      "compliance_icons": [
+        "GOTS Organic Cotton",
+        "Chlorine-Free",
+        "Plastic-Free",
+        "B Corp"
+      ],
+      "anti_patterns": [
+        "陈旧刻板粉红蝴蝶花卉",
+        "用蓝色液体暗示羞耻避讳",
+        "大量一次性不可降解塑膜"
+      ],
+      "match_keywords": [
+        "卫生巾",
+        "经期",
+        "棉条",
+        "月事杯",
+        "护垫",
+        "有机棉",
+        "period",
+        "tampon",
+        "pad",
+        "menstrual"
+      ],
+      "prompt_keywords_zh": [
+        "有机卫生巾盒",
+        "零塑卫生棉条",
+        "吸量色块编码",
+        "卫浴美学收纳"
+      ],
+      "prompt_keywords_en": [
+        "organic period box",
+        "plastic-free tampon",
+        "absorbency color code",
+        "bathroom-proud pack"
+      ],
+      "sub_box_title_pool": [
+        "日用轻盈",
+        "夜用安心",
+        "有机纯棉",
+        "无塑导管",
+        "温热暖贴",
+        "私密收纳"
+      ],
+      "sub_box_subtitle_pool": [
+        "REGULAR FLOW",
+        "OVERNIGHT",
+        "ORGANIC COTTON",
+        "PLASTIC FREE",
+        "HEAT PATCH",
+        "STORAGE BOX"
+      ],
+      "clarification_questions": [
+        "品类是有机棉卫生巾盒、零塑棉条筒还是月事杯礼盒？",
+        "色系倾向高饱和现代撞色（自信陈列）还是鼠尾草/陶土温柔大地色？"
+      ],
+      "suggested_prompts": [
+        "设计自信优雅的有机棉卫生巾外盒，奶白与陶土色块明确标注日夜吸量",
+        "零塑可降解卫生棉条圆筒盒，鼠尾草绿配简洁无衬线水滴图标",
+        "月事杯新手入门礼盒，抽屉式纸盒内含棉质收纳袋与护理折页"
+      ],
+      "top_topology_stats": {
+        "sample_count": 100,
+        "unique_brands": 20,
+        "dark_ground_pct": 0.0,
+        "avg_whitespace_pct": 53.34,
+        "avg_hero_mass_pct": 31.71,
+        "avg_type_mass_pct": 14.95,
+        "avg_margin_pct": 9.2,
+        "top_topologies": {
+          "flavor_series_matrix": 28,
+          "split_color_poster": 22,
+          "swiss_poster_grid": 18,
+          "quiet_luxury_emboss": 12,
+          "apothecary_label_grid": 10,
+          "bauhaus_modular_poster": 6,
+          "window_cutout_theater": 4
+        },
+        "top_typo_lockups": {
+          "condensed_allcaps_tracked": 26,
+          "serif_contrast_editorial": 22,
+          "oversized_display_bleed": 18,
+          "tabular_mono_data": 14,
+          "stacked_bilingual_block": 12,
+          "giant_numeral_anchor": 8
+        },
+        "top_hero_mechanisms": {
+          "color_block_geometry": 30,
+          "super_typography": 22,
+          "material_texture_emboss": 16,
+          "bespoke_illustration": 14,
+          "data_infographic_spec": 10,
+          "monogram_emblem": 8
+        },
+        "panel_continuity": {
+          "subbox_flavor_color_code": 30,
+          "wrap_band_360": 20,
+          "inner_lid_story": 18,
+          "framed_back_spec": 14,
+          "diecut_sleeve_reveal": 10,
+          "spine_index_code": 8
+        },
+        "price_tier_distribution": {
+          "masstige": 45,
+          "premium": 25,
+          "mass": 25,
+          "luxury": 5
+        },
+        "channel_distribution": {
+          "global_retail": 70,
+          "dtc_online": 30
+        }
+      }
+    },
+    {
+      "industry_id": "I95",
+      "category_key": "hospitality_travel_kits",
+      "display_name": "航空酒店洗漱与旅行套装",
+      "display_name_en": "Airline & Luxury Hotel Amenity Travel Kits",
+      "legacy_bucket": "beauty",
+      "mapped_system_key": "craft_organic",
+      "preferred_topology": "apothecary_label_grid",
+      "preferred_typo_lockup": "tabular_mono_data",
+      "preferred_hero_mechanism": "material_texture_emboss",
+      "preferred_motif": "MinimalMonogram",
+      "palette_a_name": "暖沙米褐与深炭",
+      "palette_a": [
+        "#EDE7DD",
+        "#5E5347",
+        "#B89A67",
+        "#23201C"
+      ],
+      "usage_ratio": "68:18:8:6",
+      "palette_b_name": "头等舱藏青与香槟",
+      "palette_b": [
+        "#1B263B",
+        "#415A77",
+        "#D4B982",
+        "#F4F1EA"
+      ],
+      "whitespace_range": [
+        46.0,
+        70.0
+      ],
+      "focal_area_target_pct": 30.0,
+      "margin_pct": 9.0,
+      "type_scale": 1.48,
+      "default_substrate": "uncoated_kraft",
+      "max_tac": 260.0,
+      "matsuda": "i",
+      "kobayashi_mood_key": "quiet_luxury",
+      "recommended_grid": "Travel folio compartmentalized grid",
+      "typography_cjk": "思源黑体 / 思源宋体",
+      "typography_latin": "Optima / Courier Prime",
+      "tracking_rule": "+0.16em destination stamp",
+      "dominant_styles": [
+        "apothecary_label_grid",
+        "quiet_luxury_emboss",
+        "swiss_poster_grid"
+      ],
+      "box_structures": [
+        "硬壳迷你行李箱盒",
+        "牛皮纸信封旅行包",
+        "帆布拉链洗漱袋",
+        "无塑铝管组合盒",
+        "纸浆模塑洗漱盘"
+      ],
+      "craft_finishes": [
+        "铝管可回收软膏包装",
+        "FSC牛卡腰封零塑捆扎",
+        "防水再生帆布+黄铜拉链",
+        "酒店定制地址打印标签"
+      ],
+      "compliance_icons": [
+        "Carry-On 100ml",
+        "Refillable",
+        "FSC Zero-Plastic",
+        "Vegan"
+      ],
+      "anti_patterns": [
+        "过度一次性塑料小瓶包装",
+        "瓶身漏液污染牙刷眼罩",
+        "缺乏旅途便携复用价值"
+      ],
+      "match_keywords": [
+        "酒店洗漱",
+        "航空",
+        "头等舱",
+        "旅行套装",
+        "洗漱包",
+        "amenity kit",
+        "hotel",
+        "travel kit",
+        "airline"
+      ],
+      "prompt_keywords_zh": [
+        "头等舱洗漱包",
+        "酒店无塑洗漱盒",
+        "旅行铝管套装",
+        "药剂师标签"
+      ],
+      "prompt_keywords_en": [
+        "airline amenity kit",
+        "hotel travel set",
+        "aluminum tube travel",
+        "apothecary kit box"
+      ],
+      "sub_box_title_pool": [
+        "洁面护手",
+        "真丝眼罩",
+        "竹柄牙具",
+        "木质梳具",
+        "草本润唇",
+        "登机标签"
+      ],
+      "sub_box_subtitle_pool": [
+        "CLEANSER",
+        "SILK MASK",
+        "BAMBOO CARE",
+        "WOOD COMB",
+        "LIP BALM",
+        "BOARDING TAG"
+      ],
+      "clarification_questions": [
+        "场景偏头等舱航空联名硬壳/皮质包，还是精品酒店环保无塑纸盒？",
+        "内含组件需要铝管洗护、竹制牙具、眼罩耳塞还是香氛喷雾？"
+      ],
+      "suggested_prompts": [
+        "设计精品酒店环保无塑洗漱套装盒，再生牛卡与甘蔗渣托盘配极简药剂师标签",
+        "头等舱跨界联名硬壳迷你行李箱洗漱包，冷灰沟槽外壳配定制织带",
+        "长途旅行五件套棉麻拉链袋，内含可回收铝管润肤与真丝眼罩"
+      ],
+      "top_topology_stats": {
+        "sample_count": 100,
+        "unique_brands": 20,
+        "dark_ground_pct": 26.0,
+        "avg_whitespace_pct": 59.04,
+        "avg_hero_mass_pct": 27.82,
+        "avg_type_mass_pct": 13.14,
+        "avg_margin_pct": 9.2,
+        "top_topologies": {
+          "apothecary_label_grid": 28,
+          "quiet_luxury_emboss": 26,
+          "swiss_poster_grid": 18,
+          "monogram_pattern_frame": 10,
+          "craft_stamp_woodcut": 8,
+          "bauhaus_modular_poster": 6,
+          "split_color_poster": 4
+        },
+        "top_typo_lockups": {
+          "tabular_mono_data": 28,
+          "condensed_allcaps_tracked": 26,
+          "serif_contrast_editorial": 20,
+          "stacked_bilingual_block": 12,
+          "oversized_display_bleed": 8,
+          "vertical_cjk_seal": 6
+        },
+        "top_hero_mechanisms": {
+          "material_texture_emboss": 26,
+          "monogram_emblem": 20,
+          "photo_studio": 18,
+          "super_typography": 14,
+          "color_block_geometry": 12,
+          "data_infographic_spec": 10
+        },
+        "panel_continuity": {
+          "wrap_band_360": 26,
+          "inner_lid_story": 22,
+          "framed_back_spec": 20,
+          "spine_index_code": 14,
+          "subbox_flavor_color_code": 10,
+          "diecut_sleeve_reveal": 8
+        },
+        "price_tier_distribution": {
+          "luxury": 45,
+          "premium": 25,
+          "collectible": 20,
+          "masstige": 10
+        },
+        "channel_distribution": {
+          "luxury_retail": 55,
+          "global_retail": 25,
+          "boutique_gift": 15,
+          "dtc_online": 5
+        }
+      }
+    },
+    {
+      "industry_id": "I96",
+      "category_key": "eco_takeaway_cups",
+      "display_name": "环保可降解外卖与精品咖啡杯套",
+      "display_name_en": "Eco Compostable Takeaway & Specialty Coffee Sleeves",
+      "legacy_bucket": "food",
+      "mapped_system_key": "craft_organic",
+      "preferred_topology": "craft_stamp_woodcut",
+      "preferred_typo_lockup": "oversized_display_bleed",
+      "preferred_hero_mechanism": "material_texture_emboss",
+      "preferred_motif": "MaterialTexture",
+      "palette_a_name": "本色原浆与深烘褐",
+      "palette_a": [
+        "#DFD3C3",
+        "#4A3423",
+        "#2D6A4F",
+        "#261B12"
+      ],
+      "usage_ratio": "65:20:9:6",
+      "palette_b_name": "钴蓝白卡与晨光橙",
+      "palette_b": [
+        "#F5F4F0",
+        "#1D4E89",
+        "#E07A5F",
+        "#1A1B1E"
+      ],
+      "whitespace_range": [
+        40.0,
+        66.0
+      ],
+      "focal_area_target_pct": 34.0,
+      "margin_pct": 8.0,
+      "type_scale": 1.65,
+      "default_substrate": "uncoated_kraft",
+      "max_tac": 240.0,
+      "matsuda": "L",
+      "kobayashi_mood_key": "organic",
+      "recommended_grid": "Kraft sleeve band wrap grid",
+      "typography_cjk": "思源黑体 Bold",
+      "typography_latin": "DIN / Helvetica Neue",
+      "tracking_rule": "+0.04em takeaway punch",
+      "dominant_styles": [
+        "craft_stamp_woodcut",
+        "swiss_poster_grid",
+        "split_color_poster"
+      ],
+      "box_structures": [
+        "模压纤维防烫杯套",
+        "双层空心瓦楞杯",
+        "海藻涂层外卖餐盒",
+        "折叠纸质四杯托",
+        "可降解纤维杯盖"
+      ],
+      "craft_finishes": [
+        "未漂白甘蔗渣/竹浆原色",
+        "大豆油墨单/双色丝印",
+        "防滑凹凸波纹压印",
+        "海藻生物基防油涂层"
+      ],
+      "compliance_icons": [
+        "Home Compostable",
+        "PFAS-Free",
+        "Plastic-Free",
+        "FSC Mix"
+      ],
+      "anti_patterns": [
+        "过度覆膜PE塑料淋膜难回收",
+        "隔热薄弱烫手漏液",
+        "深色大面积高墨量污染浆料"
+      ],
+      "match_keywords": [
+        "外卖",
+        "咖啡杯套",
+        "可降解",
+        "餐盒",
+        "杯盖",
+        "纸杯",
+        "打包袋",
+        "takeaway",
+        "cup sleeve",
+        "compostable"
+      ],
+      "prompt_keywords_zh": [
+        "咖啡防烫杯套",
+        "可降解外卖盒",
+        "甘蔗渣模塑托",
+        "大豆油墨单色"
+      ],
+      "prompt_keywords_en": [
+        "coffee cup sleeve",
+        "compostable takeaway",
+        "bagasse food tray",
+        "plastic-free lid"
+      ],
+      "sub_box_title_pool": [
+        "隔热压纹",
+        "海藻防油",
+        "四杯卡托",
+        "大豆油墨",
+        "原生竹浆",
+        "堆肥标识"
+      ],
+      "sub_box_subtitle_pool": [
+        "THERMAL GRIP",
+        "SEAWEED COAT",
+        "CUP CARRIER",
+        "SOY INK",
+        "BAMBOO PULP",
+        "COMPOSTABLE"
+      ],
+      "clarification_questions": [
+        "结构是单品精品咖啡防烫杯套、折叠杯托还是防漏外卖餐盒？",
+        "色系偏向原浆牛卡环保单色印刷，还是高辨识撞色品牌杯身？"
+      ],
+      "suggested_prompts": [
+        "设计精品咖啡馆环保瓦楞防烫杯套，本色竹浆配深咖单色复古排版",
+        "可降解甘蔗渣模塑外卖沙拉盒，素白纤维搭配极简腰封与堆肥认证标",
+        "潮流咖啡连锁四杯折叠纸托，以醒目钴蓝专色与几何模切提手呈现"
+      ],
+      "top_topology_stats": {
+        "sample_count": 100,
+        "unique_brands": 20,
+        "dark_ground_pct": 13.0,
+        "avg_whitespace_pct": 52.24,
+        "avg_hero_mass_pct": 32.47,
+        "avg_type_mass_pct": 15.29,
+        "avg_margin_pct": 8.2,
+        "top_topologies": {
+          "craft_stamp_woodcut": 26,
+          "swiss_poster_grid": 22,
+          "split_color_poster": 16,
+          "editorial_bleed_type": 12,
+          "flavor_series_matrix": 10,
+          "bauhaus_modular_poster": 8,
+          "quiet_luxury_emboss": 6
+        },
+        "top_typo_lockups": {
+          "oversized_display_bleed": 24,
+          "tabular_mono_data": 22,
+          "condensed_allcaps_tracked": 20,
+          "stacked_bilingual_block": 14,
+          "giant_numeral_anchor": 12,
+          "calligraphy_badge": 8
+        },
+        "top_hero_mechanisms": {
+          "material_texture_emboss": 28,
+          "super_typography": 24,
+          "color_block_geometry": 16,
+          "bespoke_illustration": 14,
+          "monogram_emblem": 10,
+          "data_infographic_spec": 8
+        },
+        "panel_continuity": {
+          "wrap_band_360": 34,
+          "framed_back_spec": 20,
+          "diecut_sleeve_reveal": 16,
+          "bleed_edge_type": 12,
+          "spine_index_code": 10,
+          "subbox_flavor_color_code": 8
+        },
+        "price_tier_distribution": {
+          "premium": 40,
+          "masstige": 35,
+          "mass": 25
+        },
+        "channel_distribution": {
+          "global_retail": 65,
+          "corporate_b2b": 30,
+          "boutique_gift": 5
+        }
+      }
+    },
+    {
+      "industry_id": "I97",
+      "category_key": "ecommerce_subscription",
+      "display_name": "跨境电商防损飞机盒与订阅盲盒",
+      "display_name_en": "E-Commerce Mailer Boxes & Subscription Unboxing",
+      "legacy_bucket": "custom",
+      "mapped_system_key": "bauhaus_pop",
+      "preferred_topology": "split_color_poster",
+      "preferred_typo_lockup": "oversized_display_bleed",
+      "preferred_hero_mechanism": "super_typography",
+      "preferred_motif": "SuperTypography",
+      "palette_a_name": "原色牛卡与信号黑",
+      "palette_a": [
+        "#D4B996",
+        "#1A1A1A",
+        "#E85D2A",
+        "#141414"
+      ],
+      "usage_ratio": "60:24:10:6",
+      "palette_b_name": "波普品牌蓝与暖黄",
+      "palette_b": [
+        "#1B4B7A",
+        "#F4C430",
+        "#FFFFFF",
+        "#162A40"
+      ],
+      "whitespace_range": [
+        34.0,
+        58.0
+      ],
+      "focal_area_target_pct": 40.0,
+      "margin_pct": 7.0,
+      "type_scale": 1.75,
+      "default_substrate": "uncoated_kraft",
+      "max_tac": 240.0,
+      "matsuda": "V",
+      "kobayashi_mood_key": "dynamic",
+      "recommended_grid": "Unboxing inside-lid poster grid",
+      "typography_cjk": "汉仪旗黑 / 思源黑体 Bold",
+      "typography_latin": "Futura Extra Bold / Inter",
+      "tracking_rule": "+0.03em friendly bold",
+      "dominant_styles": [
+        "split_color_poster",
+        "editorial_bleed_type",
+        "swiss_poster_grid"
+      ],
+      "box_structures": [
+        "E坑防损飞机盒",
+        "双撕拉退货快递箱",
+        "盲盒易撕拉链盒",
+        "蜂窝缓冲纸邮袋",
+        "模块化订阅礼盒"
+      ],
+      "craft_finishes": [
+        "单面牛卡+内盖满版专色印花",
+        "免胶带双排易撕拉链",
+        "蜂窝牛皮纸防摔内衬",
+        "水印防篡改牛皮胶带"
+      ],
+      "compliance_icons": [
+        "FSC Recycled",
+        "Curbside Recyclable",
+        "Drop-Test ISTA",
+        "Easy Return Strip"
+      ],
+      "anti_patterns": [
+        "内盖空白浪费开箱惊喜",
+        "胶带缠绕过多难拆且破坏视觉",
+        "填充塑料泡沫粒不环保"
+      ],
+      "match_keywords": [
+        "飞机盒",
+        "快递盒",
+        "电商包装",
+        "订阅盒",
+        "盲盒快递",
+        "mailer",
+        "subscription box",
+        "unboxing",
+        "e-commerce"
+      ],
+      "prompt_keywords_zh": [
+        "防损电商飞机盒",
+        "内盖满印开箱",
+        "订阅制盲盒",
+        "双撕拉退货箱"
+      ],
+      "prompt_keywords_en": [
+        "e-commerce mailer box",
+        "inside-lid unboxing",
+        "subscription box",
+        "tear-strip mailer"
+      ],
+      "sub_box_title_pool": [
+        "欢迎开箱",
+        "双拉退货",
+        "蜂窝缓冲",
+        "环保宣言",
+        "会员专享",
+        "下一站礼"
+      ],
+      "sub_box_subtitle_pool": [
+        "HELLO INSIDE",
+        "EASY RETURN",
+        "HONEYCOMB",
+        "100% RECYCLED",
+        "MEMBER DROP",
+        "NEXT ISSUE"
+      ],
+      "clarification_questions": [
+        "结构偏轻量小件电商飞机盒、服饰双撕拉退货箱还是月度订阅制盲盒？",
+        "需要采用“外素内炫”（防盗隐私牛卡+内盖品牌满印）策略吗？"
+      ],
+      "suggested_prompts": [
+        "设计外素内炫跨境电商防损飞机盒，外盒牛卡单色印，内盖满版品牌撞色欢迎语",
+        "极简可持续订阅制生活盒，自带双排易撕拉链与退换货自封胶条",
+        "无塑料蜂窝缓冲纸结构电商礼盒，适配陶瓷与玻璃易碎品跨国运输"
+      ],
+      "top_topology_stats": {
+        "sample_count": 100,
+        "unique_brands": 20,
+        "dark_ground_pct": 25.0,
+        "avg_whitespace_pct": 45.64,
+        "avg_hero_mass_pct": 36.95,
+        "avg_type_mass_pct": 17.41,
+        "avg_margin_pct": 7.2,
+        "top_topologies": {
+          "split_color_poster": 26,
+          "editorial_bleed_type": 22,
+          "swiss_poster_grid": 18,
+          "bauhaus_modular_poster": 12,
+          "craft_stamp_woodcut": 10,
+          "flavor_series_matrix": 8,
+          "window_cutout_theater": 4
+        },
+        "top_typo_lockups": {
+          "oversized_display_bleed": 30,
+          "condensed_allcaps_tracked": 20,
+          "stacked_bilingual_block": 18,
+          "tabular_mono_data": 14,
+          "giant_numeral_anchor": 10,
+          "calligraphy_badge": 8
+        },
+        "top_hero_mechanisms": {
+          "super_typography": 30,
+          "color_block_geometry": 24,
+          "bespoke_illustration": 16,
+          "material_texture_emboss": 12,
+          "data_infographic_spec": 10,
+          "monogram_emblem": 8
+        },
+        "panel_continuity": {
+          "inner_lid_story": 38,
+          "wrap_band_360": 18,
+          "bleed_edge_type": 14,
+          "framed_back_spec": 12,
+          "subbox_flavor_color_code": 10,
+          "spine_index_code": 8
+        },
+        "price_tier_distribution": {
+          "masstige": 65,
+          "mass": 20,
+          "premium": 10,
+          "luxury": 5
+        },
+        "channel_distribution": {
+          "dtc_online": 80,
+          "corporate_b2b": 15,
+          "global_retail": 5
+        }
+      }
+    },
+    {
+      "industry_id": "I98",
+      "category_key": "precision_industrial",
+      "display_name": "精密工业仪表与半导体器件盒",
+      "display_name_en": "Precision Industrial Instruments & Semiconductor Boxes",
+      "legacy_bucket": "mouse",
+      "mapped_system_key": "cyber_esports",
+      "preferred_topology": "cyber_tech_blueprint",
+      "preferred_typo_lockup": "tabular_mono_data",
+      "preferred_hero_mechanism": "data_infographic_spec",
+      "preferred_motif": "DataSpecDiagram",
+      "palette_a_name": "工业警示黄与炭黑",
+      "palette_a": [
+        "#F5B800",
+        "#1E2124",
+        "#D93829",
+        "#121417"
+      ],
+      "usage_ratio": "58:26:10:6",
+      "palette_b_name": "洁净室蓝灰与防静银",
+      "palette_b": [
+        "#E6EAEE",
+        "#243447",
+        "#0066CC",
+        "#151D26"
+      ],
+      "whitespace_range": [
+        36.0,
+        60.0
+      ],
+      "focal_area_target_pct": 36.0,
+      "margin_pct": 8.0,
+      "type_scale": 1.55,
+      "default_substrate": "coated_fbb",
+      "max_tac": 300.0,
+      "matsuda": "i",
+      "kobayashi_mood_key": "modern",
+      "recommended_grid": "ISO technical spec blueprint grid",
+      "typography_cjk": "思源黑体 Medium",
+      "typography_latin": "DIN 1451 / JetBrains Mono",
+      "tracking_rule": "+0.06em technical part no.",
+      "dominant_styles": [
+        "cyber_tech_blueprint",
+        "swiss_poster_grid",
+        "bauhaus_modular_poster"
+      ],
+      "box_structures": [
+        "防静电ESD纸浆盒",
+        "双层重工瓦楞箱",
+        "湿压精密仪表内托",
+        "铝合金手提仪器箱",
+        "洁净室铝箔防潮袋"
+      ],
+      "craft_finishes": [
+        "导电碳黑ESD纸浆模塑",
+        "湿压高精度轮廓贴合内托",
+        "IEC防静电标识丝印",
+        "防篡改序列号易碎封贴"
+      ],
+      "compliance_icons": [
+        "ESD Safe",
+        "ISO 9001",
+        "CE / RoHS",
+        "Moisture Sensitive MSL"
+      ],
+      "anti_patterns": [
+        "普通吸湿纸浆未经ESD处理直触芯片",
+        "防震不足导致光学镜头失准",
+        "型号与校验码信息杂乱难扫"
+      ],
+      "match_keywords": [
+        "工业仪表",
+        "半导体",
+        "传感器",
+        "芯片",
+        "防静电",
+        "ESD",
+        "示波器",
+        "万用表",
+        "semiconductor",
+        "instrument"
+      ],
+      "prompt_keywords_zh": [
+        "工业仪表包装盒",
+        "半导体ESD纸浆",
+        "精密传感器盒",
+        "技术蓝图网格"
+      ],
+      "prompt_keywords_en": [
+        "industrial meter box",
+        "ESD molded pulp tray",
+        "semiconductor pack",
+        "precision instrument"
+      ],
+      "sub_box_title_pool": [
+        "防静电仓",
+        "校准证书",
+        "光学镜头",
+        "探针配件",
+        "扭矩规范",
+        "防震模塑"
+      ],
+      "sub_box_subtitle_pool": [
+        "ESD SHIELD",
+        "CALIBRATION",
+        "OPTICAL LENS",
+        "PROBE KIT",
+        "TORQUE SPEC",
+        "SHOCK ABSORB"
+      ],
+      "clarification_questions": [
+        "内装设备是重型精密测量仪表/镜头，还是防静电半导体芯片/晶圆模组？",
+        "需要突出抗跌落湿压纸浆内托与ESD表面电阻合规标识吗？"
+      ],
+      "suggested_prompts": [
+        "设计工业万用表与热像仪重工瓦楞彩盒，信号黄与炭黑配合精确校准参数表",
+        "半导体传感器ESD防静电湿压纸浆包装盒，洁净室蓝灰底配等宽料号网格",
+        "精密光学镜头双层缓冲硬盒，内衬精密轮廓贴合模塑纤维托盘"
+      ],
+      "top_topology_stats": {
+        "sample_count": 100,
+        "unique_brands": 20,
+        "dark_ground_pct": 39.0,
+        "avg_whitespace_pct": 48.46,
+        "avg_hero_mass_pct": 35.03,
+        "avg_type_mass_pct": 16.51,
+        "avg_margin_pct": 8.2,
+        "top_topologies": {
+          "cyber_tech_blueprint": 32,
+          "swiss_poster_grid": 26,
+          "bauhaus_modular_poster": 14,
+          "quiet_luxury_emboss": 10,
+          "split_color_poster": 8,
+          "apothecary_label_grid": 6,
+          "editorial_bleed_type": 4
+        },
+        "top_typo_lockups": {
+          "tabular_mono_data": 36,
+          "condensed_allcaps_tracked": 26,
+          "giant_numeral_anchor": 14,
+          "stacked_bilingual_block": 12,
+          "oversized_display_bleed": 8,
+          "serif_contrast_editorial": 4
+        },
+        "top_hero_mechanisms": {
+          "data_infographic_spec": 34,
+          "photo_studio": 22,
+          "color_block_geometry": 14,
+          "material_texture_emboss": 14,
+          "super_typography": 10,
+          "monogram_emblem": 6
+        },
+        "panel_continuity": {
+          "framed_back_spec": 30,
+          "spine_index_code": 26,
+          "inner_lid_story": 16,
+          "wrap_band_360": 12,
+          "diecut_sleeve_reveal": 10,
+          "subbox_flavor_color_code": 6
+        },
+        "price_tier_distribution": {
+          "premium": 35,
+          "luxury": 30,
+          "collectible": 20,
+          "masstige": 10,
+          "mass": 5
+        },
+        "channel_distribution": {
+          "corporate_b2b": 75,
+          "global_retail": 20,
+          "dtc_online": 5
+        }
+      }
+    },
+    {
+      "industry_id": "I99",
+      "category_key": "plastic_free_molded_fiber",
+      "display_name": "环保无塑植物纤维模塑礼盒",
+      "display_name_en": "Plastic-Free Molded Plant Fiber Gift Boxes",
+      "legacy_bucket": "custom",
+      "mapped_system_key": "craft_organic",
+      "preferred_topology": "quiet_luxury_emboss",
+      "preferred_typo_lockup": "condensed_allcaps_tracked",
+      "preferred_hero_mechanism": "material_texture_emboss",
+      "preferred_motif": "MaterialTexture",
+      "palette_a_name": "原浆燕麦与森林苔",
+      "palette_a": [
+        "#E7DFD2",
+        "#52634F",
+        "#8E6F4E",
+        "#28241E"
+      ],
+      "usage_ratio": "74:16:6:4",
+      "palette_b_name": "菌丝暖白与炭黑字",
+      "palette_b": [
+        "#F3F0E9",
+        "#C5B9A6",
+        "#3E4A3D",
+        "#1E1D1B"
+      ],
+      "whitespace_range": [
+        52.0,
+        78.0
+      ],
+      "focal_area_target_pct": 26.0,
+      "margin_pct": 10.0,
+      "type_scale": 1.45,
+      "default_substrate": "uncoated_kraft",
+      "max_tac": 220.0,
+      "matsuda": "i",
+      "kobayashi_mood_key": "organic",
+      "recommended_grid": "Sculptural debossed fiber grid",
+      "typography_cjk": "思源黑体 Regular / 思源宋体",
+      "typography_latin": "Suisse Int'l / Garamond",
+      "tracking_rule": "+0.12em tactile calm",
+      "dominant_styles": [
+        "quiet_luxury_emboss",
+        "apothecary_label_grid",
+        "swiss_poster_grid"
+      ],
+      "box_structures": [
+        "湿压甘蔗渣一体盒",
+        "菌丝体缓冲礼箱",
+        "干压麦草纤维壳",
+        "无胶卡扣翻盖壳",
+        "海藻膜封口礼盒"
+      ],
+      "craft_finishes": [
+        "100%无油墨模具直出压花",
+        "原生甘蔗渣/竹浆纹理",
+        "卡扣一体免胶闭合",
+        "可降解棉线腰封"
+      ],
+      "compliance_icons": [
+        "100% Plastic-Free",
+        "Home Compostable",
+        "Zero-Ink Emboss",
+        "FSC/OK Compost"
+      ],
+      "anti_patterns": [
+        "过度彩色满印破坏纤维自然质感",
+        "混入塑料磁铁导致无法整体降解",
+        "模具脱模飞边毛刺粗糙"
+      ],
+      "match_keywords": [
+        "模塑",
+        "植物纤维",
+        "甘蔗渣",
+        "竹浆",
+        "菌丝",
+        "无塑",
+        "molded fiber",
+        "pulp",
+        "bagasse",
+        "mycelium",
+        "plastic-free"
+      ],
+      "prompt_keywords_zh": [
+        "植物纤维模塑盒",
+        "甘蔗渣一体成型",
+        "零油墨模具压花",
+        "无塑环保礼盒"
+      ],
+      "prompt_keywords_en": [
+        "molded fiber box",
+        "bagasse gift shell",
+        "zero-ink debossed pulp",
+        "plastic-free luxury"
+      ],
+      "sub_box_title_pool": [
+        "原生竹浆",
+        "湿压精模",
+        "零墨浮雕",
+        "免胶卡扣",
+        "菌丝缓冲",
+        "归土降解"
+      ],
+      "sub_box_subtitle_pool": [
+        "BAMBOO PULP",
+        "WET PRESSED",
+        "ZERO INK",
+        "GLUE-FREE",
+        "MYCELIUM",
+        "BACK TO EARTH"
+      ],
+      "clarification_questions": [
+        "原料倾向甘蔗渣/竹浆湿压精模、菌丝体缓冲还是稻壳咖啡渣复合纤维？",
+        "外观选择零油墨纯素压花工艺，还是配合极简再生纸腰封？"
+      ],
+      "suggested_prompts": [
+        "设计高端香氛与耳机通用的甘蔗渣湿压一体礼盒，零油墨立体压花Logo与免胶卡扣",
+        "菌丝体生长定制缓冲礼箱，适配葡萄酒与陶瓷器皿长途无塑运输",
+        "稻壳与竹纤维混浆茶礼盒，浅燕麦斑点肌理搭配棉绳与种子纸标签"
+      ],
+      "top_topology_stats": {
+        "sample_count": 100,
+        "unique_brands": 20,
+        "dark_ground_pct": 0.0,
+        "avg_whitespace_pct": 65.61,
+        "avg_hero_mass_pct": 23.25,
+        "avg_type_mass_pct": 11.14,
+        "avg_margin_pct": 10.2,
+        "top_topologies": {
+          "quiet_luxury_emboss": 38,
+          "swiss_poster_grid": 20,
+          "apothecary_label_grid": 14,
+          "craft_stamp_woodcut": 10,
+          "bauhaus_modular_poster": 8,
+          "window_cutout_theater": 6,
+          "editorial_bleed_type": 4
+        },
+        "top_typo_lockups": {
+          "condensed_allcaps_tracked": 30,
+          "tabular_mono_data": 22,
+          "serif_contrast_editorial": 20,
+          "stacked_bilingual_block": 12,
+          "oversized_display_bleed": 10,
+          "vertical_cjk_seal": 6
+        },
+        "top_hero_mechanisms": {
+          "material_texture_emboss": 42,
+          "super_typography": 18,
+          "photo_studio": 14,
+          "monogram_emblem": 12,
+          "color_block_geometry": 8,
+          "data_infographic_spec": 6
+        },
+        "panel_continuity": {
+          "inner_lid_story": 28,
+          "wrap_band_360": 24,
+          "diecut_sleeve_reveal": 18,
+          "framed_back_spec": 14,
+          "spine_index_code": 10,
+          "bleed_edge_type": 6
+        },
+        "price_tier_distribution": {
+          "premium": 55,
+          "luxury": 35,
+          "masstige": 10
+        },
+        "channel_distribution": {
+          "corporate_b2b": 60,
+          "global_retail": 25,
+          "boutique_gift": 15
+        }
+      }
+    },
+    {
+      "industry_id": "I100",
+      "category_key": "art_collab_collectibles",
+      "display_name": "艺术联名限量藏品与跨界盲礼",
+      "display_name_en": "Art Collab Limited Collectibles & Designer Blind Boxes",
+      "legacy_bucket": "custom",
+      "mapped_system_key": "bauhaus_pop",
+      "preferred_topology": "editorial_bleed_type",
+      "preferred_typo_lockup": "oversized_display_bleed",
+      "preferred_hero_mechanism": "bespoke_illustration",
+      "preferred_motif": "IllustrationEmblem",
+      "palette_a_name": "画廊纯白与波普黑红",
+      "palette_a": [
+        "#FAF9F7",
+        "#141414",
+        "#E63946",
+        "#111111"
+      ],
+      "usage_ratio": "54:26:12:8",
+      "palette_b_name": "暗夜星辰与全息银",
+      "palette_b": [
+        "#0F1014",
+        "#262833",
+        "#A78BFA",
+        "#FFFFFF"
+      ],
+      "whitespace_range": [
+        28.0,
+        58.0
+      ],
+      "focal_area_target_pct": 42.0,
+      "margin_pct": 8.0,
+      "type_scale": 1.85,
+      "default_substrate": "luxury_coated",
+      "max_tac": 320.0,
+      "matsuda": "V",
+      "kobayashi_mood_key": "dynamic",
+      "recommended_grid": "Gallery edition collector grid",
+      "typography_cjk": "汉仪旗黑 / 站酷酷黑",
+      "typography_latin": "Helvetica Neue Bold / Druk",
+      "tracking_rule": "-0.01em museum drop",
+      "dominant_styles": [
+        "editorial_bleed_type",
+        "window_cutout_theater",
+        "bauhaus_modular_poster"
+      ],
+      "box_structures": [
+        "典藏开窗潮玩盒",
+        "磁吸博物馆木箱",
+        "隐藏款撕拉盲盒",
+        "全息箔限量画册盒",
+        "雕塑风模切展示箱"
+      ],
+      "craft_finishes": [
+        "全息镭射防伪编号",
+        "局部高光UV立体浮雕",
+        "亚克力磁吸透明视窗",
+        "艺术家亲笔签名证书卡"
+      ],
+      "compliance_icons": [
+        "Limited Edition",
+        "NFC Auth Chip",
+        "Numbered Certificate",
+        "Collector Grade"
+      ],
+      "anti_patterns": [
+        "印刷色偏破坏原作艺术调性",
+        "内托晃动磨损涂装表面",
+        "缺乏限量编号与防伪溯源"
+      ],
+      "match_keywords": [
+        "艺术联名",
+        "限量藏品",
+        "盲盒",
+        "潮玩",
+        "手办",
+        "跨界",
+        "art collab",
+        "collectible",
+        "blind box",
+        "designer toy"
+      ],
+      "prompt_keywords_zh": [
+        "艺术联名盲盒",
+        "潮玩开窗收藏盒",
+        "全息限量编号",
+        "画廊木箱礼盒"
+      ],
+      "prompt_keywords_en": [
+        "art collab blind box",
+        "designer toy window",
+        "numbered edition box",
+        "museum collector case"
+      ],
+      "sub_box_title_pool": [
+        "隐藏款谜",
+        "限量编号",
+        "艺术证书",
+        "联名徽章",
+        "展示视窗",
+        "原画卡片"
+      ],
+      "sub_box_subtitle_pool": [
+        "SECRET CHASE",
+        "EDITION NO.",
+        "AUTH CARD",
+        "COLLAB BADGE",
+        "DISPLAY WINDOW",
+        "ART PRINT"
+      ],
+      "clarification_questions": [
+        "定位偏Pop Mart零售撕拉盲盒系列，还是Be@rbrick/KAWS高价位典藏大娃盒？",
+        "需要突出全息镭射编号、透明展示视窗还是隐藏款拆盒惊喜？"
+      ],
+      "suggested_prompts": [
+        "设计当代波普艺术家联名限量潮玩盲盒，纯白底色撞高饱和红黑出血字体",
+        "博物馆级雕塑藏品木质滑盖礼盒，内藏编号NFC防伪卡与湿压绒面内托",
+        "跨界联名1000%巨型积木熊开窗展示箱，全息银箔与艺术家签名印章"
+      ],
+      "top_topology_stats": {
+        "sample_count": 100,
+        "unique_brands": 20,
+        "dark_ground_pct": 37.0,
+        "avg_whitespace_pct": 42.07,
+        "avg_hero_mass_pct": 39.43,
+        "avg_type_mass_pct": 18.5,
+        "avg_margin_pct": 8.2,
+        "top_topologies": {
+          "editorial_bleed_type": 24,
+          "window_cutout_theater": 22,
+          "bauhaus_modular_poster": 14,
+          "quiet_luxury_emboss": 12,
+          "flavor_series_matrix": 12,
+          "split_color_poster": 10,
+          "monogram_pattern_frame": 6
+        },
+        "top_typo_lockups": {
+          "oversized_display_bleed": 28,
+          "giant_numeral_anchor": 22,
+          "tabular_mono_data": 16,
+          "condensed_allcaps_tracked": 14,
+          "stacked_bilingual_block": 12,
+          "serif_contrast_editorial": 8
+        },
+        "top_hero_mechanisms": {
+          "bespoke_illustration": 32,
+          "photo_studio": 20,
+          "super_typography": 18,
+          "color_block_geometry": 12,
+          "monogram_emblem": 10,
+          "material_texture_emboss": 8
+        },
+        "panel_continuity": {
+          "diecut_sleeve_reveal": 24,
+          "inner_lid_story": 22,
+          "subbox_flavor_color_code": 18,
+          "spine_index_code": 16,
+          "wrap_band_360": 12,
+          "bleed_edge_type": 8
+        },
+        "price_tier_distribution": {
+          "collectible": 55,
+          "premium": 35,
+          "masstige": 10
+        },
+        "channel_distribution": {
+          "gallery_drop": 75,
+          "global_retail": 15,
+          "dtc_online": 5,
+          "boutique_gift": 5
+        }
+      }
+    }
+  ]
+}

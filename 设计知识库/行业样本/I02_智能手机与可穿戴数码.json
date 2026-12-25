@@ -1,0 +1,2096 @@
+{
+  "industry_id": "I02",
+  "industry_name": "智能手机与可穿戴数码",
+  "industry_name_en": "Smartphones & Wearable Electronics",
+  "sector": "消费电子与科技硬件",
+  "plugin_category_mapping": "wearable",
+  "sample_count": 50,
+  "industry_aesthetic_dna": {
+    "dominant_styles": [
+      "极致薄型无塑精密风",
+      "时尚奢品跨界联名风",
+      "光学折纸结构机关风",
+      "建筑感几何色块极简风",
+      "健康静奢穿戴美学",
+      "硬核运动户外工具风",
+      "国风礼赠文创限定风"
+    ],
+    "signature_palettes": [
+      {
+        "name": "钛金属极简冷白",
+        "ground": "#F6F6F4",
+        "secondary": "#DFE1E4",
+        "accent": "#4D4F54",
+        "ink": "#1C1C1E",
+        "usage_ratio": "76:14:5:5"
+      },
+      {
+        "name": "曜石暗黑机能色",
+        "ground": "#121315",
+        "secondary": "#26282E",
+        "accent": "#D4AF37",
+        "ink": "#F2F2EE",
+        "usage_ratio": "70:18:5:7"
+      },
+      {
+        "name": "温润环保棉浆米",
+        "ground": "#E8E2D7",
+        "secondary": "#C9BFB0",
+        "accent": "#2E4035",
+        "ink": "#201E1A",
+        "usage_ratio": "72:16:6:6"
+      },
+      {
+        "name": "先锋品牌高饱和红",
+        "ground": "#EB1D24",
+        "secondary": "#FFFFFF",
+        "accent": "#111111",
+        "ink": "#FFFFFF",
+        "usage_ratio": "68:20:6:6"
+      },
+      {
+        "name": "时尚眼镜沙丘暖灰",
+        "ground": "#CFC7BC",
+        "secondary": "#A89F93",
+        "accent": "#1C1A18",
+        "ink": "#181614",
+        "usage_ratio": "70:18:6:6"
+      }
+    ],
+    "typography_system": {
+      "cjk_display": "苹方-简 / HarmonyOS Sans / MiSans / OPPO Sans（清晰稳重、中性科技感）",
+      "latin_display": "SF Pro / Google Sans / Neue Haas Grotesk / Ndot 点阵体",
+      "body": "SF Pro Text / Inter Regular / MiSans Regular",
+      "scale_ratio": "1 : 0.44 : 0.24（系列主标题 : 联名/副标题 : 容量与合规标）",
+      "tracking_rule": "主标题 -0.02em 至 +0.02em；腕表/AR奢品大写副标 +0.08em 至 +0.16em"
+    },
+    "grid_and_whitespace": {
+      "recommended_grid": "竖向黄金分割单轴网格 / 时尚杂志非对称网格",
+      "margin_pct": 10,
+      "whitespace_pct_range": [
+        50,
+        74
+      ],
+      "focal_area_pct": 30
+    },
+    "box_structures": [
+      "超薄阻尼天地盖（去充电头标准结构）",
+      "重型V型折纸重力自展开礼盒（Even Realities AR眼镜）",
+      "时装档案样品盒（Samsung x Maison Margiela）",
+      "长条形腕表抽屉礼盒（Apple Watch / Garmin）",
+      "圆柱/甜甜圈堆叠结构表盒（Moto 360 / NEOLOG）",
+      "六棱柱NFC互动灯光礼盒（ROG Phone 8 Pro）",
+      "双用环保包装盒（VR纸盒 / 收纳盒再利用）",
+      "传统博古架/中式多格锦盒（联名限量版）"
+    ],
+    "craft_finishes": [
+      "100%无塑FSC再生纸板与纸质易撕封口",
+      "局部光油UV还原钛金属/玻璃镜片高光",
+      "特种压纹纸模拟织物/荔枝皮/缝线肌理",
+      "精密模压甘蔗渣与竹浆内托",
+      "低卤电化铝冷烫/哑金微烫",
+      "盲压击凸1:1产品真实轮廓",
+      "植物基/大豆油墨低耗墨直印",
+      "V槽精密模切90度硬挺直角"
+    ],
+    "compliance_icons": [
+      "IMEI / SN 条形码与容量标识区（集中背面底部）",
+      "5G / Wi-Fi 7 / eSIM / NFC 图标",
+      "CE / FCC / CCC / SRRC 无线核准",
+      "RoHS / WEEE / 锂电池环保回收标",
+      "FSC 可持续森林认证标识",
+      "IP68 / 5ATM / 10ATM 防水标（手表/穿戴）",
+      "Energy Star / 欧盟能效与可维修度评级",
+      "USB-C 充电与快充功率图标"
+    ],
+    "anti_patterns": [
+      "正面印刷大面积跑分数字或处理器参数表格",
+      "外包厚重PVC热收缩塑料膜产生反光廉价感",
+      "过度堆砌厚泡沫与无用塑胶小隔板导致体积虚胖",
+      "忽视联名IP材质表达，仅生硬套印Logo贴纸",
+      "将IMEI贴纸与监管条码贴在正面破坏极简构图",
+      "高饱和渐变底图与刺眼荧光字体喧宾夺主",
+      "内盒过紧导致新机或镜片取出时易滑落摔损"
+    ],
+    "prompt_keywords_zh": [
+      "超薄智能手机包装盒",
+      "精密阻尼天地盖",
+      "无塑FSC哑光纸板",
+      "1:1盲压产品轮廓",
+      "时尚穿戴设备礼盒",
+      "V槽硬挺直角工艺",
+      "大面积呼吸留白",
+      "局部光油突出钛金属",
+      "克制奢华科技美学",
+      "温和柔和自然影棚光",
+      "极简撕拉纸质封条",
+      "高级腕表级开箱仪式"
+    ],
+    "prompt_keywords_en": [
+      "ultra-slim smartphone packaging box",
+      "precision friction-fit rigid box",
+      "plastic-free FSC matte paperboard",
+      "1:1 debossed device silhouette",
+      "luxury wearable tech gift box",
+      "V-grooved sharp 90-degree edges",
+      "generous minimalist whitespace",
+      "spot UV titanium metallic sheen",
+      "quiet luxury tech aesthetic",
+      "soft diffused studio lighting",
+      "paper tear-strip security seal",
+      "watchmaker-grade unboxing ritual"
+    ]
+  },
+  "samples": [
+    {
+      "id": "I02-001",
+      "rank": 1,
+      "project_name": "Even Realities Mono-Kinetic AR Smart Glasses Packaging",
+      "brand": "Even Realities",
+      "studio_or_designer": "Even Realities Design Team",
+      "source_platform": "Pentawards",
+      "year_or_award": "2026 Pentawards Platinum",
+      "region": "中国香港",
+      "box_structure": "单一材质精密V型折纸重力自展开礼盒",
+      "style_archetype": "光学折纸结构机关风",
+      "palette": {
+        "ground_hex": "#EAE6DF",
+        "secondary_hex": "#CFC8BC",
+        "accent_hex": "#232528",
+        "ink_hex": "#191919",
+        "ratio": "76:14:5:5"
+      },
+      "typography": {
+        "hierarchy": "极简压凹小标 / 零繁琐外文说明",
+        "font_style": "人文几何无衬线",
+        "scale_ratio": "1:0.40:0.20"
+      },
+      "layout": {
+        "grid_type": "四面联动几何对称构图",
+        "whitespace_pct": 72,
+        "focal_pct": 24,
+        "margin_pct": 12
+      },
+      "hero_visual": "提起内托时依靠重力机关四壁自动外翻退开，AR光学眼镜如艺术展品般托举呈现且零二次填充保护镜片",
+      "craft_materials": [
+        "单一材质FSC特种纸",
+        "精密V槽折纸铰链",
+        "零塑料零胶水垫片",
+        "手工艺级盲压"
+      ],
+      "aesthetic_takeaway": "用折纸力学替代泡棉和磁铁，将最脆弱的AR光学眼镜保护转化为令人屏息的雕塑级开箱剧场。",
+      "anti_pattern_avoided": "彻底摒弃冷冰冰的电子黑盒和满布科技光线渲染图的VR包装套路。"
+    },
+    {
+      "id": "I02-002",
+      "rank": 2,
+      "project_name": "Ray-Ban | Meta Smart Glasses Sustainable Packaging",
+      "brand": "Ray-Ban / Meta",
+      "studio_or_designer": "EssilorLuxottica & Meta Packaging Team",
+      "source_platform": "Pentawards / IDSA IDEA",
+      "year_or_award": "2024 Pentawards Gold & IDEA Winner",
+      "region": "美国/意大利",
+      "box_structure": "全纸基紧凑型时尚眼镜滑套硬盒",
+      "style_archetype": "时尚奢品跨界联名风",
+      "palette": {
+        "ground_hex": "#CFC7BC",
+        "secondary_hex": "#262320",
+        "accent_hex": "#D52B1E",
+        "ink_hex": "#1A1816",
+        "ratio": "70:18:6:6"
+      },
+      "typography": {
+        "hierarchy": "经典Ray-Ban红白标配极简Meta字标",
+        "font_style": "品牌经典徽标 + 极简无衬线",
+        "scale_ratio": "1:0.44:0.24"
+      },
+      "layout": {
+        "grid_type": "时装眼镜盒横向水平构图",
+        "whitespace_pct": 60,
+        "focal_pct": 32,
+        "margin_pct": 10
+      },
+      "hero_visual": "跳脱传统3C大箱，缩小至紧凑经典眼镜盒比例，打开瞬间如高定太阳镜陈列般呈现皮质充电仓",
+      "craft_materials": [
+        "100%无塑FSC认证纸板",
+        "压缩运输体积碳减排",
+        "大豆油墨印刷",
+        "经典红微点缀撕口"
+      ],
+      "aesthetic_takeaway": "融合科技巨头与百年时尚眼镜基因的关键是“先像奢华眼镜，再像智能硬件”。",
+      "anti_pattern_avoided": "避免臃肿科技配件箱让时尚用户产生工具负担感。"
+    },
+    {
+      "id": "I02-003",
+      "rank": 3,
+      "project_name": "Samsung Galaxy Z Flip5 Maison Margiela Edition Packaging",
+      "brand": "Samsung",
+      "studio_or_designer": "Samsung Design & Maison Margiela",
+      "source_platform": "iF Design Award",
+      "year_or_award": "2024 iF Gold Award",
+      "region": "韩国/法国",
+      "box_structure": "时装屋档案布样箱结构硬盒",
+      "style_archetype": "时尚奢品跨界联名风",
+      "palette": {
+        "ground_hex": "#E3DED4",
+        "secondary_hex": "#C8C1B4",
+        "accent_hex": "#1B1B1B",
+        "ink_hex": "#1A1A1A",
+        "ratio": "74:16:5:5"
+      },
+      "typography": {
+        "hierarchy": "Maison Margiela数字编码 + 中央白色缝线",
+        "font_style": "高定时装衬线/编号体系",
+        "scale_ratio": "1:0.42:0.22"
+      },
+      "layout": {
+        "grid_type": "工坊档案盒对称中轴",
+        "whitespace_pct": 68,
+        "focal_pct": 26,
+        "margin_pct": 11
+      },
+      "hero_visual": "完整复刻高定时装屋保存布料样片与针线的未完成态档案盒，盒中线饰有标志性手工缝线图案",
+      "craft_materials": [
+        "未涂布原生棉感特种纸",
+        "手工缝线感压纹与丝印",
+        "分格布样档案托盘",
+        "极简数字编码封标"
+      ],
+      "aesthetic_takeaway": "顶级联名不靠大Logo刷脸，而是忠实搬运合作方最核心的精神载体（档案布样盒）。",
+      "anti_pattern_avoided": "避免亮金亮黑浮夸礼盒风毁掉Margiela的解构诗意。"
+    },
+    {
+      "id": "I02-004",
+      "rank": 4,
+      "project_name": "XREAL Beam AR Spatial Display Accessory Packaging",
+      "brand": "XREAL",
+      "studio_or_designer": "XREAL Design Team",
+      "source_platform": "Pentawards",
+      "year_or_award": "2023 Pentawards Silver",
+      "region": "中国",
+      "box_structure": "精密抽屉硬盒 + 模压纸浆曲面内胆",
+      "style_archetype": "极致薄型无塑精密风",
+      "palette": {
+        "ground_hex": "#181A1F",
+        "secondary_hex": "#313540",
+        "accent_hex": "#E5484D",
+        "ink_hex": "#F2F4F7",
+        "ratio": "68:20:6:6"
+      },
+      "typography": {
+        "hierarchy": "极简右上红点标识 / 正面光影浮现机身",
+        "font_style": "几何现代无衬线",
+        "scale_ratio": "1:0.45:0.24"
+      },
+      "layout": {
+        "grid_type": "暗场光环居中网格",
+        "whitespace_pct": 58,
+        "focal_pct": 34,
+        "margin_pct": 9
+      },
+      "hero_visual": "在深邃灰黑盒面以柔和微光勾勒流线机身圆环控键，克制传达空间计算美学",
+      "craft_materials": [
+        "FSC认证哑黑纸板",
+        "精密模压纸浆内托",
+        "局部UV高光勾边",
+        "纸质易撕封"
+      ],
+      "aesthetic_takeaway": "空间计算新物种无需炫技赛博网格，精准的光环微距和温润手感更易赢得大众信赖。",
+      "anti_pattern_avoided": "避免陈旧的3D虚拟网格蓝光特效破坏高端质感。"
+    },
+    {
+      "id": "I02-005",
+      "rank": 5,
+      "project_name": "ASUS ROG Phone 8 Pro Interactive NFC Packaging",
+      "brand": "ASUS ROG",
+      "studio_or_designer": "ASUSTek Design Center",
+      "source_platform": "iF Design Award",
+      "year_or_award": "2025 iF Design Award Winner",
+      "region": "中国台湾",
+      "box_structure": "标志性六棱柱异形盒 + 双NFC互动结构",
+      "style_archetype": "硬核运动户外工具风",
+      "palette": {
+        "ground_hex": "#111215",
+        "secondary_hex": "#252830",
+        "accent_hex": "#D4AF37",
+        "ink_hex": "#F4F4F2",
+        "ratio": "70:18:6:6"
+      },
+      "typography": {
+        "hierarchy": "斜切几何ROG徽标 / 低卤烫金机能纹",
+        "font_style": "棱角锐利定制科技体",
+        "scale_ratio": "1:0.48:0.26"
+      },
+      "layout": {
+        "grid_type": "六棱柱斜线切分动态网格",
+        "whitespace_pct": 46,
+        "focal_pct": 38,
+        "margin_pct": 8
+      },
+      "hero_visual": "低卤烫金工艺绘于黑纸六棱盒面，内置双NFC芯片轻触手机即可触发专属声光互动彩蛋",
+      "craft_materials": [
+        "低卤环保黑卡纸",
+        "可持续烫金工艺",
+        "内置双NFC互动芯片",
+        "全纸基防震折构"
+      ],
+      "aesthetic_takeaway": "将包装从静态容器升级为“硬件生态的第一个互动游戏关卡”，大幅提升社交晒单率。",
+      "anti_pattern_avoided": "避免为了炫酷牺牲环保而堆叠大量LED一次性塑料发光盒。"
+    },
+    {
+      "id": "I02-006",
+      "rank": 6,
+      "project_name": "ASUS ROG Phone 7 Ultimate Eco-Futuristic Packaging",
+      "brand": "ASUS ROG",
+      "studio_or_designer": "ASUSTek Design Center",
+      "source_platform": "iF Design Award / Red Dot",
+      "year_or_award": "2023-2024 iF & Red Dot Winner",
+      "region": "中国台湾",
+      "box_structure": "双层磁吸斜开舱门盒 + 可组合手机支架",
+      "style_archetype": "硬核运动户外工具风",
+      "palette": {
+        "ground_hex": "#17181C",
+        "secondary_hex": "#30343D",
+        "accent_hex": "#FF003C",
+        "ink_hex": "#F5F5F7",
+        "ratio": "68:20:6:6"
+      },
+      "typography": {
+        "hierarchy": "机甲斜体编码 / 红色微光引导箭头",
+        "font_style": "未来机能无衬线",
+        "scale_ratio": "1:0.48:0.24"
+      },
+      "layout": {
+        "grid_type": "太空舱斜切对称构图",
+        "whitespace_pct": 48,
+        "focal_pct": 36,
+        "margin_pct": 8
+      },
+      "hero_visual": "开箱外盒部件本身可组装为桌面横屏手机支架并联动AR小游戏，兼顾机能酷感与环保复用",
+      "craft_materials": [
+        "再生灰板裱黑卡",
+        "可重组纸支架模块",
+        "红专色细线条",
+        "大豆油墨印刷"
+      ],
+      "aesthetic_takeaway": "电竞手机包装既要有科幻仪式感，也能通过“盒体变支架”践行环保减废。",
+      "anti_pattern_avoided": "避免拆完即废的巨大硬质塑料展示舱。"
+    },
+    {
+      "id": "I02-007",
+      "rank": 7,
+      "project_name": "Google Pixel Plastic-Free Unified Packaging System",
+      "brand": "Google",
+      "studio_or_designer": "Google Hardware Design Team",
+      "source_platform": "iF Design Award / Pentawards",
+      "year_or_award": "iF Winner & Pentawards Shortlist",
+      "region": "美国",
+      "box_structure": "100%无塑扁平天地盖 + 纸基拉条封口",
+      "style_archetype": "建筑感几何色块极简风",
+      "palette": {
+        "ground_hex": "#F8F7F4",
+        "secondary_hex": "#DDE6E1",
+        "accent_hex": "#4285F4",
+        "ink_hex": "#202124",
+        "ratio": "74:16:4:6"
+      },
+      "typography": {
+        "hierarchy": "左侧Google G标 / 顶部简洁型号",
+        "font_style": "Google Sans",
+        "scale_ratio": "1:0.44:0.24"
+      },
+      "layout": {
+        "grid_type": "温润人文中心留白网格",
+        "whitespace_pct": 66,
+        "focal_pct": 28,
+        "margin_pct": 10
+      },
+      "hero_visual": "统一横跨手机、平板、手表与家居的无塑纸盒语言，用柔和鼠尾草绿与陶土色呼应温润科技",
+      "craft_materials": [
+        "100%无塑FSC再生纸",
+        "水性环保涂布",
+        "模压纸纤维固定座",
+        "一体撕拉防篡改封条"
+      ],
+      "aesthetic_takeaway": "跨产品线高度一致的温润视觉与极低油墨率，构建出最亲切的硅谷人文科技辨识度。",
+      "anti_pattern_avoided": "避免冷酷疏离的冰冷金属炫光与塑料覆膜外包装。"
+    },
+    {
+      "id": "I02-008",
+      "rank": 8,
+      "project_name": "Apple iPhone 15 / 16 Pro Ultra-Slim Zero-Plastic Packaging",
+      "brand": "Apple",
+      "studio_or_designer": "Apple Industrial Design Group",
+      "source_platform": "Industry Benchmark",
+      "year_or_award": "2023-2024 全球无塑标杆基准",
+      "region": "美国",
+      "box_structure": "超薄零塑阻尼天地盖 + 底部双纸拉封",
+      "style_archetype": "极致薄型无塑精密风",
+      "palette": {
+        "ground_hex": "#F6F6F4",
+        "secondary_hex": "#D5D4D0",
+        "accent_hex": "#5E5A54",
+        "ink_hex": "#1D1D1F",
+        "ratio": "78:14:4:4"
+      },
+      "typography": {
+        "hierarchy": "正面纯产品微距 / 侧面小号居中iPhone",
+        "font_style": "SF Pro Display",
+        "scale_ratio": "1:0.45:0.25"
+      },
+      "layout": {
+        "grid_type": "极致居中单主体黄金网格",
+        "whitespace_pct": 68,
+        "focal_pct": 28,
+        "margin_pct": 12
+      },
+      "hero_visual": "取消充电器与塑封膜后体积缩减近半，仅用钛金属边框光影与原色压凸诠释旗舰地位",
+      "craft_materials": [
+        "99%纤维基包装",
+        "精密模压纸浆屏幕凹槽",
+        "纸质易拉防盗条",
+        "高精度压凸"
+      ],
+      "aesthetic_takeaway": "将极简减法同时转化为碳排放下降与物流效率飞跃，树立全球3C行业终极参考系。",
+      "anti_pattern_avoided": "避免过度厚重的礼盒体积与一次性透明热收缩膜。"
+    },
+    {
+      "id": "I02-009",
+      "rank": 9,
+      "project_name": "Apple Watch Ultra 2 Two-Piece Outer Sleeve Packaging",
+      "brand": "Apple",
+      "studio_or_designer": "Apple Industrial Design Group",
+      "source_platform": "Behance / Industry Benchmark",
+      "year_or_award": "2023 穿戴设备包装标杆",
+      "region": "美国",
+      "box_structure": "山峰主题折叠包封 + 双内盒（表体/表带分离）",
+      "style_archetype": "硬核运动户外工具风",
+      "palette": {
+        "ground_hex": "#F3F2EE",
+        "secondary_hex": "#1B2229",
+        "accent_hex": "#FF5A1F",
+        "ink_hex": "#1D1D1F",
+        "ratio": "64:24:6:6"
+      },
+      "typography": {
+        "hierarchy": "展开内封全幅冰川山峰摄影 / 极简橙色标",
+        "font_style": "SF Pro Display",
+        "scale_ratio": "1:0.44:0.24"
+      },
+      "layout": {
+        "grid_type": "横向双盒并列建筑网格",
+        "whitespace_pct": 54,
+        "focal_pct": 36,
+        "margin_pct": 9
+      },
+      "hero_visual": "解开蝴蝶卡扣外封铺展出一幅壮阔雪山全景，表体与表带各自拥有独立精巧纸盒",
+      "craft_materials": [
+        "FSC认证折叠纸套",
+        "大豆油墨户外摄影内印",
+        "压凸手表轮廓",
+        "零塑料全纸卡扣"
+      ],
+      "aesthetic_takeaway": "用外白内艳的“翻折画幅惊喜”平衡了专卖店统一白墙陈列与拆箱瞬间的冒险激情。",
+      "anti_pattern_avoided": "避免户外手表盒表面印满廉价指南针与高度计营销角标。"
+    },
+    {
+      "id": "I02-010",
+      "rank": 10,
+      "project_name": "OnePlus 8T Bold Red Modular Packaging",
+      "brand": "OnePlus",
+      "studio_or_designer": "OnePlus Design Team",
+      "source_platform": "iF Design Award",
+      "year_or_award": "iF Design Award Winner",
+      "region": "中国",
+      "box_structure": "修长高对比阻尼天地盖 + 分层模块托盘",
+      "style_archetype": "先锋品牌高饱和红风",
+      "palette": {
+        "ground_hex": "#E21D24",
+        "secondary_hex": "#181818",
+        "accent_hex": "#FFFFFF",
+        "ink_hex": "#FFFFFF",
+        "ratio": "72:14:8:6"
+      },
+      "typography": {
+        "hierarchy": "居中大幅数字8T / 侧面竖排OnePlus",
+        "font_style": "极简几何大字无衬线",
+        "scale_ratio": "1:0.55:0.24"
+      },
+      "layout": {
+        "grid_type": "修长比例中心垂直网格",
+        "whitespace_pct": 64,
+        "focal_pct": 28,
+        "margin_pct": 10
+      },
+      "hero_visual": "极具侵略性的纯粹一加红大面积留白配极简白色大号型号，无需产品图即可万里锁睛",
+      "craft_materials": [
+        "专色红满版特种纸",
+        "细腻触感哑油",
+        "局部UV亮黑数字",
+        "模块化分层内盒"
+      ],
+      "aesthetic_takeaway": "强势品牌色+巨大留白+精准型号放大，足以在红海手机盒阵中建立绝无仅有的符号力。",
+      "anti_pattern_avoided": "避免正面印刷复杂背面镜头渲染图削弱高纯度品牌红气质。"
+    },
+    {
+      "id": "I02-011",
+      "rank": 11,
+      "project_name": "Xiaomi Mi Watch Floating Ripple Packaging",
+      "brand": "Xiaomi",
+      "studio_or_designer": "Xiaomi Design Studio",
+      "source_platform": "iF Design Award / Red Dot",
+      "year_or_award": "iF & Red Dot Packaging Winner",
+      "region": "中国",
+      "box_structure": "悬浮抬升展示台式腕表长盒",
+      "style_archetype": "健康静奢穿戴美学",
+      "palette": {
+        "ground_hex": "#14161A",
+        "secondary_hex": "#282C34",
+        "accent_hex": "#4A90E2",
+        "ink_hex": "#F2F4F7",
+        "ratio": "68:20:6:6"
+      },
+      "typography": {
+        "hierarchy": "极简居中压印标 / 水波暗纹呼应",
+        "font_style": "MiSans",
+        "scale_ratio": "1:0.42:0.22"
+      },
+      "layout": {
+        "grid_type": "水波同心圆辐射居中",
+        "whitespace_pct": 62,
+        "focal_pct": 30,
+        "margin_pct": 9
+      },
+      "hero_visual": "放弃凹陷嵌入槽，通过隐藏式结构托举手表仿佛浮于水波涟漪之上，暗喻时间流淌",
+      "craft_materials": [
+        "哑黑特种压纹纸",
+        "水波纹盲压击凸",
+        "悬浮式卡扣纸座",
+        "局部微UV"
+      ],
+      "aesthetic_takeaway": "利用“抬升高度差”改变手表出盒时的第一视觉重心，让平价智能表瞬间升级为精密时计。",
+      "anti_pattern_avoided": "避免直接将手表平躺在廉价黑色海绵凹槽里。"
+    },
+    {
+      "id": "I02-012",
+      "rank": 12,
+      "project_name": "Xiaomi Mi 10 National Style Edition Gift Set",
+      "brand": "Xiaomi",
+      "studio_or_designer": "Xiaomi Design Studio",
+      "source_platform": "iF Design Award",
+      "year_or_award": "iF Design Award Winner",
+      "region": "中国",
+      "box_structure": "国风黑金礼盒多格分层箱",
+      "style_archetype": "国风礼赠文创限定风",
+      "palette": {
+        "ground_hex": "#151517",
+        "secondary_hex": "#2C2B28",
+        "accent_hex": "#C8A45C",
+        "ink_hex": "#F4EFE6",
+        "ratio": "66:18:10:6"
+      },
+      "typography": {
+        "hierarchy": "现代重构宋体/无衬线 + 金色图形",
+        "font_style": "新中式现代衬线混排",
+        "scale_ratio": "1:0.46:0.24"
+      },
+      "layout": {
+        "grid_type": "东方中轴礼序九宫格",
+        "whitespace_pct": 52,
+        "focal_pct": 36,
+        "margin_pct": 9
+      },
+      "hero_visual": "全黑沉稳底色承载克制国风线描与烫金图案，收纳手机、丝巾、木梳组成跨界文创礼遇",
+      "craft_materials": [
+        "重磅黑芯艺术纸",
+        "精雕烫哑金工艺",
+        "分层绒感礼盒内胆",
+        "中式书页折卡"
+      ],
+      "aesthetic_takeaway": "国潮科技礼盒的高级解法是“黑底克制线金”，绝非红黄大花高饱和堆砌。",
+      "anti_pattern_avoided": "避免廉价大红大黄龙凤满版贴图破坏数码科技感。"
+    },
+    {
+      "id": "I02-013",
+      "rank": 13,
+      "project_name": "Xiaomi Mi 10 Youth Edition Interactive Emoji Box",
+      "brand": "Xiaomi",
+      "studio_or_designer": "Xiaomi Design Studio",
+      "source_platform": "iF Design Award",
+      "year_or_award": "iF Design Award Winner",
+      "region": "中国",
+      "box_structure": "互动面具复用彩绘硬盒",
+      "style_archetype": "建筑感几何色块极简风",
+      "palette": {
+        "ground_hex": "#FFF05A",
+        "secondary_hex": "#222222",
+        "accent_hex": "#FF6B6B",
+        "ink_hex": "#181818",
+        "ratio": "62:20:12:6"
+      },
+      "typography": {
+        "hierarchy": "夸张趣味符号 / 边缘极简品牌标",
+        "font_style": "活力粗黑无衬线",
+        "scale_ratio": "1:0.50:0.26"
+      },
+      "layout": {
+        "grid_type": "情绪表情大画幅满版构图",
+        "whitespace_pct": 45,
+        "focal_pct": 42,
+        "margin_pct": 7
+      },
+      "hero_visual": "盒面直接印制可撕取或举脸互动的Emoji表情，摇身变为年轻用户的自拍道具",
+      "craft_materials": [
+        "环保白卡满版专色",
+        "哑光耐指纹油墨",
+        "可再利用纸质手柄位",
+        "纸浆内托"
+      ],
+      "aesthetic_takeaway": "把青年版手机包装变成社交货币与趣味面具，极大提升Z世代主动传播欲望。",
+      "anti_pattern_avoided": "避免给青春线套用沉闷老气的商务深黑盒子。"
+    },
+    {
+      "id": "I02-014",
+      "rank": 14,
+      "project_name": "Honor V8 VR-Convertible Smartphone Packaging",
+      "brand": "Honor",
+      "studio_or_designer": "Honor Design Team",
+      "source_platform": "iF Design Award",
+      "year_or_award": "iF Design Award Winner",
+      "region": "中国",
+      "box_structure": "可变身简易VR眼镜的双功能折叠手机盒",
+      "style_archetype": "光学折纸结构机关风",
+      "palette": {
+        "ground_hex": "#1B1E24",
+        "secondary_hex": "#333945",
+        "accent_hex": "#00A1E0",
+        "ink_hex": "#F2F5F8",
+        "ratio": "66:22:6:6"
+      },
+      "typography": {
+        "hierarchy": "清晰步骤折叠线稿 / 科技蓝标",
+        "font_style": "现代几何无衬线",
+        "scale_ratio": "1:0.46:0.24"
+      },
+      "layout": {
+        "grid_type": "功能转换导向图解网格",
+        "whitespace_pct": 50,
+        "focal_pct": 38,
+        "margin_pct": 8
+      },
+      "hero_visual": "内置非球面镜片卡槽，手机盒本身经三步翻折即化身为Google Cardboard式VR头显",
+      "craft_materials": [
+        "加厚硬挺灰板纸",
+        "内置光学菲涅尔镜片位",
+        "精准折痕模切",
+        "耐磨哑膜"
+      ],
+      "aesthetic_takeaway": "结构创新的终极形态是“消除包装垃圾”——盒子本身即第二件好玩硬件。",
+      "anti_pattern_avoided": "避免额外附送独立廉价VR纸盒造成二次包装冗余。"
+    },
+    {
+      "id": "I02-015",
+      "rank": 15,
+      "project_name": "Huawei P8 Book-Style Reusable Packaging",
+      "brand": "Huawei",
+      "studio_or_designer": "Huawei Industrial Design Center",
+      "source_platform": "Good Design Award (G-Mark)",
+      "year_or_award": "Good Design Award Winner",
+      "region": "中国",
+      "box_structure": "半透明套封侧拉书本式收纳盒",
+      "style_archetype": "极致薄型无塑精密风",
+      "palette": {
+        "ground_hex": "#1F1E1C",
+        "secondary_hex": "#DCD7CF",
+        "accent_hex": "#B4925A",
+        "ink_hex": "#F5F3EE",
+        "ratio": "66:22:6:6"
+      },
+      "typography": {
+        "hierarchy": "书脊式竖排P8标识 / 极简外封",
+        "font_style": "典雅现代无衬线",
+        "scale_ratio": "1:0.44:0.22"
+      },
+      "layout": {
+        "grid_type": "精装典籍侧脊居中网格",
+        "whitespace_pct": 62,
+        "focal_pct": 30,
+        "margin_pct": 10
+      },
+      "hero_visual": "智能手机如精装典籍般竖插于抽套之内，坚固材质可留作长期桌面文具/首饰收纳匣",
+      "craft_materials": [
+        "高密压纹黑卡书壳",
+        "半透明磨砂外腰封",
+        "烫哑金书脊标",
+        "模块抽屉内衬"
+      ],
+      "aesthetic_takeaway": "用书本立式拔插重构手机开箱动作，把电子产品塑造成有文化温度的随身藏品。",
+      "anti_pattern_avoided": "避免千篇一律扁平扣盖式结构导致的审美疲劳。"
+    },
+    {
+      "id": "I02-016",
+      "rank": 16,
+      "project_name": "Smartisan M1 Curio-Box Inspired Packaging",
+      "brand": "Smartisan (锤子科技)",
+      "studio_or_designer": "Smartisan Design Team",
+      "source_platform": "iF Design Award",
+      "year_or_award": "iF Design Award Winner",
+      "region": "中国",
+      "box_structure": "仿古多宝格分层抽屉礼盒",
+      "style_archetype": "国风礼赠文创限定风",
+      "palette": {
+        "ground_hex": "#F4F2EE",
+        "secondary_hex": "#DFDBD2",
+        "accent_hex": "#B23A3A",
+        "ink_hex": "#1C1A18",
+        "ratio": "72:18:4:6"
+      },
+      "typography": {
+        "hierarchy": "每层小格极简图标指引（线/充/针）",
+        "font_style": "工整人文无衬线",
+        "scale_ratio": "1:0.40:0.22"
+      },
+      "layout": {
+        "grid_type": "中式多宝格秩序方格网格",
+        "whitespace_pct": 62,
+        "focal_pct": 30,
+        "margin_pct": 9
+      },
+      "hero_visual": "如打开丝绸质感的文玩多宝格，逐层掀开每件配件都有精准坑位与温柔图标提示",
+      "craft_materials": [
+        "丝感触感特种白卡",
+        "精密多宝格纸模分层",
+        "压凸极简图标",
+        "严丝合缝阻尼槽"
+      ],
+      "aesthetic_takeaway": "将中式器物收纳秩序注入科技配件排布，让用户对“被细心对待”产生强烈共鸣。",
+      "anti_pattern_avoided": "避免配件堆叠错乱无序及生硬冰冷塑料隔片。"
+    },
+    {
+      "id": "I02-017",
+      "rank": 17,
+      "project_name": "Moto 360 Cylindrical Molded-Paper Smartwatch Box",
+      "brand": "Motorola",
+      "studio_or_designer": "Motorola Mobility Design Team",
+      "source_platform": "iF Design Award",
+      "year_or_award": "iF Design Award Winner",
+      "region": "美国",
+      "box_structure": "同构圆形纸管表盒 + 模压圆盘底座",
+      "style_archetype": "健康静奢穿戴美学",
+      "palette": {
+        "ground_hex": "#ECEAE6",
+        "secondary_hex": "#2A2A2C",
+        "accent_hex": "#0085C3",
+        "ink_hex": "#1A1A1C",
+        "ratio": "72:18:4:6"
+      },
+      "typography": {
+        "hierarchy": "盒顶居中360极简字标",
+        "font_style": "极简几何无衬线",
+        "scale_ratio": "1:0.44:0.24"
+      },
+      "layout": {
+        "grid_type": "圆形表盘同心对称构图",
+        "whitespace_pct": 64,
+        "focal_pct": 28,
+        "margin_pct": 10
+      },
+      "hero_visual": "完全为经典圆形智能表定制的圆柱纸盒，内附100%可回收模压圆碟托起表盘",
+      "craft_materials": [
+        "高强螺旋纸筒",
+        "可回收模压纸纤维碟",
+        "哑光白包纸",
+        "压凹标志"
+      ],
+      "aesthetic_takeaway": "当表盘形态构成最大卖点时，圆柱盒体就是最诚实且最具辨识度的视觉延伸。",
+      "anti_pattern_avoided": "避免将圆形腕表塞入平庸大方形通用手机配件盒。"
+    },
+    {
+      "id": "I02-018",
+      "rank": 18,
+      "project_name": "NEOLOG OS Donut-Shaped Stackable Watch Packaging",
+      "brand": "NEOLOG",
+      "studio_or_designer": "NEOLOG Design Team",
+      "source_platform": "iF Design Award",
+      "year_or_award": "iF Design Award Winner",
+      "region": "德国",
+      "box_structure": "无泡棉甜甜圈可堆叠纸芯圆盒",
+      "style_archetype": "建筑感几何色块极简风",
+      "palette": {
+        "ground_hex": "#222326",
+        "secondary_hex": "#E6E6E2",
+        "accent_hex": "#D94E28",
+        "ink_hex": "#F5F5F2",
+        "ratio": "64:24:6:6"
+      },
+      "typography": {
+        "hierarchy": "沿圆环外径排版时间刻度字",
+        "font_style": "包豪斯几何无衬线",
+        "scale_ratio": "1:0.46:0.24"
+      },
+      "layout": {
+        "grid_type": "环形径向对称构图",
+        "whitespace_pct": 58,
+        "focal_pct": 34,
+        "margin_pct": 8
+      },
+      "hero_visual": "手表表带直接环套在中空纸圆柱芯上，既无泡沫塑料又可将多个表盒像积木般稳定堆叠",
+      "craft_materials": [
+        "单材模压瓦楞/硬卡纸",
+        "零泡沫塑料缓冲",
+        "可嵌套堆叠卡槽",
+        "哑光环保油墨"
+      ],
+      "aesthetic_takeaway": "将包装结构兼顾零售展示堆叠逻辑与无塑减震，是典型的德系工业理性典范。",
+      "anti_pattern_avoided": "避免依赖黑色发泡表枕固定表带。"
+    },
+    {
+      "id": "I02-019",
+      "rank": 19,
+      "project_name": "Festina Profundo Water-Pac Diver Watch Packaging",
+      "brand": "Festina",
+      "studio_or_designer": "Festina Uhren Design Team",
+      "source_platform": "iF Design Award",
+      "year_or_award": "iF Gold Award",
+      "region": "德国/瑞士",
+      "box_structure": "注满蒸馏水的透明水袋式防水展示包装",
+      "style_archetype": "硬核运动户外工具风",
+      "palette": {
+        "ground_hex": "#E8F4FA",
+        "secondary_hex": "#1B4965",
+        "accent_hex": "#FF6B00",
+        "ink_hex": "#0F293A",
+        "ratio": "64:22:8:6"
+      },
+      "typography": {
+        "hierarchy": "极简防水深度标（200M）/ 简洁品牌名",
+        "font_style": "工业工具无衬线",
+        "scale_ratio": "1:0.50:0.26"
+      },
+      "layout": {
+        "grid_type": "水中悬浮居中视觉焦点",
+        "whitespace_pct": 56,
+        "focal_pct": 38,
+        "margin_pct": 8
+      },
+      "hero_visual": "直接将防水腕表密封浸泡在注满蒸馏水的透明展示袋内销售，用物理事实秒杀文字参数",
+      "craft_materials": [
+        "高透医疗级柔性水袋",
+        "蒸馏水密封介质",
+        "橙色警示封条",
+        "挂钩零售卡头"
+      ],
+      "aesthetic_takeaway": "证明产品性能最震撼的包装永远是“直接让你看到极限测试正在发生”。",
+      "anti_pattern_avoided": "避免只用口头印刷“IP68/200M防水”图标而缺乏信任冲击。"
+    },
+    {
+      "id": "I02-020",
+      "rank": 20,
+      "project_name": "Samsung Galaxy Watch4 & Buds2 Maison Kitsuné Packaging",
+      "brand": "Samsung",
+      "studio_or_designer": "Samsung & Maison Kitsuné",
+      "source_platform": "iF Design Award",
+      "year_or_award": "iF Design Award Winner",
+      "region": "韩国/法国",
+      "box_structure": "双品联名星系叙事翻盖礼盒",
+      "style_archetype": "时尚奢品跨界联名风",
+      "palette": {
+        "ground_hex": "#C8BFA8",
+        "secondary_hex": "#1F2630",
+        "accent_hex": "#D87D56",
+        "ink_hex": "#181A1F",
+        "ratio": "64:22:8:6"
+      },
+      "typography": {
+        "hierarchy": "双品牌联合字标 / 萌趣小狐狸星辰标",
+        "font_style": "法式轻盈现代无衬线",
+        "scale_ratio": "1:0.44:0.24"
+      },
+      "layout": {
+        "grid_type": "插画双品对称礼盒网格",
+        "whitespace_pct": 52,
+        "focal_pct": 36,
+        "margin_pct": 9
+      },
+      "hero_visual": "月岩米色配午夜蓝星辰，将手表与耳机统筹进统一的法式音乐时装宇宙礼盒之中",
+      "craft_materials": [
+        "特种棉感哑光卡纸",
+        "小狐狸压凸烫金",
+        "分层双产品托盘",
+        "定制NFC互动卡"
+      ],
+      "aesthetic_takeaway": "穿戴全家桶联名时，统一礼盒配色和角色IP比分开塞进两个独立原装盒更具礼品溢价。",
+      "anti_pattern_avoided": "避免两款产品外盒简单捆绑缠绕腰封敷衍联名。"
+    },
+    {
+      "id": "I02-021",
+      "rank": 21,
+      "project_name": "Fitbit Sustainable Wearable Packaging System",
+      "brand": "Fitbit",
+      "studio_or_designer": "Fitbit / Google Design Team",
+      "source_platform": "iF Design Award / IDSA IDEA",
+      "year_or_award": "iF & IDEA Packaging Winner",
+      "region": "美国",
+      "box_structure": "全纸基抽屉滑套 + 无塑表带挂卡",
+      "style_archetype": "健康静奢穿戴美学",
+      "palette": {
+        "ground_hex": "#F5F6F5",
+        "secondary_hex": "#DCE8E5",
+        "accent_hex": "#00B0B9",
+        "ink_hex": "#1E2A2B",
+        "ratio": "72:16:6:6"
+      },
+      "typography": {
+        "hierarchy": "清晰健康符号 + 温润品牌青标",
+        "font_style": "友好人文无衬线",
+        "scale_ratio": "1:0.45:0.25"
+      },
+      "layout": {
+        "grid_type": "清爽呼吸感居中布局",
+        "whitespace_pct": 62,
+        "focal_pct": 30,
+        "margin_pct": 9
+      },
+      "hero_visual": "大幅降低塑材比重，以清爽湖青点缀干净白底传达轻量健康运动生活方式",
+      "craft_materials": [
+        "FSC认证再生纤维卡纸",
+        "纸质挂钩",
+        "大豆油墨印刷",
+        "模压纸纤维表托"
+      ],
+      "aesthetic_takeaway": "健康穿戴设备需要“干净轻盈无负担”的色彩氛围，湖青与米白是极佳信任配色。",
+      "anti_pattern_avoided": "避免沉重冰冷的硬核黑底运动表盒吓退普通轻健身人群。"
+    },
+    {
+      "id": "I02-022",
+      "rank": 22,
+      "project_name": "HTC Lighten Bagasse & Bamboo Smartphone Package",
+      "brand": "HTC",
+      "studio_or_designer": "HTC Design Team",
+      "source_platform": "iF Design Award",
+      "year_or_award": "iF Design Award Winner",
+      "region": "中国台湾",
+      "box_structure": "甘蔗渣+竹浆超轻圆角环保纸壳",
+      "style_archetype": "温润环保棉浆米风",
+      "palette": {
+        "ground_hex": "#DED7C9",
+        "secondary_hex": "#C2B9A7",
+        "accent_hex": "#69B34C",
+        "ink_hex": "#26231F",
+        "ratio": "74:16:5:5"
+      },
+      "typography": {
+        "hierarchy": "正面单色压凹品牌标 / 极简侧面字",
+        "font_style": "简洁圆润无衬线",
+        "scale_ratio": "1:0.42:0.22"
+      },
+      "layout": {
+        "grid_type": "极简圆角单块构图",
+        "whitespace_pct": 70,
+        "focal_pct": 24,
+        "margin_pct": 11
+      },
+      "hero_visual": "采用可再生竹纤维与甘蔗渣压制的鹅卵石质感盒壳，大幅减轻体积与运输碳足迹",
+      "craft_materials": [
+        "90%甘蔗渣与竹浆模塑",
+        "零油墨盲压字标",
+        "天然材质圆角壳体",
+        "无塑扣合"
+      ],
+      "aesthetic_takeaway": "最早践行“农业副产物（竹蔗）变精密3C包装”的先锋之一，天然肌理自带温润治愈感。",
+      "anti_pattern_avoided": "避免大面积深色覆膜彩印抵消材料本身的环保价值。"
+    },
+    {
+      "id": "I02-023",
+      "rank": 23,
+      "project_name": "LG G2 Human-Centric Soy Ink Phone Package",
+      "brand": "LG",
+      "studio_or_designer": "LG Electronics Design Team",
+      "source_platform": "iF Design Award",
+      "year_or_award": "iF Design Award Winner",
+      "region": "韩国",
+      "box_structure": "可复用内格环保大豆油墨纸盒",
+      "style_archetype": "温润环保棉浆米风",
+      "palette": {
+        "ground_hex": "#EAE6DD",
+        "secondary_hex": "#C7C0B3",
+        "accent_hex": "#A50034",
+        "ink_hex": "#1D1B18",
+        "ratio": "72:18:4:6"
+      },
+      "typography": {
+        "hierarchy": "极简细字居中 / 手绘质感图标",
+        "font_style": "人文无衬线体",
+        "scale_ratio": "1:0.44:0.24"
+      },
+      "layout": {
+        "grid_type": "温暖平衡中轴网格",
+        "whitespace_pct": 64,
+        "focal_pct": 28,
+        "margin_pct": 10
+      },
+      "hero_visual": "刻意弱化冰冷科技感，借用模拟纸本纹理与大豆油墨营造可亲近的日常手账气质",
+      "craft_materials": [
+        "再生非涂布环保纸",
+        "大豆油墨印刷",
+        "可二次利用分格内盒",
+        "纸质易撕封"
+      ],
+      "aesthetic_takeaway": "在参数内卷的时代，以“拟真手账人文感”营造差异化好感仍是非常有效的策略。",
+      "anti_pattern_avoided": "避免过分炫技的冷白科技高反光质感。"
+    },
+    {
+      "id": "I02-024",
+      "rank": 24,
+      "project_name": "OPPO Serialised Unified Packaging Design System",
+      "brand": "OPPO",
+      "studio_or_designer": "OPPO Design Center",
+      "source_platform": "iF Design Award",
+      "year_or_award": "iF Design Award Winner",
+      "region": "中国",
+      "box_structure": "系列化统一模数天地盖硬盒",
+      "style_archetype": "建筑感几何色块极简风",
+      "palette": {
+        "ground_hex": "#F4F5F6",
+        "secondary_hex": "#D5DADF",
+        "accent_hex": "#046A38",
+        "ink_hex": "#1A1D20",
+        "ratio": "72:16:6:6"
+      },
+      "typography": {
+        "hierarchy": "定制OPPO Sans大号型号 / 右下标志绿标",
+        "font_style": "OPPO Sans",
+        "scale_ratio": "1:0.46:0.24"
+      },
+      "layout": {
+        "grid_type": "12列跨系列严格模数网格",
+        "whitespace_pct": 62,
+        "focal_pct": 30,
+        "margin_pct": 9
+      },
+      "hero_visual": "以单一数学网格统管入门到旗舰Find系列全系盒面排版，品牌识别秩序高度统一",
+      "craft_materials": [
+        "FSC认证哑光白卡",
+        "局部哑油对比",
+        "OPPO专色森林绿烫印",
+        "再生纸内衬"
+      ],
+      "aesthetic_takeaway": "大规模消费电子品牌的核心包装竞争力在于“可复用的设计系统”而非单点爆款。",
+      "anti_pattern_avoided": "避免不同系列之间字体、位置与留白比例完全割裂。"
+    },
+    {
+      "id": "I02-025",
+      "rank": 25,
+      "project_name": "Nothing Phone (2) Ultra-Flat Tear-Tab Packaging",
+      "brand": "Nothing",
+      "studio_or_designer": "Nothing London Design Studio",
+      "source_platform": "Red Dot / Good Design Award",
+      "year_or_award": "2023 Red Dot & G-Mark Winner",
+      "region": "英国",
+      "box_structure": "极薄撕拉式套封天地盖 + 全纸内托",
+      "style_archetype": "建筑感几何色块极简风",
+      "palette": {
+        "ground_hex": "#F2F2F0",
+        "secondary_hex": "#1B1B1D",
+        "accent_hex": "#D71920",
+        "ink_hex": "#141414",
+        "ratio": "72:18:4:6"
+      },
+      "typography": {
+        "hierarchy": "点阵Glyph微距图案 / 等宽工程注记",
+        "font_style": "Ndot点阵体 + 等宽无衬线",
+        "scale_ratio": "1:0.42:0.22"
+      },
+      "layout": {
+        "grid_type": "透明机背等比测绘网格",
+        "whitespace_pct": 58,
+        "focal_pct": 34,
+        "margin_pct": 8
+      },
+      "hero_visual": "将透明机身背面LED灯带与螺丝位置等比例呈现在极简灰白盒面，一眼即辨Nothing基因",
+      "craft_materials": [
+        "FSC再生纸板",
+        "一次性撕拉破坏性防盗条",
+        "局部UV亮面玻璃质感",
+        "零塑料内胆"
+      ],
+      "aesthetic_takeaway": "把硬件独有的工业纹理（Glyph灯带）直接搬上盒面成为图形语言，是最强视觉护城河。",
+      "anti_pattern_avoided": "避免堆砌参数卖点破坏透明机背的机械纯粹美感。"
+    },
+    {
+      "id": "I02-026",
+      "rank": 26,
+      "project_name": "Nokia Sustainable Fiber-Based Packaging System",
+      "brand": "Nokia",
+      "studio_or_designer": "Nokia Design Team",
+      "source_platform": "Red Dot Design Award",
+      "year_or_award": "Red Dot: Best of the Best",
+      "region": "芬兰",
+      "box_structure": "100%再生纤维折构防震无塑系统",
+      "style_archetype": "温润环保棉浆米风",
+      "palette": {
+        "ground_hex": "#CFC6B8",
+        "secondary_hex": "#A99F8F",
+        "accent_hex": "#124191",
+        "ink_hex": "#1A1917",
+        "ratio": "72:16:6:6"
+      },
+      "typography": {
+        "hierarchy": "极简蓝色NOKIA / 清晰结构回收标",
+        "font_style": "经典北欧几何无衬线",
+        "scale_ratio": "1:0.46:0.26"
+      },
+      "layout": {
+        "grid_type": "功能清晰模块化网格",
+        "whitespace_pct": 58,
+        "focal_pct": 30,
+        "margin_pct": 9
+      },
+      "hero_visual": "彻底淘汰塑料与泡沫缓冲，以高强再生纤维结构通过严苛跌落测试，获得红点至尊奖",
+      "craft_materials": [
+        "100%再生纸纤维",
+        "无塑料缓冲折卡",
+        "诺基亚蓝环保水性墨",
+        "免胶锁扣"
+      ],
+      "aesthetic_takeaway": "工程可靠性与极致环保可以完全兼得，红点至尊奖高度垂青体系化减塑创新。",
+      "anti_pattern_avoided": "避免使用复合泡沫与不可回收镀膜卡纸。"
+    },
+    {
+      "id": "I02-027",
+      "rank": 27,
+      "project_name": "Shaaimu Smartwatch FitPro Vibrant Retail Packaging",
+      "brand": "Shaaimu",
+      "studio_or_designer": "Independent Agency Featured",
+      "source_platform": "Packaging of the World",
+      "year_or_award": "Packaging of the World Featured",
+      "region": "国际",
+      "box_structure": "硬质天地盖 + 精工局部UV表盘凸印",
+      "style_archetype": "时尚奢品跨界联名风",
+      "palette": {
+        "ground_hex": "#1B2130",
+        "secondary_hex": "#2E3A54",
+        "accent_hex": "#FF6B4A",
+        "ink_hex": "#F5F7FA",
+        "ratio": "64:20:10:6"
+      },
+      "typography": {
+        "hierarchy": "粗体年轻字标 / 烫银运动卖点微标",
+        "font_style": "现代动感无衬线",
+        "scale_ratio": "1:0.46:0.25"
+      },
+      "layout": {
+        "grid_type": "活力斜角撞色锚点网格",
+        "whitespace_pct": 48,
+        "focal_pct": 40,
+        "margin_pct": 8
+      },
+      "hero_visual": "通过撞色珊瑚橙、烫银字母与局部高光UV击凸，打破大众智能手表包装的沉闷平庸",
+      "craft_materials": [
+        "哑光特种纸",
+        "选择性击凸压纹",
+        "烫亮银工艺",
+        "局部光油UV"
+      ],
+      "aesthetic_takeaway": "中端大众手表可通过“哑底+精密烫银+一点亮色”快速拉升零售货架第一眼价值感。",
+      "anti_pattern_avoided": "避免过度廉价亮膜和低分辨率手表表盘效果图。"
+    },
+    {
+      "id": "I02-028",
+      "rank": 28,
+      "project_name": "Blink Watch Lifestyle Digital-Print Cardboard Box",
+      "brand": "Blink Watch",
+      "studio_or_designer": "Derrick Lin & Nikhil Bapna",
+      "source_platform": "Packaging of the World",
+      "year_or_award": "Packaging of the World Featured",
+      "region": "美国/印度",
+      "box_structure": "数码直印折纸抽拉盒",
+      "style_archetype": "建筑感几何色块极简风",
+      "palette": {
+        "ground_hex": "#F4F1EA",
+        "secondary_hex": "#2B2D30",
+        "accent_hex": "#E05A47",
+        "ink_hex": "#1C1C1E",
+        "ratio": "68:20:6:6"
+      },
+      "typography": {
+        "hierarchy": "干净居中表盘图形 / 细体副标",
+        "font_style": "现代简约几何无衬线",
+        "scale_ratio": "1:0.44:0.24"
+      },
+      "layout": {
+        "grid_type": "轻盈留白几何居中",
+        "whitespace_pct": 62,
+        "focal_pct": 30,
+        "margin_pct": 10
+      },
+      "hero_visual": "告别繁琐表盒工艺，用高质感数码直印与精巧折纸卡槽呈现轻松年轻的日常佩戴感",
+      "craft_materials": [
+        "环保再生白卡",
+        "高精度环保数码直印",
+        "单纸卡扣结构",
+        "哑面触感"
+      ],
+      "aesthetic_takeaway": "轻量化生活方式手表适合做减法，让小巧精致的折纸卡盒本身成为环保态度表达。",
+      "anti_pattern_avoided": "避免过渡仿奢华重磅皮箱包装造成的成本与环保浪费。"
+    },
+    {
+      "id": "I02-029",
+      "rank": 29,
+      "project_name": "Sprint, Boost & Virgin Mobile Modular Telecom Packaging",
+      "brand": "Sprint / Boost / Virgin Mobile",
+      "studio_or_designer": "swerve, inc.",
+      "source_platform": "Packaging of the World",
+      "year_or_award": "Packaging of the World Featured",
+      "region": "美国",
+      "box_structure": "跨品牌统一模数纸板托盘系统",
+      "style_archetype": "建筑感几何色块极简风",
+      "palette": {
+        "ground_hex": "#F6F6F6",
+        "secondary_hex": "#232323",
+        "accent_hex": "#FFDD00",
+        "ink_hex": "#141414",
+        "ratio": "64:20:10:6"
+      },
+      "typography": {
+        "hierarchy": "清晰运营商色带区分 / 右下统一参数区",
+        "font_style": "紧凑高可读无衬线",
+        "scale_ratio": "1:0.46:0.24"
+      },
+      "layout": {
+        "grid_type": "跨SKU标准化货架网格",
+        "whitespace_pct": 48,
+        "focal_pct": 38,
+        "margin_pct": 7
+      },
+      "hero_visual": "用一套通用内部折纸托盘适配数十款不同尺寸手机，实现多品牌大规模环保降本",
+      "craft_materials": [
+        "统一模数再生白卡",
+        "可调节折纸内托",
+        "专色黄/红/黑区分",
+        "零售防盗挂孔"
+      ],
+      "aesthetic_takeaway": "面向运营商渠道海SKU时，结构平台化+色带区分是兼顾审美秩序与供应链成本的最佳解。",
+      "anti_pattern_avoided": "避免每款新机型重新开一套塑料吸塑模造成巨大废料。"
+    },
+    {
+      "id": "I02-030",
+      "rank": 30,
+      "project_name": "Senior-Friendly Layered Reveal Smartphone Packaging",
+      "brand": "Concept / Elderly Tech",
+      "studio_or_designer": "Featured Packaging Designer",
+      "source_platform": "Packaging of the World",
+      "year_or_award": "Packaging of the World Featured",
+      "region": "国际",
+      "box_structure": "阶梯渐进式大字指引纸浆礼盒",
+      "style_archetype": "温润环保棉浆米风",
+      "palette": {
+        "ground_hex": "#F3EFE8",
+        "secondary_hex": "#D8D0C3",
+        "accent_hex": "#2B6CB0",
+        "ink_hex": "#1A1A1A",
+        "ratio": "72:16:6:6"
+      },
+      "typography": {
+        "hierarchy": "高对比超大步骤数字（1-2-3）+ 温和提示",
+        "font_style": "高可读圆润无障碍字体",
+        "scale_ratio": "1:0.60:0.35"
+      },
+      "layout": {
+        "grid_type": "顺向线性步骤拆解网格",
+        "whitespace_pct": 60,
+        "focal_pct": 32,
+        "margin_pct": 10
+      },
+      "hero_visual": "每揭开一层纸板只出现一个组件与超大号使用步骤，彻底消除银发用户拆箱科技焦虑",
+      "craft_materials": [
+        "环保模压纸浆内托",
+        "大指槽易提拉拉舌",
+        "高对比度哑光墨",
+        "零尖锐塑料边角"
+      ],
+      "aesthetic_takeaway": "真正的包容性设计不仅体现在UI，更从拆箱第一步的“易抓握、低认知负荷”开始。",
+      "anti_pattern_avoided": "避免紧致过头需大力晃动且字号如蚁虫般细小的极简盒子。"
+    },
+    {
+      "id": "I02-031",
+      "rank": 31,
+      "project_name": "Oura Ring Gen 3 / 4 Minimalist Jewelry-Box Packaging",
+      "brand": "Oura",
+      "studio_or_designer": "Oura Design Team",
+      "source_platform": "Red Dot / Behance",
+      "year_or_award": "2022-2024 健康穿戴美学标杆",
+      "region": "芬兰",
+      "box_structure": "正方珠宝盒翻盖结构 + 精密环形底座",
+      "style_archetype": "健康静奢穿戴美学",
+      "palette": {
+        "ground_hex": "#1B1A19",
+        "secondary_hex": "#302D2A",
+        "accent_hex": "#C4A87C",
+        "ink_hex": "#F4F1EB",
+        "ratio": "70:18:6:6"
+      },
+      "typography": {
+        "hierarchy": "顶部极细ŌURA字标 / 绝对留白",
+        "font_style": "高冷优雅无衬线",
+        "scale_ratio": "1:0.38:0.20"
+      },
+      "layout": {
+        "grid_type": "珠宝戒盒居中极简构图",
+        "whitespace_pct": 72,
+        "focal_pct": 22,
+        "margin_pct": 13
+      },
+      "hero_visual": "以高级婚戒盒般的庄重开启方式展示钛金属智能指环，配独立精致尺码测试套件盒",
+      "craft_materials": [
+        "细纹触感特种黑卡",
+        "哑香槟金微烫",
+        "模压纸纤维指环托",
+        "磁吸翻盖"
+      ],
+      "aesthetic_takeaway": "智能指环彻底摆脱了医疗传感器气息，靠珠宝盒尺寸与静奢配色建立高溢价认同。",
+      "anti_pattern_avoided": "避免把智能戒指放进冰冷医用白色药盒风容器。"
+    },
+    {
+      "id": "I02-032",
+      "rank": 32,
+      "project_name": "WHOOP 4.0 Recovery Band Matte Box Packaging",
+      "brand": "WHOOP",
+      "studio_or_designer": "WHOOP Design Studio",
+      "source_platform": "Behance / Industry Benchmark",
+      "year_or_award": "2022-2024 专业运动穿戴标杆",
+      "region": "美国",
+      "box_structure": "窄长抽屉礼盒 + 织物表带平铺卡槽",
+      "style_archetype": "硬核运动户外工具风",
+      "palette": {
+        "ground_hex": "#111214",
+        "secondary_hex": "#24262B",
+        "accent_hex": "#00F19F",
+        "ink_hex": "#F5F7F6",
+        "ratio": "70:20:4:6"
+      },
+      "typography": {
+        "hierarchy": "极简全大写WHOOP / 底部数据线条",
+        "font_style": "硬朗等宽几何体",
+        "scale_ratio": "1:0.42:0.22"
+      },
+      "layout": {
+        "grid_type": "精密仪表盘横向对称网格",
+        "whitespace_pct": 60,
+        "focal_pct": 30,
+        "margin_pct": 10
+      },
+      "hero_visual": "全黑哑面盒内仅一线霓虹青绿数据微光，呼应App内精准恢复力与HRV生物数据仪表感",
+      "craft_materials": [
+        "全黑染芯触感纸",
+        "局部UV亮黑底纹",
+        "再生纸卡槽固定",
+        "荧光绿点缀内衬"
+      ],
+      "aesthetic_takeaway": "把App内的核心视觉色彩（数据绿）克制地藏在内盒抽拉边缘，形成极强软硬一体心智。",
+      "anti_pattern_avoided": "避免过度堆积跑步照片削弱精英运动员专属感。"
+    },
+    {
+      "id": "I02-033",
+      "rank": 33,
+      "project_name": "Garmin Fenix 8 / Epix Adventure Watch Packaging",
+      "brand": "Garmin",
+      "studio_or_designer": "Garmin Industrial Design Team",
+      "source_platform": "Industry Benchmark",
+      "year_or_award": "2023-2024 户外旗舰腕表标杆",
+      "region": "美国",
+      "box_structure": "正方形灰黑双层硬质立方盒",
+      "style_archetype": "硬核运动户外工具风",
+      "palette": {
+        "ground_hex": "#232528",
+        "secondary_hex": "#3C3F45",
+        "accent_hex": "#007CC3",
+        "ink_hex": "#F2F4F7",
+        "ratio": "68:20:6:6"
+      },
+      "typography": {
+        "hierarchy": "经典Garmin蓝三角标 / 清晰型号大字",
+        "font_style": "坚固几何无衬线",
+        "scale_ratio": "1:0.46:0.25"
+      },
+      "layout": {
+        "grid_type": "方正稳固四面功能网格",
+        "whitespace_pct": 52,
+        "focal_pct": 36,
+        "margin_pct": 8
+      },
+      "hero_visual": "高克重深灰硬盒搭配等高线暗纹与手表正面高反差精修图，彰显极限探索专业可靠度",
+      "craft_materials": [
+        "加厚环保灰板纸",
+        "哑光地形等高线UV",
+        "精密纸基内胆托",
+        "简洁充电线仓"
+      ],
+      "aesthetic_takeaway": "等高线微弱暗纹是户外穿戴包装的绝佳母题，低调且极富地理探索语义。",
+      "anti_pattern_avoided": "避免过多红黄警示条削弱高端钛合金户外表价值感。"
+    },
+    {
+      "id": "I02-034",
+      "rank": 34,
+      "project_name": "DJI Osmo Pocket 3 / Mini 4 Pro Minimalist Packaging",
+      "brand": "DJI (大疆)",
+      "studio_or_designer": "DJI Industrial Design Center",
+      "source_platform": "Red Dot / ZCOOL 站酷",
+      "year_or_award": "2023-2024 影像硬件标杆",
+      "region": "中国",
+      "box_structure": "紧凑型高精度白盒 + 内置模块化分格",
+      "style_archetype": "极致薄型无塑精密风",
+      "palette": {
+        "ground_hex": "#F5F5F4",
+        "secondary_hex": "#DFDFE0",
+        "accent_hex": "#1B1B1D",
+        "ink_hex": "#18181A",
+        "ratio": "74:16:5:5"
+      },
+      "typography": {
+        "hierarchy": "左上微标dji / 居中纯净云台相机主图",
+        "font_style": "冷峻工程无衬线",
+        "scale_ratio": "1:0.44:0.24"
+      },
+      "layout": {
+        "grid_type": "绝对冷静工业居中网格",
+        "whitespace_pct": 62,
+        "focal_pct": 32,
+        "margin_pct": 10
+      },
+      "hero_visual": "以几乎零装饰的纯白纸盒配合极锐利产品工业摄影，将云台微机械结构美感放到最大",
+      "craft_materials": [
+        "FSC认证哑光白卡",
+        "精密环保纸浆内胆",
+        "局部光油UV突出镜头",
+        "一次性纸封条"
+      ],
+      "aesthetic_takeaway": "顶级影像硬件不需要花哨风景样本，干净白底上锐利镜头反光就是最具说服力的视觉。",
+      "anti_pattern_avoided": "避免满版堆砌4K/120fps与各种山川实拍拼贴图。"
+    },
+    {
+      "id": "I02-035",
+      "rank": 35,
+      "project_name": "Insta360 X4 / GO 3S Action Camera Packaging",
+      "brand": "Insta360 (影石)",
+      "studio_or_designer": "Insta360 Design Team",
+      "source_platform": "Red Dot / ZCOOL 站酷",
+      "year_or_award": "2023-2024 运动影像标杆",
+      "region": "中国",
+      "box_structure": "极简硬质天地盖 + 双侧鲜黄警示抽拉舌",
+      "style_archetype": "硬核运动户外工具风",
+      "palette": {
+        "ground_hex": "#F4F4F2",
+        "secondary_hex": "#1C1C1E",
+        "accent_hex": "#FFD400",
+        "ink_hex": "#161618",
+        "ratio": "68:18:8:6"
+      },
+      "typography": {
+        "hierarchy": "醒目黑黄小标 / 居中产品实拍",
+        "font_style": "活力工业无衬线",
+        "scale_ratio": "1:0.46:0.25"
+      },
+      "layout": {
+        "grid_type": "极简动势锚点网格",
+        "whitespace_pct": 58,
+        "focal_pct": 34,
+        "margin_pct": 9
+      },
+      "hero_visual": "干净白盒内藏高饱和亮黄提手与导引内卡，营造运动影像品牌的年轻热血反差",
+      "craft_materials": [
+        "哑光环保白卡",
+        "局部高光镜片UV",
+        "明黄专色内衬卡",
+        "全纸基防撞内托"
+      ],
+      "aesthetic_takeaway": "外冷（纯白）内热（明黄）的开箱反差策略，兼顾陈列洁净与拆箱惊喜感。",
+      "anti_pattern_avoided": "避免外盒大红大黄满版炸裂导致视觉疲劳。"
+    },
+    {
+      "id": "I02-036",
+      "rank": 36,
+      "project_name": "GoPro HERO13 Black Sustainable Retail Packaging",
+      "brand": "GoPro",
+      "studio_or_designer": "GoPro Design Team",
+      "source_platform": "Industry Benchmark",
+      "year_or_award": "2023-2024 无塑运动相机转型标杆",
+      "region": "美国",
+      "box_structure": "无塑透明展示罩替换后的全纸基提拉盒",
+      "style_archetype": "硬核运动户外工具风",
+      "palette": {
+        "ground_hex": "#1B1E22",
+        "secondary_hex": "#F2F4F6",
+        "accent_hex": "#009FDF",
+        "ink_hex": "#FFFFFF",
+        "ratio": "60:26:8:6"
+      },
+      "typography": {
+        "hierarchy": "标志性GoPro蓝灰四格标 / 户外高对比图",
+        "font_style": "硬朗运动无衬线",
+        "scale_ratio": "1:0.48:0.26"
+      },
+      "layout": {
+        "grid_type": "零售挂墙高识别切分网格",
+        "whitespace_pct": 46,
+        "focal_pct": 42,
+        "margin_pct": 7
+      },
+      "hero_visual": "告别经典透明亚克力陈列棺材盒，以全纸质防震结构大幅减少单机塑料排放",
+      "craft_materials": [
+        "100%无塑FSC再生纸",
+        "环保纸纤维防震托",
+        "大豆油墨印刷",
+        "高强瓦楞吊卡"
+      ],
+      "aesthetic_takeaway": "哪怕拥有极具历史辨识度的旧塑料盒，顺应全球减塑浪潮果断革新依然赢得口碑。",
+      "anti_pattern_avoided": "避免继续使用沉重难拆的透明亚克力陈列硬壳。"
+    },
+    {
+      "id": "I02-037",
+      "rank": 37,
+      "project_name": "Samsung Galaxy S24 Ultra Slim Eco Packaging",
+      "brand": "Samsung",
+      "studio_or_designer": "Samsung Design Team",
+      "source_platform": "Red Dot / Industry Benchmark",
+      "year_or_award": "2024 极简环保旗舰标杆",
+      "region": "韩国",
+      "box_structure": "100%再生纸超薄黑色天地盖",
+      "style_archetype": "极致薄型无塑精密风",
+      "palette": {
+        "ground_hex": "#141416",
+        "secondary_hex": "#28292E",
+        "accent_hex": "#B7A68F",
+        "ink_hex": "#F2F2EE",
+        "ratio": "76:14:5:5"
+      },
+      "typography": {
+        "hierarchy": "正面同色极简轮廓线 / 侧面极细型号",
+        "font_style": "SamsungOne",
+        "scale_ratio": "1:0.40:0.22"
+      },
+      "layout": {
+        "grid_type": "暗黑极简居中轮廓网格",
+        "whitespace_pct": 70,
+        "focal_pct": 26,
+        "margin_pct": 11
+      },
+      "hero_visual": "取消摄影实拍图，仅用一根对应机身SKU钛金属色值的极简轮廓线与S Pen勾勒封面",
+      "craft_materials": [
+        "100%再生环保黑卡",
+        "专色金属细线印刷",
+        "零塑料内托",
+        "大豆油墨"
+      ],
+      "aesthetic_takeaway": "从“实拍图”进化为“同色轮廓线画”，大幅降墨同时赋予旗舰更高级的抽象克制感。",
+      "anti_pattern_avoided": "避免暗黑盒面上印满反光强烈的彩色壁纸手机图。"
+    },
+    {
+      "id": "I02-038",
+      "rank": 38,
+      "project_name": "Xiaomi 14 Ultra Photography Kit Gift Box",
+      "brand": "Xiaomi",
+      "studio_or_designer": "Xiaomi & Leica Co-Engineered",
+      "source_platform": "Red Dot / ZCOOL 站酷",
+      "year_or_award": "2024 影像联名标杆案例",
+      "region": "中国",
+      "box_structure": "相机礼盒式横幅哑黑精装硬盒",
+      "style_archetype": "时尚奢品跨界联名风",
+      "palette": {
+        "ground_hex": "#121212",
+        "secondary_hex": "#292929",
+        "accent_hex": "#E30613",
+        "ink_hex": "#F4F4F4",
+        "ratio": "72:18:4:6"
+      },
+      "typography": {
+        "hierarchy": "左上极简型号 / 右上经典徕卡红标克制点缀",
+        "font_style": "冷静几何无衬线",
+        "scale_ratio": "1:0.42:0.22"
+      },
+      "layout": {
+        "grid_type": "经典旁轴相机比例居中网格",
+        "whitespace_pct": 66,
+        "focal_pct": 28,
+        "margin_pct": 11
+      },
+      "hero_visual": "以细腻压纹黑卡致敬旁轴相机礼盒，仅靠一抹克制红标完成摄影专业感背书",
+      "craft_materials": [
+        "细皮纹触感黑卡",
+        "哑光微浮雕压印",
+        "徕卡红精准丝印",
+        "分格摄影配件纸槽"
+      ],
+      "aesthetic_takeaway": "手机摄影旗舰的包装应向经典相机品牌靠拢：沉稳皮纹黑、零多余噱头、专业配件分层。",
+      "anti_pattern_avoided": "避免满版堆砌“一英寸大底/光圈数值”广告语。"
+    },
+    {
+      "id": "I02-039",
+      "rank": 39,
+      "project_name": "Huawei Mate 60 / XT Ultimate Design Luxury Gift Box",
+      "brand": "Huawei",
+      "studio_or_designer": "Huawei Industrial Design Center",
+      "source_platform": "ZCOOL 站酷 / Industry Benchmark",
+      "year_or_award": "2023-2024 超高端折叠旗舰标杆",
+      "region": "中国",
+      "box_structure": "宽幅多层书型翻盖黑金奢华箱",
+      "style_archetype": "国风礼赠文创限定风",
+      "palette": {
+        "ground_hex": "#111113",
+        "secondary_hex": "#252427",
+        "accent_hex": "#C8A462",
+        "ink_hex": "#F5EFE4",
+        "ratio": "72:18:5:5"
+      },
+      "typography": {
+        "hierarchy": "居中哑金ULTIMATE DESIGN徽标 / 极简留白",
+        "font_style": "典雅几何无衬线",
+        "scale_ratio": "1:0.40:0.22"
+      },
+      "layout": {
+        "grid_type": "宫殿中轴庄严对称网格",
+        "whitespace_pct": 68,
+        "focal_pct": 26,
+        "margin_pct": 12
+      },
+      "hero_visual": "重磅哑光皮纹大黑盒配精密烫金几何八角形徽记，开启呈现三折叠机身与全套定制皮套",
+      "craft_materials": [
+        "高密仿皮纹黑特种纸",
+        "精密立体烫哑金",
+        "绒感分格豪华内胆",
+        "隐藏磁吸双开"
+      ],
+      "aesthetic_takeaway": "超高端商务旗舰依靠比例（宽扁展平）、重量（阻尼阻滞）与材质（细皮纹+哑金）建立尊贵感。",
+      "anti_pattern_avoided": "避免过度浮夸高光金色满铺导致的土豪气。"
+    },
+    {
+      "id": "I02-040",
+      "rank": 40,
+      "project_name": "vivo X100 / X200 Zeiss Flagship Packaging",
+      "brand": "vivo",
+      "studio_or_designer": "vivo Design Team",
+      "source_platform": "Red Dot / ZCOOL 站酷",
+      "year_or_award": "2023-2024 影像旗舰标杆",
+      "region": "中国",
+      "box_structure": "细纹哑光方形礼盒",
+      "style_archetype": "极致薄型无塑精密风",
+      "palette": {
+        "ground_hex": "#1A1B1E",
+        "secondary_hex": "#2E3036",
+        "accent_hex": "#005AA0",
+        "ink_hex": "#F2F3F5",
+        "ratio": "70:20:4:6"
+      },
+      "typography": {
+        "hierarchy": "居中极简同心圆暗纹 / 小号蔡司蓝标",
+        "font_style": "vivo Sans",
+        "scale_ratio": "1:0.42:0.22"
+      },
+      "layout": {
+        "grid_type": "光学镜头同心圆构图",
+        "whitespace_pct": 66,
+        "focal_pct": 28,
+        "margin_pct": 11
+      },
+      "hero_visual": "深灰哑面纸盒以压凹暗纹映射硕大圆形影像模组，仅用一颗克制蔡司小蓝标点睛",
+      "craft_materials": [
+        "细腻拉丝纹特种纸",
+        "同心圆盲压工艺",
+        "专色蓝微标贴印",
+        "环保纸塑托盘"
+      ],
+      "aesthetic_takeaway": "将圆形镜头语言抽象为同心盲压纹，在光影流转中低调陈述光学基因。",
+      "anti_pattern_avoided": "避免正面大字罗列蔡司镀膜与芯片型号。"
+    },
+    {
+      "id": "I02-041",
+      "rank": 41,
+      "project_name": "OPPO Find N3 / N5 Foldable Wide Square Box",
+      "brand": "OPPO",
+      "studio_or_designer": "OPPO Design Center",
+      "source_platform": "iF / ZCOOL 站酷",
+      "year_or_award": "2023-2024 折叠旗舰标杆",
+      "region": "中国",
+      "box_structure": "展开式平铺正方礼盒",
+      "style_archetype": "建筑感几何色块极简风",
+      "palette": {
+        "ground_hex": "#F1EFEA",
+        "secondary_hex": "#D4CFC7",
+        "accent_hex": "#1D1D1F",
+        "ink_hex": "#18181A",
+        "ratio": "74:16:5:5"
+      },
+      "typography": {
+        "hierarchy": "居中极细折痕光影线条 / 小号型号",
+        "font_style": "OPPO Sans",
+        "scale_ratio": "1:0.42:0.22"
+      },
+      "layout": {
+        "grid_type": "对称双开书页构图",
+        "whitespace_pct": 68,
+        "focal_pct": 26,
+        "margin_pct": 11
+      },
+      "hero_visual": "展开瞬间呈现完全摊平的大屏折叠机本体，仿佛翻开一本极简建筑画册",
+      "craft_materials": [
+        "FSC棉感哑光特种纸",
+        "精密中线折叠折痕",
+        "无塑纤维托盘",
+        "烫黑细字"
+      ],
+      "aesthetic_takeaway": "折叠屏“展平”开箱比合盖塞进长盒更能第一秒释放巨幕震撼力。",
+      "anti_pattern_avoided": "避免依然沿用传统直板机狭长竖盒隐藏折叠形态。"
+    },
+    {
+      "id": "I02-042",
+      "rank": 42,
+      "project_name": "Realme GT / Designer Edition Concrete-Texture Box",
+      "brand": "realme",
+      "studio_or_designer": "realme & Naoto Fukasawa / Matteo Menotto",
+      "source_platform": "Red Dot / iF Design Award",
+      "year_or_award": "大师联名系列包装标杆",
+      "region": "中国/日本",
+      "box_structure": "定制肌理哑光长方硬盒",
+      "style_archetype": "建筑感几何色块极简风",
+      "palette": {
+        "ground_hex": "#D5D4D0",
+        "secondary_hex": "#9E9D98",
+        "accent_hex": "#1C1C1C",
+        "ink_hex": "#181818",
+        "ratio": "72:18:5:5"
+      },
+      "typography": {
+        "hierarchy": "深泽直人极简签名 / 低对比细字",
+        "font_style": "几何无衬线体",
+        "scale_ratio": "1:0.40:0.22"
+      },
+      "layout": {
+        "grid_type": "纯粹材质肌理全铺构图",
+        "whitespace_pct": 72,
+        "focal_pct": 22,
+        "margin_pct": 12
+      },
+      "hero_visual": "以细腻压花还原旅行箱格栅与清水混凝土颗粒，让产品包装自带建筑雕塑静默感",
+      "craft_materials": [
+        "特种水泥/条纹压花纸",
+        "局部盲压凹凸",
+        "无多余覆膜触感",
+        "简约环保内衬"
+      ],
+      "aesthetic_takeaway": "大师联名系列的灵魂在于把设计师的“触觉哲学（如旅行箱/混凝土）”忠实延伸至外盒。",
+      "anti_pattern_avoided": "避免年轻潮流品牌一味依赖刺眼荧光黄破坏大师质感。"
+    },
+    {
+      "id": "I02-043",
+      "rank": 43,
+      "project_name": "Kindle Scribe / Paperwhite E-Reader Eco Packaging",
+      "brand": "Amazon Kindle",
+      "studio_or_designer": "Amazon Packaging Lab",
+      "source_platform": "Pentawards / Industry Benchmark",
+      "year_or_award": "2022-2024 环保纸本电子书标杆",
+      "region": "美国",
+      "box_structure": "100%无塑FSC再生纸薄盒 + 纸基拉条",
+      "style_archetype": "温润环保棉浆米风",
+      "palette": {
+        "ground_hex": "#1A1B1E",
+        "secondary_hex": "#303238",
+        "accent_hex": "#00A8E1",
+        "ink_hex": "#F4F5F6",
+        "ratio": "70:18:6:6"
+      },
+      "typography": {
+        "hierarchy": "极简阅读轮廓剪影 / 底部amazon标",
+        "font_style": "Amazon Ember",
+        "scale_ratio": "1:0.44:0.24"
+      },
+      "layout": {
+        "grid_type": "静谧书本居中构图",
+        "whitespace_pct": 64,
+        "focal_pct": 30,
+        "margin_pct": 10
+      },
+      "hero_visual": "全纸可回收薄盒呈现树下阅读者静谧剪影，与电子墨水护眼理念无缝融合",
+      "craft_materials": [
+        "100%可回收FSC纸板",
+        "99%木浆纤维结构",
+        "水性环保油墨",
+        "一次性纸拉封"
+      ],
+      "aesthetic_takeaway": "阅读科技硬件用温柔纸感剪影而非屏幕炫光，精准唤起“书香气”情感联结。",
+      "anti_pattern_avoided": "避免彩色高亮液晶反光效果图削弱墨水屏差异化。"
+    },
+    {
+      "id": "I02-044",
+      "rank": 44,
+      "project_name": "CMF by Nothing Watch Pro Minimalist Square Box",
+      "brand": "CMF by Nothing",
+      "studio_or_designer": "Nothing London Design Studio",
+      "source_platform": "iF Design Award / Red Dot",
+      "year_or_award": "2024 iF & Red Dot Winner",
+      "region": "英国",
+      "box_structure": "扁平正方滑套硬盒",
+      "style_archetype": "建筑感几何色块极简风",
+      "palette": {
+        "ground_hex": "#ECECE8",
+        "secondary_hex": "#181818",
+        "accent_hex": "#FF5500",
+        "ink_hex": "#141414",
+        "ratio": "70:16:8:6"
+      },
+      "typography": {
+        "hierarchy": "点阵字符标题 / 工程级边对齐参数",
+        "font_style": "Ndot + 几何无衬线",
+        "scale_ratio": "1:0.44:0.24"
+      },
+      "layout": {
+        "grid_type": "瑞士严格正方比例网格",
+        "whitespace_pct": 62,
+        "focal_pct": 30,
+        "margin_pct": 9
+      },
+      "hero_visual": "浅灰哑光正方盒面以1:1俯视展示金属质感方表与橙色表带，高度统领平价美学高地",
+      "craft_materials": [
+        "FSC认证哑光白卡",
+        "零塑料折纸内衬",
+        "专色橙印刷",
+        "纸质防盗撕拉"
+      ],
+      "aesthetic_takeaway": "极具几何秩序感的方盒陈列，在零售墙面上天然比杂乱长条表盒更醒目高级。",
+      "anti_pattern_avoided": "避免百元手表常见的廉价亮面彩色挂卡。"
+    },
+    {
+      "id": "I02-045",
+      "rank": 45,
+      "project_name": "Bitbunker NanoShield Smartphone Case Packaging",
+      "brand": "Bitbunker",
+      "studio_or_designer": "Bitbunker Design Studio",
+      "source_platform": "Packaging of the World",
+      "year_or_award": "Packaging of the World Featured",
+      "region": "国际",
+      "box_structure": "精密开窗科技感手机壳硬卡盒",
+      "style_archetype": "极致薄型无塑精密风",
+      "palette": {
+        "ground_hex": "#1A1D21",
+        "secondary_hex": "#30353D",
+        "accent_hex": "#00D2FF",
+        "ink_hex": "#F4F6F8",
+        "ratio": "66:22:6:6"
+      },
+      "typography": {
+        "hierarchy": "清晰防护等级指标 / 细线条纳米图标",
+        "font_style": "技术几何无衬线",
+        "scale_ratio": "1:0.46:0.24"
+      },
+      "layout": {
+        "grid_type": "工程切面透明展示网格",
+        "whitespace_pct": 50,
+        "focal_pct": 38,
+        "margin_pct": 8
+      },
+      "hero_visual": "用克制蓝青科技细线与透明防刮视窗突出手机壳的轻薄与纳米防护卖点",
+      "craft_materials": [
+        "哑光黑特种卡纸",
+        "局部UV防滑质感",
+        "精准透明开窗",
+        "简约折纸吊钩"
+      ],
+      "aesthetic_takeaway": "手机壳配件盒要“一眼摸到/看到真实材质纹理”，同时用克制技术线提升客单价认知。",
+      "anti_pattern_avoided": "避免厚重廉价全透明PVC吸塑吊壳压低保护壳溢价。"
+    },
+    {
+      "id": "I02-046",
+      "rank": 46,
+      "project_name": "Google Pixel Watch 3 Dome-Minimalist Packaging",
+      "brand": "Google",
+      "studio_or_designer": "Google Hardware Design Team",
+      "source_platform": "iF Design Award",
+      "year_or_award": "2024 穿戴设计标杆",
+      "region": "美国",
+      "box_structure": "紧凑长方无塑滑盒 + 模压圆顶内托",
+      "style_archetype": "健康静奢穿戴美学",
+      "palette": {
+        "ground_hex": "#F8F7F4",
+        "secondary_hex": "#E2E0DB",
+        "accent_hex": "#34A853",
+        "ink_hex": "#202124",
+        "ratio": "76:14:4:6"
+      },
+      "typography": {
+        "hierarchy": "顶部极简G标 / 居中弧面表盘实拍",
+        "font_style": "Google Sans",
+        "scale_ratio": "1:0.42:0.22"
+      },
+      "layout": {
+        "grid_type": "柔和留白居中垂直网格",
+        "whitespace_pct": 66,
+        "focal_pct": 28,
+        "margin_pct": 11
+      },
+      "hero_visual": "柔和奶白纸面与圆润穹顶表镜高光相映成趣，零塑料包装彰显谷歌环保承诺",
+      "craft_materials": [
+        "100%无塑FSC再生纸",
+        "弧面模压纤维表托",
+        "局部光油UV突出穹顶镜面",
+        "纸质易撕条"
+      ],
+      "aesthetic_takeaway": "用温暖奶白替代冰冷死白，让弧面圆润硬件显得极具亲和力与高级呼吸感。",
+      "anti_pattern_avoided": "避免复杂表盘数据UI截图强行填满表盒。"
+    },
+    {
+      "id": "I02-047",
+      "rank": 47,
+      "project_name": "CASETiFY Re/CASETiFY Recycled Accessory Packaging",
+      "brand": "CASETiFY",
+      "studio_or_designer": "CASETiFY Brand Studio",
+      "source_platform": "Behance / Retail Benchmark",
+      "year_or_award": "2023-2024 潮流配件零售标杆",
+      "region": "中国香港",
+      "box_structure": "可透视抽屉式100%再生纸卡盒",
+      "style_archetype": "先锋品牌高饱和红风",
+      "palette": {
+        "ground_hex": "#D7CEBF",
+        "secondary_hex": "#1B1B1B",
+        "accent_hex": "#FF3B30",
+        "ink_hex": "#181818",
+        "ratio": "64:20:10:6"
+      },
+      "typography": {
+        "hierarchy": "粗体CASETiFY黑条 / 清晰环保循环徽标",
+        "font_style": "强冲击力无衬线体",
+        "scale_ratio": "1:0.50:0.26"
+      },
+      "layout": {
+        "grid_type": "潮流贴纸感有序矩阵",
+        "whitespace_pct": 48,
+        "focal_pct": 40,
+        "margin_pct": 7
+      },
+      "hero_visual": "再生原生牛皮底纸配大胆黑框与潮流标识，让环保再生纸变成Z世代追捧的街头符号",
+      "craft_materials": [
+        "100%再生未漂白牛皮纸",
+        "大豆油墨印刷",
+        "无胶折卡窗口",
+        "易抽拉内托"
+      ],
+      "aesthetic_takeaway": "环保牛皮纸并不等于朴素老气，配合高对比粗体黑框与街头标签就能潮酷出圈。",
+      "anti_pattern_avoided": "避免塑料外壳吸塑盒破坏Re/CASETiFY可持续品牌叙事。"
+    },
+    {
+      "id": "I02-048",
+      "rank": 48,
+      "project_name": "Peak Design Mobile Everyday Case Eco Packaging",
+      "brand": "Peak Design",
+      "studio_or_designer": "Peak Design In-House Studio",
+      "source_platform": "Behance / Retail Benchmark",
+      "year_or_award": "2022-2024 户外摄影配件标杆",
+      "region": "美国",
+      "box_structure": "单材折叠磁吸展示盒 + 零塑挂扣",
+      "style_archetype": "温润环保棉浆米风",
+      "palette": {
+        "ground_hex": "#D5CEBE",
+        "secondary_hex": "#2A2B2E",
+        "accent_hex": "#C83E2B",
+        "ink_hex": "#1C1B19",
+        "ratio": "68:20:6:6"
+      },
+      "typography": {
+        "hierarchy": "精确图标化功能说明 / 顶部红色小方标",
+        "font_style": "工业简洁无衬线",
+        "scale_ratio": "1:0.46:0.24"
+      },
+      "layout": {
+        "grid_type": "图解式工程卡片网格",
+        "whitespace_pct": 54,
+        "focal_pct": 34,
+        "margin_pct": 8
+      },
+      "hero_visual": "原生再生纸板内页用精致线稿讲解SlimLink磁吸锁扣逻辑，外盒手感扎实且零塑料",
+      "craft_materials": [
+        "100%再生纸板",
+        "大豆油墨印刷",
+        "无胶磁扣纸结构",
+        "极简纸基悬挂钩"
+      ],
+      "aesthetic_takeaway": "功能型配件盒翻开内页即“可视化使用教程”，大幅减少纸质说明书冗余。",
+      "anti_pattern_avoided": "避免满篇多语种密集文字说明书堆塞。"
+    },
+    {
+      "id": "I02-049",
+      "rank": 49,
+      "project_name": "RD Mobile Accessories Smartwatch Retail Packaging",
+      "brand": "RD Mobile",
+      "studio_or_designer": "Featured Agency",
+      "source_platform": "Packaging of the World",
+      "year_or_award": "Packaging of the World Featured",
+      "region": "印度",
+      "box_structure": "极简硬质天地盖 + 精印表盘主视窗",
+      "style_archetype": "建筑感几何色块极简风",
+      "palette": {
+        "ground_hex": "#F4F5F7",
+        "secondary_hex": "#20242C",
+        "accent_hex": "#3B82F6",
+        "ink_hex": "#181B20",
+        "ratio": "68:20:6:6"
+      },
+      "typography": {
+        "hierarchy": "清晰型号大字 / 底部小号图标行",
+        "font_style": "现代清晰无衬线",
+        "scale_ratio": "1:0.48:0.24"
+      },
+      "layout": {
+        "grid_type": "清爽三分法零售网格",
+        "whitespace_pct": 56,
+        "focal_pct": 34,
+        "margin_pct": 8
+      },
+      "hero_visual": "清爽蓝白对比配高精度产品正面渲染，让大众价位智能手表呈现国际一线卖场整齐质感",
+      "craft_materials": [
+        "高挺度环保白卡",
+        "哑光耐刮油",
+        "局部光油UV突出表盘",
+        "模压纸槽内托"
+      ],
+      "aesthetic_takeaway": "大众性价比市场最立竿见影的升级，是统一留白率与清理掉冗余参数角标。",
+      "anti_pattern_avoided": "避免在封面罗列10个以上杂乱蓝牙通话小图标。"
+    },
+    {
+      "id": "I02-050",
+      "rank": 50,
+      "project_name": "Apple Vision Pro Architectural Sculptural Packaging",
+      "brand": "Apple",
+      "studio_or_designer": "Apple Industrial Design Group",
+      "source_platform": "Behance / Industry Benchmark",
+      "year_or_award": "2024 空间计算设备终极标杆",
+      "region": "美国",
+      "box_structure": "超大型厚重精密阻尼天地盖 + 双层纯纸基分舱",
+      "style_archetype": "极致薄型无塑精密风",
+      "palette": {
+        "ground_hex": "#F7F7F5",
+        "secondary_hex": "#DDDCE0",
+        "accent_hex": "#1D1D1F",
+        "ink_hex": "#1D1D1F",
+        "ratio": "78:14:4:4"
+      },
+      "typography": {
+        "hierarchy": "侧面极简Vision Pro / 正面纯曲面玻璃头显",
+        "font_style": "SF Pro Display",
+        "scale_ratio": "1:0.42:0.22"
+      },
+      "layout": {
+        "grid_type": "绝对居中雕塑留白网格",
+        "whitespace_pct": 68,
+        "focal_pct": 28,
+        "margin_pct": 12
+      },
+      "hero_visual": "正面白盒仅呈现曲面层压玻璃与编织头带雕塑般微距光影，内部分格宛如精密航天器材箱",
+      "craft_materials": [
+        "重磅刚性纸板",
+        "定制模压纸纤维头显保护壳",
+        "纸质易拉防拆条",
+        "无塑模块化配件盒"
+      ],
+      "aesthetic_takeaway": "越是革命性的昂贵硬件，包装越要返璞归真——以极静、极纯的纸雕护罩迎接未来。",
+      "anti_pattern_avoided": "避免炫目全息虹彩渐变和过度花哨的“元宇宙”噱头图形。"
+    }
+  ]
+}

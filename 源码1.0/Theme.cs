@@ -400,8 +400,8 @@ public static class UiTheme
         // Typography & Monochrome Icons
         d["TextPrimaryBrush"] = Hex("#18191C");
         d["TextSecondaryBrush"] = Hex("#52555E");
-        d["PlaceholderBrush"] = Hex("#70747E");
-        d["TextMutedBrush"] = Hex("#6C707A");
+        d["PlaceholderBrush"] = Hex("#5D616C");
+        d["TextMutedBrush"] = Hex("#595D68");
         d["TextDisabledBrush"] = Hex("#A2A6B0");
 
         d["IconPrimaryBrush"] = Hex("#18191C");
@@ -436,6 +436,23 @@ public static class UiTheme
         d["AiPrefillBg"] = Hex("#EBECEF");
         d["AiPrefillBorder"] = Hex("#A4A8B4");
         d["AiPrefillText"] = Hex("#18191C");
+
+        // AI Execution Timeline (Daylight Ultra-Subtle Spine & Monochrome Architectural Nodes)
+        d["TimelineRailBrush"] = Hex("#1F000000");
+        d["TimelineSeparatorBrush"] = Hex("#12000000");
+        d["TimelineNodeBg"] = Hex("#FFFFFF");
+        d["TimelineNodeStrokeSuccess"] = Hex("#6B7280");
+        d["TimelineNodeFillSuccess"] = Hex("#F3F4F6");
+        d["TimelineNodeStrokeNeutral"] = Hex("#8C929F");
+        d["TimelineNodeStrokeRunning"] = Hex("#18191C");
+        d["TimelineNodeStrokeWarning"] = Hex("#B57816");
+        d["TimelineNodeStrokeDanger"] = Hex("#C94743");
+        d["TimelineDetailSurfaceBg"] = Hex("#F6F7FA");
+        d["TimelineRowHoverBg"] = Hex("#F1F3F7");
+        d["TimelineMediaCardBg"] = Hex("#F7F8FB");
+        d["TimelineMediaWellBg"] = Hex("#ECEEF3");
+        d["TimelineMediaBorderBrush"] = Hex("#E2E5ED");
+        d["UserMessageBorderBrush"] = Hex("#E0E3EB");
 
         // Toggle, Scrollbar & Backdrop
         d["ToggleTrackOffBg"] = Hex("#D3D6DD");
@@ -552,8 +569,8 @@ public static class UiTheme
         // Typography & Monochrome Icons
         d["TextPrimaryBrush"] = Hex("#F4F4F5");
         d["TextSecondaryBrush"] = Hex("#B4B4BC");
-        d["PlaceholderBrush"] = Hex("#9898A2");
-        d["TextMutedBrush"] = Hex("#9E9EA8");
+        d["PlaceholderBrush"] = Hex("#A6A6B2");
+        d["TextMutedBrush"] = Hex("#A8A8B4");
         d["TextDisabledBrush"] = Hex("#63636B");
 
         d["IconPrimaryBrush"] = Hex("#F4F4F5");
@@ -588,6 +605,23 @@ public static class UiTheme
         d["AiPrefillBg"] = Hex("#323236");
         d["AiPrefillBorder"] = Hex("#5E5E67");
         d["AiPrefillText"] = Hex("#F4F4F5");
+
+        // AI Execution Timeline (Obsidian Ultra-Subtle Spine & Monochrome Architectural Nodes)
+        d["TimelineRailBrush"] = Hex("#26FFFFFF");
+        d["TimelineSeparatorBrush"] = Hex("#14FFFFFF");
+        d["TimelineNodeBg"] = Hex("#26262A");
+        d["TimelineNodeStrokeSuccess"] = Hex("#9CA3AF");
+        d["TimelineNodeFillSuccess"] = Hex("#2C2C32");
+        d["TimelineNodeStrokeNeutral"] = Hex("#787886");
+        d["TimelineNodeStrokeRunning"] = Hex("#F4F4F5");
+        d["TimelineNodeStrokeWarning"] = Hex("#D8AE62");
+        d["TimelineNodeStrokeDanger"] = Hex("#DF7872");
+        d["TimelineDetailSurfaceBg"] = Hex("#212126");
+        d["TimelineRowHoverBg"] = Hex("#2D2D34");
+        d["TimelineMediaCardBg"] = Hex("#222227");
+        d["TimelineMediaWellBg"] = Hex("#1A1A1F");
+        d["TimelineMediaBorderBrush"] = Hex("#1CFFFFFF");
+        d["UserMessageBorderBrush"] = Hex("#16FFFFFF");
 
         // Toggle, Scrollbar & Backdrop
         d["ToggleTrackOffBg"] = Hex("#3A3A40");

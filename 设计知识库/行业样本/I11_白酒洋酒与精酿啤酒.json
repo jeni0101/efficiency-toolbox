@@ -1,0 +1,1824 @@
+{
+  "industry_id": "I11",
+  "industry_name": "白酒洋酒与精酿啤酒",
+  "industry_name_en": "Baijiu, Spirits & Craft Beer",
+  "sector": "茶叶咖啡与酒饮",
+  "plugin_category_mapping": "spirits",
+  "sample_count": 50,
+  "industry_aesthetic_dna": {
+    "dominant_styles": [
+      "东方礼制收藏美学（天青釉/瓷瓶/生肖微雕/书法题签）",
+      "苏格兰/英伦古董药剂与雕刻酒标（Heavy Glass + Botanical Engraving）",
+      "日式匠心二十四面体与和纸极简（Hibiki/清酒系）",
+      "超轻量可持续奢华酒瓶（Johnnie Walker Ultra/再生玻璃）",
+      "新消费光瓶极简与情绪文案（江小白/观云/梅见系）",
+      "精酿啤酒画廊级超现实波普罐（Omnipollo/Mikkeller/Beavertown系）"
+    ],
+    "signature_palettes": [
+      {
+        "name": "玄墨琥珀烈酒",
+        "ground": "#1A1614",
+        "secondary": "#7A4824",
+        "accent": "#CFA152",
+        "ink": "#F6EFE2",
+        "usage_ratio": "56:20:14:10"
+      },
+      {
+        "name": "宋瓷天青白酒",
+        "ground": "#E8ECE7",
+        "secondary": "#6E8E8A",
+        "accent": "#A63A2E",
+        "ink": "#1D2423",
+        "usage_ratio": "58:24:10:8"
+      },
+      {
+        "name": "药剂琥珀草本金酒",
+        "ground": "#212A24",
+        "secondary": "#EFE8D6",
+        "accent": "#B58A4A",
+        "ink": "#F5EFE1",
+        "usage_ratio": "52:28:12:8"
+      },
+      {
+        "name": "青梅宣纸清雅酒",
+        "ground": "#F5F1E6",
+        "secondary": "#4E6846",
+        "accent": "#B84735",
+        "ink": "#1E1C19",
+        "usage_ratio": "64:20:8:8"
+      },
+      {
+        "name": "精酿波普撞色罐",
+        "ground": "#181A24",
+        "secondary": "#E84A5F",
+        "accent": "#F4D35E",
+        "ink": "#FFFFFF",
+        "usage_ratio": "42:30:18:10"
+      }
+    ],
+    "typography_system": {
+      "cjk_display": "厚重碑刻楷书/行楷/现代精炼宋体（兼顾酒礼厚重感与当代锋利度）",
+      "latin_display": "Engraved Serif / Blackletter-modern / Display Grotesque（如 Trajan / Bodoni / Custom Woodcut）",
+      "body": "精细古典衬线 + 等宽酒精度/年份/桶号数字",
+      "scale_ratio": 1.72,
+      "tracking_rule": "烈酒产地与年份全大写 +140~+260 em；酒标中心主名稳健居中；精酿罐体可突破网格使用高冲击压缩展示体"
+    },
+    "grid_and_whitespace": {
+      "recommended_grid": "经典盾形纹章双轴对称网格（烈酒/白酒） / 环绕满版画廊插画网格（精酿）",
+      "margin_pct": 11,
+      "whitespace_pct_range": "28%-62%",
+      "focal_area_pct": 36
+    },
+    "box_structures": [
+      "定制开模重底/超轻量化异形玻璃酒瓶（方瓶/24面体/药剂瓶）",
+      "高温烧制陶瓷酒瓶与汝窑天青釉器型",
+      "硬质书型/天地盖/亚克力展示酒盒与礼箱",
+      "高克重越前和纸/纯棉防潮酒标",
+      "天然软木塞+雕刻木帽/火漆封口/金属铝帽",
+      "330ml/440ml/500ml 哑光触感精酿易拉罐"
+    ],
+    "craft_finishes": [
+      "玻璃本体浮雕与模具微雕纹理",
+      "多层击凸凹凸烫亮金/古铜/哑银",
+      "手绘/铜版雕版细节丝印与局部UV",
+      "越前和纸/再生棉纸湿强耐冰桶标签",
+      "手工系绳/火漆腊封/金属锁扣",
+      "陶瓷釉下彩与开片冰裂纹工艺"
+    ],
+    "compliance_icons": [
+      "酒精度（%vol / ABV）与净含量（ml / cl）",
+      "孕妇/未成年人/酒后禁驾警示图标",
+      "SC生产许可 / 执行标准号（如GB/T 10781）",
+      "产区地理标志（苏格兰/干邑/贵州茅台镇等）",
+      "过桶年份/酿造批次/瓶号手写编号",
+      "可回收玻璃/铝罐标识"
+    ],
+    "anti_patterns": [
+      "低质塑料镀金塑壳假奢华白酒盒",
+      "刺眼大红大黄龙凤堆砌与过度空心亚克力礼箱",
+      "酒精度与品类名称隐藏在杂乱背景中3秒难以辨识",
+      "模仿大牌瓶型与字体的山寨擦边球包装",
+      "冰桶浸泡后起泡脱落的劣质铜版不干胶酒标"
+    ],
+    "prompt_keywords_zh": [
+      "高奢烈酒瓶身与酒盒",
+      "定制浮雕重底玻璃瓶",
+      "手工棉纸铜版雕版酒标",
+      "哑金击凸烫印纹章",
+      "宋瓷天青东方酒器",
+      "戏剧性暗调棚拍边缘光",
+      "液体通透琥珀折射质感"
+    ],
+    "prompt_keywords_en": [
+      "luxury spirits bottle and packaging design",
+      "bespoke embossed crystal glass bottle",
+      "cotton rag engraved apothecary wine label",
+      "multi-level blind deboss and matte gold foil crest",
+      "dramatic chiaroscuro studio lighting amber liquid refraction",
+      "sustainable lightweight glass decanter",
+      "museum-grade craft beer can art"
+    ]
+  },
+  "samples": [
+    {
+      "id": "I11-001",
+      "rank": 1,
+      "project_name": "Johnnie Walker Blue Label Ultra 超轻酒瓶",
+      "brand": "Johnnie Walker (Diageo)",
+      "studio_or_designer": "Diageo 全球结构设计与玻璃团队",
+      "source_platform": "Pentawards",
+      "year_or_award": "2025 Pentawards 饮料类铂金奖 (Platinum)",
+      "region": "英国苏格兰/伦敦",
+      "box_structure": "全球最轻70cl手工吹制泪滴形玻璃瓶",
+      "style_archetype": "超轻奢华可持续雕塑",
+      "palette": {
+        "ground_hex": "#102C57",
+        "secondary_hex": "#0B1D3B",
+        "accent_hex": "#D4AF5A",
+        "ink_hex": "#F7F3EA",
+        "ratio": "62:20:10:8"
+      },
+      "typography": {
+        "hierarchy": "3级（斜贴BLUE标>行走绅士微雕>限量序号）",
+        "font_style": "锐利英伦斜置衬线与纤细现代无衬线",
+        "scale_ratio": 1.65
+      },
+      "layout": {
+        "grid_type": "泪滴曲面极简锚点 + 轻质防震纸笼",
+        "whitespace_pct": 58,
+        "focal_pct": 28,
+        "margin_pct": 14
+      },
+      "hero_visual": "仅重180克的羽量级皇家蓝玻璃泪滴轮廓与木框支架",
+      "craft_materials": ["超薄手工吹制特种玻璃", "极简竹木/铝制展示架", "烫哑金微标"],
+      "aesthetic_takeaway": "彻底推翻“厚重玻璃=高奢”的百年旧定律，以极限减重工艺定义下一代可持续奢华烈酒。",
+      "anti_pattern_avoided": "避免盲目堆砌2公斤厚重铅玻璃制造高碳足迹伪奢华。"
+    },
+    {
+      "id": "I11-002",
+      "rank": 2,
+      "project_name": "LAGG 单一麦芽威士忌火山海岸瓶",
+      "brand": "LAGG Distillery (Isle of Arran)",
+      "studio_or_designer": "Stranger & Stranger",
+      "source_platform": "Pentawards",
+      "year_or_award": "2023 Pentawards 铂金奖 (Dark Spirits Best in Category)",
+      "region": "英国苏格兰/伦敦",
+      "box_structure": "浮雕波浪山脊玻璃瓶 + 泥煤铲造型瓶塞",
+      "style_archetype": "地貌叙事雕塑烈酒",
+      "palette": {
+        "ground_hex": "#1B2429",
+        "secondary_hex": "#9E5E36",
+        "accent_hex": "#D4AE60",
+        "ink_hex": "#F4EFE6",
+        "ratio": "54:24:12:10"
+      },
+      "typography": {
+        "hierarchy": "3级（LAGG雕刻标>年份与泥煤ppm>产区印）",
+        "font_style": "硬朗棱角工业衬线全大写",
+        "scale_ratio": 1.68
+      },
+      "layout": {
+        "grid_type": "竖向棱面折射+腰部铭牌居中",
+        "whitespace_pct": 46,
+        "focal_pct": 36,
+        "margin_pct": 10
+      },
+      "hero_visual": "瓶身环绕阿兰岛海岸波浪与火山山脊凹凸浮雕",
+      "craft_materials": ["定制多面浮雕重玻璃", "泥煤切割刀仿生木盖", "压纹无涂布湿强纸标"],
+      "aesthetic_takeaway": "让瓶身玻璃模具直接讲述酿酒厂的火山与泥煤风土，触手可及的地貌叙事。",
+      "anti_pattern_avoided": "避免千篇一律苏格兰圆肩标准瓶仅靠一张贴纸讲故事。"
+    },
+    {
+      "id": "I11-003",
+      "rank": 3,
+      "project_name": "Suntory Hibiki 响 24面体和纸威士忌瓶",
+      "brand": "House of Suntory (Hibiki / 响)",
+      "studio_or_designer": "三得利设计中心 × 堀木惠理子 × 荻野丹雪",
+      "source_platform": "iF Design Award / ISC / WWA",
+      "year_or_award": "iF 设计奖 / 全球威士忌包装传世经典",
+      "region": "日本大阪/京都",
+      "box_structure": "24棱面水晶玻璃瓶 + 越前和纸贴签",
+      "style_archetype": "日式节气诗意雕塑",
+      "palette": {
+        "ground_hex": "#F4EFE3",
+        "secondary_hex": "#4A315C",
+        "accent_hex": "#C89546",
+        "ink_hex": "#1B1917",
+        "ratio": "56:20:14:10"
+      },
+      "typography": {
+        "hierarchy": "3级（“響”毛笔书法>越前和纸纹理>年份徽章）",
+        "font_style": "豪放典雅日本书法大师题字配小号衬线英文",
+        "scale_ratio": 1.8
+      },
+      "layout": {
+        "grid_type": "24面体折射中心 + 居中竖幅和纸签",
+        "whitespace_pct": 54,
+        "focal_pct": 32,
+        "margin_pct": 12
+      },
+      "hero_visual": "代表24节气与24小时的24切割面瓶身与“濃紫”瓶颈封带",
+      "craft_materials": ["精密24棱面水晶玻璃", "手工越前和纸标签", "濃紫织带瓶封"],
+      "aesthetic_takeaway": "把日本时间哲学“二十四节气”凝固在玻璃光学折射中，东方奢华烈酒的绝对巅峰。",
+      "anti_pattern_avoided": "避免欧美宫廷繁琐金箔盾徽覆盖玻璃通透之美。"
+    },
+    {
+      "id": "I11-004",
+      "rank": 4,
+      "project_name": "Tanqueray No. TEN 鸡尾酒艺术金酒瓶",
+      "brand": "Tanqueray (Diageo)",
+      "studio_or_designer": "Design Bridge and Partners",
+      "source_platform": "Pentawards",
+      "year_or_award": "2024 Pentawards 金奖 (Beverages)",
+      "region": "英国伦敦/阿姆斯特丹",
+      "box_structure": "10面棱柱柑橘榨汁器灵感翠绿玻璃瓶",
+      "style_archetype": "装饰艺术 (Art Deco) 现代复兴",
+      "palette": {
+        "ground_hex": "#1E6B52",
+        "secondary_hex": "#E8EAE6",
+        "accent_hex": "#D45D3A",
+        "ink_hex": "#162620",
+        "ratio": "62:20:10:8"
+      },
+      "typography": {
+        "hierarchy": "3级（NO. TEN 巨型徽章>红火漆印>草本说明）",
+        "font_style": "Art Deco 几何高对比衬线体",
+        "scale_ratio": 1.66
+      },
+      "layout": {
+        "grid_type": "放射棱柱对称居中标牌",
+        "whitespace_pct": 44,
+        "focal_pct": 36,
+        "margin_pct": 10
+      },
+      "hero_visual": "如复古柑橘榨汁机与水晶酒具般的十面祖母绿瓶体",
+      "craft_materials": ["通透翠绿棱面玻璃", "压纹金属瓶帽", "红火漆感浮雕印记"],
+      "aesthetic_takeaway": "致敬鸡尾酒黄金时代的装饰艺术线条，让酒吧背柜多了一件雕塑级发光体。",
+      "anti_pattern_avoided": "避免平面无光平庸圆柱绿瓶。"
+    },
+    {
+      "id": "I11-005",
+      "rank": 5,
+      "project_name": "Ki No Bi 季之美 京都唐纸金酒",
+      "brand": "The Kyoto Distillery (Ki No Bi)",
+      "studio_or_designer": "云母唐长 (Kira Karacho) × 京都工匠",
+      "source_platform": "IWSC / 国际烈酒设计典范",
+      "year_or_award": "IWSC 金奖 / 全球精酿金酒美学标杆",
+      "region": "日本京都",
+      "box_structure": "深邃漆黑厚玻璃瓶 + 唐纸木版纹贴标",
+      "style_archetype": "京都百年木版唐纸美学",
+      "palette": {
+        "ground_hex": "#181818",
+        "secondary_hex": "#D8C89E",
+        "accent_hex": "#B44732",
+        "ink_hex": "#F5F2EA",
+        "ratio": "62:20:10:8"
+      },
+      "typography": {
+        "hierarchy": "3级（季之美竖排汉字>KI NO BI罗马字>批次编号）",
+        "font_style": "细腻古典汉字搭配高雅衬线拉丁字母",
+        "scale_ratio": 1.56
+      },
+      "layout": {
+        "grid_type": "京都唐纸纹样满版 + 居中竖签",
+        "whitespace_pct": 42,
+        "focal_pct": 34,
+        "margin_pct": 11
+      },
+      "hero_visual": "创立于1624年的云母唐长木版雕纹缠绕乌黑瓶身",
+      "craft_materials": ["深墨防光重底玻璃", "木版云母唐纸印刷纹理", "天然竹节感木塞"],
+      "aesthetic_takeaway": "将京都四百年木版唐纸工艺注入现代西洋金酒，实现东瀛风土与烈酒奢品的绝美嫁接。",
+      "anti_pattern_avoided": "避免日本出口酒类常见的俗套富士山樱花贴图。"
+    },
+    {
+      "id": "I11-006",
+      "rank": 6,
+      "project_name": "Hennessy X.O Spirit of Travel 典藏盒",
+      "brand": "Hennessy (轩尼诗)",
+      "studio_or_designer": "Knockout Design / 轩尼诗创意团队",
+      "source_platform": "World Brand Design Society (WBDS) / ISC",
+      "year_or_award": "WBDS Best in Show / Gold & ISC 双金奖",
+      "region": "法国干邑/英国",
+      "box_structure": "建筑曲线雕塑礼盒 + 经典葡萄藤浮雕瓶",
+      "style_archetype": "法式高奢旅行艺术",
+      "palette": {
+        "ground_hex": "#2A1812",
+        "secondary_hex": "#C8984C",
+        "accent_hex": "#8B2D24",
+        "ink_hex": "#F6EDE0",
+        "ratio": "54:24:12:10"
+      },
+      "typography": {
+        "hierarchy": "3级（X.O巨型衬线>Hennessy徽记>限量城市名）",
+        "font_style": "高贵法式雕版衬线体",
+        "scale_ratio": 1.65
+      },
+      "layout": {
+        "grid_type": "戏剧流线框景居中对称",
+        "whitespace_pct": 40,
+        "focal_pct": 38,
+        "margin_pct": 10
+      },
+      "hero_visual": "深邃琥珀干邑光晕映衬建筑级金属波纹礼箱",
+      "craft_materials": ["拉丝金属质感硬盒", "多层击凸烫亮金", "经典厚底水晶瓶身"],
+      "aesthetic_takeaway": "将免税旅行渠道的礼盒升格为可展示的雕塑装置，大幅拉升收藏冲动。",
+      "anti_pattern_avoided": "避免普通卡纸彩盒在免税柜台显得廉价单薄。"
+    },
+    {
+      "id": "I11-007",
+      "rank": 7,
+      "project_name": "Taylor & Smith 塔斯马尼亚单麦威士忌",
+      "brand": "Taylor & Smith Distilling Co.",
+      "studio_or_designer": "Megan Perkins",
+      "source_platform": "Pentawards",
+      "year_or_award": "2022 Pentawards 金奖",
+      "region": "澳大利亚塔斯马尼亚",
+      "box_structure": "半透明渐变色彩亚克力/纸盒 + 极简玻璃瓶",
+      "style_archetype": "自然光谱极简建筑",
+      "palette": {
+        "ground_hex": "#E3EFEF",
+        "secondary_hex": "#4E8D9C",
+        "accent_hex": "#D97F4E",
+        "ink_hex": "#1B282E",
+        "ratio": "56:24:12:8"
+      },
+      "typography": {
+        "hierarchy": "3级（T&S几何标>产地风土>桶型参数）",
+        "font_style": "冷静现代几何无衬线全大写",
+        "scale_ratio": 1.6
+      },
+      "layout": {
+        "grid_type": "光影渐变通透几何构图",
+        "whitespace_pct": 54,
+        "focal_pct": 28,
+        "margin_pct": 12
+      },
+      "hero_visual": "捕获塔斯马尼亚极光与海洋空气感的半透明渐变外盒",
+      "craft_materials": ["定制透光渐变材质", "极简纯白/清透玻璃瓶", "精细烫银编号"],
+      "aesthetic_takeaway": "彻底跳出威士忌“暗黑老钱棕木”定势，用干净通透的光谱色调惊艳国际评委。",
+      "anti_pattern_avoided": "避免沉闷发黑的苏格兰古堡贴标同质化。"
+    },
+    {
+      "id": "I11-008",
+      "rank": 8,
+      "project_name": "Monkey 47 黑森林药剂金酒",
+      "brand": "Monkey 47",
+      "studio_or_designer": "Annie Atkins (图形重塑) / Estal (Wild Glass)",
+      "source_platform": "iF Design Award / German Design Award",
+      "year_or_award": "iF 设计奖 / 德国设计大奖",
+      "region": "德国黑森林",
+      "box_structure": "重磅棕色复古药剂瓶 + 金属丝栓扣瓶盖",
+      "style_archetype": "维多利亚复古药房邮票",
+      "palette": {
+        "ground_hex": "#4D2C19",
+        "secondary_hex": "#F1E8D6",
+        "accent_hex": "#B83B2A",
+        "ink_hex": "#211C18",
+        "ratio": "52:30:10:8"
+      },
+      "typography": {
+        "hierarchy": "4级（47巨型红数字>邮票锯齿边>47种植物小字>批次号）",
+        "font_style": "19世纪药剂手写与铅字印刷复古混排",
+        "scale_ratio": 1.75
+      },
+      "layout": {
+        "grid_type": "邮票锯齿边居中贴签",
+        "whitespace_pct": 30,
+        "focal_pct": 46,
+        "margin_pct": 8
+      },
+      "hero_visual": "形似古董邮票的锯齿纸标、47数字与黑森林猴子插画",
+      "craft_materials": ["100%回收Wild Glass棕瓶", "带金属圈木塞封口", "再生棉纸锯齿标"],
+      "aesthetic_takeaway": "把47种草本原料化作一封来自黑森林的神秘古董邮票药方，细节耐人寻味。",
+      "anti_pattern_avoided": "避免平庸现代光洁酒瓶丧失手工小批量温度。"
+    },
+    {
+      "id": "I11-009",
+      "rank": 9,
+      "project_name": "Hendrick's Gin 维多利亚药瓶与浇水壶礼盒",
+      "brand": "Hendrick's Gin",
+      "studio_or_designer": "Boundless Brand Design / Hunter Luxury",
+      "source_platform": "Pentawards / Packaging of the World",
+      "year_or_award": "全球怪诞金酒包装典范",
+      "region": "英国苏格兰",
+      "box_structure": "漆黑维多利亚药瓶 + 限量浇水壶金属礼盒",
+      "style_archetype": "维多利亚超现实怪诞美学",
+      "palette": {
+        "ground_hex": "#1B1B1B",
+        "secondary_hex": "#F2EDE0",
+        "accent_hex": "#3B7056",
+        "ink_hex": "#181818",
+        "ratio": "56:28:8:8"
+      },
+      "typography": {
+        "hierarchy": "3级（菱形白底HENDRICK'S标>维多利亚花边>黄瓜玫瑰注）",
+        "font_style": "复古雕刻衬线弧形排版",
+        "scale_ratio": 1.62
+      },
+      "layout": {
+        "grid_type": "旋转45度菱形药标锚定",
+        "whitespace_pct": 38,
+        "focal_pct": 38,
+        "margin_pct": 10
+      },
+      "hero_visual": "经典不透明黑玻璃药剂瓶与极具幽默感的铜绿浇水壶铁盒",
+      "craft_materials": ["不透明哑黑压模玻璃瓶", "复古黄铜质感铁盒", "压纹棉纸菱形酒标"],
+      "aesthetic_takeaway": "用不合常规的“怪诞优雅”讲透玫瑰与黄瓜蒸馏金酒的奇幻性格。",
+      "anti_pattern_avoided": "避免金酒品类普遍盲目跟风透明冷蓝冰块风。"
+    },
+    {
+      "id": "I11-010",
+      "rank": 10,
+      "project_name": "Absolut Vodka 绝对伏特加经典药瓶",
+      "brand": "Absolut Vodka",
+      "studio_or_designer": "Carl Fredrik Reuterswärd / Brand Union 演进",
+      "source_platform": "Pentawards / 全球艺术跨界典范",
+      "year_or_award": "半世纪艺术联名酒瓶圣杯",
+      "region": "瑞典",
+      "box_structure": "无纸标丝印透明药剂弧肩玻璃瓶",
+      "style_archetype": "北欧透明波普画布",
+      "palette": {
+        "ground_hex": "#F6F8FB",
+        "secondary_hex": "#1B4A8B",
+        "accent_hex": "#2B2B2B",
+        "ink_hex": "#1B4A8B",
+        "ratio": "72:16:6:6"
+      },
+      "typography": {
+        "hierarchy": "3级（ABSOLUT钴蓝丝印>创始人银徽>产地短文）",
+        "font_style": "紧凑粗体现代无衬线全大写",
+        "scale_ratio": 1.65
+      },
+      "layout": {
+        "grid_type": "透明无标满版丝印居中网格",
+        "whitespace_pct": 66,
+        "focal_pct": 22,
+        "margin_pct": 12
+      },
+      "hero_visual": "直接丝印于纯净水晶玻璃上的钴蓝字标与可无限二创的轮廓",
+      "craft_materials": ["高白料再生玻璃瓶", "直接高温丝印工艺", "铝制旋盖"],
+      "aesthetic_takeaway": "敢于撕掉传统纸质酒标，把极简瓶型轮廓变成安迪·沃霍尔等无数艺术家的永恒画布。",
+      "anti_pattern_avoided": "避免厚重纸贴遮蔽伏特加冰清玉洁的液体纯净感。"
+    },
+    {
+      "id": "I11-011",
+      "rank": 11,
+      "project_name": "Sipsmith 伦敦干金酒天鹅铜标瓶",
+      "brand": "Sipsmith",
+      "studio_or_designer": "Pearlfisher",
+      "source_platform": "Pentawards",
+      "year_or_award": "2024 Pentawards 银奖 (Clear Spirits)",
+      "region": "英国伦敦",
+      "box_structure": "手工锤纹重玻璃瓶 + 蜡封瓶颈",
+      "style_archetype": "伦敦铜器工匠精雕",
+      "palette": {
+        "ground_hex": "#F5F2EA",
+        "secondary_hex": "#1E3A5F",
+        "accent_hex": "#B87344",
+        "ink_hex": "#1C242E",
+        "ratio": "56:22:14:8"
+      },
+      "typography": {
+        "hierarchy": "3级（天鹅徽章>Sipsmith复古标>小批次号）",
+        "font_style": "手工雕版英伦衬线配清晰参数",
+        "scale_ratio": 1.6
+      },
+      "layout": {
+        "grid_type": "盾形徽章居中 + 瓶颈手浸蜡封",
+        "whitespace_pct": 44,
+        "focal_pct": 34,
+        "margin_pct": 10
+      },
+      "hero_visual": "铜质蒸馏器“天鹅颈”意象与手工蘸蜡瓶颈质感",
+      "craft_materials": ["重磅通透浮雕玻璃", "手工色蜡浸封", "烫古铜棉纸酒标"],
+      "aesthetic_takeaway": "将微型手工铜釜的匠心温度凝练在天鹅轮廓与蘸蜡细节中。",
+      "anti_pattern_avoided": "避免工业流水线塑料热缩封膜失去手工精酿诚意。"
+    },
+    {
+      "id": "I11-012",
+      "rank": 12,
+      "project_name": "Laphroaig 拉弗格泥煤威士忌焕新",
+      "brand": "Laphroaig (Suntory Global Spirits)",
+      "studio_or_designer": "Design Bridge and Partners",
+      "source_platform": "Pentawards",
+      "year_or_award": "2024 Pentawards 银奖",
+      "region": "英国艾雷岛",
+      "box_structure": "深绿重底玻璃瓶 + 浮雕硬质纸筒",
+      "style_archetype": "艾雷岛粗犷海风传承",
+      "palette": {
+        "ground_hex": "#1E3B2B",
+        "secondary_hex": "#F4EFE2",
+        "accent_hex": "#2A241E",
+        "ink_hex": "#1B1B19",
+        "ratio": "54:28:10:8"
+      },
+      "typography": {
+        "hierarchy": "3级（LAPHROAIG弧形粗衬线>10年数字>艾雷岛字）",
+        "font_style": "强健醒目经典苏格兰粗衬线",
+        "scale_ratio": 1.68
+      },
+      "layout": {
+        "grid_type": "白底经典酒标居中 + 纸筒环绕",
+        "whitespace_pct": 42,
+        "focal_pct": 36,
+        "margin_pct": 10
+      },
+      "hero_visual": "极具辨识度的深苔绿瓶体与白墙黑字白标强对比",
+      "craft_materials": ["轻量化环保墨绿瓶", "FSC硬质圆筒礼盒", "压凹肌理棉纸标"],
+      "aesthetic_takeaway": "在保留百年经典白标辨识度的同时大幅优化环保纸筒结构与细节层级。",
+      "anti_pattern_avoided": "避免激进改版丢失老饕两百年来形成的条件反射。"
+    },
+    {
+      "id": "I11-013",
+      "rank": 13,
+      "project_name": "潘虎 × 汾酒 玻汾献礼版极简复刻",
+      "brand": "汾酒 (Fenjiu)",
+      "studio_or_designer": "潘虎包装设计实验室 (Tiger Pan)",
+      "source_platform": "Pentawards / 站酷精选",
+      "year_or_award": "2022-2024 白酒光瓶美学标杆",
+      "region": "中国山西/深圳",
+      "box_structure": "高透无盒光瓶 + 复古红金纸标",
+      "style_archetype": "国民老名酒当代精修",
+      "palette": {
+        "ground_hex": "#F5EFE3",
+        "secondary_hex": "#B52D24",
+        "accent_hex": "#C8A45D",
+        "ink_hex": "#1E1B18",
+        "ratio": "56:24:12:8"
+      },
+      "typography": {
+        "hierarchy": "3级（汾酒大标>清香型度数>杏花村印）",
+        "font_style": "传承精修汉字标配经典年代衬线数字",
+        "scale_ratio": 1.62
+      },
+      "layout": {
+        "grid_type": "传统竖标比例现代黄金微调",
+        "whitespace_pct": 44,
+        "focal_pct": 34,
+        "margin_pct": 10
+      },
+      "hero_visual": "在国民记忆“黄盖玻汾”基础上极致提纯线条与纸感",
+      "craft_materials": ["晶白料通透玻璃瓶", "棉感纹理防潮标", "烫哑金细线徽记"],
+      "aesthetic_takeaway": "用克制的“微手术”把十元大众光瓶升华为极具博物馆收藏气质的国民图腾。",
+      "anti_pattern_avoided": "避免推倒重来丢失几代人积累的信任基因。"
+    },
+    {
+      "id": "I11-014",
+      "rank": 14,
+      "project_name": "茅台 生肖纪念酒东方书画陶瓷瓶",
+      "brand": "贵州茅台 (Moutai)",
+      "studio_or_designer": "茅台文创 × 甲古文/名家书画合作系列",
+      "source_platform": "iF / 红点 / 白酒收藏界标杆",
+      "year_or_award": "2014-2025 现象级白酒文创典范",
+      "region": "中国贵州仁怀",
+      "box_structure": "高温彩釉陶瓷茅型瓶 + 国画书型礼盒",
+      "style_archetype": "宫廷书画釉瓷典藏",
+      "palette": {
+        "ground_hex": "#2A5861",
+        "secondary_hex": "#F4EFE2",
+        "accent_hex": "#C8A252",
+        "ink_hex": "#1D1B18",
+        "ratio": "56:24:12:8"
+      },
+      "typography": {
+        "hierarchy": "3级（茅台红标>名家书法生肖题>年份印）",
+        "font_style": "大师书法题款配端庄斜红品牌标",
+        "scale_ratio": 1.6
+      },
+      "layout": {
+        "grid_type": "经典斜带主标 + 背面书画留白",
+        "whitespace_pct": 46,
+        "focal_pct": 32,
+        "margin_pct": 12
+      },
+      "hero_visual": "每年独占一种东方传统色釉彩（如绛紫/孔雀蓝/缃叶黄）",
+      "craft_materials": ["高温釉彩骨质瓷瓶", "大师书画丝印", "哑光浮雕硬质礼盒"],
+      "aesthetic_takeaway": "通过“传统国色釉瓶+当代大师书画”建立中国白酒最具金融与文化属性的年度图腾。",
+      "anti_pattern_avoided": "避免廉价浮雕金龙覆盖釉色本身的玉石温润。"
+    },
+    {
+      "id": "I11-015",
+      "rank": 15,
+      "project_name": "五粮液 经典五粮液复古萝卜瓶",
+      "brand": "五粮液 (Wuliangye)",
+      "studio_or_designer": "五粮液设计团队 / 柏星龙等合作文创",
+      "source_platform": "中国高端白酒视觉档案",
+      "year_or_award": "高端浓香型白酒经典复刻",
+      "region": "中国四川宜宾",
+      "box_structure": "经典鼓形萝卜晶白瓶 + 哑面烫金盒",
+      "style_archetype": "端庄典雅名酒正统",
+      "palette": {
+        "ground_hex": "#F6F1E6",
+        "secondary_hex": "#A82B24",
+        "accent_hex": "#C8A45D",
+        "ink_hex": "#1E1B18",
+        "ratio": "56:22:14:8"
+      },
+      "typography": {
+        "hierarchy": "3级（五粮液红标>经典复刻印记>酒精度）",
+        "font_style": "厚重传统书法体配精致衬线英文",
+        "scale_ratio": 1.6
+      },
+      "layout": {
+        "grid_type": "经典鼓形中轴对称",
+        "whitespace_pct": 44,
+        "focal_pct": 34,
+        "margin_pct": 12
+      },
+      "hero_visual": "承载老酒记忆的复古圆润瓶颈与极简白标",
+      "craft_materials": ["高透明晶白玻璃", "精致烤花/棉纹贴标", "特种纸烫金礼盒"],
+      "aesthetic_takeaway": "精准提取六十年代“萝卜瓶”经典曲线，减去繁杂金边重塑克制高贵。",
+      "anti_pattern_avoided": "避免早期亚克力透明塑料壳廉价反光感。"
+    },
+    {
+      "id": "I11-016",
+      "rank": 16,
+      "project_name": "江小白 表达瓶与张小盒联名高粱酒",
+      "brand": "江小白 (Jiangxiaobai)",
+      "studio_or_designer": "江小白工业设计中心 (刘小满等)",
+      "source_platform": "SFWSC / 站酷精选",
+      "year_or_award": "2018 旧金山世界烈酒大赛包装金奖",
+      "region": "中国重庆",
+      "box_structure": "100ml扁方形极简小瓶",
+      "style_archetype": "青年情绪文案极简",
+      "palette": {
+        "ground_hex": "#F8F8F6",
+        "secondary_hex": "#1F5D99",
+        "accent_hex": "#D94F3D",
+        "ink_hex": "#1A1A1A",
+        "ratio": "64:20:8:8"
+      },
+      "typography": {
+        "hierarchy": "2级（走心情绪金句>江小白卡通标）",
+        "font_style": "利落现代圆润黑体大字排版",
+        "scale_ratio": 1.65
+      },
+      "layout": {
+        "grid_type": "纯色卡片式居中文案版面",
+        "whitespace_pct": 52,
+        "focal_pct": 30,
+        "margin_pct": 12
+      },
+      "hero_visual": "清澈透明扁小方瓶化作当代年轻人情绪倾诉的“表达瓶”",
+      "craft_materials": ["高透小容量扁方玻璃", "蓝铝防伪旋盖", "哑光耐擦纸标"],
+      "aesthetic_takeaway": "开创中国白酒青春小瓶时代，证明“一句戳心好文案+极简排版”能撕开传统酒桌铁幕。",
+      "anti_pattern_avoided": "避免传统小酒沉闷老气毫无社交谈资。"
+    },
+    {
+      "id": "I11-017",
+      "rank": 17,
+      "project_name": "梅见 东方新浪漫扁瓶青梅酒",
+      "brand": "梅见 (Meijian)",
+      "studio_or_designer": "东西制造局 / 江记酒庄视觉团队",
+      "source_platform": "IWSC / Monde Selection / 站酷",
+      "year_or_award": "2020 IWSC 银奖 / 蒙特奖金奖",
+      "region": "中国重庆",
+      "box_structure": "方圆敦实哑光透明扁瓶 + 竖排宣纸标",
+      "style_archetype": "东方新浪漫主义极简",
+      "palette": {
+        "ground_hex": "#F4EFE2",
+        "secondary_hex": "#6E4B2F",
+        "accent_hex": "#5E7B54",
+        "ink_hex": "#1E1B18",
+        "ratio": "60:22:10:8"
+      },
+      "typography": {
+        "hierarchy": "3级（“梅見”竖排书法>酒体香型>朱砂方印）",
+        "font_style": "克制清秀楷行融合繁体字标",
+        "scale_ratio": 1.6
+      },
+      "layout": {
+        "grid_type": "中式扁瓶竖幅居中留白",
+        "whitespace_pct": 56,
+        "focal_pct": 24,
+        "margin_pct": 14
+      },
+      "hero_visual": "琥珀青梅酒液映衬大留白宣纸质感细长标签",
+      "craft_materials": ["厚重圆角扁方玻璃", "天然木塞/黑铝盖", "防水棉纸压纹标签"],
+      "aesthetic_takeaway": "用克制的宋式留白重构佐餐果酒，让梅见自然融入火锅桌与现代精致餐酒馆。",
+      "anti_pattern_avoided": "避免低端果酒常见的荧光卡通水果贴纸。"
+    },
+    {
+      "id": "I11-018",
+      "rank": 18,
+      "project_name": "观云 透明极简高线光瓶白酒",
+      "brand": "观云 (Guanyun)",
+      "studio_or_designer": "观云品牌与互联网设计团队",
+      "source_platform": "站酷 / 新消费白酒标杆",
+      "year_or_award": "互联网时代极简白酒代表",
+      "region": "中国江苏/北京",
+      "box_structure": "无棱角圆柱极简高白瓶 + 金属质感标",
+      "style_archetype": "科技现代极简光瓶",
+      "palette": {
+        "ground_hex": "#1B2C4E",
+        "secondary_hex": "#F4F5F7",
+        "accent_hex": "#C8A45D",
+        "ink_hex": "#FFFFFF",
+        "ratio": "60:24:8:8"
+      },
+      "typography": {
+        "hierarchy": "3级（几何极简观云标>度数与净重>定制微标）",
+        "font_style": "锐利现代几何无衬线字体",
+        "scale_ratio": 1.62
+      },
+      "layout": {
+        "grid_type": "极简水平腰标宽留白",
+        "whitespace_pct": 58,
+        "focal_pct": 22,
+        "margin_pct": 14
+      },
+      "hero_visual": "如精品洋酒或科技产品般纯净锐利的瓶身线条与纯色铝盖",
+      "craft_materials": ["高透无瑕晶白玻璃", "精密哑光金属贴标", "定制喷砂铝帽"],
+      "aesthetic_takeaway": "将消费电子级别的干净度注入白酒光瓶，让不爱喝传统白酒的年轻极客欣然接纳。",
+      "anti_pattern_avoided": "避免酒桌老派“土豪金盒+繁琐龙纹”刻板印象。"
+    },
+    {
+      "id": "I11-019",
+      "rank": 19,
+      "project_name": "谷小酒 万里宋境 天青釉瓷瓶",
+      "brand": "谷小酒 (Guxiaojiu)",
+      "studio_or_designer": "谷小酒工业设计团队",
+      "source_platform": "36Kr / 站酷精选",
+      "year_or_award": "国潮宋韵瓷瓶白酒代表",
+      "region": "中国成都/北京",
+      "box_structure": "汝窑天青釉陶瓷酒瓶 + 宋画折页盒",
+      "style_archetype": "宋代汝窑雅器美学",
+      "palette": {
+        "ground_hex": "#9BB7B5",
+        "secondary_hex": "#F4EFE6",
+        "accent_hex": "#C8A45D",
+        "ink_hex": "#1D2827",
+        "ratio": "60:22:10:8"
+      },
+      "typography": {
+        "hierarchy": "3级（宋境印记>品类度数>器物典故）",
+        "font_style": "瘦金体意韵题款搭配细线纹章",
+        "scale_ratio": 1.56
+      },
+      "layout": {
+        "grid_type": "素器居中留白无过度遮挡",
+        "whitespace_pct": 60,
+        "focal_pct": 26,
+        "margin_pct": 14
+      },
+      "hero_visual": "温润如玉的汝窑天青开片釉色酒器可二次做花瓶",
+      "craft_materials": ["高温釉瓷瓶体", "天然软木/瓷盖", "宋画棉麻礼盒"],
+      "aesthetic_takeaway": "喝完后本身就是一件绝佳的宋代花器，大幅提升包装的生命周期与文创溢价。",
+      "anti_pattern_avoided": "避免一次即弃的劣质喷漆塑料假瓷瓶。"
+    },
+    {
+      "id": "I11-020",
+      "rank": 20,
+      "project_name": "MINOH BEER BATON 箕面啤酒金奖礼盒",
+      "brand": "Minoh Beer (箕面ビール)",
+      "studio_or_designer": "OUWN (石黒篤史)",
+      "source_platform": "JPDA (日本包装设计奖)",
+      "year_or_award": "2023 JPDA 金奖 (酒精饮料类)",
+      "region": "日本大阪",
+      "box_structure": "棒状/长条极简几何啤酒礼盒与标签",
+      "style_archetype": "当代日式极简几何精酿",
+      "palette": {
+        "ground_hex": "#F2EDE3",
+        "secondary_hex": "#2B2824",
+        "accent_hex": "#C86A38",
+        "ink_hex": "#1A1816",
+        "ratio": "56:24:12:8"
+      },
+      "typography": {
+        "hierarchy": "3级（几何数字/风味色块>品牌字标>参数）",
+        "font_style": "极锐利现代几何无衬线体",
+        "scale_ratio": 1.65
+      },
+      "layout": {
+        "grid_type": "瑞士几何接力棒节奏网格",
+        "whitespace_pct": 48,
+        "focal_pct": 32,
+        "margin_pct": 10
+      },
+      "hero_visual": "极具辨识度的简洁色彩块面隐喻“接力棒”共享精神",
+      "craft_materials": ["高质感哑面瓦楞礼盒", "专色精致标签纸", "可回收铝罐/玻璃瓶"],
+      "aesthetic_takeaway": "突破精酿啤酒一味繁复涂鸦的套路，用极致简洁的现代几何斩获日本最高金奖。",
+      "anti_pattern_avoided": "避免杂乱堆满骷髅与麦穗的廉价酒吧模板。"
+    },
+    {
+      "id": "I11-021",
+      "rank": 21,
+      "project_name": "きょうの日本酒 (Kyono Nihonshu) 一合瓶礼盒",
+      "brand": "KAAKA (きょうの日本酒)",
+      "studio_or_designer": "KAAKA 创意团队",
+      "source_platform": "JPDA (日本包装设计奖)",
+      "year_or_award": "2025 JPDA 获奖精选",
+      "region": "日本",
+      "box_structure": "180ml一合小容量极简易拉罐/方盒",
+      "style_archetype": "每日微醺杂志极简",
+      "palette": {
+        "ground_hex": "#F6F4EE",
+        "secondary_hex": "#263B59",
+        "accent_hex": "#D97F52",
+        "ink_hex": "#1C1B1A",
+        "ratio": "62:20:10:8"
+      },
+      "typography": {
+        "hierarchy": "3级（今日清酒手写标>产区酒造名>180ml刻度）",
+        "font_style": "优雅纤细明朝体与日文手写平衡",
+        "scale_ratio": 1.54
+      },
+      "layout": {
+        "grid_type": "书架式一合瓶排列网格",
+        "whitespace_pct": 54,
+        "focal_pct": 24,
+        "margin_pct": 12
+      },
+      "hero_visual": "如精装文库本般安静整齐的180ml单人饮清酒小罐",
+      "craft_materials": ["轻量化铝罐/玻璃一合瓶", "哑光美术纸贴标", "书脊式礼盒"],
+      "aesthetic_takeaway": "精准击中现代人“一人小酌不浪费”痛点，将清酒转化为治愈系日常读物。",
+      "anti_pattern_avoided": "避免传统1.8L沉重酒瓶带来的心理与收纳负担。"
+    },
+    {
+      "id": "I11-022",
+      "rank": 22,
+      "project_name": "haccoba 田んぼシリーズ 稻田精酿清酒",
+      "brand": "haccoba",
+      "studio_or_designer": "summit / haccoba 创意团队",
+      "source_platform": "JPDA (日本包装设计奖)",
+      "year_or_award": "2025 JPDA 获奖精选",
+      "region": "日本福岛",
+      "box_structure": "通透玻璃瓶 + 稻田色块撕裂纹纸标",
+      "style_archetype": "先锋精酿风土清酒",
+      "palette": {
+        "ground_hex": "#F3EFE4",
+        "secondary_hex": "#5E7F52",
+        "accent_hex": "#E09B45",
+        "ink_hex": "#21241E",
+        "ratio": "54:26:12:8"
+      },
+      "typography": {
+        "hierarchy": "3级（稻田地块名>工艺故事>酒精度）",
+        "font_style": "轻松现代粗黑体与手绘编号结合",
+        "scale_ratio": 1.58
+      },
+      "layout": {
+        "grid_type": "田垄区块几何切割标签",
+        "whitespace_pct": 44,
+        "focal_pct": 34,
+        "margin_pct": 10
+      },
+      "hero_visual": "将酿酒所用稻田的四季俯瞰色块化为几何酒标",
+      "craft_materials": ["未漂白天然纤维纸标", "回收环保透明玻璃", "鲜明彩印金属盖"],
+      "aesthetic_takeaway": "打破清酒百年毛笔白标规矩，以精酿啤酒的自由精神重塑新世代“工艺清酒”。",
+      "anti_pattern_avoided": "避免过于刻板保守令年轻人产生距离感的老式酒造标。"
+    },
+    {
+      "id": "I11-023",
+      "rank": 23,
+      "project_name": "Gekkeikan Studio 月桂冠实验清酒",
+      "brand": "Gekkeikan (月桂冠)",
+      "studio_or_designer": "月桂冠创意实验团队",
+      "source_platform": "Topawards Asia",
+      "year_or_award": "Topawards Asia 获奖",
+      "region": "日本京都伏见",
+      "box_structure": "透明小酒瓶 + 撞色现代实验标签",
+      "style_archetype": "老铺革新实验室波普",
+      "palette": {
+        "ground_hex": "#F4F2EC",
+        "secondary_hex": "#E64F3D",
+        "accent_hex": "#1B4B72",
+        "ink_hex": "#1B1B1B",
+        "ratio": "52:26:14:8"
+      },
+      "typography": {
+        "hierarchy": "3级（实验编号NO.>风味大字>清酒微标）",
+        "font_style": "鲜明现代无衬线粗体与实验等宽号",
+        "scale_ratio": 1.65
+      },
+      "layout": {
+        "grid_type": "几何色带+超大数字编号",
+        "whitespace_pct": 42,
+        "focal_pct": 36,
+        "margin_pct": 10
+      },
+      "hero_visual": "将380年清酒老铺的研发小批次化为如黑胶般的实验唱片",
+      "craft_materials": ["透明修长清酒瓶", "哑面专色标签", "旋盖密封"],
+      "aesthetic_takeaway": "以独立子品牌实验室策略释放百年老酒造的创新活力，彻底刷新货架年轻度。",
+      "anti_pattern_avoided": "避免背负沉重历史包袱畏手畏脚。"
+    },
+    {
+      "id": "I11-024",
+      "rank": 24,
+      "project_name": "Morishima 森岛 极简光影清酒瓶",
+      "brand": "Morishima (森嶋)",
+      "studio_or_designer": "森岛酒造设计团队",
+      "source_platform": "Topawards Asia",
+      "year_or_award": "Topawards Asia 获奖",
+      "region": "日本茨城",
+      "box_structure": "高透重底瓶 + 抽象木刻斜纹贴签",
+      "style_archetype": "建筑光影和纸极简",
+      "palette": {
+        "ground_hex": "#F7F6F1",
+        "secondary_hex": "#2A3E4C",
+        "accent_hex": "#B58D54",
+        "ink_hex": "#1C2124",
+        "ratio": "64:20:8:8"
+      },
+      "typography": {
+        "hierarchy": "2级（竖排“森嶋”字标>产地微标）",
+        "font_style": "凛冽纤细明朝体搭配宽留白",
+        "scale_ratio": 1.52
+      },
+      "layout": {
+        "grid_type": "留白非对称细长酒标",
+        "whitespace_pct": 62,
+        "focal_pct": 22,
+        "margin_pct": 15
+      },
+      "hero_visual": "受海边日光穿透酒藏木格启发的微细线条肌理",
+      "craft_materials": ["触感越前和纸", "哑面微浮雕印刷", "深青/透明玻璃"],
+      "aesthetic_takeaway": "安静到能听见海风与木桶呼吸的极致留白设计。",
+      "anti_pattern_avoided": "避免冗余金线雕花压垮和纸天然肌理。"
+    },
+    {
+      "id": "I11-025",
+      "rank": 25,
+      "project_name": "FUKUKIRI 清酒极简方肩瓶",
+      "brand": "FUKUKIRI",
+      "studio_or_designer": "日本独立设计工作室",
+      "source_platform": "Topawards Asia",
+      "year_or_award": "Topawards Asia 获奖",
+      "region": "日本",
+      "box_structure": "极简黑色磨砂瓶 + 切角纸标",
+      "style_archetype": "当代静谧锋利几何",
+      "palette": {
+        "ground_hex": "#191919",
+        "secondary_hex": "#F2EFE8",
+        "accent_hex": "#C8A45D",
+        "ink_hex": "#F2EFE8",
+        "ratio": "62:24:8:6"
+      },
+      "typography": {
+        "hierarchy": "2级（几何剪影字标>酒造参数）",
+        "font_style": "锋利宽字距现代黑体",
+        "scale_ratio": 1.6
+      },
+      "layout": {
+        "grid_type": "切角几何构图锚点",
+        "whitespace_pct": 58,
+        "focal_pct": 24,
+        "margin_pct": 14
+      },
+      "hero_visual": "一刀切角的极简白色纸标撕开漆黑磨砂瓶身",
+      "craft_materials": ["哑黑磨砂玻璃", "模切斜角和纸标", "哑金细节压印"],
+      "aesthetic_takeaway": "通过一个精准的纸标切角打破矩形平庸，如武士刀锋般干净利落。",
+      "anti_pattern_avoided": "避免多余纹饰分散几何切角的张力。"
+    },
+    {
+      "id": "I11-026",
+      "rank": 26,
+      "project_name": "SEACLIFF STANDARD CRAFT GIN 海岸金酒",
+      "brand": "SEACLIFF",
+      "studio_or_designer": "日本设计合作团队",
+      "source_platform": "Topawards Asia",
+      "year_or_award": "Topawards Asia 获奖",
+      "region": "日本",
+      "box_structure": "通透圆柱玻璃瓶 + 海岸线等高纸标",
+      "style_archetype": "海崖极简自然美学",
+      "palette": {
+        "ground_hex": "#F1F3F2",
+        "secondary_hex": "#2B4F5F",
+        "accent_hex": "#A89B82",
+        "ink_hex": "#1B282E",
+        "ratio": "62:22:8:8"
+      },
+      "typography": {
+        "hierarchy": "3级（SEACLIFF大字>海拔坐标>草本清单）",
+        "font_style": "清朗人文无衬线大写",
+        "scale_ratio": 1.56
+      },
+      "layout": {
+        "grid_type": "水平海平面黄金分割线",
+        "whitespace_pct": 56,
+        "focal_pct": 26,
+        "margin_pct": 14
+      },
+      "hero_visual": "冷静的蔚蓝海岸线切分通透瓶身传达清冽草本风",
+      "craft_materials": ["高透玻璃瓶", "耐湿特种棉纸", "天然软木帽塞"],
+      "aesthetic_takeaway": "如闻海风般清澈克制的视觉，是新一代亚洲精酿金酒的教科书。",
+      "anti_pattern_avoided": "避免过度繁复的英式维多利亚盾牌模仿。"
+    },
+    {
+      "id": "I11-027",
+      "rank": 27,
+      "project_name": "ZINE GIN 独立杂志风精酿金酒",
+      "brand": "ZINE GIN",
+      "studio_or_designer": "日本先锋设计团队",
+      "source_platform": "Topawards Asia",
+      "year_or_award": "Topawards Asia 获奖",
+      "region": "日本",
+      "box_structure": "透明药剂瓶 + 折页小册式酒标",
+      "style_archetype": "独立出版物编辑美学",
+      "palette": {
+        "ground_hex": "#F8F6F0",
+        "secondary_hex": "#1B1B1B",
+        "accent_hex": "#D94F38",
+        "ink_hex": "#181818",
+        "ratio": "60:24:10:6"
+      },
+      "typography": {
+        "hierarchy": "3级（ZINE杂志刊头>风味期号>正文排版）",
+        "font_style": "先锋编辑排版衬线与无衬线碰撞",
+        "scale_ratio": 1.7
+      },
+      "layout": {
+        "grid_type": "独立杂志双栏网格",
+        "whitespace_pct": 48,
+        "focal_pct": 30,
+        "margin_pct": 10
+      },
+      "hero_visual": "直接将独立出版物Zine的折页阅读体验移植到酒瓶上",
+      "craft_materials": ["可翻阅小册子酒标", "环保无涂布纸", "双色专色印刷"],
+      "aesthetic_takeaway": "把每一支季节限酿当成一期可收藏的独立杂志出版，叙事深度拉满。",
+      "anti_pattern_avoided": "避免冷冰冰的单面标签无任何故事延展。"
+    },
+    {
+      "id": "I11-028",
+      "rank": 28,
+      "project_name": "YASO Absinthe 艾草草本苦艾酒",
+      "brand": "YASO (越后药草)",
+      "studio_or_designer": "Alpha Co. (合作设计)",
+      "source_platform": "JPDA (日本包装设计奖)",
+      "year_or_award": "2023 JPDA 获奖",
+      "region": "日本新潟",
+      "box_structure": "翡翠/琥珀玻璃瓶 + 植物标本极简标",
+      "style_archetype": "野草药典神秘极简",
+      "palette": {
+        "ground_hex": "#1B2E22",
+        "secondary_hex": "#E8E3D5",
+        "accent_hex": "#7FA65E",
+        "ink_hex": "#F4EFE2",
+        "ratio": "58:24:10:8"
+      },
+      "typography": {
+        "hierarchy": "3级（YASO粗体标>野草编号>酒精度）",
+        "font_style": "冷峻现代无衬线与药典数字",
+        "scale_ratio": 1.62
+      },
+      "layout": {
+        "grid_type": "垂直对称标本档案网格",
+        "whitespace_pct": 48,
+        "focal_pct": 30,
+        "margin_pct": 12
+      },
+      "hero_visual": "深翠绿色酒体透出神秘药草光泽配合严谨编号标签",
+      "craft_materials": ["深色高透玻璃", "压纹耐湿植物纸", "烫哑银微标"],
+      "aesthetic_takeaway": "把百年日本野草发酵智慧转译成现代酒吧里神秘冷冽的高定酒品。",
+      "anti_pattern_avoided": "避免苦艾酒常见廉价哥特鬼魅恶俗画风。"
+    },
+    {
+      "id": "I11-029",
+      "rank": 29,
+      "project_name": "Quadraft Brewing Zoo Wild Ale 野生精酿",
+      "brand": "Quadraft Brewing",
+      "studio_or_designer": "中国独立精酿视觉团队",
+      "source_platform": "Topawards Asia",
+      "year_or_award": "Topawards Asia 获奖",
+      "region": "中国",
+      "box_structure": "艺术插画精酿玻璃瓶/易拉罐",
+      "style_archetype": "奇幻博物志野性插画",
+      "palette": {
+        "ground_hex": "#F1EAD9",
+        "secondary_hex": "#2A584F",
+        "accent_hex": "#D46442",
+        "ink_hex": "#1C1A17",
+        "ratio": "44:28:18:10"
+      },
+      "typography": {
+        "hierarchy": "3级（Zoo手绘标题>野生菌群说明>ABV）",
+        "font_style": "奇幻复古展示体与清晰无衬线",
+        "scale_ratio": 1.6
+      },
+      "layout": {
+        "grid_type": "中心奇幻动物画框网格",
+        "whitespace_pct": 30,
+        "focal_pct": 48,
+        "margin_pct": 8
+      },
+      "hero_visual": "如博物志版画般奇幻细腻的野生动物与发酵植物插画",
+      "craft_materials": ["哑面特种防水纸", "高精细专色四色印", "蜡封/皇冠盖"],
+      "aesthetic_takeaway": "让中国精酿野生艾尔在国际亚洲顶级包装舞台上展现惊艳的东方奇幻插画力。",
+      "anti_pattern_avoided": "避免平庸模仿美式西海岸粗犷闪电字体。"
+    },
+    {
+      "id": "I11-030",
+      "rank": 30,
+      "project_name": "Hagoromo 羽衣 生酸奶利口酒",
+      "brand": "Hagoromo (羽衣)",
+      "studio_or_designer": "日本独立包装工作室",
+      "source_platform": "Topawards Asia",
+      "year_or_award": "Topawards Asia 获奖",
+      "region": "日本",
+      "box_structure": "奶白磨砂短颈玻璃瓶 + 丝带般轻盈标签",
+      "style_archetype": "柔雾羽衣治愈极简",
+      "palette": {
+        "ground_hex": "#F9F7F2",
+        "secondary_hex": "#E2DDD2",
+        "accent_hex": "#7D95B5",
+        "ink_hex": "#2A2E35",
+        "ratio": "72:14:8:6"
+      },
+      "typography": {
+        "hierarchy": "2级（羽衣飘逸小字>利口酒微标）",
+        "font_style": "柔美轻盈细明朝体",
+        "scale_ratio": 1.48
+      },
+      "layout": {
+        "grid_type": "柔和留白流线腰标",
+        "whitespace_pct": 68,
+        "focal_pct": 18,
+        "margin_pct": 16
+      },
+      "hero_visual": "浓醇奶白液体在透明/磨砂瓶中如丝绸羽衣般流动",
+      "craft_materials": ["柔雾感玻璃瓶", "半透明硫酸纸/和纸标", "白色哑光瓶帽"],
+      "aesthetic_takeaway": "触觉、酒液质感与名称“羽衣”完美统一，柔而不腻极具女性礼赠魅力。",
+      "anti_pattern_avoided": "避免甜酒常用的刺眼粉红与可爱卡通奶牛。"
+    },
+    {
+      "id": "I11-031",
+      "rank": 31,
+      "project_name": "青岛啤酒 百年之旅/艺术精酿系列",
+      "brand": "青岛啤酒 (Tsingtao)",
+      "studio_or_designer": "潘虎包装设计实验室 (Tiger Pan)",
+      "source_platform": "Pentawards / Dieline / Red Dot",
+      "year_or_award": "多项国际大奖标杆作品",
+      "region": "中国青岛/深圳",
+      "box_structure": "定制浮雕琥珀玻璃大瓶 / 艺术铝罐礼盒",
+      "style_archetype": "百年老牌奢华复兴",
+      "palette": {
+        "ground_hex": "#1B3B2B",
+        "secondary_hex": "#C8A45D",
+        "accent_hex": "#B52D24",
+        "ink_hex": "#F5F0E4",
+        "ratio": "56:24:10:10"
+      },
+      "typography": {
+        "hierarchy": "3级（百年字标>栈桥精雕徽章>酿造年份）",
+        "font_style": "德式古典雕刻体与中文百年牌匾融合",
+        "scale_ratio": 1.66
+      },
+      "layout": {
+        "grid_type": "德式经典对称纹章网格",
+        "whitespace_pct": 40,
+        "focal_pct": 36,
+        "margin_pct": 10
+      },
+      "hero_visual": "重塑经典栈桥符号配合奢华鎏金浮雕拉升国产啤酒天花板",
+      "craft_materials": ["重磅定制雕花玻璃", "哑金多层击凸标签", "精装硬盒礼箱"],
+      "aesthetic_takeaway": "以香槟级包装规格将百年工业啤酒品牌带入高端宴请与收藏市场。",
+      "anti_pattern_avoided": "避免大众啤酒廉价大排档易拉罐视觉惯性。"
+    },
+    {
+      "id": "I11-032",
+      "rank": 32,
+      "project_name": "The Spirit of Heineken / Hei150ken 限量瓶",
+      "brand": "Heineken (喜力)",
+      "studio_or_designer": "Design Bridge and Partners",
+      "source_platform": "Pentawards",
+      "year_or_award": "2024 Pentawards 金奖 (Brand Identity & Beverages)",
+      "region": "荷兰阿姆斯特丹",
+      "box_structure": "150周年先锋限量啤酒瓶与互动礼盒",
+      "style_archetype": "经典符号波普玩梗",
+      "palette": {
+        "ground_hex": "#00823B",
+        "secondary_hex": "#FFFFFF",
+        "accent_hex": "#E02826",
+        "ink_hex": "#FFFFFF",
+        "ratio": "62:22:10:6"
+      },
+      "typography": {
+        "hierarchy": "2级（Hei150ken变形字标>红星超级符号）",
+        "font_style": "经典喜力圆角无衬线创意重排",
+        "scale_ratio": 1.72
+      },
+      "layout": {
+        "grid_type": "强绿底色居中戏剧变换",
+        "whitespace_pct": 48,
+        "focal_pct": 34,
+        "margin_pct": 10
+      },
+      "hero_visual": "巧妙把150数字与世界各地喜力发音趣梗融入绿色酒标",
+      "craft_materials": ["可回收翠绿玻璃瓶", "金属质感高亮标贴", "特种印压纪念外盒"],
+      "aesthetic_takeaway": "顶级国际品牌周年庆不沉溺怀旧，而是用自信的自我解构赢得全球年轻人会心一笑。",
+      "anti_pattern_avoided": "避免老干部式厚重金字周年纪念章。"
+    },
+    {
+      "id": "I11-033",
+      "rank": 33,
+      "project_name": "Omnipollo 超现实艺术精酿铝罐",
+      "brand": "Omnipollo",
+      "studio_or_designer": "Karl Grandin (联合创始人兼艺术家)",
+      "source_platform": "The Dieline / Print Mag 全球精酿经典",
+      "year_or_award": "全球精酿罐艺革新鼻祖",
+      "region": "瑞典斯德哥尔摩",
+      "box_structure": "440ml / 16oz 满版艺术铝罐",
+      "style_archetype": "超现实当代波普艺术",
+      "palette": {
+        "ground_hex": "#1B1B24",
+        "secondary_hex": "#E85D75",
+        "accent_hex": "#4BC6B9",
+        "ink_hex": "#FFFFFF",
+        "ratio": "38:30:20:12"
+      },
+      "typography": {
+        "hierarchy": "1级（几乎隐去酒标文字，全幅让位艺术）",
+        "font_style": "极微缩侧面信息字体",
+        "scale_ratio": 1.4
+      },
+      "layout": {
+        "grid_type": "零文字干扰全画幅环绕画布",
+        "whitespace_pct": 22,
+        "focal_pct": 62,
+        "margin_pct": 4
+      },
+      "hero_visual": "彻底砍掉正面品牌Logo，将整只易拉罐当作美术馆画作",
+      "craft_materials": ["全哑光触感热缩套/直印铝罐", "超高色域专色印刷"],
+      "aesthetic_takeaway": "颠覆一切酒标排版规则，极致的艺术纯粹度反而成为全球精酿货架最炸裂的辨识符。",
+      "anti_pattern_avoided": "避免害怕消费者看不清而把Logo无限放大破坏画作。"
+    },
+    {
+      "id": "I11-034",
+      "rank": 34,
+      "project_name": "Mikkeller 奇幻角色系列精酿罐",
+      "brand": "Mikkeller",
+      "studio_or_designer": "Keith Shore",
+      "source_platform": "Print Mag / 全球精酿收藏经典",
+      "year_or_award": "最具收藏价值角色IP精酿",
+      "region": "丹麦哥本哈根",
+      "box_structure": "330ml/440ml 系列角色插画铝罐",
+      "style_archetype": "怪诞童趣手绘IP宇宙",
+      "palette": {
+        "ground_hex": "#F7F3E8",
+        "secondary_hex": "#2B6CB0",
+        "accent_hex": "#E55934",
+        "ink_hex": "#1B1B1B",
+        "ratio": "48:24:18:10"
+      },
+      "typography": {
+        "hierarchy": "3级（角色插画>趣味品名>风格参数）",
+        "font_style": "轻松手绘圆弧字体配合简洁副标",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "角色居中自由叙事画布",
+        "whitespace_pct": 36,
+        "focal_pct": 44,
+        "margin_pct": 8
+      },
+      "hero_visual": "标志性长脸怪趣角色 Henry & Sally 贯穿上百款限量精酿",
+      "craft_materials": ["哑面金属直印铝罐", "多色平涂插画工艺"],
+      "aesthetic_takeaway": "用统一插画师笔触打造无限延展的“精酿宇宙IP”，让粉丝集齐成瘾。",
+      "anti_pattern_avoided": "避免每批酒换不同画风导致品牌零资产沉淀。"
+    },
+    {
+      "id": "I11-035",
+      "rank": 35,
+      "project_name": "Beavertown 骷髅迷幻漫画精酿罐",
+      "brand": "Beavertown Brewery",
+      "studio_or_designer": "Nick Dwyer",
+      "source_platform": "The Dieline / 英国精酿视觉代表",
+      "year_or_award": "英国最具辨识度精酿罐艺",
+      "region": "英国伦敦",
+      "box_structure": "330ml 高饱和迷幻漫画易拉罐",
+      "style_archetype": "迷幻骷髅波普漫画",
+      "palette": {
+        "ground_hex": "#1E1F2E",
+        "secondary_hex": "#4BC6B9",
+        "accent_hex": "#F44E77",
+        "ink_hex": "#FFFFFF",
+        "ratio": "40:28:22:10"
+      },
+      "typography": {
+        "hierarchy": "2级（复古漫画立体字>密集科幻插画）",
+        "font_style": "粗犷美漫描边字体",
+        "scale_ratio": 1.68
+      },
+      "layout": {
+        "grid_type": "满版高密科幻叙事环绕",
+        "whitespace_pct": 18,
+        "focal_pct": 60,
+        "margin_pct": 4
+      },
+      "hero_visual": "高饱和荧光粉青配色与外星骷髅漫画故事引爆酒吧冷柜",
+      "craft_materials": ["高精直印哑光铝罐", "高对比荧光色专墨"],
+      "aesthetic_takeaway": "把高密漫画质感做到极致专业，打破“极简才高级”的单一偏见。",
+      "anti_pattern_avoided": "避免半吊子粗糙业余矢量插画显得脏乱。"
+    },
+    {
+      "id": "I11-036",
+      "rank": 36,
+      "project_name": "LoneWolf Spirits 极简剥离标签烈酒瓶",
+      "brand": "LoneWolf (BrewDog旗下)",
+      "studio_or_designer": "B&B Studio",
+      "source_platform": "Dieline Awards",
+      "year_or_award": "Dieline Awards 银奖 (Spirits 第2名)",
+      "region": "英国苏格兰/伦敦",
+      "box_structure": "定制浮雕无纸标透明瓶 + 可拆硅胶环",
+      "style_archetype": "原始粗犷反叛工业",
+      "palette": {
+        "ground_hex": "#F2F2F0",
+        "secondary_hex": "#1D1D1D",
+        "accent_hex": "#C8A45D",
+        "ink_hex": "#191919",
+        "ratio": "66:20:8:6"
+      },
+      "typography": {
+        "hierarchy": "2级（瓶身凹凸孤狼浮雕>底部微型标签）",
+        "font_style": "硬朗等宽工业机械字体",
+        "scale_ratio": 1.6
+      },
+      "layout": {
+        "grid_type": "极简光瓶浮雕居中+颈环色标",
+        "whitespace_pct": 64,
+        "focal_pct": 22,
+        "margin_pct": 14
+      },
+      "hero_visual": "可完全剥离纸标后依然留存傲骨浮雕瓶身与硅胶项圈",
+      "craft_materials": ["重磅浮雕玻璃瓶", "可拆卸硅胶识别圈", "极简撕拉标"],
+      "aesthetic_takeaway": "践行“反装逼、重纯净”的烈酒反叛态度，裸瓶质感强悍。",
+      "anti_pattern_avoided": "避免靠虚假老字号故事与华丽纸盒掩盖酒质。"
+    },
+    {
+      "id": "I11-037",
+      "rank": 37,
+      "project_name": "Castle & Key Restoration Rye 黑麦威士忌",
+      "brand": "Castle & Key Distillery",
+      "studio_or_designer": "Stranger & Stranger",
+      "source_platform": "Pentawards",
+      "year_or_award": "Pentawards 获奖精选",
+      "region": "美国肯塔基",
+      "box_structure": "修长建筑感玻璃瓶 + 钥匙徽章木塞",
+      "style_archetype": "美式遗产建筑优雅",
+      "palette": {
+        "ground_hex": "#EFE9DC",
+        "secondary_hex": "#3B5249",
+        "accent_hex": "#B58542",
+        "ink_hex": "#1E1B18",
+        "ratio": "54:24:12:10"
+      },
+      "typography": {
+        "hierarchy": "3级（钥匙徽记>Restoration Rye细衬线>批次参数）",
+        "font_style": "精致历史感雕版衬线体",
+        "scale_ratio": 1.6
+      },
+      "layout": {
+        "grid_type": "修长双段对称古堡徽章",
+        "whitespace_pct": 44,
+        "focal_pct": 32,
+        "margin_pct": 11
+      },
+      "hero_visual": "复原1887年古老酒厂的建筑钥匙徽章与琥珀酒色辉映",
+      "craft_materials": ["定制浮雕修长玻璃", "雕刻古铜钥匙木帽", "压纹棉纸双标"],
+      "aesthetic_takeaway": "精准拿捏美式波本/黑麦的“历史修复”贵气，既粗犷又精致。",
+      "anti_pattern_avoided": "避免廉价牛仔帽、马掌贴纸式的土味西部风。"
+    },
+    {
+      "id": "I11-038",
+      "rank": 38,
+      "project_name": "Isle of Harris Gin 玻璃海浪纹理金酒",
+      "brand": "Isle of Harris Distillery",
+      "studio_or_designer": "Stranger & Stranger",
+      "source_platform": "Pentawards / 全球最美酒瓶常客",
+      "year_or_award": "全球金酒玻璃美学封神之作",
+      "region": "英国苏格兰外赫布里底群岛",
+      "box_structure": "螺旋海浪纹渐变水蓝玻璃瓶",
+      "style_archetype": "海洋波光玻璃雕塑",
+      "palette": {
+        "ground_hex": "#C8E0E3",
+        "secondary_hex": "#F4F2EC",
+        "accent_hex": "#1E3A4C",
+        "ink_hex": "#18242C",
+        "ratio": "62:22:10:6"
+      },
+      "typography": {
+        "hierarchy": "3级（ISLE OF HARRIS浮雕标>海岸坐标>手写编号）",
+        "font_style": "优雅细腻古典衬线体",
+        "scale_ratio": 1.56
+      },
+      "layout": {
+        "grid_type": "螺旋波动玻璃主体 + 小幅底标",
+        "whitespace_pct": 60,
+        "focal_pct": 28,
+        "margin_pct": 12
+      },
+      "hero_visual": "瓶身如凝固的北大西洋碧蓝涟漪光线折射惊艳绝伦",
+      "craft_materials": ["定制螺旋波纹渐变玻璃", "天然木塞+纸封带", "纯棉质感湿强纸标"],
+      "aesthetic_takeaway": "几乎所有买家喝完都会留作花瓶，是玻璃工业美学转化为永久家居艺术品的巅峰。",
+      "anti_pattern_avoided": "避免平庸直筒瓶身浪费玻璃本身光学魔力。"
+    },
+    {
+      "id": "I11-039",
+      "rank": 39,
+      "project_name": "Isle of Raasay 火山岩双色浮雕威士忌",
+      "brand": "Isle of Raasay Distillery",
+      "studio_or_designer": "Stranger & Stranger",
+      "source_platform": "Pentawards / 设计大师奖",
+      "year_or_award": "2023 Pentawards 获奖",
+      "region": "英国苏格兰拉赛岛",
+      "box_structure": "真实岛屿岩层化石拓印玻璃瓶",
+      "style_archetype": "地质岩层粗犷雕塑",
+      "palette": {
+        "ground_hex": "#2A2523",
+        "secondary_hex": "#A8542D",
+        "accent_hex": "#D4AE60",
+        "ink_hex": "#F4EFE6",
+        "ratio": "56:24:12:8"
+      },
+      "typography": {
+        "hierarchy": "3级（Raasay雕刻标>桶型年份>岩层浮雕）",
+        "font_style": "冷峻硬朗现代衬线体",
+        "scale_ratio": 1.62
+      },
+      "layout": {
+        "grid_type": "粗犷岩层底托+上部平滑酒标",
+        "whitespace_pct": 42,
+        "focal_pct": 38,
+        "margin_pct": 10
+      },
+      "hero_visual": "真实拓印岛屿火山岩石与化石纹理化作瓶身下半部肌理",
+      "craft_materials": ["定制岩石质感重玻璃", "天然深木帽塞", "精细压纹酒标"],
+      "aesthetic_takeaway": "将地质学时间感直接刻入玻璃触感，握瓶即握住整座苏格兰岛屿。",
+      "anti_pattern_avoided": "避免仅用平面摄影贴纸表达“火山与大海”。"
+    },
+    {
+      "id": "I11-040",
+      "rank": 40,
+      "project_name": "Bombay Sapphire Basquiat 艺术限量金酒",
+      "brand": "Bombay Sapphire",
+      "studio_or_designer": "Knockout Design × Basquiat Estate",
+      "source_platform": "World Brand Design Society (WBDS)",
+      "year_or_award": "WBDS 金/银奖获奖系列",
+      "region": "英国/美国",
+      "box_structure": "宝石蓝透明方瓶 + 涂鸦艺术礼盒",
+      "style_archetype": "街头新表现主义高奢跨界",
+      "palette": {
+        "ground_hex": "#1B7A9E",
+        "secondary_hex": "#F2EDE0",
+        "accent_hex": "#E04F3E",
+        "ink_hex": "#161616",
+        "ratio": "56:24:12:8"
+      },
+      "typography": {
+        "hierarchy": "3级（Basquiat涂鸦皇冠>Bombay蓝标>限量注）",
+        "font_style": "古典维多利亚字标撞击街头手绘",
+        "scale_ratio": 1.66
+      },
+      "layout": {
+        "grid_type": "艺术满版外盒 + 蓝水晶透光内瓶",
+        "whitespace_pct": 36,
+        "focal_pct": 44,
+        "margin_pct": 8
+      },
+      "hero_visual": "标志性蓝宝石方瓶遇上巴斯奎特经典涂鸦皇冠与小鸟",
+      "craft_materials": ["通透海蓝宝玻璃方瓶", "全彩艺术压纹礼盒", "局部烫金皇冠"],
+      "aesthetic_takeaway": "让艺术馆大师作品与品牌经典蓝宝石方瓶激烈碰撞，兼具投资收藏与潮流破圈力。",
+      "anti_pattern_avoided": "避免敷衍粘贴小块贴纸的伪艺术联名。"
+    },
+    {
+      "id": "I11-041",
+      "rank": 41,
+      "project_name": "Yamazaki 山崎 12年/水楢桶极简经典",
+      "brand": "House of Suntory (Yamazaki / 山崎)",
+      "studio_or_designer": "古庄明子 / 三得利内部设计部",
+      "source_platform": "ISC Supreme Champion / WWA",
+      "year_or_award": "全球顶级日威经典标准",
+      "region": "日本大阪山崎",
+      "box_structure": "重底圆柱玻璃瓶 + 和纸质感米白标",
+      "style_archetype": "日式殿堂极简奢华",
+      "palette": {
+        "ground_hex": "#F5EFE3",
+        "secondary_hex": "#9E5E24",
+        "accent_hex": "#2B241E",
+        "ink_hex": "#1B1714",
+        "ratio": "58:24:10:8"
+      },
+      "typography": {
+        "hierarchy": "3级（巨型“山崎”书法>12数字>英文衬线）",
+        "font_style": "稳健力量感书法与优雅日文宋体",
+        "scale_ratio": 1.78
+      },
+      "layout": {
+        "grid_type": "宽边距居中竖幅和纸签",
+        "whitespace_pct": 56,
+        "focal_pct": 28,
+        "margin_pct": 14
+      },
+      "hero_visual": "极简素白纸签衬托单一极具张力的“山崎”汉字与琥珀酒色",
+      "craft_materials": ["厚重水晶质感圆瓶", "越前和纸贴签", "深琥珀烤木纹外盒"],
+      "aesthetic_takeaway": "极致自信的克制，无需任何雕龙画凤，一纸一字便压住百万收藏市场。",
+      "anti_pattern_avoided": "避免金光闪闪浮夸装饰掩盖酒液本身的琥珀层次。"
+    },
+    {
+      "id": "I11-042",
+      "rank": 42,
+      "project_name": "国窖1573 经典红白水晶玻璃瓶",
+      "brand": "泸州老窖·国窖1573",
+      "studio_or_designer": "张朝阳/许燎源等设计传承体系",
+      "source_platform": "中国名酒设计经典",
+      "year_or_award": "中国高端白酒视觉巅峰代表",
+      "region": "中国四川泸州",
+      "box_structure": "五星浮雕方形水晶瓶 + 红色丝绒硬盒",
+      "style_archetype": "东方国韵水晶红金",
+      "palette": {
+        "ground_hex": "#B52424",
+        "secondary_hex": "#F4F2EC",
+        "accent_hex": "#D4AE58",
+        "ink_hex": "#FFFFFF",
+        "ratio": "58:20:14:8"
+      },
+      "typography": {
+        "hierarchy": "3级（1573巨型数字>国窖书法>五星浮雕）",
+        "font_style": "硬朗纪念碑式年份数字搭配古典楷书",
+        "scale_ratio": 1.72
+      },
+      "layout": {
+        "grid_type": "正方形水晶底座对称构图",
+        "whitespace_pct": 44,
+        "focal_pct": 34,
+        "margin_pct": 12
+      },
+      "hero_visual": "将450余年窖池历史浓缩为一个极富雕塑感的年份符号“1573”",
+      "craft_materials": ["高透五星压纹水晶瓶", "烫金立体红盒", "丝绒内衬底座"],
+      "aesthetic_takeaway": "开创了中国白酒以“历史年份超级数字”作为核心品牌符号的经典范式。",
+      "anti_pattern_avoided": "避免纯靠文字描述历史悠久缺乏单一视觉记忆锤。"
+    },
+    {
+      "id": "I11-043",
+      "rank": 43,
+      "project_name": "舍得 智慧舍得黑金瓷韵瓶",
+      "brand": "舍得酒业",
+      "studio_or_designer": "舍得设计团队 / 甲古文合作系列",
+      "source_platform": "Red Dot / 站酷精选",
+      "year_or_award": "中国文化白酒美学标杆",
+      "region": "中国四川射洪",
+      "box_structure": "玄黑/素白哑光陶瓷瓶 + 东方哲理书型盒",
+      "style_archetype": "东方儒道黑白禅韵",
+      "palette": {
+        "ground_hex": "#1B1B1B",
+        "secondary_hex": "#EFEAE0",
+        "accent_hex": "#C8A45D",
+        "ink_hex": "#F5F2EA",
+        "ratio": "62:20:10:8"
+      },
+      "typography": {
+        "hierarchy": "3级（“舍得”阴阳对字>年份徽标>文化题记）",
+        "font_style": "大气厚重行楷与细线金边框",
+        "scale_ratio": 1.65
+      },
+      "layout": {
+        "grid_type": "极简黑白双轴留白",
+        "whitespace_pct": 54,
+        "focal_pct": 26,
+        "margin_pct": 14
+      },
+      "hero_visual": "哑面漆黑陶瓶与“智慧”圆窗印记展现沉稳东方哲学",
+      "craft_materials": ["哑光施釉黑瓷瓶", "烫哑金浮雕圆徽", "布纹书型硬盒"],
+      "aesthetic_takeaway": "以极简黑金承载中国儒释道“舍得”人生哲学，气度非凡。",
+      "anti_pattern_avoided": "避免庸俗金色大字把文化名酒做成廉价婚宴用酒。"
+    },
+    {
+      "id": "I11-044",
+      "rank": 44,
+      "project_name": "青花郎 庄园酱酒青白瓷瓶",
+      "brand": "郎酒 (青花郎)",
+      "studio_or_designer": "郎酒品牌设计与陶瓷合作团队",
+      "source_platform": "中国高端酱酒视觉经典",
+      "year_or_award": "庄园酱酒器型代表作",
+      "region": "中国四川古蔺",
+      "box_structure": "哑光宝石蓝/青花釉瓷瓶 + 浮雕硬盒",
+      "style_archetype": "青花玉瓷大气东方",
+      "palette": {
+        "ground_hex": "#1B3B6B",
+        "secondary_hex": "#F5F2EA",
+        "accent_hex": "#C8A45D",
+        "ink_hex": "#F8F5EE",
+        "ratio": "62:18:12:8"
+      },
+      "typography": {
+        "hierarchy": "3级（青花郎行书>庄园印记>规格参数）",
+        "font_style": "飘逸有力中式行书叠加细金衬线",
+        "scale_ratio": 1.6
+      },
+      "layout": {
+        "grid_type": "修长葫芦/宝瓶中轴对称",
+        "whitespace_pct": 50,
+        "focal_pct": 28,
+        "margin_pct": 12
+      },
+      "hero_visual": "深沉宝蓝玉瓷光泽与流金书法勾勒高端酱酒庄园气派",
+      "craft_materials": ["景德镇级釉瓷瓶", "哑金烤花工艺", "开窗结构硬礼盒"],
+      "aesthetic_takeaway": "以沉静蓝瓷区别于酱酒红黄红海，瞬间建立庄园级辨识度。",
+      "anti_pattern_avoided": "避免酱香酒跟风模仿单一飞天白瓷红黄带。"
+    },
+    {
+      "id": "I11-045",
+      "rank": 45,
+      "project_name": "水井坊 典藏博物馆级六边井台瓶",
+      "brand": "水井坊 (Swellfun)",
+      "studio_or_designer": "水井坊 × 成都设计大师团队",
+      "source_platform": "iF / Red Dot 关联经典",
+      "year_or_award": "中国白酒瓶底微雕开山之作",
+      "region": "中国四川成都",
+      "box_structure": "六面切角通透玻璃瓶 + 瓶底烧画井台",
+      "style_archetype": "建筑井台非遗微雕",
+      "palette": {
+        "ground_hex": "#2A1F1D",
+        "secondary_hex": "#EFE9DC",
+        "accent_hex": "#C99A4E",
+        "ink_hex": "#F5EFE3",
+        "ratio": "54:24:14:8"
+      },
+      "typography": {
+        "hierarchy": "3级（水井坊匾额>六百年生态井台>度数）",
+        "font_style": "端正历史匾额楷书与精细金边",
+        "scale_ratio": 1.58
+      },
+      "layout": {
+        "grid_type": "六棱建筑切面+瓶底内雕透视",
+        "whitespace_pct": 46,
+        "focal_pct": 34,
+        "margin_pct": 12
+      },
+      "hero_visual": "透过纯净酒液看到瓶底微雕呈现的古蜀成都“六百年酒坊”",
+      "craft_materials": ["厚底高透水晶六方瓶", "瓶底高温烧花工艺", "金丝木纹礼盒"],
+      "aesthetic_takeaway": "利用白酒透明折光物理特性藏画于瓶底，堪称东方酒器工业设计的惊艳巧思。",
+      "anti_pattern_avoided": "避免仅仅在平面纸盒上反复印制古画文字。"
+    },
+    {
+      "id": "I11-046",
+      "rank": 46,
+      "project_name": "洋河 梦之蓝 M6+ 深海蓝水晶瓶",
+      "brand": "洋河股份",
+      "studio_or_designer": "洋河品牌设计中心 / 国际合作团队",
+      "source_platform": "中国绵柔白酒视觉标杆",
+      "year_or_award": "商务蓝色美学经典演进",
+      "region": "中国江苏宿迁",
+      "box_structure": "水滴弧面宝石蓝渐变瓶 + 金属质感盒",
+      "style_archetype": "深海科技典雅蓝",
+      "palette": {
+        "ground_hex": "#0B2E5E",
+        "secondary_hex": "#C9CDD1",
+        "accent_hex": "#D4AE58",
+        "ink_hex": "#FFFFFF",
+        "ratio": "64:18:10:8"
+      },
+      "typography": {
+        "hierarchy": "3级（M6+锋利符号>梦之蓝书法>银色徽章）",
+        "font_style": "流线现代衬线数字与清秀汉字结合",
+        "scale_ratio": 1.65
+      },
+      "layout": {
+        "grid_type": "水滴曲面中轴对称",
+        "whitespace_pct": 52,
+        "focal_pct": 28,
+        "margin_pct": 12
+      },
+      "hero_visual": "深邃梦幻渐变蓝玻璃如一滴凝结海洋的晶莹水珠",
+      "craft_materials": ["渐变电镀/烤漆玻璃", "金属质感防伪盖", "哑光蓝银硬礼盒"],
+      "aesthetic_takeaway": "独占“蓝色经典”心智二十年，在传统赤金红海白酒货架形成极度清爽的差异。",
+      "anti_pattern_avoided": "避免廉价高光塑料电镀感破坏深蓝高级度。"
+    },
+    {
+      "id": "I11-047",
+      "rank": 47,
+      "project_name": "酒鬼酒 内参 紫砂麻袋艺术瓶",
+      "brand": "酒鬼酒 (内参)",
+      "studio_or_designer": "黄永玉大师原作设计体系",
+      "source_platform": "中国艺术大师白酒图腾",
+      "year_or_award": "传世艺术雕塑酒瓶经典",
+      "region": "中国湖南湘西",
+      "box_structure": "粗粝麻袋捆扎仿生陶瓶 + 宣纸艺术盒",
+      "style_archetype": "大师雕塑乡土文人",
+      "palette": {
+        "ground_hex": "#6E5239",
+        "secondary_hex": "#9E3B2E",
+        "accent_hex": "#D8C6A2",
+        "ink_hex": "#F5EFE3",
+        "ratio": "56:20:14:10"
+      },
+      "typography": {
+        "hierarchy": "2级（“内参/酒鬼”大师手书>红绳泥印）",
+        "font_style": "黄永玉狂放洒脱手书字体",
+        "scale_ratio": 1.75
+      },
+      "layout": {
+        "grid_type": "雕塑异形主体 + 宣纸贴签",
+        "whitespace_pct": 42,
+        "focal_pct": 44,
+        "margin_pct": 10
+      },
+      "hero_visual": "以粗麻布袋捆扎系红绳的绝世雕塑造型打破酒瓶审美常规",
+      "craft_materials": ["粗陶紫砂麻纹模压瓶", "朱砂手工封绳印", "美术纸礼盒"],
+      "aesthetic_takeaway": "中国包装史上罕见的纯艺术雕塑之作，质朴乡土质感反而生出傲视群雄的文人贵气。",
+      "anti_pattern_avoided": "避免光溜溜缺乏记忆点的工业圆瓶。"
+    },
+    {
+      "id": "I11-048",
+      "rank": 48,
+      "project_name": "BrewDog Wingman 街头波普无畏精酿罐",
+      "brand": "BrewDog",
+      "studio_or_designer": "Earthling Studio",
+      "source_platform": "Behance / 英国精酿品牌更新精选",
+      "year_or_award": "2023-2024 精酿罐视觉高热度案例",
+      "region": "英国苏格兰",
+      "box_structure": "330ml/440ml 高冲击几何波普铝罐",
+      "style_archetype": "街头硬核几何波普",
+      "palette": {
+        "ground_hex": "#1B2A4A",
+        "secondary_hex": "#E85D40",
+        "accent_hex": "#F2EDE0",
+        "ink_hex": "#FFFFFF",
+        "ratio": "50:28:14:8"
+      },
+      "typography": {
+        "hierarchy": "3级（WINGMAN斜切粗体>雄鹰徽章>ABV参数）",
+        "font_style": "压缩硬核无衬线全大写",
+        "scale_ratio": 1.72
+      },
+      "layout": {
+        "grid_type": "对角冲击徽章居中",
+        "whitespace_pct": 30,
+        "focal_pct": 48,
+        "margin_pct": 6
+      },
+      "hero_visual": "复古飞行员臂章线条与锐利深蓝暖橘碰撞",
+      "craft_materials": ["哑光直印铝罐", "金属留白高光层次"],
+      "aesthetic_takeaway": "将军事飞行员夹克臂章的美学逻辑完美转化为爽冽易拉罐视觉。",
+      "anti_pattern_avoided": "避免过于琐碎插画导致超市远距离货架识别弱化。"
+    },
+    {
+      "id": "I11-049",
+      "rank": 49,
+      "project_name": "Northern Monk 艺术家合作街头精酿",
+      "brand": "Northern Monk",
+      "studio_or_designer": "Northern Monk 内部与受邀艺术家",
+      "source_platform": "The Dieline / 英国独立精酿典范",
+      "year_or_award": "Patrons Projects 持续现象级包装",
+      "region": "英国利兹",
+      "box_structure": "可揭开双层贴标 440ml 精酿铝罐",
+      "style_archetype": "当代街头艺术画廊",
+      "palette": {
+        "ground_hex": "#161618",
+        "secondary_hex": "#D94F3D",
+        "accent_hex": "#E8E2D6",
+        "ink_hex": "#FFFFFF",
+        "ratio": "48:24:18:10"
+      },
+      "typography": {
+        "hierarchy": "3级（十字圣徽>联名艺术家作品>酒精度）",
+        "font_style": "冷峻修道院衬线搭配现代粗黑",
+        "scale_ratio": 1.6
+      },
+      "layout": {
+        "grid_type": "双层可剥离画作边框网格",
+        "whitespace_pct": 28,
+        "focal_pct": 52,
+        "margin_pct": 6
+      },
+      "hero_visual": "可完整撕下来保存收藏的双层 Peel-back 艺术海报酒标",
+      "craft_materials": ["双层Peel-and-Reveal标签", "哑光环保铝罐"],
+      "aesthetic_takeaway": "把酿酒厂变成街头艺术展览馆，撕标收藏机制极度增强粉丝粘性。",
+      "anti_pattern_avoided": "避免普通一次性贴标毫无互动收藏价值。"
+    },
+    {
+      "id": "I11-050",
+      "rank": 50,
+      "project_name": "Garage Beer 编辑摄影时尚精酿罐",
+      "brand": "Garage Beer Co.",
+      "studio_or_designer": "巴塞罗那设计创意团队",
+      "source_platform": "Cana Magazine / The Dieline 精选",
+      "year_or_award": "欧洲先锋精酿摄影美学标杆",
+      "region": "西班牙巴塞罗那",
+      "box_structure": "440ml 胶片摄影满版易拉罐",
+      "style_archetype": "潮流胶片编辑摄影",
+      "palette": {
+        "ground_hex": "#EAE5DB",
+        "secondary_hex": "#1F1D1B",
+        "accent_hex": "#E64A33",
+        "ink_hex": "#161616",
+        "ratio": "44:28:16:12"
+      },
+      "typography": {
+        "hierarchy": "3级（胶片主摄影>杂志体标题>极简参数条）",
+        "font_style": "先锋杂志编辑体无衬线与等宽字",
+        "scale_ratio": 1.62
+      },
+      "layout": {
+        "grid_type": "时装杂志封面式摄影环绕",
+        "whitespace_pct": 26,
+        "focal_pct": 54,
+        "margin_pct": 6
+      },
+      "hero_visual": "罕见的实拍时尚胶片生活摄影直接包裹整只冰凉铝罐",
+      "craft_materials": ["高精胶印热缩套膜", "哑面触感清漆"],
+      "aesthetic_takeaway": "跳出“精酿=插画”定势，用时装杂志级摄影赋予易拉罐极强的松弛地中海酷感。",
+      "anti_pattern_avoided": "避免陈旧商业啤酒瓶身水珠广告摄影。"
+    }
+  ]
+}

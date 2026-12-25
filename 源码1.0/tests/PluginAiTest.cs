@@ -1917,6 +1917,144 @@ class PluginAiTest
             "EVAL-28b malformed tool JSON fed actionable error back to LLM");
     }
 
+    private static async Task TestPhase6SseTimeoutAndScreenshotPruningAsync()
+    {
+        // 1. Real local HttpListener tests for (a) stalled SSE stream timeout & (b) missing [DONE] after finish_reason="stop"
+        int port = 23200 + (Math.Abs(Guid.NewGuid().GetHashCode()) % 4000);
+        string prefix = "http://127.0.0.1:" + port + "/";
+        HttpListener listener = new HttpListener();
+        listener.Prefixes.Add(prefix);
+        listener.Start();
+        CancellationTokenSource serverCts = new CancellationTokenSource();
+
+        Task serverTask = Task.Run(async delegate
+        {
+            while (!serverCts.IsCancellationRequested)
+            {
+                HttpListenerContext ctx = null;
+                try { ctx = await listener.GetContextAsync().ConfigureAwait(false); }
+                catch { break; }
+
+                // Handle each stalled socket concurrently so listener never blocks
+                Task ignored = Task.Run(async delegate
+                {
+                    try
+                    {
+                        string path = ctx.Request.Url.AbsolutePath ?? "";
+                        using (StreamReader sr = new StreamReader(ctx.Request.InputStream, Encoding.UTF8))
+                            await sr.ReadToEndAsync().ConfigureAwait(false);
+
+                        ctx.Response.StatusCode = 200;
+                        ctx.Response.ContentType = "text/event-stream; charset=utf-8";
+                        ctx.Response.SendChunked = true;
+
+                        if (path.StartsWith("/stall-sse/"))
+                        {
+                            byte[] chunk = Encoding.UTF8.GetBytes("data: {\"choices\":[{\"delta\":{\"content\":\"开始分析\"}}]}\n\n");
+                            await ctx.Response.OutputStream.WriteAsync(chunk, 0, chunk.Length).ConfigureAwait(false);
+                            await ctx.Response.OutputStream.FlushAsync().ConfigureAwait(false);
+                            try { await Task.Delay(15000, serverCts.Token).ConfigureAwait(false); } catch { }
+                        }
+                        else if (path.StartsWith("/no-done-sse/"))
+                        {
+                            byte[] c1 = Encoding.UTF8.GetBytes("data: {\"choices\":[{\"delta\":{\"content\":\"已完成无DONE流式回复。\"}}]}\n\n");
+                            byte[] c2 = Encoding.UTF8.GetBytes("data: {\"choices\":[{\"delta\":{},\"finish_reason\":\"stop\"}]}\n\n");
+                            await ctx.Response.OutputStream.WriteAsync(c1, 0, c1.Length).ConfigureAwait(false);
+                            await ctx.Response.OutputStream.WriteAsync(c2, 0, c2.Length).ConfigureAwait(false);
+                            await ctx.Response.OutputStream.FlushAsync().ConfigureAwait(false);
+                            try { await Task.Delay(15000, serverCts.Token).ConfigureAwait(false); } catch { }
+                        }
+                        try { ctx.Response.Close(); } catch { }
+                    }
+                    catch
+                    {
+                        try { ctx.Response.Abort(); } catch { }
+                    }
+                });
+                if (ignored == null) { }
+            }
+        });
+
+        try
+        {
+            OpenAiClient.ClearCapabilityCaches();
+
+            // (a) Stalled SSE stream MUST abort cleanly with TimedOut=true in < 6s (NEVER hang forever!)
+            OpenAiClient stallClient = new OpenAiClient(null, 2, 4);
+            List<Dictionary<string, object>> stallHist = new List<Dictionary<string, object>>();
+            stallHist.Add(new Dictionary<string, object> { { "role", "user" }, { "content", "测试卡死超时" } });
+            OpenAiStreamCallbacks stallCb = new OpenAiStreamCallbacks { OnContentDelta = delegate(string d) { } };
+            System.Diagnostics.Stopwatch swStall = System.Diagnostics.Stopwatch.StartNew();
+            OpenAiLoopResult stallRes = await stallClient.RunToolLoopAsync(
+                prefix + "stall-sse/v1", "sk-stall", "gpt-4o-mini", stallHist,
+                new List<IAiTool>(),
+                delegate(AiToolCall c, CancellationToken ct) { return Task.FromResult(new AiToolDispatchOutcome { Executed = false }); },
+                stallCb, null, CancellationToken.None);
+            swStall.Stop();
+            Check(!stallRes.Success && stallRes.TimedOut && swStall.ElapsedMilliseconds < 6000,
+                "P6-SSE stalled stream aborted cleanly with TimedOut=true (" + swStall.ElapsedMilliseconds + "ms)");
+
+            // (b) SSE stream sending finish_reason="stop" WITHOUT data:[DONE] MUST complete cleanly in < 3.5s!
+            OpenAiClient noDoneClient = new OpenAiClient(null, 10, 4);
+            List<Dictionary<string, object>> ndHist = new List<Dictionary<string, object>>();
+            ndHist.Add(new Dictionary<string, object> { { "role", "user" }, { "content", "测试无DONE正常收尾" } });
+            OpenAiStreamCallbacks ndCb = new OpenAiStreamCallbacks { OnContentDelta = delegate(string d) { } };
+            System.Diagnostics.Stopwatch swNoDone = System.Diagnostics.Stopwatch.StartNew();
+            OpenAiLoopResult ndRes = await noDoneClient.RunToolLoopAsync(
+                prefix + "no-done-sse/v1", "sk-nodone", "gpt-4o-mini", ndHist,
+                new List<IAiTool>(),
+                delegate(AiToolCall c, CancellationToken ct) { return Task.FromResult(new AiToolDispatchOutcome { Executed = false }); },
+                ndCb, null, CancellationToken.None);
+            swNoDone.Stop();
+            Check(ndRes.Success && !ndRes.TimedOut && swNoDone.ElapsedMilliseconds < 3500
+                && ndRes.ReplyText != null && ndRes.ReplyText.Contains("已完成无DONE流式回复"),
+                "P6-SSE finish_reason=stop without [DONE] completed cleanly (" + swNoDone.ElapsedMilliseconds + "ms)");
+        }
+        finally
+        {
+            serverCts.Cancel();
+            try { listener.Stop(); listener.Close(); } catch { }
+            try { serverTask.Wait(300); } catch { }
+        }
+
+        // 2. Multi-round ui_inspect_workspace screenshot pruning: keep ONLY the latest screenshot!
+        OpenAiClient.ClearCapabilityCaches();
+        int shotIdx = 0;
+        FakeTool multiShotTool = new FakeTool("ui_inspect_workspace", "Inspect UI", AiToolSafety.ReadOnly, "home", delegate(Dictionary<string, object> a)
+        {
+            shotIdx++;
+            Dictionary<string, object> d = new Dictionary<string, object>();
+            d["summary"] = "round " + shotIdx;
+            d["screenshotBase64"] = "SHOT_PAYLOAD_ROUND_" + shotIdx + "_XYZ";
+            d["screenshotMime"] = "image/jpeg";
+            return AiToolResult.Ok("ok " + shotIdx, d);
+        });
+        ScriptedHttpHandler pruneHandler = new ScriptedHttpHandler(delegate(string body, int idx)
+        {
+            if (idx == 0)
+                return JsonResp(HttpStatusCode.OK, "{\"choices\":[{\"message\":{\"role\":\"assistant\",\"content\":\"\",\"tool_calls\":[{\"id\":\"c_p1\",\"type\":\"function\",\"function\":{\"name\":\"ui_inspect_workspace\",\"arguments\":\"{\\\"captureImage\\\":true}\"}}]}}]}");
+            if (idx == 1)
+                return JsonResp(HttpStatusCode.OK, "{\"choices\":[{\"message\":{\"role\":\"assistant\",\"content\":\"\",\"tool_calls\":[{\"id\":\"c_p2\",\"type\":\"function\",\"function\":{\"name\":\"ui_inspect_workspace\",\"arguments\":\"{\\\"captureImage\\\":true}\"}}]}}]}");
+            return JsonResp(HttpStatusCode.OK, "{\"choices\":[{\"message\":{\"role\":\"assistant\",\"content\":\"双轮截图已精简完成。\"}}]}");
+        });
+        OpenAiClient pruneClient = new OpenAiClient(pruneHandler, 10, 8);
+        List<Dictionary<string, object>> pHist = new List<Dictionary<string, object>>();
+        pHist.Add(new Dictionary<string, object> { { "role", "user" }, { "content", "连续检查界面" } });
+        OpenAiLoopResult pRes = await pruneClient.RunToolLoopAsync(
+            "https://api.prune-test.local/v1", "sk-prune", "gpt-4o", pHist,
+            new List<IAiTool> { multiShotTool },
+            delegate(AiToolCall c, CancellationToken ct)
+            {
+                return Task.FromResult(new AiToolDispatchOutcome { Executed = true, Result = multiShotTool.Execute(c.Arguments, null, ct) });
+            },
+            null, CancellationToken.None);
+        Check(pRes.Success && pruneHandler.CapturedRequests.Count == 3, "P6-PRUNE completed 3-round multi-screenshot loop");
+        string round3Req = pruneHandler.CapturedRequests[2];
+        Check(!round3Req.Contains("SHOT_PAYLOAD_ROUND_1_XYZ") && round3Req.Contains("SHOT_PAYLOAD_ROUND_2_XYZ")
+            && round3Req.Contains("较早轮次界面截图已自动压缩省略"),
+            "P6-PRUNE pruned stale round-1 screenshot while retaining latest round-2 screenshot");
+    }
+
     [STAThread]
     public static int Main(string[] args)
     {
@@ -1931,6 +2069,7 @@ class PluginAiTest
             TestMarkdownAndThinkingParser();
             TestOpenAiClientAsync().GetAwaiter().GetResult();
             TestSseStreamingAndSixteenStepLoopAsync().GetAwaiter().GetResult();
+            TestPhase6SseTimeoutAndScreenshotPruningAsync().GetAwaiter().GetResult();
             TestAiConversationStoreAndRestoreAsync(convStorePath).GetAwaiter().GetResult();
             TestConfirmationGateAndFallbackAsync().GetAwaiter().GetResult();
             TestExternalPluginHotPlugAsync(extDir).GetAwaiter().GetResult();

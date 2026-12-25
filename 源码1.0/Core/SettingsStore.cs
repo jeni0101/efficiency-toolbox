@@ -142,36 +142,33 @@ namespace Toolbox.Core
         private static readonly string[] CoreRelayImageModels = new string[]
         {
             "gpt-image-2.6",
-            "gpt-image-1.5",
-            "gpt-image-1",
+            "gpt-image-2.5-sunburst",
+            "gpt-image-2.5-flare",
+            "gemini-3.1-flash-image",
+            "gemini-nano-banana-2.1",
             "gemini-2.5-flash-image",
-            "nano-banana-2",
-            "doubao-seedream-5-0",
-            "flux-2-pro"
+            "doubao-seedream-5-5-261028",
+            "wan2.6-image"
         };
 
         private static readonly string[] GeminiSuggestedImageModels = new string[]
         {
-            "gemini-2.5-flash-image",
-            "nano-banana-2",
-            "gemini-3-pro-image-preview",
-            "gemini-2.0-flash-exp-image-generation"
+            "gemini-3.1-flash-image",
+            "gemini-nano-banana-2.1",
+            "gemini-2.5-flash-image"
         };
 
         private static readonly string[] DoubaoSuggestedImageModels = new string[]
         {
-            "doubao-seedream-5-0",
-            "doubao-seedream-4-5-251128",
-            "doubao-seedream-4-0-250828",
-            "doubao-seedream-3-0-t2i-250415"
+            "doubao-seedream-5-5-261028",
+            "doubao-seedream-5-0-260128",
+            "doubao-seedream-4-5"
         };
 
         private static readonly string[] DashScopeSuggestedImageModels = new string[]
         {
             "wan2.6-image",
-            "wanx2.1-t2i-turbo",
-            "wanx2.1-t2i-plus",
-            "wanx2.1-imageedit"
+            "wan2.7-image-pro"
         };
 
         private static readonly string[] PresetNames = new string[]
@@ -721,6 +718,77 @@ namespace Toolbox.Core
             return ImageProtocolOpenAiCompat;
         }
 
+        public static bool LooksLikeNonGoogleOpenAiV1Url(string baseUrl)
+        {
+            string raw = (baseUrl ?? "").Trim();
+            if (string.IsNullOrEmpty(raw))
+                return false;
+            Uri uri;
+            if (!Uri.TryCreate(raw, UriKind.Absolute, out uri) || uri == null || string.IsNullOrWhiteSpace(uri.Host))
+                return false;
+            if (uri.Host.IndexOf("googleapis.com", StringComparison.OrdinalIgnoreCase) >= 0)
+                return false;
+            string path = (uri.AbsolutePath ?? "").TrimEnd('/');
+            return path.EndsWith("/v1", StringComparison.OrdinalIgnoreCase)
+                || path.IndexOf("/v1/", StringComparison.OrdinalIgnoreCase) >= 0;
+        }
+
+        public static string ResolveImagePresetForProtocol(string protocol, string currentPreset)
+        {
+            string normProto = NormalizeImageApiProtocol(protocol);
+            string normPreset = NormalizeImageProviderPreset(currentPreset);
+
+            if (string.Equals(normPreset, ImagePresetCustom, StringComparison.OrdinalIgnoreCase))
+                return ImagePresetCustom;
+
+            if (string.Equals(normProto, ImageProtocolOpenAiCompat, StringComparison.OrdinalIgnoreCase)
+                || string.Equals(normProto, ImageProtocolOpenAiChatImage, StringComparison.OrdinalIgnoreCase))
+                return ImagePresetOpenAiCompat;
+
+            if (string.Equals(normProto, ImageProtocolGeminiNative, StringComparison.OrdinalIgnoreCase))
+                return ImagePresetGeminiNative;
+
+            if (string.Equals(normProto, ImageProtocolDoubaoSeedream, StringComparison.OrdinalIgnoreCase))
+                return ImagePresetDoubaoSeedream;
+
+            if (string.Equals(normProto, ImageProtocolDashScopeWanx, StringComparison.OrdinalIgnoreCase))
+                return ImagePresetDashScopeWanx;
+
+            return ImagePresetOpenAiCompat;
+        }
+
+        public static void SyncImagePresetAndProtocol(ref string preset, ref string protocol, string baseUrl)
+        {
+            string normPreset = NormalizeImageProviderPreset(preset);
+            string normProto = NormalizeImageApiProtocol(protocol);
+
+            if (string.Equals(normPreset, ImagePresetGeminiNative, StringComparison.OrdinalIgnoreCase))
+            {
+                if (string.Equals(normProto, ImageProtocolOpenAiCompat, StringComparison.OrdinalIgnoreCase)
+                    || string.Equals(normProto, ImageProtocolOpenAiChatImage, StringComparison.OrdinalIgnoreCase))
+                {
+                    normPreset = ImagePresetOpenAiCompat;
+                }
+                else if (string.Equals(normProto, ImageProtocolGeminiNative, StringComparison.OrdinalIgnoreCase)
+                    && LooksLikeNonGoogleOpenAiV1Url(baseUrl))
+                {
+                    normPreset = ImagePresetOpenAiCompat;
+                    normProto = ImageProtocolOpenAiCompat;
+                }
+                else
+                {
+                    normPreset = ResolveImagePresetForProtocol(normProto, normPreset);
+                }
+            }
+            else if (!string.Equals(normPreset, ImagePresetCustom, StringComparison.OrdinalIgnoreCase))
+            {
+                normPreset = ResolveImagePresetForProtocol(normProto, normPreset);
+            }
+
+            preset = normPreset;
+            protocol = normProto;
+        }
+
         public static bool TryGetImagePresetDefaults(
             string presetId,
             out string protocol,
@@ -734,7 +802,7 @@ namespace Toolbox.Core
             {
                 protocol = ImageProtocolGeminiNative;
                 baseUrl = "https://generativelanguage.googleapis.com";
-                model = "gemini-2.5-flash-image";
+                model = "gemini-3.1-flash-image";
                 displayName = "Google Gemini 原生生图 (Nano Banana)";
                 notes = "原生多图参考生图，支持产品实拍图 + Logo + 风格参考 + 刀线图同步输入（x-goog-api-key 请求头鉴权）。";
                 return true;
@@ -743,7 +811,7 @@ namespace Toolbox.Core
             {
                 protocol = ImageProtocolDoubaoSeedream;
                 baseUrl = "https://ark.cn-beijing.volces.com/api/v3";
-                model = "doubao-seedream-5-0";
+                model = "doubao-seedream-5-5-261028";
                 displayName = "火山方舟 · 豆包 Seedream";
                 notes = "国内直连速度快、中文包装文字还原度高；支持单图及多参考图直出高清效果图。";
                 return true;
@@ -947,7 +1015,7 @@ namespace Toolbox.Core
             catch
             {
                 ImageApiKeyDecryptionFailed = true;
-                ImageApiKeyWarning = "已保存的生图 API 密钥格式损坏，请在「设置 → AI → 生图 API」中重新输入并保存。";
+                ImageApiKeyWarning = "已保存的图像引擎 API 密钥格式损坏，请在「设置 → AI → 图像引擎」中重新输入并保存。";
                 return "";
             }
 
@@ -974,7 +1042,7 @@ namespace Toolbox.Core
             catch
             {
                 ImageApiKeyDecryptionFailed = true;
-                ImageApiKeyWarning = "已保存的生图 API 密钥无法在当前 Windows 用户下解密，请在「设置 → AI → 生图 API」中重新输入并保存。";
+                ImageApiKeyWarning = "已保存的图像引擎 API 密钥无法在当前 Windows 用户下解密，请在「设置 → AI → 图像引擎」中重新输入并保存。";
                 return "";
             }
         }
@@ -1135,9 +1203,13 @@ namespace Toolbox.Core
         public ImageApiSettingsDraft CreateImageApiDraft()
         {
             ImageApiSettingsDraft draft = new ImageApiSettingsDraft();
-            draft.ImageProviderPreset = NormalizeImageProviderPreset(ImageProviderPreset);
-            draft.ImageApiProtocol = NormalizeImageApiProtocol(ImageApiProtocol);
-            draft.ImageBaseUrl = ImageBaseUrl ?? DefaultImageBaseUrl;
+            string preset = NormalizeImageProviderPreset(ImageProviderPreset);
+            string proto = NormalizeImageApiProtocol(ImageApiProtocol);
+            string url = ImageBaseUrl ?? DefaultImageBaseUrl;
+            SyncImagePresetAndProtocol(ref preset, ref proto, url);
+            draft.ImageProviderPreset = preset;
+            draft.ImageApiProtocol = proto;
+            draft.ImageBaseUrl = url;
             draft.ImageModel = string.IsNullOrWhiteSpace(ImageModel) ? DefaultImageModel : ImageModel;
             draft.UpdateImageApiKey = false;
             draft.PlainImageApiKey = "";
@@ -1159,14 +1231,14 @@ namespace Toolbox.Core
             SettingsValidationResult res = new SettingsValidationResult();
             if (draft == null)
             {
-                res.AddError("imageApiDraft", "生图 API 配置对象不能为空。");
+                res.AddError("imageApiDraft", "图像引擎配置对象不能为空。");
                 return res;
             }
 
             string url = (draft.ImageBaseUrl ?? "").Trim();
             if (string.IsNullOrEmpty(url))
             {
-                res.AddError("imageBaseUrl", "请填写生图 API 的 Base URL（例如 https://你的中转域名/v1）。");
+                res.AddError("imageBaseUrl", "请填写图像引擎的 Base URL（例如 https://你的中转域名/v1）。");
             }
             else
             {
@@ -1177,15 +1249,15 @@ namespace Toolbox.Core
                         || string.Equals(uri.Scheme, Uri.UriSchemeHttps, StringComparison.OrdinalIgnoreCase))
                     && !string.IsNullOrWhiteSpace(uri.Host);
                 if (!uriOk)
-                    res.AddError("imageBaseUrl", "生图 API Base URL 须为有效的 http:// 或 https:// 地址。");
+                    res.AddError("imageBaseUrl", "图像引擎 Base URL 须为有效的 http:// 或 https:// 地址。");
             }
 
             string model = (draft.ImageModel ?? "").Trim();
             if (string.IsNullOrEmpty(model))
-                res.AddError("imageModel", "请填写生图模型名称（例如 gpt-image-2.6）。");
+                res.AddError("imageModel", "请填写默认图像模型名称（例如 gpt-image-2.6）。");
 
             if (draft.ImageTimeoutSeconds < MinImageTimeoutSeconds || draft.ImageTimeoutSeconds > MaxImageTimeoutSeconds)
-                res.AddError("imageTimeoutSeconds", "生图请求超时须在 " + MinImageTimeoutSeconds + " 至 " + MaxImageTimeoutSeconds + " 秒之间。");
+                res.AddError("imageTimeoutSeconds", "图像引擎请求超时须在 " + MinImageTimeoutSeconds + " 至 " + MaxImageTimeoutSeconds + " 秒之间。");
 
             if (requireApiKey)
             {
@@ -1195,7 +1267,7 @@ namespace Toolbox.Core
                 if (string.IsNullOrEmpty(key) && draft.ImageReuseMainAiKey)
                     key = SanitizeImageApiKey(GetApiKey());
                 if (string.IsNullOrEmpty(key))
-                    res.AddError("imageApiKey", "尚未配置可用的生图 API 密钥，请在「设置 → AI → 生图 API」中输入独立密钥或勾选复用主 AI 密钥。");
+                    res.AddError("imageApiKey", "尚未配置可用的图像引擎 API 密钥，请在「设置 → AI → 图像引擎」中输入独立密钥或勾选复用主 AI 密钥。");
             }
 
             return res;
@@ -1210,9 +1282,14 @@ namespace Toolbox.Core
             if (!validation.IsValid)
                 return false;
 
-            ImageProviderPreset = NormalizeImageProviderPreset(draft.ImageProviderPreset);
-            ImageApiProtocol = NormalizeImageApiProtocol(draft.ImageApiProtocol);
-            ImageBaseUrl = (draft.ImageBaseUrl ?? "").Trim();
+            string preset = NormalizeImageProviderPreset(draft.ImageProviderPreset);
+            string proto = NormalizeImageApiProtocol(draft.ImageApiProtocol);
+            string url = (draft.ImageBaseUrl ?? "").Trim();
+            SyncImagePresetAndProtocol(ref preset, ref proto, url);
+
+            ImageProviderPreset = preset;
+            ImageApiProtocol = proto;
+            ImageBaseUrl = url;
             ImageModel = (draft.ImageModel ?? "").Trim();
             if (string.IsNullOrEmpty(ImageModel))
                 ImageModel = DefaultImageModel;
@@ -2956,12 +3033,15 @@ namespace Toolbox.Core
                 MigrationError = "";
             if (ApiKeyWarning == null)
                 ApiKeyWarning = "";
-            ImageProviderPreset = NormalizeImageProviderPreset(ImageProviderPreset);
-            ImageApiProtocol = NormalizeImageApiProtocol(ImageApiProtocol);
             if (ImageBaseUrl == null)
                 ImageBaseUrl = DefaultImageBaseUrl;
             else
                 ImageBaseUrl = ImageBaseUrl.Trim();
+            string normImgPreset = NormalizeImageProviderPreset(ImageProviderPreset);
+            string normImgProto = NormalizeImageApiProtocol(ImageApiProtocol);
+            SyncImagePresetAndProtocol(ref normImgPreset, ref normImgProto, ImageBaseUrl);
+            ImageProviderPreset = normImgPreset;
+            ImageApiProtocol = normImgProto;
             if (string.IsNullOrWhiteSpace(ImageModel))
                 ImageModel = DefaultImageModel;
             else

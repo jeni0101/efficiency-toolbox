@@ -1,0 +1,4057 @@
+{
+  "metadata": {
+    "title": "扩展第3组 20行业包装视觉构图基因DNA与拓扑统计汇总（I61–I80）",
+    "group": "he-expand-3",
+    "schema_version": "2.0.0",
+    "generated_at_utc": "2026-12-25T01:35:54Z",
+    "encoding": "UTF-8 (no BOM)",
+    "industry_count": 20,
+    "samples_per_industry": 100,
+    "total_samples": 2000,
+    "unique_ids": 2000,
+    "unique_brand_sku_pairs": 2000,
+    "hard_errors": 0
+  },
+  "industries": [
+    {
+      "industry_id": "I61",
+      "category_key": "probiotics_gut",
+      "display_name": "益生菌与肠道功能营养",
+      "display_name_en": "Probiotics & Gut Health Nutrition",
+      "legacy_category_bucket": "food",
+      "mapped_system_key": "swiss_flagship",
+      "preferred_motif": "CleanVector",
+      "sample_count": 100,
+      "whitespace_min_pct": 48.0,
+      "whitespace_max_pct": 68.0,
+      "focal_area_target_pct": 28.0,
+      "margin_target_pct": 10.0,
+      "type_scale_ratio": 1.618,
+      "palette_a_name": "临床洁白与菌群薄荷",
+      "ground_hex": "#F6F8F7",
+      "secondary_hex": "#DCEAE4",
+      "accent_hex": "#1E7F6B",
+      "ink_hex": "#182421",
+      "usage_ratio": "64:20:10:6",
+      "palette_b_name": "冷链深苔与实验室银",
+      "alt_ground_hex": "#142622",
+      "alt_secondary_hex": "#244039",
+      "alt_accent_hex": "#7ED4B8",
+      "alt_ink_hex": "#F2F7F5",
+      "default_substrate": "coated_fbb",
+      "max_tac_percent": 280.0,
+      "matsuda_template_id": "i",
+      "kobayashi_mood_key": "modern",
+      "recommended_grid": "瑞士12栏模块化信息网格，左侧活菌数与菌株编号锚点，右侧双语功效表",
+      "typography_cjk": "思源黑体 / 兰亭黑",
+      "typography_latin": "Helvetica Neue / Inter / IBM Plex Mono",
+      "tracking_rule": "菌株编号与CFU数字宽字距等宽对齐(+0.06em)，正文字距0",
+      "dominant_styles": [
+        "临床极简药妆风",
+        "瑞士信息网格风",
+        "冷链透明纯澈风",
+        "功能色彩编码风"
+      ],
+      "box_structures": [
+        "插舌彩盒",
+        "抽屉式铝箔条盒",
+        "冷链磁吸礼盒",
+        "铝塑独立条包盒",
+        "天地盖周装盒"
+      ],
+      "craft_finishes": [
+        "哑光白卡微凸菌株号",
+        "局部UV水滴光油",
+        "银卡镭射活菌封签",
+        "环保大豆油墨印刷",
+        "触感膜防潮涂层"
+      ],
+      "compliance_icons": [
+        "冷链保存标识",
+        "蓝帽子/膳食补充剂标",
+        "GMP认证",
+        "无致敏原图标",
+        "活菌出厂检测号"
+      ],
+      "anti_patterns": [
+        "过度卡通化肠道插画",
+        "霓虹荧光刺眼底色",
+        "医疗处方感过重显冷漠",
+        "字号过密难辨CFU值"
+      ],
+      "prompt_keywords_zh": [
+        "益生菌",
+        "肠道微生态",
+        "临床极简",
+        "活菌数",
+        "瑞士网格",
+        "白绿洁净"
+      ],
+      "prompt_keywords_en": [
+        "probiotics",
+        "gut health",
+        "clinical minimalism",
+        "CFU data typography",
+        "swiss grid",
+        "clean wellness"
+      ],
+      "match_keywords": [
+        "益生菌",
+        "肠道",
+        "合生元",
+        "后生元",
+        "菌株",
+        "probiotic",
+        "gut",
+        "microbiome",
+        "CFU",
+        "synbiotic"
+      ],
+      "sub_box_title_pool": [
+        "晨间唤醒",
+        "餐后轻负担",
+        "夜间微生态",
+        "敏锐防御",
+        "旅途稳态",
+        "日常益生元"
+      ],
+      "sub_box_subtitle_pool": [
+        "Morning Flora",
+        "Digestive Ease",
+        "Night Balance",
+        "Immune Shield",
+        "Travel Reset",
+        "Daily Prebiotic"
+      ],
+      "clarification_questions": [
+        "产品核心活菌数（CFU）与菌株编号是否需作为主视觉锚点？",
+        "是否需要冷链储运标识或早晚分装颜色编码？"
+      ],
+      "suggested_prompts": [
+        "Seed风格临床极简益生菌礼盒，哑光墨绿与米白，等宽菌株编号网格",
+        "日式益生菌条包彩盒，高留白瑞士排版，微浮雕活菌数字",
+        "女性私护益生菌周装抽屉盒，柔雾白绿配色，局部UV光油"
+      ],
+      "topology_stats": {
+        "top_topologies": [
+          {
+            "name": "apothecary_label_grid",
+            "count": 20
+          },
+          {
+            "name": "flavor_series_matrix",
+            "count": 20
+          },
+          {
+            "name": "split_color_poster",
+            "count": 20
+          },
+          {
+            "name": "swiss_poster_grid",
+            "count": 20
+          },
+          {
+            "name": "quiet_luxury_emboss",
+            "count": 20
+          }
+        ],
+        "top_typo_lockups": [
+          {
+            "name": "condensed_allcaps_tracked",
+            "count": 26
+          },
+          {
+            "name": "tabular_mono_data",
+            "count": 25
+          },
+          {
+            "name": "stacked_bilingual_block",
+            "count": 25
+          },
+          {
+            "name": "giant_numeral_anchor",
+            "count": 24
+          }
+        ],
+        "top_hero_mechanisms": [
+          {
+            "name": "data_infographic_spec",
+            "count": 50
+          },
+          {
+            "name": "color_block_geometry",
+            "count": 50
+          }
+        ],
+        "top_panel_continuities": [
+          {
+            "name": "spine_index_code",
+            "count": 25
+          },
+          {
+            "name": "framed_back_spec",
+            "count": 25
+          },
+          {
+            "name": "subbox_flavor_color_code",
+            "count": 25
+          },
+          {
+            "name": "inner_lid_story",
+            "count": 25
+          }
+        ],
+        "price_tier_distribution": {
+          "mass": 22,
+          "masstige": 28,
+          "premium": 28,
+          "luxury": 14,
+          "collectible": 8
+        },
+        "dark_ground_ratio_pct": 20.0,
+        "mean_whitespace_pct": 57.87,
+        "mean_hero_mass_pct": 28.0,
+        "mean_type_mass_pct": 14.54,
+        "mean_margin_pct": 10.0
+      }
+    },
+    {
+      "industry_id": "I62",
+      "category_key": "collagen_beauty_drink",
+      "display_name": "胶原蛋白口服美容饮",
+      "display_name_en": "Collagen & Beauty-From-Within Drinks",
+      "legacy_category_bucket": "beauty",
+      "mapped_system_key": "editorial_beauty",
+      "preferred_motif": "BotanicalLine",
+      "sample_count": 100,
+      "whitespace_min_pct": 52.0,
+      "whitespace_max_pct": 74.0,
+      "focal_area_target_pct": 26.0,
+      "margin_target_pct": 11.0,
+      "type_scale_ratio": 1.618,
+      "palette_a_name": "珠光裸粉与香槟金",
+      "ground_hex": "#FAF5F2",
+      "secondary_hex": "#EEDAD1",
+      "accent_hex": "#C2847A",
+      "ink_hex": "#2B1E1C",
+      "usage_ratio": "66:18:10:6",
+      "palette_b_name": "酒红浆果与暖 ivory",
+      "alt_ground_hex": "#3A1822",
+      "alt_secondary_hex": "#592634",
+      "alt_accent_hex": "#E6BFA7",
+      "alt_ink_hex": "#FBF4F0",
+      "default_substrate": "luxury_coated",
+      "max_tac_percent": 300.0,
+      "matsuda_template_id": "V",
+      "kobayashi_mood_key": "quiet_luxury",
+      "recommended_grid": "高定美妆杂志编辑式网格，细衬线标题居上，留白衬托玻璃安瓶轮廓",
+      "typography_cjk": "方正宋刻本秀楷 / 思源宋体 Light",
+      "typography_latin": "Cormorant Garamond / Didot / Neue Haas",
+      "tracking_rule": "拉丁大标题字距+0.08em，肽含量单位紧贴数字",
+      "dominant_styles": [
+        "院线轻奢美妆风",
+        "编辑式留白衬线风",
+        "琉璃珠光渐层风",
+        "法式药房标签风"
+      ],
+      "box_structures": [
+        "翻盖磁吸十支礼盒",
+        "双层抽屉月度盒",
+        "圆筒瓶身展示盒",
+        "异形波浪插舌盒",
+        "书本式手提礼盒"
+      ],
+      "craft_finishes": [
+        "珠光特种纸烫玫瑰金",
+        "击凸水波纹肌理",
+        "磨砂局部逆向UV",
+        "丝绒触感膜",
+        "烫哑光香槟金边"
+      ],
+      "compliance_icons": [
+        "零蔗糖标识",
+        "小分子肽分子量标",
+        "海洋胶原认证",
+        "孕妇慎用提示"
+      ],
+      "anti_patterns": [
+        "廉价桃红渐变满铺",
+        "过度磨皮网红人像",
+        "杂乱气泡与闪电特效",
+        "低饱和灰浊印刷"
+      ],
+      "prompt_keywords_zh": [
+        "胶原蛋白饮",
+        "口服美容",
+        "院线轻奢",
+        "珠光裸粉",
+        "细衬线",
+        "留白安瓶"
+      ],
+      "prompt_keywords_en": [
+        "collagen drink",
+        "beauty from within",
+        "luxury apothecary",
+        "pearl blush",
+        "editorial serif",
+        "glass ampoule"
+      ],
+      "match_keywords": [
+        "胶原蛋白",
+        "口服美容",
+        "弹性蛋白",
+        "燕窝肽",
+        "抗糖饮",
+        "collagen",
+        "beauty drink",
+        "peptide",
+        "elastin"
+      ],
+      "sub_box_title_pool": [
+        "水光润养",
+        "弹润紧致",
+        "夜间修护",
+        "焕亮抗糖",
+        "玫瑰植萃",
+        "深海肽源"
+      ],
+      "sub_box_subtitle_pool": [
+        "Hydra Glow",
+        "Firming Peptide",
+        "Night Renewal",
+        "Bright Reset",
+        "Rose Infusion",
+        "Marine Source"
+      ],
+      "clarification_questions": [
+        "主推口服液瓶型还是条装粉剂礼盒？",
+        "视觉更倾向院线医学感还是高定礼赠感？"
+      ],
+      "suggested_prompts": [
+        "法式高定胶原蛋白口服饮十支磁吸盒，珠光米白配香槟金细衬线",
+        "日本资生堂风胶原肽展示盒，高留白编辑感排版与击凸水波纹",
+        "抗糖饮浆果色系礼盒，深酒红丝绒纸烫暖金"
+      ],
+      "topology_stats": {
+        "top_topologies": [
+          {
+            "name": "quiet_luxury_emboss",
+            "count": 20
+          },
+          {
+            "name": "apothecary_label_grid",
+            "count": 20
+          },
+          {
+            "name": "split_color_poster",
+            "count": 20
+          },
+          {
+            "name": "editorial_bleed_type",
+            "count": 20
+          },
+          {
+            "name": "monogram_pattern_frame",
+            "count": 20
+          }
+        ],
+        "top_typo_lockups": [
+          {
+            "name": "giant_numeral_anchor",
+            "count": 26
+          },
+          {
+            "name": "serif_contrast_editorial",
+            "count": 25
+          },
+          {
+            "name": "stacked_bilingual_block",
+            "count": 25
+          },
+          {
+            "name": "condensed_allcaps_tracked",
+            "count": 24
+          }
+        ],
+        "top_hero_mechanisms": [
+          {
+            "name": "photo_studio",
+            "count": 50
+          },
+          {
+            "name": "bespoke_illustration",
+            "count": 50
+          }
+        ],
+        "top_panel_continuities": [
+          {
+            "name": "inner_lid_story",
+            "count": 25
+          },
+          {
+            "name": "wrap_band_360",
+            "count": 25
+          },
+          {
+            "name": "diecut_sleeve_reveal",
+            "count": 25
+          },
+          {
+            "name": "subbox_flavor_color_code",
+            "count": 25
+          }
+        ],
+        "price_tier_distribution": {
+          "mass": 22,
+          "masstige": 28,
+          "premium": 28,
+          "luxury": 14,
+          "collectible": 8
+        },
+        "dark_ground_ratio_pct": 20.0,
+        "mean_whitespace_pct": 62.88,
+        "mean_hero_mass_pct": 26.0,
+        "mean_type_mass_pct": 12.17,
+        "mean_margin_pct": 11.0
+      }
+    },
+    {
+      "industry_id": "I63",
+      "category_key": "protein_sports_nutrition",
+      "display_name": "蛋白粉与运动健身补剂",
+      "display_name_en": "Protein Powder & Sports Nutrition",
+      "legacy_category_bucket": "food",
+      "mapped_system_key": "cyber_esports",
+      "preferred_motif": "GeometricGrid",
+      "sample_count": 100,
+      "whitespace_min_pct": 28.0,
+      "whitespace_max_pct": 52.0,
+      "focal_area_target_pct": 40.0,
+      "margin_target_pct": 8.0,
+      "type_scale_ratio": 1.85,
+      "palette_a_name": "力量曜黑与电光橙",
+      "ground_hex": "#141619",
+      "secondary_hex": "#262A30",
+      "accent_hex": "#FF5A1F",
+      "ink_hex": "#F4F5F7",
+      "usage_ratio": "56:24:12:8",
+      "palette_b_name": "去健身房化燕麦岩灰",
+      "alt_ground_hex": "#ECE9E2",
+      "alt_secondary_hex": "#D2CCC2",
+      "alt_accent_hex": "#2E5A4C",
+      "alt_ink_hex": "#1E1D1B",
+      "default_substrate": "coated_fbb",
+      "max_tac_percent": 310.0,
+      "matsuda_template_id": "X",
+      "kobayashi_mood_key": "dynamic",
+      "recommended_grid": "高冲击力非对称运动海报网格，巨型克重数字(30g)破版锚定，营养参数底栏整齐",
+      "typography_cjk": "汉仪力量黑 / 思源黑体 Heavy",
+      "typography_latin": "DIN Condensed / Druk / Monument Extended",
+      "tracking_rule": "全大写窄体标题紧凑(-0.02em)，营养成分表等宽对齐",
+      "dominant_styles": [
+        "现代去肌肉感生活方式风",
+        "硬核高对比运动机能风",
+        "色块口味矩阵风",
+        "瑞士参数海报风"
+      ],
+      "box_structures": [
+        "大容量圆柱纸罐",
+        "单材环保自立袋",
+        "便携条包抽拉盒",
+        "运动礼盒组合箱",
+        "双层卡扣蛋白桶"
+      ],
+      "craft_finishes": [
+        "哑光磨砂防滑涂层",
+        "局部亮光UV数字",
+        "金属质感烫银标",
+        "单材可回收PE拉链袋",
+        "压纹肌理标签"
+      ],
+      "compliance_icons": [
+        "Informed Sport认证",
+        "零添加蔗糖",
+        "30g蛋白质图标",
+        "植物基Vegan",
+        "BCAA配比标识"
+      ],
+      "anti_patterns": [
+        "夸张肌肉男猛男写真",
+        "杂乱闪电火焰特效",
+        "荧光色堆砌无主次",
+        "难读的极细字重"
+      ],
+      "prompt_keywords_zh": [
+        "蛋白粉",
+        "运动补剂",
+        "去健身房化",
+        "力量感排版",
+        "巨型数字",
+        "单材自立袋"
+      ],
+      "prompt_keywords_en": [
+        "protein powder",
+        "sports nutrition",
+        "de-gymification",
+        "bold typography",
+        "macro stats",
+        "mono-material pouch"
+      ],
+      "match_keywords": [
+        "蛋白粉",
+        "乳清蛋白",
+        "肌酸",
+        "氮泵",
+        "BCAA",
+        "电解质",
+        "protein",
+        "whey",
+        "creatine",
+        "pre-workout"
+      ],
+      "sub_box_title_pool": [
+        "分离乳清",
+        "植物蛋白",
+        "训前泵感",
+        "电解质补给",
+        "夜间缓释",
+        "肌酸纯粉"
+      ],
+      "sub_box_subtitle_pool": [
+        "Iso Whey",
+        "Plant Protein",
+        "Pre-Workout",
+        "Electrolytes",
+        "Night Casein",
+        "Pure Creatine"
+      ],
+      "clarification_questions": [
+        "品牌更偏向硬核竞技运动感还是日常轻运动生活方式？",
+        "容器为自立袋、纸罐还是便携条盒？"
+      ],
+      "suggested_prompts": [
+        "去健身房化北欧风植物蛋白自立袋，燕麦灰底色配墨绿巨型克重数字",
+        "硬核竞技曜黑分离乳清礼盒，电光橙色带与DIN窄体排版",
+        "多口味电解质冲剂盲盒式色彩矩阵包装"
+      ],
+      "topology_stats": {
+        "top_topologies": [
+          {
+            "name": "split_color_poster",
+            "count": 20
+          },
+          {
+            "name": "flavor_series_matrix",
+            "count": 20
+          },
+          {
+            "name": "cyber_tech_blueprint",
+            "count": 20
+          },
+          {
+            "name": "swiss_poster_grid",
+            "count": 20
+          },
+          {
+            "name": "bauhaus_modular_poster",
+            "count": 20
+          }
+        ],
+        "top_typo_lockups": [
+          {
+            "name": "tabular_mono_data",
+            "count": 26
+          },
+          {
+            "name": "giant_numeral_anchor",
+            "count": 25
+          },
+          {
+            "name": "condensed_allcaps_tracked",
+            "count": 25
+          },
+          {
+            "name": "oversized_display_bleed",
+            "count": 24
+          }
+        ],
+        "top_hero_mechanisms": [
+          {
+            "name": "super_typography",
+            "count": 50
+          },
+          {
+            "name": "data_infographic_spec",
+            "count": 50
+          }
+        ],
+        "top_panel_continuities": [
+          {
+            "name": "subbox_flavor_color_code",
+            "count": 25
+          },
+          {
+            "name": "wrap_band_360",
+            "count": 25
+          },
+          {
+            "name": "bleed_edge_type",
+            "count": 25
+          },
+          {
+            "name": "spine_index_code",
+            "count": 25
+          }
+        ],
+        "price_tier_distribution": {
+          "mass": 22,
+          "masstige": 28,
+          "premium": 28,
+          "luxury": 14,
+          "collectible": 8
+        },
+        "dark_ground_ratio_pct": 60.0,
+        "mean_whitespace_pct": 39.87,
+        "mean_hero_mass_pct": 40.0,
+        "mean_type_mass_pct": 20.13,
+        "mean_margin_pct": 8.0
+      }
+    },
+    {
+      "industry_id": "I64",
+      "category_key": "tcm_tonics_gift",
+      "display_name": "中式滋补燕窝海参与阿胶",
+      "display_name_en": "TCM Tonics: Bird's Nest, Sea Cucumber & Ejiao",
+      "legacy_category_bucket": "food",
+      "mapped_system_key": "neo_chinese_luxury",
+      "preferred_motif": "OrientalFrame",
+      "sample_count": 100,
+      "whitespace_min_pct": 44.0,
+      "whitespace_max_pct": 66.0,
+      "focal_area_target_pct": 32.0,
+      "margin_target_pct": 12.0,
+      "type_scale_ratio": 1.618,
+      "palette_a_name": "宣纸温玉与朱砂金",
+      "ground_hex": "#F5EFE6",
+      "secondary_hex": "#E5D8C5",
+      "accent_hex": "#9E2A2B",
+      "ink_hex": "#261E19",
+      "usage_ratio": "62:20:11:7",
+      "palette_b_name": "宫廷玄漆与泥金",
+      "alt_ground_hex": "#1F1B18",
+      "alt_secondary_hex": "#332C27",
+      "alt_accent_hex": "#C7A258",
+      "alt_ink_hex": "#F3ECE0",
+      "default_substrate": "luxury_coated",
+      "max_tac_percent": 300.0,
+      "matsuda_template_id": "Y",
+      "kobayashi_mood_key": "classic",
+      "recommended_grid": "东方对称碑匾与卷轴网格，竖排中文书题配印章落款，四周宽边留白",
+      "typography_cjk": "方正清刻本悦宋 / 思源宋体 SemiBold",
+      "typography_latin": "Cormorant Garamond / Optima",
+      "tracking_rule": "竖排字距+0.12em，英译副标小字距+0.06em",
+      "dominant_styles": [
+        "新中式宋韵雅奢风",
+        "东方碑匾礼匣风",
+        "药典草本博物风",
+        "漆器泥金典藏风"
+      ],
+      "box_structures": [
+        "双开门木质礼匣",
+        "天地盖镶金绒衬盒",
+        "抽屉式周装鲜炖盒",
+        "六角八角锦盒",
+        "书卷式手提礼盒"
+      ],
+      "craft_finishes": [
+        "特种棉宣纸激凹",
+        "哑光泥金热烫",
+        "朱红印章UV微凸",
+        "中式盘扣丝带",
+        "多层宣纸压纹"
+      ],
+      "compliance_icons": [
+        "一盏一码溯源标",
+        "SC认证标识",
+        "道地药材地理标志",
+        "冷鲜配送标"
+      ],
+      "anti_patterns": [
+        "大红大金俗气堆砌",
+        "廉价烫金龙凤满铺",
+        "过度繁复花边抢字",
+        "反光亮面塑膜质感"
+      ],
+      "prompt_keywords_zh": [
+        "新中式滋补",
+        "燕窝礼盒",
+        "宋韵雅奢",
+        "宣纸棉感",
+        "泥金烫印",
+        "朱砂印章"
+      ],
+      "prompt_keywords_en": [
+        "TCM tonic gift",
+        "birds nest box",
+        "neo-chinese luxury",
+        "xuan paper texture",
+        "gold foil",
+        "vermilion seal"
+      ],
+      "match_keywords": [
+        "燕窝",
+        "海参",
+        "阿胶",
+        "虫草",
+        "石斛",
+        "花胶",
+        "鹿茸",
+        "西洋参",
+        "滋补",
+        "bird nest",
+        "ejiao",
+        "sea cucumber",
+        "ginseng"
+      ],
+      "sub_box_title_pool": [
+        "润养初盏",
+        "清炖晨曦",
+        "元气固本",
+        "臻选头期",
+        "山海珍藏",
+        "岁朝安康"
+      ],
+      "sub_box_subtitle_pool": [
+        "Pure Nest",
+        "Morning Brew",
+        "Vital Root",
+        "First Harvest",
+        "Sea & Peak",
+        "Seasonal Gift"
+      ],
+      "clarification_questions": [
+        "是否需要“一盏一码”溯源窗或内盖礼赠卡片位置？",
+        "偏好温润宣纸浅底还是玄漆泥金深底？"
+      ],
+      "suggested_prompts": [
+        "新中式鲜炖燕窝礼盒，温润宣纸米白底配朱砂印章与竖排宋体",
+        "大连辽参典藏木匣，玄墨哑光漆面配泥金烫印海浪纹",
+        "东阿阿胶糕宋韵礼盒，低饱和黛青与赤金线框对称排版"
+      ],
+      "topology_stats": {
+        "top_topologies": [
+          {
+            "name": "oriental_scroll_plaque",
+            "count": 20
+          },
+          {
+            "name": "monogram_pattern_frame",
+            "count": 20
+          },
+          {
+            "name": "craft_stamp_woodcut",
+            "count": 20
+          },
+          {
+            "name": "quiet_luxury_emboss",
+            "count": 20
+          },
+          {
+            "name": "apothecary_label_grid",
+            "count": 20
+          }
+        ],
+        "top_typo_lockups": [
+          {
+            "name": "stacked_bilingual_block",
+            "count": 26
+          },
+          {
+            "name": "vertical_cjk_seal",
+            "count": 25
+          },
+          {
+            "name": "serif_contrast_editorial",
+            "count": 25
+          },
+          {
+            "name": "calligraphy_badge",
+            "count": 24
+          }
+        ],
+        "top_hero_mechanisms": [
+          {
+            "name": "bespoke_illustration",
+            "count": 50
+          },
+          {
+            "name": "monogram_emblem",
+            "count": 50
+          }
+        ],
+        "top_panel_continuities": [
+          {
+            "name": "inner_lid_story",
+            "count": 25
+          },
+          {
+            "name": "diecut_sleeve_reveal",
+            "count": 25
+          },
+          {
+            "name": "wrap_band_360",
+            "count": 25
+          },
+          {
+            "name": "framed_back_spec",
+            "count": 25
+          }
+        ],
+        "price_tier_distribution": {
+          "mass": 22,
+          "masstige": 28,
+          "premium": 28,
+          "luxury": 14,
+          "collectible": 8
+        },
+        "dark_ground_ratio_pct": 40.0,
+        "mean_whitespace_pct": 54.88,
+        "mean_hero_mass_pct": 32.0,
+        "mean_type_mass_pct": 13.64,
+        "mean_margin_pct": 12.0
+      }
+    },
+    {
+      "industry_id": "I65",
+      "category_key": "medical_home_diagnostics",
+      "display_name": "医疗器械与家用检测盒",
+      "display_name_en": "Medical Devices & Home Diagnostic Kits",
+      "legacy_category_bucket": "custom",
+      "mapped_system_key": "swiss_flagship",
+      "preferred_motif": "CleanVector",
+      "sample_count": 100,
+      "whitespace_min_pct": 52.0,
+      "whitespace_max_pct": 74.0,
+      "focal_area_target_pct": 26.0,
+      "margin_target_pct": 10.0,
+      "type_scale_ratio": 1.5,
+      "palette_a_name": "医用纯白与信赖钴蓝",
+      "ground_hex": "#F8FAFC",
+      "secondary_hex": "#E2EBF2",
+      "accent_hex": "#0B66A8",
+      "ink_hex": "#12202E",
+      "usage_ratio": "68:18:9:5",
+      "palette_b_name": "温和人文灰与舒缓青",
+      "alt_ground_hex": "#F4F5F4",
+      "alt_secondary_hex": "#DFE6E5",
+      "alt_accent_hex": "#2E7D7B",
+      "alt_ink_hex": "#1E2625",
+      "default_substrate": "uncoated_offset",
+      "max_tac_percent": 260.0,
+      "matsuda_template_id": "i",
+      "kobayashi_mood_key": "modern",
+      "recommended_grid": "严格瑞士理性网格，顶栏明确品名与用途，中区线性产品图解，底栏合规与步骤图标",
+      "typography_cjk": "思源黑体 / 阿里巴巴普惠体",
+      "typography_latin": "Univers / Inter / IBM Plex Sans",
+      "tracking_rule": "清晰易读优先，字距0至+0.02em，步骤编号独立圈标",
+      "dominant_styles": [
+        "DTC温和医疗风",
+        "瑞士信息清晰风",
+        "单材环保内托风",
+        "人性化步骤图解风"
+      ],
+      "box_structures": [
+        "单材瓦楞内衬盒",
+        "抽屉式试剂盒",
+        "翻盖说明书一体盒",
+        "插舌折叠彩盒",
+        "无菌吸塑纸塑盒"
+      ],
+      "craft_finishes": [
+        "哑光白卡防眩光",
+        "盲文压凸辅助区",
+        "一次性防篡改易撕线",
+        "环保大豆油墨",
+        "清晰高对比黑字"
+      ],
+      "compliance_icons": [
+        "CE认证",
+        "NMPA二类/三类标",
+        "ISO13485",
+        "一次性使用标",
+        "2-30°C储运标"
+      ],
+      "anti_patterns": [
+        "冰冷吓人的急诊红黑",
+        "极小灰字难辨步骤",
+        "花哨插画掩盖医用信息",
+        "复杂多层难拆封口"
+      ],
+      "prompt_keywords_zh": [
+        "家用检测盒",
+        "医疗器械",
+        "瑞士清晰网格",
+        "人性化排版",
+        "单材环保",
+        "步骤图标"
+      ],
+      "prompt_keywords_en": [
+        "home test kit",
+        "medical device",
+        "DTC healthcare",
+        "swiss clarity",
+        "blind-embossed",
+        "mono-material"
+      ],
+      "match_keywords": [
+        "检测盒",
+        "血糖仪",
+        "血压计",
+        "体温计",
+        "雾化器",
+        "抗原",
+        "验孕",
+        "medical device",
+        "diagnostic",
+        "test kit",
+        "oximeter"
+      ],
+      "sub_box_title_pool": [
+        "准备步骤",
+        "采样说明",
+        "检测判读",
+        "隐私保护",
+        "结果指引",
+        "环保回收"
+      ],
+      "sub_box_subtitle_pool": [
+        "Step 1 Prepare",
+        "Step 2 Sample",
+        "Step 3 Read",
+        "Privacy First",
+        "Next Guide",
+        "Recycle Info"
+      ],
+      "clarification_questions": [
+        "是否需要预留盲文区或一次性易撕防伪口？",
+        "产品面向医院临床渠道还是居家DTC消费端？"
+      ],
+      "suggested_prompts": [
+        "inne风格家用激素检测盒，温和米白单材瓦楞内托，极简线性图标",
+        "欧姆龙风家用电子血压计彩盒，纯白钴蓝瑞士网格清晰参数",
+        "隐私友好型家用自检试剂盒，低饱和灰青配色与易读步骤条"
+      ],
+      "topology_stats": {
+        "top_topologies": [
+          {
+            "name": "swiss_poster_grid",
+            "count": 20
+          },
+          {
+            "name": "bauhaus_modular_poster",
+            "count": 20
+          },
+          {
+            "name": "quiet_luxury_emboss",
+            "count": 20
+          },
+          {
+            "name": "apothecary_label_grid",
+            "count": 20
+          },
+          {
+            "name": "split_color_poster",
+            "count": 20
+          }
+        ],
+        "top_typo_lockups": [
+          {
+            "name": "giant_numeral_anchor",
+            "count": 26
+          },
+          {
+            "name": "tabular_mono_data",
+            "count": 25
+          },
+          {
+            "name": "condensed_allcaps_tracked",
+            "count": 25
+          },
+          {
+            "name": "stacked_bilingual_block",
+            "count": 24
+          }
+        ],
+        "top_hero_mechanisms": [
+          {
+            "name": "data_infographic_spec",
+            "count": 50
+          },
+          {
+            "name": "color_block_geometry",
+            "count": 50
+          }
+        ],
+        "top_panel_continuities": [
+          {
+            "name": "framed_back_spec",
+            "count": 25
+          },
+          {
+            "name": "spine_index_code",
+            "count": 25
+          },
+          {
+            "name": "inner_lid_story",
+            "count": 25
+          },
+          {
+            "name": "wrap_band_360",
+            "count": 25
+          }
+        ],
+        "price_tier_distribution": {
+          "mass": 22,
+          "masstige": 28,
+          "premium": 28,
+          "luxury": 14,
+          "collectible": 8
+        },
+        "dark_ground_ratio_pct": 0.0,
+        "mean_whitespace_pct": 62.88,
+        "mean_hero_mass_pct": 26.0,
+        "mean_type_mass_pct": 12.17,
+        "mean_margin_pct": 10.0
+      }
+    },
+    {
+      "industry_id": "I66",
+      "category_key": "light_medical_care",
+      "display_name": "创可贴蒸汽眼罩与轻医疗护理",
+      "display_name_en": "Band-Aids, Steam Eye Masks & Light Medical Care",
+      "legacy_category_bucket": "beauty",
+      "mapped_system_key": "bauhaus_pop",
+      "preferred_motif": "GeometricGrid",
+      "sample_count": 100,
+      "whitespace_min_pct": 42.0,
+      "whitespace_max_pct": 64.0,
+      "focal_area_target_pct": 32.0,
+      "margin_target_pct": 9.0,
+      "type_scale_ratio": 1.618,
+      "palette_a_name": "治愈奶白与暖杏橘",
+      "ground_hex": "#FAF6F0",
+      "secondary_hex": "#F0E2D3",
+      "accent_hex": "#E07A5F",
+      "ink_hex": "#2A2420",
+      "usage_ratio": "60:22:12:6",
+      "palette_b_name": "安睡薰衣草与雾灰",
+      "alt_ground_hex": "#F3F0F6",
+      "alt_secondary_hex": "#E0D7E8",
+      "alt_accent_hex": "#6E5A8C",
+      "alt_ink_hex": "#231F2B",
+      "default_substrate": "uncoated_offset",
+      "max_tac_percent": 270.0,
+      "matsuda_template_id": "L",
+      "kobayashi_mood_key": "modern",
+      "recommended_grid": "清晰图标加暖色块分区，正面直观展现贴片尺寸/温度时长(41°C/20min)",
+      "typography_cjk": "思源黑体 / 造字工房悦黑",
+      "typography_latin": "Plus Jakarta Sans / Avenir Next",
+      "tracking_rule": "时长与温度参数略宽字距，圆润亲和标题字距0",
+      "dominant_styles": [
+        "温柔治愈护理风",
+        "现代波普创可贴罐装风",
+        "日式极简卫生药盒风",
+        "色块功能区分风"
+      ],
+      "box_structures": [
+        "翻盖马口铁罐",
+        "抽屉式眼罩盒",
+        "便携挂孔纸盒",
+        "易撕开窗展示盒",
+        "旅行折叠小包"
+      ],
+      "craft_finishes": [
+        "柔和触感膜",
+        "马口铁哑光烤漆",
+        "局部压凸棉柔纹",
+        "环保无塑纸盒",
+        "香味微胶囊摩擦油墨"
+      ],
+      "compliance_icons": [
+        "医用无菌标识",
+        "41°C恒温图标",
+        "独立包装标",
+        "敏感肌适用"
+      ],
+      "anti_patterns": [
+        "恐怖伤口写实照片",
+        "过度医院冰冷蓝白",
+        "杂乱小字遮挡规格",
+        "廉价反光塑料感"
+      ],
+      "prompt_keywords_zh": [
+        "蒸汽眼罩",
+        "创可贴铁罐",
+        "轻医疗护理",
+        "治愈系配色",
+        "温度时长图标",
+        "温柔哑光"
+      ],
+      "prompt_keywords_en": [
+        "steam eye mask",
+        "band-aid tin",
+        "light medical care",
+        "warm wellness",
+        "tactile matte",
+        "friendly icons"
+      ],
+      "match_keywords": [
+        "创可贴",
+        "蒸汽眼罩",
+        "退热贴",
+        "暖宝宝",
+        "痘痘贴",
+        "晕车贴",
+        "band-aid",
+        "eye mask",
+        "hydrocolloid",
+        "first aid"
+      ],
+      "sub_box_title_pool": [
+        "温热舒缓",
+        "无香纯净",
+        "洋甘菊安睡",
+        "随身轻护",
+        "隐形遮瑕",
+        "防水屏障"
+      ],
+      "sub_box_subtitle_pool": [
+        "Warm Relief",
+        "Unscented Pure",
+        "Chamomile Sleep",
+        "Pocket Care",
+        "Invisible Patch",
+        "Waterproof Guard"
+      ],
+      "clarification_questions": [
+        "是否主打铁罐可复用包装或单盒抽拉便携？",
+        "香型/功能区分是否用色带矩阵呈现？"
+      ],
+      "suggested_prompts": [
+        "Welly风格彩色复古创可贴马口铁罐，波普几何图案与清晰尺寸图标",
+        "花王风格洋甘菊蒸汽眼罩抽屉盒，雾紫米白柔光配色",
+        "隐形痘痘贴哑光彩盒，高留白现代药妆感"
+      ],
+      "topology_stats": {
+        "top_topologies": [
+          {
+            "name": "bauhaus_modular_poster",
+            "count": 20
+          },
+          {
+            "name": "split_color_poster",
+            "count": 20
+          },
+          {
+            "name": "swiss_poster_grid",
+            "count": 20
+          },
+          {
+            "name": "flavor_series_matrix",
+            "count": 20
+          },
+          {
+            "name": "apothecary_label_grid",
+            "count": 20
+          }
+        ],
+        "top_typo_lockups": [
+          {
+            "name": "oversized_display_bleed",
+            "count": 26
+          },
+          {
+            "name": "giant_numeral_anchor",
+            "count": 25
+          },
+          {
+            "name": "condensed_allcaps_tracked",
+            "count": 25
+          },
+          {
+            "name": "stacked_bilingual_block",
+            "count": 24
+          }
+        ],
+        "top_hero_mechanisms": [
+          {
+            "name": "color_block_geometry",
+            "count": 50
+          },
+          {
+            "name": "data_infographic_spec",
+            "count": 50
+          }
+        ],
+        "top_panel_continuities": [
+          {
+            "name": "subbox_flavor_color_code",
+            "count": 25
+          },
+          {
+            "name": "inner_lid_story",
+            "count": 25
+          },
+          {
+            "name": "wrap_band_360",
+            "count": 25
+          },
+          {
+            "name": "diecut_sleeve_reveal",
+            "count": 25
+          }
+        ],
+        "price_tier_distribution": {
+          "mass": 22,
+          "masstige": 28,
+          "premium": 28,
+          "luxury": 14,
+          "collectible": 8
+        },
+        "dark_ground_ratio_pct": 0.0,
+        "mean_whitespace_pct": 52.88,
+        "mean_hero_mass_pct": 32.0,
+        "mean_type_mass_pct": 15.32,
+        "mean_margin_pct": 9.0
+      }
+    },
+    {
+      "industry_id": "I67",
+      "category_key": "infant_formula_food",
+      "display_name": "婴幼儿奶粉与辅食泥",
+      "display_name_en": "Infant Formula & Baby Food Purees",
+      "legacy_category_bucket": "food",
+      "mapped_system_key": "craft_organic",
+      "preferred_motif": "BotanicalLine",
+      "sample_count": 100,
+      "whitespace_min_pct": 45.0,
+      "whitespace_max_pct": 68.0,
+      "focal_area_target_pct": 32.0,
+      "margin_target_pct": 10.0,
+      "type_scale_ratio": 1.618,
+      "palette_a_name": "柔奶白与有机鼠尾草",
+      "ground_hex": "#FAF8F3",
+      "secondary_hex": "#E5ECE2",
+      "accent_hex": "#5A8F6B",
+      "ink_hex": "#242B26",
+      "usage_ratio": "62:20:11:7",
+      "palette_b_name": "暖麦金与信赖湖蓝",
+      "alt_ground_hex": "#F7F5EE",
+      "alt_secondary_hex": "#DDEAF0",
+      "alt_accent_hex": "#2E7BA6",
+      "alt_ink_hex": "#1C2933",
+      "default_substrate": "coated_fbb",
+      "max_tac_percent": 270.0,
+      "matsuda_template_id": "i",
+      "kobayashi_mood_key": "modern",
+      "recommended_grid": "清晰段数锚点（1/2/3段巨型数字），上部温润品牌标，中区有机食材插画或纯澈奶源图形",
+      "typography_cjk": "思源黑体 / 方正兰亭圆",
+      "typography_latin": "Quicksand / Nunito / Avenir",
+      "tracking_rule": "段数数字放大居显著位置，月龄与营养表清晰整齐",
+      "dominant_styles": [
+        "有机牧场纯净风",
+        "北欧母婴温柔插画风",
+        "透明窗格辅食泥风",
+        "科学配方段数编码风"
+      ],
+      "box_structures": [
+        "密封铁罐带挂勺盖",
+        "吸嘴果泥自立袋",
+        "小袋装米粉彩盒",
+        "玻璃罐辅食礼盒",
+        "双层铝箔防潮罐"
+      ],
+      "craft_finishes": [
+        "食品级哑光马口铁",
+        "柔触感环保白卡",
+        "压凸小羊/麦穗肌理",
+        "可追溯二维码盖印",
+        "大豆油墨安全印刷"
+      ],
+      "compliance_icons": [
+        "有机认证标",
+        "段位1/2/3图标",
+        "无添加蔗糖",
+        "牧场草饲标",
+        "6月龄+图标"
+      ],
+      "anti_patterns": [
+        "过度艳俗廉价卡通",
+        "阴暗压抑深黑底色",
+        "看不清段位与月龄",
+        "尖锐冰冷科技字形"
+      ],
+      "prompt_keywords_zh": [
+        "婴幼儿奶粉",
+        "有机辅食泥",
+        "段位数字",
+        "温柔牧场",
+        "鼠尾草绿",
+        "母婴安心"
+      ],
+      "prompt_keywords_en": [
+        "infant formula",
+        "baby food puree",
+        "organic pasture",
+        "stage number",
+        "gentle pastel",
+        "safe typography"
+      ],
+      "match_keywords": [
+        "奶粉",
+        "辅食",
+        "果泥",
+        "米粉",
+        "宝宝零食",
+        "婴儿",
+        "formula",
+        "baby food",
+        "puree",
+        "infant"
+      ],
+      "sub_box_title_pool": [
+        "初生1段",
+        "探索2段",
+        "成长3段",
+        "原果清泥",
+        "有机谷物",
+        "营养佐餐"
+      ],
+      "sub_box_subtitle_pool": [
+        "Stage 1",
+        "Stage 2",
+        "Stage 3",
+        "Pure Fruit",
+        "Organic Grain",
+        "Gentle Meal"
+      ],
+      "clarification_questions": [
+        "是配方奶粉罐装还是吸嘴袋/玻璃罐辅食泥？",
+        "是否需要强化1/2/3段位色带或月龄图标？"
+      ],
+      "suggested_prompts": [
+        "北欧风有机婴幼儿奶粉铁罐，柔奶白配鼠尾草绿与巨型段位数字",
+        "手绘水彩果蔬婴幼儿辅食泥自立袋，高留白安心感排版",
+        "有机高铁米粉礼盒，圆润无衬线字体与牧场线条插画"
+      ],
+      "topology_stats": {
+        "top_topologies": [
+          {
+            "name": "flavor_series_matrix",
+            "count": 20
+          },
+          {
+            "name": "craft_stamp_woodcut",
+            "count": 20
+          },
+          {
+            "name": "quiet_luxury_emboss",
+            "count": 20
+          },
+          {
+            "name": "apothecary_label_grid",
+            "count": 20
+          },
+          {
+            "name": "window_cutout_theater",
+            "count": 20
+          }
+        ],
+        "top_typo_lockups": [
+          {
+            "name": "condensed_allcaps_tracked",
+            "count": 26
+          },
+          {
+            "name": "giant_numeral_anchor",
+            "count": 25
+          },
+          {
+            "name": "serif_contrast_editorial",
+            "count": 25
+          },
+          {
+            "name": "stacked_bilingual_block",
+            "count": 24
+          }
+        ],
+        "top_hero_mechanisms": [
+          {
+            "name": "bespoke_illustration",
+            "count": 50
+          },
+          {
+            "name": "color_block_geometry",
+            "count": 50
+          }
+        ],
+        "top_panel_continuities": [
+          {
+            "name": "subbox_flavor_color_code",
+            "count": 25
+          },
+          {
+            "name": "framed_back_spec",
+            "count": 25
+          },
+          {
+            "name": "wrap_band_360",
+            "count": 25
+          },
+          {
+            "name": "diecut_sleeve_reveal",
+            "count": 25
+          }
+        ],
+        "price_tier_distribution": {
+          "mass": 22,
+          "masstige": 28,
+          "premium": 28,
+          "luxury": 14,
+          "collectible": 8
+        },
+        "dark_ground_ratio_pct": 0.0,
+        "mean_whitespace_pct": 56.45,
+        "mean_hero_mass_pct": 32.0,
+        "mean_type_mass_pct": 12.51,
+        "mean_margin_pct": 10.0
+      }
+    },
+    {
+      "industry_id": "I68",
+      "category_key": "diapers_baby_care",
+      "display_name": "纸尿裤湿巾与婴童洗护",
+      "display_name_en": "Diapers, Wipes & Baby Bath Care",
+      "legacy_category_bucket": "beauty",
+      "mapped_system_key": "craft_organic",
+      "preferred_motif": "BotanicalLine",
+      "sample_count": 100,
+      "whitespace_min_pct": 46.0,
+      "whitespace_max_pct": 70.0,
+      "focal_area_target_pct": 30.0,
+      "margin_target_pct": 10.0,
+      "type_scale_ratio": 1.618,
+      "palette_a_name": "云朵棉白与浅天蓝",
+      "ground_hex": "#F8F9FA",
+      "secondary_hex": "#E2EDF5",
+      "accent_hex": "#5A92B5",
+      "ink_hex": "#222C33",
+      "usage_ratio": "64:20:10:6",
+      "palette_b_name": "洋甘菊米杏与燕麦",
+      "alt_ground_hex": "#F9F5EE",
+      "alt_secondary_hex": "#ECE0D1",
+      "alt_accent_hex": "#B5855A",
+      "alt_ink_hex": "#2B241D",
+      "default_substrate": "uncoated_offset",
+      "max_tac_percent": 265.0,
+      "matsuda_template_id": "i",
+      "kobayashi_mood_key": "modern",
+      "recommended_grid": "宽舒温柔网格，居中留白云朵或极简线条动物，底部明确尺码(NB/S/M/L/XL)与片数",
+      "typography_cjk": "思源黑体 / 汉仪圆体",
+      "typography_latin": "Circular / Avenir Next / Quicksand",
+      "tracking_rule": "尺码大写字母加粗居角，温柔圆润标语字距+0.02em",
+      "dominant_styles": [
+        "北欧云感极简风",
+        "天然棉柔低饱和风",
+        "环保手提提袋风",
+        "现代童趣波点风"
+      ],
+      "box_structures": [
+        "环保PE手提袋",
+        "翻盖湿巾塑料盒",
+        "瓦楞纸礼赠周箱",
+        "按压泵头外彩盒",
+        "拉链便携尿裤包"
+      ],
+      "craft_finishes": [
+        "哑光珠光PE柔膜",
+        "压凸棉柔肌理",
+        "环保未漂白纸箱",
+        "防潮可重复封盖",
+        "无氟油墨印刷"
+      ],
+      "compliance_icons": [
+        "FSC认证",
+        "0添加荧光剂",
+        "皮肤科低敏测试",
+        "NB/S/M尺码标识"
+      ],
+      "anti_patterns": [
+        "刺眼荧光粉蓝撞色",
+        "过度杂乱卡通拼贴",
+        "工业塑料感强",
+        "尺码与体重标不清晰"
+      ],
+      "prompt_keywords_zh": [
+        "纸尿裤",
+        "婴童洗护",
+        "云朵棉柔",
+        "北欧极简",
+        "尺码醒目",
+        "低敏安心"
+      ],
+      "prompt_keywords_en": [
+        "baby diapers",
+        "baby bath care",
+        "soft cloud minimalism",
+        "nordic nursery",
+        "gentle pastel",
+        "FSC kraft"
+      ],
+      "match_keywords": [
+        "纸尿裤",
+        "拉拉裤",
+        "湿巾",
+        "云柔巾",
+        "婴童洗发",
+        "护臀膏",
+        "diaper",
+        "baby wipes",
+        "baby lotion"
+      ],
+      "sub_box_title_pool": [
+        "云朵初生",
+        "干爽昼用",
+        "安睡夜用",
+        "棉柔洁净",
+        "舒缓护臀",
+        "沐浴润肤"
+      ],
+      "sub_box_subtitle_pool": [
+        "Cloud Newborn",
+        "Day Dry",
+        "Night Sleep",
+        "Pure Wipe",
+        "Calm Balm",
+        "Gentle Bath"
+      ],
+      "clarification_questions": [
+        "是否为订阅制外箱还是商超提手袋？",
+        "是否需要强调尺码（NB/S/M/L）与体重区间？"
+      ],
+      "suggested_prompts": [
+        "LILLYDOO风格极简纸尿裤包装，柔和米白底配极细线条波点与大号尺码",
+        "婴童洗护礼盒，云朵棉白与浅天蓝压纹纸，安心低敏气质",
+        "手口专用婴儿湿巾柔雾包装，低饱和洋甘菊米杏色"
+      ],
+      "topology_stats": {
+        "top_topologies": [
+          {
+            "name": "quiet_luxury_emboss",
+            "count": 20
+          },
+          {
+            "name": "swiss_poster_grid",
+            "count": 20
+          },
+          {
+            "name": "bauhaus_modular_poster",
+            "count": 20
+          },
+          {
+            "name": "flavor_series_matrix",
+            "count": 20
+          },
+          {
+            "name": "monogram_pattern_frame",
+            "count": 20
+          }
+        ],
+        "top_typo_lockups": [
+          {
+            "name": "serif_contrast_editorial",
+            "count": 26
+          },
+          {
+            "name": "giant_numeral_anchor",
+            "count": 25
+          },
+          {
+            "name": "condensed_allcaps_tracked",
+            "count": 25
+          },
+          {
+            "name": "stacked_bilingual_block",
+            "count": 24
+          }
+        ],
+        "top_hero_mechanisms": [
+          {
+            "name": "bespoke_illustration",
+            "count": 50
+          },
+          {
+            "name": "color_block_geometry",
+            "count": 50
+          }
+        ],
+        "top_panel_continuities": [
+          {
+            "name": "subbox_flavor_color_code",
+            "count": 25
+          },
+          {
+            "name": "spine_index_code",
+            "count": 25
+          },
+          {
+            "name": "wrap_band_360",
+            "count": 25
+          },
+          {
+            "name": "inner_lid_story",
+            "count": 25
+          }
+        ],
+        "price_tier_distribution": {
+          "mass": 22,
+          "masstige": 28,
+          "premium": 28,
+          "luxury": 14,
+          "collectible": 8
+        },
+        "dark_ground_ratio_pct": 0.0,
+        "mean_whitespace_pct": 57.87,
+        "mean_hero_mass_pct": 30.0,
+        "mean_type_mass_pct": 12.95,
+        "mean_margin_pct": 10.0
+      }
+    },
+    {
+      "industry_id": "I69",
+      "category_key": "puzzles_steam_toys",
+      "display_name": "益智拼图桌游与STEAM教具",
+      "display_name_en": "Puzzles, Board Games & STEAM Educational Kits",
+      "legacy_category_bucket": "custom",
+      "mapped_system_key": "bauhaus_pop",
+      "preferred_motif": "GeometricGrid",
+      "sample_count": 100,
+      "whitespace_min_pct": 26.0,
+      "whitespace_max_pct": 48.0,
+      "focal_area_target_pct": 44.0,
+      "margin_target_pct": 8.0,
+      "type_scale_ratio": 1.618,
+      "palette_a_name": "包豪斯原色与暖卡纸",
+      "ground_hex": "#F4EFE6",
+      "secondary_hex": "#2B5B84",
+      "accent_hex": "#E05A47",
+      "ink_hex": "#1C1B19",
+      "usage_ratio": "48:24:18:10",
+      "palette_b_name": "博物探索松绿与琥珀",
+      "alt_ground_hex": "#1E3A34",
+      "alt_secondary_hex": "#335B52",
+      "alt_accent_hex": "#E3A84B",
+      "alt_ink_hex": "#F6F1E7",
+      "default_substrate": "uncoated_offset",
+      "max_tac_percent": 300.0,
+      "matsuda_template_id": "T",
+      "kobayashi_mood_key": "dynamic",
+      "recommended_grid": "书脊编号与展示盒封面联动，正面满版艺术插画或模块几何，侧边标注片数/年龄/时长",
+      "typography_cjk": "思源黑体 Bold / 汉仪旗黑",
+      "typography_latin": "Futura / Avant Garde / Space Grotesk",
+      "tracking_rule": "几何无衬线紧凑标题，侧边信息栏(1000 PCS / 8+)整齐等宽",
+      "dominant_styles": [
+        "包豪斯几何教具风",
+        "独立艺术插画拼图风",
+        "书架陈列典藏桌游风",
+        "环保原木结构开窗风"
+      ],
+      "box_structures": [
+        "书本型天地盖",
+        "厚灰板抽屉盒",
+        "磁吸翻盖棋盘盒",
+        "圆筒拼图罐",
+        "镂空展示瓦楞盒"
+      ],
+      "craft_finishes": [
+        "亚麻布纹特种纸",
+        "局部高光UV图案",
+        "烫哑金编号书脊",
+        "环保大豆油墨印刷",
+        "无塑纸质内格"
+      ],
+      "compliance_icons": [
+        "年龄分级标(3+/8+)",
+        "拼图片数1000 PCS",
+        "EN71/CE安全标",
+        "FSC木质认证",
+        "游戏时长图标"
+      ],
+      "anti_patterns": [
+        "杂乱廉价塑料泡壳",
+        "低分辨率拼图效果图",
+        "忽略书脊纵向陈列美感",
+        "字体幼稚缺乏审美"
+      ],
+      "prompt_keywords_zh": [
+        "艺术拼图",
+        "独立桌游",
+        "STEAM教具",
+        "包豪斯几何",
+        "亚麻纹盒",
+        "书脊编号"
+      ],
+      "prompt_keywords_en": [
+        "art puzzle box",
+        "board game packaging",
+        "STEAM kit",
+        "bauhaus geometric",
+        "linen paper",
+        "spine index"
+      ],
+      "match_keywords": [
+        "拼图",
+        "桌游",
+        "积木",
+        "STEAM",
+        "科学实验",
+        "益智",
+        "puzzle",
+        "board game",
+        "lego",
+        "educational toy"
+      ],
+      "sub_box_title_pool": [
+        "探索入门",
+        "空间建构",
+        "逻辑解谜",
+        "自然博物",
+        "机械工坊",
+        "艺术光影"
+      ],
+      "sub_box_subtitle_pool": [
+        "Starter Lab",
+        "Spatial Build",
+        "Logic Quest",
+        "Natural World",
+        "Mech Studio",
+        "Art & Light"
+      ],
+      "clarification_questions": [
+        "是否考虑书架立式陈列与多盒系列书脊编号？",
+        "目标年龄段是低龄启蒙还是成人收藏级？"
+      ],
+      "suggested_prompts": [
+        "Piecework风格艺术千片拼图天地盖，亚麻布纹纸与复古包豪斯色块",
+        "独立桌游典藏书本盒，深松绿底配琥珀金几何版图与清晰侧边参数",
+        "儿童STEAM光学实验套件，原色几何模块化瓦楞盒"
+      ],
+      "topology_stats": {
+        "top_topologies": [
+          {
+            "name": "bauhaus_modular_poster",
+            "count": 20
+          },
+          {
+            "name": "swiss_poster_grid",
+            "count": 20
+          },
+          {
+            "name": "craft_stamp_woodcut",
+            "count": 20
+          },
+          {
+            "name": "split_color_poster",
+            "count": 20
+          },
+          {
+            "name": "window_cutout_theater",
+            "count": 20
+          }
+        ],
+        "top_typo_lockups": [
+          {
+            "name": "condensed_allcaps_tracked",
+            "count": 26
+          },
+          {
+            "name": "oversized_display_bleed",
+            "count": 25
+          },
+          {
+            "name": "tabular_mono_data",
+            "count": 25
+          },
+          {
+            "name": "giant_numeral_anchor",
+            "count": 24
+          }
+        ],
+        "top_hero_mechanisms": [
+          {
+            "name": "bespoke_illustration",
+            "count": 50
+          },
+          {
+            "name": "super_typography",
+            "count": 50
+          }
+        ],
+        "top_panel_continuities": [
+          {
+            "name": "spine_index_code",
+            "count": 25
+          },
+          {
+            "name": "wrap_band_360",
+            "count": 25
+          },
+          {
+            "name": "inner_lid_story",
+            "count": 25
+          },
+          {
+            "name": "subbox_flavor_color_code",
+            "count": 25
+          }
+        ],
+        "price_tier_distribution": {
+          "mass": 22,
+          "masstige": 28,
+          "premium": 28,
+          "luxury": 14,
+          "collectible": 8
+        },
+        "dark_ground_ratio_pct": 40.0,
+        "mean_whitespace_pct": 36.88,
+        "mean_hero_mass_pct": 44.0,
+        "mean_type_mass_pct": 19.12,
+        "mean_margin_pct": 8.0
+      }
+    },
+    {
+      "industry_id": "I70",
+      "category_key": "designer_toys_blindbox",
+      "display_name": "潮玩手办盲盒与收藏模型",
+      "display_name_en": "Designer Toys, Blind Boxes & Collectibles",
+      "legacy_category_bucket": "custom",
+      "mapped_system_key": "cyber_esports",
+      "preferred_motif": "GeometricGrid",
+      "sample_count": 100,
+      "whitespace_min_pct": 20.0,
+      "whitespace_max_pct": 42.0,
+      "focal_area_target_pct": 48.0,
+      "margin_target_pct": 7.0,
+      "type_scale_ratio": 1.85,
+      "palette_a_name": "艺廊酷黑与镭射银",
+      "ground_hex": "#16161A",
+      "secondary_hex": "#2C2C34",
+      "accent_hex": "#E64A8A",
+      "ink_hex": "#F6F6F9",
+      "usage_ratio": "52:24:14:10",
+      "palette_b_name": "波普糖霜与电光蓝",
+      "alt_ground_hex": "#F2F0FA",
+      "alt_secondary_hex": "#D8D0F0",
+      "alt_accent_hex": "#3258E6",
+      "alt_ink_hex": "#1B1829",
+      "default_substrate": "luxury_coated",
+      "max_tac_percent": 320.0,
+      "matsuda_template_id": "X",
+      "kobayashi_mood_key": "dynamic",
+      "recommended_grid": "潮玩IP视觉强主导，高饱和角色剪影破版，侧边图鉴展示全套隐藏款比例，顶盖易撕拉链",
+      "typography_cjk": "汉仪力量黑 / 站酷酷黑",
+      "typography_latin": "Monument Extended / Syne / Druk",
+      "tracking_rule": "英文系列名超宽或超窄夸张对比，隐藏款概率小字对齐",
+      "dominant_styles": [
+        "镭射潮流波普风",
+        "艺廊暗黑典藏风",
+        "复古日系搪胶风",
+        "透明窗格展示盒风"
+      ],
+      "box_structures": [
+        "撕拉顶盲盒",
+        "开窗收藏手办盒",
+        "磁吸翻盖雕塑匣",
+        "亚克力一体展示盒",
+        "大娃手提瓦楞箱"
+      ],
+      "craft_finishes": [
+        "全息镭射银卡纸",
+        "局部逆向UV磨砂",
+        "烫七彩幻彩金",
+        "植绒吸塑内托",
+        "钢印限量编号标"
+      ],
+      "compliance_icons": [
+        "限量编号Edition",
+        "隐藏款概率1/144",
+        "15+收藏标识",
+        "防伪NFC贴标"
+      ],
+      "anti_patterns": [
+        "低像素模糊角色图",
+        "缺乏系列图鉴侧边栏",
+        "内托晃动损伤漆面",
+        "排版杂乱抢夺IP焦点"
+      ],
+      "prompt_keywords_zh": [
+        "潮玩盲盒",
+        "限量手办",
+        "镭射银卡",
+        "艺廊暗黑",
+        "隐藏款图鉴",
+        "开窗展示"
+      ],
+      "prompt_keywords_en": [
+        "blind box",
+        "designer toy",
+        "art collectible",
+        "holographic foil",
+        "window box",
+        "limited edition"
+      ],
+      "match_keywords": [
+        "潮玩",
+        "盲盒",
+        "手办",
+        "搪胶",
+        "雕像",
+        "模型",
+        "blind box",
+        "designer toy",
+        "figure",
+        "collectible",
+        "bearbrick"
+      ],
+      "sub_box_title_pool": [
+        "常规款01",
+        "常规款02",
+        "都市幻影",
+        "限定配色",
+        "异色联名",
+        "隐藏款SSR"
+      ],
+      "sub_box_subtitle_pool": [
+        "Series 01",
+        "Series 02",
+        "Urban Mirage",
+        "Limited Color",
+        "Collab Edition",
+        "Secret Rare"
+      ],
+      "clarification_questions": [
+        "是盲盒端盒体系还是单只透明开窗收藏手办？",
+        "是否需要镭射防伪标与限量钢印编号区？"
+      ],
+      "suggested_prompts": [
+        "暗黑艺廊风限量雕塑盲盒，全息镭射银卡局部UV，超宽标题排版",
+        "复古波普搪胶手办开窗展示盒，高饱和色块撞色与全套侧边图鉴",
+        "国风赛博潮玩端盒礼箱，黑色哑光纸配幻彩烫金系列标"
+      ],
+      "topology_stats": {
+        "top_topologies": [
+          {
+            "name": "editorial_bleed_type",
+            "count": 20
+          },
+          {
+            "name": "split_color_poster",
+            "count": 20
+          },
+          {
+            "name": "flavor_series_matrix",
+            "count": 20
+          },
+          {
+            "name": "window_cutout_theater",
+            "count": 20
+          },
+          {
+            "name": "cyber_tech_blueprint",
+            "count": 20
+          }
+        ],
+        "top_typo_lockups": [
+          {
+            "name": "stacked_bilingual_block",
+            "count": 26
+          },
+          {
+            "name": "oversized_display_bleed",
+            "count": 25
+          },
+          {
+            "name": "condensed_allcaps_tracked",
+            "count": 25
+          },
+          {
+            "name": "giant_numeral_anchor",
+            "count": 24
+          }
+        ],
+        "top_hero_mechanisms": [
+          {
+            "name": "bespoke_illustration",
+            "count": 50
+          },
+          {
+            "name": "super_typography",
+            "count": 50
+          }
+        ],
+        "top_panel_continuities": [
+          {
+            "name": "diecut_sleeve_reveal",
+            "count": 25
+          },
+          {
+            "name": "bleed_edge_type",
+            "count": 25
+          },
+          {
+            "name": "subbox_flavor_color_code",
+            "count": 25
+          },
+          {
+            "name": "inner_lid_story",
+            "count": 25
+          }
+        ],
+        "price_tier_distribution": {
+          "mass": 22,
+          "masstige": 28,
+          "premium": 28,
+          "luxury": 14,
+          "collectible": 8
+        },
+        "dark_ground_ratio_pct": 60.0,
+        "mean_whitespace_pct": 30.88,
+        "mean_hero_mass_pct": 48.0,
+        "mean_type_mass_pct": 21.12,
+        "mean_margin_pct": 7.0
+      }
+    },
+    {
+      "industry_id": "I71",
+      "category_key": "fountain_pen_stationery",
+      "display_name": "高端钢笔手账与设计文具",
+      "display_name_en": "Fountain Pens, Planners & Design Stationery",
+      "legacy_category_bucket": "custom",
+      "mapped_system_key": "swiss_flagship",
+      "preferred_motif": "GeometricGrid",
+      "sample_count": 100,
+      "whitespace_min_pct": 50.0,
+      "whitespace_max_pct": 74.0,
+      "focal_area_target_pct": 26.0,
+      "margin_target_pct": 12.0,
+      "type_scale_ratio": 1.618,
+      "palette_a_name": "复古象牙纸与墨水藏青",
+      "ground_hex": "#F6F3EC",
+      "secondary_hex": "#E4DFD4",
+      "accent_hex": "#1E3A5F",
+      "ink_hex": "#1C1B19",
+      "usage_ratio": "66:18:10:6",
+      "palette_b_name": "曜黑漆盒与黄铜金",
+      "alt_ground_hex": "#1B1B1D",
+      "alt_secondary_hex": "#2E2E32",
+      "alt_accent_hex": "#C4A05B",
+      "alt_ink_hex": "#F4F1EA",
+      "default_substrate": "uncoated_offset",
+      "max_tac_percent": 280.0,
+      "matsuda_template_id": "i",
+      "kobayashi_mood_key": "quiet_luxury",
+      "recommended_grid": "经典书籍腰封与瑞士网格融合，极细水平标尺线区隔笔尖规格(EF/F/M)与品牌铭文",
+      "typography_cjk": "思源宋体 / 方正清刻本悦宋",
+      "typography_latin": "Garamond / Futura / Akzidenz-Grotesk",
+      "tracking_rule": "拉丁小字距+0.10em，笔尖型号简写加粗居角",
+      "dominant_styles": [
+        "包豪斯精密文具风",
+        "欧式书房雅奢风",
+        "日系纸品极简风",
+        "彩墨色卡矩阵风"
+      ],
+      "box_structures": [
+        "抽屉式铅笔礼盒",
+        "翻盖磁吸钢笔匣",
+        "折纸套筒墨水盒",
+        "腰封硬壳手账盒",
+        "金属铁盒文具套"
+      ],
+      "craft_finishes": [
+        "特种棉纹无酸纸",
+        "激凹压印品牌徽章",
+        "烫哑光黄铜金",
+        "手绘色卡贴纸封签",
+        "织物书脊包边"
+      ],
+      "compliance_icons": [
+        "FSC认证纸张",
+        "笔尖规格F/M/EF",
+        "可替换墨囊标",
+        "日本/德国制造"
+      ],
+      "anti_patterns": [
+        "塑料亮膜反光廉价感",
+        "大面积花哨卡通抢质感",
+        "忽视纸张触感表达",
+        "字号粗重丧失精细度"
+      ],
+      "prompt_keywords_zh": [
+        "高端钢笔",
+        "手账礼盒",
+        "彩墨包装",
+        "包豪斯文具",
+        "无酸棉纸",
+        "激凹徽章"
+      ],
+      "prompt_keywords_en": [
+        "fountain pen box",
+        "luxury stationery",
+        "ink bottle packaging",
+        "bauhaus stationery",
+        "debossed cotton paper",
+        "brass foil"
+      ],
+      "match_keywords": [
+        "钢笔",
+        "手账",
+        "墨水",
+        "笔记本",
+        "文具",
+        "铅笔",
+        "fountain pen",
+        "stationery",
+        "notebook",
+        "planner",
+        "ink bottle"
+      ],
+      "sub_box_title_pool": [
+        "极细EF",
+        "标准F",
+        "丰润M",
+        "藏青墨",
+        "琥珀棕",
+        "赤茶红"
+      ],
+      "sub_box_subtitle_pool": [
+        "Extra Fine",
+        "Fine Nib",
+        "Medium Nib",
+        "Blue Black",
+        "Amber Sepia",
+        "Crimson Ink"
+      ],
+      "clarification_questions": [
+        "是否主打礼品钢笔匣还是日常设计文具腰封？",
+        "色板偏向包豪斯工业灰黑还是复古书房象牙纸？"
+      ],
+      "suggested_prompts": [
+        "LAMY风格包豪斯钢笔金属套筒礼盒，极简哑灰配精准红线标尺",
+        "百乐色彩雫墨水纸盒，高留白象牙棉纸配日系色标贴纸",
+        "Moleskine风格典藏硬壳手账礼匣，曜黑布纹压凹徽章"
+      ],
+      "topology_stats": {
+        "top_topologies": [
+          {
+            "name": "quiet_luxury_emboss",
+            "count": 20
+          },
+          {
+            "name": "apothecary_label_grid",
+            "count": 20
+          },
+          {
+            "name": "flavor_series_matrix",
+            "count": 20
+          },
+          {
+            "name": "swiss_poster_grid",
+            "count": 20
+          },
+          {
+            "name": "monogram_pattern_frame",
+            "count": 20
+          }
+        ],
+        "top_typo_lockups": [
+          {
+            "name": "giant_numeral_anchor",
+            "count": 26
+          },
+          {
+            "name": "condensed_allcaps_tracked",
+            "count": 25
+          },
+          {
+            "name": "tabular_mono_data",
+            "count": 25
+          },
+          {
+            "name": "serif_contrast_editorial",
+            "count": 24
+          }
+        ],
+        "top_hero_mechanisms": [
+          {
+            "name": "material_texture_emboss",
+            "count": 50
+          },
+          {
+            "name": "photo_studio",
+            "count": 50
+          }
+        ],
+        "top_panel_continuities": [
+          {
+            "name": "spine_index_code",
+            "count": 25
+          },
+          {
+            "name": "inner_lid_story",
+            "count": 25
+          },
+          {
+            "name": "wrap_band_360",
+            "count": 25
+          },
+          {
+            "name": "subbox_flavor_color_code",
+            "count": 25
+          }
+        ],
+        "price_tier_distribution": {
+          "mass": 22,
+          "masstige": 28,
+          "premium": 28,
+          "luxury": 14,
+          "collectible": 8
+        },
+        "dark_ground_ratio_pct": 20.0,
+        "mean_whitespace_pct": 61.87,
+        "mean_hero_mass_pct": 26.0,
+        "mean_type_mass_pct": 12.95,
+        "mean_margin_pct": 12.0
+      }
+    },
+    {
+      "industry_id": "I72",
+      "category_key": "museum_heritage_gift",
+      "display_name": "博物馆文创与非遗国礼",
+      "display_name_en": "Museum Cultural Merchandise & Heritage Gifts",
+      "legacy_category_bucket": "custom",
+      "mapped_system_key": "neo_chinese_luxury",
+      "preferred_motif": "OrientalFrame",
+      "sample_count": 100,
+      "whitespace_min_pct": 44.0,
+      "whitespace_max_pct": 68.0,
+      "focal_area_target_pct": 32.0,
+      "margin_target_pct": 12.0,
+      "type_scale_ratio": 1.618,
+      "palette_a_name": "宫墙绛红与泥金宣纸",
+      "ground_hex": "#F4EFE6",
+      "secondary_hex": "#8B2623",
+      "accent_hex": "#C8A054",
+      "ink_hex": "#221D19",
+      "usage_ratio": "58:22:12:8",
+      "palette_b_name": "千里江山石青与赭石",
+      "alt_ground_hex": "#1E3336",
+      "alt_secondary_hex": "#345452",
+      "alt_accent_hex": "#D4A85F",
+      "alt_ink_hex": "#F2EDE4",
+      "default_substrate": "luxury_coated",
+      "max_tac_percent": 300.0,
+      "matsuda_template_id": "Y",
+      "kobayashi_mood_key": "classic",
+      "recommended_grid": "博物馆藏品档案卡片式或东方卷轴对称排版，馆藏编号与文物溯源落款明确",
+      "typography_cjk": "方正宋刻本秀楷 / 思源宋体 Medium",
+      "typography_latin": "Cormorant Garamond / Trajan / Optima",
+      "tracking_rule": "文物名称疏朗有致(+0.10em)，双语藏品编号等宽居中",
+      "dominant_styles": [
+        "馆藏文物当代转译风",
+        "非遗织锦漆器典藏风",
+        "东方卷轴折页礼盒风",
+        "欧美美术馆极简画册风"
+      ],
+      "box_structures": [
+        "仿古经折函套盒",
+        "双开门锦缎礼匣",
+        "画框式展示抽屉盒",
+        "书型文物档案盒",
+        "八角漆器礼盒"
+      ],
+      "craft_finishes": [
+        "织锦布面裱糊",
+        "多层次击凸浮雕",
+        "泥金与专色石青",
+        "古法宣纸腰封",
+        "手工丝绳盘扣"
+      ],
+      "compliance_icons": [
+        "馆藏正版授权标",
+        "非遗传承编号",
+        "收藏证书编号",
+        "环保FSC纸基"
+      ],
+      "anti_patterns": [
+        "生硬贴文物原图无设计",
+        "大红大金俗气堆砌",
+        "缺少文化背景小卡",
+        "印刷灰暗失真"
+      ],
+      "prompt_keywords_zh": [
+        "博物馆文创",
+        "非遗国礼",
+        "千里江山",
+        "仿古函套",
+        "织锦泥金",
+        "馆藏编号"
+      ],
+      "prompt_keywords_en": [
+        "museum gift box",
+        "cultural heritage",
+        "oriental scroll packaging",
+        "brocade linen",
+        "archival typography",
+        "gold foil"
+      ],
+      "match_keywords": [
+        "博物馆",
+        "文创",
+        "非遗",
+        "国礼",
+        "故宫",
+        "敦煌",
+        "瓷器",
+        "丝绸",
+        "museum",
+        "heritage",
+        "cultural gift"
+      ],
+      "sub_box_title_pool": [
+        "藏品壹号",
+        "江山入画",
+        "敦煌飞天",
+        "青瓷雅韵",
+        "苏绣锦程",
+        "吉光片羽"
+      ],
+      "sub_box_subtitle_pool": [
+        "Archive 01",
+        "Landscape",
+        "Dunhuang",
+        "Celadon",
+        "Silk Craft",
+        "Heritage"
+      ],
+      "clarification_questions": [
+        "是否需要嵌入文物溯源折页或典藏编号卡？",
+        "视觉风格偏向东方古典函套还是欧美美术馆极简风？"
+      ],
+      "suggested_prompts": [
+        "故宫风格千里江山石青非遗国礼函套，哑光泥金与宣纸腰封",
+        "大英博物馆风极简文物档案文创盒，米白特种纸配藏品编号",
+        "敦煌藻井几何压纹礼盒，低饱和赭石与黛青织锦裱糊"
+      ],
+      "topology_stats": {
+        "top_topologies": [
+          {
+            "name": "oriental_scroll_plaque",
+            "count": 20
+          },
+          {
+            "name": "editorial_bleed_type",
+            "count": 20
+          },
+          {
+            "name": "craft_stamp_woodcut",
+            "count": 20
+          },
+          {
+            "name": "monogram_pattern_frame",
+            "count": 20
+          },
+          {
+            "name": "quiet_luxury_emboss",
+            "count": 20
+          }
+        ],
+        "top_typo_lockups": [
+          {
+            "name": "stacked_bilingual_block",
+            "count": 26
+          },
+          {
+            "name": "vertical_cjk_seal",
+            "count": 25
+          },
+          {
+            "name": "serif_contrast_editorial",
+            "count": 25
+          },
+          {
+            "name": "calligraphy_badge",
+            "count": 24
+          }
+        ],
+        "top_hero_mechanisms": [
+          {
+            "name": "bespoke_illustration",
+            "count": 50
+          },
+          {
+            "name": "material_texture_emboss",
+            "count": 50
+          }
+        ],
+        "top_panel_continuities": [
+          {
+            "name": "inner_lid_story",
+            "count": 25
+          },
+          {
+            "name": "diecut_sleeve_reveal",
+            "count": 25
+          },
+          {
+            "name": "wrap_band_360",
+            "count": 25
+          },
+          {
+            "name": "framed_back_spec",
+            "count": 25
+          }
+        ],
+        "price_tier_distribution": {
+          "mass": 22,
+          "masstige": 28,
+          "premium": 28,
+          "luxury": 14,
+          "collectible": 8
+        },
+        "dark_ground_ratio_pct": 40.0,
+        "mean_whitespace_pct": 55.87,
+        "mean_hero_mass_pct": 32.0,
+        "mean_type_mass_pct": 12.95,
+        "mean_margin_pct": 12.0
+      }
+    },
+    {
+      "industry_id": "I73",
+      "category_key": "pet_food_wet_freeze",
+      "display_name": "宠物主粮冻干与湿粮罐头",
+      "display_name_en": "Pet Dry/Freeze-Dried Food & Wet Cans",
+      "legacy_category_bucket": "food",
+      "mapped_system_key": "craft_organic",
+      "preferred_motif": "BotanicalLine",
+      "sample_count": 100,
+      "whitespace_min_pct": 36.0,
+      "whitespace_max_pct": 58.0,
+      "focal_area_target_pct": 36.0,
+      "margin_target_pct": 9.0,
+      "type_scale_ratio": 1.618,
+      "palette_a_name": "牧场牛皮与深森林绿",
+      "ground_hex": "#EFE8DC",
+      "secondary_hex": "#D8CCB8",
+      "accent_hex": "#2E5A44",
+      "ink_hex": "#24211D",
+      "usage_ratio": "56:24:12:8",
+      "palette_b_name": "人食级陶土红与奶油白",
+      "alt_ground_hex": "#FBF7F0",
+      "alt_secondary_hex": "#EFE4D6",
+      "alt_accent_hex": "#C95A3F",
+      "alt_ink_hex": "#29211E",
+      "default_substrate": "uncoated_kraft",
+      "max_tac_percent": 250.0,
+      "matsuda_template_id": "L",
+      "kobayashi_mood_key": "modern",
+      "recommended_grid": "人食级现代排版，清晰区分猫/犬与食材主色带，醒目展示粗蛋白百分比(≥40%)",
+      "typography_cjk": "思源黑体 / 造字工房悦黑",
+      "typography_latin": "Fraunces / GT Walsheim / Futura",
+      "tracking_rule": "复古衬线或几何黑体亲和有趣，营养百分比等宽加粗",
+      "dominant_styles": [
+        "人食级有机农场风",
+        "幽默潮流宠物插画风",
+        "北欧极简牛皮袋风",
+        "色块口味罐头矩阵风"
+      ],
+      "box_structures": [
+        "八边封拉链自立袋",
+        "易拉环马口铁罐",
+        "冻干密封桶装",
+        "多罐手提瓦楞箱",
+        "餐盒铝箔撕盖"
+      ],
+      "craft_finishes": [
+        "未漂白原浆牛皮纸",
+        "哑光触感铝塑袋",
+        "罐身哑光纸质腰标",
+        "易拉扣防潮密封条",
+        "大豆油墨环保印刷"
+      ],
+      "compliance_icons": [
+        "AAFCO标准",
+        "无谷物Grain-Free",
+        "90%鲜肉标识",
+        "猫犬图标",
+        "冻干生骨肉标"
+      ],
+      "anti_patterns": [
+        "廉价超市狗头摄影",
+        "暗沉油腻塑料亮膜",
+        "蛋白含量与适用期不明",
+        "过度花哨无品牌主次"
+      ],
+      "prompt_keywords_zh": [
+        "宠物主粮",
+        "冻干猫粮",
+        "湿粮罐头",
+        "人食级包装",
+        "牛皮纸袋",
+        "鲜肉百分比"
+      ],
+      "prompt_keywords_en": [
+        "pet food packaging",
+        "freeze-dried raw",
+        "wet cat can",
+        "human-grade aesthetic",
+        "kraft stand-up pouch",
+        "modern pet brand"
+      ],
+      "match_keywords": [
+        "猫粮",
+        "狗粮",
+        "冻干",
+        "主食罐",
+        "湿粮",
+        "生骨肉",
+        "pet food",
+        "cat food",
+        "dog food",
+        "freeze-dried"
+      ],
+      "sub_box_title_pool": [
+        "三文鱼配方",
+        "散养鸡肉",
+        "草饲牛肉",
+        "兔肉生骨肉",
+        "鸭肉梨低敏",
+        "鳕鱼海鲜"
+      ],
+      "sub_box_subtitle_pool": [
+        "Wild Salmon",
+        "Free-Run Chicken",
+        "Grass-Fed Beef",
+        "Raw Rabbit",
+        "Duck & Pear",
+        "Cod Feast"
+      ],
+      "clarification_questions": [
+        "产品线是猫粮、狗粮还是通用冻干？",
+        "需要突出鲜肉占比（如90%肉含量）还是人食级有机故事？"
+      ],
+      "suggested_prompts": [
+        "Smalls风格人食级冻干猫粮八边封袋，奶油白配陶土红现代衬线",
+        "Orijen质感深森林绿无谷狗粮袋，清晰营养参数表与手绘食材",
+        "多口味猫咪主食罐头马口铁矩阵，马卡龙哑光纸标幽默插画"
+      ],
+      "topology_stats": {
+        "top_topologies": [
+          {
+            "name": "flavor_series_matrix",
+            "count": 20
+          },
+          {
+            "name": "split_color_poster",
+            "count": 20
+          },
+          {
+            "name": "swiss_poster_grid",
+            "count": 20
+          },
+          {
+            "name": "craft_stamp_woodcut",
+            "count": 20
+          },
+          {
+            "name": "apothecary_label_grid",
+            "count": 20
+          }
+        ],
+        "top_typo_lockups": [
+          {
+            "name": "oversized_display_bleed",
+            "count": 26
+          },
+          {
+            "name": "serif_contrast_editorial",
+            "count": 25
+          },
+          {
+            "name": "stacked_bilingual_block",
+            "count": 25
+          },
+          {
+            "name": "giant_numeral_anchor",
+            "count": 24
+          }
+        ],
+        "top_hero_mechanisms": [
+          {
+            "name": "bespoke_illustration",
+            "count": 50
+          },
+          {
+            "name": "photo_studio",
+            "count": 50
+          }
+        ],
+        "top_panel_continuities": [
+          {
+            "name": "subbox_flavor_color_code",
+            "count": 25
+          },
+          {
+            "name": "framed_back_spec",
+            "count": 25
+          },
+          {
+            "name": "wrap_band_360",
+            "count": 25
+          },
+          {
+            "name": "diecut_sleeve_reveal",
+            "count": 25
+          }
+        ],
+        "price_tier_distribution": {
+          "mass": 22,
+          "masstige": 28,
+          "premium": 28,
+          "luxury": 14,
+          "collectible": 8
+        },
+        "dark_ground_ratio_pct": 20.0,
+        "mean_whitespace_pct": 46.88,
+        "mean_hero_mass_pct": 36.0,
+        "mean_type_mass_pct": 17.16,
+        "mean_margin_pct": 9.0
+      }
+    },
+    {
+      "industry_id": "I74",
+      "category_key": "cat_litter_smart_pet",
+      "display_name": "猫砂宠物清洁与智能宠具",
+      "display_name_en": "Cat Litter, Pet Hygiene & Smart Pet Gear",
+      "legacy_category_bucket": "custom",
+      "mapped_system_key": "swiss_flagship",
+      "preferred_motif": "CleanVector",
+      "sample_count": 100,
+      "whitespace_min_pct": 46.0,
+      "whitespace_max_pct": 70.0,
+      "focal_area_target_pct": 30.0,
+      "margin_target_pct": 10.0,
+      "type_scale_ratio": 1.618,
+      "palette_a_name": "家居极简燕麦与石板灰",
+      "ground_hex": "#F2F0EC",
+      "secondary_hex": "#E0DDD6",
+      "accent_hex": "#3D6E70",
+      "ink_hex": "#202323",
+      "usage_ratio": "62:22:10:6",
+      "palette_b_name": "科技白卡与柔雾蓝",
+      "alt_ground_hex": "#F8F9FA",
+      "alt_secondary_hex": "#E2E8EE",
+      "alt_accent_hex": "#2E6299",
+      "alt_ink_hex": "#182028",
+      "default_substrate": "uncoated_offset",
+      "max_tac_percent": 260.0,
+      "matsuda_template_id": "i",
+      "kobayashi_mood_key": "modern",
+      "recommended_grid": "融入现代家居客厅的无印/北欧式克制网格，正面干净无异味感，底部强调无尘/除臭/智能互联",
+      "typography_cjk": "思源黑体 / 兰亭黑",
+      "typography_latin": "Inter / Helvetica Neue / Circular",
+      "tracking_rule": "清爽几何无衬线，产品规格图标(6L/2.5kg/99.9%)清晰规整",
+      "dominant_styles": [
+        "家居融入极简风",
+        "北欧智能家电风",
+        "天然环保植物砂风",
+        "清爽去异味药妆风"
+      ],
+      "box_structures": [
+        "手提瓦楞猫砂箱",
+        "真空压缩猫砂袋",
+        "智能设备天地盖",
+        "按压除臭瓶外盒",
+        "抽拉式尿垫纸箱"
+      ],
+      "craft_finishes": [
+        "原色牛皮纸单色印",
+        "哑光白卡抗压瓦楞",
+        "环保防潮提手孔",
+        "极简黑白双色印刷",
+        "压纹纸浆内托"
+      ],
+      "compliance_icons": [
+        "可冲马桶标识",
+        "99.9%除臭图标",
+        "低尘配方",
+        "植物豆腐砂标",
+        "APP智能控制"
+      ],
+      "anti_patterns": [
+        "土味大字报满屏促销",
+        "令人联想到排泄物的暗褐色",
+        "缺少方便搬运的手提结构",
+        "工业感强与家居格格不入"
+      ],
+      "prompt_keywords_zh": [
+        "豆腐猫砂",
+        "智能喂食器",
+        "家居极简",
+        "手提瓦楞箱",
+        "无尘除臭",
+        "北欧宠具"
+      ],
+      "prompt_keywords_en": [
+        "minimalist cat litter",
+        "smart pet feeder",
+        "home-friendly packaging",
+        "kraft carry box",
+        "dust-free",
+        "modern pet care"
+      ],
+      "match_keywords": [
+        "猫砂",
+        "除臭喷雾",
+        "宠物湿巾",
+        "喂食器",
+        "饮水机",
+        "猫砂盆",
+        "cat litter",
+        "pet feeder",
+        "water fountain",
+        "smart pet"
+      ],
+      "sub_box_title_pool": [
+        "原味豆腐",
+        "绿茶除臭",
+        "活性炭净味",
+        "混合矿砂",
+        "智能喂食",
+        "循环活水"
+      ],
+      "sub_box_subtitle_pool": [
+        "Original Tofu",
+        "Green Tea",
+        "Charcoal Fresh",
+        "Hybrid Litter",
+        "Smart Feeder",
+        "Fresh Fountain"
+      ],
+      "clarification_questions": [
+        "是重型猫砂提手箱还是智能宠具家电彩盒？",
+        "是否需要融入现代客厅审美的家居极简风格？"
+      ],
+      "suggested_prompts": [
+        "PrettyLitter风格极简猫砂提手箱，燕麦灰底色配石板青清爽图标",
+        "PETKIT小佩风智能宠物饮水机彩盒，纯白极简线条与柔雾蓝点缀",
+        "小壳Cature豆腐猫砂真空袋，家居感低饱和莫兰迪配色"
+      ],
+      "topology_stats": {
+        "top_topologies": [
+          {
+            "name": "swiss_poster_grid",
+            "count": 20
+          },
+          {
+            "name": "split_color_poster",
+            "count": 20
+          },
+          {
+            "name": "bauhaus_modular_poster",
+            "count": 20
+          },
+          {
+            "name": "quiet_luxury_emboss",
+            "count": 20
+          },
+          {
+            "name": "apothecary_label_grid",
+            "count": 20
+          }
+        ],
+        "top_typo_lockups": [
+          {
+            "name": "giant_numeral_anchor",
+            "count": 26
+          },
+          {
+            "name": "condensed_allcaps_tracked",
+            "count": 25
+          },
+          {
+            "name": "stacked_bilingual_block",
+            "count": 25
+          },
+          {
+            "name": "tabular_mono_data",
+            "count": 24
+          }
+        ],
+        "top_hero_mechanisms": [
+          {
+            "name": "photo_studio",
+            "count": 50
+          },
+          {
+            "name": "color_block_geometry",
+            "count": 50
+          }
+        ],
+        "top_panel_continuities": [
+          {
+            "name": "wrap_band_360",
+            "count": 25
+          },
+          {
+            "name": "spine_index_code",
+            "count": 25
+          },
+          {
+            "name": "framed_back_spec",
+            "count": 25
+          },
+          {
+            "name": "inner_lid_story",
+            "count": 25
+          }
+        ],
+        "price_tier_distribution": {
+          "mass": 22,
+          "masstige": 28,
+          "premium": 28,
+          "luxury": 14,
+          "collectible": 8
+        },
+        "dark_ground_ratio_pct": 20.0,
+        "mean_whitespace_pct": 57.87,
+        "mean_hero_mass_pct": 30.0,
+        "mean_type_mass_pct": 12.95,
+        "mean_margin_pct": 10.0
+      }
+    },
+    {
+      "industry_id": "I75",
+      "category_key": "pet_supplements_treats",
+      "display_name": "宠物营养膏与保健零食",
+      "display_name_en": "Pet Nutrition Pastes & Functional Treats",
+      "legacy_category_bucket": "food",
+      "mapped_system_key": "bauhaus_pop",
+      "preferred_motif": "CleanVector",
+      "sample_count": 100,
+      "whitespace_min_pct": 40.0,
+      "whitespace_max_pct": 62.0,
+      "focal_area_target_pct": 34.0,
+      "margin_target_pct": 9.0,
+      "type_scale_ratio": 1.618,
+      "palette_a_name": "元气暖黄与安心森林",
+      "ground_hex": "#FAF5EA",
+      "secondary_hex": "#EFE2C4",
+      "accent_hex": "#2E6F5E",
+      "ink_hex": "#24211D",
+      "usage_ratio": "58:22:12:8",
+      "palette_b_name": "临床宠物蓝与纯白",
+      "alt_ground_hex": "#F6F9FB",
+      "alt_secondary_hex": "#DCE8F0",
+      "alt_accent_hex": "#1E6699",
+      "alt_ink_hex": "#18222B",
+      "default_substrate": "coated_fbb",
+      "max_tac_percent": 275.0,
+      "matsuda_template_id": "V",
+      "kobayashi_mood_key": "modern",
+      "recommended_grid": "清晰功效色块矩阵（关节/美毛/肠胃/舒缓），左侧功能图标锚点，右侧适口性零食摄影或矢量",
+      "typography_cjk": "思源黑体 / 方正兰亭黑",
+      "typography_latin": "Plus Jakarta Sans / Avenir / Inter",
+      "tracking_rule": "功能名简短加粗，核心成分剂量等宽对齐",
+      "dominant_styles": [
+        "现代兽医科学风",
+        "明快波普零食风",
+        "功能色彩编码矩阵风",
+        "北欧洁净补剂风"
+      ],
+      "box_structures": [
+        "软管营养膏彩盒",
+        "翻盖咀嚼片罐",
+        "便携猫条抽拉盒",
+        "挂孔零食自立袋",
+        "冻干零食罐装"
+      ],
+      "craft_finishes": [
+        "哑光覆膜防油污",
+        "局部UV亮光功效标",
+        "易撕拉链自封口",
+        "铝管质感彩印",
+        "彩色功能贴纸封口"
+      ],
+      "compliance_icons": [
+        "兽医推荐标",
+        "无人工色素",
+        "关节/美毛/肠道图标",
+        "软咀嚼片标"
+      ],
+      "anti_patterns": [
+        "过度药店冰冷处方感",
+        "杂乱廉价闪光特效",
+        "功效区分模糊不清",
+        "忽略猫犬适用区别"
+      ],
+      "prompt_keywords_zh": [
+        "宠物营养膏",
+        "功能性猫条",
+        "宠物保健品",
+        "功效色块",
+        "兽医推荐",
+        "软咀嚼罐"
+      ],
+      "prompt_keywords_en": [
+        "pet supplements",
+        "functional dog treats",
+        "nutrition paste box",
+        "color-coded wellness",
+        "soft chews jar",
+        "vet formulated"
+      ],
+      "match_keywords": [
+        "营养膏",
+        "化毛膏",
+        "鱼油",
+        "宠物保健",
+        "猫条",
+        "宠物零食",
+        "pet supplement",
+        "pet treats",
+        "chews",
+        "hairball paste"
+      ],
+      "sub_box_title_pool": [
+        "关节护卫",
+        "亮毛鱼油",
+        "肠胃益生",
+        "舒缓安神",
+        "化毛排毛",
+        "免疫多维"
+      ],
+      "sub_box_subtitle_pool": [
+        "Hip & Joint",
+        "Skin & Coat",
+        "Gut Health",
+        "Calming",
+        "Hairball Care",
+        "Daily Multi"
+      ],
+      "clarification_questions": [
+        "是铝管营养膏/化毛膏盒，还是咀嚼片罐/猫条零食？",
+        "是否需要多功效（关节/美毛/肠胃/舒缓）色带系统？"
+      ],
+      "suggested_prompts": [
+        "Native Pet风格宠物保健零食圆罐，暖米白配森林绿清晰功能图标",
+        "小宠医生风格宠物鱼油营养膏彩盒，瑞士网格与高洁净临床感",
+        "CIAO风格现代猫咪肉条抽拉盒，低饱和色彩编码与简洁插画"
+      ],
+      "topology_stats": {
+        "top_topologies": [
+          {
+            "name": "flavor_series_matrix",
+            "count": 20
+          },
+          {
+            "name": "split_color_poster",
+            "count": 20
+          },
+          {
+            "name": "swiss_poster_grid",
+            "count": 20
+          },
+          {
+            "name": "apothecary_label_grid",
+            "count": 20
+          },
+          {
+            "name": "bauhaus_modular_poster",
+            "count": 20
+          }
+        ],
+        "top_typo_lockups": [
+          {
+            "name": "condensed_allcaps_tracked",
+            "count": 26
+          },
+          {
+            "name": "stacked_bilingual_block",
+            "count": 25
+          },
+          {
+            "name": "tabular_mono_data",
+            "count": 25
+          },
+          {
+            "name": "giant_numeral_anchor",
+            "count": 24
+          }
+        ],
+        "top_hero_mechanisms": [
+          {
+            "name": "color_block_geometry",
+            "count": 50
+          },
+          {
+            "name": "bespoke_illustration",
+            "count": 50
+          }
+        ],
+        "top_panel_continuities": [
+          {
+            "name": "subbox_flavor_color_code",
+            "count": 25
+          },
+          {
+            "name": "framed_back_spec",
+            "count": 25
+          },
+          {
+            "name": "wrap_band_360",
+            "count": 25
+          },
+          {
+            "name": "spine_index_code",
+            "count": 25
+          }
+        ],
+        "price_tier_distribution": {
+          "mass": 22,
+          "masstige": 28,
+          "premium": 28,
+          "luxury": 14,
+          "collectible": 8
+        },
+        "dark_ground_ratio_pct": 0.0,
+        "mean_whitespace_pct": 50.88,
+        "mean_hero_mass_pct": 34.0,
+        "mean_type_mass_pct": 15.32,
+        "mean_margin_pct": 9.0
+      }
+    },
+    {
+      "industry_id": "I76",
+      "category_key": "camping_outdoor_gear",
+      "display_name": "露营装备与户外机能配件",
+      "display_name_en": "Camping Gear & Outdoor Technical Accessories",
+      "legacy_category_bucket": "custom",
+      "mapped_system_key": "swiss_flagship",
+      "preferred_motif": "GeometricGrid",
+      "sample_count": 100,
+      "whitespace_min_pct": 34.0,
+      "whitespace_max_pct": 56.0,
+      "focal_area_target_pct": 38.0,
+      "margin_target_pct": 9.0,
+      "type_scale_ratio": 1.75,
+      "palette_a_name": "山系橄榄与钛灰牛皮",
+      "ground_hex": "#E8E3D9",
+      "secondary_hex": "#CBC3B4",
+      "accent_hex": "#4A5A3E",
+      "ink_hex": "#1E201C",
+      "usage_ratio": "52:24:14:10",
+      "palette_b_name": "暗夜机能炭黑与救援橙",
+      "alt_ground_hex": "#1C1E1F",
+      "alt_secondary_hex": "#303436",
+      "alt_accent_hex": "#E86A24",
+      "alt_ink_hex": "#F2F1EC",
+      "default_substrate": "uncoated_kraft",
+      "max_tac_percent": 250.0,
+      "matsuda_template_id": "X",
+      "kobayashi_mood_key": "dynamic",
+      "recommended_grid": "等高线地形与技术规格表网格，大号型号/克重数字(180g / 600LM)锚定，粗粝无涂布质感",
+      "typography_cjk": "思源黑体 Bold / 汉仪旗黑",
+      "typography_latin": "DIN Pro / Druk / IBM Plex Mono",
+      "tracking_rule": "技术规格与等高线坐标等宽对齐，全大写宽字距",
+      "dominant_styles": [
+        "日系山系极简风",
+        "Gorpcore机能蓝图风",
+        "未漂白瓦楞工装风",
+        "复古国家公园徽章风"
+      ],
+      "box_structures": [
+        "本色瓦楞飞机盒",
+        "挂孔硬卡吸塑替代盒",
+        "防水圆筒收纳盒",
+        "磁吸战术工具箱",
+        "抽拉式营灯彩盒"
+      ],
+      "craft_finishes": [
+        "未漂白粗面牛皮纸",
+        "单色丝印工业参数",
+        "激凹等高线肌理",
+        "可重复使用束口布袋",
+        "防潮蜡纸内衬"
+      ],
+      "compliance_icons": [
+        "IPX7防水等级",
+        "超轻克重180g",
+        "600LM流明标",
+        "钛合金材质标",
+        "FSC再生纸"
+      ],
+      "anti_patterns": [
+        "廉价高反光塑料泡壳",
+        "杂乱风景照堆叠文字",
+        "脆弱包装无法抗野外运输",
+        "缺乏清晰尺寸重量参数"
+      ],
+      "prompt_keywords_zh": [
+        "露营装备",
+        "户外机能",
+        "日系山系",
+        "未漂白瓦楞",
+        "等高线压纹",
+        "参数铭牌"
+      ],
+      "prompt_keywords_en": [
+        "camping gear box",
+        "outdoor tech packaging",
+        "gorpcore minimal",
+        "unbleached kraft",
+        "topographic emboss",
+        "spec grid"
+      ],
+      "match_keywords": [
+        "露营",
+        "营灯",
+        "钛杯",
+        "帐篷",
+        "炉头",
+        "户外",
+        "登山",
+        "camping",
+        "outdoor",
+        "lantern",
+        "titanium mug"
+      ],
+      "sub_box_title_pool": [
+        "超轻徒步",
+        "精致露营",
+        "照明营灯",
+        "钛金炊具",
+        "生存工具",
+        "便携咖啡"
+      ],
+      "sub_box_subtitle_pool": [
+        "Ultralight",
+        "Glamping",
+        "Camp Light",
+        "Titanium Cook",
+        "Field Tool",
+        "Trail Brew"
+      ],
+      "clarification_questions": [
+        "更偏日系山系自然风（Snow Peak）还是硬核战术机能风？",
+        "外包装是否需要兼顾二次收纳复用？"
+      ],
+      "suggested_prompts": [
+        "Snow Peak风格钛杯本色瓦楞飞机盒，极简单色工业参数与克重标",
+        "暗夜机能风露营营灯彩盒，炭黑底配救援橙色带与600LM数字",
+        "复古国家公园徽章风户外工具套，粗面牛皮纸激凹等高线"
+      ],
+      "topology_stats": {
+        "top_topologies": [
+          {
+            "name": "cyber_tech_blueprint",
+            "count": 20
+          },
+          {
+            "name": "swiss_poster_grid",
+            "count": 20
+          },
+          {
+            "name": "quiet_luxury_emboss",
+            "count": 20
+          },
+          {
+            "name": "craft_stamp_woodcut",
+            "count": 20
+          },
+          {
+            "name": "split_color_poster",
+            "count": 20
+          }
+        ],
+        "top_typo_lockups": [
+          {
+            "name": "oversized_display_bleed",
+            "count": 26
+          },
+          {
+            "name": "tabular_mono_data",
+            "count": 25
+          },
+          {
+            "name": "condensed_allcaps_tracked",
+            "count": 25
+          },
+          {
+            "name": "giant_numeral_anchor",
+            "count": 24
+          }
+        ],
+        "top_hero_mechanisms": [
+          {
+            "name": "data_infographic_spec",
+            "count": 50
+          },
+          {
+            "name": "material_texture_emboss",
+            "count": 50
+          }
+        ],
+        "top_panel_continuities": [
+          {
+            "name": "wrap_band_360",
+            "count": 25
+          },
+          {
+            "name": "spine_index_code",
+            "count": 25
+          },
+          {
+            "name": "framed_back_spec",
+            "count": 25
+          },
+          {
+            "name": "inner_lid_story",
+            "count": 25
+          }
+        ],
+        "price_tier_distribution": {
+          "mass": 22,
+          "masstige": 28,
+          "premium": 28,
+          "luxury": 14,
+          "collectible": 8
+        },
+        "dark_ground_ratio_pct": 40.0,
+        "mean_whitespace_pct": 44.88,
+        "mean_hero_mass_pct": 38.0,
+        "mean_type_mass_pct": 17.16,
+        "mean_margin_pct": 9.0
+      }
+    },
+    {
+      "industry_id": "I77",
+      "category_key": "yoga_fitness_gear",
+      "display_name": "瑜伽健身小器械与护具",
+      "display_name_en": "Yoga, Fitness Accessories & Protective Gear",
+      "legacy_category_bucket": "custom",
+      "mapped_system_key": "editorial_beauty",
+      "preferred_motif": "BotanicalLine",
+      "sample_count": 100,
+      "whitespace_min_pct": 48.0,
+      "whitespace_max_pct": 72.0,
+      "focal_area_target_pct": 28.0,
+      "margin_target_pct": 11.0,
+      "type_scale_ratio": 1.618,
+      "palette_a_name": "禅意亚麻与鼠尾草绿",
+      "ground_hex": "#F5F2EC",
+      "secondary_hex": "#E2E5DC",
+      "accent_hex": "#5A7362",
+      "ink_hex": "#212622",
+      "usage_ratio": "64:20:10:6",
+      "palette_b_name": "静谧陶土与柔雾灰",
+      "alt_ground_hex": "#F3EEEC",
+      "alt_secondary_hex": "#E3D6D2",
+      "alt_accent_hex": "#A66A5A",
+      "alt_ink_hex": "#29211F",
+      "default_substrate": "uncoated_offset",
+      "max_tac_percent": 265.0,
+      "matsuda_template_id": "V",
+      "kobayashi_mood_key": "quiet_luxury",
+      "recommended_grid": "呼吸感大留白平衡网格，细线几何弧度呼应身体舒展，底部标注尺寸厚度(6mm)/阻力磅数",
+      "typography_cjk": "思源黑体 Light / 思源宋体",
+      "typography_latin": "Cormorant Garamond / Futura / Inter",
+      "tracking_rule": "拉丁标题舒展宽字距(+0.10em)，阻力/磅数清晰标注",
+      "dominant_styles": [
+        "禅意正念极简风",
+        "大地陶土质感风",
+        "北欧雕塑器械风",
+        "运动护具精密机能风"
+      ],
+      "box_structures": [
+        "长条圆筒瑜伽垫盒",
+        "牛皮纸腰封套",
+        "抽屉式弹力带礼盒",
+        "挂孔运动护具彩盒",
+        "磁吸筋膜球套装匣"
+      ],
+      "craft_finishes": [
+        "棉感无涂布特种纸",
+        "激凹呼吸弧线纹理",
+        "环保麻绳提手",
+        "单色哑黑丝印",
+        "柔雾防滑触感膜"
+      ],
+      "compliance_icons": [
+        "厚度6mm标识",
+        "阻力等级3档",
+        "天然软木/橡胶标",
+        "可回收环保标"
+      ],
+      "anti_patterns": [
+        "过度肌肉猛男健美风",
+        "廉价刺眼荧光粉绿",
+        "包装厚重难以携带",
+        "忽略材质天然触感表达"
+      ],
+      "prompt_keywords_zh": [
+        "瑜伽垫包装",
+        "正念极简",
+        "弹力带礼盒",
+        "鼠尾草绿",
+        "软木质感",
+        "运动护具"
+      ],
+      "prompt_keywords_en": [
+        "yoga mat packaging",
+        "mindful fitness",
+        "resistance band box",
+        "sage green minimal",
+        "cork texture",
+        "wellness studio"
+      ],
+      "match_keywords": [
+        "瑜伽",
+        "弹力带",
+        "筋膜球",
+        "哑铃",
+        "护膝",
+        "普拉提",
+        "yoga",
+        "pilates",
+        "resistance band",
+        "foam roller",
+        "knee brace"
+      ],
+      "sub_box_title_pool": [
+        "轻柔启程",
+        "核心律动",
+        "深度拉伸",
+        "力量进阶",
+        "筋膜舒缓",
+        "关节防护"
+      ],
+      "sub_box_subtitle_pool": [
+        "Gentle Start",
+        "Core Flow",
+        "Deep Stretch",
+        "Strength",
+        "Recovery",
+        "Support"
+      ],
+      "clarification_questions": [
+        "品牌更偏治愈正念瑜伽风还是专业竞技护具风？",
+        "是否需要多级阻力颜色区分系统？"
+      ],
+      "suggested_prompts": [
+        "Bala风格雕塑感负重手环抽屉盒，柔雾陶土与米白大留白排版",
+        "lululemon风极简瑜伽垫牛皮腰封，激凹弧线与细衬线字标",
+        "专业运动护膝彩盒，炭灰哑光配透气结构线性图解"
+      ],
+      "topology_stats": {
+        "top_topologies": [
+          {
+            "name": "quiet_luxury_emboss",
+            "count": 20
+          },
+          {
+            "name": "split_color_poster",
+            "count": 20
+          },
+          {
+            "name": "editorial_bleed_type",
+            "count": 20
+          },
+          {
+            "name": "swiss_poster_grid",
+            "count": 20
+          },
+          {
+            "name": "flavor_series_matrix",
+            "count": 20
+          }
+        ],
+        "top_typo_lockups": [
+          {
+            "name": "stacked_bilingual_block",
+            "count": 26
+          },
+          {
+            "name": "condensed_allcaps_tracked",
+            "count": 25
+          },
+          {
+            "name": "giant_numeral_anchor",
+            "count": 25
+          },
+          {
+            "name": "serif_contrast_editorial",
+            "count": 24
+          }
+        ],
+        "top_hero_mechanisms": [
+          {
+            "name": "material_texture_emboss",
+            "count": 50
+          },
+          {
+            "name": "color_block_geometry",
+            "count": 50
+          }
+        ],
+        "top_panel_continuities": [
+          {
+            "name": "wrap_band_360",
+            "count": 25
+          },
+          {
+            "name": "diecut_sleeve_reveal",
+            "count": 25
+          },
+          {
+            "name": "subbox_flavor_color_code",
+            "count": 25
+          },
+          {
+            "name": "framed_back_spec",
+            "count": 25
+          }
+        ],
+        "price_tier_distribution": {
+          "mass": 22,
+          "masstige": 28,
+          "premium": 28,
+          "luxury": 14,
+          "collectible": 8
+        },
+        "dark_ground_ratio_pct": 20.0,
+        "mean_whitespace_pct": 59.87,
+        "mean_hero_mass_pct": 28.0,
+        "mean_type_mass_pct": 12.95,
+        "mean_margin_pct": 11.0
+      }
+    },
+    {
+      "industry_id": "I78",
+      "category_key": "ball_cycling_watersports",
+      "display_name": "球类骑行与水上运动装备",
+      "display_name_en": "Ball Sports, Cycling & Water Sports Gear",
+      "legacy_category_bucket": "custom",
+      "mapped_system_key": "cyber_esports",
+      "preferred_motif": "GeometricGrid",
+      "sample_count": 100,
+      "whitespace_min_pct": 28.0,
+      "whitespace_max_pct": 50.0,
+      "focal_area_target_pct": 40.0,
+      "margin_target_pct": 8.0,
+      "type_scale_ratio": 1.8,
+      "palette_a_name": "赛道碳黑与荧光青绿",
+      "ground_hex": "#14181C",
+      "secondary_hex": "#262E36",
+      "accent_hex": "#00C896",
+      "ink_hex": "#F2F6F8",
+      "usage_ratio": "54:24:14:8",
+      "palette_b_name": "蔚蓝泳道与纯白",
+      "alt_ground_hex": "#F2F7FA",
+      "alt_secondary_hex": "#D2E4F0",
+      "alt_accent_hex": "#0B6DB5",
+      "alt_ink_hex": "#14222E",
+      "default_substrate": "coated_fbb",
+      "max_tac_percent": 310.0,
+      "matsuda_template_id": "X",
+      "kobayashi_mood_key": "dynamic",
+      "recommended_grid": "空气动力学斜切网格，巨型速度/球号/尺寸数字锚定，产品侧面透气防雾/防水图标整齐",
+      "typography_cjk": "汉仪力量黑 / 思源黑体 Bold",
+      "typography_latin": "DIN Condensed / Druk / Eurostile",
+      "tracking_rule": "全大写倾斜动感或宽字距工程师排版，技术数值突出",
+      "dominant_styles": [
+        "空气动力暗黑竞速风",
+        "欧系复古骑行风",
+        "海洋清爽防水机能风",
+        "球类赛事经典铭牌风"
+      ],
+      "box_structures": [
+        "开窗挂钩泳镜盒",
+        "硬壳抽屉骑行眼镜匣",
+        "镂空展示球类彩盒",
+        "高尔夫球三粒条盒",
+        "瓦楞防水冲浪配件盒"
+      ],
+      "craft_finishes": [
+        "哑光炭黑UV光油",
+        "碳纤维纹理压纹",
+        "烫金属银赛事标",
+        "可挂式PP透明窗",
+        "防刮磨砂触感膜"
+      ],
+      "compliance_icons": [
+        "UV400防紫外线",
+        "防雾镀膜标识",
+        "比赛认证ITF/FIBA",
+        "防水深度标"
+      ],
+      "anti_patterns": [
+        "杂乱背景抢夺装备线条",
+        "缺乏清晰尺寸与适配表",
+        "易碎吸塑开盒割手",
+        "老旧廉价运动海报风"
+      ],
+      "prompt_keywords_zh": [
+        "骑行头盔",
+        "泳镜包装",
+        "高尔夫球盒",
+        "竞速暗黑",
+        "碳纤维压纹",
+        "空气动力"
+      ],
+      "prompt_keywords_en": [
+        "cycling gear box",
+        "swim goggles packaging",
+        "golf ball sleeve",
+        "aero minimal",
+        "carbon texture",
+        "pro sports"
+      ],
+      "match_keywords": [
+        "篮球",
+        "羽毛球",
+        "网球",
+        "高尔夫",
+        "骑行",
+        "头盔",
+        "泳镜",
+        "冲浪",
+        "cycling",
+        "swim goggles",
+        "golf",
+        "tennis"
+      ],
+      "sub_box_title_pool": [
+        "竞速公路",
+        "山地越野",
+        "防雾竞速",
+        "赛事用球",
+        "专业握感",
+        "防水溯溪"
+      ],
+      "sub_box_subtitle_pool": [
+        "Aero Road",
+        "Trail MTB",
+        "Anti-Fog Pro",
+        "Match Ball",
+        "Pro Grip",
+        "Water Proof"
+      ],
+      "clarification_questions": [
+        "所属细分是球类、骑行还是水上运动装备？",
+        "是否需要开窗展示镜片镀膜或球体皮质纹理？"
+      ],
+      "suggested_prompts": [
+        "Rapha风格骑行眼镜极简抽屉盒，哑黑底色配纤细白线与品红点缀",
+        "Speedo竞速泳镜开窗彩盒，海洋湛蓝斜切色块与清晰防雾图标",
+        "Titleist风格高尔夫球三粒条盒，经典白底金线与巨大数字"
+      ],
+      "topology_stats": {
+        "top_topologies": [
+          {
+            "name": "split_color_poster",
+            "count": 20
+          },
+          {
+            "name": "swiss_poster_grid",
+            "count": 20
+          },
+          {
+            "name": "editorial_bleed_type",
+            "count": 20
+          },
+          {
+            "name": "cyber_tech_blueprint",
+            "count": 20
+          },
+          {
+            "name": "window_cutout_theater",
+            "count": 20
+          }
+        ],
+        "top_typo_lockups": [
+          {
+            "name": "tabular_mono_data",
+            "count": 26
+          },
+          {
+            "name": "oversized_display_bleed",
+            "count": 25
+          },
+          {
+            "name": "condensed_allcaps_tracked",
+            "count": 25
+          },
+          {
+            "name": "giant_numeral_anchor",
+            "count": 24
+          }
+        ],
+        "top_hero_mechanisms": [
+          {
+            "name": "photo_studio",
+            "count": 50
+          },
+          {
+            "name": "data_infographic_spec",
+            "count": 50
+          }
+        ],
+        "top_panel_continuities": [
+          {
+            "name": "diecut_sleeve_reveal",
+            "count": 25
+          },
+          {
+            "name": "wrap_band_360",
+            "count": 25
+          },
+          {
+            "name": "bleed_edge_type",
+            "count": 25
+          },
+          {
+            "name": "spine_index_code",
+            "count": 25
+          }
+        ],
+        "price_tier_distribution": {
+          "mass": 22,
+          "masstige": 28,
+          "premium": 28,
+          "luxury": 14,
+          "collectible": 8
+        },
+        "dark_ground_ratio_pct": 60.0,
+        "mean_whitespace_pct": 38.88,
+        "mean_hero_mass_pct": 40.0,
+        "mean_type_mass_pct": 21.12,
+        "mean_margin_pct": 8.0
+      }
+    },
+    {
+      "industry_id": "I79",
+      "category_key": "car_fragrance_care",
+      "display_name": "汽车香氛与车载养护用品",
+      "display_name_en": "Car Fragrance & Auto Care Products",
+      "legacy_category_bucket": "beauty",
+      "mapped_system_key": "neo_chinese_luxury",
+      "preferred_motif": "MonogramEmblem",
+      "sample_count": 100,
+      "whitespace_min_pct": 44.0,
+      "whitespace_max_pct": 68.0,
+      "focal_area_target_pct": 32.0,
+      "margin_target_pct": 11.0,
+      "type_scale_ratio": 1.618,
+      "palette_a_name": "座舱曜黑与哑光钨金",
+      "ground_hex": "#1A1A1D",
+      "secondary_hex": "#2E2E33",
+      "accent_hex": "#BFA065",
+      "ink_hex": "#F2EFEA",
+      "usage_ratio": "60:22:11:7",
+      "palette_b_name": "雪松纸感米白与炭灰",
+      "alt_ground_hex": "#F2EFEA",
+      "alt_secondary_hex": "#DDD8CE",
+      "alt_accent_hex": "#4A524C",
+      "alt_ink_hex": "#1E1F1E",
+      "default_substrate": "luxury_coated",
+      "max_tac_percent": 300.0,
+      "matsuda_template_id": "Y",
+      "kobayashi_mood_key": "quiet_luxury",
+      "recommended_grid": "沙龙香水级对称标签或精密汽美参数网格，突出前中后调香氛金字塔或镀晶硬度(9H)",
+      "typography_cjk": "思源黑体 / 思源宋体 Medium",
+      "typography_latin": "Optima / Didot / DIN Pro",
+      "tracking_rule": "拉丁香型大标题宽字距(+0.12em)，汽美编号等宽居中",
+      "dominant_styles": [
+        "沙龙香氛座舱奢雅风",
+        "德系精密汽美工业风",
+        "木质禅意车载香挂风",
+        "街头潮酷汽车文化风"
+      ],
+      "box_structures": [
+        "翻盖磁吸香氛礼盒",
+        "抽屉式替换芯套装",
+        "铝罐膏体香氛盒",
+        "哑光彩盒喷雾瓶",
+        "精装镀晶护理工具箱"
+      ],
+      "craft_finishes": [
+        "黑色触感纸烫钨金",
+        "激凹品牌金属纹章",
+        "局部光油车漆质感",
+        "EVA精密防震内衬",
+        "木纹纸特种贴标"
+      ],
+      "compliance_icons": [
+        "IFRA香氛安全标",
+        "高温不漏液标识",
+        "天然精油成分",
+        "9H镀晶硬度标"
+      ],
+      "anti_patterns": [
+        "廉价夜市闪亮塑料挂牌",
+        "刺鼻饱和荧光蓝绿",
+        "缺乏香型前中后调描述",
+        "廉价汽修店油腻视觉"
+      ],
+      "prompt_keywords_zh": [
+        "车载香氛",
+        "汽车养护",
+        "座舱奢雅",
+        "钨金烫印",
+        "香型金字塔",
+        "德系汽美"
+      ],
+      "prompt_keywords_en": [
+        "car fragrance box",
+        "auto care packaging",
+        "luxury cockpit",
+        "matte black foil",
+        "scent pyramid",
+        "detailing studio"
+      ],
+      "match_keywords": [
+        "车载香氛",
+        "汽车香水",
+        "出风口香薰",
+        "洗车液",
+        "车蜡",
+        "镀晶",
+        "car fragrance",
+        "car diffuser",
+        "auto care",
+        "detailing"
+      ],
+      "sub_box_title_pool": [
+        "雪松皮革",
+        "冰川岩兰",
+        "白茶微雨",
+        "琥珀木质",
+        "漆面增亮",
+        "内饰养护"
+      ],
+      "sub_box_subtitle_pool": [
+        "Cedar Leather",
+        "Glacier Vetiver",
+        "White Tea",
+        "Amber Wood",
+        "Gloss Sealant",
+        "Interior Care"
+      ],
+      "clarification_questions": [
+        "是车载香氛礼盒还是洗车镀晶养护用品？",
+        "香型更偏沙龙香水奢雅风还是清爽年轻生活方式？"
+      ],
+      "suggested_prompts": [
+        "Diptyque风格出风口车载香氛磁吸盒，曜黑触感纸配哑光钨金字标",
+        "Chemical Guys质感汽车镀晶喷雾彩盒，工业灰黑与精密参数框",
+        "观夏风格雪松车载香挂礼匣，米白棉纸激凹边框与前中后调说明"
+      ],
+      "topology_stats": {
+        "top_topologies": [
+          {
+            "name": "quiet_luxury_emboss",
+            "count": 20
+          },
+          {
+            "name": "swiss_poster_grid",
+            "count": 20
+          },
+          {
+            "name": "cyber_tech_blueprint",
+            "count": 20
+          },
+          {
+            "name": "apothecary_label_grid",
+            "count": 20
+          },
+          {
+            "name": "monogram_pattern_frame",
+            "count": 20
+          }
+        ],
+        "top_typo_lockups": [
+          {
+            "name": "giant_numeral_anchor",
+            "count": 26
+          },
+          {
+            "name": "condensed_allcaps_tracked",
+            "count": 25
+          },
+          {
+            "name": "tabular_mono_data",
+            "count": 25
+          },
+          {
+            "name": "serif_contrast_editorial",
+            "count": 24
+          }
+        ],
+        "top_hero_mechanisms": [
+          {
+            "name": "material_texture_emboss",
+            "count": 50
+          },
+          {
+            "name": "monogram_emblem",
+            "count": 50
+          }
+        ],
+        "top_panel_continuities": [
+          {
+            "name": "inner_lid_story",
+            "count": 25
+          },
+          {
+            "name": "framed_back_spec",
+            "count": 25
+          },
+          {
+            "name": "wrap_band_360",
+            "count": 25
+          },
+          {
+            "name": "diecut_sleeve_reveal",
+            "count": 25
+          }
+        ],
+        "price_tier_distribution": {
+          "mass": 22,
+          "masstige": 28,
+          "premium": 28,
+          "luxury": 14,
+          "collectible": 8
+        },
+        "dark_ground_ratio_pct": 60.0,
+        "mean_whitespace_pct": 55.87,
+        "mean_hero_mass_pct": 32.0,
+        "mean_type_mass_pct": 12.95,
+        "mean_margin_pct": 11.0
+      }
+    },
+    {
+      "industry_id": "I80",
+      "category_key": "hardware_garden_diy",
+      "display_name": "五金工具园艺种子与DIY套件",
+      "display_name_en": "Hardware Tools, Gardening Seeds & DIY Kits",
+      "legacy_category_bucket": "custom",
+      "mapped_system_key": "craft_organic",
+      "preferred_motif": "BotanicalLine",
+      "sample_count": 100,
+      "whitespace_min_pct": 36.0,
+      "whitespace_max_pct": 58.0,
+      "focal_area_target_pct": 36.0,
+      "margin_target_pct": 9.0,
+      "type_scale_ratio": 1.618,
+      "palette_a_name": "复古牛皮纸与园艺墨绿",
+      "ground_hex": "#EFE8DA",
+      "secondary_hex": "#D8CBB4",
+      "accent_hex": "#386641",
+      "ink_hex": "#21241E",
+      "usage_ratio": "56:24:12:8",
+      "palette_b_name": "精密工坊灰与安全琥珀",
+      "alt_ground_hex": "#232528",
+      "alt_secondary_hex": "#383B40",
+      "alt_accent_hex": "#F2A900",
+      "alt_ink_hex": "#F4F3EF",
+      "default_substrate": "uncoated_kraft",
+      "max_tac_percent": 250.0,
+      "matsuda_template_id": "T",
+      "kobayashi_mood_key": "modern",
+      "recommended_grid": "复古植物版画封套或包豪斯工具卡槽网格，正面清晰显示工具件数/播种季节/难度等级",
+      "typography_cjk": "思源黑体 / 汉仪粗圆或宋体",
+      "typography_latin": "DIN Pro / Clarendon / IBM Plex Mono",
+      "tracking_rule": "工具型号规格等宽精确对齐，植物拉丁学名斜体衬线",
+      "dominant_styles": [
+        "无塑折叠五金工坊风",
+        "复古植物版画种子风",
+        "包豪斯精密工具风",
+        "手作DIY牛皮礼盒风"
+      ],
+      "box_structures": [
+        "无胶折叠瓦楞工具盒",
+        "种子扁平信封袋",
+        "挂孔硬卡五金盒",
+        "铁盒精密螺丝刀匣",
+        "手提园艺DIY礼箱"
+      ],
+      "craft_finishes": [
+        "可降解种子再生纸",
+        "单色丝印牛皮瓦楞",
+        "复古木刻植物插画",
+        "磁吸翻盖合金工具匣",
+        "环保棉线缠绕封口"
+      ],
+      "compliance_icons": [
+        "无塑可回收",
+        "发芽率≥90%",
+        "光照/浇水图标",
+        "件数(24-Piece)",
+        "CR-V铬钒钢标"
+      ],
+      "anti_patterns": [
+        "难以撕开割手的PVC吸塑",
+        "模糊廉价五金电镀拍照",
+        "种子包缺少播期光照说明",
+        "配色灰暗土气无设计感"
+      ],
+      "prompt_keywords_zh": [
+        "精密工具盒",
+        "园艺种子包",
+        "DIY手作套件",
+        "无塑牛皮纸",
+        "植物版画",
+        "工坊极简"
+      ],
+      "prompt_keywords_en": [
+        "hardware tool box",
+        "seed packet design",
+        "DIY kit packaging",
+        "plastic-free kraft",
+        "botanical woodcut",
+        "precision tools"
+      ],
+      "match_keywords": [
+        "五金",
+        "螺丝刀",
+        "园艺",
+        "种子",
+        "花籽",
+        "DIY套件",
+        "手电钻",
+        "工具箱",
+        "hardware",
+        "seed packet",
+        "gardening",
+        "DIY kit"
+      ],
+      "sub_box_title_pool": [
+        "精修工具",
+        "香草种子",
+        "花卉播种",
+        "修剪剪艺",
+        "木作工坊",
+        "陶艺手作"
+      ],
+      "sub_box_subtitle_pool": [
+        "Precision Set",
+        "Herb Seeds",
+        "Flower Mix",
+        "Garden Shears",
+        "Wood Craft",
+        "Clay Studio"
+      ],
+      "clarification_questions": [
+        "是五金精密工具盒还是园艺种子信封/手作DIY套件？",
+        "是否需要无塑化结构（如折叠卡扣代替泡壳）？"
+      ],
+      "suggested_prompts": [
+        "iFixit风格精密螺丝刀磁吸铝盒，炭黑工坊灰配安全琥珀参数",
+        "复古植物版画园艺香草种子信封，再生种子纸与光照浇水图标",
+        "日本Fiskars风无塑折叠瓦楞园艺剪刀盒，本色牛皮纸墨绿丝印"
+      ],
+      "topology_stats": {
+        "top_topologies": [
+          {
+            "name": "craft_stamp_woodcut",
+            "count": 20
+          },
+          {
+            "name": "cyber_tech_blueprint",
+            "count": 20
+          },
+          {
+            "name": "bauhaus_modular_poster",
+            "count": 20
+          },
+          {
+            "name": "swiss_poster_grid",
+            "count": 20
+          },
+          {
+            "name": "apothecary_label_grid",
+            "count": 20
+          }
+        ],
+        "top_typo_lockups": [
+          {
+            "name": "condensed_allcaps_tracked",
+            "count": 26
+          },
+          {
+            "name": "tabular_mono_data",
+            "count": 25
+          },
+          {
+            "name": "giant_numeral_anchor",
+            "count": 25
+          },
+          {
+            "name": "serif_contrast_editorial",
+            "count": 24
+          }
+        ],
+        "top_hero_mechanisms": [
+          {
+            "name": "bespoke_illustration",
+            "count": 50
+          },
+          {
+            "name": "photo_studio",
+            "count": 50
+          }
+        ],
+        "top_panel_continuities": [
+          {
+            "name": "framed_back_spec",
+            "count": 25
+          },
+          {
+            "name": "subbox_flavor_color_code",
+            "count": 25
+          },
+          {
+            "name": "wrap_band_360",
+            "count": 25
+          },
+          {
+            "name": "inner_lid_story",
+            "count": 25
+          }
+        ],
+        "price_tier_distribution": {
+          "mass": 22,
+          "masstige": 28,
+          "premium": 28,
+          "luxury": 14,
+          "collectible": 8
+        },
+        "dark_ground_ratio_pct": 20.0,
+        "mean_whitespace_pct": 46.88,
+        "mean_hero_mass_pct": 36.0,
+        "mean_type_mass_pct": 17.16,
+        "mean_margin_pct": 9.0
+      }
+    }
+  ]
+}

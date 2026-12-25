@@ -1,0 +1,1827 @@
+{
+  "industry_id": "I09",
+  "industry_name": "中国茶礼与新中式茶饮",
+  "industry_name_en": "Chinese Tea Gifts & Neo-Chinese Tea",
+  "sector": "茶叶咖啡与酒饮",
+  "plugin_category_mapping": "tea",
+  "sample_count": 50,
+  "industry_aesthetic_dna": {
+    "dominant_styles": [
+      "新中式宋韵极简（宣纸白/天青/留白）",
+      "东方器物现代解构（小罐/竹节/榫卯/拼图礼盒）",
+      "日式和纸侘寂与静谧茶席",
+      "古画/书法/节气人文叙事",
+      "可持续零塑环保纸浆茶礼",
+      "高奢金属马口铁珠宝化茶罐（TWG/Mariage系）"
+    ],
+    "signature_palettes": [
+      {
+        "name": "宋瓷宣纸素雅",
+        "ground": "#F5F1E8",
+        "secondary": "#D8D0C0",
+        "accent": "#2E5E4E",
+        "ink": "#1F1D1A",
+        "usage_ratio": "65:20:10:5"
+      },
+      {
+        "name": "春山竹翠绿茶",
+        "ground": "#EDF2EA",
+        "secondary": "#4E7A56",
+        "accent": "#B99A5B",
+        "ink": "#1B281E",
+        "usage_ratio": "60:22:10:8"
+      },
+      {
+        "name": "武夷岩韵玄朱",
+        "ground": "#1E1B18",
+        "secondary": "#4B3B31",
+        "accent": "#A63A2E",
+        "ink": "#EFE7D8",
+        "usage_ratio": "55:20:12:13"
+      },
+      {
+        "name": "宫廷鎏金茶罐",
+        "ground": "#1B365D",
+        "secondary": "#0E223D",
+        "accent": "#D4AF37",
+        "ink": "#F8F3E6",
+        "usage_ratio": "60:20:15:5"
+      },
+      {
+        "name": "陈年普洱赭竹",
+        "ground": "#EFE6D5",
+        "secondary": "#8C6239",
+        "accent": "#6B2D24",
+        "ink": "#2A1F18",
+        "usage_ratio": "55:25:10:10"
+      }
+    ],
+    "typography_system": {
+      "cjk_display": "瘦金体/现代宋体/克制行楷（强调笔锋骨力与字间距呼吸）",
+      "latin_display": "Didone / Classical Old-Style Serif（如 Garamond / Baskerville / Caslon）",
+      "body": "人文黑体 / 细宋体（思源宋体 Light / Noto Serif CJK / 思源黑体 Regular）",
+      "scale_ratio": 1.618,
+      "tracking_rule": "中文标题字距 +120~+220 em，英文副标全大写 +180~+260 em，正文字距 +20~+40 em；竖排题签与横排产区信息双轴呼应"
+    },
+    "grid_and_whitespace": {
+      "recommended_grid": "中轴对称礼盒网格 / 三分法竖排题签网格（黄金分割 1:1.618）",
+      "margin_pct": 12,
+      "whitespace_pct_range": "38%-62%",
+      "focal_area_pct": 28
+    },
+    "box_structures": [
+      "天地盖精品硬盒（配植绒或纸浆模塑内托）",
+      "书型翻盖磁吸茶礼盒",
+      "独立充氮铝膜小罐矩阵礼盒",
+      "多层抽屉式/榫卯拼接茶柜盒",
+      "圆柱形双层气密马口铁茶罐",
+      "天然竹笋壳/纸塑一体环保茶饼盒",
+      "单张无胶折纸卡盒（Origami Folding Carton）",
+      "异形瘦长防漏PET/纸杯即饮与现制茶包装"
+    ],
+    "craft_finishes": [
+      "特种棉纸/宣纸/越前和纸裱糊",
+      "盲压凹凸击凸（Blind Emboss / Deboss）",
+      "哑金/古铜/青灰热烫电化铝",
+      "激光镂空/竹节模切",
+      "局部触感逆向磨砂/哑油",
+      "手工火漆印/棉绳提手/竹木扣件",
+      "甘蔗渣/茶渣压模可降解环保纸塑"
+    ],
+    "compliance_icons": [
+      "SC食品生产许可",
+      "原产地地理标志（如西湖龙井/武夷岩茶/福鼎白茶）",
+      "中国有机/欧盟有机认证",
+      "净含量与冲泡水温时间图标",
+      "生产年份/批次/等级标识",
+      "可回收/以竹代塑环保标识"
+    ],
+    "anti_patterns": [
+      "大红大黄饱和渐变堆砌龙凤祥云俗气礼盒",
+      "过度包装导致空隙率超标（违反GB 23350限制商品过度包装要求）",
+      "无留白的满版山水贴图叠加粗描边艺术字",
+      "廉价亮光塑膜覆膜与荧光金墨",
+      "中英混排字体粗细打架、层级超过4级导致视线散乱"
+    ],
+    "prompt_keywords_zh": [
+      "东方禅意留白",
+      "特种宣纸棉纸肌理",
+      "宋代天青与宣纸白",
+      "克制烫哑金竖排题签",
+      "纸浆模塑环保内托",
+      "摄影棚柔和自然侧光",
+      "高奢茶礼开箱仪式感"
+    ],
+    "prompt_keywords_en": [
+      "neo-Chinese tea gift box packaging",
+      "tactile washi xuan paper texture",
+      "generous negative space zen minimalism",
+      "subtle blind deboss and matte gold foil stamping",
+      "molded tea-fiber sustainable insert",
+      "vertical calligraphic seal label",
+      "soft diffused editorial studio lighting"
+    ]
+  },
+  "samples": [
+    {
+      "id": "I09-001",
+      "rank": 1,
+      "project_name": "小罐茶大师作 独立充氮铝罐茶礼",
+      "brand": "小罐茶 (Xiaoguancha)",
+      "studio_or_designer": "神原秀夫 / 小罐茶工业设计团队",
+      "source_platform": "Red Dot / iF Design Award / Pentawards",
+      "year_or_award": "2018-2023 多项红点/iF/Pentawards关联认可",
+      "region": "中国北京",
+      "box_structure": "独立充氮小铝罐 + 黑色抽拉/天地盖礼盒",
+      "style_archetype": "工业精密现代奢华",
+      "palette": {
+        "ground_hex": "#1B1B1B",
+        "secondary_hex": "#C8A45D",
+        "accent_hex": "#9E3B33",
+        "ink_hex": "#F5F2EB",
+        "ratio": "60:22:10:8"
+      },
+      "typography": {
+        "hierarchy": "3级（品名>大师产区>克重参数）",
+        "font_style": "极简无衬线几何字标+细体宋体说明",
+        "scale_ratio": 1.62
+      },
+      "layout": {
+        "grid_type": "矩阵等距阵列网格",
+        "whitespace_pct": 42,
+        "focal_pct": 30,
+        "margin_pct": 12
+      },
+      "hero_visual": "4g标准化阳极氧化铝小罐阵列与茶色识别顶膜",
+      "craft_materials": ["食品级铝材冲压", "氮气密封铝箔膜", "哑黑触感特种纸盒", "精准模切EVA/环保内托"],
+      "aesthetic_takeaway": "以消费电子级工业标准重新定义传统散茶礼盒，用阵列秩序感瞬间建立高端与信任。",
+      "anti_pattern_avoided": "避免传统散装茶叶罐杂乱大小不一与红金堆砌的土气礼盒。"
+    },
+    {
+      "id": "I09-002",
+      "rank": 2,
+      "project_name": "竹叶青 论道·春茶极简礼盒",
+      "brand": "竹叶青 (Zhuyeqing)",
+      "studio_or_designer": "陈幼坚设计公司 (Alan Chan Design)",
+      "source_platform": "ZCOOL 站酷 / 官方设计档案",
+      "year_or_award": "2009 经典品牌升级标杆",
+      "region": "中国四川/香港",
+      "box_structure": "书型翻盖硬盒 + 独立小袋铝箔内衬",
+      "style_archetype": "东情西韵现代极简",
+      "palette": {
+        "ground_hex": "#EDF3EB",
+        "secondary_hex": "#3B6E47",
+        "accent_hex": "#B59A5B",
+        "ink_hex": "#1C2920",
+        "ratio": "62:22:8:8"
+      },
+      "typography": {
+        "hierarchy": "3级（竹叶青主标>论道等级>产地年份）",
+        "font_style": "纤细现代宋体字标搭配大写古典衬线英文",
+        "scale_ratio": 1.65
+      },
+      "layout": {
+        "grid_type": "中轴对称礼仪网格",
+        "whitespace_pct": 52,
+        "focal_pct": 24,
+        "margin_pct": 14
+      },
+      "hero_visual": "抽象化峨眉高山竹叶几何浮雕线纹",
+      "craft_materials": ["珠光棉纹艺术纸", "击凸盲压竹叶肌理", "哑金精细烫印"],
+      "aesthetic_takeaway": "以克制的绿白层次传递早春明前嫩芽的清冽空气感，确立中国绿茶现代轻奢标杆。",
+      "anti_pattern_avoided": "避免浓艳翠绿满版铺色与写实茶叶摄影堆砌。"
+    },
+    {
+      "id": "I09-003",
+      "rank": 3,
+      "project_name": "竹叶青 节节高环保纸塑茶礼",
+      "brand": "竹叶青 (Zhuyeqing)",
+      "studio_or_designer": "柏星龙创意包装 (BXL Creative)",
+      "source_platform": "iF Design Award / Red Dot",
+      "year_or_award": "iF / Red Dot 获奖系列",
+      "region": "中国深圳/四川",
+      "box_structure": "竹节仿生模压纸塑双开盒",
+      "style_archetype": "仿生自然可持续",
+      "palette": {
+        "ground_hex": "#F1EFE6",
+        "secondary_hex": "#62825D",
+        "accent_hex": "#C4A767",
+        "ink_hex": "#242A21",
+        "ratio": "65:20:8:7"
+      },
+      "typography": {
+        "hierarchy": "2级（品名>等级与产区）",
+        "font_style": "清朗竖排宋体配极简无衬线数字",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "垂直单轴生长网格",
+        "whitespace_pct": 54,
+        "focal_pct": 28,
+        "margin_pct": 12
+      },
+      "hero_visual": "三段式竹节凹凸压模自然本色纸浆壳体",
+      "craft_materials": ["竹纤维可降解纸塑", "零塑卡扣闭合", "水性环保油墨"],
+      "aesthetic_takeaway": "将品牌名“竹”的物象直接转化为盒型结构与触觉，以竹代塑同时提升文化记忆。",
+      "anti_pattern_avoided": "避免无意义多层塑料吸塑内衬与不可降解亮膜。"
+    },
+    {
+      "id": "I09-004",
+      "rank": 4,
+      "project_name": "澜沧古茶 景迈山十二拼图茶礼",
+      "brand": "澜沧古茶 (Lancang Ancient Tea)",
+      "studio_or_designer": "甲古文创意 (Oracle Creative Design)",
+      "source_platform": "iF Design Award / FoodTalks",
+      "year_or_award": "德国 iF 设计奖",
+      "region": "中国深圳/云南",
+      "box_structure": "外纸盒 + 12只可拼图独立金属小铝盒",
+      "style_archetype": "互动解构东方插画",
+      "palette": {
+        "ground_hex": "#EFE9DC",
+        "secondary_hex": "#2D5248",
+        "accent_hex": "#C76D45",
+        "ink_hex": "#1F1D1A",
+        "ratio": "50:25:15:10"
+      },
+      "typography": {
+        "hierarchy": "3级（山头系列名>年份说明>单盒编号）",
+        "font_style": "手写感人文宋体搭配现代几何数字",
+        "scale_ratio": 1.5
+      },
+      "layout": {
+        "grid_type": "3x4模块化拼图网格",
+        "whitespace_pct": 35,
+        "focal_pct": 42,
+        "margin_pct": 8
+      },
+      "hero_visual": "12只金属小盒组合而成的景迈山云海茶林全景插画",
+      "craft_materials": ["环保再生纸外框", "可循环利用铝质小盒", "专色四色叠印插画"],
+      "aesthetic_takeaway": "把普洱多山头品鉴变成互动拼图游戏，既降低收藏门槛又延长金属盒二次使用周期。",
+      "anti_pattern_avoided": "避免传统普洱茶沉闷厚重绵纸饼一成不变的刻板外观。"
+    },
+    {
+      "id": "I09-005",
+      "rank": 5,
+      "project_name": "帝泊洱普洱茶珍 一叶知秋",
+      "brand": "帝泊洱 (Deepure)",
+      "studio_or_designer": "潘虎包装设计实验室 (Tiger Pan)",
+      "source_platform": "iF Design Award / 站酷",
+      "year_or_award": "德国 iF 设计奖",
+      "region": "中国深圳/云南",
+      "box_structure": "抽取式薄型现代纸盒 + 单条茶珍装",
+      "style_archetype": "东方哲学极简",
+      "palette": {
+        "ground_hex": "#F7F3EB",
+        "secondary_hex": "#8D5A36",
+        "accent_hex": "#B8472A",
+        "ink_hex": "#231B16",
+        "ratio": "62:20:10:8"
+      },
+      "typography": {
+        "hierarchy": "3级（品牌字标>一叶知秋主语>萃取说明）",
+        "font_style": "现代精炼宋体与极细无衬线英文对照",
+        "scale_ratio": 1.618
+      },
+      "layout": {
+        "grid_type": "偏轴不对称留白网格",
+        "whitespace_pct": 58,
+        "focal_pct": 22,
+        "margin_pct": 14
+      },
+      "hero_visual": "一枚悬浮秋叶脉络的克制压纹与琥珀茶汤色点",
+      "craft_materials": ["高克重无涂布棉纸", "叶脉微雕击凸", "专色哑墨丝印"],
+      "aesthetic_takeaway": "以“一叶知秋”的诗意浓缩现代科技萃取茶珍，让即溶茶拥有高端文人茶的从容。",
+      "anti_pattern_avoided": "避免科技茶饮常见的塑料胶囊工业廉价感。"
+    },
+    {
+      "id": "I09-006",
+      "rank": 6,
+      "project_name": "品品香 福鼎白茶年份藏品系列",
+      "brand": "品品香 (Pinpinxiang)",
+      "studio_or_designer": "潘虎包装设计实验室 (Tiger Pan)",
+      "source_platform": "Pentawards / Red Dot / FoodTalks",
+      "year_or_award": "Pentawards / 红点获奖系列",
+      "region": "中国福建/深圳",
+      "box_structure": "硬质翻盖藏茶盒 + 独立年份封签内袋",
+      "style_archetype": "档案收藏新中式",
+      "palette": {
+        "ground_hex": "#EDE8DC",
+        "secondary_hex": "#6E655A",
+        "accent_hex": "#9B3D2C",
+        "ink_hex": "#1E1C19",
+        "ratio": "60:20:10:10"
+      },
+      "typography": {
+        "hierarchy": "4级（年份巨型数字>茶种品名>产地海拔>收藏编码）",
+        "font_style": "衬线粗体年份数字搭配小号竖排宋体题签",
+        "scale_ratio": 1.75
+      },
+      "layout": {
+        "grid_type": "瑞士档案网格结合东方竖排",
+        "whitespace_pct": 48,
+        "focal_pct": 30,
+        "margin_pct": 12
+      },
+      "hero_visual": "巨幅年份数字叠加朱砂印记与原色白茶肌理",
+      "craft_materials": ["再生灰卡纸裱糊", "棉纤维原纸封条", "朱砂专色印章烫印"],
+      "aesthetic_takeaway": "将白茶“一年茶三年药七年宝”的时间价值视觉化为年份档案编号，极强收藏心理暗示。",
+      "anti_pattern_avoided": "避免千篇一律的“福寿禄”金字与过饱和仿古木纹贴纸。"
+    },
+    {
+      "id": "I09-007",
+      "rank": 7,
+      "project_name": "东方树叶 无糖原味茶透明瓶",
+      "brand": "农夫山泉·东方树叶",
+      "studio_or_designer": "Pearlfisher (英国)",
+      "source_platform": "Pentawards",
+      "year_or_award": "2013 Pentawards 银奖",
+      "region": "中国杭州 / 英国伦敦",
+      "box_structure": "上圆下方天圆地方透明PET瓶",
+      "style_archetype": "透明禅意新中式",
+      "palette": {
+        "ground_hex": "#F7F5EE",
+        "secondary_hex": "#C99A4E",
+        "accent_hex": "#3B6E4C",
+        "ink_hex": "#2A241E",
+        "ratio": "60:20:12:8"
+      },
+      "typography": {
+        "hierarchy": "3级（竖排茶名>0糖0卡标识>品牌印章）",
+        "font_style": "清秀宋体竖排配朱砂方印与英文副标",
+        "scale_ratio": 1.5
+      },
+      "layout": {
+        "grid_type": "下部1/2标签黄金留白网格",
+        "whitespace_pct": 55,
+        "focal_pct": 25,
+        "margin_pct": 10
+      },
+      "hero_visual": "上部通透呈现真实金黄茶汤，下部木刻风东方植物线描",
+      "craft_materials": ["定制模具透明PET", "哑光珠光半透明标签", "专色精致线描印刷"],
+      "aesthetic_takeaway": "把真实茶汤色泽变成最核心的视觉资产，克制标签反而形成无糖茶赛道最高货架辨识度。",
+      "anti_pattern_avoided": "避免饮料货架常见的高饱和果汁飞溅特效与满瓶促销贴。"
+    },
+    {
+      "id": "I09-008",
+      "rank": 8,
+      "project_name": "茶颜悦色 千里江山图与宋画文创杯袋",
+      "brand": "茶颜悦色 (Sexy Tea)",
+      "studio_or_designer": "茶颜悦色品牌视觉团队",
+      "source_platform": "站酷 / 数英网现象级案例",
+      "year_or_award": "2020-2024 新中式视觉标杆",
+      "region": "中国湖南长沙",
+      "box_structure": "双层隔热纸杯 + 定制文创插画手提纸袋",
+      "style_archetype": "传世古画新国潮",
+      "palette": {
+        "ground_hex": "#EDE6D6",
+        "secondary_hex": "#2F6661",
+        "accent_hex": "#B54837",
+        "ink_hex": "#1E2220",
+        "ratio": "48:27:13:12"
+      },
+      "typography": {
+        "hierarchy": "3级（品牌印章>仕女/画作名>杯贴信息）",
+        "font_style": "古典隶书与秀气手写行楷结合印章符号",
+        "scale_ratio": 1.45
+      },
+      "layout": {
+        "grid_type": "画卷环绕构图 + 上留白标题区",
+        "whitespace_pct": 30,
+        "focal_pct": 48,
+        "margin_pct": 8
+      },
+      "hero_visual": "授权高清《千里江山图》《簪花仕女图》青绿古画细节裁切",
+      "craft_materials": ["食品级淋膜原浆纸杯", "哑光厚磅牛皮手提袋", "仿古设色四色精印"],
+      "aesthetic_takeaway": "通过正版博物馆级古画授权与精确设色调校，将街边手摇杯转化为高传播力移动画卷。",
+      "anti_pattern_avoided": "避免低分辨率网上盗图拼凑与廉价Q版古风卡通。"
+    },
+    {
+      "id": "I09-009",
+      "rank": 9,
+      "project_name": "霸王茶姬 东方茶韵超级符号杯",
+      "brand": "霸王茶姬 (CHAGEE)",
+      "studio_or_designer": "霸王茶姬品牌团队 / 合作VI机构",
+      "source_platform": "站酷 / 行业商业设计标杆",
+      "year_or_award": "2022-2025 东方新茶饮现象级包装",
+      "region": "中国云南/上海",
+      "box_structure": "双层防烫原茶纸杯 + 覆膜/无纺布礼袋",
+      "style_archetype": "戏曲美学超级符号",
+      "palette": {
+        "ground_hex": "#F8F4EC",
+        "secondary_hex": "#C83E2B",
+        "accent_hex": "#1B4C6D",
+        "ink_hex": "#1C1A19",
+        "ratio": "55:20:15:10"
+      },
+      "typography": {
+        "hierarchy": "3级（CHAGEE大字>中文竖排茶名>杯身溯源小字）",
+        "font_style": "高对比度现代衬线英文字标配端庄中黑",
+        "scale_ratio": 1.6
+      },
+      "layout": {
+        "grid_type": "正面花旦符号锚点 + 侧面大色块切分",
+        "whitespace_pct": 38,
+        "focal_pct": 36,
+        "margin_pct": 10
+      },
+      "hero_visual": "京剧花旦头饰抽象化与山茶花/青花纹样交融",
+      "craft_materials": ["压纹双层隔热杯套", "朱红/黛蓝专色满版印刷", "烫哑金细节线条"],
+      "aesthetic_takeaway": "在高识别度红白蓝国风底色上叠加极简国际化衬线标，兼顾远距街拍张力与出海辨识。",
+      "anti_pattern_avoided": "避免繁复线描无重点导致远距离2米外看不清品牌。"
+    },
+    {
+      "id": "I09-010",
+      "rank": 10,
+      "project_name": "喜茶 灵感艺术联名与极简禅意杯",
+      "brand": "喜茶 (HEYTEA)",
+      "studio_or_designer": "喜茶 In-house 设计团队 / 智力有限等工作室",
+      "source_platform": "站酷 / FoodTalks 设计精选",
+      "year_or_award": "2020-2025 联名与包装设计标杆",
+      "region": "中国深圳",
+      "box_structure": "磨砂PP注塑杯 + 限定纸杯套 + 灵感小卡",
+      "style_archetype": "先锋波普与极简东方混血",
+      "palette": {
+        "ground_hex": "#FFFFFF",
+        "secondary_hex": "#171717",
+        "accent_hex": "#C95A3A",
+        "ink_hex": "#141414",
+        "ratio": "65:20:10:5"
+      },
+      "typography": {
+        "hierarchy": "3级（阿喜/联名主视觉>品名标签>工艺杯贴）",
+        "font_style": "锐利几何黑体与手绘稚拙字体灵活切换",
+        "scale_ratio": 1.65
+      },
+      "layout": {
+        "grid_type": "非对称画布式留白网格",
+        "whitespace_pct": 52,
+        "focal_pct": 28,
+        "margin_pct": 10
+      },
+      "hero_visual": "单色极简线描阿喜侧影或高浓度联名艺术家符号",
+      "craft_materials": ["高透磨砂注塑杯", "异形模切特种纸杯套", "局部UV工艺收藏卡"],
+      "aesthetic_takeaway": "以黑白底色构建强品牌容器，将色彩与情绪留给每次联名，实现极高高频新鲜感。",
+      "anti_pattern_avoided": "避免频繁更换品牌底座视觉导致的资产碎片化。"
+    },
+    {
+      "id": "I09-011",
+      "rank": 11,
+      "project_name": "一保堂茶舖 越前和纸《茶经》茶罐",
+      "brand": "一保堂茶舖 (Ippodo Tea Co.)",
+      "studio_or_designer": "一保堂百年传承 / 大日本タイポ组合限定合作",
+      "source_platform": "京都设计遗产 / 国际平面设计经典",
+      "year_or_award": "百年经典传承包装",
+      "region": "日本京都",
+      "box_structure": "双盖气密圆铁罐 + 和纸手工包裹",
+      "style_archetype": "日式和纸古典文献",
+      "palette": {
+        "ground_hex": "#F4EFE2",
+        "secondary_hex": "#B5A88F",
+        "accent_hex": "#9E2E24",
+        "ink_hex": "#221E1A",
+        "ratio": "68:15:7:10"
+      },
+      "typography": {
+        "hierarchy": "3级（朱红茶号印>满版茶经小字>产区标签）",
+        "font_style": "古典明朝体密排古文与朱文篆刻印章",
+        "scale_ratio": 1.4
+      },
+      "layout": {
+        "grid_type": "经典文献肌理底纹 + 居中贴签",
+        "whitespace_pct": 42,
+        "focal_pct": 22,
+        "margin_pct": 12
+      },
+      "hero_visual": "浅色越前和纸满印《茶经》经文形成温润文字织理",
+      "craft_materials": ["手工越前和纸", "双层锡/铁气密盖罐", "植物油墨活版感印刷"],
+      "aesthetic_takeaway": "让文字本身退为触觉纹理，以一枚朱红印章完成视觉定海神针，百年不过时。",
+      "anti_pattern_avoided": "避免炫耀性烫金大字破坏茶席安静沉思的氛围。"
+    },
+    {
+      "id": "I09-012",
+      "rank": 12,
+      "project_name": "すすむ屋茶店 情绪色系日式茶包",
+      "brand": "Susumuya Cha-ten (すすむ屋茶店)",
+      "studio_or_designer": "Papier Labo",
+      "source_platform": "Topawards Asia",
+      "year_or_award": "Topawards Asia 获奖",
+      "region": "日本鹿儿岛/东京",
+      "box_structure": "单包铝箔便携信封 + 极简折卡外盒",
+      "style_archetype": "情绪色彩功能极简",
+      "palette": {
+        "ground_hex": "#F3F1EA",
+        "secondary_hex": "#5E7B6F",
+        "accent_hex": "#D48C4E",
+        "ink_hex": "#1D1D1B",
+        "ratio": "60:22:10:8"
+      },
+      "typography": {
+        "hierarchy": "2级（情绪关键词英文>日文茶种说明）",
+        "font_style": "中性瑞士无衬线搭配细体明朝体",
+        "scale_ratio": 1.6
+      },
+      "layout": {
+        "grid_type": "色彩条块分类极简网格",
+        "whitespace_pct": 58,
+        "focal_pct": 20,
+        "margin_pct": 14
+      },
+      "hero_visual": "Healing/Focus/Relax低饱和自然色块对应身心状态",
+      "craft_materials": ["未漂白纤维美术纸", "细腻哑面箔袋", "低油墨环保单色印"],
+      "aesthetic_takeaway": "将复杂茶叶分类转译为直觉化的“情绪处方签”，极大降低新茶客选择门槛。",
+      "anti_pattern_avoided": "避免密密麻麻产区术语吓退现代年轻入门消费者。"
+    },
+    {
+      "id": "I09-013",
+      "rank": 13,
+      "project_name": "GOKAGO 京都抹茶极简罐礼",
+      "brand": "GOKAGO",
+      "studio_or_designer": "GOKAGO 创意团队",
+      "source_platform": "Topawards Asia",
+      "year_or_award": "Topawards Asia 2025 获奖",
+      "region": "日本京都",
+      "box_structure": "圆筒金属抹茶罐 + 极简方形外盒",
+      "style_archetype": "当代抹茶极简",
+      "palette": {
+        "ground_hex": "#F6F5F0",
+        "secondary_hex": "#4B7F3F",
+        "accent_hex": "#212B20",
+        "ink_hex": "#1A1E19",
+        "ratio": "64:22:8:6"
+      },
+      "typography": {
+        "hierarchy": "2级（GOKAGO几何标>抹茶分级）",
+        "font_style": "高现代感窄体无衬线大写",
+        "scale_ratio": 1.7
+      },
+      "layout": {
+        "grid_type": "极简宽留白居中锚点网格",
+        "whitespace_pct": 64,
+        "focal_pct": 18,
+        "margin_pct": 16
+      },
+      "hero_visual": "纯净翡翠抹茶绿圆点色域与哑白罐体的鲜明张力",
+      "craft_materials": ["哑光喷涂金属罐", "特种棉感白卡纸", "精准平压烫印"],
+      "aesthetic_takeaway": "大面积留白衬托极高纯度的天然抹茶绿，以少胜多展现宇治抹茶的仪式纯粹。",
+      "anti_pattern_avoided": "避免俗套浮世绘浪花或樱花廉价元素。"
+    },
+    {
+      "id": "I09-014",
+      "rank": 14,
+      "project_name": "KAGUWA 香草茶东方优雅礼盒",
+      "brand": "KAGUWA",
+      "studio_or_designer": "KAGUWA 合作设计工作室",
+      "source_platform": "Topawards Asia",
+      "year_or_award": "Topawards Asia 获奖",
+      "region": "日本",
+      "box_structure": "抽屉式长条香薰感茶礼盒",
+      "style_archetype": "日式香道雅致",
+      "palette": {
+        "ground_hex": "#EFECE5",
+        "secondary_hex": "#8B9581",
+        "accent_hex": "#9E785F",
+        "ink_hex": "#2A2825",
+        "ratio": "62:20:10:8"
+      },
+      "typography": {
+        "hierarchy": "3级（品牌字标>香型诗句>内容量）",
+        "font_style": "极细宽字距衬线体",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "黄金比例水平分栏网格",
+        "whitespace_pct": 60,
+        "focal_pct": 22,
+        "margin_pct": 15
+      },
+      "hero_visual": "微抽象水墨植物香韵雾气渐变",
+      "craft_materials": ["高质感触感花纹纸", "局部盲压边框", "细丝缎带抽拉扣"],
+      "aesthetic_takeaway": "借用日本香道与香水包装语汇包装花草茶，大幅拔高礼品溢价空间。",
+      "anti_pattern_avoided": "避免杂乱无章的多彩花草拼贴写实图。"
+    },
+    {
+      "id": "I09-015",
+      "rank": 15,
+      "project_name": "annon 叠石冥想茶粉系列",
+      "brand": "annon",
+      "studio_or_designer": "Knot for, Inc.",
+      "source_platform": "JPDA (日本包装设计奖)",
+      "year_or_award": "JPDA 2023-2025 精选入围",
+      "region": "日本",
+      "box_structure": "立式极简纸盒 + 单条茶粉袋",
+      "style_archetype": "禅意侘寂雕塑",
+      "palette": {
+        "ground_hex": "#EAE6DF",
+        "secondary_hex": "#7D7A72",
+        "accent_hex": "#4E6A4E",
+        "ink_hex": "#23211E",
+        "ratio": "65:20:8:7"
+      },
+      "typography": {
+        "hierarchy": "2级（annon小写字标>风味微标）",
+        "font_style": "温润圆弧人文无衬线体",
+        "scale_ratio": 1.5
+      },
+      "layout": {
+        "grid_type": "静态重心平衡中轴网格",
+        "whitespace_pct": 62,
+        "focal_pct": 20,
+        "margin_pct": 16
+      },
+      "hero_visual": "三块叠石平衡的极简几何剪影象征安稳冥想",
+      "craft_materials": ["再生灰白石纹纸", "压凹触感图形", "哑面大豆油墨"],
+      "aesthetic_takeaway": "用物理世界的“叠石平衡”隐喻饮茶当下的松弛情绪，图形语言极为凝练。",
+      "anti_pattern_avoided": "避免强行使用佛像、莲花等过度字面化的禅意老梗。"
+    },
+    {
+      "id": "I09-016",
+      "rank": 16,
+      "project_name": "麒麟生茶 (Kirin Namacha) 纯白焕新",
+      "brand": "Kirin (麒麟饮料)",
+      "studio_or_designer": "Emuni (エミュニ)",
+      "source_platform": "JPDA (日本包装设计奖)",
+      "year_or_award": "2025 JPDA 银奖",
+      "region": "日本东京",
+      "box_structure": "细腰型PET即饮瓶 + 全白收缩标",
+      "style_archetype": "静谧反货架极简",
+      "palette": {
+        "ground_hex": "#FAF9F5",
+        "secondary_hex": "#3B7042",
+        "accent_hex": "#7BA358",
+        "ink_hex": "#202A1F",
+        "ratio": "72:15:8:5"
+      },
+      "typography": {
+        "hierarchy": "2级（缩小化“生茶”书法标>微缩英文）",
+        "font_style": "清秀纤细日文黑体/宋体融合",
+        "scale_ratio": 1.45
+      },
+      "layout": {
+        "grid_type": "极简留白中心偏上网格",
+        "whitespace_pct": 70,
+        "focal_pct": 16,
+        "margin_pct": 18
+      },
+      "hero_visual": "极度克制缩小后的品牌徽章悬浮于大面积纯白瓶身",
+      "craft_materials": ["轻量化再生PET瓶", "哑光雾面收缩标签", "低饱和植物墨水"],
+      "aesthetic_takeaway": "当满货架都是大喊大叫的绿色茶饮时，大幅缩小Logo留出70%纯白反而赢得压倒性视线。",
+      "anti_pattern_avoided": "避免货架焦虑症式的超大Logo与满瓶爆炸气泡标贴。"
+    },
+    {
+      "id": "I09-017",
+      "rank": 17,
+      "project_name": "伊藤园 晴间云茶 (Hare nochi kumori)",
+      "brand": "Itoen (伊藤园)",
+      "studio_or_designer": "伊藤园设计部",
+      "source_platform": "JPDA (日本包装设计奖)",
+      "year_or_award": "JPDA 获奖作品",
+      "region": "日本东京",
+      "box_structure": "圆润肩部500ml PET果茶瓶",
+      "style_archetype": "绘本诗意清新插画",
+      "palette": {
+        "ground_hex": "#F7F4EA",
+        "secondary_hex": "#8EB897",
+        "accent_hex": "#E39B62",
+        "ink_hex": "#28362B",
+        "ratio": "56:24:12:8"
+      },
+      "typography": {
+        "hierarchy": "3级（手写感竖排品名>花果香韵副标>营养标）",
+        "font_style": "轻盈绘本手写体配纤细明朝体",
+        "scale_ratio": 1.42
+      },
+      "layout": {
+        "grid_type": "环绕节奏插画自由网格",
+        "whitespace_pct": 44,
+        "focal_pct": 34,
+        "margin_pct": 8
+      },
+      "hero_visual": "飞燕、轻云与飘浮茶叶交织成轻快的绘本韵律",
+      "craft_materials": ["环保轻量PET", "微珠光哑膜标签", "柔和水彩风四色印刷"],
+      "aesthetic_takeaway": "精准面向Z世代与女性客群，用空气感绘本画风传达花果绿茶的轻盈尾韵。",
+      "anti_pattern_avoided": "避免传统绿茶饮品过于严肃或过度药感的老化形象。"
+    },
+    {
+      "id": "I09-018",
+      "rank": 18,
+      "project_name": "Ni, Ocha. 花束心境花草茶系列",
+      "brand": "Konoha Tea Store",
+      "studio_or_designer": "Toumeido (透明堂)",
+      "source_platform": "JPDA (日本包装设计奖)",
+      "year_or_award": "JPDA 获奖入围作品",
+      "region": "日本",
+      "box_structure": "正方形立式卡纸盒 + 独立棉质茶包",
+      "style_archetype": "植物标本浪漫极简",
+      "palette": {
+        "ground_hex": "#F9F7F2",
+        "secondary_hex": "#C8A99A",
+        "accent_hex": "#6E8568",
+        "ink_hex": "#2F2B28",
+        "ratio": "64:18:10:8"
+      },
+      "typography": {
+        "hierarchy": "2级（系列标>花束编号与场景）",
+        "font_style": "优雅现代衬线体配纤细日文",
+        "scale_ratio": 1.5
+      },
+      "layout": {
+        "grid_type": "居中画框标本网格",
+        "whitespace_pct": 56,
+        "focal_pct": 26,
+        "margin_pct": 14
+      },
+      "hero_visual": "如手捧小花束般精致细腻的植物水彩插画",
+      "craft_materials": ["棉柔质感特种卡纸", "压凹边框画框", "可降解玉米纤维茶袋"],
+      "aesthetic_takeaway": "将日常饮茶比拟为“送给自己的一束花”，情绪共鸣极强且具备天然伴手礼属性。",
+      "anti_pattern_avoided": "避免草本茶包装常见的土味药房标签风格。"
+    },
+    {
+      "id": "I09-019",
+      "rank": 19,
+      "project_name": "Raazi Tea 印式木刻织物红茶",
+      "brand": "Raazi Tea",
+      "studio_or_designer": "Wedge (加拿大)",
+      "source_platform": "Pentawards",
+      "year_or_award": "2025 Pentawards 精选获奖",
+      "region": "印度 / 加拿大蒙特利尔",
+      "box_structure": "复古直角翻盖铁罐/纸盒",
+      "style_archetype": "民族工艺当代波普",
+      "palette": {
+        "ground_hex": "#8A2B24",
+        "secondary_hex": "#E7C582",
+        "accent_hex": "#254441",
+        "ink_hex": "#F7EFE1",
+        "ratio": "58:20:12:10"
+      },
+      "typography": {
+        "hierarchy": "3级（Raazi粗衬线标>产地茶类>净重参数）",
+        "font_style": "带木刻手作温度的高对比度展示衬线",
+        "scale_ratio": 1.68
+      },
+      "layout": {
+        "grid_type": "装饰边界纹样居中网格",
+        "whitespace_pct": 32,
+        "focal_pct": 40,
+        "margin_pct": 9
+      },
+      "hero_visual": "受印度传统木版印花启发的几何织物红土纹样",
+      "craft_materials": ["深赭哑面压纹纸", "局部哑金丝印", "可回收马口铁内罐"],
+      "aesthetic_takeaway": "敢于打破当下过度苍白的粉彩茶风，以深沉浓郁的赭红展现香料红茶的热烈质感。",
+      "anti_pattern_avoided": "避免千篇一律的北欧马卡龙粉彩同质化审美。"
+    },
+    {
+      "id": "I09-020",
+      "rank": 20,
+      "project_name": "Eat Tea Go 茶渣再生模压茶盒",
+      "brand": "Eat Tea Go (概念获奖)",
+      "studio_or_designer": "台州学院包装设计团队",
+      "source_platform": "Pentawards",
+      "year_or_award": "2025 Pentawards 学生金奖 (Beverages)",
+      "region": "中国浙江",
+      "box_structure": "茶渣与纸浆一体压模可降解异形盒",
+      "style_archetype": "可持续生物质书法美学",
+      "palette": {
+        "ground_hex": "#CFC4B0",
+        "secondary_hex": "#5E513F",
+        "accent_hex": "#3E6247",
+        "ink_hex": "#1E1A15",
+        "ratio": "60:20:12:8"
+      },
+      "typography": {
+        "hierarchy": "2级（流动草书主字>环保标签）",
+        "font_style": "飞白笔意书法字体搭配小号几何黑体",
+        "scale_ratio": 1.7
+      },
+      "layout": {
+        "grid_type": "有机流线不对称网格",
+        "whitespace_pct": 46,
+        "focal_pct": 34,
+        "margin_pct": 12
+      },
+      "hero_visual": "直接压印茶渣肌理与自然飞白墨韵的生物质外壳",
+      "craft_materials": ["回收茶渣混合甘蔗纸浆", "无胶水凹凸卡扣", "天然茶染压痕"],
+      "aesthetic_takeaway": "从原料废渣中重生包装材质，材料即故事，代表国际赛事对循环设计的最高认可。",
+      "anti_pattern_avoided": "避免“喊着环保口号却裹着三层塑膜”的伪环保包装。"
+    },
+    {
+      "id": "I09-021",
+      "rank": 21,
+      "project_name": "eteaket 零塑折叠减铝零售茶盒",
+      "brand": "eteaket",
+      "studio_or_designer": "eteaket / 英国可持续结构团队",
+      "source_platform": "Pentawards",
+      "year_or_award": "2023 Pentawards 可持续设计银奖",
+      "region": "英国爱丁堡",
+      "box_structure": "单张折叠卡盒（无外塑膜、减铝内衬）",
+      "style_archetype": "英伦现代可持续几何",
+      "palette": {
+        "ground_hex": "#F4F1E8",
+        "secondary_hex": "#1E4D45",
+        "accent_hex": "#D97B48",
+        "ink_hex": "#1E2221",
+        "ratio": "56:24:12:8"
+      },
+      "typography": {
+        "hierarchy": "3级（品名>风味标签>环保说明）",
+        "font_style": "清晰现代人文无衬线体",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "模块化色带网格",
+        "whitespace_pct": 42,
+        "focal_pct": 32,
+        "margin_pct": 10
+      },
+      "hero_visual": "高辨识度几何叶片色块与清晰风味编号",
+      "craft_materials": ["FSC认证折叠白卡", "去塑密封纸袋", "大豆环保油墨"],
+      "aesthetic_takeaway": "在不牺牲货架吸引力前提下通过结构巧思砍掉冗余铝塑材料，实现商业与环保双赢。",
+      "anti_pattern_avoided": "避免过度厚重硬盒带来的运输碳足迹浪费。"
+    },
+    {
+      "id": "I09-022",
+      "rank": 22,
+      "project_name": "竹笋壳激光雕刻普洱茶包装",
+      "brand": "Pu'er Tea Concept",
+      "studio_or_designer": "Xiangaopeng",
+      "source_platform": "Pentawards",
+      "year_or_award": "2022 Pentawards 精选获奖",
+      "region": "中国云南",
+      "box_structure": "天然竹笋壳折叠茶饼包 + 麻绳绑缚",
+      "style_archetype": "原始材质当代雕刻",
+      "palette": {
+        "ground_hex": "#C9B08A",
+        "secondary_hex": "#8B6F47",
+        "accent_hex": "#3B2F23",
+        "ink_hex": "#211912",
+        "ratio": "64:20:10:6"
+      },
+      "typography": {
+        "hierarchy": "2级（激光象形图标>产地年份）",
+        "font_style": "炭焙感极简象形符号与克制小字",
+        "scale_ratio": 1.48
+      },
+      "layout": {
+        "grid_type": "居中单符号原生肌理布局",
+        "whitespace_pct": 54,
+        "focal_pct": 24,
+        "margin_pct": 14
+      },
+      "hero_visual": "天然透气竹笋壳表皮激光灼刻炭焙茶山符号",
+      "craft_materials": ["天然干制竹笋壳", "无墨激光雕刻", "本色剑麻绳"],
+      "aesthetic_takeaway": "顺应普洱茶需要呼吸转化的物理特性，零油墨零胶水用激光赋予古法材料现代灵魂。",
+      "anti_pattern_avoided": "避免密闭塑料膜闷坏老普洱的错误包装逻辑。"
+    },
+    {
+      "id": "I09-023",
+      "rank": 23,
+      "project_name": "TWG Tea Haute Couture 鎏金茶罐系列",
+      "brand": "TWG Tea",
+      "studio_or_designer": "TWG Tea 品牌视觉团队",
+      "source_platform": "全球高奢茶叶零售标杆",
+      "year_or_award": "高奢茶罐陈列经典",
+      "region": "新加坡 / 全球",
+      "box_structure": "高彩漆光双盖马口铁圆罐",
+      "style_archetype": "珠宝化宫廷轻奢",
+      "palette": {
+        "ground_hex": "#1B3B6B",
+        "secondary_hex": "#0F2547",
+        "accent_hex": "#D8B458",
+        "ink_hex": "#F8F3E6",
+        "ratio": "58:20:16:6"
+      },
+      "typography": {
+        "hierarchy": "3级（1837徽章>茶品名称>产区编号）",
+        "font_style": "古典高对比度雕版衬线全大写",
+        "scale_ratio": 1.62
+      },
+      "layout": {
+        "grid_type": "古典纹章对称居中网格",
+        "whitespace_pct": 36,
+        "focal_pct": 38,
+        "margin_pct": 10
+      },
+      "hero_visual": "宝石蓝/明黄/孔雀绿高彩罐体配合鎏金古典纹章边框",
+      "craft_materials": ["重磅马口铁喷漆", "浮雕烫亮金边纹", "内嵌双层防潮盖"],
+      "aesthetic_takeaway": "把散叶茶当作高级彩妆和珠宝来陈列，用高饱和色墙制造极强奢侈品戏剧张力。",
+      "anti_pattern_avoided": "避免色彩暗沉发灰无陈列气场的传统散茶铁罐。"
+    },
+    {
+      "id": "I09-024",
+      "rank": 24,
+      "project_name": "八马茶业 赛珍珠铁观音大师礼盒",
+      "brand": "八马茶业 (Bama Tea)",
+      "studio_or_designer": "甲古文创意 / 柏星龙 / 潘虎等合作系列",
+      "source_platform": "Red Dot / iF / Pentawards / WorldStar",
+      "year_or_award": "多项国际大奖获奖矩阵",
+      "region": "中国福建泉州/深圳",
+      "box_structure": "硬质天地盖/双开门仪式感礼盒 + 小泡袋",
+      "style_archetype": "商务端庄新东方",
+      "palette": {
+        "ground_hex": "#231E1B",
+        "secondary_hex": "#8C6839",
+        "accent_hex": "#C83E2B",
+        "ink_hex": "#F2E9D8",
+        "ratio": "56:24:12:8"
+      },
+      "typography": {
+        "hierarchy": "3级（赛珍珠系列标>等级编号>非遗传承背书）",
+        "font_style": "沉稳魏碑/宋体融合搭配锐利数字标号",
+        "scale_ratio": 1.62
+      },
+      "layout": {
+        "grid_type": "中轴礼序双扇对称网格",
+        "whitespace_pct": 40,
+        "focal_pct": 34,
+        "margin_pct": 12
+      },
+      "hero_visual": "珍珠颗粒意象抽象金属徽章与乌龙岩茶肌理",
+      "craft_materials": ["特种皮革纹裱纸", "精铸金属铭牌", "哑金深压凹槽"],
+      "aesthetic_takeaway": "精准把握商务茶礼的“份量感”与“分寸感”，黑金点红既显尊贵又绝不流俗。",
+      "anti_pattern_avoided": "避免满版土豪亮金与低质感塑料卡扣。"
+    },
+    {
+      "id": "I09-025",
+      "rank": 25,
+      "project_name": "CHALI 茶里 山河锦绣袋泡茶礼",
+      "brand": "CHALI (茶里)",
+      "studio_or_designer": "CHALI 品牌团队 / 合作东方插画团队",
+      "source_platform": "FoodTalks / 站酷设计精选",
+      "year_or_award": "2022-2024 新式袋泡茶代表作",
+      "region": "中国广东广州",
+      "box_structure": "折扇式展开硬盒 + 独立原叶三角茶包",
+      "style_archetype": "水墨书法折扇国风",
+      "palette": {
+        "ground_hex": "#F4EFE4",
+        "secondary_hex": "#284F5A",
+        "accent_hex": "#C24E3B",
+        "ink_hex": "#1B1E1F",
+        "ratio": "56:24:10:10"
+      },
+      "typography": {
+        "hierarchy": "3级（山河锦绣行草>茶名副标>独立小包标识）",
+        "font_style": "大气墨象行草叠加现代小黑体",
+        "scale_ratio": 1.6
+      },
+      "layout": {
+        "grid_type": "折扇弧形展开动态网格",
+        "whitespace_pct": 42,
+        "focal_pct": 36,
+        "margin_pct": 10
+      },
+      "hero_visual": "大面积墨象山水笔触化为打开的折扇礼盒景观",
+      "craft_materials": ["压纹特种艺术纸", "烫哑金细线", "食品级玉米纤维三角包"],
+      "aesthetic_takeaway": "用折扇开启的动作赋予普通袋泡茶剧场感，成功打通年轻自饮与节庆礼赠。",
+      "anti_pattern_avoided": "避免袋泡茶千篇一律的廉价超市平袋纸盒。"
+    },
+    {
+      "id": "I09-026",
+      "rank": 26,
+      "project_name": "茶小空 高饱和色彩立体茶包礼",
+      "brand": "茶小空 (CHAXIAOKONG)",
+      "studio_or_designer": "茶小空品牌设计团队",
+      "source_platform": "站酷 / 新消费品牌美学案例",
+      "year_or_award": "2021-2024 新锐茶包标杆",
+      "region": "中国上海",
+      "box_structure": "抽屉式彩色硬盒 + 立体原叶茶包",
+      "style_archetype": "明快现代都市色块",
+      "palette": {
+        "ground_hex": "#F8F6F1",
+        "secondary_hex": "#2A6B5D",
+        "accent_hex": "#E07A3D",
+        "ink_hex": "#1A1C1B",
+        "ratio": "50:25:15:10"
+      },
+      "typography": {
+        "hierarchy": "3级（口味巨型中文>冲泡场景标签>茶底说明）",
+        "font_style": "几何现代无衬线粗黑体",
+        "scale_ratio": 1.65
+      },
+      "layout": {
+        "grid_type": "瑞士模块化高对比色块网格",
+        "whitespace_pct": 38,
+        "focal_pct": 38,
+        "margin_pct": 9
+      },
+      "hero_visual": "以高辨识度果茶/花茶色块定义每个口味的办公桌视觉",
+      "craft_materials": ["哑膜白卡抽屉盒", "专色满版印刷", "可挂杯铝箔独立包"],
+      "aesthetic_takeaway": "彻底抛弃“老茶客”视觉包袱，以彩妆式明快色系抢占年轻白领办公桌心智。",
+      "anti_pattern_avoided": "避免模糊不清的茶叶特写图与过时仿古边框。"
+    },
+    {
+      "id": "I09-027",
+      "rank": 27,
+      "project_name": "奈雪的茶 瘦长磨砂口红友好杯",
+      "brand": "奈雪的茶 (NAYUKI)",
+      "studio_or_designer": "奈雪产品研发与设计团队",
+      "source_platform": "界面新闻 / 工业体验设计案例",
+      "year_or_award": "2018-2024 现制茶体验经典",
+      "region": "中国深圳",
+      "box_structure": "瘦长人体工学磨砂PP注塑杯 + 红绿心形杯塞",
+      "style_archetype": "温柔都市轻女性极简",
+      "palette": {
+        "ground_hex": "#F6F9F2",
+        "secondary_hex": "#6CA644",
+        "accent_hex": "#D94F4F",
+        "ink_hex": "#1D2419",
+        "ratio": "68:18:8:6"
+      },
+      "typography": {
+        "hierarchy": "2级（NAYUKI英文标>中文小号茶名）",
+        "font_style": "清晰圆润现代无衬线",
+        "scale_ratio": 1.5
+      },
+      "layout": {
+        "grid_type": "极简竖长中轴留白",
+        "whitespace_pct": 66,
+        "focal_pct": 20,
+        "margin_pct": 14
+      },
+      "hero_visual": "修长磨砂杯体隐约透出鲜果茶分层与一抹红塞点睛",
+      "craft_materials": ["食品级磨砂PP定制模具", "防蹭口红加宽杯口", "心形注塑防漏塞"],
+      "aesthetic_takeaway": "将包装从平面视觉推进到握持直径、磨砂触感与口红防蹭的细微工业设计关怀。",
+      "anti_pattern_avoided": "避免粗胖廉价一次性塑料杯与杂乱促销贴纸。"
+    },
+    {
+      "id": "I09-028",
+      "rank": 28,
+      "project_name": "正山堂 金骏眉经典红黑茶礼",
+      "brand": "正山堂 (Zhengshantang)",
+      "studio_or_designer": "正山堂品牌中心",
+      "source_platform": "中国名茶经典标杆",
+      "year_or_award": "高端红茶品类视觉标准",
+      "region": "中国福建武夷山",
+      "box_structure": "硬质翻盖木/纸礼盒 + 内嵌陶瓷或马口铁双罐",
+      "style_archetype": "经典中式正雅红黑",
+      "palette": {
+        "ground_hex": "#2A1F1D",
+        "secondary_hex": "#8B2D24",
+        "accent_hex": "#C9A255",
+        "ink_hex": "#F4EDE2",
+        "ratio": "52:26:12:10"
+      },
+      "typography": {
+        "hierarchy": "3级（金骏眉书法字>正山堂印记>年份海拔）",
+        "font_style": "端正楷书/行书字标搭配古典细宋体",
+        "scale_ratio": 1.62
+      },
+      "layout": {
+        "grid_type": "居中对称传统匾额网格",
+        "whitespace_pct": 44,
+        "focal_pct": 30,
+        "margin_pct": 14
+      },
+      "hero_visual": "低明度武夷桐木关云山线条与朱红印记",
+      "craft_materials": ["织布纹特种硬盒", "哑光古金烫印", "防潮双盖金属内罐"],
+      "aesthetic_takeaway": "用深褐黑压住中国红的燥气，展现顶级正山小种与金骏眉沉稳厚重的汤感。",
+      "anti_pattern_avoided": "避免刺眼大红大金俗气婚礼式配色。"
+    },
+    {
+      "id": "I09-029",
+      "rank": 29,
+      "project_name": "大益茶 经典7542七子饼绵纸设计",
+      "brand": "大益茶 (Dayi / TAETEA)",
+      "studio_or_designer": "勐海茶厂传承 / 大益品牌团队",
+      "source_platform": "普洱茶行业图腾级包装",
+      "year_or_award": "经典传承与持续迭代",
+      "region": "中国云南西双版纳",
+      "box_structure": "手工Cotton绵纸折叠圆饼包",
+      "style_archetype": "古董字号图腾复古",
+      "palette": {
+        "ground_hex": "#F2EDE0",
+        "secondary_hex": "#2F6644",
+        "accent_hex": "#C23B2B",
+        "ink_hex": "#1E1B18",
+        "ratio": "64:16:12:8"
+      },
+      "typography": {
+        "hierarchy": "3级（中茶/大益八中圆标>七子饼茶圆弧字>配方编号7542）",
+        "font_style": "复古铅字圆弧宋体与朱砂印刷体",
+        "scale_ratio": 1.5
+      },
+      "layout": {
+        "grid_type": "同心圆徽章放射网格",
+        "whitespace_pct": 52,
+        "focal_pct": 32,
+        "margin_pct": 12
+      },
+      "hero_visual": "经典红绿八字环绕图腾与老味铅字印刷质感",
+      "craft_materials": ["天然透气手工绵纸", "环保植物红绿双色油墨", "防伪内飞票"],
+      "aesthetic_takeaway": "极简双色在透气绵纸上的老铅字质感，成为茶圈最具收藏信任度的超级符号。",
+      "anti_pattern_avoided": "避免过度现代数码感破坏老茶陈化的时间真实感。"
+    },
+    {
+      "id": "I09-030",
+      "rank": 30,
+      "project_name": "陈幼坚 × Alessi Tea Matter 茶缘罐",
+      "brand": "Alessi × 陈幼坚",
+      "studio_or_designer": "陈幼坚设计公司 (Alan Chan Design)",
+      "source_platform": "Alessi 官方档案 / 国际设计典藏",
+      "year_or_award": "国际家居与茶器经典合作",
+      "region": "意大利 / 中国香港",
+      "box_structure": "不锈钢鸟笼意象滤茶器 + 诗文镌刻圆罐",
+      "style_archetype": "雕塑诗意跨文化",
+      "palette": {
+        "ground_hex": "#E6E4DF",
+        "secondary_hex": "#45474A",
+        "accent_hex": "#A83A2F",
+        "ink_hex": "#1A1B1C",
+        "ratio": "60:24:8:8"
+      },
+      "typography": {
+        "hierarchy": "2级（宋代回文诗环纹>品牌微标）",
+        "font_style": "纤细刻蚀宋体回文排版",
+        "scale_ratio": 1.4
+      },
+      "layout": {
+        "grid_type": "环形诗文装饰网格",
+        "whitespace_pct": 50,
+        "focal_pct": 34,
+        "margin_pct": 12
+      },
+      "hero_visual": "罐身环刻宋代回文诗《可以清心也》呼应鸟笼提茶意象",
+      "craft_materials": ["18/10抛光不锈钢", "精密切削蚀刻文字", "硬质礼盒外包装"],
+      "aesthetic_takeaway": "以西方现代金属工业语汇转译中国文人“提鸟笼品茗”的优雅生活哲学。",
+      "anti_pattern_avoided": "避免符号生搬硬套的伪中国风廉价装饰。"
+    },
+    {
+      "id": "I09-031",
+      "rank": 31,
+      "project_name": "小茶栽堂 经典黑金/四季极简茶罐",
+      "brand": "小茶栽堂 (Zenique)",
+      "studio_or_designer": "陈圣智 / 小茶栽堂设计团队",
+      "source_platform": "Red Dot / iF / Good Design Award",
+      "year_or_award": "台湾金点 / 日本 Good Design / iF 获奖",
+      "region": "中国台湾台北",
+      "box_structure": "极简圆筒叠放铁罐 + 手提礼盒",
+      "style_archetype": "台湾文创静谧极简",
+      "palette": {
+        "ground_hex": "#1E1E1D",
+        "secondary_hex": "#8B8173",
+        "accent_hex": "#BFA366",
+        "ink_hex": "#F5F2EA",
+        "ratio": "62:20:10:8"
+      },
+      "typography": {
+        "hierarchy": "2级（品牌英文竖排>茶种中文小字）",
+        "font_style": "极简细黑体与优雅窄体衬线",
+        "scale_ratio": 1.52
+      },
+      "layout": {
+        "grid_type": "垂直极简黄金切割网格",
+        "whitespace_pct": 60,
+        "focal_pct": 20,
+        "margin_pct": 16
+      },
+      "hero_visual": "哑面漆黑圆罐与一缕细腻古铜金线或竹木盖呼应",
+      "craft_materials": ["哑光喷漆铁罐", "FSC天然再生纸盒", "压纹烫金微标"],
+      "aesthetic_takeaway": "以台湾“慢生活”克制美学将有机高山乌龙打造成国际精品伴手礼。",
+      "anti_pattern_avoided": "避免观光伴手礼常见的喧嚣卡通与荧光贴纸。"
+    },
+    {
+      "id": "I09-032",
+      "rank": 32,
+      "project_name": "王德传 经典红罐乌龙系列",
+      "brand": "王德传茶庄 (Wang De Chuan)",
+      "studio_or_designer": "王德传品牌视觉团队",
+      "source_platform": "亚洲包装设计经典 / 站酷",
+      "year_or_award": "百年茶庄现代复兴标杆",
+      "region": "中国台湾台南/台北",
+      "box_structure": "漆光中国红双盖圆筒铁罐",
+      "style_archetype": "当代经典朱漆美学",
+      "palette": {
+        "ground_hex": "#A8261E",
+        "secondary_hex": "#6E1813",
+        "accent_hex": "#D4AE60",
+        "ink_hex": "#F8F3E8",
+        "ratio": "65:15:12:8"
+      },
+      "typography": {
+        "hierarchy": "3级（竖排宋体茶名>德传印记>英文副标）",
+        "font_style": "清劲瘦体中文竖排配古典衬线英文",
+        "scale_ratio": 1.6
+      },
+      "layout": {
+        "grid_type": "极简竖轴朱漆中线网格",
+        "whitespace_pct": 54,
+        "focal_pct": 24,
+        "margin_pct": 14
+      },
+      "hero_visual": "极纯正耐看的朱砂红烤漆罐身叠加微小留白宣纸贴签",
+      "craft_materials": ["高质感烤漆马口铁", "手贴棉纹宣纸标签", "哑金精细丝印"],
+      "aesthetic_takeaway": "证明“中国红”只要调低黄味、提升釉面沉着感并大幅留白，就极具世界级高级感。",
+      "anti_pattern_avoided": "避免刺眼大红配亮黄字的喜庆廉价感。"
+    },
+    {
+      "id": "I09-033",
+      "rank": 33,
+      "project_name": "京盛宇 紫砂手冲瓶与极简袋茶",
+      "brand": "京盛宇",
+      "studio_or_designer": "京盛宇设计团队",
+      "source_platform": "Good Design Award / Golden Pin",
+      "year_or_award": "台湾金点设计奖标杆",
+      "region": "中国台湾",
+      "box_structure": "方柱极简茶瓶 / 无涂布硬纸袋茶盒",
+      "style_archetype": "人文建筑极简",
+      "palette": {
+        "ground_hex": "#F4F3EF",
+        "secondary_hex": "#4B5648",
+        "accent_hex": "#B88C54",
+        "ink_hex": "#1F201D",
+        "ratio": "66:18:8:8"
+      },
+      "typography": {
+        "hierarchy": "3级（台湾地名产区>茶品名称>冲泡风味条）",
+        "font_style": "端庄细明体搭配干净现代数字",
+        "scale_ratio": 1.5
+      },
+      "layout": {
+        "grid_type": "竖向三等分瑞士网格",
+        "whitespace_pct": 58,
+        "focal_pct": 22,
+        "margin_pct": 14
+      },
+      "hero_visual": "微缩风味坐标轴（清香/焙火/轻发酵）直观引导选茶",
+      "craft_materials": ["环保白牛皮原纸", "凹凸压线无胶结构", "植物性大豆墨"],
+      "aesthetic_takeaway": "把台湾茶农的专业烘焙刻度做成极简可视化图表，优雅又实用。",
+      "anti_pattern_avoided": "避免纯靠堆砌形容词却让消费者不知口味差异。"
+    },
+    {
+      "id": "I09-034",
+      "rank": 34,
+      "project_name": "T9 Tea 经典橙色方罐精品茶",
+      "brand": "T9 Tea",
+      "studio_or_designer": "T9 品牌视觉团队",
+      "source_platform": "站酷 / 商业零售高颜值标杆",
+      "year_or_award": "2020-2024 高端茶空间视觉代表",
+      "region": "中国上海 / 德国原料",
+      "box_structure": "斜角/方形哑光金属茶罐 + 橙色手提袋",
+      "style_archetype": "爱马仕橙轻奢摩登",
+      "palette": {
+        "ground_hex": "#D96627",
+        "secondary_hex": "#212121",
+        "accent_hex": "#E3C582",
+        "ink_hex": "#FFFFFF",
+        "ratio": "62:18:10:10"
+      },
+      "typography": {
+        "hierarchy": "2级（T9大标>单品英文茶号）",
+        "font_style": "极简几何大写无衬线配细线边框",
+        "scale_ratio": 1.65
+      },
+      "layout": {
+        "grid_type": "强品牌色块居中锚定",
+        "whitespace_pct": 52,
+        "focal_pct": 26,
+        "margin_pct": 14
+      },
+      "hero_visual": "极具辨识度的暖橙色方块视觉矩阵与极简T9印记",
+      "craft_materials": ["哑光喷粉金属方罐", "特种纹橙色礼盒纸", "压凹哑黑字标"],
+      "aesthetic_takeaway": "独占单一高记忆度品牌色，形成远距商场动线中最强的茶饮精品橱窗冲击。",
+      "anti_pattern_avoided": "避免每款茶都乱换主色导致品牌记忆涣散。"
+    },
+    {
+      "id": "I09-035",
+      "rank": 35,
+      "project_name": "Teastone 城市茶礼与冷萃玻璃瓶",
+      "brand": "Teastone",
+      "studio_or_designer": "Teastone 品牌与空间团队",
+      "source_platform": "站酷 / 新中式茶空间标杆",
+      "year_or_award": "2021-2025 东方摩登茶生活",
+      "region": "中国深圳",
+      "box_structure": "透明高硼硅酒瓶式冷萃茶瓶 + 现代礼盒",
+      "style_archetype": "东方摩登建筑极简",
+      "palette": {
+        "ground_hex": "#EFEBE2",
+        "secondary_hex": "#302C28",
+        "accent_hex": "#9E6A3A",
+        "ink_hex": "#1B1917",
+        "ratio": "58:24:10:8"
+      },
+      "typography": {
+        "hierarchy": "3级（茶山名>发酵度数值>现代英文标）",
+        "font_style": "精致宋体字标叠加冷冽无衬线数字",
+        "scale_ratio": 1.6
+      },
+      "layout": {
+        "grid_type": "竖向长标签黄金切分",
+        "whitespace_pct": 50,
+        "focal_pct": 28,
+        "margin_pct": 12
+      },
+      "hero_visual": "琥珀色冷萃茶汤透出如威士忌般的现代饮茶仪式感",
+      "craft_materials": ["厚底透明玻璃瓶", "天然软木/黑铝旋盖", "棉纹防水不干胶"],
+      "aesthetic_takeaway": "将中式纯茶借用威士忌与精品咖啡的视觉语言呈现，让年轻人自然接受纯茶美学。",
+      "anti_pattern_avoided": "避免传统塑料瓶装茶的廉价快消感。"
+    },
+    {
+      "id": "I09-036",
+      "rank": 36,
+      "project_name": "煮叶 TEASURE 原研哉操刀器具与茶礼",
+      "brand": "煮叶 (TEASURE)",
+      "studio_or_designer": "原研哉 (Kenya Hara) / 原设计研究所",
+      "source_platform": "国际大师级品牌设计经典",
+      "year_or_award": "原研哉中国茶饮代表作",
+      "region": "中国北京 / 日本东京",
+      "box_structure": "白瓷质感茶罐 + 原色竹木托盘礼盒",
+      "style_archetype": "原研哉式“白”与留白",
+      "palette": {
+        "ground_hex": "#F8F7F2",
+        "secondary_hex": "#C9B99B",
+        "accent_hex": "#6E5A3C",
+        "ink_hex": "#2A2622",
+        "ratio": "72:16:6:6"
+      },
+      "typography": {
+        "hierarchy": "2级（煮叶细字标>茶种产地微标）",
+        "font_style": "极细克制黑体与大留白间距",
+        "scale_ratio": 1.45
+      },
+      "layout": {
+        "grid_type": "空寂留白几何对齐网格",
+        "whitespace_pct": 72,
+        "focal_pct": 16,
+        "margin_pct": 18
+      },
+      "hero_visual": "温润哑白容器与浅色竹木的触觉共生，无多余装饰",
+      "craft_materials": ["哑光素白瓷/金属罐", "天然浅色竹片盖", "无漂白棉纸外盒"],
+      "aesthetic_takeaway": "用极致的“白”包容茶汤与心灵，去尽浮华回归东方茶事的静与素。",
+      "anti_pattern_avoided": "避免任何画蛇添足的装饰线条与花纹。"
+    },
+    {
+      "id": "I09-037",
+      "rank": 37,
+      "project_name": "Mariage Frères 经典黑罐法式茶",
+      "brand": "Mariage Frères",
+      "studio_or_designer": "巴黎百年内部视觉档案",
+      "source_platform": "全球顶奢茶品牌档案",
+      "year_or_award": "1854 延续至今法式高奢标杆",
+      "region": "法国巴黎",
+      "box_structure": "深黑哑光圆柱铁罐 + 经典黄底黑字贴签",
+      "style_archetype": "巴黎沙龙古董优雅",
+      "palette": {
+        "ground_hex": "#161616",
+        "secondary_hex": "#E2D1A6",
+        "accent_hex": "#A88B4A",
+        "ink_hex": "#1B1915",
+        "ratio": "62:24:8:6"
+      },
+      "typography": {
+        "hierarchy": "3级（法式衬线品名>品牌徽记>产地年份）",
+        "font_style": "经典法式 Didone 与花体斜体组合",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "双细线边框复古药房贴签网格",
+        "whitespace_pct": 38,
+        "focal_pct": 36,
+        "margin_pct": 12
+      },
+      "hero_visual": "纯黑罐身与米黄双线矩形标签形成极高识别反差",
+      "craft_materials": ["重磅哑黑烤漆铁罐", "微黄复古纹纸贴标", "精印细线框"],
+      "aesthetic_takeaway": "高度克制的黑黄贴签法式药房秩序感，经历百余年依然稳居巴黎沙龙美学巅峰。",
+      "anti_pattern_avoided": "避免浮夸闪亮烫金花边导致失去古典克制。"
+    },
+    {
+      "id": "I09-038",
+      "rank": 38,
+      "project_name": "Fortnum & Mason 尼罗河绿茶礼罐",
+      "brand": "Fortnum & Mason",
+      "studio_or_designer": "Design Bridge / F&M 伦敦品牌档案",
+      "source_platform": "英国皇家御用设计标杆",
+      "year_or_award": "百年英伦奢华经典",
+      "region": "英国伦敦",
+      "box_structure": "水鸭绿烤漆圆筒/八角茶罐",
+      "style_archetype": "英伦皇家松石绿典雅",
+      "palette": {
+        "ground_hex": "#5AA99E",
+        "secondary_hex": "#2E6A62",
+        "accent_hex": "#D4AE5A",
+        "ink_hex": "#1F2928",
+        "ratio": "64:16:12:8"
+      },
+      "typography": {
+        "hierarchy": "3级（品牌纹章>茶品名称>重量产地）",
+        "font_style": "经典英伦雕刻体衬线大写",
+        "scale_ratio": 1.58
+      },
+      "layout": {
+        "grid_type": "中轴盾形徽章对称网格",
+        "whitespace_pct": 42,
+        "focal_pct": 34,
+        "margin_pct": 12
+      },
+      "hero_visual": "独步全球的Eau de Nil水鸭绿底色与手工细金边框",
+      "craft_materials": ["厚重压纹铁罐", "多色精致丝印与烫金", "浮雕皇家徽章盖"],
+      "aesthetic_takeaway": "把一种独特低饱和绿（Eau de Nil）养成为跨越世纪的超级品牌色资产。",
+      "anti_pattern_avoided": "避免刺眼荧光蒂芙尼模仿色缺乏历史沉稳度。"
+    },
+    {
+      "id": "I09-039",
+      "rank": 39,
+      "project_name": "ZHÁOZHÁO Tea Lounge 现代茶酒感包装",
+      "brand": "ZHÁOZHÁO",
+      "studio_or_designer": "ZHÁOZHÁO 创意团队",
+      "source_platform": "Topawards Asia",
+      "year_or_award": "Topawards Asia 获奖",
+      "region": "亚洲",
+      "box_structure": "修长现代纸盒与极简铝罐",
+      "style_archetype": "当代亚洲建筑极简",
+      "palette": {
+        "ground_hex": "#F1ECE3",
+        "secondary_hex": "#3E4A3D",
+        "accent_hex": "#B4533C",
+        "ink_hex": "#1E1D1B",
+        "ratio": "60:22:10:8"
+      },
+      "typography": {
+        "hierarchy": "2级（ZHÁOZHÁO拼音标>茶名微标）",
+        "font_style": "几何现代宽字距无衬线与宋体搭配",
+        "scale_ratio": 1.62
+      },
+      "layout": {
+        "grid_type": "宽边距杂志级排版网格",
+        "whitespace_pct": 58,
+        "focal_pct": 22,
+        "margin_pct": 15
+      },
+      "hero_visual": "精准几何排版与克制红印点缀形成画廊册页气质",
+      "craft_materials": ["未涂布棉花卡纸", "哑面压凹工艺", "低调环保油墨"],
+      "aesthetic_takeaway": "用当代独立杂志的留白节奏包装茶空间零售礼盒，极具审美穿透力。",
+      "anti_pattern_avoided": "避免塞满产品卖点广告词的促销式外盒。"
+    },
+    {
+      "id": "I09-040",
+      "rank": 40,
+      "project_name": "丸久小山园 经典抹茶圆铁罐",
+      "brand": "丸久小山园 (Marukyu Koyamaen)",
+      "studio_or_designer": "京都老铺传统视觉档案",
+      "source_platform": "全球茶道设计经典",
+      "year_or_award": "三百年宇治老铺标准",
+      "region": "日本京都宇治",
+      "box_structure": "旋盖气密矮圆马口铁罐 + 纸封签",
+      "style_archetype": "京都老铺端庄和纸",
+      "palette": {
+        "ground_hex": "#F3EFE4",
+        "secondary_hex": "#436B3D",
+        "accent_hex": "#9B3429",
+        "ink_hex": "#1C1A16",
+        "ratio": "62:22:8:8"
+      },
+      "typography": {
+        "hierarchy": "3级（竖排茶铭书法>小山园印记>克重）",
+        "font_style": "传统楷行书法题签配朱印",
+        "scale_ratio": 1.5
+      },
+      "layout": {
+        "grid_type": "日式居中纵向卷轴网格",
+        "whitespace_pct": 52,
+        "focal_pct": 26,
+        "margin_pct": 12
+      },
+      "hero_visual": "素雅和纸贴标与一抹沉着宇治抹茶绿腰带",
+      "craft_materials": ["双层气密马口铁", "手贴纤维和纸标签", "传统朱印封口贴"],
+      "aesthetic_takeaway": "没有一丝多余装饰，单靠书法笔势、纸张纤维与抹茶纯色便传递出宗师级信誉。",
+      "anti_pattern_avoided": "避免喧嚣卡通化或霓虹色破坏茶道肃穆感。"
+    },
+    {
+      "id": "I09-041",
+      "rank": 41,
+      "project_name": "卢正浩 西湖龙井春茶素雅礼盒",
+      "brand": "卢正浩",
+      "studio_or_designer": "卢正浩品牌设计团队",
+      "source_platform": "站酷 / 中国地理标志茶礼精选",
+      "year_or_award": "2021-2024 西湖龙井视觉标杆",
+      "region": "中国浙江杭州",
+      "box_structure": "天地盖特种纸硬盒 + 内置密封小罐",
+      "style_archetype": "江南春雨宣纸极简",
+      "palette": {
+        "ground_hex": "#F5F3EC",
+        "secondary_hex": "#7D9B76",
+        "accent_hex": "#9D3B32",
+        "ink_hex": "#212620",
+        "ratio": "64:20:8:8"
+      },
+      "typography": {
+        "hierarchy": "3级（西湖龙井竖排>狮峰产区>年份印）",
+        "font_style": "纤巧宋体结合传统篆刻朱章",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "江南留白偏右题签网格",
+        "whitespace_pct": 56,
+        "focal_pct": 24,
+        "margin_pct": 14
+      },
+      "hero_visual": "淡雅烟雨西湖远山晕染线描叠加朱红地理标志",
+      "craft_materials": ["宣纸肌理特种纸", "击凸山影", "哑金/朱红专色印刷"],
+      "aesthetic_takeaway": "精确抓住了江南明前龙井“清鲜嫩雅”的味觉通感，淡墨胜过浓彩。",
+      "anti_pattern_avoided": "避免浓烈草绿满版覆盖失去江南烟雨意境。"
+    },
+    {
+      "id": "I09-042",
+      "rank": 42,
+      "project_name": "狮峰 西湖龙井经典传承铁罐",
+      "brand": "狮峰 (Shifeng)",
+      "studio_or_designer": "浙茶集团品牌视觉团队",
+      "source_platform": "中华老字号焕新案例",
+      "year_or_award": "老字号现代升级标杆",
+      "region": "中国浙江杭州",
+      "box_structure": "圆形/八角传统气密铁罐 + 纸礼袋",
+      "style_archetype": "老字号新中式秩序",
+      "palette": {
+        "ground_hex": "#EFF2EB",
+        "secondary_hex": "#2E5F47",
+        "accent_hex": "#C4A15A",
+        "ink_hex": "#1B241E",
+        "ratio": "60:22:10:8"
+      },
+      "typography": {
+        "hierarchy": "3级（狮峰牌匾标>明前等级>产区证明）",
+        "font_style": "端正宋体牌匾字标与现代细黑说明",
+        "scale_ratio": 1.58
+      },
+      "layout": {
+        "grid_type": "居中对称牌匾锚定网格",
+        "whitespace_pct": 48,
+        "focal_pct": 28,
+        "margin_pct": 12
+      },
+      "hero_visual": "抽象西湖茶田等高线几何纹理环绕老字号圆徽",
+      "craft_materials": ["哑光喷漆铁罐", "精密烫哑金徽章", "特种纹外盒"],
+      "aesthetic_takeaway": "保留老字号高信任徽记的同时剔除繁冗背景，用茶山等高线赋予当代设计感。",
+      "anti_pattern_avoided": "避免老字号盲目抛弃历史印记变成无识别网红风。"
+    },
+    {
+      "id": "I09-043",
+      "rank": 43,
+      "project_name": "武夷星 大红袍岩韵方盒系列",
+      "brand": "武夷星 (Wuyistar)",
+      "studio_or_designer": "武夷星合作创意团队",
+      "source_platform": "站酷 / 岩茶礼盒标杆",
+      "year_or_award": "2020-2024 岩茶高端视觉代表",
+      "region": "中国福建武夷山",
+      "box_structure": "岩纹硬质翻盖盒 + 独立充氮泡袋",
+      "style_archetype": "岩石肌理深沉东方",
+      "palette": {
+        "ground_hex": "#262321",
+        "secondary_hex": "#6A5446",
+        "accent_hex": "#B44632",
+        "ink_hex": "#EFE8DC",
+        "ratio": "56:22:12:10"
+      },
+      "typography": {
+        "hierarchy": "3级（大红袍/肉桂名>岩骨等级>焙火说明）",
+        "font_style": "苍劲宋体字标配细小火候数字",
+        "scale_ratio": 1.62
+      },
+      "layout": {
+        "grid_type": "斜切岩层结构网格",
+        "whitespace_pct": 42,
+        "focal_pct": 34,
+        "margin_pct": 12
+      },
+      "hero_visual": "丹霞岩壁凹凸肌理压纹与火红焙火印记",
+      "craft_materials": ["浮雕岩纹特种黑卡", "局部古铜烫印", "防潮充氮铝箔小包"],
+      "aesthetic_takeaway": "直接把武夷丹霞“岩骨花香”的物理肌理搬上纸盒触感，盲摸即知品类。",
+      "anti_pattern_avoided": "避免浮夸亮面塑料红盒掩盖岩茶的沉稳风土。"
+    },
+    {
+      "id": "I09-044",
+      "rank": 44,
+      "project_name": "白大师 方片闷泡白茶礼盒",
+      "brand": "白大师 (Baidashi)",
+      "studio_or_designer": "白大师工业与包装团队",
+      "source_platform": "新消费茶叶爆款设计案例",
+      "year_or_award": "2021-2024 闷泡白茶创新标杆",
+      "region": "中国福建福鼎",
+      "box_structure": "标准方片茶砖独立铝泡 + 极简抽拉盒",
+      "style_archetype": "标准化现代白茶极简",
+      "palette": {
+        "ground_hex": "#F4F2EC",
+        "secondary_hex": "#5C5852",
+        "accent_hex": "#C49C55",
+        "ink_hex": "#1D1B19",
+        "ratio": "64:18:10:8"
+      },
+      "typography": {
+        "hierarchy": "3级（年份数字>白茶种类>克重标注）",
+        "font_style": "干净几何现代中文黑体与等宽年份数字",
+        "scale_ratio": 1.65
+      },
+      "layout": {
+        "grid_type": "矩阵网格对称排列",
+        "whitespace_pct": 48,
+        "focal_pct": 30,
+        "margin_pct": 12
+      },
+      "hero_visual": "形似巧克力方格的5g标准化紧压白茶小方块",
+      "craft_materials": ["环保白卡外盒", "食品级哑金铝箔密封", "压凹凸年份印记"],
+      "aesthetic_takeaway": "通过巧克力式分格压片设计彻底解决老白茶撬茶痛点，形态创新自带传播势能。",
+      "anti_pattern_avoided": "避免沉重松散的大茶饼让办公室人群无从下手。"
+    },
+    {
+      "id": "I09-045",
+      "rank": 45,
+      "project_name": "六妙白茶 老树银针典藏礼盒",
+      "brand": "六妙白茶 (Liumiao)",
+      "studio_or_designer": "六妙合作设计工作室",
+      "source_platform": "红点 / 站酷精选",
+      "year_or_award": "白茶年份礼盒代表作",
+      "region": "中国福建福鼎",
+      "box_structure": "木质/特种纸书型翻盖收藏箱",
+      "style_archetype": "银毫素白典藏美学",
+      "palette": {
+        "ground_hex": "#E6E4DE",
+        "secondary_hex": "#9E9B93",
+        "accent_hex": "#3B5949",
+        "ink_hex": "#222422",
+        "ratio": "66:18:8:8"
+      },
+      "typography": {
+        "hierarchy": "3级（老树白茶题签>庄园编号>净重年份）",
+        "font_style": "清雅宋体配精细银色烫印",
+        "scale_ratio": 1.56
+      },
+      "layout": {
+        "grid_type": "中轴竖式收藏册页网格",
+        "whitespace_pct": 58,
+        "focal_pct": 22,
+        "margin_pct": 15
+      },
+      "hero_visual": "柔和哑银丝线隐喻白毫银针细密茸毛质感",
+      "craft_materials": ["珠光棉麻特种纸", "烫哑银工艺", "精密压凹山徽"],
+      "aesthetic_takeaway": "弃金用银精准呼应“白毫银针”的本色特征，素净之中自带极高身价。",
+      "anti_pattern_avoided": "避免不分茶类盲目统一套用红金俗套。"
+    },
+    {
+      "id": "I09-046",
+      "rank": 46,
+      "project_name": "谢裕大 黄山毛峰徽韵茶礼",
+      "brand": "谢裕大",
+      "studio_or_designer": "谢裕大品牌视觉团队",
+      "source_platform": "站酷 / 徽派美学茶叶标杆",
+      "year_or_award": "老字号徽派新中式代表",
+      "region": "中国安徽黄山",
+      "box_structure": "粉墙黛瓦几何翻盖硬盒",
+      "style_archetype": "徽派建筑几何极简",
+      "palette": {
+        "ground_hex": "#F4F2ED",
+        "secondary_hex": "#2C3033",
+        "accent_hex": "#5E7B59",
+        "ink_hex": "#1B1E20",
+        "ratio": "64:20:10:6"
+      },
+      "typography": {
+        "hierarchy": "3级（谢裕大书法>黄山毛峰品类>产区印）",
+        "font_style": "清雅宋体搭配徽州碑刻感数字",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "马头墙阶梯折线非对称网格",
+        "whitespace_pct": 56,
+        "focal_pct": 26,
+        "margin_pct": 12
+      },
+      "hero_visual": "高度抽象的徽派马头墙黑瓦白墙几何剪影与春茶一抹嫩绿",
+      "craft_materials": ["素白棉感艺术纸", "墨黑压凹阶梯纹", "专色嫩绿点睛"],
+      "aesthetic_takeaway": "将地域徽派建筑转化为现代极简几何，黑与白中一点嫩绿极具东方画意。",
+      "anti_pattern_avoided": "避免旅游纪念品式写实迎客松摄影贴图。"
+    },
+    {
+      "id": "I09-047",
+      "rank": 47,
+      "project_name": "Lupicia 全球四季风味圆罐茶",
+      "brand": "Lupicia (绿碧茶园)",
+      "studio_or_designer": "Lupicia 内部包装设计部",
+      "source_platform": "日本包装设计高热度案例",
+      "year_or_award": "全球多SKU系列化典范",
+      "region": "日本北海道",
+      "box_structure": "扁平圆形金属锡/铁罐 + 顶部圆形贴标",
+      "style_archetype": "四季插画系谱化",
+      "palette": {
+        "ground_hex": "#F8F6F1",
+        "secondary_hex": "#6E9A7A",
+        "accent_hex": "#D4735E",
+        "ink_hex": "#2A2624",
+        "ratio": "52:24:14:10"
+      },
+      "typography": {
+        "hierarchy": "3级（风味插画>茶名中英>编号）",
+        "font_style": "圆润优雅人文衬线体",
+        "scale_ratio": 1.48
+      },
+      "layout": {
+        "grid_type": "圆形同心贴标陈列网格",
+        "whitespace_pct": 38,
+        "focal_pct": 38,
+        "margin_pct": 8
+      },
+      "hero_visual": "数百款统一圆形构图的季节花果植物小插画墙",
+      "craft_materials": ["统一模具标准扁圆罐", "铜版哑光圆形贴纸", "防氧化铝箔内袋"],
+      "aesthetic_takeaway": "用统一低成本圆罐容器配合无限延展的插画贴标，完美平衡多SKU管理与收藏欲。",
+      "anti_pattern_avoided": "避免上百种口味缺乏统一结构与标签规范导致货架凌乱。"
+    },
+    {
+      "id": "I09-048",
+      "rank": 48,
+      "project_name": "一念草木中 节气花草与山野茶盒",
+      "brand": "一念草木中",
+      "studio_or_designer": "一念草木中品牌设计团队",
+      "source_platform": "站酷 / 小红书高热度新中式",
+      "year_or_award": "2022-2025 新锐东方茶礼标杆",
+      "region": "中国上海",
+      "box_structure": "信封式折纸卡盒 + 独立棉袋茶包",
+      "style_archetype": "节气植物志新中式",
+      "palette": {
+        "ground_hex": "#F2EDE1",
+        "secondary_hex": "#7D8B6F",
+        "accent_hex": "#B56A45",
+        "ink_hex": "#27231E",
+        "ratio": "60:22:10:8"
+      },
+      "typography": {
+        "hierarchy": "3级（节气/诗意茶名>原料草本清单>冲泡提示）",
+        "font_style": "细宋体竖排搭配手写草木编号",
+        "scale_ratio": 1.52
+      },
+      "layout": {
+        "grid_type": "植物标本册双栏留白网格",
+        "whitespace_pct": 54,
+        "focal_pct": 24,
+        "margin_pct": 14
+      },
+      "hero_visual": "细腻克制的东方草木干枝水彩标本与节气印章",
+      "craft_materials": ["再生植物纤维特种纸", "棉线绕扣闭合", "哑面柔色专印"],
+      "aesthetic_takeaway": "以二十四节气为叙事线索建立情绪共鸣，让草本茶具有手账般的收藏治愈感。",
+      "anti_pattern_avoided": "避免网销散装花草茶常用的透明塑料自封袋廉价感。"
+    },
+    {
+      "id": "I09-049",
+      "rank": 49,
+      "project_name": "汀溪兰香 兰韵绿茶极简礼盒",
+      "brand": "汀溪兰香",
+      "studio_or_designer": "国内东方包装设计合作团队",
+      "source_platform": "站酷 / 中国绿茶美学精选",
+      "year_or_award": "新中式绿茶礼盒高热度案例",
+      "region": "中国安徽泾县",
+      "box_structure": "书型宣纸翻盖礼盒 + 独立铝罐",
+      "style_archetype": "文人兰花宣纸清雅",
+      "palette": {
+        "ground_hex": "#F7F5EE",
+        "secondary_hex": "#5C7C62",
+        "accent_hex": "#303632",
+        "ink_hex": "#1B1E1C",
+        "ratio": "68:18:8:6"
+      },
+      "typography": {
+        "hierarchy": "2级（汀溪兰香竖排>泾县产区小印）",
+        "font_style": "瘦长行楷搭配小号现代宋体",
+        "scale_ratio": 1.58
+      },
+      "layout": {
+        "grid_type": "单枝斜出不对称留白",
+        "whitespace_pct": 62,
+        "focal_pct": 20,
+        "margin_pct": 15
+      },
+      "hero_visual": "一枝极简水墨兰草自边角斜逸而出呼应泾县宣纸产区",
+      "craft_materials": ["泾县手造宣纸裱面", "压凹细框", "淡墨专色印刷"],
+      "aesthetic_takeaway": "茶叶产地与宣纸产地重合，将在地纸艺化为包装本体，天成文人意境。",
+      "anti_pattern_avoided": "避免无节制堆砌整幅花鸟画导致满而无韵。"
+    },
+    {
+      "id": "I09-050",
+      "rank": 50,
+      "project_name": "HEMEL 玻璃冷泡茶美学瓶",
+      "brand": "HEMEL",
+      "studio_or_designer": "HEMEL 创意团队",
+      "source_platform": "Topawards Asia",
+      "year_or_award": "Topawards Asia 2024 获奖",
+      "region": "亚洲",
+      "box_structure": "重底圆柱透明玻璃瓶 + 极简纸套",
+      "style_archetype": "晶透现代实验室茶饮",
+      "palette": {
+        "ground_hex": "#F6F5F1",
+        "secondary_hex": "#C4B497",
+        "accent_hex": "#4D634E",
+        "ink_hex": "#1C1B19",
+        "ratio": "66:18:8:8"
+      },
+      "typography": {
+        "hierarchy": "2级（HEMEL大标>冷泡风味参数）",
+        "font_style": "冷冽几何现代无衬线大写",
+        "scale_ratio": 1.62
+      },
+      "layout": {
+        "grid_type": "下部窄腰环标留白网格",
+        "whitespace_pct": 64,
+        "focal_pct": 20,
+        "margin_pct": 14
+      },
+      "hero_visual": "玻璃瓶透出澄澈茶色与极简几何标签的通透对比",
+      "craft_materials": ["高透无铅重底玻璃瓶", "哑面纯棉纸窄标", "黑铝精密旋盖"],
+      "aesthetic_takeaway": "借用精品冷萃与护肤精华瓶的克制语言，重塑新一代无糖冷泡茶的货架尊贵感。",
+      "anti_pattern_avoided": "避免繁复花哨标签挡住茶汤本身通透色泽。"
+    }
+  ]
+}

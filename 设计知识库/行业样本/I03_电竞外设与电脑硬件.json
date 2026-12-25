@@ -1,0 +1,2096 @@
+{
+  "industry_id": "I03",
+  "industry_name": "电竞外设与电脑硬件",
+  "industry_name_en": "Gaming Peripherals & PC Hardware",
+  "sector": "消费电子与科技硬件",
+  "plugin_category_mapping": "gaming",
+  "sample_count": 50,
+  "industry_aesthetic_dna": {
+    "dominant_styles": [
+      "暗夜克制电竞建筑风",
+      "无塑环保极简办公硬件风",
+      "重工机甲与铝厂极客风",
+      "复古桌面生活美学风",
+      "艺术家联名插画潮玩风",
+      "硬核模块化工程工具箱风",
+      "生物基环保再生硬件风"
+    ],
+    "signature_palettes": [
+      {
+        "name": "暗夜竞技炭黑",
+        "ground": "#121316",
+        "secondary": "#24272D",
+        "accent": "#00B8FC",
+        "ink": "#F2F4F7",
+        "usage_ratio": "68:20:6:6"
+      },
+      {
+        "name": "雷蛇黑绿标志盘",
+        "ground": "#0F1011",
+        "secondary": "#222427",
+        "accent": "#44D62C",
+        "ink": "#F4F5F2",
+        "usage_ratio": "70:18:6:6"
+      },
+      {
+        "name": "稻壳竹纤原生环保色",
+        "ground": "#D6CBB8",
+        "secondary": "#B6A891",
+        "accent": "#2C3E35",
+        "ink": "#1E1C19",
+        "usage_ratio": "72:16:6:6"
+      },
+      {
+        "name": "铝厂极简冷灰白",
+        "ground": "#F2F2EF",
+        "secondary": "#D4D6DA",
+        "accent": "#18191C",
+        "ink": "#18191C",
+        "usage_ratio": "72:16:6:6"
+      },
+      {
+        "name": "复古桌面奶油杏橙",
+        "ground": "#F1EAE0",
+        "secondary": "#2D3142",
+        "accent": "#EE6C4D",
+        "ink": "#1E202B",
+        "usage_ratio": "64:22:8:6"
+      }
+    ],
+    "typography_system": {
+      "cjk_display": "汉仪旗黑 / 思源黑体 Heavy / 阿里妈妈方圆体（结构硬朗、几何利落）",
+      "latin_display": "DIN Pro / Rajdhani / Eurostile / Space Grotesk / 等宽编码体",
+      "body": "Inter Regular / Roboto Mono / 思源黑体 Regular",
+      "scale_ratio": "1 : 0.45 : 0.25（型号主标 : 轴体/传感器卖点 : 规格合规）",
+      "tracking_rule": "机甲/竞技大写副标 +0.08em 至 +0.16em；主型号 -0.01em 至 +0.02em"
+    },
+    "grid_and_whitespace": {
+      "recommended_grid": "斜向动势切分网格 / 精密工具箱BOM模块网格",
+      "margin_pct": 8,
+      "whitespace_pct_range": [
+        42,
+        66
+      ],
+      "focal_area_pct": 38
+    },
+    "box_structures": [
+      "厚重硬壳防撞飞行箱/铝箱礼盒（Angry Miao 基准）",
+      "双层磁吸翻盖书型盒 + 精密发泡/纸塑内胆",
+      "外箱变形功能复用盒（包装变鼠标垫/笔记本支架/理线盒）",
+      "蛋糕盒分层揭盖宝箱结构（Xbox Series X）",
+      "稻壳/竹纤维模压一体环保笔记本包装（Gigabyte / Lenovo）",
+      "FSC原色牛皮纸防震瓦楞自锁盒（Razer / Dell）",
+      "艺术插画套封 + 内层极简哑光黑硬盒（NuPhy / Finalmouse）",
+      "工程师模块化独立零件分舱箱（Wooting / Keychron）"
+    ],
+    "craft_finishes": [
+      "哑黑防刮特种纸 + 局部光油UV凸显RGB光效或键帽高光",
+      "生物基稻壳/竹浆/100%非复合纸浆模塑缓冲",
+      "精密激光切口模压高密海绵/EPE替换为可回收纤维",
+      "低卤金属冷烫/镭射微线点缀（拒绝廉价满版彩虹膜）",
+      "高对比专色丝印（仅5-8%品牌强调色）",
+      "盲压击凸键盘配列线稿/品牌图腾",
+      "纸质提手与无胶水插舌锁扣结构",
+      "可拆卸防尘罩与磁吸配件分层盒"
+    ],
+    "compliance_icons": [
+      "8K Hz / 无线低延迟 / 蓝牙多模图标",
+      "Mac / Windows / Linux / PS5 / Xbox 兼容标",
+      "CE / FCC / RoHS / WEEE / 3C 认证",
+      "FSC 环保纸张 / 生物降解材质标",
+      "电池容量 / USB-C / 快充合规标",
+      "人体工学 / 轻量化克重（如 49g / 58g）清晰徽记",
+      "轴体类型色点标（红/茶/青/磁轴/光轴）",
+      "回收垃圾分类指引标识"
+    ],
+    "anti_patterns": [
+      "过度廉价的红黑爆炸火焰与彩虹RGB假光污染背景",
+      "满屏堆砌15+个性能徽章贴纸与粗俗促销大字报",
+      "高光覆膜塑料壳 + 难拆热封硬质吸塑罩",
+      "大件笔记本/主机依然大量使用难降解EPS白泡沫",
+      "忽略不同SKU配列/轴体区分导致仓库与用户拿错",
+      "键帽与配件散装于普通薄透明塑料袋中毫无仪式感",
+      "字体混用尖锐哥特体、毛笔字与未来科技体超过三种"
+    ],
+    "prompt_keywords_zh": [
+      "暗夜极简电竞外设包装",
+      "克制黑底荧光微光点缀",
+      "客制化机械键盘精装礼盒",
+      "硬壳铝合金工具箱开箱",
+      "局部UV键帽与金属反光",
+      "竹纤维稻壳环保笔记本包装",
+      "模块化工整配件分舱",
+      "等宽工程编号排版",
+      "复古奶油系桌面外设礼盒",
+      "高级哑光防刮特种纸",
+      "精密影棚轮廓光",
+      "留白克制的现代硬件美学"
+    ],
+    "prompt_keywords_en": [
+      "minimalist dark esports peripheral packaging",
+      "matte black box with subtle neon accent",
+      "custom mechanical keyboard luxury rigid box",
+      "industrial aluminum flight-case unboxing",
+      "spot UV glossy keycaps and metallic edge",
+      "biodegradable bamboo and rice-husk laptop packaging",
+      "modular organized accessory compartments",
+      "monospaced technical spec typography",
+      "retro cream desk-setup peripheral gift box",
+      "anti-scratch matte specialty paperboard",
+      "dramatic rim studio lighting",
+      "clean architectural hardware aesthetic"
+    ]
+  },
+  "samples": [
+    {
+      "id": "I03-001",
+      "rank": 1,
+      "project_name": "Logitech G Gaming Peripherals Packaging Architecture",
+      "brand": "Logitech G",
+      "studio_or_designer": "Logitech Design Americas",
+      "source_platform": "iF Design Award",
+      "year_or_award": "iF Design Award Winner",
+      "region": "美国/瑞士",
+      "box_structure": "统一体系暗黑硬质抽屉/天地盖包装系统",
+      "style_archetype": "暗夜克制电竞建筑风",
+      "palette": {
+        "ground_hex": "#121316",
+        "secondary_hex": "#252830",
+        "accent_hex": "#00B8FC",
+        "ink_hex": "#F4F6F8",
+        "ratio": "70:18:6:6"
+      },
+      "typography": {
+        "hierarchy": "左上白色G标 / 居中超清晰产品实拍 / 底部精简型号",
+        "font_style": "Brown Pro / 现代几何无衬线",
+        "scale_ratio": "1:0.44:0.24"
+      },
+      "layout": {
+        "grid_type": "严格家族统一12列暗场网格",
+        "whitespace_pct": 52,
+        "focal_pct": 38,
+        "margin_pct": 8
+      },
+      "hero_visual": "漆黑哑面底衬托锐利产品光影与克制罗技G蓝点缀，兼顾专业竞技感与高端奢华感",
+      "craft_materials": [
+        "FSC认证哑光黑卡",
+        "局部高光UV产品与灯效",
+        "纸质悬挂扣",
+        "零塑料模压内胆"
+      ],
+      "aesthetic_takeaway": "成功把大众电竞外设从“网吧廉价光污染”升级为“统一秩序感专业竞技实验室”语言。",
+      "anti_pattern_avoided": "避免火焰、闪电与过度夸张的刺眼满版RGB彩虹渐变背景。"
+    },
+    {
+      "id": "I03-002",
+      "rank": 2,
+      "project_name": "Xbox Series X and S Luxury Treasure-Chest Packaging",
+      "brand": "Xbox / Microsoft",
+      "studio_or_designer": "Ten Gun Design",
+      "source_platform": "Packaging of the World",
+      "year_or_award": "POTW Featured / 行业标杆",
+      "region": "美国",
+      "box_structure": "蛋糕盒分层掀开式“宝箱”礼盒",
+      "style_archetype": "暗夜克制电竞建筑风",
+      "palette": {
+        "ground_hex": "#101214",
+        "secondary_hex": "#262B30",
+        "accent_hex": "#107C10",
+        "ink_hex": "#FFFFFF",
+        "ratio": "68:20:6:6"
+      },
+      "typography": {
+        "hierarchy": "揭开内腰封“Power Your Dreams”居中叙事",
+        "font_style": "Segoe Pro 几何无衬线",
+        "scale_ratio": "1:0.48:0.26"
+      },
+      "layout": {
+        "grid_type": "仪式感中心揭幕构图",
+        "whitespace_pct": 54,
+        "focal_pct": 38,
+        "margin_pct": 9
+      },
+      "hero_visual": "摒弃传统插顶开箱，掀开顶盖瞬间机身由黑色防尘纸包裹静置中央，如开启珍宝匣",
+      "craft_materials": [
+        "高强双层瓦楞彩箱",
+        "哑黑耐划膜",
+        "环保模压纸浆护角",
+        "无障碍易拆纸拉带"
+      ],
+      "aesthetic_takeaway": "次世代主机把“从箱中拽出重机器”的狼狈动作重塑为庄重缓启的“宝盒揭幕仪式”。",
+      "anti_pattern_avoided": "避免老式泡沫塑料双夹板导致白色泡沫屑飞溅。"
+    },
+    {
+      "id": "I03-003",
+      "rank": 3,
+      "project_name": "Gigabyte Rice Husks Biodegradable Hardware Packaging",
+      "brand": "Gigabyte",
+      "studio_or_designer": "Gigabyte Technology Design Team",
+      "source_platform": "iF Design Award",
+      "year_or_award": "iF Design Award Winner",
+      "region": "中国台湾",
+      "box_structure": "稻壳生物基纤维模压一体内托+外箱",
+      "style_archetype": "生物基环保再生硬件风",
+      "palette": {
+        "ground_hex": "#D4C6AC",
+        "secondary_hex": "#A99B83",
+        "accent_hex": "#2B3A32",
+        "ink_hex": "#1C1A16",
+        "ratio": "72:16:6:6"
+      },
+      "typography": {
+        "hierarchy": "单色环保符号与极简结构导引",
+        "font_style": "清晰无衬线工程体",
+        "scale_ratio": "1:0.46:0.24"
+      },
+      "layout": {
+        "grid_type": "功能分格环保结构网格",
+        "whitespace_pct": 58,
+        "focal_pct": 32,
+        "margin_pct": 8
+      },
+      "hero_visual": "采用农业废弃稻壳制成可生物降解缓冲外壳，天然浅褐纤维颗粒散发独特有机质感",
+      "craft_materials": [
+        "稻壳生物基模压材料",
+        "100%可降解",
+        "无胶水一体嵌套",
+        "单色大豆油墨"
+      ],
+      "aesthetic_takeaway": "用农业废料（稻壳）替换PC硬件高耗能塑料缓冲，兼具硬核科技与循环经济深度。",
+      "anti_pattern_avoided": "避免主板/笔记本运输箱普遍使用的不可回收珍珠棉。"
+    },
+    {
+      "id": "I03-004",
+      "rank": 4,
+      "project_name": "Acer PureForm Mouse Eco-Friendly Molded-Pulp Packaging",
+      "brand": "Acer",
+      "studio_or_designer": "Acer Inc. Design Team",
+      "source_platform": "iF Design Award",
+      "year_or_award": "iF Design Award Winner",
+      "region": "中国台湾",
+      "box_structure": "全模压纸浆一体化结构鼠标盒",
+      "style_archetype": "无塑环保极简办公硬件风",
+      "palette": {
+        "ground_hex": "#DDD6C8",
+        "secondary_hex": "#B9B0A0",
+        "accent_hex": "#83B81A",
+        "ink_hex": "#211E1A",
+        "ratio": "74:16:5:5"
+      },
+      "typography": {
+        "hierarchy": "极简压凹纹理 / 侧封环保标签",
+        "font_style": "现代几何无衬线",
+        "scale_ratio": "1:0.44:0.24"
+      },
+      "layout": {
+        "grid_type": "雕塑凹槽单主体构图",
+        "whitespace_pct": 64,
+        "focal_pct": 30,
+        "margin_pct": 9
+      },
+      "hero_visual": "以单一模压纸浆托盘精准容纳鼠标本体、电池与接收器，彻底淘汰吸塑塑料罩",
+      "craft_materials": [
+        "100%再生模压纸浆",
+        "零塑料零胶水",
+        "精密凹槽公差",
+        "最小化油墨封腰"
+      ],
+      "aesthetic_takeaway": "证明百元级无线鼠标同样能拥有如艺术品般的环保无塑开箱质感。",
+      "anti_pattern_avoided": "避免传统割手热压PVC透明吸塑挂卡。"
+    },
+    {
+      "id": "I03-005",
+      "rank": 5,
+      "project_name": "One Lenovo Bamboo Cushion Sustainable PC Packaging",
+      "brand": "Lenovo",
+      "studio_or_designer": "Lenovo Design Innovation Team",
+      "source_platform": "iF Design Award",
+      "year_or_award": "iF Design Award Winner",
+      "region": "中国",
+      "box_structure": "快速可再生竹纤维缓冲瓦楞笔记本箱",
+      "style_archetype": "生物基环保再生硬件风",
+      "palette": {
+        "ground_hex": "#CFC4B1",
+        "secondary_hex": "#1B1B1D",
+        "accent_hex": "#E2231A",
+        "ink_hex": "#191816",
+        "ratio": "70:18:6:6"
+      },
+      "typography": {
+        "hierarchy": "经典联想红方标 / 清晰环保循环图标",
+        "font_style": "现代无衬线体",
+        "scale_ratio": "1:0.45:0.24"
+      },
+      "layout": {
+        "grid_type": "统一跨系列简洁网格",
+        "whitespace_pct": 60,
+        "focal_pct": 30,
+        "margin_pct": 9
+      },
+      "hero_visual": "以100%可生物降解竹纤维替代EPE泡沫，全面统一全球商用与消费笔记本包装语言",
+      "craft_materials": [
+        "可再生竹纤维缓冲垫",
+        "FSC瓦楞外箱",
+        "缩小物流体积",
+        "低耗墨单/双色印"
+      ],
+      "aesthetic_takeaway": "大规模PC制造商通过“全产品线材料标准化”，实现美学一致性与惊人年度减塑量。",
+      "anti_pattern_avoided": "避免高体积EPE发泡塑料与多品牌杂乱视觉。"
+    },
+    {
+      "id": "I03-006",
+      "rank": 6,
+      "project_name": "Dell Premium 2030 Fiber-Based & Multipack Packaging",
+      "brand": "Dell",
+      "studio_or_designer": "Dell Experience Design Group",
+      "source_platform": "iF Design Award",
+      "year_or_award": "iF Design Award Winner",
+      "region": "美国",
+      "box_structure": "100%再生纤维礼盒 / 多机集成减重运输箱",
+      "style_archetype": "无塑环保极简办公硬件风",
+      "palette": {
+        "ground_hex": "#E8E6E0",
+        "secondary_hex": "#C8C5BC",
+        "accent_hex": "#007DB8",
+        "ink_hex": "#1A1C1E",
+        "ratio": "74:16:5:5"
+      },
+      "typography": {
+        "hierarchy": "极简压凹Dell标识 / 清晰开箱动线箭头",
+        "font_style": "Roboto / Dell定制无衬线",
+        "scale_ratio": "1:0.44:0.22"
+      },
+      "layout": {
+        "grid_type": "精密工业建筑对称网格",
+        "whitespace_pct": 64,
+        "focal_pct": 28,
+        "margin_pct": 10
+      },
+      "hero_visual": "将回收海洋塑料与竹浆纤维转化为极简优雅XPS礼盒，商用多机包装更减重38%",
+      "craft_materials": [
+        "100%再生与可再生植物纤维",
+        "竹浆模压托盘",
+        "纸质易撕拉带",
+        "零塑料内袋"
+      ],
+      "aesthetic_takeaway": "兼顾极致商务美感与规模物流工程效率，重新定义现代PC行业环保标准。",
+      "anti_pattern_avoided": "避免臃肿多余双层牛皮纸套箱及塑料防静电袋。"
+    },
+    {
+      "id": "I03-007",
+      "rank": 7,
+      "project_name": "Alienware Area-51 Gaming Laptop Packaging",
+      "brand": "Alienware / Dell",
+      "studio_or_designer": "Dell Experience Design Group",
+      "source_platform": "iF Design Award / Pentawards",
+      "year_or_award": "iF Winner & Pentawards Shortlist",
+      "region": "美国",
+      "box_structure": "未来科幻楔形磁吸精装大箱",
+      "style_archetype": "重工机甲与铝厂极客风",
+      "palette": {
+        "ground_hex": "#16181E",
+        "secondary_hex": "#EAECEF",
+        "accent_hex": "#00D4FF",
+        "ink_hex": "#F4F6F8",
+        "ratio": "64:24:6:6"
+      },
+      "typography": {
+        "hierarchy": "外星人图腾微压凸 / 科幻等宽字",
+        "font_style": "未来几何定制体",
+        "scale_ratio": "1:0.46:0.24"
+      },
+      "layout": {
+        "grid_type": "科幻太空舱对称轴线网格",
+        "whitespace_pct": 54,
+        "focal_pct": 36,
+        "margin_pct": 9
+      },
+      "hero_visual": "高辨识外星人几何轮廓与干净冷白/深黑双色调呼应Legend设计语言，庄重且极具未来感",
+      "craft_materials": [
+        "高强瓦楞裱哑面特种纸",
+        "精密模压纸浆护架",
+        "外星人徽章微压凸",
+        "独立线缆暗格"
+      ],
+      "aesthetic_takeaway": "用克制的黑白科技对比替代廉价霓虹涂鸦，打造高端旗舰电竞堡垒感。",
+      "anti_pattern_avoided": "避免土味赛博荧光色块与廉价塑料提手。"
+    },
+    {
+      "id": "I03-008",
+      "rank": 8,
+      "project_name": "ASUS ExpertBook B9 Stand-Convertible Eco Packaging",
+      "brand": "ASUS",
+      "studio_or_designer": "ASUSTek Design Center",
+      "source_platform": "iF Design Award",
+      "year_or_award": "iF Design Award Winner",
+      "region": "中国台湾",
+      "box_structure": "掀盖抬升式笔记本盒 + 配件盒可变身散热支架",
+      "style_archetype": "无塑环保极简办公硬件风",
+      "palette": {
+        "ground_hex": "#1A1D24",
+        "secondary_hex": "#C8BEB0",
+        "accent_hex": "#8D7B68",
+        "ink_hex": "#F4F3EF",
+        "ratio": "66:22:6:6"
+      },
+      "typography": {
+        "hierarchy": "金色细腻字标 / 内页环保复用图解",
+        "font_style": "人文几何无衬线",
+        "scale_ratio": "1:0.44:0.24"
+      },
+      "layout": {
+        "grid_type": "多功能结构转化图解网格",
+        "whitespace_pct": 58,
+        "focal_pct": 32,
+        "margin_pct": 9
+      },
+      "hero_visual": "掀开外盖瞬间电脑随机关微微抬升，小配件盒沿折痕折叠即可变身人体工学笔记本支架",
+      "craft_materials": [
+        "100%FSC可回收纸板",
+        "联动抬升纸结构",
+        "可变支架配件盒",
+        "无毒大豆油墨"
+      ],
+      "aesthetic_takeaway": "让“开箱小配件盒”延续为办公桌上的长期支架，是极具智慧的零浪费设计。",
+      "anti_pattern_avoided": "避免小纸盒拆出充电器后即刻被扔进垃圾桶。"
+    },
+    {
+      "id": "I03-009",
+      "rank": 9,
+      "project_name": "Glorious Gaming Illustrated Brand Packaging",
+      "brand": "Glorious Gaming",
+      "studio_or_designer": "Glorious Brand Studio",
+      "source_platform": "Packaging of the World",
+      "year_or_award": "Packaging of the World Featured",
+      "region": "美国",
+      "box_structure": "高质感插画套封硬质磁吸盒",
+      "style_archetype": "艺术家联名插画潮玩风",
+      "palette": {
+        "ground_hex": "#1B1B1D",
+        "secondary_hex": "#F4EFE6",
+        "accent_hex": "#FF6A00",
+        "ink_hex": "#F5F3EE",
+        "ratio": "58:26:10:6"
+      },
+      "typography": {
+        "hierarchy": "复古美学粗标 / 细腻插画主视觉",
+        "font_style": "现代复古无衬线",
+        "scale_ratio": "1:0.48:0.24"
+      },
+      "layout": {
+        "grid_type": "杂志艺术画册构图",
+        "whitespace_pct": 46,
+        "focal_pct": 44,
+        "margin_pct": 8
+      },
+      "hero_visual": "果断告别电竞行业陈旧的侵略性霓虹光，以精良插画与留白传递高端品位与玩家文化",
+      "craft_materials": [
+        "哑光特种铜版套封",
+        "局部UV产品高光",
+        "专色橙内衬点缀",
+        "厚实磁吸内盒"
+      ],
+      "aesthetic_takeaway": "在高度同质化的黑绿/黑红电竞货架上，精致插画美学能瞬间形成降维打击。",
+      "anti_pattern_avoided": "避免千篇一律的高饱和激光闪电与侵略性机甲字体。"
+    },
+    {
+      "id": "I03-010",
+      "rank": 10,
+      "project_name": "SCUF Gaming Rebrand & Pro Controller Packaging",
+      "brand": "SCUF Gaming",
+      "studio_or_designer": "Interstate",
+      "source_platform": "World Brand Design Society",
+      "year_or_award": "WBDS Featured",
+      "region": "美国/英国",
+      "box_structure": "暗夜竞技硬质天地盖 + 精密海绵/纤维内舱",
+      "style_archetype": "暗夜克制电竞建筑风",
+      "palette": {
+        "ground_hex": "#121315",
+        "secondary_hex": "#2A2C30",
+        "accent_hex": "#F26522",
+        "ink_hex": "#FFFFFF",
+        "ratio": "68:20:6:6"
+      },
+      "typography": {
+        "hierarchy": "锐利斜切SCUF新标 / 清晰性能指标行",
+        "font_style": "强力竞技定制无衬线",
+        "scale_ratio": "1:0.46:0.24"
+      },
+      "layout": {
+        "grid_type": "斜向动势速度网格",
+        "whitespace_pct": 50,
+        "focal_pct": 38,
+        "margin_pct": 8
+      },
+      "hero_visual": "深灰哑面配高对比亮橙细线与精密背键特写，传达如F1赛车部件般的专业竞技身价",
+      "craft_materials": [
+        "哑黑特种包纸",
+        "局部光油UV突出握把纹理",
+        "专色橙边线",
+        "精密分层内胆"
+      ],
+      "aesthetic_takeaway": "高端定制手柄包装应该对标“专业赛车头盔与运动器材”，而非儿童玩具。",
+      "anti_pattern_avoided": "避免杂乱游戏角色截图堆砌覆盖手柄工程结构。"
+    },
+    {
+      "id": "I03-011",
+      "rank": 11,
+      "project_name": "Preyon Gaming Gear 30-SKU Unified Packaging System",
+      "brand": "Preyon",
+      "studio_or_designer": "Preyon Design Studio",
+      "source_platform": "World Brand Design Society",
+      "year_or_award": "WBDS Featured",
+      "region": "波兰",
+      "box_structure": "跨30+ SKU统一家族式外设硬盒系统",
+      "style_archetype": "暗夜克制电竞建筑风",
+      "palette": {
+        "ground_hex": "#141518",
+        "secondary_hex": "#2A2D34",
+        "accent_hex": "#D92332",
+        "ink_hex": "#F4F5F7",
+        "ratio": "68:20:6:6"
+      },
+      "typography": {
+        "hierarchy": "一致底部型号带 / 高辨识红线徽章",
+        "font_style": "硬朗现代无衬线",
+        "scale_ratio": "1:0.46:0.24"
+      },
+      "layout": {
+        "grid_type": "多SKU零售阵列统一网格",
+        "whitespace_pct": 48,
+        "focal_pct": 38,
+        "margin_pct": 7
+      },
+      "hero_visual": "从鼠标、键盘到耳机与麦克风全系采用统一视觉语法与红黑比例，极具货架统治力",
+      "craft_materials": [
+        "高挺度哑黑卡纸",
+        "红专色视觉锚条",
+        "局部UV亮面",
+        "统一环保内托"
+      ],
+      "aesthetic_takeaway": "新锐外设品牌搭建全线矩阵时，一套严谨可复用的比例网格胜过十个孤立花哨单品。",
+      "anti_pattern_avoided": "避免外设全家桶摆在一起毫无品牌家族辨识度。"
+    },
+    {
+      "id": "I03-012",
+      "rank": 12,
+      "project_name": "Logitech Gaming Mouse-to-Mousepad Concept Packaging",
+      "brand": "Logitech (Concept)",
+      "studio_or_designer": "Independent Designer (POTW)",
+      "source_platform": "Packaging of the World",
+      "year_or_award": "POTW Featured Eco Concept",
+      "region": "国际",
+      "box_structure": "展开即变鼠标垫的一体环保折盒",
+      "style_archetype": "无塑环保极简办公硬件风",
+      "palette": {
+        "ground_hex": "#26282B",
+        "secondary_hex": "#C8BFA8",
+        "accent_hex": "#00B8FC",
+        "ink_hex": "#F2F4F6",
+        "ratio": "66:22:6:6"
+      },
+      "typography": {
+        "hierarchy": "极简线稿指引裁切线 / 角落品牌标",
+        "font_style": "简洁几何无衬线",
+        "scale_ratio": "1:0.44:0.22"
+      },
+      "layout": {
+        "grid_type": "平面展开功能转换网格",
+        "whitespace_pct": 58,
+        "focal_pct": 32,
+        "margin_pct": 8
+      },
+      "hero_visual": "外盒底面覆以平滑耐磨微纹理层，沿着虚线展开即可直接充当临时便携鼠标垫使用",
+      "craft_materials": [
+        "再生牛皮灰板纸",
+        "耐磨低摩擦水性涂层",
+        "大豆油墨印刷",
+        "无塑卡扣"
+      ],
+      "aesthetic_takeaway": "极具启发性的二次生命包装概念——拆完即用，延长包装生命周期与品牌好感。",
+      "anti_pattern_avoided": "避免使用无法复用且极难拆解的一次性硬塑泡壳。"
+    },
+    {
+      "id": "I03-013",
+      "rank": 13,
+      "project_name": "Wacom Intuos Pro Paper Edition Book-Style Packaging",
+      "brand": "Wacom",
+      "studio_or_designer": "Wacom Design Team",
+      "source_platform": "iF Design Award",
+      "year_or_award": "iF Design Award Winner",
+      "region": "日本",
+      "box_structure": "双开精装画册书本式结构礼盒",
+      "style_archetype": "艺术家联名插画潮玩风",
+      "palette": {
+        "ground_hex": "#1B1B1D",
+        "secondary_hex": "#F4F1EA",
+        "accent_hex": "#E04A3A",
+        "ink_hex": "#F4F2EE",
+        "ratio": "56:32:6:6"
+      },
+      "typography": {
+        "hierarchy": "左右分栏（数字暗面/纸本亮面）对比排版",
+        "font_style": "人文现代无衬线",
+        "scale_ratio": "1:0.45:0.24"
+      },
+      "layout": {
+        "grid_type": "双联书页对照构图",
+        "whitespace_pct": 54,
+        "focal_pct": 36,
+        "margin_pct": 9
+      },
+      "hero_visual": "以双开书本隐喻数位板兼顾“手绘纸稿”与“数字创作”双工作流，结构巧妙极富诗意",
+      "craft_materials": [
+        "未涂布艺术棉纸",
+        "哑黑特种卡纸",
+        "双层精密纸托盘",
+        "艺术手绘线稿插画"
+      ],
+      "aesthetic_takeaway": "用盒型本身的左右双区直接叙事产品核心功能（Analog + Digital），堪称教科书级。",
+      "anti_pattern_avoided": "避免冰冷枯燥的纯办公耗材风普通瓦楞盒。"
+    },
+    {
+      "id": "I03-014",
+      "rank": 14,
+      "project_name": "Microsoft Surface Copilot+ PC Fiber Packaging",
+      "brand": "Microsoft",
+      "studio_or_designer": "Microsoft Surface Design Team",
+      "source_platform": "iF Design Award",
+      "year_or_award": "2024 iF Design Award Winner",
+      "region": "美国",
+      "box_structure": "100%无塑超薄阻尼天地盖 + 无障碍易开环",
+      "style_archetype": "无塑环保极简办公硬件风",
+      "palette": {
+        "ground_hex": "#F6F6F4",
+        "secondary_hex": "#DFE2E6",
+        "accent_hex": "#0078D4",
+        "ink_hex": "#1C1E21",
+        "ratio": "76:14:4:6"
+      },
+      "typography": {
+        "hierarchy": "极简留白正面 / 侧面清晰型号",
+        "font_style": "Segoe UI Variable",
+        "scale_ratio": "1:0.42:0.22"
+      },
+      "layout": {
+        "grid_type": "绝对冷静微软居中网格",
+        "whitespace_pct": 68,
+        "focal_pct": 26,
+        "margin_pct": 11
+      },
+      "hero_visual": "高比例回收木纤维纸盒配备贴心无障碍指环拉带，兼顾极致静奢美感与残障友好开启体验",
+      "craft_materials": [
+        "100%无塑FSC纤维",
+        "无障碍大尺寸易拉纸环",
+        "精密模压护角",
+        "水性环保油墨"
+      ],
+      "aesthetic_takeaway": "大厂极简包装的下一个高地是“包容性开箱（Accessible Unboxing）”，细节见温度。",
+      "anti_pattern_avoided": "避免过度紧凑阻尼导致手部力量弱的用户无法单手开启。"
+    },
+    {
+      "id": "I03-015",
+      "rank": 15,
+      "project_name": "Angry Miao CYBERBOARD / AM Infinity Hard-Case Packaging",
+      "brand": "Angry Miao (怒喵)",
+      "studio_or_designer": "Angry Miao Design Studio",
+      "source_platform": "ZCOOL 站酷 / Red Dot / Community Iconic",
+      "year_or_award": "2022-2025 客制化顶奢开箱标杆",
+      "region": "中国",
+      "box_structure": "重型定制铝合金/高强硬壳手提飞行箱",
+      "style_archetype": "重工机甲与铝厂极客风",
+      "palette": {
+        "ground_hex": "#161719",
+        "secondary_hex": "#8A8E94",
+        "accent_hex": "#FF4500",
+        "ink_hex": "#F2F4F7",
+        "ratio": "62:26:6:6"
+      },
+      "typography": {
+        "hierarchy": "激光雕刻工程编号 / 警戒斜纹微点缀",
+        "font_style": "硬核工业等宽体",
+        "scale_ratio": "1:0.46:0.24"
+      },
+      "layout": {
+        "grid_type": "军工器材箱对称精密网格",
+        "whitespace_pct": 44,
+        "focal_pct": 42,
+        "margin_pct": 8
+      },
+      "hero_visual": "彻底抛弃纸盒，以防撞金属手提箱与精准定制发泡内舱封装键盘与鼠标，如科幻特工武器箱",
+      "craft_materials": [
+        "阳极氧化铝合金/ABS硬壳",
+        "精密CNC泡棉内衬",
+        "金属锁扣与铭牌",
+        "永久复用收纳箱"
+      ],
+      "aesthetic_takeaway": "把高客单价客制化硬件的开箱情绪价值拉到天花板，硬壳箱本身即极客桌面图腾。",
+      "anti_pattern_avoided": "避免售价数千元的客制化键盘仍使用普通黄色瓦楞纸邮寄盒。"
+    },
+    {
+      "id": "I03-016",
+      "rank": 16,
+      "project_name": "Razer Go Green FSC Plastic-Free Peripheral Packaging",
+      "brand": "Razer (雷蛇)",
+      "studio_or_designer": "Razer Industrial Design Team",
+      "source_platform": "Industry Sustainability Benchmark",
+      "year_or_award": "2022-2025 电竞环保转型标杆",
+      "region": "新加坡/美国",
+      "box_structure": "FSC认证无塑黑绿纸盒 + 瓦楞纸防撞内衬",
+      "style_archetype": "雷蛇黑绿标志盘",
+      "palette": {
+        "ground_hex": "#0F1011",
+        "secondary_hex": "#222427",
+        "accent_hex": "#44D62C",
+        "ink_hex": "#F4F5F2",
+        "ratio": "70:18:6:6"
+      },
+      "typography": {
+        "hierarchy": "经典三头蛇绿标 / 底部清晰参数栏",
+        "font_style": "Razer F5 定制几何无衬线",
+        "scale_ratio": "1:0.45:0.24"
+      },
+      "layout": {
+        "grid_type": "经典暗黑硬核对称网格",
+        "whitespace_pct": 48,
+        "focal_pct": 40,
+        "margin_pct": 8
+      },
+      "hero_visual": "全线淘汰传统塑料内衬，以全FSC纸浆与瓦楞纸结构守住标志黑绿酷感与极致环保承诺",
+      "craft_materials": [
+        "FSC认证黑卡纸",
+        "大豆基油墨",
+        "瓦楞纸替代塑料托盘",
+        "克制雷蛇绿专色"
+      ],
+      "aesthetic_takeaway": "保持经典品牌符号（黑+毒液绿）同时全面完成去塑料化，是最具示范性的大厂进化。",
+      "anti_pattern_avoided": "避免环保改造时放弃暗黑酷感直接变成粗糙廉价牛皮纸盒。"
+    },
+    {
+      "id": "I03-017",
+      "rank": 17,
+      "project_name": "NuPhy Air / Halo Illustrated Sleeve Keyboard Packaging",
+      "brand": "NuPhy",
+      "studio_or_designer": "NuPhy Visual Studio",
+      "source_platform": "Behance / ZCOOL 站酷",
+      "year_or_award": "2023-2024 桌面美学爆款标杆",
+      "region": "中国",
+      "box_structure": "艺术插画滑套 + 极简内盒 + 定制防尘罩",
+      "style_archetype": "复古桌面生活美学风",
+      "palette": {
+        "ground_hex": "#F1EAE0",
+        "secondary_hex": "#2D3142",
+        "accent_hex": "#EE6C4D",
+        "ink_hex": "#1E202B",
+        "ratio": "64:22:8:6"
+      },
+      "typography": {
+        "hierarchy": "玩味几何字体 + 精致日系/欧美风插画",
+        "font_style": "复古现代混排无衬线",
+        "scale_ratio": "1:0.48:0.24"
+      },
+      "layout": {
+        "grid_type": "生活杂志插画封面网格",
+        "whitespace_pct": 46,
+        "focal_pct": 44,
+        "margin_pct": 8
+      },
+      "hero_visual": "将冰冷键盘外包装化为充满治愈感的动漫/潮流艺术画册，配件如替补键帽与拔轴器整洁陈列",
+      "craft_materials": [
+        "哑光艺术滑套纸",
+        "专色珊瑚橙/薄荷绿印刷",
+        "PET半透明防尘罩",
+        "独立小配件收纳格"
+      ],
+      "aesthetic_takeaway": "精准踩中Instagram与小红书桌面搭子（Desk Setup）审美风口，包装出片率极高。",
+      "anti_pattern_avoided": "避免沉闷老气的传统IT卖场白底黑字键盘包装。"
+    },
+    {
+      "id": "I03-018",
+      "rank": 18,
+      "project_name": "Lofree Flow / 1% Retro Aesthetic Keyboard Packaging",
+      "brand": "Lofree (洛斐)",
+      "studio_or_designer": "Lofree Design Lab",
+      "source_platform": "ZCOOL 站酷 / Red Dot",
+      "year_or_award": "2023-2024 站酷精选/红点设计系",
+      "region": "中国",
+      "box_structure": "极简硬质礼盒 + 透明/磨砂视觉窗",
+      "style_archetype": "复古桌面生活美学风",
+      "palette": {
+        "ground_hex": "#EFEBE4",
+        "secondary_hex": "#CFC7BC",
+        "accent_hex": "#1E1E1E",
+        "ink_hex": "#1C1B19",
+        "ratio": "72:16:6:6"
+      },
+      "typography": {
+        "hierarchy": "克制细线压凹品牌标 / 诗意两平米理念",
+        "font_style": "优雅现代无衬线",
+        "scale_ratio": "1:0.42:0.22"
+      },
+      "layout": {
+        "grid_type": "极简留白画廊居中网格",
+        "whitespace_pct": 66,
+        "focal_pct": 28,
+        "margin_pct": 10
+      },
+      "hero_visual": "告别喧哗机械感，以温润暖灰与克制线条打造如设计师香薰礼盒般的温柔桌面礼物感",
+      "craft_materials": [
+        "细纹棉感特种纸",
+        "精密盲压轮廓",
+        "局部光油UV",
+        "双层防撞内托"
+      ],
+      "aesthetic_takeaway": "把机械键盘当作“2平方米桌面时尚单品”，成功破圈吸引大量女性与设计师群体。",
+      "anti_pattern_avoided": "避免粗犷厚重电竞黑盒劝退非游戏生活方式人群。"
+    },
+    {
+      "id": "I03-019",
+      "rank": 19,
+      "project_name": "IQUNIX Aluminum Art Minimalist Keyboard Box",
+      "brand": "IQUNIX (铝厂)",
+      "studio_or_designer": "IQUNIX Design Team",
+      "source_platform": "ZCOOL 站酷 / Behance",
+      "year_or_award": "2022-2024 铝制外设标杆",
+      "region": "中国",
+      "box_structure": "极简哑光硬质天地盖 + 高密精密内托",
+      "style_archetype": "铝厂极简冷灰白",
+      "palette": {
+        "ground_hex": "#F3F3F1",
+        "secondary_hex": "#D8DADE",
+        "accent_hex": "#222428",
+        "ink_hex": "#18191C",
+        "ratio": "72:16:6:6"
+      },
+      "typography": {
+        "hierarchy": "金属质感小标 / 背面清晰轴体与配列表",
+        "font_style": "几何冷静无衬线",
+        "scale_ratio": "1:0.42:0.22"
+      },
+      "layout": {
+        "grid_type": "精密工业建筑对称网格",
+        "whitespace_pct": 64,
+        "focal_pct": 28,
+        "margin_pct": 10
+      },
+      "hero_visual": "被誉为键盘界Apple式克制美学，厚实纸盒稳妥包裹沉重全铝机身，零多余装饰",
+      "craft_materials": [
+        "高克重灰板裱白卡",
+        "哑光微触感膜",
+        "金属银微烫Logo",
+        "精密定制防震内胆"
+      ],
+      "aesthetic_takeaway": "全铝CNC重工产品配最冷静的素白哑盒，反差凸显硬件本身如雕塑般的质感。",
+      "anti_pattern_avoided": "避免廉价透明塑料盖配大红促销标签。"
+    },
+    {
+      "id": "I03-020",
+      "rank": 20,
+      "project_name": "Keychron Q-Series Minimalist Line-Art Keyboard Packaging",
+      "brand": "Keychron",
+      "studio_or_designer": "Keychron Design Team",
+      "source_platform": "Behance / Community Benchmark",
+      "year_or_award": "2022-2024 全球客制化标杆",
+      "region": "中国香港",
+      "box_structure": "哑黑硬质天地盖 + 线稿阵列辨识包装",
+      "style_archetype": "暗夜克制电竞建筑风",
+      "palette": {
+        "ground_hex": "#161719",
+        "secondary_hex": "#2D3035",
+        "accent_hex": "#D4A373",
+        "ink_hex": "#F2F2F0",
+        "ratio": "70:18:6:6"
+      },
+      "typography": {
+        "hierarchy": "极简线稿配列俯视图 / 右下清晰型号与Mac标",
+        "font_style": "冷静几何无衬线",
+        "scale_ratio": "1:0.44:0.24"
+      },
+      "layout": {
+        "grid_type": "等距技术蓝图居中网格",
+        "whitespace_pct": 58,
+        "focal_pct": 34,
+        "margin_pct": 9
+      },
+      "hero_visual": "以细腻金属银/铜线稿直观勾勒65%/75%/TKL键位布局，跨数十款SKU依然清晰好辨识",
+      "craft_materials": [
+        "重磅哑黑特种纸",
+        "精密烫银线稿",
+        "独立工具配件盒（拔轴/内六角）",
+        "高密防护泡棉"
+      ],
+      "aesthetic_takeaway": "用极简俯视线稿解决“机械键盘多配列SKU难以一眼辨别”的核心零售痛点。",
+      "anti_pattern_avoided": "避免所有配列共用一张通用渲染图造成买错焦虑。"
+    },
+    {
+      "id": "I03-021",
+      "rank": 21,
+      "project_name": "Wooting 60HE / 80HE Modular Toolkit Packaging",
+      "brand": "Wooting",
+      "studio_or_designer": "Wooting Design Team",
+      "source_platform": "Community Iconic / Sustainable Tech",
+      "year_or_award": "2023-2024 磁轴电竞标杆",
+      "region": "荷兰",
+      "box_structure": "原色环保工程师工具箱式模块化折叠盒",
+      "style_archetype": "硬核模块化工程工具箱风",
+      "palette": {
+        "ground_hex": "#18181A",
+        "secondary_hex": "#C9B99B",
+        "accent_hex": "#F7B500",
+        "ink_hex": "#F4F4F2",
+        "ratio": "62:24:8:6"
+      },
+      "typography": {
+        "hierarchy": "标志黄黑工程警示条 / 等宽模块标签",
+        "font_style": "等宽技术体（Monospace）",
+        "scale_ratio": "1:0.46:0.24"
+      },
+      "layout": {
+        "grid_type": "模块化工具清单表格网格",
+        "whitespace_pct": 50,
+        "focal_pct": 38,
+        "margin_pct": 8
+      },
+      "hero_visual": "像一份诚实透明的工程师套件，PCB、金属外壳与编织线清晰分舱，配明黄拉带标志识别",
+      "craft_materials": [
+        "未漂白环保瓦楞纸",
+        "明黄织物拉带点缀",
+        "大豆油墨丝印",
+        "可拆解模块隔层"
+      ],
+      "aesthetic_takeaway": "将极客最爱的“DIY可维修与模组感”做到包装层，诚实感远胜虚浮奢华包装。",
+      "anti_pattern_avoided": "避免多余塑胶封膜与厚重无用的炫技礼盒外壳。"
+    },
+    {
+      "id": "I03-022",
+      "rank": 22,
+      "project_name": "Finalmouse Starlight-12 / UltralightX Collectible Drop Box",
+      "brand": "Finalmouse",
+      "studio_or_designer": "Finalmouse Art Direction",
+      "source_platform": "Behance / Streetwear Drop Benchmark",
+      "year_or_award": "2022-2024 收藏级鼠标标杆",
+      "region": "美国",
+      "box_structure": "限量艺术品典藏硬盒 + 烫金压纹密封封条",
+      "style_archetype": "艺术家联名插画潮玩风",
+      "palette": {
+        "ground_hex": "#121316",
+        "secondary_hex": "#2A2B32",
+        "accent_hex": "#C8A462",
+        "ink_hex": "#F2EFE8",
+        "ratio": "62:22:10:6"
+      },
+      "typography": {
+        "hierarchy": "神秘艺术图腾 + 极简限量编码",
+        "font_style": "古典衬线混排现代极细字",
+        "scale_ratio": "1:0.44:0.22"
+      },
+      "layout": {
+        "grid_type": "神话艺术画框居中构图",
+        "whitespace_pct": 48,
+        "focal_pct": 40,
+        "margin_pct": 9
+      },
+      "hero_visual": "将超轻镁合金/碳纤鼠标包装成如限量球鞋与潮流盲盒般的典藏艺术盒，极度推高二级收藏价值",
+      "craft_materials": [
+        "重磅艺术特种纸",
+        "立体烫金与击凸纹章",
+        "手工编号封条",
+        "定制丝绒内托"
+      ],
+      "aesthetic_takeaway": "把硬件包装转化为“潮流文化Drop藏品”，让消费者舍不得丢弃包装盒。",
+      "anti_pattern_avoided": "避免流水线化工业纸盒消解限量联名的稀缺感。"
+    },
+    {
+      "id": "I03-023",
+      "rank": 23,
+      "project_name": "Pulsar X2 / X2H Esports Magnetic-Flap Packaging",
+      "brand": "Pulsar Gaming Gears",
+      "studio_or_designer": "Pulsar Design Studio",
+      "source_platform": "Behance / Esports Benchmark",
+      "year_or_award": "2023-2024 轻量化电竞鼠标标杆",
+      "region": "韩国",
+      "box_structure": "极简黑白磁吸翻盖展示盒",
+      "style_archetype": "暗夜克制电竞建筑风",
+      "palette": {
+        "ground_hex": "#F5F5F4",
+        "secondary_hex": "#18191B",
+        "accent_hex": "#0066FF",
+        "ink_hex": "#141416",
+        "ratio": "68:20:6:6"
+      },
+      "typography": {
+        "hierarchy": "巨大极简克重/型号标识 / 清晰传感器图标",
+        "font_style": "现代动感几何无衬线",
+        "scale_ratio": "1:0.50:0.25"
+      },
+      "layout": {
+        "grid_type": "瑞士简洁对比网格",
+        "whitespace_pct": 58,
+        "focal_pct": 34,
+        "margin_pct": 8
+      },
+      "hero_visual": "极致锐利的白黑撞色与克制蓝线，翻开即可透过透明保护壳直观感受鼠标抓握比例",
+      "craft_materials": [
+        "哑光环保白/黑卡",
+        "磁吸翻盖展示窗",
+        "局部光油UV产品图",
+        "精简接收器小格"
+      ],
+      "aesthetic_takeaway": "职业电竞外设最讨喜的版式就是“干净、锋利、核心参数（克重/8K）一眼锁读”。",
+      "anti_pattern_avoided": "避免陈旧杂乱的金属拉丝底纹与过多荧光文字。"
+    },
+    {
+      "id": "I03-024",
+      "rank": 24,
+      "project_name": "SteelSeries Apex Pro / Aerox Esports Minimalist Box",
+      "brand": "SteelSeries",
+      "studio_or_designer": "SteelSeries Design Team",
+      "source_platform": "Red Dot / Industry Benchmark",
+      "year_or_award": "2022-2024 北欧电竞标杆",
+      "region": "丹麦",
+      "box_structure": "硬质扁平灰橙挂盒 + 精密内托",
+      "style_archetype": "暗夜克制电竞建筑风",
+      "palette": {
+        "ground_hex": "#212328",
+        "secondary_hex": "#3B3F47",
+        "accent_hex": "#FF5200",
+        "ink_hex": "#F5F6F8",
+        "ratio": "66:20:8:6"
+      },
+      "typography": {
+        "hierarchy": "顶部橙色SteelSeries微标 / 干净左侧产品图",
+        "font_style": "北欧锐利无衬线体",
+        "scale_ratio": "1:0.46:0.24"
+      },
+      "layout": {
+        "grid_type": "清爽北欧三分法零售网格",
+        "whitespace_pct": 50,
+        "focal_pct": 38,
+        "margin_pct": 8
+      },
+      "hero_visual": "将刺眼亮黑改为更柔和高级的深石板灰，仅以标志赛事橙细带锚定视觉重心",
+      "craft_materials": [
+        "FSC认证哑灰卡纸",
+        "局部UV亮面硬件细节",
+        "赛事橙专色条",
+        "全纸基环保内胆"
+      ],
+      "aesthetic_takeaway": "深石板灰比纯死黑更耐看、更显高级，且与高饱和活力橙形成完美冷暖平衡。",
+      "anti_pattern_avoided": "避免低成本死黑油墨易刮花白痕的糟糕体验。"
+    },
+    {
+      "id": "I03-025",
+      "rank": 25,
+      "project_name": "Corsair K70 / Scimitar Yellow-Accent Eco Packaging",
+      "brand": "Corsair (美商海盗船)",
+      "studio_or_designer": "Corsair Industrial Design",
+      "source_platform": "Industry Benchmark",
+      "year_or_award": "2023-2024 国际外设标杆",
+      "region": "美国",
+      "box_structure": "可回收瓦楞彩盒 + 标志明黄内翻衬",
+      "style_archetype": "暗夜克制电竞建筑风",
+      "palette": {
+        "ground_hex": "#18181A",
+        "secondary_hex": "#2E3035",
+        "accent_hex": "#FFE200",
+        "ink_hex": "#F4F4F2",
+        "ratio": "64:22:8:6"
+      },
+      "typography": {
+        "hierarchy": "经典三帆徽标 / 清晰底部黄条参数",
+        "font_style": "刚毅几何无衬线",
+        "scale_ratio": "1:0.46:0.24"
+      },
+      "layout": {
+        "grid_type": "水平动势工业网格",
+        "whitespace_pct": 46,
+        "focal_pct": 40,
+        "margin_pct": 8
+      },
+      "hero_visual": "延续经典“黑黄三角几何暗纹”识别，逐步过渡至零塑料纸内托与大豆油墨",
+      "craft_materials": [
+        "FSC环保瓦楞纸板",
+        "哑光抗指纹膜",
+        "专色海盗黄",
+        "纸质配件保护槽"
+      ],
+      "aesthetic_takeaway": "通过品牌标志黄三角纹样构建极远货架视距辨识度，同时守住整洁版面。",
+      "anti_pattern_avoided": "避免过多彩色灯珠照片互相抢夺视线。"
+    },
+    {
+      "id": "I03-026",
+      "rank": 26,
+      "project_name": "OSS Old School Station Retro Console Packaging",
+      "brand": "OSS (Old School Station)",
+      "studio_or_designer": "Featured Agency (POTW)",
+      "source_platform": "Packaging of the World",
+      "year_or_award": "Packaging of the World Featured",
+      "region": "国际",
+      "box_structure": "复古像素风精装套盒",
+      "style_archetype": "复古桌面生活美学风",
+      "palette": {
+        "ground_hex": "#ECE7DC",
+        "secondary_hex": "#2B2D42",
+        "accent_hex": "#D90429",
+        "ink_hex": "#1A1B25",
+        "ratio": "62:22:10:6"
+      },
+      "typography": {
+        "hierarchy": "怀旧像素几何标题 / 现代清晰规格区",
+        "font_style": "复古像素+现代无衬线混排",
+        "scale_ratio": "1:0.48:0.24"
+      },
+      "layout": {
+        "grid_type": "80s卡带包装致敬网格",
+        "whitespace_pct": 48,
+        "focal_pct": 38,
+        "margin_pct": 8
+      },
+      "hero_visual": "洗去廉价山寨复刻感，以红白米复古色调重构值得收藏的怀旧主机现代信任感",
+      "craft_materials": [
+        "哑光美术白卡",
+        "复古红专色满版带",
+        "清晰手柄拓扑线稿",
+        "模压环保内托"
+      ],
+      "aesthetic_takeaway": "怀旧硬件的秘诀是“提取经典年代色盘+现代瑞士排版秩序”，绝不是照抄粗糙老图。",
+      "anti_pattern_avoided": "避免廉价杂乱像素拼贴让人误以为山寨小作坊产品。"
+    },
+    {
+      "id": "I03-027",
+      "rank": 27,
+      "project_name": "Beasts of Balance Hybrid Digital-Tabletop Packaging",
+      "brand": "Sensible Object",
+      "studio_or_designer": "Sensible Object Design Studio",
+      "source_platform": "World Brand Design Society",
+      "year_or_award": "WBDS Featured",
+      "region": "英国",
+      "box_structure": "火山轮廓异形内格精装互动游戏盒",
+      "style_archetype": "艺术家联名插画潮玩风",
+      "palette": {
+        "ground_hex": "#24232E",
+        "secondary_hex": "#3B384A",
+        "accent_hex": "#FF6F59",
+        "ink_hex": "#F6F4EF",
+        "ratio": "58:24:12:6"
+      },
+      "typography": {
+        "hierarchy": "现代几何奇幻字标 / 清晰图标玩法",
+        "font_style": "定制趣味几何无衬线",
+        "scale_ratio": "1:0.48:0.26"
+      },
+      "layout": {
+        "grid_type": "对称神秘图腾构图",
+        "whitespace_pct": 45,
+        "focal_pct": 44,
+        "margin_pct": 8
+      },
+      "hero_visual": "融合实体雕塑与AR数字玩法，内部每个生物模块都有定制剪影凹槽提升桌面收纳趣味",
+      "craft_materials": [
+        "硬质哑面灰板彩盒",
+        "精密异形模切内胆",
+        "局部分色UV",
+        "故事画册式盖板"
+      ],
+      "aesthetic_takeaway": "混合数字硬件盒要让“配件归位”本身成为游戏仪式的一部分。",
+      "anti_pattern_avoided": "避免全部零件混装在一个大透明自封袋里。"
+    },
+    {
+      "id": "I03-028",
+      "rank": 28,
+      "project_name": "Iron Clays Luxury Gaming Counters Box",
+      "brand": "Roxley Games",
+      "studio_or_designer": "Chad Michael Studio",
+      "source_platform": "World Brand Design Society",
+      "year_or_award": "WBDS Featured",
+      "region": "美国/加拿大",
+      "box_structure": "复古奢华烫金压花硬质收纳礼盒",
+      "style_archetype": "复古桌面生活美学风",
+      "palette": {
+        "ground_hex": "#1B262C",
+        "secondary_hex": "#2E3F47",
+        "accent_hex": "#C8A464",
+        "ink_hex": "#F4EFE6",
+        "ratio": "64:20:10:6"
+      },
+      "typography": {
+        "hierarchy": "精雕维多利亚复古铭牌 / 对称编号",
+        "font_style": "经典衬线雕版体",
+        "scale_ratio": "1:0.46:0.24"
+      },
+      "layout": {
+        "grid_type": "古典徽章中轴对称构图",
+        "whitespace_pct": 48,
+        "focal_pct": 40,
+        "margin_pct": 9
+      },
+      "hero_visual": "以博物馆级压花烫金纸盒盛装桌面筹码硬件，颠覆玩家对桌游配件盒的廉价预期",
+      "craft_materials": [
+        "特种暗蓝压纹棉纸",
+        "精密多层烫哑金",
+        "模压分格筹码托",
+        "立体盲压徽章"
+      ],
+      "aesthetic_takeaway": "手工压花工艺与克制复古配色，能将小众桌面配件瞬间推向终身藏品级高度。",
+      "anti_pattern_avoided": "避免普通廉价红蓝塑料手提箱破坏桌面格调。"
+    },
+    {
+      "id": "I03-029",
+      "rank": 29,
+      "project_name": "PlayStation 5 Plastic-Free Molded Pulp Console Packaging",
+      "brand": "Sony Interactive Entertainment",
+      "studio_or_designer": "Sony Global Design Center",
+      "source_platform": "Good Design Award / Industry Benchmark",
+      "year_or_award": "2020-2024 环保主机标杆",
+      "region": "日本",
+      "box_structure": "极简黑白瓦楞提手大箱 + 100%纸浆鸡蛋托护角",
+      "style_archetype": "铝厂极简冷灰白",
+      "palette": {
+        "ground_hex": "#F4F5F7",
+        "secondary_hex": "#181C24",
+        "accent_hex": "#00439C",
+        "ink_hex": "#181C24",
+        "ratio": "68:20:6:6"
+      },
+      "typography": {
+        "hierarchy": "经典PS5白标 / 克制蓝边标识带",
+        "font_style": "定制SST无衬线",
+        "scale_ratio": "1:0.44:0.24"
+      },
+      "layout": {
+        "grid_type": "大气建筑居中对称构图",
+        "whitespace_pct": 58,
+        "focal_pct": 34,
+        "margin_pct": 9
+      },
+      "hero_visual": "重磅大主机箱内部完全放弃EPS泡沫，改用可回收纸浆模塑鸡蛋托与无塑纸带牢牢锁固",
+      "craft_materials": [
+        "100%可回收重型纸浆模塑",
+        "无塑FSC纸箱",
+        "可折叠纸提手",
+        "水性油墨印刷"
+      ],
+      "aesthetic_takeaway": "重达数公斤的主机级硬件用环保纸浆取代泡沫塑料，彰显行业领头羊担当与结构功底。",
+      "anti_pattern_avoided": "避免沉重体积依赖大块聚苯乙烯泡沫易碎落屑。"
+    },
+    {
+      "id": "I03-030",
+      "rank": 30,
+      "project_name": "Playdate Crank Handheld Yellow Minimalist Box",
+      "brand": "Panic / Teenage Engineering",
+      "studio_or_designer": "Teenage Engineering & Metric Designworks",
+      "source_platform": "Good Design Award / Behance",
+      "year_or_award": "2022 独立游戏机设计标杆",
+      "region": "美国/瑞典",
+      "box_structure": "亮黄精密抽屉式礼盒 + 极简内页插画",
+      "style_archetype": "复古桌面生活美学风",
+      "palette": {
+        "ground_hex": "#FFD200",
+        "secondary_hex": "#1A1A1A",
+        "accent_hex": "#FFFFFF",
+        "ink_hex": "#141414",
+        "ratio": "72:14:8:6"
+      },
+      "typography": {
+        "hierarchy": "极简全小写playdate / 顶部曲柄图示",
+        "font_style": "极简几何等宽无衬线",
+        "scale_ratio": "1:0.44:0.24"
+      },
+      "layout": {
+        "grid_type": "北欧玩味居中对称网格",
+        "whitespace_pct": 66,
+        "focal_pct": 28,
+        "margin_pct": 10
+      },
+      "hero_visual": "纯粹高饱和明黄硬盒配黑色手摇柄小轮廓，开箱体验宛如拆开一台瑞典工业艺术玩具",
+      "craft_materials": [
+        "专色亮黄染芯特种纸",
+        "哑面无反光触感",
+        "精密卡扣纸内托",
+        "极简双色说明书"
+      ],
+      "aesthetic_takeaway": "产品色即包装色，加上零废话的幽默细节，成就全球设计师疯抢的收藏级开箱。",
+      "anti_pattern_avoided": "避免在盒面打印密集游戏截图破坏纯粹情绪感。"
+    },
+    {
+      "id": "I03-031",
+      "rank": 31,
+      "project_name": "Analogue Pocket Ultra-Minimalist Sculptural Box",
+      "brand": "Analogue",
+      "studio_or_designer": "Analogue Design Team",
+      "source_platform": "Behance / Industry Benchmark",
+      "year_or_award": "2022-2024 复古精密硬件标杆",
+      "region": "美国",
+      "box_structure": "高密度哑白/哑黑紧密阻尼硬盒",
+      "style_archetype": "铝厂极简冷灰白",
+      "palette": {
+        "ground_hex": "#F7F7F5",
+        "secondary_hex": "#E4E4E0",
+        "accent_hex": "#111111",
+        "ink_hex": "#111111",
+        "ratio": "78:14:4:4"
+      },
+      "typography": {
+        "hierarchy": "极细全小写标题 / 1:1压凹剪影",
+        "font_style": "瑞士新格罗特斯克体",
+        "scale_ratio": "1:0.40:0.20"
+      },
+      "layout": {
+        "grid_type": "绝对纯粹单主体居中",
+        "whitespace_pct": 72,
+        "focal_pct": 24,
+        "margin_pct": 13
+      },
+      "hero_visual": "以博物馆级极简美学致敬掌机时代，打开后掌机静卧在纯色定制内衬之中宛如艺术雕件",
+      "craft_materials": [
+        "重磅刚性灰板裱白卡",
+        "精密微压凸机身",
+        "纸质易撕条",
+        "无多余文字洁净内盖"
+      ],
+      "aesthetic_takeaway": "怀旧硬件最高级的致敬不是堆砌卡通贴纸，而是用极简当代雕塑感赋予经典永恒尊严。",
+      "anti_pattern_avoided": "避免嘈杂街头像素涂鸦毁掉高端FPGA硬件定位。"
+    },
+    {
+      "id": "I03-032",
+      "rank": 32,
+      "project_name": "Steam Deck Compact Recycled-Pulp Carrying Case Packaging",
+      "brand": "Valve",
+      "studio_or_designer": "Valve Hardware Design Team",
+      "source_platform": "Industry Benchmark",
+      "year_or_award": "2022-2024 掌机极简环保标杆",
+      "region": "美国",
+      "box_structure": "原生牛皮外箱 + 直嵌永久拉链便携硬包",
+      "style_archetype": "硬核模块化工程工具箱风",
+      "palette": {
+        "ground_hex": "#C8B397",
+        "secondary_hex": "#1E2022",
+        "accent_hex": "#1A9FFF",
+        "ink_hex": "#1A1917",
+        "ratio": "68:20:6:6"
+      },
+      "typography": {
+        "hierarchy": "趣味单色图标涂鸦内箱 / 外箱极简标",
+        "font_style": "清晰工业无衬线",
+        "scale_ratio": "1:0.46:0.24"
+      },
+      "layout": {
+        "grid_type": "务实功能分区网格",
+        "whitespace_pct": 54,
+        "focal_pct": 34,
+        "margin_pct": 8
+      },
+      "hero_visual": "取消华而不实的彩印外盒，直接以牛皮瓦楞内印幽默图标并标配永久防震便携包",
+      "craft_materials": [
+        "高强未漂白瓦楞纸",
+        "单色水性油墨",
+        "一次性防篡改拉环",
+        "复用织物拉链硬壳包"
+      ],
+      "aesthetic_takeaway": "把花在一次扔掉彩盒上的预算直接转投给“永久便携收纳包”，极其讨好理性硬核玩家。",
+      "anti_pattern_avoided": "避免双重精装彩盒导致高昂成本与废纸堆积。"
+    },
+    {
+      "id": "I03-033",
+      "rank": 33,
+      "project_name": "Nintendo Switch OLED Eco-Compact Retail Packaging",
+      "brand": "Nintendo",
+      "studio_or_designer": "Nintendo Design Team",
+      "source_platform": "Good Design / Industry Benchmark",
+      "year_or_award": "2022-2024 掌机紧凑标杆",
+      "region": "日本",
+      "box_structure": "超紧凑翻盖彩盒 + 模块化瓦楞纸分隔托",
+      "style_archetype": "复古桌面生活美学风",
+      "palette": {
+        "ground_hex": "#E60012",
+        "secondary_hex": "#FFFFFF",
+        "accent_hex": "#1C1C1C",
+        "ink_hex": "#FFFFFF",
+        "ratio": "50:38:6:6"
+      },
+      "typography": {
+        "hierarchy": "醒目任天堂红徽章 / 干净白底产品俯视",
+        "font_style": "亲和圆润无衬线",
+        "scale_ratio": "1:0.46:0.24"
+      },
+      "layout": {
+        "grid_type": "紧凑红白双色切分网格",
+        "whitespace_pct": 50,
+        "focal_pct": 38,
+        "margin_pct": 8
+      },
+      "hero_visual": "巧妙缩小外箱厚度提升全球货运密度，全纸折卡稳固分区收纳主机、底座与Joy-Con手柄",
+      "craft_materials": [
+        "高挺度环保瓦楞纸",
+        "极简白红双主色",
+        "折纸分层托盘",
+        "纸质线缆束带"
+      ],
+      "aesthetic_takeaway": "通过极限紧凑化盒体与红白高信任色块，实现全球货架无敌识别与物流降碳。",
+      "anti_pattern_avoided": "避免体积虚胖且内部大量泡沫空腔的松散包装。"
+    },
+    {
+      "id": "I03-034",
+      "rank": 34,
+      "project_name": "Nintendo Switch Biodegradable Concept Packaging",
+      "brand": "Nintendo (Concept)",
+      "studio_or_designer": "Björn Van Egroo",
+      "source_platform": "Behance / Yanko Design",
+      "year_or_award": "Viral Sustainable Concept",
+      "region": "比利时",
+      "box_structure": "纯纸浆模塑手柄形卡扣环保概念箱",
+      "style_archetype": "生物基环保再生硬件风",
+      "palette": {
+        "ground_hex": "#D8CEBC",
+        "secondary_hex": "#E60012",
+        "accent_hex": "#1C1C1E",
+        "ink_hex": "#1C1C1E",
+        "ratio": "72:14:8:6"
+      },
+      "typography": {
+        "hierarchy": "简洁压凹Nintendo标识 / 红白腰封",
+        "font_style": "现代几何无衬线",
+        "scale_ratio": "1:0.44:0.22"
+      },
+      "layout": {
+        "grid_type": "仿手柄对称圆角布局",
+        "whitespace_pct": 66,
+        "focal_pct": 28,
+        "margin_pct": 9
+      },
+      "hero_visual": "利用生物可降解纸浆完全贴合Switch主机轮廓，零胶水零塑料仅以一圈红色纸腰封锁定",
+      "craft_materials": [
+        "100%生物降解纸浆模塑",
+        "单色环保腰封",
+        "零塑料零胶水",
+        "自然纤维触感"
+      ],
+      "aesthetic_takeaway": "概念设计精准指明了次世代掌机包装的方向：如精密蛋托般贴合且零冗余。",
+      "anti_pattern_avoided": "避免多余高光覆膜彩盒与大量PE防潮袋。"
+    },
+    {
+      "id": "I03-035",
+      "rank": 35,
+      "project_name": "ASUS VX6 Lamborghini Precision Netbook Packaging",
+      "brand": "ASUS",
+      "studio_or_designer": "ASUSTek Design Center",
+      "source_platform": "iF Design Award",
+      "year_or_award": "iF Design Award Winner",
+      "region": "中国台湾",
+      "box_structure": "紧凑跑车棱角哑黑礼盒",
+      "style_archetype": "重工机甲与铝厂极客风",
+      "palette": {
+        "ground_hex": "#121315",
+        "secondary_hex": "#282A2E",
+        "accent_hex": "#E5B80B",
+        "ink_hex": "#F4F2EC",
+        "ratio": "70:18:6:6"
+      },
+      "typography": {
+        "hierarchy": "哑光与亮光箔面对比跑车徽记",
+        "font_style": "速度感几何无衬线",
+        "scale_ratio": "1:0.46:0.24"
+      },
+      "layout": {
+        "grid_type": "跑车空气动力斜切构图",
+        "whitespace_pct": 54,
+        "focal_pct": 36,
+        "margin_pct": 9
+      },
+      "hero_visual": "融合兰博基尼跑车棱线与克制哑亮双烫金箔工艺，打造紧致奢华跨界硬件礼盒",
+      "craft_materials": [
+        "重磅哑黑特种卡纸",
+        "哑/亮双效电化铝烫印",
+        "精密紧凑内胆",
+        "防刮触感膜"
+      ],
+      "aesthetic_takeaway": "超跑跨界硬件包装无需画整台跑车，一条锋利折面光影即可传递速度灵魂。",
+      "anti_pattern_avoided": "避免满版汽车风景照沦为粗糙促销赠品风。"
+    },
+    {
+      "id": "I03-036",
+      "rank": 36,
+      "project_name": "HP HDX Dynamic Full-Color Gaming System Packaging",
+      "brand": "HP",
+      "studio_or_designer": "HP Design Team",
+      "source_platform": "iF Design Award",
+      "year_or_award": "iF Design Award Winner",
+      "region": "美国",
+      "box_structure": "内外全幅视觉统一硬件大箱",
+      "style_archetype": "艺术家联名插画潮玩风",
+      "palette": {
+        "ground_hex": "#1A1B26",
+        "secondary_hex": "#2F334D",
+        "accent_hex": "#00B4D8",
+        "ink_hex": "#F4F6FA",
+        "ratio": "62:24:8:6"
+      },
+      "typography": {
+        "hierarchy": "统一斜切系列字标 / 内盒连贯图案",
+        "font_style": "动感科技无衬线",
+        "scale_ratio": "1:0.46:0.24"
+      },
+      "layout": {
+        "grid_type": "连续环绕动态视觉网格",
+        "whitespace_pct": 44,
+        "focal_pct": 44,
+        "margin_pct": 8
+      },
+      "hero_visual": "将外箱、内配件盒与说明书封套打通为统一视觉体验流，开箱全程保持高能情绪连贯",
+      "craft_materials": [
+        "环保高强瓦楞彩印",
+        "内衬连贯主题印刷",
+        "分格配件纸箱",
+        "哑光耐擦油墨"
+      ],
+      "aesthetic_takeaway": "很多包装只用心设计外箱，而获奖级作品把同样审美延伸到电源砖小盒与理线卡。",
+      "anti_pattern_avoided": "避免拆开精装外箱里面却露出一堆粗糙光面杂牌白盒。"
+    },
+    {
+      "id": "I03-037",
+      "rank": 37,
+      "project_name": "Razer Viper V3 Pro / Huntsman Esports Pro Box",
+      "brand": "Razer (雷蛇)",
+      "studio_or_designer": "Razer Industrial Design",
+      "source_platform": "Red Dot / Esports Benchmark",
+      "year_or_award": "2024 职业电竞标杆",
+      "region": "新加坡/美国",
+      "box_structure": "紧凑哑黑翻盖磁吸/抽拉展示盒",
+      "style_archetype": "雷蛇黑绿标志盘",
+      "palette": {
+        "ground_hex": "#111213",
+        "secondary_hex": "#252729",
+        "accent_hex": "#44D62C",
+        "ink_hex": "#F2F4F2",
+        "ratio": "70:18:6:6"
+      },
+      "typography": {
+        "hierarchy": "左上微标 / 右侧克重与8K徽章 / 底部绿条",
+        "font_style": "硬核锐利无衬线",
+        "scale_ratio": "1:0.46:0.24"
+      },
+      "layout": {
+        "grid_type": "竞技参数清爽分级网格",
+        "whitespace_pct": 52,
+        "focal_pct": 38,
+        "margin_pct": 8
+      },
+      "hero_visual": "黑底配极锐利54g超轻机身轮廓光，仅保留职业选手关心的核心指标，彻底去冗",
+      "craft_materials": [
+        "FSC认证哑黑卡纸",
+        "局部UV亮面机身",
+        "微烫绿标",
+        "环保纸浆护托"
+      ],
+      "aesthetic_takeaway": "旗舰电竞鼠标已经从“炫灯”转向“极轻极稳”，包装也同步进化得更锋利克制。",
+      "anti_pattern_avoided": "避免过时的满框彩虹LED灯带渲染效果。"
+    },
+    {
+      "id": "I03-038",
+      "rank": 38,
+      "project_name": "ASUS ROG Azoth Custom Gaming Keyboard Box",
+      "brand": "ASUS ROG",
+      "studio_or_designer": "ASUSTek Design Center",
+      "source_platform": "Red Dot / iF Design Award",
+      "year_or_award": "2023-2024 客制化电竞标杆",
+      "region": "中国台湾",
+      "box_structure": "重型双层抽屉礼盒 + 润轴工具独立舱",
+      "style_archetype": "重工机甲与铝厂极客风",
+      "palette": {
+        "ground_hex": "#141518",
+        "secondary_hex": "#282B32",
+        "accent_hex": "#FF003C",
+        "ink_hex": "#F4F5F7",
+        "ratio": "68:20:6:6"
+      },
+      "typography": {
+        "hierarchy": "机甲斜线ROG徽章 / OLED屏幕微距焦点",
+        "font_style": "锐利几何机甲字体",
+        "scale_ratio": "1:0.46:0.24"
+      },
+      "layout": {
+        "grid_type": "双层客制化工具箱网格",
+        "whitespace_pct": 48,
+        "focal_pct": 38,
+        "margin_pct": 8
+      },
+      "hero_visual": "下层整齐嵌入润轴笔、润滑脂、拔轴器与试轴架，把大厂电竞与小众客制化仪式完美嫁接",
+      "craft_materials": [
+        "高强硬壳灰板纸",
+        "局部UV与红专色",
+        "精密分格润轴工具托",
+        "哑光黑触感封套"
+      ],
+      "aesthetic_takeaway": "当电竞大厂入局客制化领域时，工具套件的精致排布比键盘本体更能打动发烧友。",
+      "anti_pattern_avoided": "避免所有小工具塞进一个混乱密封透明袋。"
+    },
+    {
+      "id": "I03-039",
+      "rank": 39,
+      "project_name": "NVIDIA GeForce RTX 4090 Founders Edition Architectural Box",
+      "brand": "NVIDIA",
+      "studio_or_designer": "NVIDIA Industrial Design Team",
+      "source_platform": "Behance / Industry Benchmark",
+      "year_or_award": "2022-2024 旗舰显卡开箱终极标杆",
+      "region": "美国",
+      "box_structure": "斜角切开巨型硬质双翼揭幕箱",
+      "style_archetype": "暗夜克制电竞建筑风",
+      "palette": {
+        "ground_hex": "#121314",
+        "secondary_hex": "#2A2C2E",
+        "accent_hex": "#76B900",
+        "ink_hex": "#F4F5F3",
+        "ratio": "72:18:4:6"
+      },
+      "typography": {
+        "hierarchy": "极简压纹斜线光影 / 克制英伟达绿标",
+        "font_style": "硬朗工程无衬线",
+        "scale_ratio": "1:0.44:0.22"
+      },
+      "layout": {
+        "grid_type": "纪念碑式对称展翼网格",
+        "whitespace_pct": 62,
+        "focal_pct": 32,
+        "margin_pct": 10
+      },
+      "hero_visual": "纯黑巨盒如纪念碑般从斜向裂隙向两侧展开，显卡如反应堆核心斜插呈现在黑色雕塑底座上",
+      "craft_materials": [
+        "重磅刚性高密纸板",
+        "哑光细纹特种黑纸",
+        "精准斜切双翼铰链",
+        "高密环保防护衬"
+      ],
+      "aesthetic_takeaway": "彻底碾压传统板卡品牌杂乱龙虎火焰图，树立“顶级算力雕塑”的暗黑静奢标杆。",
+      "anti_pattern_avoided": "避免花哨二次元/巨龙火焰满版贴图削弱旗舰工业尊严。"
+    },
+    {
+      "id": "I03-040",
+      "rank": 40,
+      "project_name": "Samsung 990 PRO / T9 Portable SSD Minimalist Box",
+      "brand": "Samsung",
+      "studio_or_designer": "Samsung Design Team",
+      "source_platform": "Red Dot / Industry Benchmark",
+      "year_or_award": "2023-2024 存储硬件标杆",
+      "region": "韩国",
+      "box_structure": "扁平紧致暗灰挂卡盒 + 模压纸托",
+      "style_archetype": "暗夜克制电竞建筑风",
+      "palette": {
+        "ground_hex": "#16171A",
+        "secondary_hex": "#2C2E34",
+        "accent_hex": "#E04832",
+        "ink_hex": "#F5F6F8",
+        "ratio": "70:18:6:6"
+      },
+      "typography": {
+        "hierarchy": "顶部容量与速度标（7450 MB/s）/ 中央产品",
+        "font_style": "SamsungOne",
+        "scale_ratio": "1:0.44:0.24"
+      },
+      "layout": {
+        "grid_type": "精密信息金字塔居中",
+        "whitespace_pct": 56,
+        "focal_pct": 34,
+        "margin_pct": 9
+      },
+      "hero_visual": "深灰哑底仅以一丝红色散热线条与锐利读写数字呈现高性能可靠性，极度干练",
+      "craft_materials": [
+        "FSC认证哑光黑卡",
+        "局部光油UV突出产品",
+        "极简纸基防震托",
+        "防伪撕拉封"
+      ],
+      "aesthetic_takeaway": "存储类硬件最重“安全感与速度感”，克制暗底+唯一准确速度数字远胜口号堆砌。",
+      "anti_pattern_avoided": "避免廉价闪亮银色吸塑挂卡让高速SSD显低端。"
+    },
+    {
+      "id": "I03-041",
+      "rank": 41,
+      "project_name": "Apple Mac mini / Mac Studio Minimalist Cube Box",
+      "brand": "Apple",
+      "studio_or_designer": "Apple Industrial Design Group",
+      "source_platform": "Industry Benchmark",
+      "year_or_award": "2023-2024 桌面主机包装标杆",
+      "region": "美国",
+      "box_structure": "紧凑立方阻尼天地盖 + 纸质防震托",
+      "style_archetype": "铝厂极简冷灰白",
+      "palette": {
+        "ground_hex": "#F7F7F5",
+        "secondary_hex": "#DCDCE0",
+        "accent_hex": "#1D1D1F",
+        "ink_hex": "#1D1D1F",
+        "ratio": "78:14:4:4"
+      },
+      "typography": {
+        "hierarchy": "正面纯铝制方体俯视 / 侧面极简型号",
+        "font_style": "SF Pro Display",
+        "scale_ratio": "1:0.42:0.22"
+      },
+      "layout": {
+        "grid_type": "建筑正方比例绝对居中",
+        "whitespace_pct": 68,
+        "focal_pct": 28,
+        "margin_pct": 12
+      },
+      "hero_visual": "用微距金属倒角高光体现CNC一体成型质感，内附极简布面防尘裹纸与纸提环",
+      "craft_materials": [
+        "重磅刚性纸板",
+        "100%纤维基缓冲垫",
+        "棉感防刮包裹纸",
+        "纸质易拉封条"
+      ],
+      "aesthetic_takeaway": "主机盒越像“静谧建筑模型”，越能衬托出桌面工作站的专注与生产力属性。",
+      "anti_pattern_avoided": "避免臃肿泡沫夹板和花哨硬件参数背板墙。"
+    },
+    {
+      "id": "I03-042",
+      "rank": 42,
+      "project_name": "Logitech MX Master 3S Eco-FSC Flagship Mouse Box",
+      "brand": "Logitech",
+      "studio_or_designer": "Logitech Design Team",
+      "source_platform": "Red Dot / Industry Benchmark",
+      "year_or_award": "2022-2024 生产力外设标杆",
+      "region": "瑞士",
+      "box_structure": "哑光浅灰环保翻盖/抽拉盒",
+      "style_archetype": "无塑环保极简办公硬件风",
+      "palette": {
+        "ground_hex": "#282A2E",
+        "secondary_hex": "#4A4D54",
+        "accent_hex": "#00D6B9",
+        "ink_hex": "#F2F4F7",
+        "ratio": "68:20:6:6"
+      },
+      "typography": {
+        "hierarchy": "极简MX大字暗纹 / 右下清晰青绿标",
+        "font_style": "Brown Pro",
+        "scale_ratio": "1:0.44:0.24"
+      },
+      "layout": {
+        "grid_type": "沉稳瑞士工业对称网格",
+        "whitespace_pct": 58,
+        "focal_pct": 32,
+        "margin_pct": 9
+      },
+      "hero_visual": "柔和深灰蓝底与薄荷青微标点缀，凸显生产力旗舰鼠标的沉着人体工学曲线",
+      "craft_materials": [
+        "FSC认证纸板",
+        "大豆油墨低VOC",
+        "纸浆纤维防震槽",
+        "无塑外封贴"
+      ],
+      "aesthetic_takeaway": "把办公外设与电竞外设用色温区分（冷静深灰蓝+薄荷青 vs 漆黑+电光蓝），逻辑极其清晰。",
+      "anti_pattern_avoided": "避免用冰冷枯燥的纯白医药感外盒装旗舰石墨色鼠标。"
+    },
+    {
+      "id": "I03-043",
+      "rank": 43,
+      "project_name": "MelGeek Mojo68 / Made68 Playful Transparent Keyboard Box",
+      "brand": "MelGeek",
+      "studio_or_designer": "MelGeek Design Studio",
+      "source_platform": "ZCOOL 站酷 / Red Dot",
+      "year_or_award": "2023-2024 站酷精选潮流外设",
+      "region": "中国",
+      "box_structure": "复古潮流拼色磁吸礼盒 + 透明元素腰封",
+      "style_archetype": "复古桌面生活美学风",
+      "palette": {
+        "ground_hex": "#EDE8DF",
+        "secondary_hex": "#262830",
+        "accent_hex": "#FF6B35",
+        "ink_hex": "#1C1E24",
+        "ratio": "60:22:12:6"
+      },
+      "typography": {
+        "hierarchy": "超大玩味几何符号 / 潮流涂鸦副标",
+        "font_style": "圆润粗黑几何无衬线",
+        "scale_ratio": "1:0.50:0.26"
+      },
+      "layout": {
+        "grid_type": "年轻潮流海报排版网格",
+        "whitespace_pct": 46,
+        "focal_pct": 40,
+        "margin_pct": 8
+      },
+      "hero_visual": "呼应透明塑料机身与撞色键帽，包装大胆运用半透明磨砂封套与高活力橙白拼接",
+      "craft_materials": [
+        "半透明硫酸/磨砂套封",
+        "哑光艺术纸硬盒",
+        "专色橙印刷",
+        "定制防震分层内衬"
+      ],
+      "aesthetic_takeaway": "透明硬件产品搭配半透明磨砂外腰封，产生虚实叠印的精致层次感。",
+      "anti_pattern_avoided": "避免死板单黑盒隐藏产品原本的玩趣透明气质。"
+    },
+    {
+      "id": "I03-044",
+      "rank": 44,
+      "project_name": "NZXT H-Series / Lift Clean Minimalist PC Hardware Box",
+      "brand": "NZXT",
+      "studio_or_designer": "NZXT Design Team",
+      "source_platform": "Behance / PC Building Benchmark",
+      "year_or_award": "2022-2024 极简装机硬件标杆",
+      "region": "美国",
+      "box_structure": "纯白极简硬质彩盒 + 紫色微识别条",
+      "style_archetype": "铝厂极简冷灰白",
+      "palette": {
+        "ground_hex": "#F7F7F7",
+        "secondary_hex": "#DCDCE2",
+        "accent_hex": "#6600CC",
+        "ink_hex": "#1A1A1F",
+        "ratio": "72:16:6:6"
+      },
+      "typography": {
+        "hierarchy": "左上极简NZXT / 干净侧面紫条识别",
+        "font_style": "简洁几何无衬线",
+        "scale_ratio": "1:0.44:0.24"
+      },
+      "layout": {
+        "grid_type": "建筑极简留白网格",
+        "whitespace_pct": 64,
+        "focal_pct": 28,
+        "margin_pct": 10
+      },
+      "hero_visual": "在黑压压的PC配件货架上，用大面积纯净哑白底配克制NZXT紫瞬间建立极简桌面美学权威",
+      "craft_materials": [
+        "高挺度环保白卡",
+        "哑面耐磨保护油",
+        "克制专色紫点缀",
+        "模压纸槽内托"
+      ],
+      "aesthetic_takeaway": "逆向色彩策略（黑海中的纯白盒子）是小众高端DIY硬件突围的黄金法则。",
+      "anti_pattern_avoided": "避免跟风堆砌黑底电光紫与复杂赛博装甲线。"
+    },
+    {
+      "id": "I03-045",
+      "rank": 45,
+      "project_name": "Fractal Design North Wood-Accent Hardware Packaging",
+      "brand": "Fractal Design",
+      "studio_or_designer": "Fractal Design Studio",
+      "source_platform": "Red Dot / Behance",
+      "year_or_award": "2023-2024 北欧家具级PC标杆",
+      "region": "瑞典",
+      "box_structure": "简约原色北欧瓦楞箱 + 实木格栅线稿",
+      "style_archetype": "生物基环保再生硬件风",
+      "palette": {
+        "ground_hex": "#D8CBB8",
+        "secondary_hex": "#2B2D2F",
+        "accent_hex": "#7D5A44",
+        "ink_hex": "#1E1D1B",
+        "ratio": "68:20:6:6"
+      },
+      "typography": {
+        "hierarchy": "克制北欧无衬线字标 / 竖格栅极简剪影",
+        "font_style": "优雅北欧无衬线",
+        "scale_ratio": "1:0.42:0.22"
+      },
+      "layout": {
+        "grid_type": "建筑竖向格栅比例网格",
+        "whitespace_pct": 60,
+        "focal_pct": 30,
+        "margin_pct": 9
+      },
+      "hero_visual": "用单色优雅线条勾勒机箱实木竖条前面板，传递“PC也能融入宜家与北欧客厅”的温和哲学",
+      "craft_materials": [
+        "FSC认证原色瓦楞纸",
+        "单色环保水性墨",
+        "无塑料提手槽",
+        "可回收纸浆角垫"
+      ],
+      "aesthetic_takeaway": "原色瓦楞箱只要配以高品位建筑线条插画，同样能拥有家居画册级的体面感。",
+      "anti_pattern_avoided": "避免大箱体机箱盒上印满狰狞RGB散热扇效果图。"
+    },
+    {
+      "id": "I03-046",
+      "rank": 46,
+      "project_name": "Elgato Stream Deck + Creator Studio Packaging",
+      "brand": "Elgato",
+      "studio_or_designer": "Elgato / Corsair Design Team",
+      "source_platform": "Behance / Creator Benchmark",
+      "year_or_award": "2023-2024 创作者硬件标杆",
+      "region": "德国/美国",
+      "box_structure": "清爽深蓝灰硬质抽拉盒",
+      "style_archetype": "暗夜克制电竞建筑风",
+      "palette": {
+        "ground_hex": "#1B2032",
+        "secondary_hex": "#2F3854",
+        "accent_hex": "#3B82F6",
+        "ink_hex": "#F4F6FA",
+        "ratio": "66:22:6:6"
+      },
+      "typography": {
+        "hierarchy": "左下品牌标识 / 清晰旋钮屏幕斜拍",
+        "font_style": "现代几何无衬线",
+        "scale_ratio": "1:0.44:0.24"
+      },
+      "layout": {
+        "grid_type": "工作室仪表盘对称网格",
+        "whitespace_pct": 54,
+        "focal_pct": 36,
+        "margin_pct": 9
+      },
+      "hero_visual": "采用冷静午夜蓝灰底色与克制发光按键特写，清晰区隔主播创作工具与普通竞技外设",
+      "craft_materials": [
+        "哑光午夜蓝黑卡",
+        "局部高光按键UV",
+        "环保纸塑内衬",
+        "易抽拉纸带"
+      ],
+      "aesthetic_takeaway": "精准把握“主播创作者工具”的调性：既比办公酷炫，又比电竞沉稳专业。",
+      "anti_pattern_avoided": "避免过多卡通表情贴图覆盖专业旋钮细节。"
+    },
+    {
+      "id": "I03-047",
+      "rank": 47,
+      "project_name": "Loupedeck CT / Live S Editing Console Packaging",
+      "brand": "Loupedeck",
+      "studio_or_designer": "Loupedeck Design Team",
+      "source_platform": "Red Dot / iF Design Award",
+      "year_or_award": "2022-2024 北欧修图调色台标杆",
+      "region": "芬兰",
+      "box_structure": "哑黑精密阻尼翻盖礼盒",
+      "style_archetype": "暗夜克制电竞建筑风",
+      "palette": {
+        "ground_hex": "#141416",
+        "secondary_hex": "#28282C",
+        "accent_hex": "#00D1B2",
+        "ink_hex": "#F5F5F7",
+        "ratio": "72:18:4:6"
+      },
+      "typography": {
+        "hierarchy": "极简左对齐型号 / 精细旋钮轮廓",
+        "font_style": "北欧极简无衬线",
+        "scale_ratio": "1:0.42:0.22"
+      },
+      "layout": {
+        "grid_type": "暗室工作台留白网格",
+        "whitespace_pct": 62,
+        "focal_pct": 30,
+        "margin_pct": 10
+      },
+      "hero_visual": "如同暗房里的精密调色盘，深邃黑盒中局部UV点亮铝制旋钮滚花与微光刻度",
+      "craft_materials": [
+        "黑芯触感特种纸",
+        "精密局部UV旋钮纹理",
+        "高密防护内托",
+        "极简软件图标底行"
+      ],
+      "aesthetic_takeaway": "影视后期硬件的暗房美学核心是“触觉滚花局部高光与零视觉噪音”。",
+      "anti_pattern_avoided": "避免把Adobe软件界面大截图粗糙拼满包装封面。"
+    },
+    {
+      "id": "I03-048",
+      "rank": 48,
+      "project_name": "Razer Blade 16 / 18 CNC Laptop Luxury Black Box",
+      "brand": "Razer (雷蛇)",
+      "studio_or_designer": "Razer Industrial Design",
+      "source_platform": "Red Dot / Industry Benchmark",
+      "year_or_award": "2023-2024 旗舰游戏本开箱标杆",
+      "region": "新加坡/美国",
+      "box_structure": "外保护运输箱 + 内层极简哑黑硬壳翻盖礼盒",
+      "style_archetype": "雷蛇黑绿标志盘",
+      "palette": {
+        "ground_hex": "#0D0E0F",
+        "secondary_hex": "#202225",
+        "accent_hex": "#44D62C",
+        "ink_hex": "#F2F4F2",
+        "ratio": "74:18:4:4"
+      },
+      "typography": {
+        "hierarchy": "居中微凹三头蛇暗标 / 零冗余文字",
+        "font_style": "锐利定制无衬线",
+        "scale_ratio": "1:0.40:0.20"
+      },
+      "layout": {
+        "grid_type": "超跑礼盒绝对居中对称",
+        "whitespace_pct": 70,
+        "focal_pct": 24,
+        "margin_pct": 12
+      },
+      "hero_visual": "掀盖后整块全黑CNC笔记本宛如黑曜石石碑抬升呈现，侧面仅一线绿边低调点睛",
+      "craft_materials": [
+        "重磅刚性黑纸板",
+        "同色盲压三头蛇徽章",
+        "棉质防尘裹纸",
+        "纸质配件独立盒"
+      ],
+      "aesthetic_takeaway": "用双箱制（糙外箱抗运+精黑内盒供礼遇）彻底解放高端笔记本包装的审美发挥空间。",
+      "anti_pattern_avoided": "避免把快递胶带和物流面单直接贴在精美的笔记本彩盒上。"
+    },
+    {
+      "id": "I03-049",
+      "rank": 49,
+      "project_name": "ASUS ProArt Display & Creator Monitor Eco Box",
+      "brand": "ASUS ProArt",
+      "studio_or_designer": "ASUSTek Design Center",
+      "source_platform": "Red Dot / iF Design Award",
+      "year_or_award": "2023-2024 专业显示器标杆",
+      "region": "中国台湾",
+      "box_structure": "极简黑白双色专业瓦楞箱 + 侧面色彩校准徽记",
+      "style_archetype": "铝厂极简冷灰白",
+      "palette": {
+        "ground_hex": "#1B1C1E",
+        "secondary_hex": "#EAEAE6",
+        "accent_hex": "#C8A464",
+        "ink_hex": "#F4F2EC",
+        "ratio": "64:24:6:6"
+      },
+      "typography": {
+        "hierarchy": "经典ProArt烫金字标 / 右上Calman认证微标",
+        "font_style": "优雅现代无衬线",
+        "scale_ratio": "1:0.44:0.24"
+      },
+      "layout": {
+        "grid_type": "黄金比例建筑对称网格",
+        "whitespace_pct": 58,
+        "focal_pct": 32,
+        "margin_pct": 9
+      },
+      "hero_visual": "以细腻黑金线条凸显色彩准确度专业背书，环保瓦楞箱内设易提拉防撞纸托",
+      "craft_materials": [
+        "FSC认证瓦楞纸板",
+        "低耗墨黑金双色印刷",
+        "可回收纸浆角垫",
+        "侧边双提手槽"
+      ],
+      "aesthetic_takeaway": "面向设计师的专业大箱同样能靠“金色细线+黄金比例留白”摆脱工厂纸箱粗糙感。",
+      "anti_pattern_avoided": "避免大尺寸显示器箱上印满花哨色彩炸裂演示图。"
+    },
+    {
+      "id": "I03-050",
+      "rank": 50,
+      "project_name": "Monoprice / Keychron Coiled Aviator Cable Hard Tube Box",
+      "brand": "Keychron / Custom Studio",
+      "studio_or_designer": "ZCOOL Featured Peripheral Studio",
+      "source_platform": "ZCOOL 站酷 / Behance",
+      "year_or_award": "2023-2024 客制化配件标杆",
+      "region": "中国",
+      "box_structure": "透明亚克力窗口硬质抽屉礼盒",
+      "style_archetype": "重工机甲与铝厂极客风",
+      "palette": {
+        "ground_hex": "#1B1D21",
+        "secondary_hex": "#343840",
+        "accent_hex": "#FF6A00",
+        "ink_hex": "#F2F4F7",
+        "ratio": "66:20:8:6"
+      },
+      "typography": {
+        "hierarchy": "等宽工业参数标签 / 精工航插线轮廓",
+        "font_style": "工业等宽无衬线",
+        "scale_ratio": "1:0.44:0.22"
+      },
+      "layout": {
+        "grid_type": "精密线材水平展陈网格",
+        "whitespace_pct": 54,
+        "focal_pct": 36,
+        "margin_pct": 8
+      },
+      "hero_visual": "让色彩丰富的手工编织卷线与金属航插头直接平展于定制暗黑内槽，化线材为桌上首饰",
+      "craft_materials": [
+        "哑黑特种卡纸",
+        "防刮低反光PET视窗",
+        "模压纸槽精准锁线",
+        "专色小编号贴"
+      ],
+      "aesthetic_takeaway": "客制化高溢价小配件（航插线/轴体罐）要以“展陈真机工艺”为核心第一视觉。",
+      "anti_pattern_avoided": "避免把百元编织航插线卷成一团塞进廉价拉链塑料袋。"
+    }
+  ]
+}

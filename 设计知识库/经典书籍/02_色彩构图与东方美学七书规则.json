@@ -1,0 +1,3102 @@
+{
+  "metadata": {
+    "schema_version": "1.0.0",
+    "title": "色彩构图与东方美学七书规则集",
+    "generated_date": "2026-12-25",
+    "author_role": "books-art",
+    "companion_markdown": "02_色彩构图与东方美学七书精要.md",
+    "book_count": 7,
+    "color_image_scale_preset_count": 16,
+    "codable_rule_count": 45,
+    "notes": "所有 Hex 预设已通过 Python 精确计算 HSL、CIELAB 与 WCAG 2.1 对比度（ground vs ink 均 >= 4.5:1）。小林重顺原书使用印刷色票与 NCD/Munsell 记号，预设 Hex 为工程转译值并在 hex_source_note 明确标注。"
+  },
+  "aesthetic_score_model": {
+    "formula": "Score = 0.22*S_color + 0.18*S_balance + 0.18*S_whitespace + 0.16*S_hierarchy + 0.14*S_snr + 0.12*S_legibility",
+    "weights": {
+      "S_color": 0.22,
+      "S_balance": 0.18,
+      "S_whitespace": 0.18,
+      "S_hierarchy": 0.16,
+      "S_snr": 0.14,
+      "S_legibility": 0.12
+    },
+    "thresholds": {
+      "excellent": 88,
+      "good": 78,
+      "needs_review": 65
+    }
+  },
+  "books": [
+    {
+      "id": "B01",
+      "title_en": "Interaction of Color",
+      "title_zh": "色彩的相互作用",
+      "author": "Josef Albers",
+      "first_published": 1963,
+      "revised_year": 2013,
+      "publisher_or_origin": "Yale University Press / Bauhaus Pedagogy",
+      "core_thesis": "色彩是视觉艺术中最具相对性的媒介；物理色值不等于感知色，任何色彩都受邻近色、背景色、明度差与面积的动态诱导。",
+      "key_concepts": [
+        "色彩相对性（Color Relativity）",
+        "一色视二与二色视一（One color looks like two / Two colors look alike）",
+        "同时对比与后像（Simultaneous Contrast & Afterimage）",
+        "亮度（Light Intensity）与纯度（Color Intensity）分离",
+        "韦伯-费希纳定律（Weber-Fechner Law）对数混合阶梯",
+        "贝佐德效应（Bezold Effect）单色/网格同化",
+        "振动边界（Vibrating Boundaries）与等明度互补冲突"
+      ],
+      "quantitative_models": [
+        "Weber-Fechner 对数感知步进：P = k * ln(I / I0)，在 CIELAB/OKLab 空间做等距 ΔL* 渐变",
+        "振动边界判据：ΔH ∈ [135°, 225°] 且 C*1,C*2 > 45 且 |ΔL*| < 12",
+        "同时对比明度补偿：当 |ΔL*_bg| > 50 时，前景强调色建议派生 Light/Dark 独立 Token（S 偏移 ±8%–15%）"
+      ],
+      "packaging_applications": [
+        "将特种纸底色作为上下文参与油墨/烫金色彩预览模拟",
+        "避免高饱和互补色等明度直接接触，采用中性留白或微距金线缓冲",
+        "运用贝佐德效应，用低对比浅灰/香槟细线替代纯黑粗框线提升整体通透度"
+      ],
+      "ui_applications": [
+        "WPF 浅色/深色主题自动明度与饱和度补偿",
+        "使用 OKLab/CIELAB 生成 50–900 色阶而非 sRGB 线性插值",
+        "弱化卡片分割线明度差（ΔL* ∈ [3, 6]），降低画面浑浊感"
+      ],
+      "anti_patterns": [
+        "纯红文字直接压在纯绿背景引发视觉闪烁",
+        "暗黑模式直接使用高纯度霓虹色块",
+        "sRGB 线性插值渐变产生死灰过渡带",
+        "忽视背景明度差异，跨卡片硬编码同一浅灰文字"
+      ]
+    },
+    {
+      "id": "B02",
+      "title_en": "The Art of Color",
+      "title_zh": "色彩艺术（原名：Kunst der Farbe）",
+      "author": "Johannes Itten",
+      "first_published": 1961,
+      "revised_year": 1973,
+      "publisher_or_origin": "Bauhaus / Ravensburg (Otto Maier Verlag)",
+      "core_thesis": "以十二色相环与色彩球建立系统化色彩秩序，通过七大色彩对比与几何和弦（二元/三元/四元/六元）实现兼顾客观规律与主观表达的调和。",
+      "key_concepts": [
+        "十二色相环（12-hue Color Circle）与色彩球（Farbkugel）",
+        "色相对比（Contrast of Hue）",
+        "明暗对比（Light-Dark Contrast）",
+        "冷暖对比（Cold-Warm Contrast）",
+        "补色对比（Complementary Contrast）",
+        "同时对比（Simultaneous Contrast）",
+        "纯度/质量对比（Contrast of Quality）",
+        "面积/比例对比（Contrast of Extension / Proportion）",
+        "歌德光值数与面积反比定律",
+        "几何和弦调和（Dyads / Triads / Tetrads / Hexads）"
+      ],
+      "quantitative_models": [
+        "歌德光值：Yellow=9, Orange=8, Red=6, Green=6, Blue=4, Violet=3",
+        "互补均衡面积反比：Yellow:Violet=1:3, Orange:Blue=1:2, Red:Green=1:1",
+        "一般面积均衡权重：Yellow=3, Orange=4, Red=6, Green=6, Blue=8, Violet=9",
+        "通用近似面积比：Area_A / Area_B ≈ [L_B*(1+k*C_B)] / [L_A*(1+k*C_A)]"
+      ],
+      "packaging_applications": [
+        "高奢包装主导「质量对比 + 面积对比」：85%+ 低纯度底面 + 3%–8% 高光值点缀",
+        "以大面积冷中性配极小面积暖金/朱砂锚定情绪温度",
+        "多色节令礼盒采用等边三角/矩形和弦并锁定统一明度或彩度通道"
+      ],
+      "ui_applications": [
+        "基于歌德光值修正 60-30-10 规则（高明度黄/橙强调色有效面积压至 3%–6%）",
+        "图表多序列色板采用等距色相抽样并统一 CIELAB L* ∈ [52, 62]"
+      ],
+      "anti_patterns": [
+        "七大对比同时满载导致视觉毫无焦点",
+        "亮黄高纯底色大面积平铺压倒主体信息",
+        "红绿 50%:50% 等面积硬拼造成俗艳"
+      ]
+    },
+    {
+      "id": "B03",
+      "title_en": "Art and Visual Perception: A Psychology of the Creative Eye",
+      "title_zh": "艺术与视知觉",
+      "author": "Rudolf Arnheim",
+      "first_published": 1954,
+      "revised_year": 1974,
+      "publisher_or_origin": "University of California Press",
+      "core_thesis": "视觉并非被动记录而是主动组织心理力场的「视觉思维」；构图美感来自视觉重量平衡、结构骨架张力、简化（趋平与锐化）及清晰图底分离。",
+      "key_concepts": [
+        "十大经典章节：平衡/形状/形式/成长/空间/光线/色彩/运动/张力/表现",
+        "结构骨架（Structural Skeleton）：中心、水平/垂直中轴、双对角线",
+        "视觉重量（Visual Weight）与杠杆力矩",
+        "光学中心（Optical Center，略高于几何中心）",
+        "趋平与锐化（Leveling and Sharpening）",
+        "图-底分离（Figure-Ground Segregation）"
+      ],
+      "quantitative_models": [
+        "视觉重量估算：W_i = A_i^0.7 * (1 + 1.2 * d_i) * f_L * f_C * f_T * f_iso",
+        "视觉质心平衡：C_x = Σ(W_i*x_i)/ΣW_i, C_y = Σ(W_i*y_i)/ΣW_i",
+        "稳定平衡阈值：|C_x - 0.5| ≤ 0.06 且 C_y ∈ [0.43, 0.52]",
+        "安全边距阈值：关键元素距裁切边 ≥ 3%（建议包装 5%–8%）消除边缘磁吸张力"
+      ],
+      "packaging_applications": [
+        "品牌 Logo 与核心图形置于光学中心 y ∈ [0.38, 0.46]（自顶向下）",
+        "利用距离杠杆做高端非对称平衡（大面积低对比主图 + 对角小印章）",
+        "确保前景主体面积 ≤ 45% 且轮廓闭合以防图底反转"
+      ],
+      "ui_applications": [
+        "左右双栏工具箱视觉重量差控制在 ≤ 8%（避免整体向右侧参数栏倾倒）",
+        "空状态卡片视觉重心上移 4%–6%"
+      ],
+      "anti_patterns": [
+        "所有内容堆叠在画布底部造成视觉坍塌",
+        "关键元素距中轴偏差 2%–5% 产生「没对齐的尴尬张力」",
+        "复杂高对比纹理背景吞噬前景文字"
+      ]
+    },
+    {
+      "id": "B04",
+      "title_en": "Designing Design",
+      "title_zh": "设计中的设计",
+      "author": "原研哉 (Kenya Hara)",
+      "first_published": 2003,
+      "revised_year": 2007,
+      "publisher_or_origin": "Iwanami Shoten / Lars Müller Publishers",
+      "core_thesis": "21 世纪设计不再只是制造「新颖物」，而是通过「白」「空/间（Ma）」「再设计（RE-DESIGN）」「未知化（Ex-formation）」与「触觉（Hapticity）」构建克制、敏锐的信息环境与意义容器。",
+      "key_concepts": [
+        "白（White）：非色素而为感知与传达的受容器",
+        "空与间（Emptiness & Ma）：邀请想象力介入的虚无容器",
+        "RE-DESIGN（再设计）：将习以为常的日常之物陌生化重审",
+        "未知化（Ex-formation）：把「已知」还原为「值得探索的未知」",
+        "触觉唤醒（Hapticity）：纸纹、温度、重量、凹凸阻力",
+        "信息建筑（Information Architecture）：有序安静的意义流动"
+      ],
+      "quantitative_models": [
+        "留白率梯队：高定/禅意 65%–82%；轻奢/科技极简 50%–65%；主流消费 35%–50%；促销/OTC 下限 ≥ 20%",
+        "东方「白」色度区间：暖棉白 L*∈[93,97], C*∈[2,6], H∈[70°,100°]；雾白 L*∈[92,96], C*≤3",
+        "正面信息抑制：高奢包装正面核心信息块 ≤ 3 组，禁用感叹号与促销爆炸贴"
+      ],
+      "packaging_applications": [
+        "去营销呐喊，用纸纹、击凸/压凹与极小字号制造仪式感",
+        "3D 预览引擎提供纸张微噪点（0.02–0.05）与哑光粗糙度（0.75–0.95）触感提示"
+      ],
+      "ui_applications": [
+        "设计画布四周保留 24–48px 低对比中性留白带（Ma）",
+        "用微明度底色阶梯替代密集 1px 边框线",
+        "采用柔缓阻尼微交互模拟实体手感"
+      ],
+      "anti_patterns": [
+        "假留白：仅有空洞死白而无比例节奏、排版张力或肌理层次",
+        "刺眼纯白 #FFFFFF 配纯黑 #000000 满屏高压对比",
+        "包装正面堆满卖点角标与二维码"
+      ]
+    },
+    {
+      "id": "B05",
+      "title_en": "The Laws of Simplicity",
+      "title_zh": "简约法则",
+      "author": "John Maeda (前田约翰)",
+      "first_published": 2006,
+      "revised_year": 2006,
+      "publisher_or_origin": "MIT Press",
+      "core_thesis": "以十条法则平衡简约与复杂：通过 SHE 缩减、SLIP 组织、时间感知优化、情感与信任注入，减去显而易见的噪音，保留有意义的核心价值。",
+      "key_concepts": [
+        "Law 1 Reduce（缩减）与 SHE：Shrink / Hide / Embody",
+        "Law 2 Organize（组织）与 SLIP：Sort / Label / Integrate / Prioritize",
+        "Law 3 Time（时间）：节省时间带来简约感",
+        "Law 4 Learn（学习）：知识降低复杂门槛",
+        "Law 5 Differences（差异）：简繁互补产生节奏",
+        "Law 6 Context（语境）：边缘之外决非无关紧要",
+        "Law 7 Emotion（情感）：更多情感优于更少",
+        "Law 8 Trust（信任）：透明可预测建立信任",
+        "Law 9 Failure（失败）：承认固有复杂性不可强行删除",
+        "Law 10 The One（唯一）：减去显而易见的，增加有意义的"
+      ],
+      "quantitative_models": [
+        "一级高频工具/按钮数：推荐 5–7 个核心项，顶层折叠分组 ≤ 4 组",
+        "时间感知反馈阈值：>300ms 轻量指示；>1000ms 阶段进度文案",
+        "渐进披露深度：常规任务路径 ≤ 2 层展开，专业刀模/印刷参数默认收起于高级抽屉"
+      ],
+      "packaging_applications": [
+        "正面仅呈现核心识别与品牌情绪（Embody），法规条码参数 Hide 至背面/侧翼",
+        "按使用语境（礼赠/自用/货架）区分信息密度"
+      ],
+      "ui_applications": [
+        "工具栏 SLIP 整合与核心 20% 置顶",
+        "智能优化提供一键撤销（Trust）与前后对比（Learn）",
+        "保留专业精度参数（尊重 Law 9 Failure）"
+      ],
+      "anti_patterns": [
+        "过度简化把专业用户必备的出血/刀线/字距控制直接阉割",
+        "所有功能按钮等大平铺无层级"
+      ]
+    },
+    {
+      "id": "B06",
+      "title_en": "Universal Principles of Design",
+      "title_zh": "设计的通用法则",
+      "author": "William Lidwell, Kritina Holden, Jill Butler",
+      "first_published": 2003,
+      "revised_year": 2010,
+      "publisher_or_origin": "Rockport Publishers",
+      "core_thesis": "汇集跨学科 125 条设计核心规律，以心理学、人机工程与数学模型解释视觉组织、决策效率、审美信任与信息信噪比。",
+      "key_concepts": [
+        "格式塔原则群（Proximity / Similarity / Closure / Continuity / Figure-Ground / Prägnanz）",
+        "黄金比例（φ = 1.618）与斐波那契数列",
+        "希克定律（Hick's Law / Hick-Hyman Law）",
+        "审美可用性效应（Aesthetic-Usability Effect）",
+        "80/20 帕累托法则（Pareto Principle）",
+        "信噪比（Signal-to-Noise Ratio, SNR）",
+        "奥卡姆剃刀（Ockham's Razor）",
+        "轮廓偏爱（Contour Bias）",
+        "五顶帽架（Five Hat Racks / LATCH）",
+        "渐进披露（Progressive Disclosure）与组块化（Chunking）"
+      ],
+      "quantitative_models": [
+        "希克定律：RT = a + b * log2(n + 1)，建议单组选项 n ∈ [3, 7]",
+        "格式塔接近性比：组间间距 g_out / 组内间距 g_in ≥ 2.0（严格档 ≥ 2.5）",
+        "黄金比例 φ = 1.618（分割 0.382 : 0.618；字阶 1.250 / 1.333 / 1.414 / 1.618）",
+        "信噪比：SNR = (有效信号面积 + 语义信息量) / (冗余修饰面积 + 噪声元素数)",
+        "嵌套圆角同心公式：R_inner = max(0, R_outer - padding)"
+      ],
+      "packaging_applications": [
+        "字体家族数 ≤ 3，正面视觉组块 ≤ 5",
+        "亲和/快消/母婴包装优先曲线与圆角（Contour Bias）",
+        "最大化有效卖点信噪比，剥离冗余边框与装饰徽章"
+      ],
+      "ui_applications": [
+        "大列表强制分组以规避希克定律决策疲劳",
+        "嵌套卡片遵循 R_inner = max(0, R_outer - padding)",
+        "以高完成度视觉细节触发审美可用性效应"
+      ],
+      "anti_patterns": [
+        "组内与组间间距混淆导致阅读错行",
+        "套娃阴影圆角卡片（Card Soup）压低信噪比",
+        "超过 20 项未分组的平铺下拉菜单"
+      ]
+    },
+    {
+      "id": "B07",
+      "title_en": "Color Image Scale",
+      "title_zh": "色彩意象坐标",
+      "author": "小林重顺 (Shigenobu Kobayashi)",
+      "first_published": 1990,
+      "revised_year": 1991,
+      "publisher_or_origin": "Kodansha / Nippon Color & Design Research Institute (NCD)",
+      "core_thesis": "以 Osgood 语义微分法与因子分析，将 130 基础色、180 意象形容词与 1,170 组三色配色映射到「暖-冷 × 软-硬 × 清-浊」三维心理语义坐标，实现情绪驱动的理性配色。",
+      "key_concepts": [
+        "三维语义坐标轴：Warm-Cool / Soft-Hard / Clear-Grayish",
+        "10 个基础色相（R, YR, Y, GY, G, BG, B, PB, P, RP）",
+        "12 个标准色调（v, b, s, dp, lt, sf, d, dk, p, ltg, g, dkg）",
+        "130 基础色（120 有彩色 + 10 无彩色）",
+        "180 意象关键词与 1,170 组三色配色库"
+      ],
+      "quantitative_models": [
+        "归一化坐标约定：axis_warm_cool ∈ [-1(Warm), +1(Cool)]",
+        "axis_soft_hard ∈ [-1(Soft), +1(Hard)]",
+        "axis_clear_grayish ∈ [-1(Clear), +1(Grayish)]",
+        "三色语义一致性：计算三色在语义空间的平均欧氏离散度，离散度 > 0.75 时发出跨象限混搭警告"
+      ],
+      "packaging_applications": [
+        "根据目标人群与情绪词自动检索三色组合（主 60-70% / 辅 20-30% / 点缀 5-10%）",
+        "确保系列包装各 SKU 在同一色调带（Tone Band）内切换色相，兼顾统一与区分"
+      ],
+      "ui_applications": [
+        "提供「暖冷 × 软硬」可视化二维情绪拾色板，降低非专业用户选色门槛",
+        "预设库与 20 大包装行业映射自动推荐"
+      ],
+      "anti_patterns": [
+        "主色选粉彩（p）却搭高饱和霓虹点缀（v），情绪象限撕裂",
+        "忽略清-浊维度，把清透色与浑浊灰褐硬凑造成脏旧感"
+      ]
+    }
+  ],
+  "itten_goethe_light_values": {
+    "description": "Johannes Itten 引用的歌德固有明度（光值）与互补色均衡面积反比",
+    "light_values": {
+      "yellow": 9,
+      "orange": 8,
+      "red": 6,
+      "green": 6,
+      "blue": 4,
+      "violet": 3
+    },
+    "complementary_area_ratios": [
+      {
+        "pair": [
+          "yellow",
+          "violet"
+        ],
+        "ratio": "1:3",
+        "note": "1份黄均衡3份紫"
+      },
+      {
+        "pair": [
+          "orange",
+          "blue"
+        ],
+        "ratio": "1:2",
+        "note": "1份橙均衡2份蓝"
+      },
+      {
+        "pair": [
+          "red",
+          "green"
+        ],
+        "ratio": "1:1",
+        "note": "1份红均衡1份绿"
+      }
+    ],
+    "general_area_weights": {
+      "yellow": 3,
+      "orange": 4,
+      "red": 6,
+      "green": 6,
+      "blue": 8,
+      "violet": 9
+    },
+    "color_chords_angle_steps_deg": {
+      "dyad_complementary": [
+        0,
+        180
+      ],
+      "triad_equilateral": [
+        0,
+        120,
+        240
+      ],
+      "split_complementary": [
+        0,
+        150,
+        210
+      ],
+      "tetrad_square": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "tetrad_rectangle": [
+        0,
+        60,
+        180,
+        240
+      ],
+      "hexad": [
+        0,
+        60,
+        120,
+        180,
+        240,
+        300
+      ]
+    }
+  },
+  "kobayashi_tone_system": {
+    "note": "基于小林重顺与 NCD 10色相×12色调体系（共120有彩色+10无彩色=130基础色）。HSL/Lab 区间为数字引擎工程映射近似值。",
+    "hues_10": [
+      {
+        "code": "R",
+        "name_zh": "红",
+        "approx_hue_deg": 0
+      },
+      {
+        "code": "YR",
+        "name_zh": "黄红(橙)",
+        "approx_hue_deg": 30
+      },
+      {
+        "code": "Y",
+        "name_zh": "黄",
+        "approx_hue_deg": 55
+      },
+      {
+        "code": "GY",
+        "name_zh": "黄绿",
+        "approx_hue_deg": 90
+      },
+      {
+        "code": "G",
+        "name_zh": "绿",
+        "approx_hue_deg": 140
+      },
+      {
+        "code": "BG",
+        "name_zh": "蓝绿",
+        "approx_hue_deg": 175
+      },
+      {
+        "code": "B",
+        "name_zh": "蓝",
+        "approx_hue_deg": 205
+      },
+      {
+        "code": "PB",
+        "name_zh": "紫蓝",
+        "approx_hue_deg": 235
+      },
+      {
+        "code": "P",
+        "name_zh": "紫",
+        "approx_hue_deg": 275
+      },
+      {
+        "code": "RP",
+        "name_zh": "红紫",
+        "approx_hue_deg": 325
+      }
+    ],
+    "tones_12": [
+      {
+        "code": "v",
+        "name_en": "vivid",
+        "name_zh": "鲜艳",
+        "lab_L_range": [
+          45,
+          78
+        ],
+        "lab_C_range": [
+          60,
+          110
+        ],
+        "clear_grayish_pole": -0.95
+      },
+      {
+        "code": "b",
+        "name_en": "bright",
+        "name_zh": "明亮",
+        "lab_L_range": [
+          62,
+          86
+        ],
+        "lab_C_range": [
+          42,
+          75
+        ],
+        "clear_grayish_pole": -0.75
+      },
+      {
+        "code": "s",
+        "name_en": "strong",
+        "name_zh": "强烈",
+        "lab_L_range": [
+          38,
+          65
+        ],
+        "lab_C_range": [
+          45,
+          78
+        ],
+        "clear_grayish_pole": -0.55
+      },
+      {
+        "code": "dp",
+        "name_en": "deep",
+        "name_zh": "深沉",
+        "lab_L_range": [
+          22,
+          48
+        ],
+        "lab_C_range": [
+          35,
+          68
+        ],
+        "clear_grayish_pole": -0.25
+      },
+      {
+        "code": "lt",
+        "name_en": "light",
+        "name_zh": "浅明",
+        "lab_L_range": [
+          74,
+          90
+        ],
+        "lab_C_range": [
+          22,
+          45
+        ],
+        "clear_grayish_pole": -0.45
+      },
+      {
+        "code": "sf",
+        "name_en": "soft",
+        "name_zh": "柔和",
+        "lab_L_range": [
+          60,
+          78
+        ],
+        "lab_C_range": [
+          16,
+          36
+        ],
+        "clear_grayish_pole": 0.25
+      },
+      {
+        "code": "d",
+        "name_en": "dull",
+        "name_zh": "浊中",
+        "lab_L_range": [
+          40,
+          62
+        ],
+        "lab_C_range": [
+          14,
+          34
+        ],
+        "clear_grayish_pole": 0.55
+      },
+      {
+        "code": "dk",
+        "name_en": "dark",
+        "name_zh": "暗沉",
+        "lab_L_range": [
+          16,
+          36
+        ],
+        "lab_C_range": [
+          14,
+          34
+        ],
+        "clear_grayish_pole": 0.45
+      },
+      {
+        "code": "p",
+        "name_en": "pale",
+        "name_zh": "淡粉彩",
+        "lab_L_range": [
+          84,
+          95
+        ],
+        "lab_C_range": [
+          8,
+          22
+        ],
+        "clear_grayish_pole": -0.15
+      },
+      {
+        "code": "ltg",
+        "name_en": "light grayish",
+        "name_zh": "浅灰调",
+        "lab_L_range": [
+          74,
+          88
+        ],
+        "lab_C_range": [
+          3,
+          14
+        ],
+        "clear_grayish_pole": 0.72
+      },
+      {
+        "code": "g",
+        "name_en": "grayish",
+        "name_zh": "高级灰",
+        "lab_L_range": [
+          42,
+          68
+        ],
+        "lab_C_range": [
+          2,
+          13
+        ],
+        "clear_grayish_pole": 0.88
+      },
+      {
+        "code": "dkg",
+        "name_en": "dark grayish",
+        "name_zh": "深灰炭",
+        "lab_L_range": [
+          14,
+          34
+        ],
+        "lab_C_range": [
+          2,
+          12
+        ],
+        "clear_grayish_pole": 0.82
+      }
+    ],
+    "axis_convention": {
+      "axis_warm_cool": "-1.0 = Warm (暖) ... 0.0 = Neutral ... +1.0 = Cool (冷)",
+      "axis_soft_hard": "-1.0 = Soft (软) ... 0.0 = Balanced ... +1.0 = Hard (硬)",
+      "axis_clear_grayish": "-1.0 = Clear (清) ... 0.0 = Moderate ... +1.0 = Grayish (浊/灰)"
+    }
+  },
+  "color_image_scale_presets": [
+    {
+      "id": "CIS-01",
+      "keyword_en": "Pretty",
+      "keyword_zh": "可爱甜美",
+      "axis_warm_cool": -0.55,
+      "axis_soft_hard": -0.75,
+      "axis_clear_grayish": -0.4,
+      "dominant_tones": [
+        "p",
+        "lt",
+        "b"
+      ],
+      "dominant_hues": [
+        "RP",
+        "R",
+        "Y",
+        "BG"
+      ],
+      "target_industries": [
+        "toy_culture",
+        "confectionery",
+        "cosmetics"
+      ],
+      "whitespace_pct_range": [
+        38,
+        55
+      ],
+      "recommended_finish": "柔触哑膜、珠光粉纸、局部圆润 UV",
+      "hex_source_note": "原著为印刷色票与 NCD/Munsell 记号；以下 Hex 为依据对应色调区间转译的 sRGB 工程预设，且经 WCAG 对比度校验。",
+      "triad_palettes": [
+        {
+          "name": "草莓奶霜",
+          "ground_hex": "#FDF1F3",
+          "secondary_hex": "#F7C6D0",
+          "accent_hex": "#E86F88",
+          "ink_hex": "#4A2A32",
+          "ratio": "65:22:8:5",
+          "contrast_ground_ink": 11.42,
+          "ground_lab": {
+            "L": 96.1,
+            "a": 4.4,
+            "b": 0.5,
+            "C": 4.4,
+            "h_deg": 6.2
+          },
+          "accent_lab": {
+            "L": 61.9,
+            "a": 49.2,
+            "b": 8.9,
+            "C": 50.0,
+            "h_deg": 10.3
+          },
+          "ground_hsl": {
+            "h": 350.0,
+            "s": 75.0,
+            "l": 96.9
+          },
+          "accent_hsl": {
+            "h": 347.6,
+            "s": 72.5,
+            "l": 67.3
+          }
+        },
+        {
+          "name": "蜜桃汽水",
+          "ground_hex": "#FFF6EE",
+          "secondary_hex": "#FFD3B6",
+          "accent_hex": "#F7946B",
+          "ink_hex": "#4B2E22",
+          "ratio": "65:22:8:5",
+          "contrast_ground_ink": 11.48,
+          "ground_lab": {
+            "L": 97.4,
+            "a": 1.7,
+            "b": 4.9,
+            "C": 5.2,
+            "h_deg": 71.4
+          },
+          "accent_lab": {
+            "L": 70.9,
+            "a": 33.4,
+            "b": 37.5,
+            "C": 50.2,
+            "h_deg": 48.3
+          },
+          "ground_hsl": {
+            "h": 28.2,
+            "s": 100.0,
+            "l": 96.7
+          },
+          "accent_hsl": {
+            "h": 17.6,
+            "s": 89.7,
+            "l": 69.4
+          }
+        }
+      ]
+    },
+    {
+      "id": "CIS-02",
+      "keyword_en": "Romantic",
+      "keyword_zh": "浪漫温柔",
+      "axis_warm_cool": -0.45,
+      "axis_soft_hard": -0.8,
+      "axis_clear_grayish": 0.1,
+      "dominant_tones": [
+        "p",
+        "ltg",
+        "sf"
+      ],
+      "dominant_hues": [
+        "RP",
+        "P",
+        "R"
+      ],
+      "target_industries": [
+        "fragrance",
+        "confectionery",
+        "skincare"
+      ],
+      "whitespace_pct_range": [
+        50,
+        68
+      ],
+      "recommended_finish": "棉纸击凸、玫瑰金微烫、丝带礼盒",
+      "hex_source_note": "原著为印刷色票与 NCD/Munsell 记号；以下 Hex 为依据对应色调区间转译的 sRGB 工程预设，且经 WCAG 对比度校验。",
+      "triad_palettes": [
+        {
+          "name": "雾粉鸢尾",
+          "ground_hex": "#F8F2F3",
+          "secondary_hex": "#DFC5CC",
+          "accent_hex": "#B87D8F",
+          "ink_hex": "#3D2B31",
+          "ratio": "68:20:7:5",
+          "contrast_ground_ink": 11.95,
+          "ground_lab": {
+            "L": 96.0,
+            "a": 2.2,
+            "b": 0.2,
+            "C": 2.2,
+            "h_deg": 6.0
+          },
+          "accent_lab": {
+            "L": 58.8,
+            "a": 25.5,
+            "b": -0.4,
+            "C": 25.5,
+            "h_deg": 359.2
+          },
+          "ground_hsl": {
+            "h": 350.0,
+            "s": 30.0,
+            "l": 96.1
+          },
+          "accent_hsl": {
+            "h": 341.7,
+            "s": 29.4,
+            "l": 60.6
+          }
+        },
+        {
+          "name": "薰衣草晨光",
+          "ground_hex": "#F5F2F8",
+          "secondary_hex": "#D4C6E0",
+          "accent_hex": "#9E84B5",
+          "ink_hex": "#332940",
+          "ratio": "68:20:7:5",
+          "contrast_ground_ink": 12.36,
+          "ground_lab": {
+            "L": 95.9,
+            "a": 2.1,
+            "b": -2.5,
+            "C": 3.3,
+            "h_deg": 309.2
+          },
+          "accent_lab": {
+            "L": 59.1,
+            "a": 19.4,
+            "b": -22.1,
+            "C": 29.4,
+            "h_deg": 311.4
+          },
+          "ground_hsl": {
+            "h": 270.0,
+            "s": 30.0,
+            "l": 96.1
+          },
+          "accent_hsl": {
+            "h": 271.8,
+            "s": 24.9,
+            "l": 61.4
+          }
+        }
+      ]
+    },
+    {
+      "id": "CIS-03",
+      "keyword_en": "Casual",
+      "keyword_zh": "休闲亲切",
+      "axis_warm_cool": -0.4,
+      "axis_soft_hard": -0.25,
+      "axis_clear_grayish": -0.55,
+      "dominant_tones": [
+        "b",
+        "v",
+        "lt"
+      ],
+      "dominant_hues": [
+        "YR",
+        "Y",
+        "B",
+        "G"
+      ],
+      "target_industries": [
+        "snacks",
+        "beverage",
+        "personal_care"
+      ],
+      "whitespace_pct_range": [
+        30,
+        46
+      ],
+      "recommended_finish": "哑光铜版、环保牛皮纸彩印、模切开窗",
+      "hex_source_note": "原著为印刷色票与 NCD/Munsell 记号；以下 Hex 为依据对应色调区间转译的 sRGB 工程预设，且经 WCAG 对比度校验。",
+      "triad_palettes": [
+        {
+          "name": "柑橘牛仔",
+          "ground_hex": "#FAF7F0",
+          "secondary_hex": "#4A7FB5",
+          "accent_hex": "#EE823A",
+          "ink_hex": "#232F3B",
+          "ratio": "60:22:13:5",
+          "contrast_ground_ink": 12.73,
+          "ground_lab": {
+            "L": 97.3,
+            "a": -0.2,
+            "b": 3.7,
+            "C": 3.7,
+            "h_deg": 93.2
+          },
+          "accent_lab": {
+            "L": 65.3,
+            "a": 36.3,
+            "b": 55.3,
+            "C": 66.1,
+            "h_deg": 56.7
+          },
+          "ground_hsl": {
+            "h": 42.0,
+            "s": 50.0,
+            "l": 96.1
+          },
+          "accent_hsl": {
+            "h": 24.0,
+            "s": 84.1,
+            "l": 58.0
+          }
+        },
+        {
+          "name": "芥末青草",
+          "ground_hex": "#FBF9F2",
+          "secondary_hex": "#7FB069",
+          "accent_hex": "#E8B931",
+          "ink_hex": "#283324",
+          "ratio": "60:22:13:5",
+          "contrast_ground_ink": 12.54,
+          "ground_lab": {
+            "L": 97.9,
+            "a": -0.5,
+            "b": 3.6,
+            "C": 3.6,
+            "h_deg": 98.6
+          },
+          "accent_lab": {
+            "L": 77.3,
+            "a": 4.5,
+            "b": 69.9,
+            "C": 70.0,
+            "h_deg": 86.3
+          },
+          "ground_hsl": {
+            "h": 46.7,
+            "s": 52.9,
+            "l": 96.7
+          },
+          "accent_hsl": {
+            "h": 44.6,
+            "s": 79.9,
+            "l": 55.1
+          }
+        }
+      ]
+    },
+    {
+      "id": "CIS-04",
+      "keyword_en": "Clear",
+      "keyword_zh": "清透洁净",
+      "axis_warm_cool": 0.55,
+      "axis_soft_hard": -0.55,
+      "axis_clear_grayish": -0.6,
+      "dominant_tones": [
+        "p",
+        "lt",
+        "b"
+      ],
+      "dominant_hues": [
+        "B",
+        "BG",
+        "PB"
+      ],
+      "target_industries": [
+        "skincare",
+        "beverage",
+        "personal_care"
+      ],
+      "whitespace_pct_range": [
+        52,
+        70
+      ],
+      "recommended_finish": "磨砂玻璃、冰透压纹纸、银箔细线",
+      "hex_source_note": "原著为印刷色票与 NCD/Munsell 记号；以下 Hex 为依据对应色调区间转译的 sRGB 工程预设，且经 WCAG 对比度校验。",
+      "triad_palettes": [
+        {
+          "name": "冰泉薄雾",
+          "ground_hex": "#F2F8FA",
+          "secondary_hex": "#B8DCE8",
+          "accent_hex": "#3B9AB2",
+          "ink_hex": "#1B3A45",
+          "ratio": "68:20:7:5",
+          "contrast_ground_ink": 11.27,
+          "ground_lab": {
+            "L": 97.2,
+            "a": -1.6,
+            "b": -1.6,
+            "C": 2.3,
+            "h_deg": 225.6
+          },
+          "accent_lab": {
+            "L": 59.2,
+            "a": -20.0,
+            "b": -20.7,
+            "C": 28.8,
+            "h_deg": 225.9
+          },
+          "ground_hsl": {
+            "h": 195.0,
+            "s": 44.4,
+            "l": 96.5
+          },
+          "accent_hsl": {
+            "h": 192.1,
+            "s": 50.2,
+            "l": 46.5
+          }
+        },
+        {
+          "name": "海盐清柠",
+          "ground_hex": "#F4FAF8",
+          "secondary_hex": "#C1E3D8",
+          "accent_hex": "#42A58C",
+          "ink_hex": "#1E3D35",
+          "ratio": "68:20:7:5",
+          "contrast_ground_ink": 11.2,
+          "ground_lab": {
+            "L": 97.8,
+            "a": -2.3,
+            "b": 0.3,
+            "C": 2.3,
+            "h_deg": 173.5
+          },
+          "accent_lab": {
+            "L": 61.6,
+            "a": -35.0,
+            "b": 4.4,
+            "C": 35.3,
+            "h_deg": 172.9
+          },
+          "ground_hsl": {
+            "h": 160.0,
+            "s": 37.5,
+            "l": 96.9
+          },
+          "accent_hsl": {
+            "h": 164.8,
+            "s": 42.9,
+            "l": 45.3
+          }
+        }
+      ]
+    },
+    {
+      "id": "CIS-05",
+      "keyword_en": "Cool-Casual",
+      "keyword_zh": "清爽活力",
+      "axis_warm_cool": 0.65,
+      "axis_soft_hard": -0.15,
+      "axis_clear_grayish": -0.45,
+      "dominant_tones": [
+        "b",
+        "lt",
+        "s"
+      ],
+      "dominant_hues": [
+        "B",
+        "BG",
+        "PB"
+      ],
+      "target_industries": [
+        "beverage",
+        "wearable",
+        "appliance"
+      ],
+      "whitespace_pct_range": [
+        42,
+        58
+      ],
+      "recommended_finish": "光哑对比 UV、金属银卡、简洁切面",
+      "hex_source_note": "原著为印刷色票与 NCD/Munsell 记号；以下 Hex 为依据对应色调区间转译的 sRGB 工程预设，且经 WCAG 对比度校验。",
+      "triad_palettes": [
+        {
+          "name": "晴空帆船",
+          "ground_hex": "#F3F6FA",
+          "secondary_hex": "#5C9CE6",
+          "accent_hex": "#2B59C3",
+          "ink_hex": "#1A2538",
+          "ratio": "64:22:9:5",
+          "contrast_ground_ink": 14.19,
+          "ground_lab": {
+            "L": 96.8,
+            "a": -0.3,
+            "b": -2.3,
+            "C": 2.3,
+            "h_deg": 263.1
+          },
+          "accent_lab": {
+            "L": 40.6,
+            "a": 22.8,
+            "b": -59.9,
+            "C": 64.1,
+            "h_deg": 290.9
+          },
+          "ground_hsl": {
+            "h": 214.3,
+            "s": 41.2,
+            "l": 96.7
+          },
+          "accent_hsl": {
+            "h": 221.8,
+            "s": 63.9,
+            "l": 46.7
+          }
+        },
+        {
+          "name": "薄荷冰锋",
+          "ground_hex": "#F1F8F7",
+          "secondary_hex": "#4CC0B5",
+          "accent_hex": "#1E7F9C",
+          "ink_hex": "#173036",
+          "ratio": "64:22:9:5",
+          "contrast_ground_ink": 12.9,
+          "ground_lab": {
+            "L": 97.0,
+            "a": -2.5,
+            "b": -0.3,
+            "C": 2.5,
+            "h_deg": 187.5
+          },
+          "accent_lab": {
+            "L": 49.3,
+            "a": -16.7,
+            "b": -23.3,
+            "C": 28.6,
+            "h_deg": 234.3
+          },
+          "ground_hsl": {
+            "h": 171.4,
+            "s": 33.3,
+            "l": 95.9
+          },
+          "accent_hsl": {
+            "h": 193.8,
+            "s": 67.7,
+            "l": 36.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "CIS-06",
+      "keyword_en": "Natural",
+      "keyword_zh": "自然有机",
+      "axis_warm_cool": -0.2,
+      "axis_soft_hard": -0.45,
+      "axis_clear_grayish": 0.25,
+      "dominant_tones": [
+        "sf",
+        "ltg",
+        "d"
+      ],
+      "dominant_hues": [
+        "GY",
+        "G",
+        "YR",
+        "Y"
+      ],
+      "target_industries": [
+        "tea",
+        "gourmet_pantry",
+        "skincare",
+        "pet"
+      ],
+      "whitespace_pct_range": [
+        48,
+        65
+      ],
+      "recommended_finish": "再生原浆纸、草木压纹、无漂白棉线",
+      "hex_source_note": "原著为印刷色票与 NCD/Munsell 记号；以下 Hex 为依据对应色调区间转译的 sRGB 工程预设，且经 WCAG 对比度校验。",
+      "triad_palettes": [
+        {
+          "name": "原野苔纸",
+          "ground_hex": "#F5F2E8",
+          "secondary_hex": "#C8CBB8",
+          "accent_hex": "#6B7E5A",
+          "ink_hex": "#2F3629",
+          "ratio": "66:20:9:5",
+          "contrast_ground_ink": 11.16,
+          "ground_lab": {
+            "L": 95.5,
+            "a": -0.7,
+            "b": 5.2,
+            "C": 5.2,
+            "h_deg": 97.9
+          },
+          "accent_lab": {
+            "L": 50.4,
+            "a": -14.0,
+            "b": 17.4,
+            "C": 22.3,
+            "h_deg": 128.8
+          },
+          "ground_hsl": {
+            "h": 46.2,
+            "s": 39.4,
+            "l": 93.5
+          },
+          "accent_hsl": {
+            "h": 91.7,
+            "s": 16.7,
+            "l": 42.4
+          }
+        },
+        {
+          "name": "亚麻麦穗",
+          "ground_hex": "#F6F0E4",
+          "secondary_hex": "#D9C7A7",
+          "accent_hex": "#9C7A4C",
+          "ink_hex": "#3A2F22",
+          "ratio": "66:20:9:5",
+          "contrast_ground_ink": 11.5,
+          "ground_lab": {
+            "L": 95.0,
+            "a": -0.0,
+            "b": 6.5,
+            "C": 6.5,
+            "h_deg": 90.2
+          },
+          "accent_lab": {
+            "L": 53.5,
+            "a": 7.3,
+            "b": 30.1,
+            "C": 31.0,
+            "h_deg": 76.4
+          },
+          "ground_hsl": {
+            "h": 40.0,
+            "s": 50.0,
+            "l": 92.9
+          },
+          "accent_hsl": {
+            "h": 34.5,
+            "s": 34.5,
+            "l": 45.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "CIS-07",
+      "keyword_en": "Elegant",
+      "keyword_zh": "优雅高贵",
+      "axis_warm_cool": 0.1,
+      "axis_soft_hard": -0.5,
+      "axis_clear_grayish": 0.45,
+      "dominant_tones": [
+        "ltg",
+        "sf",
+        "p"
+      ],
+      "dominant_hues": [
+        "P",
+        "RP",
+        "PB",
+        "Y"
+      ],
+      "target_industries": [
+        "skincare",
+        "fragrance",
+        "jewelry_fashion"
+      ],
+      "whitespace_pct_range": [
+        60,
+        76
+      ],
+      "recommended_finish": "触感白卡、浅香槟哑金、深盲压凹凸",
+      "hex_source_note": "原著为印刷色票与 NCD/Munsell 记号；以下 Hex 为依据对应色调区间转译的 sRGB 工程预设，且经 WCAG 对比度校验。",
+      "triad_palettes": [
+        {
+          "name": "珍珠灰紫",
+          "ground_hex": "#F5F3F5",
+          "secondary_hex": "#CFC6D1",
+          "accent_hex": "#8C7A94",
+          "ink_hex": "#2E2833",
+          "ratio": "70:18:7:5",
+          "contrast_ground_ink": 12.96,
+          "ground_lab": {
+            "L": 96.0,
+            "a": 1.0,
+            "b": -0.7,
+            "C": 1.2,
+            "h_deg": 324.5
+          },
+          "accent_lab": {
+            "L": 53.6,
+            "a": 12.0,
+            "b": -11.5,
+            "C": 16.6,
+            "h_deg": 316.2
+          },
+          "ground_hsl": {
+            "h": 300.0,
+            "s": 9.1,
+            "l": 95.7
+          },
+          "accent_hsl": {
+            "h": 281.5,
+            "s": 10.8,
+            "l": 52.9
+          }
+        },
+        {
+          "name": "丝缎暖金",
+          "ground_hex": "#F7F4EE",
+          "secondary_hex": "#DDD3C0",
+          "accent_hex": "#B09668",
+          "ink_hex": "#362F24",
+          "ratio": "70:18:7:5",
+          "contrast_ground_ink": 12.04,
+          "ground_lab": {
+            "L": 96.3,
+            "a": -0.0,
+            "b": 3.2,
+            "C": 3.2,
+            "h_deg": 90.7
+          },
+          "accent_lab": {
+            "L": 63.4,
+            "a": 3.2,
+            "b": 27.9,
+            "C": 28.0,
+            "h_deg": 83.5
+          },
+          "ground_hsl": {
+            "h": 40.0,
+            "s": 36.0,
+            "l": 95.1
+          },
+          "accent_hsl": {
+            "h": 38.3,
+            "s": 31.3,
+            "l": 54.9
+          }
+        }
+      ]
+    },
+    {
+      "id": "CIS-08",
+      "keyword_en": "Chic",
+      "keyword_zh": "别致高级灰",
+      "axis_warm_cool": 0.25,
+      "axis_soft_hard": 0.15,
+      "axis_clear_grayish": 0.75,
+      "dominant_tones": [
+        "g",
+        "ltg",
+        "d"
+      ],
+      "dominant_hues": [
+        "PB",
+        "YR",
+        "G"
+      ],
+      "target_industries": [
+        "coffee",
+        "fragrance",
+        "appliance",
+        "jewelry_fashion"
+      ],
+      "whitespace_pct_range": [
+        55,
+        72
+      ],
+      "recommended_finish": "未涂布艺术纸、哑黑烫银、极细无衬线排版",
+      "hex_source_note": "原著为印刷色票与 NCD/Munsell 记号；以下 Hex 为依据对应色调区间转译的 sRGB 工程预设，且经 WCAG 对比度校验。",
+      "triad_palettes": [
+        {
+          "name": "石雾鼠尾草",
+          "ground_hex": "#F2F1EE",
+          "secondary_hex": "#C2C3BC",
+          "accent_hex": "#5D6960",
+          "ink_hex": "#262926",
+          "ratio": "68:20:7:5",
+          "contrast_ground_ink": 13.02,
+          "ground_lab": {
+            "L": 95.1,
+            "a": -0.2,
+            "b": 1.6,
+            "C": 1.6,
+            "h_deg": 97.0
+          },
+          "accent_lab": {
+            "L": 43.2,
+            "a": -6.5,
+            "b": 3.5,
+            "C": 7.4,
+            "h_deg": 151.6
+          },
+          "ground_hsl": {
+            "h": 45.0,
+            "s": 13.3,
+            "l": 94.1
+          },
+          "accent_hsl": {
+            "h": 135.0,
+            "s": 6.1,
+            "l": 38.8
+          }
+        },
+        {
+          "name": "莫兰迪灰驼",
+          "ground_hex": "#F3EFEA",
+          "secondary_hex": "#C4B9AC",
+          "accent_hex": "#7A6A5C",
+          "ink_hex": "#2B2622",
+          "ratio": "68:20:7:5",
+          "contrast_ground_ink": 13.08,
+          "ground_lab": {
+            "L": 94.6,
+            "a": 0.5,
+            "b": 2.9,
+            "C": 2.9,
+            "h_deg": 80.7
+          },
+          "accent_lab": {
+            "L": 45.9,
+            "a": 3.9,
+            "b": 10.2,
+            "C": 10.9,
+            "h_deg": 69.0
+          },
+          "ground_hsl": {
+            "h": 33.3,
+            "s": 27.3,
+            "l": 93.5
+          },
+          "accent_hsl": {
+            "h": 28.0,
+            "s": 14.0,
+            "l": 42.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "CIS-09",
+      "keyword_en": "Modern",
+      "keyword_zh": "现代摩登",
+      "axis_warm_cool": 0.7,
+      "axis_soft_hard": 0.65,
+      "axis_clear_grayish": -0.1,
+      "dominant_tones": [
+        "dk",
+        "v",
+        "dkg"
+      ],
+      "dominant_hues": [
+        "B",
+        "PB",
+        "R"
+      ],
+      "target_industries": [
+        "earbuds",
+        "wearable",
+        "appliance"
+      ],
+      "whitespace_pct_range": [
+        52,
+        68
+      ],
+      "recommended_finish": "精密模切灰卡、局部亮光、极简哑光覆膜",
+      "hex_source_note": "原著为印刷色票与 NCD/Munsell 记号；以下 Hex 为依据对应色调区间转译的 sRGB 工程预设，且经 WCAG 对比度校验。",
+      "triad_palettes": [
+        {
+          "name": "瑞士钴蓝",
+          "ground_hex": "#F4F5F7",
+          "secondary_hex": "#23262E",
+          "accent_hex": "#2355C4",
+          "ink_hex": "#15171C",
+          "ratio": "64:24:7:5",
+          "contrast_ground_ink": 16.44,
+          "ground_lab": {
+            "L": 96.5,
+            "a": 0.0,
+            "b": -1.1,
+            "C": 1.1,
+            "h_deg": 271.3
+          },
+          "accent_lab": {
+            "L": 39.3,
+            "a": 25.0,
+            "b": -62.5,
+            "C": 67.4,
+            "h_deg": 291.8
+          },
+          "ground_hsl": {
+            "h": 220.0,
+            "s": 15.8,
+            "l": 96.3
+          },
+          "accent_hsl": {
+            "h": 221.4,
+            "s": 69.7,
+            "l": 45.3
+          }
+        },
+        {
+          "name": "石墨信号橙",
+          "ground_hex": "#181A1F",
+          "secondary_hex": "#2D313A",
+          "accent_hex": "#F05A28",
+          "ink_hex": "#F1F3F5",
+          "ratio": "66:22:7:5",
+          "contrast_ground_ink": 15.65,
+          "ground_lab": {
+            "L": 9.3,
+            "a": 0.5,
+            "b": -3.8,
+            "C": 3.8,
+            "h_deg": 277.0
+          },
+          "accent_lab": {
+            "L": 58.0,
+            "a": 55.5,
+            "b": 56.4,
+            "C": 79.1,
+            "h_deg": 45.5
+          },
+          "ground_hsl": {
+            "h": 222.9,
+            "s": 12.7,
+            "l": 10.8
+          },
+          "accent_hsl": {
+            "h": 15.0,
+            "s": 87.0,
+            "l": 54.9
+          }
+        }
+      ]
+    },
+    {
+      "id": "CIS-10",
+      "keyword_en": "Dynamic",
+      "keyword_zh": "动感冲击",
+      "axis_warm_cool": -0.6,
+      "axis_soft_hard": 0.55,
+      "axis_clear_grayish": -0.85,
+      "dominant_tones": [
+        "v",
+        "s"
+      ],
+      "dominant_hues": [
+        "R",
+        "YR",
+        "Y",
+        "G"
+      ],
+      "target_industries": [
+        "gaming",
+        "beverage",
+        "toy_culture"
+      ],
+      "whitespace_pct_range": [
+        26,
+        42
+      ],
+      "recommended_finish": "镭射银卡、高反差逆向 UV、立体浮雕",
+      "hex_source_note": "原著为印刷色票与 NCD/Munsell 记号；以下 Hex 为依据对应色调区间转译的 sRGB 工程预设，且经 WCAG 对比度校验。",
+      "triad_palettes": [
+        {
+          "name": "暗夜电光酸",
+          "ground_hex": "#111317",
+          "secondary_hex": "#262B33",
+          "accent_hex": "#C8FF2E",
+          "ink_hex": "#F5F7FA",
+          "ratio": "65:22:8:5",
+          "contrast_ground_ink": 17.33,
+          "ground_lab": {
+            "L": 5.8,
+            "a": 0.2,
+            "b": -2.8,
+            "C": 2.8,
+            "h_deg": 273.2
+          },
+          "accent_lab": {
+            "L": 93.4,
+            "a": -42.7,
+            "b": 84.0,
+            "C": 94.2,
+            "h_deg": 116.9
+          },
+          "ground_hsl": {
+            "h": 220.0,
+            "s": 15.0,
+            "l": 7.8
+          },
+          "accent_hsl": {
+            "h": 75.8,
+            "s": 100.0,
+            "l": 59.0
+          }
+        },
+        {
+          "name": "赛道烈焰",
+          "ground_hex": "#141416",
+          "secondary_hex": "#2C2C32",
+          "accent_hex": "#FF3B30",
+          "ink_hex": "#FAFAFA",
+          "ratio": "65:22:8:5",
+          "contrast_ground_ink": 17.63,
+          "ground_lab": {
+            "L": 6.4,
+            "a": 0.5,
+            "b": -1.3,
+            "C": 1.4,
+            "h_deg": 290.2
+          },
+          "accent_lab": {
+            "L": 56.7,
+            "a": 71.5,
+            "b": 52.5,
+            "C": 88.7,
+            "h_deg": 36.3
+          },
+          "ground_hsl": {
+            "h": 240.0,
+            "s": 4.8,
+            "l": 8.2
+          },
+          "accent_hsl": {
+            "h": 3.2,
+            "s": 100.0,
+            "l": 59.4
+          }
+        }
+      ]
+    },
+    {
+      "id": "CIS-11",
+      "keyword_en": "Gorgeous",
+      "keyword_zh": "华丽奢艳",
+      "axis_warm_cool": -0.65,
+      "axis_soft_hard": 0.35,
+      "axis_clear_grayish": -0.35,
+      "dominant_tones": [
+        "dp",
+        "s",
+        "v"
+      ],
+      "dominant_hues": [
+        "R",
+        "RP",
+        "Y",
+        "P"
+      ],
+      "target_industries": [
+        "cosmetics",
+        "gift_food",
+        "spirits",
+        "jewelry_fashion"
+      ],
+      "whitespace_pct_range": [
+        40,
+        58
+      ],
+      "recommended_finish": "大面积赤金/红金烫印、植绒内托、立体浮雕",
+      "hex_source_note": "原著为印刷色票与 NCD/Munsell 记号；以下 Hex 为依据对应色调区间转译的 sRGB 工程预设，且经 WCAG 对比度校验。",
+      "triad_palettes": [
+        {
+          "name": "绛红鎏金",
+          "ground_hex": "#2A1215",
+          "secondary_hex": "#521E24",
+          "accent_hex": "#D9AE5F",
+          "ink_hex": "#F9F1E2",
+          "ratio": "65:20:10:5",
+          "contrast_ground_ink": 15.64,
+          "ground_lab": {
+            "L": 8.8,
+            "a": 12.8,
+            "b": 3.3,
+            "C": 13.2,
+            "h_deg": 14.6
+          },
+          "accent_lab": {
+            "L": 73.4,
+            "a": 6.5,
+            "b": 46.0,
+            "C": 46.4,
+            "h_deg": 82.0
+          },
+          "ground_hsl": {
+            "h": 352.5,
+            "s": 40.0,
+            "l": 11.8
+          },
+          "accent_hsl": {
+            "h": 38.9,
+            "s": 61.6,
+            "l": 61.2
+          }
+        },
+        {
+          "name": "孔雀宝石",
+          "ground_hex": "#112426",
+          "secondary_hex": "#1D3F42",
+          "accent_hex": "#D4A853",
+          "ink_hex": "#F4EFE6",
+          "ratio": "65:20:10:5",
+          "contrast_ground_ink": 14.06,
+          "ground_lab": {
+            "L": 12.7,
+            "a": -7.1,
+            "b": -3.8,
+            "C": 8.0,
+            "h_deg": 208.0
+          },
+          "accent_lab": {
+            "L": 71.3,
+            "a": 6.7,
+            "b": 49.2,
+            "C": 49.6,
+            "h_deg": 82.3
+          },
+          "ground_hsl": {
+            "h": 185.7,
+            "s": 38.2,
+            "l": 10.8
+          },
+          "accent_hsl": {
+            "h": 39.5,
+            "s": 60.0,
+            "l": 57.8
+          }
+        }
+      ]
+    },
+    {
+      "id": "CIS-12",
+      "keyword_en": "Classic",
+      "keyword_zh": "经典传承",
+      "axis_warm_cool": -0.25,
+      "axis_soft_hard": 0.65,
+      "axis_clear_grayish": 0.55,
+      "dominant_tones": [
+        "dk",
+        "dp",
+        "d"
+      ],
+      "dominant_hues": [
+        "YR",
+        "R",
+        "G",
+        "PB"
+      ],
+      "target_industries": [
+        "tea",
+        "spirits",
+        "confectionery",
+        "jewelry_fashion"
+      ],
+      "whitespace_pct_range": [
+        48,
+        66
+      ],
+      "recommended_finish": "布纹特种纸、哑金烫印、古典衬线雕版",
+      "hex_source_note": "原著为印刷色票与 NCD/Munsell 记号；以下 Hex 为依据对应色调区间转译的 sRGB 工程预设，且经 WCAG 对比度校验。",
+      "triad_palettes": [
+        {
+          "name": "松烟藏金",
+          "ground_hex": "#1E2C26",
+          "secondary_hex": "#2F443A",
+          "accent_hex": "#C8A464",
+          "ink_hex": "#F2ECE0",
+          "ratio": "66:20:9:5",
+          "contrast_ground_ink": 12.37,
+          "ground_lab": {
+            "L": 16.6,
+            "a": -7.5,
+            "b": 2.0,
+            "C": 7.8,
+            "h_deg": 165.3
+          },
+          "accent_lab": {
+            "L": 69.3,
+            "a": 5.2,
+            "b": 38.0,
+            "C": 38.4,
+            "h_deg": 82.3
+          },
+          "ground_hsl": {
+            "h": 154.3,
+            "s": 18.9,
+            "l": 14.5
+          },
+          "accent_hsl": {
+            "h": 38.4,
+            "s": 47.6,
+            "l": 58.8
+          }
+        },
+        {
+          "name": "波尔多典藏",
+          "ground_hex": "#2C181C",
+          "secondary_hex": "#48282E",
+          "accent_hex": "#C6A26C",
+          "ink_hex": "#F6EFE6",
+          "ratio": "66:20:9:5",
+          "contrast_ground_ink": 14.67,
+          "ground_lab": {
+            "L": 11.1,
+            "a": 10.7,
+            "b": 1.4,
+            "C": 10.8,
+            "h_deg": 7.7
+          },
+          "accent_lab": {
+            "L": 68.7,
+            "a": 6.2,
+            "b": 33.0,
+            "C": 33.6,
+            "h_deg": 79.4
+          },
+          "ground_hsl": {
+            "h": 348.0,
+            "s": 29.4,
+            "l": 13.3
+          },
+          "accent_hsl": {
+            "h": 36.0,
+            "s": 44.1,
+            "l": 60.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "CIS-13",
+      "keyword_en": "Dandy",
+      "keyword_zh": "雅痞绅士",
+      "axis_warm_cool": 0.35,
+      "axis_soft_hard": 0.75,
+      "axis_clear_grayish": 0.6,
+      "dominant_tones": [
+        "dkg",
+        "dk",
+        "g"
+      ],
+      "dominant_hues": [
+        "YR",
+        "PB",
+        "G"
+      ],
+      "target_industries": [
+        "coffee",
+        "spirits",
+        "personal_care"
+      ],
+      "whitespace_pct_range": [
+        52,
+        68
+      ],
+      "recommended_finish": "皮纹纸、古铜烫印、暗压格纹",
+      "hex_source_note": "原著为印刷色票与 NCD/Munsell 记号；以下 Hex 为依据对应色调区间转译的 sRGB 工程预设，且经 WCAG 对比度校验。",
+      "triad_palettes": [
+        {
+          "name": "浓缩古铜",
+          "ground_hex": "#1C1816",
+          "secondary_hex": "#332B27",
+          "accent_hex": "#B8845A",
+          "ink_hex": "#EFE9E2",
+          "ratio": "66:21:8:5",
+          "contrast_ground_ink": 14.62,
+          "ground_lab": {
+            "L": 8.6,
+            "a": 1.5,
+            "b": 2.1,
+            "C": 2.6,
+            "h_deg": 54.2
+          },
+          "accent_lab": {
+            "L": 59.4,
+            "a": 15.0,
+            "b": 30.5,
+            "C": 34.0,
+            "h_deg": 63.7
+          },
+          "ground_hsl": {
+            "h": 20.0,
+            "s": 12.0,
+            "l": 9.8
+          },
+          "accent_hsl": {
+            "h": 26.8,
+            "s": 39.8,
+            "l": 53.7
+          }
+        },
+        {
+          "name": "午夜呢绒",
+          "ground_hex": "#181D24",
+          "secondary_hex": "#2B3440",
+          "accent_hex": "#9E8768",
+          "ink_hex": "#EDF0F2",
+          "ratio": "66:21:8:5",
+          "contrast_ground_ink": 14.8,
+          "ground_lab": {
+            "L": 10.6,
+            "a": -0.2,
+            "b": -5.5,
+            "C": 5.5,
+            "h_deg": 267.8
+          },
+          "accent_lab": {
+            "L": 57.7,
+            "a": 4.0,
+            "b": 19.9,
+            "C": 20.3,
+            "h_deg": 78.6
+          },
+          "ground_hsl": {
+            "h": 215.0,
+            "s": 20.0,
+            "l": 11.8
+          },
+          "accent_hsl": {
+            "h": 34.4,
+            "s": 21.8,
+            "l": 51.4
+          }
+        }
+      ]
+    },
+    {
+      "id": "CIS-14",
+      "keyword_en": "Ethnic",
+      "keyword_zh": "民族原生态",
+      "axis_warm_cool": -0.7,
+      "axis_soft_hard": 0.4,
+      "axis_clear_grayish": 0.3,
+      "dominant_tones": [
+        "d",
+        "dp",
+        "s"
+      ],
+      "dominant_hues": [
+        "R",
+        "YR",
+        "Y",
+        "BG"
+      ],
+      "target_industries": [
+        "gourmet_pantry",
+        "tea",
+        "gift_food"
+      ],
+      "whitespace_pct_range": [
+        34,
+        52
+      ],
+      "recommended_finish": "粗糙棉麻纹、植物染油墨、手作腰封",
+      "hex_source_note": "原著为印刷色票与 NCD/Munsell 记号；以下 Hex 为依据对应色调区间转译的 sRGB 工程预设，且经 WCAG 对比度校验。",
+      "triad_palettes": [
+        {
+          "name": "赤陶青松",
+          "ground_hex": "#F4ECE0",
+          "secondary_hex": "#8E442F",
+          "accent_hex": "#2F6F6D",
+          "ink_hex": "#291E19",
+          "ratio": "62:22:11:5",
+          "contrast_ground_ink": 13.85,
+          "ground_lab": {
+            "L": 93.7,
+            "a": 0.7,
+            "b": 6.8,
+            "C": 6.8,
+            "h_deg": 84.4
+          },
+          "accent_lab": {
+            "L": 42.9,
+            "a": -20.8,
+            "b": -5.1,
+            "C": 21.4,
+            "h_deg": 193.7
+          },
+          "ground_hsl": {
+            "h": 36.0,
+            "s": 47.6,
+            "l": 91.8
+          },
+          "accent_hsl": {
+            "h": 178.1,
+            "s": 40.5,
+            "l": 31.0
+          }
+        },
+        {
+          "name": "赭石姜黄",
+          "ground_hex": "#F5ECDC",
+          "secondary_hex": "#6B4226",
+          "accent_hex": "#C88A2E",
+          "ink_hex": "#261B14",
+          "ratio": "62:22:11:5",
+          "contrast_ground_ink": 14.34,
+          "ground_lab": {
+            "L": 93.7,
+            "a": 0.4,
+            "b": 8.8,
+            "C": 8.8,
+            "h_deg": 87.6
+          },
+          "accent_lab": {
+            "L": 62.2,
+            "a": 15.7,
+            "b": 55.7,
+            "C": 57.9,
+            "h_deg": 74.3
+          },
+          "ground_hsl": {
+            "h": 38.4,
+            "s": 55.6,
+            "l": 91.2
+          },
+          "accent_hsl": {
+            "h": 35.8,
+            "s": 62.6,
+            "l": 48.2
+          }
+        }
+      ]
+    },
+    {
+      "id": "CIS-15",
+      "keyword_en": "Formal",
+      "keyword_zh": "正式权威",
+      "axis_warm_cool": 0.45,
+      "axis_soft_hard": 0.85,
+      "axis_clear_grayish": 0.4,
+      "dominant_tones": [
+        "dk",
+        "dkg"
+      ],
+      "dominant_hues": [
+        "PB",
+        "B"
+      ],
+      "target_industries": [
+        "health",
+        "earbuds",
+        "appliance"
+      ],
+      "whitespace_pct_range": [
+        50,
+        68
+      ],
+      "recommended_finish": "纯白医用感卡纸、冷银烫印、高精度网格",
+      "hex_source_note": "原著为印刷色票与 NCD/Munsell 记号；以下 Hex 为依据对应色调区间转译的 sRGB 工程预设，且经 WCAG 对比度校验。",
+      "triad_palettes": [
+        {
+          "name": "临床深海",
+          "ground_hex": "#F7F8FA",
+          "secondary_hex": "#1B2E4B",
+          "accent_hex": "#3B6998",
+          "ink_hex": "#111A29",
+          "ratio": "66:21:8:5",
+          "contrast_ground_ink": 16.42,
+          "ground_lab": {
+            "L": 97.6,
+            "a": 0.0,
+            "b": -1.1,
+            "C": 1.1,
+            "h_deg": 271.3
+          },
+          "accent_lab": {
+            "L": 43.2,
+            "a": -0.8,
+            "b": -30.3,
+            "C": 30.3,
+            "h_deg": 268.5
+          },
+          "ground_hsl": {
+            "h": 220.0,
+            "s": 23.1,
+            "l": 97.5
+          },
+          "accent_hsl": {
+            "h": 210.3,
+            "s": 44.1,
+            "l": 41.4
+          }
+        },
+        {
+          "name": "铂银秩序",
+          "ground_hex": "#F4F5F7",
+          "secondary_hex": "#2A2F36",
+          "accent_hex": "#5C6B7A",
+          "ink_hex": "#15181C",
+          "ratio": "66:21:8:5",
+          "contrast_ground_ink": 16.32,
+          "ground_lab": {
+            "L": 96.5,
+            "a": 0.0,
+            "b": -1.1,
+            "C": 1.1,
+            "h_deg": 271.3
+          },
+          "accent_lab": {
+            "L": 44.5,
+            "a": -2.0,
+            "b": -10.2,
+            "C": 10.4,
+            "h_deg": 258.9
+          },
+          "ground_hsl": {
+            "h": 220.0,
+            "s": 15.8,
+            "l": 96.3
+          },
+          "accent_hsl": {
+            "h": 210.0,
+            "s": 14.0,
+            "l": 42.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "CIS-16",
+      "keyword_en": "Quiet-Luxury",
+      "keyword_zh": "静奢留白（原研哉拓展）",
+      "axis_warm_cool": -0.1,
+      "axis_soft_hard": -0.2,
+      "axis_clear_grayish": 0.8,
+      "dominant_tones": [
+        "ltg",
+        "g",
+        "p"
+      ],
+      "dominant_hues": [
+        "Y",
+        "YR",
+        "PB"
+      ],
+      "target_industries": [
+        "tea",
+        "fragrance",
+        "skincare",
+        "jewelry_fashion"
+      ],
+      "whitespace_pct_range": [
+        65,
+        82
+      ],
+      "recommended_finish": "原色棉浆艺术纸、无墨击凸、微哑香槟银",
+      "hex_source_note": "基于原研哉《白/空》与小林重顺高灰调(ltg/g)象限融合拓展的工程预设，非原书词条。",
+      "triad_palettes": [
+        {
+          "name": "宣白墨松",
+          "ground_hex": "#F6F3EC",
+          "secondary_hex": "#DDD7C9",
+          "accent_hex": "#5C564C",
+          "ink_hex": "#24221F",
+          "ratio": "76:14:5:5",
+          "contrast_ground_ink": 14.32,
+          "ground_lab": {
+            "L": 95.9,
+            "a": -0.2,
+            "b": 3.7,
+            "C": 3.7,
+            "h_deg": 93.2
+          },
+          "accent_lab": {
+            "L": 36.8,
+            "a": 0.5,
+            "b": 6.7,
+            "C": 6.7,
+            "h_deg": 85.6
+          },
+          "ground_hsl": {
+            "h": 42.0,
+            "s": 35.7,
+            "l": 94.5
+          },
+          "accent_hsl": {
+            "h": 37.5,
+            "s": 9.5,
+            "l": 32.9
+          }
+        },
+        {
+          "name": "月白玄青",
+          "ground_hex": "#F1F3F5",
+          "secondary_hex": "#D1D6DB",
+          "accent_hex": "#4C5866",
+          "ink_hex": "#1C2126",
+          "ratio": "76:14:5:5",
+          "contrast_ground_ink": 14.58,
+          "ground_lab": {
+            "L": 95.7,
+            "a": -0.3,
+            "b": -1.2,
+            "C": 1.2,
+            "h_deg": 255.6
+          },
+          "accent_lab": {
+            "L": 36.9,
+            "a": -1.2,
+            "b": -9.6,
+            "C": 9.7,
+            "h_deg": 263.1
+          },
+          "ground_hsl": {
+            "h": 210.0,
+            "s": 16.7,
+            "l": 95.3
+          },
+          "accent_hsl": {
+            "h": 212.3,
+            "s": 14.6,
+            "l": 34.9
+          }
+        }
+      ]
+    }
+  ],
+  "codable_rules": [
+    {
+      "rule_id": "ART-ALB-001",
+      "source_book_id": "B01",
+      "source_book": "Interaction of Color",
+      "domain": "color_relativity",
+      "name": "等明度互补振动边界检测",
+      "principle": "高彩度互补色在明度几乎相等时直接相邻会产生视网膜闪烁不适（Vibrating Boundary）。",
+      "quantitative_thresholds": {
+        "hue_diff_deg_range": [
+          135,
+          225
+        ],
+        "min_chroma_lab": 45,
+        "max_delta_L_star": 12,
+        "min_wcag_ratio_if_text": 4.5
+      },
+      "formula": "isVibrating = (135 <= absHueDiff(c1,c2) <= 225) && (c1.C > 45 && c2.C > 45) && (|c1.L - c2.L| < 12)",
+      "csharp_algorithm_hint": "遍历相邻图形/文本与背景色对，转换为 CIELAB 计算 ΔL*、C* 与色相角差；命中时自动建议插入 1px–2px 中性描边或拉开 |ΔL*| >= 18。",
+      "severity": "error",
+      "applies_to": "both"
+    },
+    {
+      "rule_id": "ART-ALB-002",
+      "source_book_id": "B01",
+      "source_book": "Interaction of Color",
+      "domain": "color_relativity",
+      "name": "Weber-Fechner 感知均匀色阶生成",
+      "principle": "人眼感知亮度增量遵循对数关系，禁止在 sRGB 线性插值渐变与灰阶。",
+      "quantitative_thresholds": {
+        "space": "OKLab_or_CIELAB",
+        "step_delta_L_min": 6,
+        "step_delta_L_max": 12
+      },
+      "formula": "L*(i) = L0 + (Ln - L0) * (i / n); convert OKLab/CIELAB -> gamut-clipped sRGB",
+      "csharp_algorithm_hint": "在 PaletteGenerator 中内置 LinearRGB -> OKLab 双向转换函数，所有 UI 灰阶与包装渐变带均在 OKLab 按等距 t 插值。",
+      "severity": "warning",
+      "applies_to": "palette_engine"
+    },
+    {
+      "rule_id": "ART-ALB-003",
+      "source_book_id": "B01",
+      "source_book": "Interaction of Color",
+      "domain": "color_relativity",
+      "name": "跨主题背景明度同时对比补偿",
+      "principle": "同一物理强调色在浅底与深底上的感知亮度与彩度不同（一色视二）。",
+      "quantitative_thresholds": {
+        "bg_delta_L_trigger": 50,
+        "dark_mode_chroma_scale": [
+          0.85,
+          0.92
+        ],
+        "dark_mode_L_boost": [
+          6,
+          14
+        ]
+      },
+      "formula": "if |L*_bg2 - L*_bg1| > 50 => accentDark.C *= 0.88; accentDark.L = Clamp(accent.L + 10, 58, 78)",
+      "csharp_algorithm_hint": "WPF ResourceDictionary 切换 Light/Dark 主题时通过 ThemeTokenAdapter 自动计算派生强调色，避免深底眩光。",
+      "severity": "warning",
+      "applies_to": "wpf_ui"
+    },
+    {
+      "rule_id": "ART-ALB-004",
+      "source_book_id": "B01",
+      "source_book": "Interaction of Color",
+      "domain": "color_relativity",
+      "name": "贝佐德效应（Bezold）网格/线条同化控制",
+      "principle": "改变高密度线条或边框颜色会改变整个画面色块的整体感知明暗。",
+      "quantitative_thresholds": {
+        "divider_delta_L_range": [
+          3,
+          8
+        ],
+        "forbid_pure_black_divider_on_light": true,
+        "divider_alpha_range": [
+          0.06,
+          0.14
+        ]
+      },
+      "formula": "dividerStroke = Blend(surfaceColor, inkColor, alpha ∈ [0.06, 0.14])",
+      "csharp_algorithm_hint": "检测包装暗纹与 UI 卡片边框：若描边密度高且使用高对比纯黑(#000000)/纯白(#FFFFFF)，降权为 8%–12% 透明中性线。",
+      "severity": "info",
+      "applies_to": "both"
+    },
+    {
+      "rule_id": "ART-ALB-005",
+      "source_book_id": "B01",
+      "source_book": "Interaction of Color",
+      "domain": "color_relativity",
+      "name": "明度优先于纯度校验（Light vs Color Intensity）",
+      "principle": "人眼对明度阶差远比对色相纯度差异敏感，层次必须首先靠明度建立。",
+      "quantitative_thresholds": {
+        "min_surface_to_elevated_delta_L": 3,
+        "min_text_to_bg_wcag": 4.5,
+        "large_text_min_wcag": 3.0
+      },
+      "formula": "ContrastRatio(L1, L2) = (max(L1,L2) + 0.05) / (min(L1,L2) + 0.05)",
+      "csharp_algorithm_hint": "在将版面转成灰度视图后检查所有文字与核心图形的层级是否依然清晰可辨。",
+      "severity": "error",
+      "applies_to": "both"
+    },
+    {
+      "rule_id": "ART-ALB-006",
+      "source_book_id": "B01",
+      "source_book": "Interaction of Color",
+      "domain": "color_relativity",
+      "name": "特种纸底色诱导模拟补偿",
+      "principle": "印刷在暖棉纸、牛皮纸或浅米艺术纸上的灰墨/烫金会被底色诱导出冷偏色。",
+      "quantitative_thresholds": {
+        "paper_chroma_trigger": 4.0,
+        "gray_ink_warmth_shift_pct": [
+          2,
+          5
+        ]
+      },
+      "formula": "if paper.C* > 4.0 && ink.C* < 5.0 => warn neutral ink cool-shift under warm paper",
+      "csharp_algorithm_hint": "在包装预览渲染器中叠加 PaperSubstrateColor Multiply 通道，模拟真实油墨受纸底吸收与相对诱导效果。",
+      "severity": "info",
+      "applies_to": "packaging_2d"
+    },
+    {
+      "rule_id": "ART-ITT-001",
+      "source_book_id": "B02",
+      "source_book": "The Art of Color",
+      "domain": "color_harmony",
+      "name": "歌德光值面积反比均衡检测",
+      "principle": "高光值色（黄9/橙8）应占小面积，低光值色（蓝4/紫3）承担大面积以达视觉平衡。",
+      "quantitative_thresholds": {
+        "yellow_violet_ratio": 0.333,
+        "orange_blue_ratio": 0.5,
+        "red_green_ratio": 1.0,
+        "tolerance_pct": 30
+      },
+      "formula": "targetAreaRatio(A,B) = [L*_B * (1 + 0.01*C*_B)] / [L*_A * (1 + 0.01*C*_A)]",
+      "csharp_algorithm_hint": "统计画布像素或矢量矩形中各主色桶占比，若亮黄/亮橙(L*>78, C*>50)面积 > 35% 且与深色共存则触发面积失衡提示。",
+      "severity": "warning",
+      "applies_to": "palette_engine"
+    },
+    {
+      "rule_id": "ART-ITT-002",
+      "source_book_id": "B02",
+      "source_book": "The Art of Color",
+      "domain": "color_contrast",
+      "name": "七大对比过载保护（主对比唯一性）",
+      "principle": "优秀作品通常由 1–2 种主导对比统领，七大对比全部高强度堆砌会陷入杂乱。",
+      "quantitative_thresholds": {
+        "max_active_strong_contrasts": 3,
+        "recommended_dominant_contrasts": 2
+      },
+      "formula": "activeCount = count(hueStrong, lightDarkStrong, warmCoolStrong, compStrong, qualityStrong, extensionExtreme)",
+      "csharp_algorithm_hint": "评估色板在色相/明暗/冷暖/补色/纯度/面积六维的强触发数；>=4 时发出「视觉对比过载，建议收敛彩度或色相」告警。",
+      "severity": "warning",
+      "applies_to": "both"
+    },
+    {
+      "rule_id": "ART-ITT-003",
+      "source_book_id": "B02",
+      "source_book": "The Art of Color",
+      "domain": "color_contrast",
+      "name": "质量对比高奢密码（低浊衬高纯）",
+      "principle": "大面积低纯度/中性底面配合极小面积高纯度/金属点缀产生克制奢华感。",
+      "quantitative_thresholds": {
+        "muted_area_min_pct": 80,
+        "vivid_accent_area_pct_range": [
+          3,
+          12
+        ],
+        "min_delta_C_star": 30
+      },
+      "formula": "isLuxuryQualityContrast = (area(C* < 20) >= 0.80) && (0.03 <= area(C* >= 40) <= 0.12)",
+      "csharp_algorithm_hint": "面向奢品/茶礼/护肤品类启用此规则，自动把用户选择的过饱和背景降彩度至 C* <= 15 并保留小面积点缀。",
+      "severity": "info",
+      "applies_to": "packaging_2d"
+    },
+    {
+      "rule_id": "ART-ITT-004",
+      "source_book_id": "B02",
+      "source_book": "The Art of Color",
+      "domain": "color_harmony",
+      "name": "几何和弦色相角验证（Dyad/Triad/Tetrad/Hexad）",
+      "principle": "和谐多色板常落在色相环的内接对称几何角上（180°/120°/90°/60°）。",
+      "quantitative_thresholds": {
+        "angle_tolerance_deg": 18,
+        "max_unharmonized_hues": 4
+      },
+      "formula": "chordError = min_over_chords(mean(|Δθ_i - targetAngle_i|))",
+      "csharp_algorithm_hint": "在 PaletteEngine 中按主色角自动生成互补/分裂互补/三元/矩形候选方案，并允许 ±18° 自然微调。",
+      "severity": "info",
+      "applies_to": "palette_engine"
+    },
+    {
+      "rule_id": "ART-ITT-005",
+      "source_book_id": "B02",
+      "source_book": "The Art of Color",
+      "domain": "color_contrast",
+      "name": "冷暖主次温度锚定",
+      "principle": "冷暖对比需有明确主暖或主冷倾向（避免 50:50 纠结）。",
+      "quantitative_thresholds": {
+        "warm_hue_deg": [
+          [
+            0,
+            75
+          ],
+          [
+            325,
+            360
+          ]
+        ],
+        "cool_hue_deg": [
+          [
+            160,
+            260
+          ]
+        ],
+        "dominant_temp_min_ratio": 0.65
+      },
+      "formula": "tempBalance = max(warmArea, coolArea) / (warmArea + coolArea + eps) >= 0.65",
+      "csharp_algorithm_hint": "计算画面暖色与冷色像素加权比例，低于 0.65 时提示「冷暖势均力敌，建议明确主温度基调」。",
+      "severity": "info",
+      "applies_to": "both"
+    },
+    {
+      "rule_id": "ART-ITT-006",
+      "source_book_id": "B02",
+      "source_book": "The Art of Color",
+      "domain": "color_harmony",
+      "name": "多序列数据可视化等明度约束",
+      "principle": "UI 图表多分类配色需保持感知明度接近，防止某个分类喧宾夺主。",
+      "quantitative_thresholds": {
+        "chart_L_star_range": [
+          50,
+          66
+        ],
+        "max_series_L_spread": 14,
+        "min_adjacent_delta_E": 18
+      },
+      "formula": "spread(L*_series) <= 14 && min_pair(ΔE2000) >= 18",
+      "csharp_algorithm_hint": "WPF 图表色板生成器按等距色相采样后统一钳制 OKLab L 与 C，并做色盲安全(Deuteranopia)校验。",
+      "severity": "warning",
+      "applies_to": "wpf_ui"
+    },
+    {
+      "rule_id": "ART-ITT-007",
+      "source_book_id": "B02",
+      "source_book": "The Art of Color",
+      "domain": "color_contrast",
+      "name": "同时对比中性灰防偏色保护",
+      "principle": "低彩度灰区紧邻大面积高纯色时会视觉偏染为其补色。",
+      "quantitative_thresholds": {
+        "neutral_C_max": 10,
+        "neighbor_C_min": 55
+      },
+      "formula": "if neutral.C* < 10 && adjacent.C* > 55 => tint neutral toward adjacent hue by 2–4% chroma",
+      "csharp_algorithm_hint": "若需要中性灰保持绝对纯净，在灰块与高纯色之间加入留白，或微混 3% 同色相进行抵抗性校偏。",
+      "severity": "info",
+      "applies_to": "palette_engine"
+    },
+    {
+      "rule_id": "ART-ARN-001",
+      "source_book_id": "B03",
+      "source_book": "Art and Visual Perception",
+      "domain": "composition_balance",
+      "name": "视觉重量力矩与质心平衡计算",
+      "principle": "构图平衡是面积、距离杠杆、明暗、彩度、冷暖与孤立度共同作用的心理力矩均衡。",
+      "quantitative_thresholds": {
+        "center_x_stable_range": [
+          0.44,
+          0.56
+        ],
+        "center_y_optical_range": [
+          0.43,
+          0.52
+        ],
+        "dynamic_max_x_offset": 0.14
+      },
+      "formula": "W_i = A_i^0.7 * (1 + 1.2 * d_i) * (0.6 + 0.8*|ΔL_i|/100) * (1 + 0.4*C_i/100) * f_temp * f_iso; C = Σ(W_i*P_i)/ΣW_i",
+      "csharp_algorithm_hint": "为每个 2D 画布图层计算包围盒面积 A_i、质心 P_i、到画布中心距离 d_i、与底色 ΔL* 及暖色系数(1.12/0.95)，汇总输出 (Cx,Cy) 偏移指示器。",
+      "severity": "warning",
+      "applies_to": "packaging_2d"
+    },
+    {
+      "rule_id": "ART-ARN-002",
+      "source_book_id": "B03",
+      "source_book": "Art and Visual Perception",
+      "domain": "composition_balance",
+      "name": "光学中心定位修正",
+      "principle": "受人类重力感知影响，视觉中心略高于几何中心约 2%–6%。",
+      "quantitative_thresholds": {
+        "optical_center_y_ratio": [
+          0.42,
+          0.47
+        ],
+        "logo_front_panel_y_range": [
+          0.36,
+          0.48
+        ]
+      },
+      "formula": "y_optical = 0.5 * H - (0.03 to 0.06) * H",
+      "csharp_algorithm_hint": "自动排版与 WPF 空状态弹窗「垂直居中」预设提供 OpticalCenter 选项，上移画布高度的 4%。",
+      "severity": "info",
+      "applies_to": "both"
+    },
+    {
+      "rule_id": "ART-ARN-003",
+      "source_book_id": "B03",
+      "source_book": "Art and Visual Perception",
+      "domain": "composition_balance",
+      "name": "结构骨架吸附与反「微偏噪声」",
+      "principle": "元素若距离中轴、中心或对角线极近却未对齐（偏差 1.5%–5%），会产生极强的心理不适张力。",
+      "quantitative_thresholds": {
+        "deadzone_offset_pct_range": [
+          1.5,
+          5.0
+        ],
+        "snap_tolerance_pct": 0.5
+      },
+      "formula": "for axis in [x=0.5, y=0.5, y=x, y=1-x]: if 0.015 < dist(c, axis) < 0.05 => warn near-miss tension",
+      "csharp_algorithm_hint": "在拖拽参考线引擎里对中心轴、三分线、对角线启用磁吸，并在版面审计中标出差 2–15px 未对齐的对象。",
+      "severity": "warning",
+      "applies_to": "packaging_2d"
+    },
+    {
+      "rule_id": "ART-ARN-004",
+      "source_book_id": "B03",
+      "source_book": "Art and Visual Perception",
+      "domain": "composition_balance",
+      "name": "安全边距与防边缘磁吸压迫",
+      "principle": "元素距画布边缘过近会引发心理挤压与裁切危险。",
+      "quantitative_thresholds": {
+        "packaging_min_margin_pct": 5.0,
+        "hard_error_margin_pct": 3.0,
+        "ui_card_min_padding_px": 12
+      },
+      "formula": "marginRatio = min(x_min, W - x_max, y_min, H - y_max) / min(W, H)",
+      "csharp_algorithm_hint": "检查所有非满幅出血图层（IsBleedBackground == false）的包围盒边距；<3% 报 Error，3%–5% 报 Warning。",
+      "severity": "error",
+      "applies_to": "both"
+    },
+    {
+      "rule_id": "ART-ARN-005",
+      "source_book_id": "B03",
+      "source_book": "Art and Visual Perception",
+      "domain": "figure_ground",
+      "name": "图-底分离度与防 50:50 纠缠",
+      "principle": "主体（Figure）需具紧凑面积（≤45%）、清晰轮廓与明确对比，避免与背景（Ground）争夺主体地位。",
+      "quantitative_thresholds": {
+        "figure_area_pct_recommended": [
+          15,
+          42
+        ],
+        "ambiguous_zone_pct": [
+          46,
+          56
+        ],
+        "min_edge_delta_L": 18
+      },
+      "formula": "isAmbiguous = (0.46 <= figureAreaRatio <= 0.56) && (edgeContrastL < 18)",
+      "csharp_algorithm_hint": "基于前景图层并集面积与背景像素占比做图底检测；处于模糊区间时提示放大留白或增强明度反差。",
+      "severity": "warning",
+      "applies_to": "packaging_2d"
+    },
+    {
+      "rule_id": "ART-ARN-006",
+      "source_book_id": "B03",
+      "source_book": "Art and Visual Perception",
+      "domain": "composition_balance",
+      "name": "趋平/锐化风格一致性（Leveling vs Sharpening）",
+      "principle": "经典/信赖风格趋向对称与水平垂直（趋平）；先锋/运动风格趋向倾角与不对称（锐化）。",
+      "quantitative_thresholds": {
+        "classic_max_rotation_deg": 2,
+        "dynamic_angle_range_deg": [
+          8,
+          25
+        ]
+      },
+      "formula": "if style in [Classic, Formal, Elegant, QuietLuxury] && any(2 < |rot| < 45) => warn stray tilt",
+      "csharp_algorithm_hint": "当目标风格为稳重/奢华时，自动拦截意外的微倾斜文本框（2°–10°），确保视觉骨架庄重稳定。",
+      "severity": "info",
+      "applies_to": "packaging_2d"
+    },
+    {
+      "rule_id": "ART-ARN-007",
+      "source_book_id": "B03",
+      "source_book": "Art and Visual Perception",
+      "domain": "composition_balance",
+      "name": "UI 多栏工作区左右视觉重量均衡",
+      "principle": "设计软件工作台两侧面板若密度/明度极度悬殊，会让主画布显得倾斜局促。",
+      "quantitative_thresholds": {
+        "max_left_right_weight_diff_pct": 12
+      },
+      "formula": "|W_left - W_right| / max(W_left, W_right) <= 0.12",
+      "csharp_algorithm_hint": "通过 WPF 左侧工具栏与右侧属性栏宽度与图标填充密度协同设计，将默认展开宽度与明度保持轻盈平衡。",
+      "severity": "info",
+      "applies_to": "wpf_ui"
+    },
+    {
+      "rule_id": "ART-HAR-001",
+      "source_book_id": "B04",
+      "source_book": "Designing Design",
+      "domain": "whitespace_emptiness",
+      "name": "分品类留白率（Ma）下限与高奢区间",
+      "principle": "东方之「空」并非浪费面积，而是容纳品质感知与用户想象力的容器。",
+      "quantitative_thresholds": {
+        "quiet_luxury_zen_pct": [
+          65,
+          82
+        ],
+        "modern_minimal_tech_pct": [
+          50,
+          65
+        ],
+        "mainstream_consumer_pct": [
+          35,
+          50
+        ],
+        "promo_otc_min_pct": 20
+      },
+      "formula": "whitespaceRatio = 1 - unionArea(contentElements) / safeCanvasArea",
+      "csharp_algorithm_hint": "将所有非背景图层栅格化为低分辨率 mask（如 200x200）统计空像素比；低于目标品类下限时给出「减负/放大留白」一键优化建议。",
+      "severity": "warning",
+      "applies_to": "packaging_2d"
+    },
+    {
+      "rule_id": "ART-HAR-002",
+      "source_book_id": "B04",
+      "source_book": "Designing Design",
+      "domain": "whitespace_emptiness",
+      "name": "东方「白」色度边界（去刺眼纯白）",
+      "principle": "自然纸白与器皿微灰白比刺眼漂白 #FFFFFF 更能唤醒触觉与安静高奢感。",
+      "quantitative_thresholds": {
+        "warm_washi_L": [
+          93,
+          97
+        ],
+        "warm_washi_C": [
+          2,
+          6
+        ],
+        "warm_washi_H": [
+          70,
+          100
+        ],
+        "mist_white_L": [
+          92,
+          96
+        ],
+        "mist_white_C": [
+          0,
+          3
+        ],
+        "cool_moon_L": [
+          92,
+          96
+        ],
+        "cool_moon_C": [
+          1,
+          4
+        ],
+        "cool_moon_H": [
+          200,
+          250
+        ]
+      },
+      "formula": "warn glare if surface == #FFFFFF && text == #000000 across >= 60% viewport",
+      "csharp_algorithm_hint": "在主题预设与纸张库中优先推荐 #F6F3EC/#F4F1EA/#F2F2EF/#F1F4F7，而非硬编码 #FFFFFF + #000000。",
+      "severity": "info",
+      "applies_to": "both"
+    },
+    {
+      "rule_id": "ART-HAR-003",
+      "source_book_id": "B04",
+      "source_book": "Designing Design",
+      "domain": "whitespace_emptiness",
+      "name": "正面「去营销呐喊」信息抑制指数",
+      "principle": "高端/东方美学包装通过克制表达赢得尊重，而非用满幅叹号与角标叫卖。",
+      "quantitative_thresholds": {
+        "luxury_max_front_info_blocks": 3,
+        "forbidden_patterns": [
+          "!",
+          "！",
+          "买一送一",
+          "爆款",
+          "TOP1角标"
+        ]
+      },
+      "formula": "if style in [QuietLuxury, Elegant, Natural, Chic] && (frontInfoBlocks > 3 || hasPromoBang) => warn",
+      "csharp_algorithm_hint": "文本合规与审美审计正则检查正面文案，将超额营销语自动建议移至背面详情或腰封。",
+      "severity": "warning",
+      "applies_to": "packaging_2d"
+    },
+    {
+      "rule_id": "ART-HAR-004",
+      "source_book_id": "B04",
+      "source_book": "Designing Design",
+      "domain": "whitespace_emptiness",
+      "name": "数字预览触觉隐喻（Hapticity）材质参数",
+      "principle": "以视觉纹理、光影粗糙度与压凹法线唤醒触觉记忆。",
+      "quantitative_thresholds": {
+        "paper_grain_noise_strength": [
+          0.02,
+          0.05
+        ],
+        "matte_roughness": [
+          0.75,
+          0.95
+        ],
+        "blind_deboss_shadow_alpha": [
+          0.12,
+          0.25
+        ]
+      },
+      "formula": "apply procedural paper grain texture when craft_finish in [cotton_paper, washi, matte_lamination]",
+      "csharp_algorithm_hint": "在 2D/3D 预览管线中为特种纸预设自动绑定微噪点叠加与柔和法线贴图，提升「可触摸感」。",
+      "severity": "info",
+      "applies_to": "packaging_2d"
+    },
+    {
+      "rule_id": "ART-HAR-005",
+      "source_book_id": "B04",
+      "source_book": "Designing Design",
+      "domain": "whitespace_emptiness",
+      "name": "UI 画布周边「呼吸间（Ma）」留白带",
+      "principle": "编辑画布四周应留出足够的中性缓冲带，让作品成为唯一视觉焦点。",
+      "quantitative_thresholds": {
+        "canvas_outer_padding_px": [
+          24,
+          48
+        ],
+        "panel_surface_delta_L_from_canvas": [
+          2,
+          5
+        ]
+      },
+      "formula": "outerMarginPx >= 24 && panelBg.L* > canvasBg.L* + 2",
+      "csharp_algorithm_hint": "WPF 主视口画布居中缩放时保留默认 90%–92% 适应框（留出 24–48px 呼吸带），而非顶满四边。",
+      "severity": "info",
+      "applies_to": "wpf_ui"
+    },
+    {
+      "rule_id": "ART-MAE-001",
+      "source_book_id": "B05",
+      "source_book": "The Laws of Simplicity",
+      "domain": "simplicity_ux",
+      "name": "SHE-Hide 渐进折叠与顶层分组上限",
+      "principle": "把低频复杂参数隐藏在可展开容器中，首屏只露核心高频能力。",
+      "quantitative_thresholds": {
+        "primary_toolbar_actions_range": [
+          5,
+          7
+        ],
+        "max_default_expanded_groups": 2,
+        "max_top_level_groups": 4
+      },
+      "formula": "visiblePrimaryActions <= 7 && defaultExpandedInspectorGroups <= 2",
+      "csharp_algorithm_hint": "WPF 属性面板将印刷专色/陷印/刀线补偿等低频项置于默认 IsExpanded=False 的 Expander 中。",
+      "severity": "warning",
+      "applies_to": "wpf_ui"
+    },
+    {
+      "rule_id": "ART-MAE-002",
+      "source_book_id": "B05",
+      "source_book": "The Laws of Simplicity",
+      "domain": "simplicity_ux",
+      "name": "SLIP 信息组织流水线验证",
+      "principle": "Sort-Label-Integrate-Prioritize 将庞杂元素梳理为少数清晰类别并置顶关键 20%。",
+      "quantitative_thresholds": {
+        "min_items_per_group": 2,
+        "max_items_per_group": 7,
+        "unlabelled_groups_allowed": 0
+      },
+      "formula": "forall group g: g.hasClearLabel && 2 <= g.items.Count <= 7",
+      "csharp_algorithm_hint": "工具菜单与素材库禁止出现单一孤立项或 >7 项无子标签的大列表。",
+      "severity": "info",
+      "applies_to": "both"
+    },
+    {
+      "rule_id": "ART-MAE-003",
+      "source_book_id": "B05",
+      "source_book": "The Laws of Simplicity",
+      "domain": "simplicity_ux",
+      "name": "时间感知与等待反馈阈值（Law 3 Time）",
+      "principle": "节省时间等于简约；不可消除的等待必须通过进度反馈减少焦躁感。",
+      "quantitative_thresholds": {
+        "instant_ms": 150,
+        "spinner_trigger_ms": 300,
+        "stage_text_trigger_ms": 1000
+      },
+      "formula": "if elapsed > 300ms => show lightweight progress; if elapsed > 1000ms => show step label",
+      "csharp_algorithm_hint": "AI/智能排版与高分导出任务接入 IProgress<T> 阶段汇报，提供实时耗时与可取消按钮。",
+      "severity": "warning",
+      "applies_to": "wpf_ui"
+    },
+    {
+      "rule_id": "ART-MAE-004",
+      "source_book_id": "B05",
+      "source_book": "The Laws of Simplicity",
+      "domain": "simplicity_ux",
+      "name": "信任构建：可逆操作与一键对比（Law 8 Trust）",
+      "principle": "透明状态与随时可撤销让用户放心采用智能自动化功能。",
+      "quantitative_thresholds": {
+        "min_undo_depth": 20,
+        "auto_optimize_requires_preview_or_undo": true
+      },
+      "formula": "allSmartActions.SupportsUndo && hasBeforeAfterToggle",
+      "csharp_algorithm_hint": "「一键美化排版 / 一键换配色」必须先推送快照至 UndoStack 并支持按住对比原图。",
+      "severity": "error",
+      "applies_to": "wpf_ui"
+    },
+    {
+      "rule_id": "ART-MAE-005",
+      "source_book_id": "B05",
+      "source_book": "The Laws of Simplicity",
+      "domain": "simplicity_ux",
+      "name": "反过度简化护栏（Law 9 Failure）",
+      "principle": "专业印刷与包装刀模具有固有复杂度，不可因追求表面极简而阉割必要精度控制。",
+      "quantitative_thresholds": {
+        "preserve_precision_params": [
+          "bleed_mm",
+          "trim_mm",
+          "cmyk_profile",
+          "tracking_em",
+          "dieline_offset"
+        ]
+      },
+      "formula": "mustExposeInAdvancedMode(precisionParams)",
+      "csharp_algorithm_hint": "高级模式永远完整开放毫米级尺寸、出血、字距、专色通道入口，绝不隐藏不可达。",
+      "severity": "warning",
+      "applies_to": "wpf_ui"
+    },
+    {
+      "rule_id": "ART-MAE-006",
+      "source_book_id": "B05",
+      "source_book": "The Laws of Simplicity",
+      "domain": "simplicity_ux",
+      "name": "正面减法与背面收容（Law 1 Reduce / Law 10 The One）",
+      "principle": "包装正面聚焦核心识别与情感，法规/条码/成分信息合理收容至背面或底面。",
+      "quantitative_thresholds": {
+        "forbid_barcode_on_front_panel": true,
+        "forbid_full_ingredients_on_front": true
+      },
+      "formula": "panel('front').containsAny(['barcode', 'nutrition_table', 'address_block']) == false",
+      "csharp_algorithm_hint": "六面刀模自动分配器默认将条码/净含量详情/生产信息投放到 Back/Bottom 面，仅保留必要法规净含量在 Front。",
+      "severity": "warning",
+      "applies_to": "packaging_2d"
+    },
+    {
+      "rule_id": "ART-LID-001",
+      "source_book_id": "B06",
+      "source_book": "Universal Principles of Design",
+      "domain": "psychology_hierarchy",
+      "name": "格式塔接近性间距倍数法则",
+      "principle": "无须线框，仅凭组间间距远大于组内间距即可实现瞬时视觉分组。",
+      "quantitative_thresholds": {
+        "min_outer_to_inner_ratio": 2.0,
+        "strict_ratio": 2.5
+      },
+      "formula": "gap_between_groups / gap_within_group >= 2.0",
+      "csharp_algorithm_hint": "排版引擎检查垂直段落与标签-数值对间距；例如组内 4–6pt，则组间至少 10–14pt。",
+      "severity": "warning",
+      "applies_to": "both"
+    },
+    {
+      "rule_id": "ART-LID-002",
+      "source_book_id": "B06",
+      "source_book": "Universal Principles of Design",
+      "domain": "psychology_hierarchy",
+      "name": "希克定律决策选项上限与组块化",
+      "principle": "决策耗时随选项数对数增长：RT = a + b * log2(n + 1)。",
+      "quantitative_thresholds": {
+        "max_flat_options": 9,
+        "optimal_chunk_size": [
+          3,
+          7
+        ]
+      },
+      "formula": "RT = a + b * log2(n + 1); if n > 9 => require category chunking",
+      "csharp_algorithm_hint": "预设配色库、刀模库、字体列表超过 9 项时必须按行业/情绪标签分组或提供搜索筛选。",
+      "severity": "warning",
+      "applies_to": "wpf_ui"
+    },
+    {
+      "rule_id": "ART-LID-003",
+      "source_book_id": "B06",
+      "source_book": "Universal Principles of Design",
+      "domain": "psychology_hierarchy",
+      "name": "黄金比例与斐波那契模数阶梯",
+      "principle": "φ ≈ 1.618 与经典字阶比例创造自然和谐的尺度递进。",
+      "quantitative_thresholds": {
+        "phi": 1.618,
+        "focal_split": [
+          0.382,
+          0.618
+        ],
+        "valid_type_scales": [
+          1.2,
+          1.25,
+          1.333,
+          1.414,
+          1.5,
+          1.618
+        ]
+      },
+      "formula": "nearestScaleErr = min_s(|(fontSize_k / fontSize_k-1) - s|) <= 0.08",
+      "csharp_algorithm_hint": "标题-副标-正文字号自动按目标比例阶梯生成，UI 采用 1.250/1.333，高戏剧包装采用 1.414/1.618。",
+      "severity": "info",
+      "applies_to": "both"
+    },
+    {
+      "rule_id": "ART-LID-004",
+      "source_book_id": "B06",
+      "source_book": "Universal Principles of Design",
+      "domain": "signal_to_noise",
+      "name": "视觉信噪比（SNR）与去套娃卡片",
+      "principle": "最大化有效语义信号，削减冗余边框、多重阴影、无意义装饰纹样。",
+      "quantitative_thresholds": {
+        "max_decorative_noise_area_pct": 10.0,
+        "max_nested_border_depth": 2,
+        "min_snr_score": 0.75
+      },
+      "formula": "SNR = signalArea / (signalArea + decorativeNoiseArea + redundantBorderArea)",
+      "csharp_algorithm_hint": "检测容器嵌套层级（WPF Border in Border in Border），超过 2 层发出 Card Soup 警告并改用背景色阶差。",
+      "severity": "warning",
+      "applies_to": "both"
+    },
+    {
+      "rule_id": "ART-LID-005",
+      "source_book_id": "B06",
+      "source_book": "Universal Principles of Design",
+      "domain": "signal_to_noise",
+      "name": "奥卡姆剃刀：字体家族与色数约束",
+      "principle": "同等传达效果下选用最少字体、最少主色与最少视觉要素。",
+      "quantitative_thresholds": {
+        "max_font_families": 3,
+        "optimal_font_families": 2,
+        "max_chromatic_palette_colors": 4
+      },
+      "formula": "fontFamilyCount <= 3 && distinctChromaticRoleColors <= 4",
+      "csharp_algorithm_hint": "文档统计超过 3 种字体家族或超过 4 个非中性主色时触发奥卡姆剃刀精简提示。",
+      "severity": "warning",
+      "applies_to": "both"
+    },
+    {
+      "rule_id": "ART-LID-006",
+      "source_book_id": "B06",
+      "source_book": "Universal Principles of Design",
+      "domain": "shape_contour",
+      "name": "轮廓偏爱（Contour Bias）与嵌套同心圆角",
+      "principle": "人类天然偏好圆润流畅轮廓；嵌套矩形必须保持内外圆角同心以显精致。",
+      "quantitative_thresholds": {
+        "friendly_ui_radius_px": [
+          6,
+          12
+        ],
+        "concentric_tolerance_px": 1
+      },
+      "formula": "R_inner = max(0, R_outer - padding)",
+      "csharp_algorithm_hint": "WPF CornerRadius 转换器自动依据外层容器 Padding 计算内层圆角；亲和快消包装优先圆角/弧形视窗。",
+      "severity": "info",
+      "applies_to": "both"
+    },
+    {
+      "rule_id": "ART-LID-007",
+      "source_book_id": "B06",
+      "source_book": "Universal Principles of Design",
+      "domain": "psychology_hierarchy",
+      "name": "80/20 法则视觉权重聚焦",
+      "principle": "最核心的 20% 要素应占据视觉优先级与最强对比度。",
+      "quantitative_thresholds": {
+        "hero_vs_body_size_ratio_min": 2.0,
+        "max_equal_emphasis_elements": 2
+      },
+      "formula": "topElement.fontSize / bodyElement.fontSize >= 2.0",
+      "csharp_algorithm_hint": "禁止出现「所有文字一样大、一样粗、一样红」，强制至少有一个明确的视觉第一落点（Anchor）。",
+      "severity": "warning",
+      "applies_to": "packaging_2d"
+    },
+    {
+      "rule_id": "ART-LID-008",
+      "source_book_id": "B06",
+      "source_book": "Universal Principles of Design",
+      "domain": "psychology_hierarchy",
+      "name": "五顶帽架（LATCH）信息归类检查",
+      "principle": "所有导航、素材库与参数目录应遵循单一清晰维度（位置/字母/时间/类别/层级）。",
+      "quantitative_thresholds": {
+        "allowed_axes": [
+          "Location",
+          "Alphabet",
+          "Time",
+          "Category",
+          "Hierarchy"
+        ]
+      },
+      "formula": "menu.sortDimension ∈ LATCH && singlePrimaryDimensionPerLevel",
+      "csharp_algorithm_hint": "避免同一列表中混杂「按字母 + 按热度 + 按行业」无序穿插。",
+      "severity": "info",
+      "applies_to": "wpf_ui"
+    },
+    {
+      "rule_id": "ART-LID-009",
+      "source_book_id": "B06",
+      "source_book": "Universal Principles of Design",
+      "domain": "psychology_hierarchy",
+      "name": "审美可用性效应底线校验",
+      "principle": "高完成度视觉秩序显著提高用户对产品质量与软件算法可信度的感知。",
+      "quantitative_thresholds": {
+        "min_composite_aesthetic_score": 78,
+        "excellent_score": 88
+      },
+      "formula": "Score = 0.22*S_color + 0.18*S_balance + 0.18*S_whitespace + 0.16*S_hierarchy + 0.14*S_snr + 0.12*S_legibility",
+      "csharp_algorithm_hint": "在包装智能排版完成后自动输出总分与前 3 条最高增益修复建议，总分 < 78 时高亮提醒。",
+      "severity": "info",
+      "applies_to": "both"
+    },
+    {
+      "rule_id": "ART-KOB-001",
+      "source_book_id": "B07",
+      "source_book": "Color Image Scale",
+      "domain": "color_semantics",
+      "name": "三维意象坐标映射（Warm-Cool × Soft-Hard × Clear-Grayish）",
+      "principle": "通过颜色集合的色相、明度、彩度反推出心理情绪坐标。",
+      "quantitative_thresholds": {
+        "warm_cool_range": [
+          -1,
+          1
+        ],
+        "soft_hard_range": [
+          -1,
+          1
+        ],
+        "clear_grayish_range": [
+          -1,
+          1
+        ]
+      },
+      "formula": "coord = weightedMean(pixelToWarmCool(H), pixelToSoftHard(L*), pixelToClearGrayish(C*))",
+      "csharp_algorithm_hint": "实现 ColorImageScaleProjector，将输入色板映射至三维坐标后通过欧氏距离检索最近的 Top-3 情绪词与预设。",
+      "severity": "info",
+      "applies_to": "palette_engine"
+    },
+    {
+      "rule_id": "ART-KOB-002",
+      "source_book_id": "B07",
+      "source_book": "Color Image Scale",
+      "domain": "color_semantics",
+      "name": "三色语义一致性与防跨象限撕裂",
+      "principle": "主/辅/点缀三色在 Clear-Grayish 与 Soft-Hard 轴上不应跨度过大，否则情绪混乱。",
+      "quantitative_thresholds": {
+        "max_tone_axis_spread": 0.85,
+        "max_3color_euclidean_spread": 1.15
+      },
+      "formula": "spread = max_pair(dist_3d(toneCoord_i, toneCoord_j)) <= 1.15",
+      "csharp_algorithm_hint": "主色属 pale/soft 象限时若用户加入 vivid 荧光点缀，提示「清浊跨象限冲突，建议将点缀色调整至同色调带」。",
+      "severity": "warning",
+      "applies_to": "palette_engine"
+    },
+    {
+      "rule_id": "ART-KOB-003",
+      "source_book_id": "B07",
+      "source_book": "Color Image Scale",
+      "domain": "color_semantics",
+      "name": "三色角色比例锁定（Ground/Secondary/Accent）",
+      "principle": "小林三色库配合包装视觉角色按面积分配主次以防平均主义。",
+      "quantitative_thresholds": {
+        "ground_pct_range": [
+          55,
+          76
+        ],
+        "secondary_pct_range": [
+          14,
+          30
+        ],
+        "accent_pct_range": [
+          5,
+          13
+        ],
+        "ink_pct_range": [
+          3,
+          8
+        ]
+      },
+      "formula": "sum(roles) == 100 && ground > secondary > accent",
+      "csharp_algorithm_hint": "自动应用预设色板时，按面积降序严格绑定 Ground -> Secondary -> Accent -> Ink 角色。",
+      "severity": "warning",
+      "applies_to": "packaging_2d"
+    },
+    {
+      "rule_id": "ART-KOB-004",
+      "source_book_id": "B07",
+      "source_book": "Color Image Scale",
+      "domain": "color_semantics",
+      "name": "系列 SKU 同色调带切换（Tone-in-Tone）",
+      "principle": "多口味/多香型系列包装固定 Tone（明度+彩度）仅旋转 Hue，既统一品牌识别又清晰区隔。",
+      "quantitative_thresholds": {
+        "sku_max_delta_L": 10,
+        "sku_max_delta_C": 12,
+        "sku_min_hue_separation_deg": 25
+      },
+      "formula": "forall sku_a, sku_b: |L_a-L_b|<=10 && |C_a-C_b|<=12 && absHueDiff(a,b)>=25",
+      "csharp_algorithm_hint": "支持「批量派生系列色」按钮：锁定底色与色调，沿 10 色相环自动生成多 SKU 协调色卡。",
+      "severity": "info",
+      "applies_to": "packaging_2d"
+    },
+    {
+      "rule_id": "ART-KOB-005",
+      "source_book_id": "B07",
+      "source_book": "Color Image Scale",
+      "domain": "color_semantics",
+      "name": "清-浊维度防「脏旧误配」校验",
+      "principle": "高清透色（v/b/lt/p）与高浊灰褐（d/g）直接并置易显得陈旧不洁。",
+      "quantitative_thresholds": {
+        "clear_pole_max": -0.45,
+        "grayish_pole_min": 0.55
+      },
+      "formula": "isMuddyClash = (c1.tonePole <= -0.45) && (c2.tonePole >= 0.55) && abs(c1.L - c2.L) < 25",
+      "csharp_algorithm_hint": "拦截粉嫩高明清透色与同明度灰褐/浊棕色的硬凑，建议统一至 Clear 或 Grayish 一侧。",
+      "severity": "warning",
+      "applies_to": "palette_engine"
+    }
+  ]
+}

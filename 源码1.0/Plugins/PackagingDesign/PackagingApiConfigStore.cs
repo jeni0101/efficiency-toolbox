@@ -53,12 +53,13 @@ namespace Toolbox.PackagingDesign
         private static readonly string[] CoreRelayModels = new string[]
         {
             "gpt-image-2.6",
-            "gpt-image-1.5",
-            "gpt-image-1",
+            "gpt-image-2.5-sunburst",
+            "gpt-image-2.5-flare",
+            "gemini-3.1-flash-image",
+            "gemini-nano-banana-2.1",
             "gemini-2.5-flash-image",
-            "nano-banana-2",
-            "doubao-seedream-5-0",
-            "flux-2-pro"
+            "doubao-seedream-5-5-261028",
+            "wan2.6-image"
         };
 
         private static readonly PackagingProviderPresetInfo[] Presets = new PackagingProviderPresetInfo[]
@@ -80,13 +81,12 @@ namespace Toolbox.PackagingDesign
                 DisplayName = "Google Gemini 原生生图 (Nano Banana)",
                 Protocol = ImageApiProtocol.GeminiNative,
                 DefaultBaseUrl = "https://generativelanguage.googleapis.com",
-                DefaultModel = "gemini-2.5-flash-image",
+                DefaultModel = "gemini-3.1-flash-image",
                 SuggestedModels = new string[]
                 {
-                    "gemini-2.5-flash-image",
-                    "nano-banana-2",
-                    "gemini-3-pro-image-preview",
-                    "gemini-2.0-flash-exp-image-generation"
+                    "gemini-3.1-flash-image",
+                    "gemini-nano-banana-2.1",
+                    "gemini-2.5-flash-image"
                 },
                 Notes = "原生多图参考生图，支持产品实拍图 + Logo + 风格参考 + 刀线图同步输入（x-goog-api-key 请求头鉴权）。",
                 SupportsReferenceImages = true
@@ -97,13 +97,12 @@ namespace Toolbox.PackagingDesign
                 DisplayName = "火山方舟 · 豆包 Seedream",
                 Protocol = ImageApiProtocol.DoubaoSeedream,
                 DefaultBaseUrl = "https://ark.cn-beijing.volces.com/api/v3",
-                DefaultModel = "doubao-seedream-5-0",
+                DefaultModel = "doubao-seedream-5-5-261028",
                 SuggestedModels = new string[]
                 {
-                    "doubao-seedream-5-0",
-                    "doubao-seedream-4-5-251128",
-                    "doubao-seedream-4-0-250828",
-                    "doubao-seedream-3-0-t2i-250415"
+                    "doubao-seedream-5-5-261028",
+                    "doubao-seedream-5-0-260128",
+                    "doubao-seedream-4-5"
                 },
                 Notes = "国内直连速度快、中文包装文字还原度高；支持单图及多参考图（Base64 Data URI）直出高清效果图。",
                 SupportsReferenceImages = true
@@ -118,9 +117,7 @@ namespace Toolbox.PackagingDesign
                 SuggestedModels = new string[]
                 {
                     "wan2.6-image",
-                    "wanx2.1-t2i-turbo",
-                    "wanx2.1-t2i-plus",
-                    "wanx2.1-imageedit"
+                    "wan2.7-image-pro"
                 },
                 Notes = "支持通义万相异步/同步任务提交与状态轮询，原生支持中文提示词与多模态参考图生成。",
                 SupportsReferenceImages = true
@@ -590,7 +587,7 @@ namespace Toolbox.PackagingDesign
             catch
             {
                 ApiKeyDecryptionFailed = true;
-                ApiKeyWarning = "已保存的生图 API 密钥格式损坏，请重新输入并保存。";
+                ApiKeyWarning = "已保存的图像引擎密钥格式损坏，请重新输入并保存。";
                 return "";
             }
 
@@ -604,7 +601,7 @@ namespace Toolbox.PackagingDesign
             catch
             {
                 ApiKeyDecryptionFailed = true;
-                ApiKeyWarning = "已保存的生图 API 密钥无法在当前 Windows 用户下解密，请重新输入并保存。";
+                ApiKeyWarning = "已保存的图像引擎密钥无法在当前 Windows 用户下解密，请重新输入并保存。";
                 return "";
             }
         }
@@ -683,7 +680,7 @@ namespace Toolbox.PackagingDesign
             string url = (BaseUrl ?? "").Trim();
             if (string.IsNullOrEmpty(url))
             {
-                res.AddError("baseUrl", "请填写生图 API 的 Base URL（如 https://你的中转域名/v1）。");
+                res.AddError("baseUrl", "请填写图像引擎的 Base URL（如 https://你的中转域名/v1）。");
             }
             else
             {
@@ -699,7 +696,7 @@ namespace Toolbox.PackagingDesign
 
             string model = (Model ?? "").Trim();
             if (string.IsNullOrEmpty(model))
-                res.AddError("model", "请填写生图模型名称（如 gpt-image-2.6 / gemini-2.5-flash-image）。");
+                res.AddError("model", "请填写生图模型名称（如 gpt-image-2.6 / gemini-3.1-flash-image）。");
 
             if (TimeoutSeconds < MinTimeoutSeconds || TimeoutSeconds > MaxTimeoutSeconds)
                 res.AddError("timeoutSeconds", "请求超时须在 " + MinTimeoutSeconds + " 至 " + MaxTimeoutSeconds + " 秒之间。");
@@ -709,7 +706,7 @@ namespace Toolbox.PackagingDesign
                 string source;
                 string key = ResolveEffectiveApiKey(hostSettings, out source);
                 if (string.IsNullOrEmpty(key))
-                    res.AddError("apiKey", "尚未配置可用的生图 API 密钥，请前往「设置 → AI → 生图 API」输入中转站密钥或勾选复用主 AI 密钥。");
+                    res.AddError("apiKey", "尚未配置可用的图像引擎密钥，请前往「设置 → AI → 图像引擎」输入中转站密钥或勾选复用主 AI 密钥。");
             }
 
             return res;
@@ -780,7 +777,7 @@ namespace Toolbox.PackagingDesign
             catch (Exception ex)
             {
                 store.HasLoadError = true;
-                store.LoadError = "读取生图 API 配置失败，已回退默认配置：" + ex.Message;
+                store.LoadError = "读取图像引擎配置失败，已回退默认配置：" + ex.Message;
             }
 
             return store;

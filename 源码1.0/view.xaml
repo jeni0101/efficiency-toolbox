@@ -25,11 +25,11 @@
     <Border Name="WindowFrameRoot" BorderBrush="{DynamicResource WindowRimBrush}" BorderThickness="0" Background="{DynamicResource AppBg}">
         <Grid>
             <Grid.RowDefinitions>
-                <RowDefinition Name="TitleBarRow" Height="42"/>
+                <RowDefinition Name="TitleBarRow" Height="40"/>
                 <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
 
-            <!-- ==================== Zone 1: Unified Top Bar (Consistent H=42 across Compact & Workspace) ==================== -->
+            <!-- ==================== Zone 1: Unified Top Bar (Consistent H=40 matching TopBarHeight) ==================== -->
             <Border Name="TitleBar" Grid.Row="0"
                     Background="{DynamicResource TitleBarBg}"
                     BorderThickness="0">

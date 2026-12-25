@@ -172,7 +172,7 @@
                                        Grid.Column="0"
                                        Text="外观"
                                        FontSize="16"
-                                       FontWeight="Medium"
+                                       FontWeight="SemiBold"
                                        Foreground="{DynamicResource TextPrimaryBrush}"
                                        VerticalAlignment="Center"/>
 

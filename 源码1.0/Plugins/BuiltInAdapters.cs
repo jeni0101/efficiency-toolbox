@@ -855,8 +855,8 @@ namespace Toolbox.Plugins
 
             tools.Add(new DelegateAiTool(
                 "workspace_open_settings_or_help",
-                "直接打开软件的「设置」窗口（可指定分区如 ai-image 生图 API 或插件设置页）或内置离线「帮助中心」（可定位具体工具专题）。",
-                "{\"type\":\"object\",\"properties\":{\"target\":{\"type\":\"string\",\"description\":\"settings（设置窗口）或 help（帮助中心）\"},\"sectionKey\":{\"type\":\"string\",\"description\":\"设置分区：appearance / files / shortcuts / ai-connection / ai-image / ai-policy / plugins / about\"},\"pluginKey\":{\"type\":\"string\",\"description\":\"插件设置子页 key：art / sn / proof / dieline\"},\"topicId\":{\"type\":\"string\",\"description\":\"帮助专题 ID：quickstart / home / art / sn / proof / dieline / shortcuts\"}},\"required\":[\"target\"]}",
+                "直接打开软件的「设置」窗口（可指定分区如 ai-image（图像引擎配置）或插件设置页）或内置离线「帮助中心」（可定位具体工具专题）。",
+                "{\"type\":\"object\",\"properties\":{\"target\":{\"type\":\"string\",\"description\":\"settings（设置窗口）或 help（帮助中心）\"},\"sectionKey\":{\"type\":\"string\",\"description\":\"设置分区：appearance / files / shortcuts / ai-connection / ai-image（图像引擎配置） / ai-policy / plugins / about\"},\"pluginKey\":{\"type\":\"string\",\"description\":\"插件设置子页 key：art / sn / proof / dieline\"},\"topicId\":{\"type\":\"string\",\"description\":\"帮助专题 ID：quickstart / home / art / sn / proof / dieline / shortcuts\"}},\"required\":[\"target\"]}",
                 AiToolSafety.AutoRun,
                 "home",
                 null,

@@ -20,6 +20,14 @@ namespace Toolbox.AI
         public const int DefaultTimeoutSeconds = 120;
         public const int DefaultMaxTokens = 4096;
 
+        private const int MaxStreamIdleTimeoutSeconds = 45;
+        private const int MinStreamOverallTimeoutSeconds = 60;
+        private const int MaxStreamOverallTimeoutSeconds = 180;
+        private const int FinishReasonDrainTimeoutMs = 1200;
+        private const string WorkspaceScreenshotFollowUpText =
+            "以上是刚才通过界面感知工具捕获的软件实时截图，请结合图像与结构化参数继续分析或操作。";
+        private const string PrunedScreenshotPlaceholder = "[较早轮次界面截图已自动压缩省略]";
+
         private static int _appContextSwitchesApplied;
         private static readonly object VisionCacheSync = new object();
         private static readonly HashSet<string> TextOnlyEndpoints = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -365,7 +373,11 @@ namespace Toolbox.AI
             sb.AppendLine("3. **结论先行、拒绝啰嗦与窄栏排版规范**：用清晰的 Markdown 输出——先用 1 句话交代完成了什么，再用 2–4 条短要点或紧凑参数表列出核心结果（盒型与选型依据、内/外有效尺寸与余量、纸材纸厚、展开尺寸、工艺自检/自动修复结果）；可选工程建议控制在 3 行以内，避免重复套话。**表格排版须适配侧边栏窄屏**：每张表格严格控制在 **2–4 列**、表头与单元格文字简短清晰、**严禁在单元格内使用 `<br>` 换行或未转义的 `|`**，表格前后必须各留一个空行；超过 4 项维度对比时，优先用「2 列键值表（参数 | 数值）」或分组短列表呈现。");
             sb.AppendLine("4. **全能开放问答**：对于非工具操控类的任意提问（包装结构对比、选材建议、印刷/模切/后道工艺、数学计算、编程、文案、日常问答），直接专业作答，不无故拒绝，也不要在纯咨询对比问题（如「飞机盒和扣底盒哪个承重好？」）时强行生成无关刀线。");
             sb.AppendLine("5. **界面视觉与状态感知**：下方已附带当前软件实时状态与包装刀线工程详情；修改现有盒子、排查问题或信息不足时，优先调用 `dieline_inspect`（读取精准内外尺寸、适用参数与工艺诊断）或 `ui_inspect_workspace`（视觉截图与全界面状态）。严禁编造未执行工具的结果或虚构文件路径。");
-            sb.AppendLine("6. **包装视觉设计与效果图协同**：当用户要求在当前或指定包装盒/刀线上设计画面内容、排版品牌与卖点，或生成产品（如蓝牙耳机、鼠标、键盘、充电器、礼盒等）包装平面稿或 3D 效果图时，若当前已加载 `packdesign_*` 插件工具，请主动调用 `packdesign_sync_dieline`（同步当前刀线）、`packdesign_configure`（配置品类/产品名/品牌/卖点/风格）、`packdesign_render_flat`（即时渲染 2D 刀线平面稿）或 `packdesign_generate_image`（调用自定义生图 API 生成平面美术稿或 3D 立体效果图），切勿声称无法设计包装图案。");
+            sb.AppendLine("6. **包装视觉设计与效果图协同（先理解需求 → 轮询询问确认 → 需求驱动决策 → AI 生图 CAD 合版 → 持续迭代）**：当用户要求在当前或指定包装盒/刀线上设计画面内容、排版品牌与卖点，或生成产品（如月饼礼盒、蓝牙耳机、鼠标、键盘、香氛、茶叶、充电器等）包装平面稿或 3D 效果图时，若当前已加载 `packdesign_*` 插件工具，请严格遵循以下 4 步对话式创意工作流，切勿声称无法设计包装图案：");
+            sb.AppendLine("   - **步骤 1（先诊断与理解需求）**：收到包装设计需求时，先调用 `packdesign_sync_dieline`（如尚未同步）并可结合 `packdesign_inquire_brief` 检查返回中的 `needs_clarification`、`readiness_score`、`structured_questions`、`design_options`、`has_product_photo`、`has_brand_logo`、`image_api_ready` 与匹配到的 100 行业基因（`matched_industry_name` / `matched_benchmarks`）。若用户附带了参考图，必须先提取参考图里的核心产品特征、色彩调性与卖点并反馈给用户核对。");
+            sb.AppendLine("   - **步骤 2（主动多轮轮询询问，禁止盲目一头闷画）**：当 `needs_clarification = true` 或用户只给了宽泛一句（例如“帮我设计一款蓝牙耳机包装”/“做个茶叶盒”）而未明确风格调性、版式方向、底面要纯色无纹还是纸感/暗纹、或核心卖点优先级时，**严禁直接跳过询问瞎出图！** 必须简短友好地向用户追问 2–3 个最关键的问题，同时直接给出 **3 套风格截然不同的创意方向（对应 `design_options`：例如纯色无框极简 / 跨面撞色海报 / 高定材质暗纹或 AI 艺术插画主封面）**，清晰说明每种方案是否使用底纹、用什么构图，请用户直接点选下方方案按钮或补充偏好（如果用户明确说“你看着办/直接出图”或已给出具体完整的风格/色彩/构图要求，则不啰嗦直接执行）。");
+            sb.AppendLine("   - **步骤 3（按需配置 + 优先真实 AI 主封面生图 + CAD 精准合版）**：用户选定方向或需求明确后，调用 `packdesign_configure` 写入完整创意决策（显式传入 `textureMode` [`pure_flat`/`subtle_paper`/`craft_pattern`/`auto`]、`layoutDirection`、`briefConfirmed=true`、`customPrompt`、品牌/产品文案、背面规格、条码与认证标；严格遵循「真实产品图优先，禁画假矢量产品」原则）；若 `image_api_ready = true`，立即调用 `packdesign_generate_image`（`force=true`）——**仅要求图像模型生成纯净、完整的主封面/顶盖商业级棚拍视觉画面（严禁让图像模型自行画展开刀线、多面平铺、爆炸图或杂乱小字）**，由插件 CAD 精密合版到刀线安全区与协调副面！仅当未配置图像引擎时才以 `packdesign_render_flat` 交付离线精排稿并温和提示可在「设置 → AI → 图像引擎」配置图像引擎，严禁反复空转 `packdesign_render_flat`。");
+            sb.AppendLine("   - **步骤 4（出图后主动开启下一轮迭代询问）**：出图后必要时调用最多 1 次 `ui_inspect_workspace` 核查主封面无切裂溢出与背面规格/条码清晰完整，随后简洁说明采用的设计逻辑、行业匹配与实审表现，并主动询问用户下一轮是否想微调主视觉、切换无纹/肌理、调整副面文案或重出一版。");
             sb.AppendLine();
             sb.AppendLine("【包装盒工程思维链（5 步精准落地）】");
             sb.AppendLine("第一步 · **需求拆解、单位换算与否定约束**：");
@@ -609,6 +621,8 @@ namespace Toolbox.AI
                 {
                     statusCallback(round == 0 ? "正在连接在线模型…" : ("正在分析工具结果并规划下一步（第 " + (round + 1) + " 步）…"));
                 }
+
+                PruneStaleScreenshotMessages(workingMessages);
 
                 List<Dictionary<string, object>> requestMessages = allowVision
                     ? workingMessages
@@ -889,13 +903,16 @@ namespace Toolbox.AI
 
                 previousRoundHadIssue = roundHadIssue;
 
-                // If a tool captured a live UI screenshot and endpoint supports vision, inject it in workingMessages for the next round!
+                // If a tool captured a live UI screenshot and endpoint supports vision, inject ONLY the latest screenshot and prune older rounds!
                 if (!pausedForConfirm && capturedVisionImages.Count > 0 && allowVision)
                 {
+                    List<KeyValuePair<string, string>> latestOnly = new List<KeyValuePair<string, string>>();
+                    latestOnly.Add(capturedVisionImages[capturedVisionImages.Count - 1]);
                     Dictionary<string, object> visionFollowUp = BuildMultimodalUserMessage(
-                        "以上是刚才通过界面感知工具捕获的软件实时截图，请结合图像与结构化参数继续分析或操作。",
-                        capturedVisionImages);
+                        WorkspaceScreenshotFollowUpText,
+                        latestOnly);
                     workingMessages.Add(visionFollowUp);
+                    PruneStaleScreenshotMessages(workingMessages);
                 }
 
                 if (pausedForConfirm)
@@ -957,6 +974,20 @@ namespace Toolbox.AI
                 }
                 return await PostStreamingCompletionAsync(url, apiKey, payload, _timeoutSeconds, onThinkingDelta, onContentDelta, ct).ConfigureAwait(false);
             }
+            catch (StreamTimeoutException tex)
+            {
+                if (ct.IsCancellationRequested)
+                {
+                    outcome.Cancelled = true;
+                    throw new OperationCanceledException(ct);
+                }
+                outcome.Success = false;
+                outcome.TimedOut = true;
+                outcome.ErrorMessage = wantStream
+                    ? ("在线模型流式响应超时（超过 " + tex.TimeoutSeconds + " 秒无返回），请重试或检查中转站状态。")
+                    : ("在线模型请求超时（超过 " + tex.TimeoutSeconds + " 秒）。");
+                return null;
+            }
             catch (OperationCanceledException)
             {
                 if (ct.IsCancellationRequested)
@@ -966,7 +997,9 @@ namespace Toolbox.AI
                 }
                 outcome.Success = false;
                 outcome.TimedOut = true;
-                outcome.ErrorMessage = "在线模型请求超时（超过 " + _timeoutSeconds + " 秒）。";
+                outcome.ErrorMessage = wantStream
+                    ? ("在线模型流式响应超时（超过 " + _timeoutSeconds + " 秒无返回），请重试或检查中转站状态。")
+                    : ("在线模型请求超时（超过 " + _timeoutSeconds + " 秒）。");
                 return null;
             }
             catch (Exception ex)
@@ -1045,6 +1078,92 @@ namespace Toolbox.AI
                 if (m.Length > 0) mime = m;
             }
             return true;
+        }
+
+        private static bool IsWorkspaceScreenshotMessage(Dictionary<string, object> msg)
+        {
+            if (msg == null) return false;
+            object contentObj;
+            if (!msg.TryGetValue("content", out contentObj) || contentObj == null || contentObj is string)
+                return false;
+            IList parts = contentObj as IList;
+            if (parts == null) return false;
+
+            bool hasImage = false;
+            bool hasScreenshotMarker = false;
+            for (int i = 0; i < parts.Count; i++)
+            {
+                Dictionary<string, object> part = parts[i] as Dictionary<string, object>;
+                if (part == null) continue;
+                object typeObj;
+                string pType = part.TryGetValue("type", out typeObj) && typeObj != null ? typeObj.ToString() : "";
+                if (string.Equals(pType, "image_url", StringComparison.OrdinalIgnoreCase))
+                {
+                    hasImage = true;
+                }
+                else if (string.Equals(pType, "text", StringComparison.OrdinalIgnoreCase))
+                {
+                    object textObj;
+                    if (part.TryGetValue("text", out textObj) && textObj != null)
+                    {
+                        string t = textObj.ToString();
+                        if (t.IndexOf("界面感知工具捕获的软件实时截图", StringComparison.Ordinal) >= 0
+                            || t.IndexOf("软件实时截图", StringComparison.Ordinal) >= 0)
+                        {
+                            hasScreenshotMarker = true;
+                        }
+                    }
+                }
+            }
+            return hasImage && hasScreenshotMarker;
+        }
+
+        private static Dictionary<string, object> BuildPrunedScreenshotMessage(Dictionary<string, object> src)
+        {
+            Dictionary<string, object> copy = new Dictionary<string, object>();
+            if (src != null)
+            {
+                foreach (KeyValuePair<string, object> kv in src)
+                {
+                    if (string.Equals(kv.Key, "content", StringComparison.OrdinalIgnoreCase))
+                        continue;
+                    copy[kv.Key] = kv.Value;
+                }
+            }
+            if (!copy.ContainsKey("role"))
+                copy["role"] = "user";
+            copy["content"] = PrunedScreenshotPlaceholder;
+            return copy;
+        }
+
+        /// <summary>
+        /// Keeps ONLY the latest workspace screenshot multimodal message in workingMessages;
+        /// replaces all earlier screenshot messages' image_url payload with a concise text placeholder
+        /// so multi-round ui_inspect_workspace calls never bloat HTTP requests into multi-MB relay stalls.
+        /// </summary>
+        public static int PruneStaleScreenshotMessages(IList<Dictionary<string, object>> messages)
+        {
+            if (messages == null || messages.Count == 0)
+                return 0;
+
+            List<int> screenshotIndices = new List<int>();
+            for (int i = 0; i < messages.Count; i++)
+            {
+                if (IsWorkspaceScreenshotMessage(messages[i]))
+                    screenshotIndices.Add(i);
+            }
+
+            if (screenshotIndices.Count <= 1)
+                return 0;
+
+            int pruned = 0;
+            for (int k = 0; k < screenshotIndices.Count - 1; k++)
+            {
+                int idx = screenshotIndices[k];
+                messages[idx] = BuildPrunedScreenshotMessage(messages[idx]);
+                pruned++;
+            }
+            return pruned;
         }
 
         private static bool ContainsMultimodalMessages(IList<Dictionary<string, object>> messages)
@@ -1266,6 +1385,7 @@ namespace Toolbox.AI
                     for (int i = 0; i < workingMessages.Count; i++)
                         wrapMessages.Add(workingMessages[i]);
                 }
+                PruneStaleScreenshotMessages(wrapMessages);
                 Dictionary<string, object> wrapPrompt = new Dictionary<string, object>();
                 wrapPrompt["role"] = "user";
                 wrapPrompt["content"] = "工具调用已达本轮上限，请不再调用工具，直接用简洁清晰的 Markdown 总结已完成的操作、当前盒型/参数结果与仍需用户确认或微调的事项。";
@@ -1542,6 +1662,285 @@ namespace Toolbox.AI
             return serializer.Serialize(obj);
         }
 
+        private static int ComputeStreamIdleTimeoutSeconds(int timeoutSeconds)
+        {
+            int effective = timeoutSeconds > 0 ? timeoutSeconds : DefaultTimeoutSeconds;
+            if (effective < 1)
+                effective = 1;
+            return effective <= MaxStreamIdleTimeoutSeconds ? effective : MaxStreamIdleTimeoutSeconds;
+        }
+
+        private static int ComputeStreamOverallTimeoutSeconds(int timeoutSeconds)
+        {
+            int effective = timeoutSeconds > 0 ? timeoutSeconds : DefaultTimeoutSeconds;
+            if (effective < 1)
+                effective = 1;
+            if (effective < 30)
+                return Math.Max(effective * 2, effective + 2);
+            return Math.Min(Math.Max(effective, MinStreamOverallTimeoutSeconds), MaxStreamOverallTimeoutSeconds);
+        }
+
+        private static void DisposeQuietly(IDisposable disposable)
+        {
+            if (disposable == null)
+                return;
+            try { disposable.Dispose(); }
+            catch { }
+        }
+
+        private static void ObserveAbandonedTask(Task task)
+        {
+            if (task == null)
+                return;
+            task.ContinueWith(delegate(Task t)
+            {
+                Exception ignored = t.Exception;
+                if (ignored != null) { }
+            }, TaskContinuationOptions.OnlyOnFaulted | TaskContinuationOptions.ExecuteSynchronously);
+        }
+
+        private static async Task<StreamLineReadResult> ReadLineWithTimeoutAsync(
+            StreamReader reader,
+            Stream stream,
+            HttpResponseMessage resp,
+            int idleTimeoutMs,
+            CancellationToken overallCt,
+            CancellationToken userCt)
+        {
+            userCt.ThrowIfCancellationRequested();
+            if (overallCt.IsCancellationRequested)
+            {
+                DisposeQuietly(stream);
+                DisposeQuietly(resp);
+                return new StreamLineReadResult { TimedOut = true, OverallDeadlineHit = true };
+            }
+
+            int clampedMs = idleTimeoutMs < 50 ? 50 : idleTimeoutMs;
+            Task<string> readTask = reader.ReadLineAsync();
+            if (readTask.IsCompleted)
+            {
+                try
+                {
+                    string immediateLine = await readTask.ConfigureAwait(false);
+                    return new StreamLineReadResult { Line = immediateLine };
+                }
+                catch (ObjectDisposedException)
+                {
+                    if (userCt.IsCancellationRequested)
+                        throw new OperationCanceledException(userCt);
+                    return new StreamLineReadResult { TimedOut = true, OverallDeadlineHit = overallCt.IsCancellationRequested };
+                }
+                catch (IOException)
+                {
+                    if (userCt.IsCancellationRequested)
+                        throw new OperationCanceledException(userCt);
+                    if (overallCt.IsCancellationRequested)
+                        return new StreamLineReadResult { TimedOut = true, OverallDeadlineHit = true };
+                    throw;
+                }
+            }
+
+            using (CancellationTokenSource delayCts = CancellationTokenSource.CreateLinkedTokenSource(overallCt))
+            {
+                Task delayTask = Task.Delay(clampedMs, delayCts.Token);
+                Task winner = await Task.WhenAny(readTask, delayTask).ConfigureAwait(false);
+                if (winner == readTask)
+                {
+                    delayCts.Cancel();
+                    try
+                    {
+                        string line = await readTask.ConfigureAwait(false);
+                        return new StreamLineReadResult { Line = line };
+                    }
+                    catch (ObjectDisposedException)
+                    {
+                        if (userCt.IsCancellationRequested)
+                            throw new OperationCanceledException(userCt);
+                        return new StreamLineReadResult { TimedOut = true, OverallDeadlineHit = overallCt.IsCancellationRequested };
+                    }
+                    catch (IOException)
+                    {
+                        if (userCt.IsCancellationRequested)
+                            throw new OperationCanceledException(userCt);
+                        if (overallCt.IsCancellationRequested)
+                            return new StreamLineReadResult { TimedOut = true, OverallDeadlineHit = true };
+                        throw;
+                    }
+                }
+
+                // Timeout or cancellation won: IMMEDIATELY dispose stream & response to unblock .NET 4.8 socket read!
+                DisposeQuietly(stream);
+                DisposeQuietly(resp);
+                ObserveAbandonedTask(readTask);
+
+                if (userCt.IsCancellationRequested)
+                    throw new OperationCanceledException(userCt);
+
+                return new StreamLineReadResult
+                {
+                    TimedOut = true,
+                    OverallDeadlineHit = overallCt.IsCancellationRequested
+                };
+            }
+        }
+
+        private static async Task<string> ReadStringWithTimeoutAsync(
+            HttpResponseMessage resp,
+            int timeoutMs,
+            int idleTimeoutSec,
+            int overallTimeoutSec,
+            CancellationToken overallCt,
+            CancellationToken userCt)
+        {
+            userCt.ThrowIfCancellationRequested();
+            if (overallCt.IsCancellationRequested)
+            {
+                DisposeQuietly(resp);
+                throw new StreamTimeoutException(overallTimeoutSec, true);
+            }
+            if (resp == null || resp.Content == null)
+                return "";
+
+            int clampedMs = timeoutMs < 50 ? 50 : timeoutMs;
+            Task<string> readTask = resp.Content.ReadAsStringAsync();
+            using (CancellationTokenSource delayCts = CancellationTokenSource.CreateLinkedTokenSource(overallCt))
+            {
+                Task delayTask = Task.Delay(clampedMs, delayCts.Token);
+                Task winner = await Task.WhenAny(readTask, delayTask).ConfigureAwait(false);
+                if (winner == readTask)
+                {
+                    delayCts.Cancel();
+                    try
+                    {
+                        return await readTask.ConfigureAwait(false);
+                    }
+                    catch (ObjectDisposedException)
+                    {
+                        if (userCt.IsCancellationRequested)
+                            throw new OperationCanceledException(userCt);
+                        throw new StreamTimeoutException(overallCt.IsCancellationRequested ? overallTimeoutSec : idleTimeoutSec, overallCt.IsCancellationRequested);
+                    }
+                    catch (IOException)
+                    {
+                        if (userCt.IsCancellationRequested)
+                            throw new OperationCanceledException(userCt);
+                        if (overallCt.IsCancellationRequested)
+                            throw new StreamTimeoutException(overallTimeoutSec, true);
+                        throw;
+                    }
+                }
+
+                DisposeQuietly(resp);
+                ObserveAbandonedTask(readTask);
+
+                if (userCt.IsCancellationRequested)
+                    throw new OperationCanceledException(userCt);
+                throw new StreamTimeoutException(overallCt.IsCancellationRequested ? overallTimeoutSec : idleTimeoutSec, overallCt.IsCancellationRequested);
+            }
+        }
+
+        private static async Task<Stream> ReadStreamWithTimeoutAsync(
+            HttpResponseMessage resp,
+            int timeoutMs,
+            int idleTimeoutSec,
+            int overallTimeoutSec,
+            CancellationToken overallCt,
+            CancellationToken userCt)
+        {
+            userCt.ThrowIfCancellationRequested();
+            if (overallCt.IsCancellationRequested)
+            {
+                DisposeQuietly(resp);
+                throw new StreamTimeoutException(overallTimeoutSec, true);
+            }
+
+            int clampedMs = timeoutMs < 50 ? 50 : timeoutMs;
+            Task<Stream> streamTask = resp.Content.ReadAsStreamAsync();
+            using (CancellationTokenSource delayCts = CancellationTokenSource.CreateLinkedTokenSource(overallCt))
+            {
+                Task delayTask = Task.Delay(clampedMs, delayCts.Token);
+                Task winner = await Task.WhenAny(streamTask, delayTask).ConfigureAwait(false);
+                if (winner == streamTask)
+                {
+                    delayCts.Cancel();
+                    try
+                    {
+                        return await streamTask.ConfigureAwait(false);
+                    }
+                    catch (ObjectDisposedException)
+                    {
+                        if (userCt.IsCancellationRequested)
+                            throw new OperationCanceledException(userCt);
+                        throw new StreamTimeoutException(overallCt.IsCancellationRequested ? overallTimeoutSec : idleTimeoutSec, overallCt.IsCancellationRequested);
+                    }
+                }
+
+                DisposeQuietly(resp);
+                ObserveAbandonedTask(streamTask);
+
+                if (userCt.IsCancellationRequested)
+                    throw new OperationCanceledException(userCt);
+                throw new StreamTimeoutException(overallCt.IsCancellationRequested ? overallTimeoutSec : idleTimeoutSec, overallCt.IsCancellationRequested);
+            }
+        }
+
+        private static async Task<string> ReadToEndWithTimeoutAsync(
+            StreamReader reader,
+            Stream stream,
+            HttpResponseMessage resp,
+            int timeoutMs,
+            int idleTimeoutSec,
+            int overallTimeoutSec,
+            CancellationToken overallCt,
+            CancellationToken userCt)
+        {
+            userCt.ThrowIfCancellationRequested();
+            if (overallCt.IsCancellationRequested)
+            {
+                DisposeQuietly(stream);
+                DisposeQuietly(resp);
+                throw new StreamTimeoutException(overallTimeoutSec, true);
+            }
+
+            int clampedMs = timeoutMs < 50 ? 50 : timeoutMs;
+            Task<string> readTask = reader.ReadToEndAsync();
+            using (CancellationTokenSource delayCts = CancellationTokenSource.CreateLinkedTokenSource(overallCt))
+            {
+                Task delayTask = Task.Delay(clampedMs, delayCts.Token);
+                Task winner = await Task.WhenAny(readTask, delayTask).ConfigureAwait(false);
+                if (winner == readTask)
+                {
+                    delayCts.Cancel();
+                    try
+                    {
+                        return await readTask.ConfigureAwait(false);
+                    }
+                    catch (ObjectDisposedException)
+                    {
+                        if (userCt.IsCancellationRequested)
+                            throw new OperationCanceledException(userCt);
+                        throw new StreamTimeoutException(overallCt.IsCancellationRequested ? overallTimeoutSec : idleTimeoutSec, overallCt.IsCancellationRequested);
+                    }
+                    catch (IOException)
+                    {
+                        if (userCt.IsCancellationRequested)
+                            throw new OperationCanceledException(userCt);
+                        if (overallCt.IsCancellationRequested)
+                            throw new StreamTimeoutException(overallTimeoutSec, true);
+                        throw;
+                    }
+                }
+
+                DisposeQuietly(stream);
+                DisposeQuietly(resp);
+                ObserveAbandonedTask(readTask);
+
+                if (userCt.IsCancellationRequested)
+                    throw new OperationCanceledException(userCt);
+                throw new StreamTimeoutException(overallCt.IsCancellationRequested ? overallTimeoutSec : idleTimeoutSec, overallCt.IsCancellationRequested);
+            }
+        }
+
         private async Task<HttpCompletionResponse> PostJsonAsync(
             string url,
             string apiKey,
@@ -1554,8 +1953,11 @@ namespace Toolbox.AI
 
             JavaScriptSerializer serializer = CreateSerializer();
             string json = serializer.Serialize(payload);
+            int effectiveTimeoutSec = timeoutSeconds > 0 ? timeoutSeconds : _timeoutSeconds;
+            if (effectiveTimeoutSec < 1)
+                effectiveTimeoutSec = 1;
 
-            using (HttpClient client = CreateHttpClient(timeoutSeconds))
+            using (HttpClient client = CreateHttpClient(effectiveTimeoutSec))
             using (HttpRequestMessage req = new HttpRequestMessage(HttpMethod.Post, url))
             {
                 req.Content = new StringContent(json, Encoding.UTF8, "application/json");
@@ -1566,10 +1968,24 @@ namespace Toolbox.AI
                     req.Headers.Authorization = new AuthenticationHeaderValue("Bearer", cleanKey);
                 }
 
-                using (HttpResponseMessage resp = await client.SendAsync(req, ct).ConfigureAwait(false))
+                using (CancellationTokenSource reqCts = CancellationTokenSource.CreateLinkedTokenSource(ct))
                 {
-                    string body = await resp.Content.ReadAsStringAsync().ConfigureAwait(false);
-                    return new HttpCompletionResponse(resp.StatusCode, resp.IsSuccessStatusCode, body);
+                    reqCts.CancelAfter(TimeSpan.FromSeconds(effectiveTimeoutSec));
+                    using (HttpResponseMessage resp = await client.SendAsync(req, HttpCompletionOption.ResponseHeadersRead, reqCts.Token).ConfigureAwait(false))
+                    using (CancellationTokenRegistration cancelReg = reqCts.Token.Register(delegate
+                    {
+                        DisposeQuietly(resp);
+                    }))
+                    {
+                        string body = await ReadStringWithTimeoutAsync(
+                            resp,
+                            effectiveTimeoutSec * 1000,
+                            effectiveTimeoutSec,
+                            effectiveTimeoutSec,
+                            reqCts.Token,
+                            ct).ConfigureAwait(false);
+                        return new HttpCompletionResponse(resp.StatusCode, resp.IsSuccessStatusCode, body);
+                    }
                 }
             }
         }
@@ -1589,7 +2005,14 @@ namespace Toolbox.AI
             JavaScriptSerializer serializer = CreateSerializer();
             string json = serializer.Serialize(payload);
 
-            using (HttpClient client = CreateHttpClient(timeoutSeconds))
+            int effectiveTimeoutSec = timeoutSeconds > 0 ? timeoutSeconds : _timeoutSeconds;
+            if (effectiveTimeoutSec < 1)
+                effectiveTimeoutSec = 1;
+            int idleTimeoutSec = ComputeStreamIdleTimeoutSeconds(effectiveTimeoutSec);
+            int overallTimeoutSec = ComputeStreamOverallTimeoutSeconds(effectiveTimeoutSec);
+            int idleTimeoutMs = idleTimeoutSec * 1000;
+
+            using (HttpClient client = CreateHttpClient(effectiveTimeoutSec))
             using (HttpRequestMessage req = new HttpRequestMessage(HttpMethod.Post, url))
             {
                 req.Content = new StringContent(json, Encoding.UTF8, "application/json");
@@ -1602,126 +2025,211 @@ namespace Toolbox.AI
                 }
 
                 using (HttpResponseMessage resp = await client.SendAsync(req, HttpCompletionOption.ResponseHeadersRead, ct).ConfigureAwait(false))
+                using (CancellationTokenSource streamCts = CancellationTokenSource.CreateLinkedTokenSource(ct))
                 {
-                    if (!resp.IsSuccessStatusCode)
+                    streamCts.CancelAfter(TimeSpan.FromSeconds(overallTimeoutSec));
+                    Stream activeStream = null;
+                    using (CancellationTokenRegistration cancelReg = streamCts.Token.Register(delegate
                     {
-                        string errBody = await resp.Content.ReadAsStringAsync().ConfigureAwait(false);
-                        return new StreamedCompletionResult(resp.StatusCode, false, errBody, null, false, 0);
-                    }
-
-                    string mediaType = resp.Content != null && resp.Content.Headers != null && resp.Content.Headers.ContentType != null
-                        ? (resp.Content.Headers.ContentType.MediaType ?? "").ToLowerInvariant()
-                        : "";
-                    bool headerSaysSse = mediaType.Contains("text/event-stream");
-
-                    using (CancellationTokenRegistration cancelReg = ct.Register(delegate
-                    {
-                        try { resp.Dispose(); } catch { }
+                        DisposeQuietly(activeStream);
+                        DisposeQuietly(resp);
                     }))
-                    using (Stream stream = await resp.Content.ReadAsStreamAsync().ConfigureAwait(false))
-                    using (StreamReader reader = new StreamReader(stream, Encoding.UTF8))
                     {
-                        // Peek first non-empty line to distinguish true SSE from non-streaming JSON proxies!
-                        string firstLine = null;
-                        while (true)
+                        if (!resp.IsSuccessStatusCode)
                         {
-                            ct.ThrowIfCancellationRequested();
-                            string line = await reader.ReadLineAsync().ConfigureAwait(false);
-                            if (line == null)
-                                break;
-                            if (!string.IsNullOrWhiteSpace(line))
+                            string errBody = await ReadStringWithTimeoutAsync(
+                                resp, idleTimeoutMs, idleTimeoutSec, overallTimeoutSec, streamCts.Token, ct).ConfigureAwait(false);
+                            return new StreamedCompletionResult(resp.StatusCode, false, errBody, null, false, 0);
+                        }
+
+                        string mediaType = resp.Content != null && resp.Content.Headers != null && resp.Content.Headers.ContentType != null
+                            ? (resp.Content.Headers.ContentType.MediaType ?? "").ToLowerInvariant()
+                            : "";
+                        bool headerSaysSse = mediaType.Contains("text/event-stream");
+
+                        Stream stream = await ReadStreamWithTimeoutAsync(
+                            resp, idleTimeoutMs, idleTimeoutSec, overallTimeoutSec, streamCts.Token, ct).ConfigureAwait(false);
+                        activeStream = stream;
+                        try
+                        {
+                            if (streamCts.IsCancellationRequested)
                             {
-                                firstLine = line;
-                                break;
+                                DisposeQuietly(stream);
+                                DisposeQuietly(resp);
+                                if (ct.IsCancellationRequested)
+                                    throw new OperationCanceledException(ct);
+                                throw new StreamTimeoutException(overallTimeoutSec, true);
+                            }
+
+                            StreamReader reader = new StreamReader(stream, Encoding.UTF8);
+                            try
+                            {
+                                // Peek first non-empty line to distinguish true SSE from non-streaming JSON proxies!
+                                string firstLine = null;
+                                while (true)
+                                {
+                                    ct.ThrowIfCancellationRequested();
+                                    StreamLineReadResult firstRead = await ReadLineWithTimeoutAsync(
+                                        reader, stream, resp, idleTimeoutMs, streamCts.Token, ct).ConfigureAwait(false);
+                                    if (firstRead.TimedOut)
+                                        throw new StreamTimeoutException(firstRead.OverallDeadlineHit ? overallTimeoutSec : idleTimeoutSec, firstRead.OverallDeadlineHit);
+                                    if (firstRead.Line == null)
+                                        break;
+                                    if (!string.IsNullOrWhiteSpace(firstRead.Line))
+                                    {
+                                        firstLine = firstRead.Line;
+                                        break;
+                                    }
+                                }
+
+                                if (firstLine == null)
+                                {
+                                    return new StreamedCompletionResult(resp.StatusCode, true, "", new ParsedCompletion(), headerSaysSse, 0);
+                                }
+
+                                string firstTrim = firstLine.TrimStart();
+                                bool isSse = headerSaysSse
+                                    || firstTrim.StartsWith("data:", StringComparison.OrdinalIgnoreCase)
+                                    || firstTrim.StartsWith("event:", StringComparison.OrdinalIgnoreCase)
+                                    || firstTrim.StartsWith(":");
+
+                                if (!isSse)
+                                {
+                                    string rest = await ReadToEndWithTimeoutAsync(
+                                        reader, stream, resp, idleTimeoutMs, idleTimeoutSec, overallTimeoutSec, streamCts.Token, ct).ConfigureAwait(false);
+                                    string fullJson = firstLine + (string.IsNullOrEmpty(rest) ? "" : ("\n" + rest));
+                                    return new StreamedCompletionResult(resp.StatusCode, true, fullJson, null, false, 0);
+                                }
+
+                                // True line-by-line SSE streaming parser with hard idle-read timeout + finish_reason drain!
+                                StringBuilder contentSb = new StringBuilder();
+                                StringBuilder reasoningSb = new StringBuilder();
+                                SortedDictionary<int, StreamedToolCallAcc> toolAccMap = new SortedDictionary<int, StreamedToolCallAcc>();
+                                StreamingThinkFilter thinkFilter = new StreamingThinkFilter();
+                                Stopwatch thinkSw = new Stopwatch();
+
+                                Action<string> emitThink = delegate(string piece)
+                                {
+                                    if (string.IsNullOrEmpty(piece)) return;
+                                    if (!thinkSw.IsRunning) thinkSw.Start();
+                                    reasoningSb.Append(piece);
+                                    if (onThinkingDelta != null)
+                                    {
+                                        try { onThinkingDelta(piece); } catch { }
+                                    }
+                                };
+
+                                Action<string> emitContent = delegate(string piece)
+                                {
+                                    if (string.IsNullOrEmpty(piece)) return;
+                                    if (thinkSw.IsRunning) thinkSw.Stop();
+                                    contentSb.Append(piece);
+                                    if (onContentDelta != null)
+                                    {
+                                        try { onContentDelta(piece); } catch { }
+                                    }
+                                };
+
+                                bool sawFinishReason = false;
+                                Stopwatch finishDrainSw = null;
+                                bool sawDone = ProcessSseLine(
+                                    firstLine, serializer, thinkFilter, emitThink, emitContent, toolAccMap, thinkSw, ref sawFinishReason);
+                                if (sawFinishReason)
+                                    finishDrainSw = Stopwatch.StartNew();
+
+                                while (!sawDone)
+                                {
+                                    ct.ThrowIfCancellationRequested();
+                                    int readTimeoutMs = idleTimeoutMs;
+                                    if (sawFinishReason)
+                                    {
+                                        int elapsedDrainMs = finishDrainSw != null ? (int)finishDrainSw.ElapsedMilliseconds : 0;
+                                        int remainingDrainMs = FinishReasonDrainTimeoutMs - elapsedDrainMs;
+                                        if (remainingDrainMs <= 0)
+                                        {
+                                            DisposeQuietly(stream);
+                                            DisposeQuietly(resp);
+                                            break;
+                                        }
+                                        readTimeoutMs = Math.Min(remainingDrainMs, idleTimeoutMs);
+                                    }
+
+                                    StreamLineReadResult lineRead = await ReadLineWithTimeoutAsync(
+                                        reader, stream, resp, readTimeoutMs, streamCts.Token, ct).ConfigureAwait(false);
+
+                                    if (lineRead.TimedOut)
+                                    {
+                                        if (sawFinishReason)
+                                        {
+                                            // Relay emitted a valid finish_reason and omitted data: [DONE] — cleanly complete!
+                                            break;
+                                        }
+                                        throw new StreamTimeoutException(lineRead.OverallDeadlineHit ? overallTimeoutSec : idleTimeoutSec, lineRead.OverallDeadlineHit);
+                                    }
+
+                                    if (lineRead.Line == null)
+                                        break;
+
+                                    bool prevFinish = sawFinishReason;
+                                    sawDone = ProcessSseLine(
+                                        lineRead.Line, serializer, thinkFilter, emitThink, emitContent, toolAccMap, thinkSw, ref sawFinishReason);
+                                    if (!prevFinish && sawFinishReason)
+                                        finishDrainSw = Stopwatch.StartNew();
+                                }
+
+                                thinkFilter.Flush(emitThink, emitContent);
+                                if (thinkSw.IsRunning) thinkSw.Stop();
+
+                                ParsedCompletion parsed = new ParsedCompletion();
+                                parsed.Content = contentSb.ToString();
+                                parsed.ReasoningContent = reasoningSb.ToString();
+
+                                foreach (KeyValuePair<int, StreamedToolCallAcc> kv in toolAccMap)
+                                {
+                                    StreamedToolCallAcc acc = kv.Value;
+                                    if (acc == null || string.IsNullOrWhiteSpace(acc.Name))
+                                        continue;
+                                    AiToolCall call = new AiToolCall();
+                                    call.Id = string.IsNullOrEmpty(acc.Id) ? ("call_" + kv.Key) : acc.Id;
+                                    call.Name = acc.Name.Trim();
+                                    string rawArgs = acc.Arguments.ToString();
+                                    call.RawArgumentsJson = string.IsNullOrWhiteSpace(rawArgs) ? "{}" : rawArgs;
+                                    bool parseFailed;
+                                    string parseError;
+                                    call.Arguments = ParseArgumentsJson(serializer, call.RawArgumentsJson, out parseFailed, out parseError);
+                                    call.ArgumentsParseFailed = parseFailed;
+                                    call.ArgumentsParseError = parseError;
+                                    parsed.ToolCalls.Add(call);
+                                }
+
+                                return new StreamedCompletionResult(resp.StatusCode, true, "", parsed, true, thinkSw.ElapsedMilliseconds);
+                            }
+                            finally
+                            {
+                                DisposeQuietly(reader);
                             }
                         }
-
-                        if (firstLine == null)
+                        finally
                         {
-                            return new StreamedCompletionResult(resp.StatusCode, true, "", new ParsedCompletion(), headerSaysSse, 0);
+                            DisposeQuietly(stream);
                         }
-
-                        string firstTrim = firstLine.TrimStart();
-                        bool isSse = headerSaysSse
-                            || firstTrim.StartsWith("data:", StringComparison.OrdinalIgnoreCase)
-                            || firstTrim.StartsWith("event:", StringComparison.OrdinalIgnoreCase)
-                            || firstTrim.StartsWith(":");
-
-                        if (!isSse)
-                        {
-                            string rest = await reader.ReadToEndAsync().ConfigureAwait(false);
-                            string fullJson = firstLine + (string.IsNullOrEmpty(rest) ? "" : ("\n" + rest));
-                            return new StreamedCompletionResult(resp.StatusCode, true, fullJson, null, false, 0);
-                        }
-
-                        // True line-by-line SSE streaming parser!
-                        StringBuilder contentSb = new StringBuilder();
-                        StringBuilder reasoningSb = new StringBuilder();
-                        SortedDictionary<int, StreamedToolCallAcc> toolAccMap = new SortedDictionary<int, StreamedToolCallAcc>();
-                        StreamingThinkFilter thinkFilter = new StreamingThinkFilter();
-                        Stopwatch thinkSw = new Stopwatch();
-
-                        Action<string> emitThink = delegate(string piece)
-                        {
-                            if (string.IsNullOrEmpty(piece)) return;
-                            if (!thinkSw.IsRunning) thinkSw.Start();
-                            reasoningSb.Append(piece);
-                            if (onThinkingDelta != null)
-                            {
-                                try { onThinkingDelta(piece); } catch { }
-                            }
-                        };
-
-                        Action<string> emitContent = delegate(string piece)
-                        {
-                            if (string.IsNullOrEmpty(piece)) return;
-                            if (thinkSw.IsRunning) thinkSw.Stop();
-                            contentSb.Append(piece);
-                            if (onContentDelta != null)
-                            {
-                                try { onContentDelta(piece); } catch { }
-                            }
-                        };
-
-                        bool sawDone = ProcessSseLine(firstLine, serializer, thinkFilter, emitThink, emitContent, toolAccMap, thinkSw);
-                        while (!sawDone)
-                        {
-                            ct.ThrowIfCancellationRequested();
-                            string line = await reader.ReadLineAsync().ConfigureAwait(false);
-                            if (line == null)
-                                break;
-                            sawDone = ProcessSseLine(line, serializer, thinkFilter, emitThink, emitContent, toolAccMap, thinkSw);
-                        }
-
-                        thinkFilter.Flush(emitThink, emitContent);
-                        if (thinkSw.IsRunning) thinkSw.Stop();
-
-                        ParsedCompletion parsed = new ParsedCompletion();
-                        parsed.Content = contentSb.ToString();
-                        parsed.ReasoningContent = reasoningSb.ToString();
-
-                        foreach (KeyValuePair<int, StreamedToolCallAcc> kv in toolAccMap)
-                        {
-                            StreamedToolCallAcc acc = kv.Value;
-                            if (acc == null || string.IsNullOrWhiteSpace(acc.Name))
-                                continue;
-                            AiToolCall call = new AiToolCall();
-                            call.Id = string.IsNullOrEmpty(acc.Id) ? ("call_" + kv.Key) : acc.Id;
-                            call.Name = acc.Name.Trim();
-                            string rawArgs = acc.Arguments.ToString();
-                            call.RawArgumentsJson = string.IsNullOrWhiteSpace(rawArgs) ? "{}" : rawArgs;
-                            bool parseFailed;
-                            string parseError;
-                            call.Arguments = ParseArgumentsJson(serializer, call.RawArgumentsJson, out parseFailed, out parseError);
-                            call.ArgumentsParseFailed = parseFailed;
-                            call.ArgumentsParseError = parseError;
-                            parsed.ToolCalls.Add(call);
-                        }
-
-                        return new StreamedCompletionResult(resp.StatusCode, true, "", parsed, true, thinkSw.ElapsedMilliseconds);
                     }
                 }
             }
+        }
+
+        private static bool IsTerminalFinishReason(string reason)
+        {
+            if (string.IsNullOrWhiteSpace(reason))
+                return false;
+            string r = reason.Trim().ToLowerInvariant();
+            return r == "stop"
+                || r == "tool_calls"
+                || r == "length"
+                || r == "function_call"
+                || r == "content_filter"
+                || r == "end_turn"
+                || r == "max_tokens";
         }
 
         private static bool ProcessSseLine(
@@ -1731,7 +2239,8 @@ namespace Toolbox.AI
             Action<string> emitThink,
             Action<string> emitContent,
             SortedDictionary<int, StreamedToolCallAcc> toolAccMap,
-            Stopwatch thinkSw)
+            Stopwatch thinkSw,
+            ref bool sawFinishReason)
         {
             if (string.IsNullOrWhiteSpace(rawLine))
                 return false;
@@ -1771,6 +2280,13 @@ namespace Toolbox.AI
             Dictionary<string, object> first = choices[0] as Dictionary<string, object>;
             if (first == null)
                 return false;
+
+            object finishObj;
+            if (first.TryGetValue("finish_reason", out finishObj) && finishObj != null)
+            {
+                if (IsTerminalFinishReason(finishObj.ToString()))
+                    sawFinishReason = true;
+            }
 
             object deltaObj;
             Dictionary<string, object> delta = null;
@@ -2214,6 +2730,26 @@ namespace Toolbox.AI
             if (s.EndsWith("```"))
                 s = s.Substring(0, s.Length - 3).Trim();
             return s;
+        }
+
+        private sealed class StreamLineReadResult
+        {
+            public string Line;
+            public bool TimedOut;
+            public bool OverallDeadlineHit;
+        }
+
+        private sealed class StreamTimeoutException : OperationCanceledException
+        {
+            public int TimeoutSeconds { get; private set; }
+            public bool OverallDeadlineHit { get; private set; }
+
+            public StreamTimeoutException(int timeoutSeconds, bool overallDeadlineHit)
+                : base("在线模型流式响应超时（超过 " + timeoutSeconds + " 秒无返回）。")
+            {
+                TimeoutSeconds = timeoutSeconds > 0 ? timeoutSeconds : 1;
+                OverallDeadlineHit = overallDeadlineHit;
+            }
         }
 
         private sealed class HttpCompletionResponse

@@ -1,0 +1,1035 @@
+{
+  "schema_version": "1.0.0",
+  "generated_date": "2026-12-25",
+  "scope": "B57–B98 包装设计、结构刀版、印刷工艺、纸材与品牌超级符号经典（共42本）",
+  "companion_jsonl": "B57_B98_包装结构工艺与品牌42书.jsonl",
+  "total_books": 42,
+  "total_rules": 67,
+  "category_counts": {
+    "shelf_3s_grab": 11,
+    "brand_color_monopoly": 10,
+    "craft_and_paper_sim": 11,
+    "unboxing_ritual": 8,
+    "panel_continuity": 9,
+    "sku_series_coding": 7,
+    "ink_and_dieline_eng": 11
+  },
+  "codable_rules": [
+    {
+      "rule_id": "PBC-SHLF-001",
+      "category": "shelf_3s_grab",
+      "source_book_id": "B57",
+      "severity": "high",
+      "name": "3米远距主视觉面积锚定",
+      "param_key": "hero_area_ratio",
+      "quantified_threshold": {
+        "min": 0.28,
+        "max": 0.45
+      },
+      "rule_description": "3米货架远距下主品牌块+核心符号占正面面积28%–45%。",
+      "packaging_application": "在主面排版求解中强制约束Hero区域边界盒占比。"
+    },
+    {
+      "rule_id": "PBC-SHLF-002",
+      "category": "shelf_3s_grab",
+      "source_book_id": "B57",
+      "severity": "high",
+      "name": "正面主层级元素上限",
+      "param_key": "max_focal_elements",
+      "quantified_threshold": {
+        "max": 5,
+        "ideal": 3
+      },
+      "rule_description": "主视觉非冗余焦点元素控制在3–5个以内。",
+      "packaging_application": "超过5个主块时合并或下沉次级卖点到侧面/背面。"
+    },
+    {
+      "rule_id": "PBC-SHLF-003",
+      "category": "shelf_3s_grab",
+      "source_book_id": "B58",
+      "severity": "high",
+      "name": "L1/L2/L3正面字高梯度",
+      "param_key": "hierarchy_height_ratio",
+      "quantified_threshold": {
+        "L1": 1.0,
+        "L2": [
+          0.45,
+          0.6
+        ],
+        "L3": [
+          0.18,
+          0.28
+        ]
+      },
+      "rule_description": "正面文字按品牌(100%)、品类(45%–60%)、规格(18%–28%)三级递增。",
+      "packaging_application": "自动按此比例生成主标题/品类词/规格字号。"
+    },
+    {
+      "rule_id": "PBC-SHLF-004",
+      "category": "shelf_3s_grab",
+      "source_book_id": "B58",
+      "severity": "medium",
+      "name": "正面光学重心高度区间",
+      "param_key": "optical_center_y",
+      "quantified_threshold": {
+        "min": 0.42,
+        "max": 0.62
+      },
+      "rule_description": "主视觉重心锁定在盒高42%–62%处，适配成人货架平视与微俯视。",
+      "packaging_application": "防止核心信息坠落底部被货架价格条遮挡。"
+    },
+    {
+      "rule_id": "PBC-SHLF-005",
+      "category": "shelf_3s_grab",
+      "source_book_id": "B59",
+      "severity": "high",
+      "name": "货架1-3-5秒识别门禁",
+      "param_key": "shelf_135_gate",
+      "quantified_threshold": {
+        "brand_s": 1.0,
+        "category_s": 3.0,
+        "benefit_s": 5.0
+      },
+      "rule_description": "1秒辨品牌、3秒辨品类差异、5秒读懂核心利益点。",
+      "packaging_application": "按扫描路径自上而下排布品牌锚点、品类词与核心卖点。"
+    },
+    {
+      "rule_id": "PBC-SHLF-006",
+      "category": "shelf_3s_grab",
+      "source_book_id": "B61",
+      "severity": "medium",
+      "name": "品类规范80/20反差定律",
+      "param_key": "familiarity_break_ratio",
+      "quantified_threshold": {
+        "familiarity": 0.8,
+        "breakthrough": 0.2
+      },
+      "rule_description": "保留80%品类识别线索，仅在1个核心视觉维度做20%突破。",
+      "packaging_application": "防止盲目创新导致品类误判。"
+    },
+    {
+      "rule_id": "PBC-SHLF-007",
+      "category": "shelf_3s_grab",
+      "source_book_id": "B61",
+      "severity": "medium",
+      "name": "拥挤货架低饱和反打策略",
+      "param_key": "anti_clutter_saturation",
+      "quantified_threshold": {
+        "competitor_sat_gt": 0.7,
+        "target_sat_lt": 0.25,
+        "target_l_gt": 0.82
+      },
+      "rule_description": "当竞品普遍高饱和(S>70%)时，采用低饱和高明度底色可提升首眼注意率。",
+      "packaging_application": "为精品赛道自动建议反向高明度素色突围。"
+    },
+    {
+      "rule_id": "PBC-SHLF-008",
+      "category": "shelf_3s_grab",
+      "source_book_id": "B81",
+      "severity": "high",
+      "name": "遮标测试(Swap Test)可辨率",
+      "param_key": "swap_test_identifiability",
+      "quantified_threshold": {
+        "min": 0.8
+      },
+      "rule_description": "隐藏Logo后仍须凭专属色/底纹/结构在3秒内识别品牌。",
+      "packaging_application": "鼓励每款主线包装配置1个独立品牌视觉锤。"
+    },
+    {
+      "rule_id": "PBC-SHLF-009",
+      "category": "shelf_3s_grab",
+      "source_book_id": "B82",
+      "severity": "high",
+      "name": "主记忆点压倒性面积比",
+      "param_key": "hero_to_secondary_ratio",
+      "quantified_threshold": {
+        "min": 3.0
+      },
+      "rule_description": "核心记忆点面积至少为次级卖点面积的3倍。",
+      "packaging_application": "拒绝平庸平均分配，强化视觉爆破焦点。"
+    },
+    {
+      "rule_id": "PBC-SHLF-010",
+      "category": "shelf_3s_grab",
+      "source_book_id": "B83",
+      "severity": "high",
+      "name": "电商48px缩略图可读校验",
+      "param_key": "thumbnail_48px_legible",
+      "quantified_threshold": {
+        "px": 48,
+        "required": true
+      },
+      "rule_description": "包装正面主品名与品牌块缩小至48×48px后仍须可辨。",
+      "packaging_application": "兼顾线下货架与线上信息流双端转化。"
+    },
+    {
+      "rule_id": "PBC-SHLF-011",
+      "category": "shelf_3s_grab",
+      "source_book_id": "B91",
+      "severity": "medium",
+      "name": "巨型字标统治正面宽度",
+      "param_key": "giant_type_width_ratio",
+      "quantified_threshold": {
+        "min": 0.72,
+        "max": 0.95
+      },
+      "rule_description": "字标驱动型包装可将核心字标放大至占正面宽度72%–95%。",
+      "packaging_application": "用于潮玩、饮品、精酿啤酒与咖啡爆款模板。"
+    },
+    {
+      "rule_id": "PBC-COLR-001",
+      "category": "brand_color_monopoly",
+      "source_book_id": "B59",
+      "severity": "high",
+      "name": "品牌色满底色墙覆盖率",
+      "param_key": "brand_color_block_ratio",
+      "quantified_threshold": {
+        "min": 0.6
+      },
+      "rule_description": "核心品牌主色覆盖正面及双侧≥60%面积，形成连续色墙。",
+      "packaging_application": "多盒并排陈列时形成压倒性货架色块霸权。"
+    },
+    {
+      "rule_id": "PBC-COLR-002",
+      "category": "brand_color_monopoly",
+      "source_book_id": "B75",
+      "severity": "high",
+      "name": "大面积品牌色专色强制建议",
+      "param_key": "spot_color_area_threshold",
+      "quantified_threshold": {
+        "area_ratio_gt": 0.25,
+        "max_delta_e": 1.5
+      },
+      "rule_description": "面积>25%的品牌主色优先用Pantone专色实底，控制ΔE<1.5。",
+      "packaging_application": "避免CMYK四色网点叠印造成严重批次色差。"
+    },
+    {
+      "rule_id": "PBC-COLR-003",
+      "category": "brand_color_monopoly",
+      "source_book_id": "B75",
+      "severity": "medium",
+      "name": "印刷中灰平衡基准比例",
+      "param_key": "gray_balance_cmy",
+      "quantified_threshold": {
+        "C": 50,
+        "M": 40,
+        "Y": 40
+      },
+      "rule_description": "铜版纸中灰调配参考C50 M40 Y40而非等量CMY。",
+      "packaging_application": "保证灰阶中性稳定不偏红偏绿。"
+    },
+    {
+      "rule_id": "PBC-COLR-004",
+      "category": "brand_color_monopoly",
+      "source_book_id": "B76",
+      "severity": "medium",
+      "name": "主体与背景纯度分离阈值",
+      "param_key": "chroma_separation_dc",
+      "quantified_threshold": {
+        "min": 25
+      },
+      "rule_description": "主视觉与背景色纯度差ΔC*≥25以强化聚光效果。",
+      "packaging_application": "在中性纸底上凸显品牌符号能量。"
+    },
+    {
+      "rule_id": "PBC-COLR-005",
+      "category": "brand_color_monopoly",
+      "source_book_id": "B78",
+      "severity": "high",
+      "name": "经典75/20/5配比法则",
+      "param_key": "palette_ratio_75_20_5",
+      "quantified_threshold": {
+        "base": 0.75,
+        "support": 0.2,
+        "accent": 0.05
+      },
+      "rule_description": "冷暖配比遵循75%底色、20%辅助色、5%情感点睛色。",
+      "packaging_application": "自动校准色彩面积直方图防花哨失衡。"
+    },
+    {
+      "rule_id": "PBC-COLR-006",
+      "category": "brand_color_monopoly",
+      "source_book_id": "B78",
+      "severity": "high",
+      "name": "C/U纸材色值独立校准",
+      "param_key": "coated_uncoated_shift",
+      "quantified_threshold": {
+        "delta_l_shift_min": 4,
+        "delta_l_shift_max": 8
+      },
+      "rule_description": "同一色号在涂布纸(C)与非涂布纸(U)上须独立补偿吸墨明度偏移。",
+      "packaging_application": "2D特种纸预览时自动模拟吸墨微暗效应。"
+    },
+    {
+      "rule_id": "PBC-COLR-007",
+      "category": "brand_color_monopoly",
+      "source_book_id": "B86",
+      "severity": "medium",
+      "name": "品牌标准色盘精简上限",
+      "param_key": "palette_slot_limits",
+      "quantified_threshold": {
+        "core": [
+          1,
+          2
+        ],
+        "neutral": [
+          2,
+          3
+        ],
+        "accent": [
+          0,
+          2
+        ]
+      },
+      "rule_description": "全系色盘限1–2核心色、2–3中性色、≤2强调色。",
+      "packaging_application": "避免品牌视觉资产被杂色稀释。"
+    },
+    {
+      "rule_id": "PBC-COLR-008",
+      "category": "brand_color_monopoly",
+      "source_book_id": "B87",
+      "severity": "high",
+      "name": "图底明度分离硬阈值",
+      "param_key": "figure_ground_delta_l",
+      "quantified_threshold": {
+        "min": 35
+      },
+      "rule_description": "主体图形与底色明度差ΔL≥35，保障一眼分离。",
+      "packaging_application": "防止浅色图文融化在亮底中。"
+    },
+    {
+      "rule_id": "PBC-COLR-009",
+      "category": "brand_color_monopoly",
+      "source_book_id": "B96",
+      "severity": "medium",
+      "name": "原浆素底极简红点比例",
+      "param_key": "single_accent_dot_area_max",
+      "quantified_threshold": {
+        "max": 0.06
+      },
+      "rule_description": "未漂白素底包装仅用≤6%单点品牌识别色即可锁定记忆。",
+      "packaging_application": "适配MUJI风环保日用与健康轻食模板。"
+    },
+    {
+      "rule_id": "PBC-COLR-010",
+      "category": "brand_color_monopoly",
+      "source_book_id": "B97",
+      "severity": "medium",
+      "name": "东情西韵四色高定色盘",
+      "param_key": "eastern_lacquer_palette",
+      "quantified_threshold": {
+        "hex": [
+          "#F4EFE6",
+          "#9E2A2B",
+          "#1C1C1C",
+          "#B89552"
+        ]
+      },
+      "rule_description": "宣纸米白+漆器朱红+徽墨黑+古铜金构成国际化东方高定盘。",
+      "packaging_application": "直接赋能高端茶礼、国潮美妆与节令礼盒。"
+    },
+    {
+      "rule_id": "PBC-CRFT-001",
+      "category": "craft_and_paper_sim",
+      "source_book_id": "B57",
+      "severity": "high",
+      "name": "焦点特种工艺数量与面积上限",
+      "param_key": "hero_finish_budget",
+      "quantified_threshold": {
+        "max_types": 2,
+        "max_area_ratio": 0.12
+      },
+      "rule_description": "单款包装最多2种高光焦点工艺，总面积≤展开正面12%。",
+      "packaging_application": "杜绝廉价土豪满版烫金堆砌。"
+    },
+    {
+      "rule_id": "PBC-CRFT-002",
+      "category": "craft_and_paper_sim",
+      "source_book_id": "B61",
+      "severity": "medium",
+      "name": "价格带与表面光泽度映射",
+      "param_key": "finish_roughness_by_tier",
+      "quantified_threshold": {
+        "premium_matte": [
+          0.65,
+          0.88
+        ],
+        "mass_gloss": [
+          0.12,
+          0.28
+        ]
+      },
+      "rule_description": "高端精品倾向哑光触感纸(高粗糙度)，快消倾向亮膜(低粗糙度)。",
+      "packaging_application": "按行业与价位自动匹配SVG/PBR材质粗糙度。"
+    },
+    {
+      "rule_id": "PBC-CRFT-003",
+      "category": "craft_and_paper_sim",
+      "source_book_id": "B62",
+      "severity": "medium",
+      "name": "物理真实肌理深度区间",
+      "param_key": "authentic_texture_depth_mm",
+      "quantified_threshold": {
+        "min": 0.08,
+        "max": 0.35
+      },
+      "rule_description": "特种纸/棉纸/压纹肌理以物理凹凸微阴影呈现，禁假纹理满印。",
+      "packaging_application": "提高2D渲染预览的触觉真实度。"
+    },
+    {
+      "rule_id": "PBC-CRFT-004",
+      "category": "craft_and_paper_sim",
+      "source_book_id": "B66",
+      "severity": "medium",
+      "name": "朱红印章焦点面积比",
+      "param_key": "seal_stamp_area_ratio",
+      "quantified_threshold": {
+        "min": 0.02,
+        "max": 0.06,
+        "emboss_mm": [
+          0.25,
+          0.5
+        ]
+      },
+      "rule_description": "传统东方礼盒以2%–6%面积的压凹/烫印朱章作画龙点睛。",
+      "packaging_application": "强化中式茶酒与节令糕点的手作信任感。"
+    },
+    {
+      "rule_id": "PBC-CRFT-005",
+      "category": "craft_and_paper_sim",
+      "source_book_id": "B77",
+      "severity": "high",
+      "name": "击凸/压凹深度与安全距",
+      "param_key": "emboss_params",
+      "quantified_threshold": {
+        "depth_mm": [
+          0.25,
+          0.6
+        ],
+        "min_stroke_mm": 0.4,
+        "edge_clearance_mm": 5.0
+      },
+      "rule_description": "击凸压凹深0.25–0.60mm，最细线≥0.4mm，距折痕/边≥5mm。",
+      "packaging_application": "确保模压清晰不破纸不畸变。"
+    },
+    {
+      "rule_id": "PBC-CRFT-006",
+      "category": "craft_and_paper_sim",
+      "source_book_id": "B77",
+      "severity": "high",
+      "name": "烫金最小线宽与反白阈值",
+      "param_key": "foil_min_stroke",
+      "quantified_threshold": {
+        "positive_mm": 0.2,
+        "knockout_mm": 0.35
+      },
+      "rule_description": "烫金正线≥0.2mm，反白烫金≥0.35mm，细大分离制版。",
+      "packaging_application": "防止烫金糊版粘连导致细小字不可读。"
+    },
+    {
+      "rule_id": "PBC-CRFT-007",
+      "category": "craft_and_paper_sim",
+      "source_book_id": "B77",
+      "severity": "high",
+      "name": "局部UV哑膜基底前置要求",
+      "param_key": "uv_requires_matte_base",
+      "quantified_threshold": {
+        "required": true,
+        "matte_vs_gloss_contrast_min": 0.55
+      },
+      "rule_description": "局部UV须覆哑膜作低反光基底，避免在原浆纸上渗墨毛糙。",
+      "packaging_application": "2D仿真中体现哑底×高亮UV的镜面对比。"
+    },
+    {
+      "rule_id": "PBC-CRFT-008",
+      "category": "craft_and_paper_sim",
+      "source_book_id": "B79",
+      "severity": "high",
+      "name": "印前专色工艺图层命名规范",
+      "param_key": "overprint_layer_names",
+      "quantified_threshold": {
+        "layers": [
+          "DIELINE",
+          "FOIL_GOLD",
+          "EMBOSS",
+          "SPOT_UV"
+        ]
+      },
+      "rule_description": "刀版、烫金、击凸、UV须独立Overprint专色图层输出。",
+      "packaging_application": "防止合并压平导致印厂漏版。"
+    },
+    {
+      "rule_id": "PBC-CRFT-009",
+      "category": "craft_and_paper_sim",
+      "source_book_id": "B84",
+      "severity": "high",
+      "name": "Logo单色烫金/压凹兼容性",
+      "param_key": "monochrome_symbol_compatible",
+      "quantified_threshold": {
+        "max_primitives": 3,
+        "min_seal_mm": 15
+      },
+      "rule_description": "品牌超级符号须通过纯黑白稿测试且几何锚点简练。",
+      "packaging_application": "避免复杂多色渐变Logo强行压凹糊成一团。"
+    },
+    {
+      "rule_id": "PBC-CRFT-010",
+      "category": "craft_and_paper_sim",
+      "source_book_id": "B93",
+      "severity": "medium",
+      "name": "柔和金属烫印色系推荐",
+      "param_key": "soft_metallic_foil_tones",
+      "quantified_threshold": {
+        "preferred": [
+          "matte_gold",
+          "copper",
+          "rose_gold"
+        ]
+      },
+      "rule_description": "低饱和墨绿/勃艮第/奶油白特种纸优选哑金/古铜/玫瑰金。",
+      "packaging_application": "显著提升高定巧克力、茶饮与香氛质感。"
+    },
+    {
+      "rule_id": "PBC-CRFT-011",
+      "category": "craft_and_paper_sim",
+      "source_book_id": "B98",
+      "severity": "medium",
+      "name": "材质感官同构原则",
+      "param_key": "texture_sensory_congruence",
+      "quantified_threshold": {
+        "required": true
+      },
+      "rule_description": "清凉饮品配冷感透明/磨砂，温润糕点配棉絮微压纹纸。",
+      "packaging_application": "建立视觉—触觉—味觉的一致性预期。"
+    },
+    {
+      "rule_id": "PBC-UNBX-001",
+      "category": "unboxing_ritual",
+      "source_book_id": "B62",
+      "severity": "high",
+      "name": "天地盖阻尼开箱时间窗口",
+      "param_key": "unboxing_friction_delay_s",
+      "quantified_threshold": {
+        "min": 1.5,
+        "max": 3.5,
+        "gap_ratio": [
+          0.015,
+          0.03
+        ]
+      },
+      "rule_description": "盒盖缓落阻尼时间控制在1.5–3.5秒最显高端仪式感。",
+      "packaging_application": "对应精确的盖底间隙公差参数。"
+    },
+    {
+      "rule_id": "PBC-UNBX-002",
+      "category": "unboxing_ritual",
+      "source_book_id": "B63",
+      "severity": "medium",
+      "name": "易撕口/开启拇指凹槽人体工学",
+      "param_key": "easy_open_notch_mm",
+      "quantified_threshold": {
+        "radius_min_mm": 6.0,
+        "thumb_area_mm": [
+          18,
+          12
+        ]
+      },
+      "rule_description": "开启凹槽半径≥6mm，拉环抓取区≥18mm×12mm。",
+      "packaging_application": "降低单手开启摩擦与挫败感。"
+    },
+    {
+      "rule_id": "PBC-UNBX-003",
+      "category": "unboxing_ritual",
+      "source_book_id": "B65",
+      "severity": "high",
+      "name": "包装容积空隙率上限",
+      "param_key": "void_space_ratio_max",
+      "quantified_threshold": {
+        "max": 0.2
+      },
+      "rule_description": "内部空隙率控制在≤15%–20%，杜绝过度包装浪费。",
+      "packaging_application": "兼顾保护性、运输成本与环保声誉。"
+    },
+    {
+      "rule_id": "PBC-UNBX-004",
+      "category": "unboxing_ritual",
+      "source_book_id": "B73",
+      "severity": "medium",
+      "name": "立体弹起机关净高余量",
+      "param_key": "popup_clearance_ratio",
+      "quantified_threshold": {
+        "min": 0.1,
+        "max": 0.15,
+        "steps_max": 2
+      },
+      "rule_description": "开箱立体机构高度须低于合盖净深10%–15%，动作≤2步。",
+      "packaging_application": "保障机关顺畅弹出不卡盖撕裂。"
+    },
+    {
+      "rule_id": "PBC-UNBX-005",
+      "category": "unboxing_ritual",
+      "source_book_id": "B92",
+      "severity": "medium",
+      "name": "开箱内盖情感彩蛋短句",
+      "param_key": "inner_lid_easter_egg",
+      "quantified_threshold": {
+        "max_chars_zh": 14,
+        "max_eggs": 1
+      },
+      "rule_description": "在盒盖内侧第一视线区嵌入1句≤14字短句金句彩蛋。",
+      "packaging_application": "完成外盒悬念—内盖共情—见物惊喜的叙事弧线。"
+    },
+    {
+      "rule_id": "PBC-UNBX-006",
+      "category": "unboxing_ritual",
+      "source_book_id": "B95",
+      "severity": "high",
+      "name": "开盒全景陈列率基准",
+      "param_key": "open_box_panorama_ratio",
+      "quantified_threshold": {
+        "min": 0.9,
+        "tray_gap_mm": [
+          2,
+          4
+        ]
+      },
+      "rule_description": "揭盖后核心组件全景可见率≥90%，分格间隙均一2–4mm。",
+      "packaging_application": "复刻日本便当盒级秩序丰盛感。"
+    },
+    {
+      "rule_id": "PBC-UNBX-007",
+      "category": "unboxing_ritual",
+      "source_book_id": "B95",
+      "severity": "medium",
+      "name": "深色吸光内衬提亮系数",
+      "param_key": "dark_lining_luminance_max",
+      "quantified_threshold": {
+        "max_l": 22
+      },
+      "rule_description": "L≤22深色绒面内衬可将浅色/金属产品视觉亮度提升约1档。",
+      "packaging_application": "适用于珠宝、耳机、表盒与高定美妆礼盒。"
+    },
+    {
+      "rule_id": "PBC-UNBX-008",
+      "category": "unboxing_ritual",
+      "source_book_id": "B94",
+      "severity": "medium",
+      "name": "去广告化双层剥离策略",
+      "param_key": "removable_promo_bellyband",
+      "quantified_threshold": {
+        "living_space_white_space_min": 0.55
+      },
+      "rule_description": "外腰封承担货架卖点，内瓶/内盒保留≥55%留白融入家居。",
+      "packaging_application": "提升洗护/香薰/家居3C的桌面留存率。"
+    },
+    {
+      "rule_id": "PBC-CONT-001",
+      "category": "panel_continuity",
+      "source_book_id": "B57",
+      "severity": "medium",
+      "name": "侧面品牌锚点延续度",
+      "param_key": "side_brand_anchor_ratio",
+      "quantified_threshold": {
+        "min": 0.6
+      },
+      "rule_description": "双侧面延续正面品牌色带或主标比例≥60%。",
+      "packaging_application": "确保侧面陈列角度同样具备高识别。"
+    },
+    {
+      "rule_id": "PBC-CONT-002",
+      "category": "panel_continuity",
+      "source_book_id": "B58",
+      "severity": "high",
+      "name": "条形码四周静区标准",
+      "param_key": "barcode_quiet_zone_mm",
+      "quantified_threshold": {
+        "min": 3.6
+      },
+      "rule_description": "条码左右静区≥3.6mm，保证商超收银扫码一次通过。",
+      "packaging_application": "版面自动预留不可侵占静区。"
+    },
+    {
+      "rule_id": "PBC-CONT-003",
+      "category": "panel_continuity",
+      "source_book_id": "B60",
+      "severity": "high",
+      "name": "跨折痕文字禁令与安全边距",
+      "param_key": "crease_clearance_mm",
+      "quantified_threshold": {
+        "min_mm": 3.5,
+        "cross_fold_type_ban": true
+      },
+      "rule_description": "正文距折痕线≥3.5mm，禁止核心阅读文字横跨折痕。",
+      "packaging_application": "防止模切偏差切字或折压断裂。"
+    },
+    {
+      "rule_id": "PBC-CONT-004",
+      "category": "panel_continuity",
+      "source_book_id": "B66",
+      "severity": "high",
+      "name": "礼盒腰封宽度黄金比例",
+      "param_key": "bellyband_width_ratio",
+      "quantified_threshold": {
+        "min": 0.15,
+        "max": 0.26,
+        "wrap_panels": 4
+      },
+      "rule_description": "腰封宽度占盒体高/长的15%–26%并连续环绕四面。",
+      "packaging_application": "建立极具东方仪式感与防拆封感的跨面纽带。"
+    },
+    {
+      "rule_id": "PBC-CONT-005",
+      "category": "panel_continuity",
+      "source_book_id": "B70",
+      "severity": "high",
+      "name": "满底色块跨折痕防露白出血",
+      "param_key": "wrap_bleed_over_fold_mm",
+      "quantified_threshold": {
+        "min": 2.0
+      },
+      "rule_description": "深色满底跨折延伸至糊口区外侧≥2mm防模切露白。",
+      "packaging_application": "保障折叠成品棱角整洁饱满。"
+    },
+    {
+      "rule_id": "PBC-CONT-006",
+      "category": "panel_continuity",
+      "source_book_id": "B71",
+      "severity": "high",
+      "name": "多面体异形折棱文字夹角限制",
+      "param_key": "max_text_fold_angle_deg",
+      "quantified_threshold": {
+        "max": 30
+      },
+      "rule_description": "异形盒文字须锚定单一平面，严禁跨>30°尖锐折棱。",
+      "packaging_application": "保持货架正面阅读完整性。"
+    },
+    {
+      "rule_id": "PBC-CONT-007",
+      "category": "panel_continuity",
+      "source_book_id": "B85",
+      "severity": "medium",
+      "name": "辅助纹样跨面无缝密度",
+      "param_key": "pattern_density_ratio",
+      "quantified_threshold": {
+        "min": 0.15,
+        "max": 0.45
+      },
+      "rule_description": "跨面品牌辅助纹样密度控制在15%–45%衔接相邻两面。",
+      "packaging_application": "防止折成3D立体盒后侧面与正面断层。"
+    },
+    {
+      "rule_id": "PBC-CONT-008",
+      "category": "panel_continuity",
+      "source_book_id": "B86",
+      "severity": "medium",
+      "name": "异形长宽比Logo等面积缩放",
+      "param_key": "equal_visual_area_scaling",
+      "quantified_threshold": {
+        "aspect_range": [
+          0.4,
+          2.5
+        ]
+      },
+      "rule_description": "宽高比变化时按等视觉面积而非等宽缩放Logo。",
+      "packaging_application": "统一正方罐盒、细长瓶盒与扁平礼盒观感。"
+    },
+    {
+      "rule_id": "PBC-CONT-009",
+      "category": "panel_continuity",
+      "source_book_id": "B90",
+      "severity": "medium",
+      "name": "超大图元跨棱出血张力",
+      "param_key": "edge_bleed_supergraphic",
+      "quantified_threshold": {
+        "enabled": true
+      },
+      "rule_description": "截取品牌超级图形局部跨越折棱边缘出血制造连贯动势。",
+      "packaging_application": "实现2D展开面到3D盒体的立体包裹感。"
+    },
+    {
+      "rule_id": "PBC-SKUS-001",
+      "category": "sku_series_coding",
+      "source_book_id": "B59",
+      "severity": "high",
+      "name": "系列SKU 70/20/10纪律比例",
+      "param_key": "sku_70_20_10_ratio",
+      "quantified_threshold": {
+        "shared_arch": 0.7,
+        "flavor_code": 0.2,
+        "badge_diff": 0.1
+      },
+      "rule_description": "70%统一网格架构+20%口味/功能色码+10%材质徽章差。",
+      "packaging_application": "确保系列感与单品辨识度兼得。"
+    },
+    {
+      "rule_id": "PBC-SKUS-002",
+      "category": "sku_series_coding",
+      "source_book_id": "B59",
+      "severity": "high",
+      "name": "相邻SKU区分色差下限",
+      "param_key": "sku_diff_delta_e",
+      "quantified_threshold": {
+        "min": 18
+      },
+      "rule_description": "同系列不同口味/型号色码ΔE≥18防止消费者拿错。",
+      "packaging_application": "自动校验SKU矩阵任意两色间最小ΔE。"
+    },
+    {
+      "rule_id": "PBC-SKUS-003",
+      "category": "sku_series_coding",
+      "source_book_id": "B59",
+      "severity": "medium",
+      "name": "陈列广告牌对齐公差",
+      "param_key": "billboard_align_mm",
+      "quantified_threshold": {
+        "max": 1.0
+      },
+      "rule_description": "多盒并列时横向色带与主标题基线对齐公差≤1.0mm。",
+      "packaging_application": "打造整整齐齐的商超广告牌矩阵效应。"
+    },
+    {
+      "rule_id": "PBC-SKUS-004",
+      "category": "sku_series_coding",
+      "source_book_id": "B83",
+      "severity": "high",
+      "name": "单一/背书品牌架构权重比",
+      "param_key": "brand_arch_weights",
+      "quantified_threshold": {
+        "monolithic_master_min": 0.7,
+        "endorsed_sub": 0.6,
+        "endorsed_master": 0.16
+      },
+      "rule_description": "单一品牌母标≥70%；背书品牌子标占55%–65%、母标占12%–20%。",
+      "packaging_application": "准确映射企业品牌战略至包装层级。"
+    },
+    {
+      "rule_id": "PBC-SKUS-005",
+      "category": "sku_series_coding",
+      "source_book_id": "B90",
+      "severity": "medium",
+      "name": "联名节令可变框架锁定",
+      "param_key": "system_frame_lock",
+      "quantified_threshold": {
+        "outer_frame_fixed": true
+      },
+      "rule_description": "节令与联名版锁定外框与品牌条带，仅替换内部主视觉。",
+      "packaging_application": "避免短期联名掏空长期品牌资产。"
+    },
+    {
+      "rule_id": "PBC-SKUS-006",
+      "category": "sku_series_coding",
+      "source_book_id": "B98",
+      "severity": "high",
+      "name": "系列SKU等距色相步长",
+      "param_key": "series_hue_step_deg",
+      "quantified_threshold": {
+        "min": 25,
+        "max": 45,
+        "max_delta_l": 8
+      },
+      "rule_description": "多味系列沿色相环等距ΔH=25°–45°排布并锁死ΔL≤8。",
+      "packaging_application": "让全系货架陈列形成和谐彩虹阵列。"
+    },
+    {
+      "rule_id": "PBC-SKUS-007",
+      "category": "sku_series_coding",
+      "source_book_id": "B97",
+      "severity": "medium",
+      "name": "中英双语主副字高黄金比",
+      "param_key": "cjk_to_latin_height_ratio",
+      "quantified_threshold": {
+        "cjk": 1.0,
+        "latin": [
+          0.42,
+          0.55
+        ]
+      },
+      "rule_description": "中文主标与英文辅标字高比维持1:0.42–0.55且严格中线对齐。",
+      "packaging_application": "提升国际高端茶礼与美妆双语排印精致度。"
+    },
+    {
+      "rule_id": "PBC-ENGI-001",
+      "category": "ink_and_dieline_eng",
+      "source_book_id": "B60",
+      "severity": "high",
+      "name": "印刷出血与安全内边距铁律",
+      "param_key": "bleed_and_safe_mm",
+      "quantified_threshold": {
+        "bleed_mm": 3.0,
+        "cardboard_safe_mm": 4.0,
+        "corrugated_safe_mm": 8.0
+      },
+      "rule_description": "刀版外扩出血≥3mm，卡盒安全距≥4mm，瓦楞箱≥8mm。",
+      "packaging_application": "导出刀版时自动执行出血与文字避让检查。"
+    },
+    {
+      "rule_id": "PBC-ENGI-002",
+      "category": "ink_and_dieline_eng",
+      "source_book_id": "B64",
+      "severity": "high",
+      "name": "纸板厚度T折痕扣位补偿",
+      "param_key": "board_thickness_comp",
+      "quantified_threshold": {
+        "factor_min": 0.5,
+        "factor_max": 1.0
+      },
+      "rule_description": "双层插舌/折边区域按0.5T–1.0T自动扣位防合盖鼓包。",
+      "packaging_application": "保证CAD刀版直接打样即可严丝合缝。"
+    },
+    {
+      "rule_id": "PBC-ENGI-003",
+      "category": "ink_and_dieline_eng",
+      "source_book_id": "B64",
+      "severity": "medium",
+      "name": "纸丝纹向与承重竖边平行",
+      "param_key": "grain_parallel_height",
+      "quantified_threshold": {
+        "required": true,
+        "strength_gain_pct": [
+          20,
+          35
+        ]
+      },
+      "rule_description": "纸张丝纹平行于盒体主要竖向边，提升堆码抗压20%–35%。",
+      "packaging_application": "在刀版图纸角落标注Grain Direction双箭头。"
+    },
+    {
+      "rule_id": "PBC-ENGI-004",
+      "category": "ink_and_dieline_eng",
+      "source_book_id": "B67",
+      "severity": "high",
+      "name": "刀版国际三色语义标准",
+      "param_key": "dieline_line_semantics",
+      "quantified_threshold": {
+        "cut": "#E60012",
+        "crease": "#0066CC",
+        "perf": "#00A854"
+      },
+      "rule_description": "裁切实线红(#E60012)、折痕虚线蓝(#0066CC)、撕拉点划绿(#00A854)。",
+      "packaging_application": "杜绝印厂将折线误作切线裁散。"
+    },
+    {
+      "rule_id": "PBC-ENGI-005",
+      "category": "ink_and_dieline_eng",
+      "source_book_id": "B68",
+      "severity": "high",
+      "name": "模切开窗面积与圆角防撕裂",
+      "param_key": "window_cut_constraints",
+      "quantified_threshold": {
+        "area_ratio": [
+          0.12,
+          0.38
+        ],
+        "min_edge_mm": 10.0,
+        "inner_r_mm": 2.0
+      },
+      "rule_description": "开窗占正面12%–38%，距边/折痕≥10mm，内角半径≥2mm。",
+      "packaging_application": "防止运输挤压从尖锐窗角撕裂。"
+    },
+    {
+      "rule_id": "PBC-ENGI-006",
+      "category": "ink_and_dieline_eng",
+      "source_book_id": "B69",
+      "severity": "high",
+      "name": "瓦楞纸箱柔印最小线宽与楞厚",
+      "param_key": "flexo_corrugated_limits",
+      "quantified_threshold": {
+        "E_mm": 1.5,
+        "B_mm": 3.0,
+        "BC_mm": 6.5,
+        "min_stroke_mm": 0.5
+      },
+      "rule_description": "E楞1.5mm/B楞3.0mm/BC楞6.5mm，瓦楞柔印线宽≥0.5mm。",
+      "packaging_application": "防止快递飞机盒细小文字糊版。"
+    },
+    {
+      "rule_id": "PBC-ENGI-007",
+      "category": "ink_and_dieline_eng",
+      "source_book_id": "B70",
+      "severity": "high",
+      "name": "糊口免油免膜与宽度标准",
+      "param_key": "glue_flap_spec",
+      "quantified_threshold": {
+        "width_mm": [
+          12,
+          20
+        ],
+        "varnish_free": true
+      },
+      "rule_description": "糊口宽度12–20mm且严禁覆膜上油，防低温开胶散架。",
+      "packaging_application": "刀版自动在糊口区域生成白底斜线禁印警示。"
+    },
+    {
+      "rule_id": "PBC-ENGI-008",
+      "category": "ink_and_dieline_eng",
+      "source_book_id": "B74",
+      "severity": "high",
+      "name": "油墨总覆盖率(TAC)上限",
+      "param_key": "tac_max_pct",
+      "quantified_threshold": {
+        "coated_max": 300,
+        "uncoated_max": 240,
+        "eco_max": 220
+      },
+      "rule_description": "铜版纸TAC≤300%，非涂布特种纸≤240%，环保脱墨≤220%。",
+      "packaging_application": "自动扫描深色色块防止印张背脏粘连。"
+    },
+    {
+      "rule_id": "PBC-ENGI-009",
+      "category": "ink_and_dieline_eng",
+      "source_book_id": "B74",
+      "severity": "high",
+      "name": "印刷最小线宽与反白防重影",
+      "param_key": "min_print_line_mm",
+      "quantified_threshold": {
+        "solid_mm": 0.1,
+        "knockout_mm": 0.2,
+        "multi_overprint_mm": 0.25
+      },
+      "rule_description": "单色实线≥0.1mm、反白细线≥0.2mm、多色叠印≥0.25mm。",
+      "packaging_application": "拦截印前超细发丝线断裂风险。"
+    },
+    {
+      "rule_id": "PBC-ENGI-010",
+      "category": "ink_and_dieline_eng",
+      "source_book_id": "B75",
+      "severity": "medium",
+      "name": "网点安全区间(防绝网并级)",
+      "param_key": "halftone_safe_pct",
+      "quantified_threshold": {
+        "min_pct": 5,
+        "max_pct": 90
+      },
+      "rule_description": "避免<5%高光网点丢失绝网及>90%暗部并级死黑。",
+      "packaging_application": "提升浅渐变与深色阴影的印刷还原度。"
+    },
+    {
+      "rule_id": "PBC-ENGI-011",
+      "category": "ink_and_dieline_eng",
+      "source_book_id": "B72",
+      "severity": "high",
+      "name": "纸板克重与抗压安全系数",
+      "param_key": "board_gsm_and_safety",
+      "quantified_threshold": {
+        "light_gsm": [
+          250,
+          300
+        ],
+        "std_gsm": [
+          350,
+          400
+        ],
+        "rigid_mm": [
+          1.5,
+          3.0
+        ],
+        "safety_factor": [
+          3.0,
+          5.0
+        ]
+      },
+      "rule_description": "轻彩盒250–300g、标准盒350–400g、精装灰板1.5–3.0mm。",
+      "packaging_application": "匹配产品重量与堆码抗压系数防塌箱。"
+    }
+  ]
+}

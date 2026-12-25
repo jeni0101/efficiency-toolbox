@@ -1,0 +1,1821 @@
+{
+  "industry_id": "I12",
+  "industry_name": "新式饮料与功能饮品",
+  "industry_name_en": "New-Age & Functional Beverages",
+  "sector": "茶叶咖啡与酒饮",
+  "plugin_category_mapping": "beverage",
+  "sample_count": 50,
+  "industry_aesthetic_dna": {
+    "dominant_styles": [
+      "复古波普功能汽水（Olipop/Poppi/United Sodas色块体系）",
+      "反品类重金属/反企业幽默颠覆（Liquid Death/Oatly系）",
+      "无酒精烈酒雕塑药房美学（Seedlip/Ghia/Kin系）",
+      "日系纯净留白0糖健康感（元气森林/UMAMI COLA/KUSAWAKE系）",
+      "新中式草本治愈植物插画（好望水/农夫山泉生肖瓶/凉白开十二时辰系）",
+      "高识别超级符号冷柜霸权（菲诺厚椰乳/可口可乐无标签环保瓶系）"
+    ],
+    "signature_palettes": [
+      {
+        "name": "复古汽水多巴胺",
+        "ground": "#F8F3E8",
+        "secondary": "#E85D4A",
+        "accent": "#2E8A7D",
+        "ink": "#1C1A18",
+        "usage_ratio": "48:26:16:10"
+      },
+      {
+        "name": "纯白零糖清爽気",
+        "ground": "#FAF9F5",
+        "secondary": "#D94F5E",
+        "accent": "#3B7E52",
+        "ink": "#1A1A1A",
+        "usage_ratio": "68:14:10:8"
+      },
+      {
+        "name": "地中海赤陶开胃酒",
+        "ground": "#F2EDE4",
+        "secondary": "#B8472F",
+        "accent": "#2B4F5F",
+        "ink": "#1F1D1B",
+        "usage_ratio": "56:26:10:8"
+      },
+      {
+        "name": "重金属暗黑反叛罐",
+        "ground": "#141414",
+        "secondary": "#E5E2D9",
+        "accent": "#C8A45D",
+        "ink": "#F7F5EE",
+        "usage_ratio": "60:24:10:6"
+      },
+      {
+        "name": "植物奶温柔原色",
+        "ground": "#EFEBE2",
+        "secondary": "#2E6A9E",
+        "accent": "#5E8B64",
+        "ink": "#1B1E20",
+        "usage_ratio": "62:20:10:8"
+      }
+    ],
+    "typography_system": {
+      "cjk_display": "清爽几何粗黑体 / 轻快人文圆黑 / 东方书法点睛（强化0糖0卡与冰饮清爽通感）",
+      "latin_display": "Bold Retro Bubble Serif / Brutalist Condensed Sans / Conversational Hand-Drawn（如 Cooper Black / Druk / Bespoke Sans）",
+      "body": "高可读清晰无衬线字体（保证冷柜3米远与小屏缩略图瞬时可读）",
+      "scale_ratio": 1.68,
+      "tracking_rule": "功能与风味卖点标签字距宽敞 +60~+120 em；主品牌标题紧致有力 -25~0 em；配料/功效数字醒目突出"
+    },
+    "grid_and_whitespace": {
+      "recommended_grid": "冷柜远距强锚点中心网格 / 满版复古色块条带网格",
+      "margin_pct": 9,
+      "whitespace_pct_range": "28%-66%",
+      "focal_area_pct": 38
+    },
+    "box_structures": [
+      "330ml / 355ml / 500ml 轻量化易拉罐与Tallboy长罐",
+      "定制雕塑棱柱/弧形/药剂玻璃瓶",
+      "轻量化无标签/哑光收缩标PET即饮瓶",
+      "1L/250ml FSC无菌利乐砖盒（植物奶/厚椰乳/果汁）",
+      "环保再生铝瓶与便携纸基复合饮品盒"
+    ],
+    "craft_finishes": [
+      "哑光触感铝罐直印/柔肤清漆",
+      "瓶身浮雕压纹/冰裂凝露微雕",
+      "去标签化（Label-less）环保模内压字",
+      "局部高光UV水珠与金属留白反光",
+      "天然植物棉纸耐冰水标签"
+    ],
+    "compliance_icons": [
+      "0糖/0卡/低GI/益生元/电解质核心功效角标",
+      "SC食品生产许可与营养成分表（NRV%）",
+      "净含量与冷藏/摇匀饮用图标",
+      "Non-UPF / 有机 / 纯素 / 无酒精 0.0% ABV 标识",
+      "可回收铝罐/PET环保循环标志"
+    ],
+    "anti_patterns": [
+      "廉价满屏爆炸贴“爆款/特价/清爽无比”挤压留白",
+      "假果汁水花飞溅3D合成图显得廉价工业感",
+      "功能饮料盲目堆砌荧光霓虹色和闪电刺客纹导致低质廉价",
+      "健康功效声明文字过密过小丧失主次视觉锤",
+      "无差异透明塑料瓶配普通光膜贴纸淹没于便利店冷柜"
+    ],
+    "prompt_keywords_zh": [
+      "新式气泡水与功能饮料包装",
+      "冷柜高识别度哑光易拉罐",
+      "复古波普撞色水果插画",
+      "晶莹水珠冷藏凝露质感",
+      "零糖极简日系排版",
+      "定制棱柱雕塑无酒精玻璃瓶",
+      "明快商业棚拍清爽高光"
+    ],
+    "prompt_keywords_en": [
+      "modern functional beverage aluminum can packaging",
+      "retro pop-art prebiotic soda design",
+      "crisp condensation droplets cold case commercial shot",
+      "sculptural non-alcoholic aperitif glass bottle",
+      "minimalist Japanese zero-sugar drink label",
+      "bold high-contrast shelf impact typography",
+      "bright vibrant studio editorial lighting"
+    ]
+  },
+  "samples": [
+    {
+      "id": "I12-001",
+      "rank": 1,
+      "project_name": "Liquid Death 液态死亡山泉水暗黑长罐",
+      "brand": "Liquid Death",
+      "studio_or_designer": "Liquid Death 创意团队 / CENTER 关联设计圈",
+      "source_platform": "The Dieline / Cannes Lions",
+      "year_or_award": "Dieline Awards / 戛纳狮子奖现象级包装",
+      "region": "美国洛杉矶",
+      "box_structure": "500ml Tallboy 重金属铝罐",
+      "style_archetype": "重金属朋克反类别幽默",
+      "palette": {
+        "ground_hex": "#161616",
+        "secondary_hex": "#E6E2D8",
+        "accent_hex": "#C8A45D",
+        "ink_hex": "#F5F2EA",
+        "ratio": "58:26:10:6"
+      },
+      "typography": {
+        "hierarchy": "3级（哥特金属标>骷髅主视觉>Murder Your Thirst）",
+        "font_style": "重金属哥特锋利衬线与复古木刻字",
+        "scale_ratio": 1.78
+      },
+      "layout": {
+        "grid_type": "硬核重金属专辑封面中轴",
+        "whitespace_pct": 30,
+        "focal_pct": 48,
+        "margin_pct": 8
+      },
+      "hero_visual": "骷髅王冠与“杀掉你的干渴”黑色幽默包装阿尔卑斯矿泉水",
+      "craft_materials": ["100%无限循环铝制长罐", "哑面金属直印工艺"],
+      "aesthetic_takeaway": "把最无聊的矿泉水装进最酷的啤酒长罐里，极致反差创造十亿美金估值与零塑料环保号召。",
+      "anti_pattern_avoided": "避免瓶装水千篇一律的雪山蓝天瀑布小清新套路。"
+    },
+    {
+      "id": "I12-002",
+      "rank": 2,
+      "project_name": "Olipop 复古波普益生元汽水",
+      "brand": "Olipop",
+      "studio_or_designer": "COLLINS / Intertype Studio",
+      "source_platform": "The Dieline / Pentawards",
+      "year_or_award": "功能汽水现象级视觉标杆",
+      "region": "美国奥克兰/纽约",
+      "box_structure": "355ml 哑光多彩复古汽水铝罐",
+      "style_archetype": "70年代复古波普插画",
+      "palette": {
+        "ground_hex": "#F7E7CE",
+        "secondary_hex": "#D94F3D",
+        "accent_hex": "#2E7D6F",
+        "ink_hex": "#1F1916",
+        "ratio": "48:28:14:10"
+      },
+      "typography": {
+        "hierarchy": "3级（OLIPOP复古弧标>手绘水果>低糖益生元角标）",
+        "font_style": "1970年代圆润胖体展示字",
+        "scale_ratio": 1.7
+      },
+      "layout": {
+        "grid_type": "温暖色块分层+居中水果波普",
+        "whitespace_pct": 34,
+        "focal_pct": 42,
+        "margin_pct": 8
+      },
+      "hero_visual": "充满阳光治愈感的手绘水果插画与怀旧汽水色带",
+      "craft_materials": ["哑光触感直印铝罐", "柔和专色叠印"],
+      "aesthetic_takeaway": "用温暖复古的快乐汽水视觉包裹硬核肠道益生元功效，彻底消除保健饮料药感。",
+      "anti_pattern_avoided": "避免健康饮料冰冷临床白瓶或刺眼健身蛋白粉风格。"
+    },
+    {
+      "id": "I12-003",
+      "rank": 3,
+      "project_name": "Ghia 棱柱雕塑无酒精开胃酒瓶",
+      "brand": "Ghia",
+      "studio_or_designer": "Willo Perron & Brian Roettinger",
+      "source_platform": "Dieline Awards",
+      "year_or_award": "2024 Dieline Awards 备受赞誉 / 2026 Merit",
+      "region": "美国加州",
+      "box_structure": "重底雕塑棱柱透明玻璃瓶",
+      "style_archetype": "地中海雕塑复古优雅",
+      "palette": {
+        "ground_hex": "#F4EFE6",
+        "secondary_hex": "#C4472D",
+        "accent_hex": "#234959",
+        "ink_hex": "#1C1A18",
+        "ratio": "56:24:12:8"
+      },
+      "typography": {
+        "hierarchy": "3级（Ghia古典斜体>赤陶红底框>草本注记）",
+        "font_style": "高雅地中海斜体衬线与几何无衬线",
+        "scale_ratio": 1.66
+      },
+      "layout": {
+        "grid_type": "垂直雕刻棱镜+居中矩形标",
+        "whitespace_pct": 50,
+        "focal_pct": 32,
+        "margin_pct": 12
+      },
+      "hero_visual": "喝完可当花瓶或橄榄油瓶的建筑级棱面玻璃与烈日赤陶红标",
+      "craft_materials": ["定制重磅棱柱玻璃", "天然红木瓶塞", "耐水棉感纸标"],
+      "aesthetic_takeaway": "无酒精饮料绝不等于低幼果汁，借用艺术雕塑酒瓶完美保住成年人的社交微醺仪式。",
+      "anti_pattern_avoided": "避免无酒精饮品显得像廉价汽水无法登上高档餐桌。"
+    },
+    {
+      "id": "I12-004",
+      "rank": 4,
+      "project_name": "Seedlip 无酒精蒸馏草本酒",
+      "brand": "Seedlip (Diageo)",
+      "studio_or_designer": "Pearlfisher",
+      "source_platform": "Pentawards / Pearlfisher 经典案例",
+      "year_or_award": "无酒精烈酒鼻祖级设计典范",
+      "region": "英国伦敦",
+      "box_structure": "透明药剂圆瓶 + 博物志铜版草本标",
+      "style_archetype": "英伦博物志铜版植物画",
+      "palette": {
+        "ground_hex": "#F7F4EC",
+        "secondary_hex": "#4A6E4E",
+        "accent_hex": "#B88E4A",
+        "ink_hex": "#1E221D",
+        "ratio": "60:22:10:8"
+      },
+      "typography": {
+        "hierarchy": "3级（SEEDLIP雕刻标>植物版画>蒸馏序号）",
+        "font_style": "古典植物药典雕刻衬线全大写",
+        "scale_ratio": 1.6
+      },
+      "layout": {
+        "grid_type": "对称博物志双栏线框标",
+        "whitespace_pct": 50,
+        "focal_pct": 30,
+        "margin_pct": 12
+      },
+      "hero_visual": "细腻如17世纪草本百科全书般的植物与狐狸铜版插画",
+      "craft_materials": ["重磅透亮玻璃瓶", "精细烫金/击凸棉纸标", "天然木帽软木塞"],
+      "aesthetic_takeaway": "凭一己之力开创全球无酒精烈酒新品类，视觉高级感丝毫不输顶奢干金酒。",
+      "anti_pattern_avoided": "避免标榜“无酒精”却设计得像儿童果味饮料。"
+    },
+    {
+      "id": "I12-005",
+      "rank": 5,
+      "project_name": "United Sodas of America 单色波普汽水",
+      "brand": "United Sodas of America",
+      "studio_or_designer": "CENTER",
+      "source_platform": "Dieline Awards",
+      "year_or_award": "Dieline 多项金奖 (Gold)",
+      "region": "美国纽约",
+      "box_structure": "355ml 极致单色哑光极简铝罐",
+      "style_archetype": "潘通色卡单色极简波普",
+      "palette": {
+        "ground_hex": "#F25C69",
+        "secondary_hex": "#FFFFFF",
+        "accent_hex": "#1B1B1B",
+        "ink_hex": "#FFFFFF",
+        "ratio": "76:14:6:4"
+      },
+      "typography": {
+        "hierarchy": "2级（极简垂直大写风味名>微小卡路里数字）",
+        "font_style": "极锐利现代几何无衬线体",
+        "scale_ratio": 1.62
+      },
+      "layout": {
+        "grid_type": "绝对纯色潘通画布+居中细字",
+        "whitespace_pct": 74,
+        "focal_pct": 16,
+        "margin_pct": 14
+      },
+      "hero_visual": "12款高饱和纯色如潘通色卡般在货架排开零水果图案",
+      "craft_materials": ["高质感哑面直印铝罐", "单一高纯度专色满涂"],
+      "aesthetic_takeaway": "彻底去掉一切多余插画与水珠，靠纯粹的色彩序列本身引爆全网美学打卡。",
+      "anti_pattern_avoided": "避免传统汽水五颜六色满瓶飞溅视觉噪音。"
+    },
+    {
+      "id": "I12-006",
+      "rank": 6,
+      "project_name": "元气森林 0糖气泡水日系清爽标",
+      "brand": "元气森林 (Genki Forest)",
+      "studio_or_designer": "元气森林品牌设计团队",
+      "source_platform": "站酷 / 亚洲现象级饮料商业设计",
+      "year_or_award": "中国新式0糖气泡水美学开创者",
+      "region": "中国北京",
+      "box_structure": "480ml 圆肩微弧透明PET瓶",
+      "style_archetype": "日系清冽留白健康风",
+      "palette": {
+        "ground_hex": "#FAF9F5",
+        "secondary_hex": "#E36B78",
+        "accent_hex": "#3B7E52",
+        "ink_hex": "#1A1A1A",
+        "ratio": "64:18:10:8"
+      },
+      "typography": {
+        "hierarchy": "3级（巨型“気”超级符号>0糖0脂0卡竖标>口味插画）",
+        "font_style": "醒目手写毛笔感“気”配干净几何黑体",
+        "scale_ratio": 1.72
+      },
+      "layout": {
+        "grid_type": "纯白呼吸底+右置超级字符",
+        "whitespace_pct": 62,
+        "focal_pct": 24,
+        "margin_pct": 12
+      },
+      "hero_visual": "干净大留白上的大号“気”字与清新白桃水彩微插画",
+      "craft_materials": ["高透定制曲线PET瓶", "哑光清爽收缩标"],
+      "aesthetic_takeaway": "精准把“0糖0脂0卡”翻译为明亮通透的视觉语言，横扫便利店冷柜建立新消费神话。",
+      "anti_pattern_avoided": "避免传统甜碳酸饮料深黑深蓝高糖厚重视觉。"
+    },
+    {
+      "id": "I12-007",
+      "rank": 7,
+      "project_name": "好望水 望山楂草本气泡果汁瓶",
+      "brand": "好望水 (Hope Water)",
+      "studio_or_designer": "好望水品牌团队 / 合作独立插画师",
+      "source_platform": "站酷 / FBIF / 新消费美学标杆",
+      "year_or_award": "新中式草本气泡水视觉典范",
+      "region": "中国杭州/上海",
+      "box_structure": "300ml 圆润药剂/小酒感玻璃瓶",
+      "style_archetype": "新中式草本治愈绘本",
+      "palette": {
+        "ground_hex": "#F6EFE4",
+        "secondary_hex": "#C83E37",
+        "accent_hex": "#4E7854",
+        "ink_hex": "#2A1F1D",
+        "ratio": "56:24:12:8"
+      },
+      "typography": {
+        "hierarchy": "3级（竖排“望山楂”书法>植物插画>草本配方）",
+        "font_style": "温润手写宋体配印章式副标",
+        "scale_ratio": 1.56
+      },
+      "layout": {
+        "grid_type": "居中竖标留白+轻盈手绘山楂枝",
+        "whitespace_pct": 52,
+        "focal_pct": 28,
+        "margin_pct": 12
+      },
+      "hero_visual": "剔透绯红山楂气泡液映衬朴拙柔和的东方植物手绘棉标",
+      "craft_materials": ["厚底透明圆润玻璃瓶", "易拉/旋开铝盖", "棉纹防水压纹标"],
+      "aesthetic_takeaway": "放弃工业塑料汽水瓶改用温暖圆润玻璃小瓶，赋予餐饮佐餐场景极高情绪价值。",
+      "anti_pattern_avoided": "避免传统山楂汁大红塑瓶配老土写实果堆。"
+    },
+    {
+      "id": "I12-008",
+      "rank": 8,
+      "project_name": "农夫山泉 农历生肖高端玻璃瓶水",
+      "brand": "农夫山泉",
+      "studio_or_designer": "Horse (英国) 等国际顶级团队协作",
+      "source_platform": "Pentawards / Dieline / Red Dot",
+      "year_or_award": "Pentawards 铂金奖等多项国际顶奖",
+      "region": "中国杭州 / 英国伦敦",
+      "box_structure": "定制修长透明玻璃矿泉水瓶（含/不含气）",
+      "style_archetype": "长白山生态水墨雕塑",
+      "palette": {
+        "ground_hex": "#F8F9FA",
+        "secondary_hex": "#1B4B3E",
+        "accent_hex": "#C8A45D",
+        "ink_hex": "#1C2421",
+        "ratio": "72:14:8:6"
+      },
+      "typography": {
+        "hierarchy": "3级（极简中文竖标>生肖微雕线条>水源数字）",
+        "font_style": "极其克制现代细宋体配水墨插画",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "透明直印环绕动植物画卷",
+        "whitespace_pct": 66,
+        "focal_pct": 22,
+        "margin_pct": 12
+      },
+      "hero_visual": "晶莹玻璃瓶直接烧花长白山珍稀生灵与年度生肖线描",
+      "craft_materials": ["高白水晶质感玻璃", "高温烤花/金属瓶盖", "特种防震收藏盒"],
+      "aesthetic_takeaway": "中国瓶装水设计史的珠穆朗玛，把2元日常刚需升华为全球收藏级艺术年礼。",
+      "anti_pattern_avoided": "避免普通塑料矿泉水蓝白冰山摄影低附加值。"
+    },
+    {
+      "id": "I12-009",
+      "rank": 9,
+      "project_name": "今麦郎 凉白开·十二时辰国潮瓶",
+      "brand": "今麦郎 (凉白开)",
+      "studio_or_designer": "潘虎包装设计实验室 (Tiger Pan)",
+      "source_platform": "Pentawards / 站酷精选",
+      "year_or_award": "Pentawards 金奖 / Dieline 等多项大奖",
+      "region": "中国河北/深圳",
+      "box_structure": "定制陶瓷纹理浮雕PET熟水瓶",
+      "style_archetype": "宋韵十二时辰东方线刻",
+      "palette": {
+        "ground_hex": "#F6F5F0",
+        "secondary_hex": "#C83E2B",
+        "accent_hex": "#2B3A4A",
+        "ink_hex": "#1E1D1B",
+        "ratio": "64:18:10:8"
+      },
+      "typography": {
+        "hierarchy": "3级（凉白开竖排大字>十二时辰印章>瓶身浮雕）",
+        "font_style": "端正敦厚中式刻本宋体",
+        "scale_ratio": 1.6
+      },
+      "layout": {
+        "grid_type": "中轴竖幅宣纸标签+环绕线雕",
+        "whitespace_pct": 54,
+        "focal_pct": 26,
+        "margin_pct": 12
+      },
+      "hero_visual": "将大众熟水文化与古代十二时辰生活美学精细融合",
+      "craft_materials": ["定制模具透明PET", "哑光细腻纸感标签", "专色朱红印刷"],
+      "aesthetic_takeaway": "让大众平价饮用水拥有了堪比精品博物馆文创的文化体面。",
+      "anti_pattern_avoided": "避免廉价大红大蓝塑料标签失去“熟水健康”气质。"
+    },
+    {
+      "id": "I12-010",
+      "rank": 10,
+      "project_name": "菲诺 厚椰乳高识别蓝白利乐盒",
+      "brand": "菲诺 (FreeNow / Fino)",
+      "studio_or_designer": "菲诺品牌视觉团队",
+      "source_platform": "站酷 / 餐饮供应链爆品视觉",
+      "year_or_award": "生椰拿铁品类超级视觉符号",
+      "region": "中国浙江嘉兴",
+      "box_structure": "1L/200ml 利乐无菌砖盒",
+      "style_archetype": "高纯度工业极简色块",
+      "palette": {
+        "ground_hex": "#FFFFFF",
+        "secondary_hex": "#1B4B9E",
+        "accent_hex": "#3B8C52",
+        "ink_hex": "#1B4B9E",
+        "ratio": "62:26:6:6"
+      },
+      "typography": {
+        "hierarchy": "2级（“厚椰乳”巨型蓝字>椰子几何图标）",
+        "font_style": "醒目饱满几何现代粗黑体",
+        "scale_ratio": 1.85
+      },
+      "layout": {
+        "grid_type": "纯净留白+超大粗体功能直述",
+        "whitespace_pct": 58,
+        "focal_pct": 28,
+        "margin_pct": 10
+      },
+      "hero_visual": "极端克制的白底克莱因蓝大字“厚椰乳”霸占全网吧台",
+      "craft_materials": ["FSC认证利乐砖", "高饱和专色蓝直印"],
+      "aesthetic_takeaway": "化繁为简，直接把品类词放大为超级符号，在咖啡吧台与电商小图里拥有绝对穿透力。",
+      "anti_pattern_avoided": "避免传统椰汁满瓶热带海滩比基尼棕榈树俗气摄影。"
+    },
+    {
+      "id": "I12-011",
+      "rank": 11,
+      "project_name": "UMAMI COLA 鲜味精酿可乐瓶",
+      "brand": "UMAMI COLA",
+      "studio_or_designer": "6D-K (木住野彰悟)",
+      "source_platform": "JPDA (日本包装设计奖)",
+      "year_or_award": "2025 JPDA 获奖精选",
+      "region": "日本东京",
+      "box_structure": "复古透明小玻璃瓶 + 醒目黄黑标签",
+      "style_archetype": "日系极简鲜味几何",
+      "palette": {
+        "ground_hex": "#F4D35E",
+        "secondary_hex": "#1A1A1A",
+        "accent_hex": "#D94F3D",
+        "ink_hex": "#161616",
+        "ratio": "58:24:10:8"
+      },
+      "typography": {
+        "hierarchy": "2级（UMAMI COLA几何粗标>鲜味成分icon）",
+        "font_style": "极具记忆度宽体现代无衬线",
+        "scale_ratio": 1.72
+      },
+      "layout": {
+        "grid_type": "明快单色水平带状锚定",
+        "whitespace_pct": 46,
+        "focal_pct": 34,
+        "margin_pct": 10
+      },
+      "hero_visual": "打破可乐黑红定势，用温暖醒目芥末黄诠释米麹酿造“鲜味”",
+      "craft_materials": ["透明复古玻璃瓶", "哑光耐水专色标", "金属旋盖"],
+      "aesthetic_takeaway": "日本顶级设计大师6D-K用极简几何黄黑配色重新定义精酿健康可乐。",
+      "anti_pattern_avoided": "避免拙劣山寨红白可口可乐波浪丝带。"
+    },
+    {
+      "id": "I12-012",
+      "rank": 12,
+      "project_name": "KUSAWAKE 草根树皮自然饮品瓶",
+      "brand": "KUSAWAKE",
+      "studio_or_designer": "日本植物美学工作室",
+      "source_platform": "Topawards Asia",
+      "year_or_award": "Topawards Asia 获奖",
+      "region": "日本",
+      "box_structure": "极简棕色药剂玻璃瓶 + 天然原纸标",
+      "style_archetype": "原始植物根茎侘寂风",
+      "palette": {
+        "ground_hex": "#EFE9DC",
+        "secondary_hex": "#4A3A2B",
+        "accent_hex": "#5E7B54",
+        "ink_hex": "#211C18",
+        "ratio": "62:22:8:8"
+      },
+      "typography": {
+        "hierarchy": "3级（KUSAWAKE字标>树皮编号>植物说明）",
+        "font_style": "质朴等宽字体配微缩日文",
+        "scale_ratio": 1.5
+      },
+      "layout": {
+        "grid_type": "纵向药典标本对齐",
+        "whitespace_pct": 58,
+        "focal_pct": 22,
+        "margin_pct": 14
+      },
+      "hero_visual": "保留粗糙植物纤维肌理的原色纸贴包裹避光琥珀瓶",
+      "craft_materials": ["再生未漂白植物纤维纸", "UV阻隔茶色玻璃", "极简环保墨"],
+      "aesthetic_takeaway": "包装本身散发出“森林泥土与树皮”的原始呼吸，将植物饮品做出高级芳疗感。",
+      "anti_pattern_avoided": "避免过度光鲜亮面的塑胶果蔬汁标签。"
+    },
+    {
+      "id": "I12-013",
+      "rank": 13,
+      "project_name": "Kin Euphorics 助眠/社交植物功能饮",
+      "brand": "Kin Euphorics",
+      "studio_or_designer": "CENTER",
+      "source_platform": "The Dieline / 美国设计圈标杆",
+      "year_or_award": "新世代功能饮品视觉教科书",
+      "region": "美国纽约",
+      "box_structure": "金属珠光色铝罐与渐变玻璃瓶",
+      "style_archetype": "暮光迷幻柔焦现代",
+      "palette": {
+        "ground_hex": "#D8C2E3",
+        "secondary_hex": "#3B2854",
+        "accent_hex": "#F09C67",
+        "ink_hex": "#21182E",
+        "ratio": "54:24:14:8"
+      },
+      "typography": {
+        "hierarchy": "3级（KIN空灵衬线>场景情绪词>适应原成分）",
+        "font_style": "高雅未来主义扩展衬线体",
+        "scale_ratio": 1.68
+      },
+      "layout": {
+        "grid_type": "日落渐变光晕居中构图",
+        "whitespace_pct": 50,
+        "focal_pct": 28,
+        "margin_pct": 12
+      },
+      "hero_visual": "如黄昏霓虹霞光般柔和渐变的色彩传达“无宿醉微醺松弛”",
+      "craft_materials": ["珠光哑面直印铝罐", "定制重玻璃瓶", "精细渐变专色"],
+      "aesthetic_takeaway": "彻底摆脱提神饮料的暴躁感，用梦幻黄昏光谱具象化“神经放松与愉悦”。",
+      "anti_pattern_avoided": "避免能量饮料常见的黑绿抓痕与刺眼警示红。"
+    },
+    {
+      "id": "I12-014",
+      "rank": 14,
+      "project_name": "Recess CBD/舒压粉彩极简气泡水",
+      "brand": "Recess",
+      "studio_or_designer": "Recess 内部与纽约设计工作室",
+      "source_platform": "The Dieline / 社交媒体设计爆款",
+      "year_or_award": "千禧粉彩功能水标杆",
+      "region": "美国纽约",
+      "box_structure": "355ml 丝绒哑光莫兰迪粉彩铝罐",
+      "style_archetype": "千禧云朵柔和极简",
+      "palette": {
+        "ground_hex": "#F3D9DC",
+        "secondary_hex": "#C8D9E6",
+        "accent_hex": "#2A363B",
+        "ink_hex": "#1E2226",
+        "ratio": "58:24:10:8"
+      },
+      "typography": {
+        "hierarchy": "2级（Recess圆润衬线标>幽默风味副标）",
+        "font_style": "温柔复古圆角衬线体",
+        "scale_ratio": 1.56
+      },
+      "layout": {
+        "grid_type": "飘逸云朵线条极简呼吸排版",
+        "whitespace_pct": 62,
+        "focal_pct": 20,
+        "margin_pct": 14
+      },
+      "hero_visual": "丝绒触感雾粉与雾蓝罐体配极简云朵线描传达“暂停焦虑”",
+      "craft_materials": ["Soft-touch丝绒哑光铝罐", "极简双色柔印"],
+      "aesthetic_takeaway": "握在手里就先让人心率慢下来的情绪疗愈包装。",
+      "anti_pattern_avoided": "避免高压刺眼霓虹色加剧现代都市人视觉疲劳。"
+    },
+    {
+      "id": "I12-015",
+      "rank": 15,
+      "project_name": "Poppi 鲜艳益生元果醋气泡罐",
+      "brand": "Poppi",
+      "studio_or_designer": "Poppi 创意团队",
+      "source_platform": "BevNET / The Dieline 讨论标杆",
+      "year_or_award": "美国现象级爆品气泡水",
+      "region": "美国德州",
+      "box_structure": "355ml 高彩单色果味波普铝罐",
+      "style_archetype": "高能果色极简波普",
+      "palette": {
+        "ground_hex": "#FF5E7E",
+        "secondary_hex": "#FFF4E6",
+        "accent_hex": "#1F5B48",
+        "ink_hex": "#1D1A18",
+        "ratio": "60:22:10:8"
+      },
+      "typography": {
+        "hierarchy": "2级（poppi巨型小写字标>简笔画水果符号）",
+        "font_style": "极简圆润几何粗黑小写",
+        "scale_ratio": 1.78
+      },
+      "layout": {
+        "grid_type": "大果色底+巨型中心圆标",
+        "whitespace_pct": 44,
+        "focal_pct": 38,
+        "margin_pct": 8
+      },
+      "hero_visual": "极具社交媒体上镜率的糖果色罐身与简洁可爱水果符号",
+      "craft_materials": ["高亮/半哑直印铝罐", "高饱和专色"],
+      "aesthetic_takeaway": "用直白欢乐的果汁糖果色与极简5字母标瞬间占领年轻消费心智。",
+      "anti_pattern_avoided": "避免苹果醋饮料原本酸涩沉闷的厨房调味瓶印象。"
+    },
+    {
+      "id": "I12-016",
+      "rank": 16,
+      "project_name": "Spindrift 真实压榨果汁气泡水",
+      "brand": "Spindrift",
+      "studio_or_designer": "Spindrift 品牌设计团队",
+      "source_platform": "美国商超包装美学标杆",
+      "year_or_award": "透明配料极简气泡水代表",
+      "region": "美国马萨诸塞",
+      "box_structure": "355ml 清爽哑光白色底铝罐",
+      "style_archetype": "真实鲜果微距极简",
+      "palette": {
+        "ground_hex": "#F8F7F4",
+        "secondary_hex": "#F4C430",
+        "accent_hex": "#2B5B45",
+        "ink_hex": "#1C1B19",
+        "ratio": "56:24:12:8"
+      },
+      "typography": {
+        "hierarchy": "3级（spindrift字标>实拍切面水果>Non-UPF认证）",
+        "font_style": "干净清爽人文无衬线体",
+        "scale_ratio": 1.56
+      },
+      "layout": {
+        "grid_type": "高留白上半部+实拍果肉底带",
+        "whitespace_pct": 52,
+        "focal_pct": 30,
+        "margin_pct": 10
+      },
+      "hero_visual": "真切多汁的新鲜挤压水果摄影叠加“无人工香精”简洁标签",
+      "craft_materials": ["哑面直印回收铝罐", "高保真摄影网点印刷"],
+      "aesthetic_takeaway": "直接把真实果肉诚实地摆上纯白罐面，让“真实果汁”一目了然无需喊口号。",
+      "anti_pattern_avoided": "避免过度PS合成假水花特效水果显得虚假。"
+    },
+    {
+      "id": "I12-017",
+      "rank": 17,
+      "project_name": "Health-Ade 康普茶浮雕方肩玻璃瓶",
+      "brand": "Health-Ade Kombucha",
+      "studio_or_designer": "Health-Ade 品牌与包装团队",
+      "source_platform": "Packaging Insights / 美国康普茶标杆",
+      "year_or_award": "康普茶容器结构创新代表",
+      "region": "美国加州",
+      "box_structure": "方肩棕/透明浮雕玻璃瓶 + 抓握纹理盖",
+      "style_archetype": "健康药房现代活力",
+      "palette": {
+        "ground_hex": "#F7F4ED",
+        "secondary_hex": "#3B7062",
+        "accent_hex": "#E06D44",
+        "ink_hex": "#1C1A18",
+        "ratio": "52:24:14:10"
+      },
+      "typography": {
+        "hierarchy": "3级（HEALTH-ADE弧标>风味插画>Follow Your Gut浮雕）",
+        "font_style": "美式活力复古无衬线粗体",
+        "scale_ratio": 1.62
+      },
+      "layout": {
+        "grid_type": "瓶肩浮雕宣言+彩色药剂标签",
+        "whitespace_pct": 38,
+        "focal_pct": 38,
+        "margin_pct": 9
+      },
+      "hero_visual": "定制方肩棕色玻璃瓶镌刻浮雕口号配合鲜艳彩色盖",
+      "craft_materials": ["防UV方肩浮雕玻璃", "防滑纹理金属旋盖", "哑光耐冷标签"],
+      "aesthetic_takeaway": "棕色玻璃阻挡光线保护活性益生菌，兼顾科学功能与现代时尚药房美感。",
+      "anti_pattern_avoided": "避免透明薄塑料瓶破坏发酵饮品专业信赖感。"
+    },
+    {
+      "id": "I12-018",
+      "rank": 18,
+      "project_name": "GT's Synergy Enlightened 康普茶曼陀罗罐",
+      "brand": "GT's Living Foods",
+      "studio_or_designer": "GT's 内部视觉团队",
+      "source_platform": "美国饮料包装转型经典",
+      "year_or_award": "康普茶鼻祖铝罐化视觉典范",
+      "region": "美国加州",
+      "box_structure": "12oz 全彩曼陀罗图案铝罐 / 经典玻璃瓶",
+      "style_archetype": "灵性波普曼陀罗",
+      "palette": {
+        "ground_hex": "#F4F0E8",
+        "secondary_hex": "#D94F70",
+        "accent_hex": "#2B6B6B",
+        "ink_hex": "#1B1A19",
+        "ratio": "42:28:18:12"
+      },
+      "typography": {
+        "hierarchy": "3级（SYNERGY主标>曼陀罗徽>益生菌数）",
+        "font_style": "精致灵性衬线与清晰无衬线搭配",
+        "scale_ratio": 1.6
+      },
+      "layout": {
+        "grid_type": "同心圆曼陀罗居中对称",
+        "whitespace_pct": 30,
+        "focal_pct": 46,
+        "margin_pct": 8
+      },
+      "hero_visual": "将原本依赖透明瓶展示的天然菌色转译为绚丽曼陀罗色块",
+      "craft_materials": ["哑光金属铝罐", "高精细专色圆环图案"],
+      "aesthetic_takeaway": "从透明玻璃成功跨界不透明铝罐的经典教科书，靠标志性图形保住了灵魂辨识。",
+      "anti_pattern_avoided": "避免切换包装材质后变成毫无特征的普通彩罐。"
+    },
+    {
+      "id": "I12-019",
+      "rank": 19,
+      "project_name": "Athletic Brewing 无醇精酿运动啤酒罐",
+      "brand": "Athletic Brewing Co.",
+      "studio_or_designer": "Athletic 品牌创意团队",
+      "source_platform": "美国精酿与无醇饮品霸主",
+      "year_or_award": "无酒精啤酒视觉破局标杆",
+      "region": "美国康涅狄格",
+      "box_structure": "355ml 哑光深色户外风铝罐",
+      "style_archetype": "户外山地精酿机能",
+      "palette": {
+        "ground_hex": "#1B2E40",
+        "secondary_hex": "#E39B3D",
+        "accent_hex": "#F2EDE0",
+        "ink_hex": "#FFFFFF",
+        "ratio": "54:24:14:8"
+      },
+      "typography": {
+        "hierarchy": "3级（山脉徽章>RUN WILD主标>0.5%无醇微标）",
+        "font_style": "硬朗户外无衬线全大写",
+        "scale_ratio": 1.66
+      },
+      "layout": {
+        "grid_type": "山地等高线中轴对称构图",
+        "whitespace_pct": 36,
+        "focal_pct": 40,
+        "margin_pct": 8
+      },
+      "hero_visual": "精致哑光山野风罐身丝毫不逊色顶级精酿啤酒的硬核感",
+      "craft_materials": ["哑光触感直印铝罐", "金属质感金色细节"],
+      "aesthetic_takeaway": "消除拿无醇啤酒的尴尬感，让跑步者与社交达人都能自豪举罐。",
+      "anti_pattern_avoided": "避免老式无醇啤酒苍白病态蓝白医院感。"
+    },
+    {
+      "id": "I12-020",
+      "rank": 20,
+      "project_name": "De Soi 葡萄气泡草本无醇开胃瓶",
+      "brand": "De Soi",
+      "studio_or_designer": "De Soi 创意合作团队",
+      "source_platform": "美国高端无醇饮品精选",
+      "year_or_award": "摩登植物餐酒美学标杆",
+      "region": "美国加州",
+      "box_structure": "750ml 香槟型琥珀/透明瓶 + 250ml 铝罐",
+      "style_archetype": "法式摩登波普植物",
+      "palette": {
+        "ground_hex": "#7D2E3B",
+        "secondary_hex": "#F2E2C4",
+        "accent_hex": "#D97F4E",
+        "ink_hex": "#F8EFE2",
+        "ratio": "54:24:14:8"
+      },
+      "typography": {
+        "hierarchy": "3级（De Soi流畅手写衬线>风味名>适应原注）",
+        "font_style": "高贵现代斜体衬线配清晰参数",
+        "scale_ratio": 1.62
+      },
+      "layout": {
+        "grid_type": "精致弧框居中酒标",
+        "whitespace_pct": 42,
+        "focal_pct": 34,
+        "margin_pct": 10
+      },
+      "hero_visual": "深酒红与香槟金温润交织出晚餐派对的成熟奢华",
+      "craft_materials": ["厚重香槟玻璃瓶", "金属质感铝盖", "哑光金边纸标"],
+      "aesthetic_takeaway": "证明健康功能饮料完全可以拥有法式鸡尾酒沙龙的性感温度。",
+      "anti_pattern_avoided": "避免平庸健康果汁塑料感无法匹配晚宴着装。"
+    },
+    {
+      "id": "I12-021",
+      "rank": 21,
+      "project_name": "可口可乐 经典弧形瓶与环保无标签瓶",
+      "brand": "Coca-Cola (可口可乐)",
+      "studio_or_designer": "Earl R. Dean (弧形瓶) / 全球设计中心",
+      "source_platform": "Pentawards / 全球工业设计圣杯",
+      "year_or_award": "百年工业图标 & 无标签环保获奖",
+      "region": "美国亚特兰大 / 全球",
+      "box_structure": "标志性Contour弧形瓶 / 浮雕无标签再生PET",
+      "style_archetype": "雕塑级绝对超级符号",
+      "palette": {
+        "ground_hex": "#D91E18",
+        "secondary_hex": "#FFFFFF",
+        "accent_hex": "#1B1B1B",
+        "ink_hex": "#FFFFFF",
+        "ratio": "68:22:6:4"
+      },
+      "typography": {
+        "hierarchy": "1级（Spencerian飘带手写标）",
+        "font_style": "百年斯宾塞手写连笔草体",
+        "scale_ratio": 1.9
+      },
+      "layout": {
+        "grid_type": "纯粹轮廓+漂浮手写签",
+        "whitespace_pct": 62,
+        "focal_pct": 28,
+        "margin_pct": 12
+      },
+      "hero_visual": "即使黑暗中摸到碎片也能认出的弧形瓶身与压印无标签工艺",
+      "craft_materials": ["100% rPET无标签浮雕再生瓶", "直接模压Logo"],
+      "aesthetic_takeaway": "工业设计史最强范例：轮廓即品牌，撕掉塑料标签依然世界第一辨识。",
+      "anti_pattern_avoided": "避免依赖廉价彩色塑胶膜才能辨认品牌。"
+    },
+    {
+      "id": "I12-022",
+      "rank": 22,
+      "project_name": "百事可乐 复古脉冲圆标与环保限定罐",
+      "brand": "Pepsi (百事可乐)",
+      "studio_or_designer": "PepsiCo Design & Innovation",
+      "source_platform": "Pentawards",
+      "year_or_award": "Pentawards 多次金奖/重磅焕新",
+      "region": "美国纽约",
+      "box_structure": "330ml 高反差电光蓝黑哑光铝罐",
+      "style_archetype": "高能潮流音乐脉冲波普",
+      "palette": {
+        "ground_hex": "#004B93",
+        "secondary_hex": "#141414",
+        "accent_hex": "#E32934",
+        "ink_hex": "#FFFFFF",
+        "ratio": "52:24:14:10"
+      },
+      "typography": {
+        "hierarchy": "2级（PEPSI高能黑粗标>红白蓝球体脉动）",
+        "font_style": "极锐利现代几何粗体全大写",
+        "scale_ratio": 1.75
+      },
+      "layout": {
+        "grid_type": "脉冲波纹放射居中构图",
+        "whitespace_pct": 38,
+        "focal_pct": 42,
+        "margin_pct": 8
+      },
+      "hero_visual": "重磅回归的红白蓝正圆徽章叠加电光黑蓝高对比度",
+      "craft_materials": ["直印哑面金属铝罐", "金属银留白高光线"],
+      "aesthetic_takeaway": "通过强黑衬托提升零糖线高级感，与年轻潮流音乐文化无缝共振。",
+      "anti_pattern_avoided": "避免软弱无力的倾斜小写旧字体失去货架气势。"
+    },
+    {
+      "id": "I12-023",
+      "rank": 23,
+      "project_name": "农夫山泉 茶π 奇幻青春插画瓶",
+      "brand": "农夫山泉·茶π",
+      "studio_or_designer": "Horse (英国) / 农夫山泉",
+      "source_platform": "Pentawards / 站酷精选",
+      "year_or_award": "果茶年轻化现象级爆款包装",
+      "region": "中国杭州 / 英国伦敦",
+      "box_structure": "500ml 方圆肩透明PET果茶瓶",
+      "style_archetype": "奇幻波西米亚青春插画",
+      "palette": {
+        "ground_hex": "#F5EFE3",
+        "secondary_hex": "#D94F5E",
+        "accent_hex": "#2A6B6B",
+        "ink_hex": "#1B1A18",
+        "ratio": "40:28:20:12"
+      },
+      "typography": {
+        "hierarchy": "3级（茶π手绘字>故事感奇幻插画>口味注）",
+        "font_style": "活泼手写体与希腊数学符号π融合",
+        "scale_ratio": 1.65
+      },
+      "layout": {
+        "grid_type": "全瓶高密手绘插画叙事",
+        "whitespace_pct": 22,
+        "focal_pct": 54,
+        "margin_pct": 6
+      },
+      "hero_visual": "独创怪诞温暖的童话手绘故事围绕每种果茶口味展开",
+      "craft_materials": ["高透定制方圆PET", "全彩高精细哑面标签"],
+      "aesthetic_takeaway": "不靠实拍水果水花，用充满无限想象力的手绘奇幻画风统治中国Z世代校园。",
+      "anti_pattern_avoided": "避免果茶传统“大茶壶+切片柠檬”千篇一律。"
+    },
+    {
+      "id": "I12-024",
+      "rank": 24,
+      "project_name": "华润怡宝 极简纯净绿白美学升级",
+      "brand": "华润怡宝 (C'estbon)",
+      "studio_or_designer": "韩家英设计公司 (Han Jiaying)",
+      "source_platform": "中国包装设计经典 / 站酷",
+      "year_or_award": "国民饮用水视觉长期主义典范",
+      "region": "中国深圳",
+      "box_structure": "555ml 轻量化透明PET饮用水瓶",
+      "style_archetype": "纯粹洁净绿白极简",
+      "palette": {
+        "ground_hex": "#FFFFFF",
+        "secondary_hex": "#2E8B57",
+        "accent_hex": "#C83228",
+        "ink_hex": "#1C241E",
+        "ratio": "68:20:6:6"
+      },
+      "typography": {
+        "hierarchy": "2级（怡宝清朗粗黑>水滴纯净徽章）",
+        "font_style": "高可读几何现代无衬线中文",
+        "scale_ratio": 1.65
+      },
+      "layout": {
+        "grid_type": "清爽对称横向腰标",
+        "whitespace_pct": 64,
+        "focal_pct": 22,
+        "margin_pct": 12
+      },
+      "hero_visual": "纯净绿白底色与一抹红衣品牌标识沉淀数十年国民信任",
+      "craft_materials": ["超轻量环保PET瓶", "防滑握持纹理", "OPP哑白标签"],
+      "aesthetic_takeaway": "顶级平面大师韩家英用极简减法构筑了穿越数十年的超级国民安全感符号。",
+      "anti_pattern_avoided": "避免多余冰川粒子渐变削弱水应有的纯粹感。"
+    },
+    {
+      "id": "I12-025",
+      "rank": 25,
+      "project_name": "VOSS 芙丝 圆柱水晶极简水瓶",
+      "brand": "VOSS Water",
+      "studio_or_designer": "Neil Kraft (前Calvin Klein创意总监)",
+      "source_platform": "全球高端水包装经典",
+      "year_or_award": "香水瓶级别水包装鼻祖",
+      "region": "挪威",
+      "box_structure": "极简圆柱透明重玻璃/高透PET瓶",
+      "style_archetype": "高级香水极简圆柱",
+      "palette": {
+        "ground_hex": "#F8FAFB",
+        "secondary_hex": "#232528",
+        "accent_hex": "#C8CACC",
+        "ink_hex": "#1B1D1F",
+        "ratio": "76:14:6:4"
+      },
+      "typography": {
+        "hierarchy": "2级（VOSS垂直极简粗体>水源小字）",
+        "font_style": "冷冽高定无衬线大写宽字距",
+        "scale_ratio": 1.72
+      },
+      "layout": {
+        "grid_type": "垂直满高单列字母排版",
+        "whitespace_pct": 74,
+        "focal_pct": 16,
+        "margin_pct": 16
+      },
+      "hero_visual": "零曲面零多余装饰的完美圆柱体配合银黑冷感瓶盖",
+      "craft_materials": ["超高透无铅玻璃柱瓶", "磨砂铝制旋盖", "高温直印白字"],
+      "aesthetic_takeaway": "把高定香水的几何纯粹度嫁接给矿泉水，重新定义了五星酒店餐桌审美。",
+      "anti_pattern_avoided": "避免一切冗余花纹和自然风光贴纸。"
+    },
+    {
+      "id": "I12-026",
+      "rank": 26,
+      "project_name": "Evian 依云 高定设计师限量水瓶",
+      "brand": "Evian",
+      "studio_or_designer": "Issey Miyake / Paul Smith / Virgil Abloh 历年联名",
+      "source_platform": "Pentawards / 全球时尚联名标杆",
+      "year_or_award": "跨界高定玻璃水瓶典范",
+      "region": "法国阿尔卑斯",
+      "box_structure": "750ml 透明收藏级限量玻璃水瓶",
+      "style_archetype": "高定时装艺术跨界",
+      "palette": {
+        "ground_hex": "#F8F7F4",
+        "secondary_hex": "#E34A6F",
+        "accent_hex": "#1B4B72",
+        "ink_hex": "#1C1C1C",
+        "ratio": "66:18:10:6"
+      },
+      "typography": {
+        "hierarchy": "2级（联名艺术图腾>依云三峰微标）",
+        "font_style": "高定衬线与联名设计师专属字标",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "全透明瓶身满版艺术雕塑",
+        "whitespace_pct": 58,
+        "focal_pct": 28,
+        "margin_pct": 12
+      },
+      "hero_visual": "每年邀请全球顶奢时装大师以水滴与阿尔卑斯为灵感创作",
+      "craft_materials": ["透明水晶质感玻璃", "高温环保直印/丝印"],
+      "aesthetic_takeaway": "让普通天然矿泉水常年驻留巴黎时装周前排，成为最轻巧的时尚单品。",
+      "anti_pattern_avoided": "避免联名流于廉价纸套缺乏玻璃本体艺术感。"
+    },
+    {
+      "id": "I12-027",
+      "rank": 27,
+      "project_name": "Fever-Tree 汤力水浮雕宝石玻璃瓶",
+      "brand": "Fever-Tree",
+      "studio_or_designer": "Pearlfisher / 英国设计团队",
+      "source_platform": "Dieline / 英国高端调酒水标杆",
+      "year_or_award": "高端软饮搭配金酒黄金典范",
+      "region": "英国伦敦",
+      "box_structure": "200ml 定制圆点浮雕玻璃小瓶",
+      "style_archetype": "英伦植物典雅轻奢",
+      "palette": {
+        "ground_hex": "#F6F3EC",
+        "secondary_hex": "#D49B46",
+        "accent_hex": "#2B4C3F",
+        "ink_hex": "#1F1D19",
+        "ratio": "58:24:10:8"
+      },
+      "typography": {
+        "hierarchy": "3级（Fever-Tree复古衬线>植物插画>产区说明）",
+        "font_style": "典雅手绘感英伦衬线体",
+        "scale_ratio": 1.56
+      },
+      "layout": {
+        "grid_type": "双层颈标+腰标优雅对称",
+        "whitespace_pct": 48,
+        "focal_pct": 30,
+        "margin_pct": 11
+      },
+      "hero_visual": "阳光般清透的玻璃浮雕圆点与金鸡纳树植物精致插画",
+      "craft_materials": ["凹凸浮雕定制玻璃小瓶", "棉感纸质双贴标", "皇冠金属瓶盖"],
+      "aesthetic_takeaway": "用一句“如果四分之三的酒是汤力水，请用最好的”支撑起高奢酒吧必备水准。",
+      "anti_pattern_avoided": "避免普通大塑料瓶汽水配不上高端金酒。"
+    },
+    {
+      "id": "I12-028",
+      "rank": 28,
+      "project_name": "三得利 乌龙茶经典琥珀棱面瓶",
+      "brand": "Suntory (三得利)",
+      "studio_or_designer": "三得利内部工业与包装设计部",
+      "source_platform": "JPDA / 亚洲长青饮料经典",
+      "year_or_award": "40年常青无糖茶工业标杆",
+      "region": "日本东京/大阪",
+      "box_structure": "凹凸肌理防滑细腰PET瓶",
+      "style_archetype": "日系理性工业手感",
+      "palette": {
+        "ground_hex": "#4E2E19",
+        "secondary_hex": "#F5F2EB",
+        "accent_hex": "#C8A45D",
+        "ink_hex": "#1B1815",
+        "ratio": "56:26:10:8"
+      },
+      "typography": {
+        "hierarchy": "3级（乌龙茶红印大字>0糖副标>福建产区）",
+        "font_style": "经典端庄中式/日式黑体融合",
+        "scale_ratio": 1.58
+      },
+      "layout": {
+        "grid_type": "半透明腰带留出上部茶色",
+        "whitespace_pct": 48,
+        "focal_pct": 32,
+        "margin_pct": 10
+      },
+      "hero_visual": "细腻的瓶身波纹握持手感配极高信任度极简白标",
+      "craft_materials": ["人体工学防滑凹凸PET", "哑光耐擦腰标"],
+      "aesthetic_takeaway": "不靠花哨广告语，单凭极度舒适的握持力学与沉稳茶汤色泽赢得四十年信赖。",
+      "anti_pattern_avoided": "避免易捏扁廉价薄塑料瓶丧失厚重品质感。"
+    },
+    {
+      "id": "I12-029",
+      "rank": 29,
+      "project_name": "酷儿 Qoo 经典童趣IP果汁瓶",
+      "brand": "Qoo (可口可乐旗下)",
+      "studio_or_designer": "可口可乐日本创意团队",
+      "source_platform": "JPDA / 亚洲IP饮料经典",
+      "year_or_award": "经典卡通IP情绪饮料鼻祖",
+      "region": "日本/中国",
+      "box_structure": "圆润大肚可爱曲线PET瓶",
+      "style_archetype": "治愈萌系IP扁平化",
+      "palette": {
+        "ground_hex": "#2B74B8",
+        "secondary_hex": "#F49B2A",
+        "accent_hex": "#FFFFFF",
+        "ink_hex": "#1B2E40",
+        "ratio": "48:30:14:8"
+      },
+      "typography": {
+        "hierarchy": "2级（Qoo巨型泡泡标>萌系大眼IP角色）",
+        "font_style": "饱满手绘卡通圆体",
+        "scale_ratio": 1.75
+      },
+      "layout": {
+        "grid_type": "IP大脸居中占据主视觉",
+        "whitespace_pct": 30,
+        "focal_pct": 50,
+        "margin_pct": 8
+      },
+      "hero_visual": "极简蓝色圆滚滚Qoo大眼表情包直接化身饮料瓶灵气",
+      "craft_materials": ["定制圆肚PET瓶", "全彩收缩套标"],
+      "aesthetic_takeaway": "高度提炼的极简萌系情绪IP跨代际穿透儿童与年轻人的治愈心智。",
+      "anti_pattern_avoided": "避免过度复杂五官细节的廉价3D卡通吉祥物。"
+    },
+    {
+      "id": "I12-030",
+      "rank": 30,
+      "project_name": "每日鲜语 高端鲜牛奶极简红白瓶",
+      "brand": "每日鲜语 (蒙牛旗下)",
+      "studio_or_designer": "每日鲜语品牌团队 / 合作设计机构",
+      "source_platform": "FBIF Marking Awards / 站酷",
+      "year_or_award": "高端冷藏鲜奶视觉标杆",
+      "region": "中国上海",
+      "box_structure": "宽口人体工学透明PET/屋顶盒鲜奶",
+      "style_archetype": "纯净牧场轻奢红白",
+      "palette": {
+        "ground_hex": "#FFFFFF",
+        "secondary_hex": "#C82D24",
+        "accent_hex": "#2B5B3F",
+        "ink_hex": "#1B1B1B",
+        "ratio": "70:16:8:6"
+      },
+      "typography": {
+        "hierarchy": "3级（每日鲜语精致宋体>GAP一级牧场>保质期）",
+        "font_style": "优雅端庄现代黑体配细节红印",
+        "scale_ratio": 1.62
+      },
+      "layout": {
+        "grid_type": "大面积乳白+高识别红色腰印",
+        "whitespace_pct": 64,
+        "focal_pct": 22,
+        "margin_pct": 12
+      },
+      "hero_visual": "如精品酸奶/法式奶瓶般干净高级的红白极简秩序",
+      "craft_materials": ["高透防光阻隔瓶", "宽口径人体工学红盖", "哑光耐潮标"],
+      "aesthetic_takeaway": "用克制红白美学重塑高端鲜奶心智，在冷柜乳品区瞬间脱颖而出。",
+      "anti_pattern_avoided": "避免传统牛奶泛滥成灾的绿草原蓝天奶牛贴图。"
+    },
+    {
+      "id": "I12-031",
+      "rank": 31,
+      "project_name": "简爱 0蔗糖极简纯白酸奶杯",
+      "brand": "简爱 (Simplove)",
+      "studio_or_designer": "简爱品牌视觉团队",
+      "source_platform": "站酷 / 电商极简健康饮品",
+      "year_or_award": "清洁标签极简设计代表",
+      "region": "中国广州",
+      "box_structure": "纯净白方圆杯/无添加瓶装酸奶",
+      "style_archetype": "清洁标签绝对极简",
+      "palette": {
+        "ground_hex": "#FFFFFF",
+        "secondary_hex": "#1B2E4E",
+        "accent_hex": "#D94F3D",
+        "ink_hex": "#1B1B1B",
+        "ratio": "74:14:6:6"
+      },
+      "typography": {
+        "hierarchy": "2级（“其他没了”大白话宣言>极简配方表）",
+        "font_style": "干净有力几何黑体直书",
+        "scale_ratio": 1.72
+      },
+      "layout": {
+        "grid_type": "信息极简纯白左对齐",
+        "whitespace_pct": 68,
+        "focal_pct": 20,
+        "margin_pct": 14
+      },
+      "hero_visual": "直接将“生牛乳、糖、乳酸菌，其他没了”印作正面超级主视觉",
+      "craft_materials": ["纯白环保PP杯", "哑面易揭盖膜"],
+      "aesthetic_takeaway": "把最核心的消费者焦虑（添加剂）用极简诚实的排印直接化解在第一眼。",
+      "anti_pattern_avoided": "避免夸大营销词遮盖真实配料表。"
+    },
+    {
+      "id": "I12-032",
+      "rank": 32,
+      "project_name": "外星人 电解质水赛博简洁彩瓶",
+      "brand": "外星人 (Alienergy)",
+      "studio_or_designer": "元气森林设计中心",
+      "source_platform": "站酷 / 功能水爆款设计",
+      "year_or_award": "新一代电解质水视觉霸主",
+      "region": "中国北京",
+      "box_structure": "500ml 几何折面防滑PET功能瓶",
+      "style_archetype": "轻赛博清新功能感",
+      "palette": {
+        "ground_hex": "#F7F8FA",
+        "secondary_hex": "#0099D8",
+        "accent_hex": "#1B1F23",
+        "ink_hex": "#181C20",
+        "ratio": "56:26:10:8"
+      },
+      "typography": {
+        "hierarchy": "3级（外星人闪电小徽>电解质水粗字>核心参数）",
+        "font_style": "硬朗未来科技无衬线体",
+        "scale_ratio": 1.65
+      },
+      "layout": {
+        "grid_type": "高清晰色彩条带功能图标网格",
+        "whitespace_pct": 48,
+        "focal_pct": 32,
+        "margin_pct": 10
+      },
+      "hero_visual": "明亮通透的鲜果汁配色彻底摆脱传统运动饮料的沉重男性味",
+      "craft_materials": ["轻量化折面防滑PET", "高饱和哑面标签"],
+      "aesthetic_takeaway": "成功将运动补水场景扩展到熬夜、逛街、露营等全天候年轻轻生活。",
+      "anti_pattern_avoided": "避免传统运动饮料刺眼荧光黄配黑红健身硬汉风。"
+    },
+    {
+      "id": "I12-033",
+      "rank": 33,
+      "project_name": "San Pellegrino 圣培露果味气泡铝罐",
+      "brand": "San Pellegrino (圣培露)",
+      "studio_or_designer": "意大利品牌经典传承设计",
+      "source_platform": "全球经典意式饮料档案",
+      "year_or_award": "百年意式餐桌星徽图标",
+      "region": "意大利贝加莫",
+      "box_structure": "330ml 锡箔封口盖果味铝罐",
+      "style_archetype": "意式经典星徽果园",
+      "palette": {
+        "ground_hex": "#F6F3EA",
+        "secondary_hex": "#E39B38",
+        "accent_hex": "#C83228",
+        "ink_hex": "#1B2E4E",
+        "ratio": "48:26:14:12"
+      },
+      "typography": {
+        "hierarchy": "3级（红星徽章>Aranciata古典衬线>水果插画）",
+        "font_style": "经典意大利复古雕刻衬线体",
+        "scale_ratio": 1.6
+      },
+      "layout": {
+        "grid_type": "典雅框线居中徽章",
+        "whitespace_pct": 36,
+        "focal_pct": 40,
+        "margin_pct": 10
+      },
+      "hero_visual": "独创罐顶卫生铝箔保护膜仪式感叠加明媚西西里柑橘色调",
+      "craft_materials": ["直印铝罐", "卫生铝箔防尘顶膜"],
+      "aesthetic_takeaway": "一枚小小的卫生防尘顶膜既实用又极具意式咖啡馆户外优雅仪式感。",
+      "anti_pattern_avoided": "避免廉价平庸裸罐毫无细节精致度。"
+    },
+    {
+      "id": "I12-034",
+      "rank": 34,
+      "project_name": "Perrier 巴黎水经典泪滴绿玻璃瓶",
+      "brand": "Perrier (巴黎水)",
+      "studio_or_designer": "百年工业经典 / 艺术家联名演进",
+      "source_platform": "全球瓶装气泡水经典",
+      "year_or_award": "法国经典水滴绿瓶百年传承",
+      "region": "法国加尔省",
+      "box_structure": "标志性水滴胖腹深绿玻璃瓶",
+      "style_archetype": "法式明快复古翠绿",
+      "palette": {
+        "ground_hex": "#2A6E3B",
+        "secondary_hex": "#F4D35E",
+        "accent_hex": "#E03A2E",
+        "ink_hex": "#1B3B22",
+        "ratio": "64:20:8:8"
+      },
+      "typography": {
+        "hierarchy": "2级（Perrier倾斜手写白字>黄底绿标）",
+        "font_style": "经典法式俏皮手写连笔体",
+        "scale_ratio": 1.65
+      },
+      "layout": {
+        "grid_type": "水滴造型居中圆椭圆贴标",
+        "whitespace_pct": 50,
+        "focal_pct": 30,
+        "margin_pct": 12
+      },
+      "hero_visual": "历经百年的“法式绿胖瓶”在全世界酒吧餐桌自带识别光环",
+      "craft_materials": ["可回收墨绿玻璃瓶", "哑面椭圆防潮纸标"],
+      "aesthetic_takeaway": "独特胖腹轮廓配合黄绿红高明度三原色贴标成为不可复制的气泡水符号。",
+      "anti_pattern_avoided": "避免盲目瘦身变成毫无辨识的通用玻璃瓶。"
+    },
+    {
+      "id": "I12-035",
+      "rank": 35,
+      "project_name": "FIJI Water 斐济水方瓶热带背面透视",
+      "brand": "FIJI Water",
+      "studio_or_designer": "FIJI 品牌设计团队",
+      "source_platform": "全球高端水包装经典",
+      "year_or_award": "双面透视水瓶构图开创者",
+      "region": "斐济 / 美国",
+      "box_structure": "圆角方形高透PET水瓶",
+      "style_archetype": "立体透视双层景深",
+      "palette": {
+        "ground_hex": "#1B4B72",
+        "secondary_hex": "#E84A7F",
+        "accent_hex": "#3B8C52",
+        "ink_hex": "#FFFFFF",
+        "ratio": "56:20:14:10"
+      },
+      "typography": {
+        "hierarchy": "2级（FIJI方正白色大标>热带扶桑花透景）",
+        "font_style": "稳健现代衬线全大写",
+        "scale_ratio": 1.65
+      },
+      "layout": {
+        "grid_type": "前透后景双层立体视窗网格",
+        "whitespace_pct": 46,
+        "focal_pct": 34,
+        "margin_pct": 10
+      },
+      "hero_visual": "透过清澈水体看见瓶背热带雨林与粉红扶桑花的惊艳景深",
+      "craft_materials": ["高透方柱PET瓶", "前透明后彩印双层标签"],
+      "aesthetic_takeaway": "利用水的透明折射把平淡无奇的方瓶变为立体微缩热带岛屿景箱。",
+      "anti_pattern_avoided": "避免单面不透明贴纸阻挡水的清澈观感。"
+    },
+    {
+      "id": "I12-036",
+      "rank": 36,
+      "project_name": "HanaHanaBeni PETALS 花瓣气泡饮",
+      "brand": "HanaHanaBeni",
+      "studio_or_designer": "日本创意包装工作室",
+      "source_platform": "Topawards Asia",
+      "year_or_award": "Topawards Asia 获奖",
+      "region": "日本",
+      "box_structure": "修长透明玻璃花瓣饮品瓶",
+      "style_archetype": "落英缤纷诗意极简",
+      "palette": {
+        "ground_hex": "#FBF7F5",
+        "secondary_hex": "#E88B9D",
+        "accent_hex": "#4E6A52",
+        "ink_hex": "#2B2426",
+        "ratio": "66:20:8:6"
+      },
+      "typography": {
+        "hierarchy": "2级（纤细PETALS标>花瓣飘落微影）",
+        "font_style": "极优雅现代宽字距衬线体",
+        "scale_ratio": 1.54
+      },
+      "layout": {
+        "grid_type": "留白非对称飘零构图",
+        "whitespace_pct": 64,
+        "focal_pct": 20,
+        "margin_pct": 15
+      },
+      "hero_visual": "透出天然浅粉花青素色泽的通透瓶身与克制压凹花瓣",
+      "craft_materials": ["高透细长玻璃瓶", "半透明和纸贴标", "柔和粉金铝盖"],
+      "aesthetic_takeaway": "如香水般脆弱优雅的花卉气泡饮，极度契合纪念日餐桌礼仪。",
+      "anti_pattern_avoided": "避免刺眼合成粉色液体配俗气大玫瑰贴图。"
+    },
+    {
+      "id": "I12-037",
+      "rank": 37,
+      "project_name": "Innocent Smoothies 纯真童趣毛线帽果汁",
+      "brand": "Innocent Drinks",
+      "studio_or_designer": "Innocent 伦敦创意团队",
+      "source_platform": "D&AD / 英国营销设计经典",
+      "year_or_award": "英国最具情感温度果汁包装",
+      "region": "英国伦敦",
+      "box_structure": "圆润透明PET小果汁瓶 + 公益编织毛线帽",
+      "style_archetype": "英伦暖心对话手绘",
+      "palette": {
+        "ground_hex": "#FFFFFF",
+        "secondary_hex": "#F26522",
+        "accent_hex": "#3B8C52",
+        "ink_hex": "#1B1B1B",
+        "ratio": "56:24:12:8"
+      },
+      "typography": {
+        "hierarchy": "3级（光环简笔Logo>手写幽默文案>水果颜色）",
+        "font_style": "温暖圆润无衬线体配随意对话批注",
+        "scale_ratio": 1.55
+      },
+      "layout": {
+        "grid_type": "顶部天使光环+对话故事排版",
+        "whitespace_pct": 48,
+        "focal_pct": 30,
+        "margin_pct": 12
+      },
+      "hero_visual": "纯真天使光环涂鸦与公益老人手工编织的迷你毛线帽",
+      "craft_materials": ["rPET再生透明瓶", "公益手工针织帽饰", "哑面纸标"],
+      "aesthetic_takeaway": "一顶小小的冬季毛线帽把冷冰冰的货架变成温暖人心的社交公益舞台。",
+      "anti_pattern_avoided": "避免冷漠工业说明书式的果汁背标。"
+    },
+    {
+      "id": "I12-038",
+      "rank": 38,
+      "project_name": "Vita Coco 热带几何清新椰子水盒",
+      "brand": "Vita Coco",
+      "studio_or_designer": "Pearlfisher / 品牌更新团队",
+      "source_platform": "全球椰子水品类视觉标杆",
+      "year_or_award": "热带极简无菌砖经典",
+      "region": "美国纽约",
+      "box_structure": "330ml / 500ml 八角利乐棱镜盒",
+      "style_archetype": "明朗海岛扁平几何",
+      "palette": {
+        "ground_hex": "#0082BA",
+        "secondary_hex": "#FFFFFF",
+        "accent_hex": "#4B9E44",
+        "ink_hex": "#162A38",
+        "ratio": "56:24:12:8"
+      },
+      "typography": {
+        "hierarchy": "3级（VITA COCO醒目粗标>青椰图标>天然电解质）",
+        "font_style": "饱满有力阳光无衬线大写",
+        "scale_ratio": 1.65
+      },
+      "layout": {
+        "grid_type": "蓝白对撞斜切海浪几何",
+        "whitespace_pct": 38,
+        "focal_pct": 38,
+        "margin_pct": 9
+      },
+      "hero_visual": "海浪天蓝与鲜嫩青椰扁平几何构图一眼直达补水凉感",
+      "craft_materials": ["FSC认证利乐棱镜盒", "易拧植物基塑料盖"],
+      "aesthetic_takeaway": "用极其明亮干净的海岛蓝绿配色确立了全球天然椰子水货架锚点。",
+      "anti_pattern_avoided": "避免写实土黄老椰子摄影显得沉重干燥。"
+    },
+    {
+      "id": "I12-039",
+      "rank": 39,
+      "project_name": "Red Bull 红牛 Editions 彩色能量罐",
+      "brand": "Red Bull",
+      "studio_or_designer": "Red Bull 全球视觉中心",
+      "source_platform": "全球功能饮料视觉标准",
+      "year_or_award": "数十年高能对称图标典范",
+      "region": "奥地利",
+      "box_structure": "250ml 纤细银色/单色哑光铝罐",
+      "style_archetype": "高能竞技几何四分",
+      "palette": {
+        "ground_hex": "#1B4B9E",
+        "secondary_hex": "#D9DCE0",
+        "accent_hex": "#D92626",
+        "ink_hex": "#FFFFFF",
+        "ratio": "44:34:14:8"
+      },
+      "typography": {
+        "hierarchy": "3级（双牛撞日超级符号>Red Bull斜标>风味词）",
+        "font_style": "疾驰动感无衬线斜体",
+        "scale_ratio": 1.68
+      },
+      "layout": {
+        "grid_type": "经典蓝银棋盘四等分网格",
+        "whitespace_pct": 40,
+        "focal_pct": 36,
+        "margin_pct": 8
+      },
+      "hero_visual": "极具力学对称感的双牛红日标志与修长铝罐握持比例",
+      "craft_materials": ["高精直印金属细罐", "拉丝银与专色对比"],
+      "aesthetic_takeaway": "蓝银四分棋盘格搭配双牛能量符号创造了人类最强的货架速度感与辨识度。",
+      "anti_pattern_avoided": "避免跟风堆砌闪电、火焰与骷髅低质野兽风。"
+    },
+    {
+      "id": "I12-040",
+      "rank": 40,
+      "project_name": "认养一头牛 极简乳品现代方盒",
+      "brand": "认养一头牛",
+      "studio_or_designer": "认养一头牛品牌设计团队",
+      "source_platform": "站酷 / 电商新锐乳品代表",
+      "year_or_award": "2020-2024 社交电商爆款乳品",
+      "region": "中国浙江杭州",
+      "box_structure": "250ml 纯净无菌利乐砖礼箱",
+      "style_archetype": "亲和牧场极简波普",
+      "palette": {
+        "ground_hex": "#F8F6F0",
+        "secondary_hex": "#E39B38",
+        "accent_hex": "#1B4B72",
+        "ink_hex": "#1E1C1A",
+        "ratio": "56:24:12:8"
+      },
+      "typography": {
+        "hierarchy": "3级（认养一头牛粗标>牧场牛头简徽>蛋白含量）",
+        "font_style": "亲切现代圆黑体",
+        "scale_ratio": 1.62
+      },
+      "layout": {
+        "grid_type": "清爽色块+扁平牧场故事徽章",
+        "whitespace_pct": 48,
+        "focal_pct": 30,
+        "margin_pct": 10
+      },
+      "hero_visual": "把重资产牧场理念翻译为极具亲和力的现代简化奶牛IP",
+      "craft_materials": ["FSC认证利乐砖", "高强度手提礼箱外盒"],
+      "aesthetic_takeaway": "让家庭箱装牛奶告别土味超市箱，成为节庆走亲访友的体面伴手礼。",
+      "anti_pattern_avoided": "避免廉价大蓝底写实黑白奶牛贴图。"
+    },
+    {
+      "id": "I12-041",
+      "rank": 41,
+      "project_name": "王老吉 经典红罐凉茶升级版",
+      "brand": "王老吉 (Wanglaoji)",
+      "studio_or_designer": "王老吉品牌中心 / 国际设计合作",
+      "source_platform": "中国国民饮品超级符号经典",
+      "year_or_award": "国民红罐凉茶视觉图腾",
+      "region": "中国广东广州",
+      "box_structure": "310ml 高饱和红罐马口铁/铝罐",
+      "style_archetype": "国民红黄超级符号",
+      "palette": {
+        "ground_hex": "#C81E1E",
+        "secondary_hex": "#F4C430",
+        "accent_hex": "#1B1B1B",
+        "ink_hex": "#F4C430",
+        "ratio": "68:20:6:6"
+      },
+      "typography": {
+        "hierarchy": "2级（竖排“王老吉”金字>底部草本微标）",
+        "font_style": "浑厚端庄中文竖排大黑/宋体",
+        "scale_ratio": 1.85
+      },
+      "layout": {
+        "grid_type": "绝对纯红底+垂直巨字中心",
+        "whitespace_pct": 58,
+        "focal_pct": 32,
+        "margin_pct": 10
+      },
+      "hero_visual": "极度克制的高饱和红罐配竖排醒目黄字直击火锅聚餐场景",
+      "craft_materials": ["高光直印红罐", "易拉环密封金属盖"],
+      "aesthetic_takeaway": "虽为极致大众红黄配色，但因去除了所有冗余风景与人物装饰而历久弥新。",
+      "anti_pattern_avoided": "避免红黄满版再叠杂乱草药照片导致彻底俗化。"
+    },
+    {
+      "id": "I12-042",
+      "rank": 42,
+      "project_name": "东鹏特饮 年轻化能量红罐升级",
+      "brand": "东鹏特饮",
+      "studio_or_designer": "东鹏品牌视觉中心",
+      "source_platform": "中国功能饮料商业设计标杆",
+      "year_or_award": "大众能量饮料高频视觉锤",
+      "region": "中国深圳",
+      "box_structure": "500ml 防尘盖金黄能量大瓶/易拉罐",
+      "style_archetype": "力量醒目工业功能",
+      "palette": {
+        "ground_hex": "#F2B705",
+        "secondary_hex": "#C81E1E",
+        "accent_hex": "#1B1B1B",
+        "ink_hex": "#1A1A1A",
+        "ratio": "56:24:12:8"
+      },
+      "typography": {
+        "hierarchy": "3级（大鹏展翅徽>东鹏特饮斜粗字>防尘盖）",
+        "font_style": "疾速前倾力量感无衬线粗体",
+        "scale_ratio": 1.7
+      },
+      "layout": {
+        "grid_type": "斜向动能切割对称网格",
+        "whitespace_pct": 36,
+        "focal_pct": 40,
+        "margin_pct": 8
+      },
+      "hero_visual": "标志性实用“防尘红盖”本身成为卡车与办公场景超级识别",
+      "craft_materials": ["防尘一体化红色旋盖", "强耐光收缩标/铝罐"],
+      "aesthetic_takeaway": "功能微创新（防尘盖兼小杯）转化为无可取代的商业超级符号。",
+      "anti_pattern_avoided": "避免单纯追求文艺极简而丢失驾驶/蓝领场景极速可读性。"
+    },
+    {
+      "id": "I12-043",
+      "rank": 43,
+      "project_name": "喜茶 瓶装轻果茶极简磨砂PET",
+      "brand": "喜茶 (HEYTEA RTD)",
+      "studio_or_designer": "喜茶 In-house 零售设计团队",
+      "source_platform": "FBIF / 站酷精选",
+      "year_or_award": "现制茶饮下沉零售化标杆",
+      "region": "中国深圳",
+      "box_structure": "450ml 简约透明PET即饮果茶瓶",
+      "style_archetype": "高留白都市波普果茶",
+      "palette": {
+        "ground_hex": "#FAF9F5",
+        "secondary_hex": "#D94F5E",
+        "accent_hex": "#1B1B1B",
+        "ink_hex": "#1B1B1B",
+        "ratio": "58:24:10:8"
+      },
+      "typography": {
+        "hierarchy": "3级（阿喜黑白简标>手绘水果主色>0蔗糖角标）",
+        "font_style": "现代几何黑体搭配简洁手绘线描",
+        "scale_ratio": 1.62
+      },
+      "layout": {
+        "grid_type": "上下三分干净留白果色块",
+        "whitespace_pct": 52,
+        "focal_pct": 28,
+        "margin_pct": 10
+      },
+      "hero_visual": "把门店备受追捧的“灵感极简”无缝装入便利店货架",
+      "craft_materials": ["高透简约直筒PET", "哑光清爽收缩标"],
+      "aesthetic_takeaway": "克制留白让喜茶即饮瓶在嘈杂超市货架中如清流般一眼高级。",
+      "anti_pattern_avoided": "避免盲目堆砌“爆款网红”促销大贴纸。"
+    },
+    {
+      "id": "I12-044",
+      "rank": 44,
+      "project_name": "Oatly 原味植物燕麦奶蓝白利乐盒",
+      "brand": "Oatly",
+      "studio_or_designer": "Forsman & Bodenfors / John Schoolcraft",
+      "source_platform": "The Dieline / 全球品牌重塑经典",
+      "year_or_award": "21世纪最颠覆植物奶包装之一",
+      "region": "瑞典马尔默",
+      "box_structure": "1L FSC无菌利乐纸盒",
+      "style_archetype": "反权威手写脱口秀版式",
+      "palette": {
+        "ground_hex": "#D8E5EE",
+        "secondary_hex": "#FFFFFF",
+        "accent_hex": "#1B1B1B",
+        "ink_hex": "#1B1B1B",
+        "ratio": "62:20:10:8"
+      },
+      "typography": {
+        "hierarchy": "3级（巨大拙朴手写OATLY!>侧面幽默长文>环保数据）",
+        "font_style": "刻意不齐整的定制粗体手绘感无衬线",
+        "scale_ratio": 1.78
+      },
+      "layout": {
+        "grid_type": "反网格自由报纸脱口秀排版",
+        "whitespace_pct": 38,
+        "focal_pct": 42,
+        "margin_pct": 8
+      },
+      "hero_visual": "温柔浅天蓝底配“Wow no cow”等直击年轻人的趣味大字",
+      "craft_materials": ["FSC认证利乐砖盒", "低饱和环保哑面油墨"],
+      "aesthetic_takeaway": "证明“包装背面和侧面”不只是合规文字垃圾桶，而是品牌最廉价高效的自媒体。",
+      "anti_pattern_avoided": "避免呆板无趣的绿色环保说教和假草地背景。"
+    },
+    {
+      "id": "I12-045",
+      "rank": 45,
+      "project_name": "Aura Bora 奇幻自然草本气泡水",
+      "brand": "Aura Bora",
+      "studio_or_designer": "Aura Bora 内部及合作插画团队",
+      "source_platform": "The Dieline / Behance 精选",
+      "year_or_award": "北美高颜值草本气泡水代表",
+      "region": "美国旧金山",
+      "box_structure": "355ml 奇幻水彩风铝罐",
+      "style_archetype": "童话植物奇遇插画",
+      "palette": {
+        "ground_hex": "#F5EFE3",
+        "secondary_hex": "#5E7B59",
+        "accent_hex": "#D97B48",
+        "ink_hex": "#1F1D1B",
+        "ratio": "48:26:16:10"
+      },
+      "typography": {
+        "hierarchy": "3级（Aura Bora手工衬线>动物草本插画>0糖微标）",
+        "font_style": "温柔奇幻复古衬线体",
+        "scale_ratio": 1.56
+      },
+      "layout": {
+        "grid_type": "满版奇幻动物园故事画框",
+        "whitespace_pct": 32,
+        "focal_pct": 48,
+        "margin_pct": 8
+      },
+      "hero_visual": "泡在薰衣草池里的水豚与仙人掌沙漠云朵构成治愈童话",
+      "craft_materials": ["哑光触感铝罐直印", "细腻多色插画网点"],
+      "aesthetic_takeaway": "用脑洞大开却温润高级的自然奇幻画面化解冷门草本（罗勒/仙人掌）的猎奇抗拒。",
+      "anti_pattern_avoided": "避免草本植物饮品陷入药感沉闷或寡淡性冷淡。"
+    },
+    {
+      "id": "I12-046",
+      "rank": 46,
+      "project_name": "Partake Brewing 户外低卡无醇精酿罐",
+      "brand": "Partake Brewing",
+      "studio_or_designer": "加拿大独立包装设计工作室",
+      "source_platform": "World Brand Design Society / Dieline",
+      "year_or_award": "北美低卡无醇罐艺高热度案例",
+      "region": "加拿大多伦多",
+      "box_structure": "355ml 几何色块现代运动铝罐",
+      "style_archetype": "明快几何现代波普",
+      "palette": {
+        "ground_hex": "#F4F1EA",
+        "secondary_hex": "#E05A3E",
+        "accent_hex": "#1E4B6B",
+        "ink_hex": "#1C1B19",
+        "ratio": "48:26:16:10"
+      },
+      "typography": {
+        "hierarchy": "3级（PARTAKE强几何粗体>10卡路里徽>风味条）",
+        "font_style": "坚实活力现代几何无衬线",
+        "scale_ratio": 1.65
+      },
+      "layout": {
+        "grid_type": "强色彩条块分层网格",
+        "whitespace_pct": 38,
+        "focal_pct": 38,
+        "margin_pct": 9
+      },
+      "hero_visual": "明朗几何块面直接打破啤酒沉重昏暗印象，突出“仅10卡路里”",
+      "craft_materials": ["哑面直印环保铝罐", "简洁专色几何套印"],
+      "aesthetic_takeaway": "在冷柜中散发运动阳光与轻盈社交气场，兼顾男性与女性客群。",
+      "anti_pattern_avoided": "避免黑暗系麦芽老派纹章压抑低卡轻盈卖点。"
+    },
+    {
+      "id": "I12-047",
+      "rank": 47,
+      "project_name": "Sunwink 草本滋补植物气泡水",
+      "brand": "Sunwink",
+      "studio_or_designer": "Sunwink 创意团队",
+      "source_platform": "The Dieline / 植物滋补气泡水标杆",
+      "year_or_award": "美国功能草本饮品高颜值精选",
+      "region": "美国旧金山",
+      "box_structure": "12oz 鲜艳植物波普玻璃瓶/铝罐",
+      "style_archetype": "阳光治愈植物波普",
+      "palette": {
+        "ground_hex": "#F6E7B4",
+        "secondary_hex": "#D95D39",
+        "accent_hex": "#2B5B4A",
+        "ink_hex": "#211C18",
+        "ratio": "50:26:14:10"
+      },
+      "typography": {
+        "hierarchy": "3级（Sunwink太阳字标>情绪功效词>植物剪影）",
+        "font_style": "温暖手工复古衬线体",
+        "scale_ratio": 1.6
+      },
+      "layout": {
+        "grid_type": "阳光弧形框居中对称",
+        "whitespace_pct": 42,
+        "focal_pct": 34,
+        "margin_pct": 10
+      },
+      "hero_visual": "柔和奶黄、珊瑚橙与森林绿勾勒出阳光草本滋补日常",
+      "craft_materials": ["可回收透明玻璃瓶", "哑光耐冷纸标", "直印铝罐线"],
+      "aesthetic_takeaway": "用温暖阳光色彩打破超级食物（姜黄/接骨木）的苦口良药印象。",
+      "anti_pattern_avoided": "避免阴沉褐绿色健康保健品视觉。"
+    },
+    {
+      "id": "I12-048",
+      "rank": 48,
+      "project_name": "Acqua Panna 普娜 托斯卡纳优雅玻璃瓶",
+      "brand": "Acqua Panna",
+      "studio_or_designer": "意大利百年高端餐饮水档案",
+      "source_platform": "全球米其林餐桌指定水经典",
+      "year_or_award": "意式典雅餐桌瓶装水典范",
+      "region": "意大利托斯卡纳",
+      "box_structure": "修长曲线透明玻璃瓶 + 经典菱形白标",
+      "style_archetype": "托斯卡纳文艺复兴优雅",
+      "palette": {
+        "ground_hex": "#F8F7F2",
+        "secondary_hex": "#1B3B6B",
+        "accent_hex": "#C83228",
+        "ink_hex": "#1C2430",
+        "ratio": "64:20:8:8"
+      },
+      "typography": {
+        "hierarchy": "3级（百合花红徽>ACQUA PANNA蓝标>1564年份）",
+        "font_style": "典雅文艺复兴雕刻衬线体",
+        "scale_ratio": 1.56
+      },
+      "layout": {
+        "grid_type": "经典菱形/椭圆形酒标对称",
+        "whitespace_pct": 54,
+        "focal_pct": 26,
+        "margin_pct": 12
+      },
+      "hero_visual": "佛罗伦萨红百合徽记与柔美托斯卡纳蓝白比例",
+      "craft_materials": ["晶莹无瑕玻璃餐桌瓶", "金属质感防滑铝盖", "防水纸标"],
+      "aesthetic_takeaway": "在高级餐厅白桌布上既不过分抢戏又处处彰显百年贵气。",
+      "anti_pattern_avoided": "避免浮夸刺眼色彩破坏精致料理摆盘和谐。"
+    },
+    {
+      "id": "I12-049",
+      "rank": 49,
+      "project_name": "椰子知道 鲜椰汁极简白瓶",
+      "brand": "椰子知道",
+      "studio_or_designer": "国内新消费饮料视觉合作团队",
+      "source_platform": "站酷 / FBIF 精选",
+      "year_or_award": "2021-2024 植物饮年轻化标杆",
+      "region": "中国上海/海南",
+      "box_structure": "350ml 圆肩白色磨砂PET小瓶",
+      "style_archetype": "海岛极简插画清爽",
+      "palette": {
+        "ground_hex": "#F7F8F5",
+        "secondary_hex": "#2A6B54",
+        "accent_hex": "#E39B38",
+        "ink_hex": "#1D2421",
+        "ratio": "62:20:10:8"
+      },
+      "typography": {
+        "hierarchy": "3级（“椰子知道”干净黑体>扁平青椰>0糖/低卡标）",
+        "font_style": "现代几何轻松无衬线体",
+        "scale_ratio": 1.62
+      },
+      "layout": {
+        "grid_type": "纯白呼吸留白+右下插画锚定",
+        "whitespace_pct": 58,
+        "focal_pct": 24,
+        "margin_pct": 12
+      },
+      "hero_visual": "清爽纯净白底配克制椰林线描重塑海南鲜椰汁印象",
+      "craft_materials": ["高透简约PET瓶", "哑面柔肤收缩标签"],
+      "aesthetic_takeaway": "彻底告别老牌黑罐椰汁审美惯性，让鲜椰汁顺滑走入都市咖啡与轻食场景。",
+      "anti_pattern_avoided": "避免老旧黑底大字加写实水果拼贴的土气风格。"
+    },
+    {
+      "id": "I12-050",
+      "rank": 50,
+      "project_name": "好自在 东方草本植物水极简瓶",
+      "brand": "元气森林·好自在",
+      "studio_or_designer": "元气森林品牌设计团队",
+      "source_platform": "站酷 / 2024-2025 植物水现象级",
+      "year_or_award": "新中式养生水品类爆款视觉",
+      "region": "中国北京",
+      "box_structure": "500ml 极简方圆透明PET瓶",
+      "style_archetype": "东方药膳温润留白",
+      "palette": {
+        "ground_hex": "#F6F1E6",
+        "secondary_hex": "#8B3B2E",
+        "accent_hex": "#5E7A54",
+        "ink_hex": "#211C18",
+        "ratio": "64:18:10:8"
+      },
+      "typography": {
+        "hierarchy": "3级（红豆薏米水竖排>温润食材手绘>0糖标）",
+        "font_style": "清朗端庄宋体配柔和篆印",
+        "scale_ratio": 1.56
+      },
+      "layout": {
+        "grid_type": "竖排留白+通透琥珀茶水透视",
+        "whitespace_pct": 60,
+        "focal_pct": 24,
+        "margin_pct": 12
+      },
+      "hero_visual": "透明瓶身直接展示煮泡红豆/绿豆温润汤色配米白棉感标签",
+      "craft_materials": ["高透简约PET瓶", "哑光纸感标签", "淡墨植物专色"],
+      "aesthetic_takeaway": "把妈妈熬煮的传统养生水装进极具克制美感的新中式透明瓶里，兼顾治愈与安心。",
+      "anti_pattern_avoided": "避免药房苦涩黄褐色玻璃瓶与密密麻麻中药功效词。"
+    }
+  ]
+}

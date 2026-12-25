@@ -2,7 +2,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              Foreground="{DynamicResource TextPrimaryBrush}"
              Background="{DynamicResource DrawerSurfaceBg}"
-             FontSize="13.5"
+             FontSize="13"
              FontFamily="{DynamicResource UiFontFamily}"
              TextOptions.TextFormattingMode="Display"
              TextOptions.TextRenderingMode="ClearType"
@@ -14,10 +14,10 @@
     <Grid x:Name="PackRootGrid" Background="{DynamicResource DrawerSurfaceBg}">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"/>
-            <ColumnDefinition x:Name="RightPanelCol" Width="364"/>
+            <ColumnDefinition x:Name="RightPanelCol" Width="344"/>
         </Grid.ColumnDefinitions>
 
-        <!-- ==================== Zone 1: Left Maximized Preview & Gallery Canvas ==================== -->
+        <!-- ==================== Zone 1: Center Preview Artboard ==================== -->
         <Grid x:Name="CanvasZone" Grid.Column="0" Background="{DynamicResource DrawerSurfaceBg}">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
@@ -26,131 +26,148 @@
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
 
-            <!-- 1. Compact Top Toolbar: Dieline Badge + Sync + Import JSON + View Mode Toggle + Dieline Overlay + Replay Collab + Panel Toggle -->
-            <Grid Grid.Row="0" Margin="16,10,16,4" MinHeight="34">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto"/>
-                </Grid.ColumnDefinitions>
+            <!-- 1. Unified Architectural Top Toolbar -->
+            <Border Grid.Row="0"
+                    BorderBrush="{DynamicResource DividerBrush}"
+                    BorderThickness="0,0,0,1"
+                    Padding="14,7,14,7">
+                <Grid MinHeight="28">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
 
-                <WrapPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
-                    <!-- Synced Dieline Status Badge -->
-                    <Button x:Name="DielineBadgeBtn"
-                            Style="{DynamicResource SecondaryButtonCompact}"
-                            Height="30"
-                            Padding="10,0,10,0"
-                            Margin="0,0,6,4"
-                            ToolTip="点击同步当前「包装刀线」标签页中的最新刀线结构">
-                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                            <Border x:Name="DielineBadgeIcon" Width="14" Height="14" Margin="0,0,6,0" VerticalAlignment="Center"/>
-                            <TextBlock x:Name="DielineBadgeText"
-                                       Text="未同步刀线"
-                                       FontSize="12"
-                                       FontWeight="Medium"
-                                       Foreground="{DynamicResource TextPrimaryBrush}"
-                                       MaxWidth="210"
-                                       TextTrimming="CharacterEllipsis"
-                                       VerticalAlignment="Center"/>
-                        </StackPanel>
-                    </Button>
+                    <WrapPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                        <!-- Dieline Status Pill -->
+                        <Button x:Name="DielineBadgeBtn"
+                                Style="{DynamicResource InspectorToolbarButton}"
+                                Height="28"
+                                Padding="8,0"
+                                Margin="0,0,4,0"
+                                Background="{DynamicResource SurfaceBg}"
+                                BorderBrush="{DynamicResource BorderBrushSubtle}"
+                                BorderThickness="1"
+                                ToolTip="同步当前包装刀线">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Border x:Name="DielineBadgeIcon" Width="13" Height="13" Margin="0,0,5,0" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="DielineBadgeText"
+                                           Text="未同步刀线"
+                                           FontSize="12"
+                                           FontWeight="Medium"
+                                           Foreground="{DynamicResource TextPrimaryBrush}"
+                                           MaxWidth="188"
+                                           TextTrimming="CharacterEllipsis"
+                                           VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
 
-                    <!-- One-Click Sync Active Dieline -->
-                    <Button x:Name="SyncDielineBtn"
-                            Style="{DynamicResource SecondaryButtonCompact}"
-                            Height="30"
-                            Padding="10,0"
-                            Margin="0,0,6,4"
-                            Content="同步当前刀线"
-                            ToolTip="从当前打开的「包装刀线」同步盒型、尺寸、展开路径与结构图"/>
+                        <Button x:Name="SyncDielineBtn"
+                                Style="{DynamicResource InspectorToolbarButton}"
+                                Height="28"
+                                Padding="9,0"
+                                Margin="0,0,2,0"
+                                Content="同步刀线"
+                                ToolTip="从「包装刀线」同步当前盒型"/>
 
-                    <!-- Import Dieline JSON -->
-                    <Button x:Name="ImportDielineJsonBtn"
-                            Style="{DynamicResource GhostButtonCompact}"
-                            Height="30"
-                            Padding="9,0"
-                            Margin="0,0,8,4"
-                            Content="导入刀线.json"
-                            ToolTip="选择包装刀线导出的 .json 参数文件"/>
+                        <Button x:Name="ImportDielineJsonBtn"
+                                Style="{DynamicResource InspectorToolbarButton}"
+                                Height="28"
+                                Padding="9,0"
+                                Margin="0,0,6,0"
+                                Content="导入 JSON"
+                                ToolTip="导入刀线参数 (.json)"/>
 
-                    <!-- View Mode Segmented Toggle: 刀线平面稿 (default) | 3D 效果图 (secondary) -->
-                    <Border Style="{DynamicResource SegmentedTrack}"
-                            MinHeight="30"
-                            Margin="0,0,8,4"
-                            VerticalAlignment="Center">
-                        <UniformGrid Columns="2">
-                            <RadioButton x:Name="ViewModeFlatBtn"
-                                         Style="{DynamicResource SegmentedItem}"
-                                         Content="刀线平面稿"
-                                         IsChecked="True"
-                                         Padding="10,3"
-                                         FontSize="12"
-                                         GroupName="PackViewMode"/>
-                            <RadioButton x:Name="ViewMode3DBtn"
-                                         Style="{DynamicResource SegmentedItem}"
-                                         Content="3D 预览"
-                                         Padding="10,3"
-                                         FontSize="12"
-                                         GroupName="PackViewMode"/>
-                        </UniformGrid>
-                    </Border>
+                        <Rectangle Style="{DynamicResource HairlineVertical}" Height="14" Margin="2,0,8,0"/>
 
-                    <!-- Show Dieline Overlay Toggle (Visible in 2D Flat Mode) -->
-                    <StackPanel x:Name="ShowDielineHost"
-                                Orientation="Horizontal"
-                                VerticalAlignment="Center"
-                                Margin="2,0,8,4">
-                        <CheckBox x:Name="ShowDielineToggle"
-                                  Style="{DynamicResource ToggleSwitch}"
-                                  Content="显示刀线"
-                                  IsChecked="True"
-                                  FontSize="12"
-                                  ToolTip="在 2D 平面稿上叠加显示裁切线与压痕线"/>
+                        <!-- Single Canonical View Mode Toggle (No duplicate in Tab 3) -->
+                        <Border Style="{DynamicResource SegmentedTrack}"
+                                MinHeight="28"
+                                Margin="0,0,6,0"
+                                VerticalAlignment="Center">
+                            <UniformGrid Columns="2">
+                                <RadioButton x:Name="ViewModeFlatBtn"
+                                             Style="{DynamicResource SegmentedItem}"
+                                             Content="平面稿"
+                                             IsChecked="True"
+                                             MinHeight="24"
+                                             Padding="10,1"
+                                             FontSize="12"
+                                             GroupName="PackViewMode"/>
+                                <RadioButton x:Name="ViewMode3DBtn"
+                                             Style="{DynamicResource SegmentedItem}"
+                                             Content="3D 预览"
+                                             MinHeight="24"
+                                             Padding="10,1"
+                                             FontSize="12"
+                                             GroupName="PackViewMode"/>
+                            </UniformGrid>
+                        </Border>
+
+                        <!-- Unified Dieline Overlay Toggle Button (Harmonized toolbar chrome) -->
+                        <Button x:Name="ShowDielineHostBtn"
+                                Style="{DynamicResource InspectorToolbarButton}"
+                                Height="28"
+                                Padding="8,0"
+                                Margin="0,0,2,0"
+                                ToolTip="叠加显示裁切线与压痕线">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Border x:Name="ShowDielineDot"
+                                        Width="6"
+                                        Height="6"
+                                        CornerRadius="{DynamicResource RadiusField}"
+                                        Background="{DynamicResource SuccessBrush}"
+                                        Margin="0,0,6,0"
+                                        VerticalAlignment="Center"/>
+                                <TextBlock x:Name="ShowDielineLabel"
+                                           Text="刀线"
+                                           FontSize="12"
+                                           Foreground="{DynamicResource TextPrimaryBrush}"
+                                           VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button x:Name="ReplayCollabBtn"
+                                Style="{DynamicResource InspectorToolbarButton}"
+                                Height="28"
+                                Padding="8,0"
+                                Margin="0,0,2,0"
+                                ToolTip="演示协同绘制">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Border x:Name="ReplayCollabIcon" Width="13" Height="13" Margin="0,0,4,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="演示" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                    </WrapPanel>
+
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="6,0,0,0">
+                        <Button x:Name="ToggleParamsBtn"
+                                Style="{DynamicResource InspectorToolbarButton}"
+                                Height="28"
+                                Padding="8,0"
+                                ToolTip="展开或收起右侧面板">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <ContentControl x:Name="ToggleParamsIcon" Margin="0,0,5,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="面板" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
                     </StackPanel>
+                </Grid>
+            </Border>
 
-                    <!-- Multi-Cursor Live Design Choreography Replay Button -->
-                    <Button x:Name="ReplayCollabBtn"
-                            Style="{DynamicResource SecondaryButtonCompact}"
-                            Height="28"
-                            Padding="9,0"
-                            Margin="0,0,4,4"
-                            ToolTip="在当前刀线画板上重放 4 位 AI 设计师协同绘制动效">
-                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                            <Border x:Name="ReplayCollabIcon" Width="13" Height="13" Margin="0,0,5,0" VerticalAlignment="Center"/>
-                            <TextBlock Text="演示绘制" FontSize="12" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center"/>
-                        </StackPanel>
-                    </Button>
-                </WrapPanel>
+            <!-- 2. Inline Banner Host -->
+            <Border x:Name="BannerHost" Grid.Row="1" Margin="14,6,14,0" Visibility="Collapsed"/>
 
-                <!-- Right: Params Drawer Toggle -->
-                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="6,0,0,4">
-                    <Button x:Name="ToggleParamsBtn"
-                            Style="{DynamicResource GhostButtonCompact}"
-                            Height="30"
-                            Padding="10,0"
-                            ToolTip="展开或收起右侧设计参数面板">
-                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                            <ContentControl x:Name="ToggleParamsIcon" Margin="0,0,6,0" VerticalAlignment="Center"/>
-                            <TextBlock Text="面板" FontSize="12.5" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center"/>
-                        </StackPanel>
-                    </Button>
-                </StackPanel>
-            </Grid>
-
-            <!-- 2. Contextual Non-Blocking Inline Banner Host -->
-            <Border x:Name="BannerHost" Grid.Row="1" Margin="16,2,16,4" Visibility="Collapsed"/>
-
-            <!-- 3. Right-Angle Preview Canvas Stage (CornerRadius="0" strictly — never round-clip user artwork!) -->
+            <!-- 3. Studio-Elevated Artboard Stage (CornerRadius="0" strictly on ArtworkFrame!) -->
             <Border x:Name="PreviewViewport"
                     Grid.Row="2"
-                    Margin="16,6,16,8"
+                    Margin="14,10,14,10"
                     Background="{DynamicResource CanvasBg}"
                     BorderBrush="{DynamicResource BorderBrushSubtle}"
                     BorderThickness="1"
-                    CornerRadius="0"
+                    CornerRadius="{DynamicResource RadiusPanel}"
                     ClipToBounds="True"
                     Cursor="Hand">
                 <Grid x:Name="ViewportStage" ClipToBounds="True">
-                    <!-- Interactive Pan & Zoom Artwork Layer -->
                     <Canvas x:Name="ArtworkCanvas" IsHitTestVisible="False">
                         <Border x:Name="ArtworkFrame"
                                 CornerRadius="0"
@@ -159,6 +176,9 @@
                                 Background="{DynamicResource CanvasPaperBg}"
                                 Visibility="Collapsed"
                                 SnapsToDevicePixels="True">
+                            <Border.Effect>
+                                <DropShadowEffect BlurRadius="22" ShadowDepth="4" Direction="270" Opacity="0.22" Color="{DynamicResource ShadowColor}"/>
+                            </Border.Effect>
                             <Image x:Name="PreviewImage"
                                    Stretch="Uniform"
                                    RenderOptions.BitmapScalingMode="HighQuality"
@@ -166,50 +186,47 @@
                         </Border>
                     </Canvas>
 
-                    <!-- Live Multi-Cursor Collaborative Artboard Overlay Host (Panel.ZIndex=18) -->
+                    <!-- Multi-Cursor Collaborative Overlay -->
                     <Grid x:Name="CollabOverlayHost" Panel.ZIndex="18"/>
 
-                    <!-- Empty State Overlay -->
+                    <!-- Crisp Minimal Empty State -->
                     <Border x:Name="EmptyStatePanel"
                             HorizontalAlignment="Center"
                             VerticalAlignment="Center"
-                            MaxWidth="390"
-                            Padding="24,20"
-                            Style="{DynamicResource SubtleCardBorder}"
+                            MinWidth="248"
+                            MaxWidth="300"
+                            Padding="26,22"
+                            Background="{DynamicResource SurfaceBg}"
+                            BorderBrush="{DynamicResource BorderBrushSubtle}"
+                            BorderThickness="1"
+                            CornerRadius="{DynamicResource RadiusPanel}"
                             Visibility="Visible">
                         <StackPanel HorizontalAlignment="Center">
                             <Border x:Name="EmptyStateIconHost"
-                                    Width="36"
-                                    Height="36"
+                                    Width="30"
+                                    Height="30"
                                     HorizontalAlignment="Center"
-                                    Margin="0,0,0,10"/>
+                                    Margin="0,0,0,12"/>
                             <TextBlock x:Name="EmptyStateTitle"
-                                       Text="同步刀线开始 2D 平面包装设计"
-                                       FontSize="15"
+                                       Text="同步刀线开始设计"
+                                       FontSize="14"
                                        FontWeight="Medium"
                                        Foreground="{DynamicResource TextPrimaryBrush}"
                                        HorizontalAlignment="Center"
-                                       TextAlignment="Center"/>
-                            <TextBlock x:Name="EmptyStateSubtitle"
-                                       Text="一键读取当前「包装刀线」结构，自由输入设计提示词并勾选认证图标，即时生成刀线平面排版或调用中转 API（默认 gpt-image-2.6）生成高清包装稿。"
-                                       FontSize="12.5"
-                                       Foreground="{DynamicResource TextSecondaryBrush}"
-                                       TextWrapping="Wrap"
                                        TextAlignment="Center"
-                                       Margin="0,8,0,16"/>
+                                       Margin="0,0,0,16"/>
                             <WrapPanel Orientation="Horizontal" HorizontalAlignment="Center">
                                 <Button x:Name="EmptySyncBtn"
                                         Style="{DynamicResource PrimaryButtonCompact}"
-                                        Height="30"
+                                        Height="28"
                                         Padding="14,0"
-                                        Margin="0,0,8,6"
-                                        Content="同步当前刀线并预览"/>
+                                        Margin="0,0,8,0"
+                                        Content="同步刀线"/>
                                 <Button x:Name="EmptyQuickFlatBtn"
                                         Style="{DynamicResource SecondaryButtonCompact}"
-                                        Height="30"
+                                        Height="28"
                                         Padding="12,0"
-                                        Margin="0,0,0,6"
-                                        Content="刷新平面预览"/>
+                                        Content="刷新排版"/>
                             </WrapPanel>
                         </StackPanel>
                     </Border>
@@ -220,35 +237,29 @@
                             IsHitTestVisible="False"
                             Panel.ZIndex="40"
                             Margin="16"
-                            CornerRadius="{DynamicResource RadiusMenu}"
+                            CornerRadius="{DynamicResource RadiusPanel}"
                             Background="{DynamicResource SelectedBg}"
                             Opacity="0.92"
                             BorderBrush="{DynamicResource FocusRingBrush}"
                             BorderThickness="1.5">
-                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
-                            <TextBlock Text="松开以添加参考图片或载入刀线 (.json)"
-                                       FontSize="14"
-                                       FontWeight="Medium"
-                                       Foreground="{DynamicResource TextPrimaryBrush}"
-                                       HorizontalAlignment="Center"/>
-                            <TextBlock Text="图片（PNG/JPG/WEBP）将自动加入参考图列表，.json 将载入为当前刀线结构"
-                                       FontSize="12"
-                                       Foreground="{DynamicResource TextSecondaryBrush}"
-                                       HorizontalAlignment="Center"
-                                       Margin="0,6,0,0"/>
-                        </StackPanel>
+                        <TextBlock Text="松开添加图片或刀线 (.json)"
+                                   FontSize="13.5"
+                                   FontWeight="Medium"
+                                   Foreground="{DynamicResource TextPrimaryBrush}"
+                                   VerticalAlignment="Center"
+                                   HorizontalAlignment="Center"/>
                     </Border>
                 </Grid>
             </Border>
 
-            <!-- 4. Bottom Strip: Zoom Controls + Horizontal Thumbnail Gallery + Quick Export Actions -->
-            <Grid Grid.Row="3" Margin="16,2,16,12">
+            <!-- 4. Clean Bottom Action Bar + Compact History Strip (ZERO debug score pill!) -->
+            <Grid Grid.Row="3" Margin="14,0,14,12">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
 
-                <!-- Row 0: Floating Zoom Pill + Quick Export Buttons -->
+                <!-- Row 0: Zoom Controls + Concise Artboard Meta + Single Canonical Export Controls -->
                 <Grid Grid.Row="0" Margin="0,0,0,8">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto"/>
@@ -256,70 +267,80 @@
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
 
-                    <!-- Floating Capsule Zoom Pill -->
-                    <Border Grid.Column="0" Style="{DynamicResource ZoomPillBar}">
+                    <Border Grid.Column="0"
+                            Height="30"
+                            Background="{DynamicResource SurfaceBg}"
+                            BorderBrush="{DynamicResource BorderBrushSubtle}"
+                            BorderThickness="1"
+                            CornerRadius="{DynamicResource RadiusField}"
+                            Padding="3,0">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                            <Button x:Name="ZoomOutBtn" Style="{DynamicResource IconButtonCompact}" Width="26" Height="26" ToolTip="缩小预览"/>
-                            <Button x:Name="ZoomResetBtn" Style="{DynamicResource GhostButtonCompact}" Height="26" Padding="8,0" ToolTip="恢复自适应视图">
+                            <Button x:Name="ZoomOutBtn" Style="{DynamicResource InspectorToolbarButton}" Width="24" Height="24" Padding="0" ToolTip="缩小"/>
+                            <Button x:Name="ZoomResetBtn" Style="{DynamicResource InspectorToolbarButton}" Height="24" Padding="7,0" ToolTip="恢复自适应">
                                 <TextBlock x:Name="ZoomLabel" Text="100%" FontSize="12" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center"/>
                             </Button>
-                            <Button x:Name="ZoomInBtn" Style="{DynamicResource IconButtonCompact}" Width="26" Height="26" ToolTip="放大预览"/>
-                            <Rectangle Style="{DynamicResource HairlineVertical}" Height="14" Margin="4,0"/>
-                            <Button x:Name="FitBtn" Style="{DynamicResource GhostButtonCompact}" Height="26" Padding="9,0" Content="自适应" ToolTip="适应画布（双击画布复位）"/>
+                            <Button x:Name="ZoomInBtn" Style="{DynamicResource InspectorToolbarButton}" Width="24" Height="24" Padding="0" ToolTip="放大"/>
+                            <Rectangle Style="{DynamicResource HairlineVertical}" Height="12" Margin="3,0"/>
+                            <Button x:Name="FitBtn" Style="{DynamicResource InspectorToolbarButton}" Height="24" Padding="7,0" Content="自适应"/>
                         </StackPanel>
                     </Border>
 
-                    <!-- Live Preview Metadata -->
                     <TextBlock x:Name="CanvasMetaText"
                                Grid.Column="1"
                                Style="{DynamicResource CaptionText}"
                                FontSize="11.5"
-                               Margin="8,0"
+                               Margin="10,0,10,0"
                                HorizontalAlignment="Left"
                                VerticalAlignment="Center"
                                TextTrimming="CharacterEllipsis"
-                               Text="滚轮缩放 (25%–500%) · 拖拽平移 · 双击复位"/>
+                               Text=""/>
 
-                    <!-- Quick Export Buttons -->
-                    <WrapPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
                         <Button x:Name="ExportFlatBtn"
-                                Style="{DynamicResource SecondaryButtonCompact}"
+                                Style="{DynamicResource InspectorToolbarButton}"
                                 Height="28"
                                 Padding="10,0"
                                 Margin="0,0,6,0"
-                                Content="导出平面稿 PNG/SVG"
-                                ToolTip="导出带/不带刀线的高清 PNG 与 1:1 毫米刀线矢量认证图标贴图 SVG"/>
+                                Background="{DynamicResource SurfaceBg}"
+                                BorderBrush="{DynamicResource BorderBrushSubtle}"
+                                BorderThickness="1"
+                                Content="导出转曲 SVG"
+                                ToolTip="导出 1:1 毫米刀线转曲 SVG"/>
                         <Button x:Name="ExportCurrentBtn"
-                                Style="{DynamicResource SecondaryButtonCompact}"
+                                Style="{DynamicResource InspectorToolbarButton}"
                                 Height="28"
                                 Padding="10,0"
                                 Margin="0,0,4,0"
-                                Content="导出当前图"
-                                ToolTip="将当前画布展示的包装设计图保存到输出目录"/>
+                                Background="{DynamicResource SurfaceBg}"
+                                BorderBrush="{DynamicResource BorderBrushSubtle}"
+                                BorderThickness="1"
+                                Content="导出 PNG"
+                                ToolTip="导出高清 PNG 预览图"/>
                         <Button x:Name="OpenOutputDirBtn"
-                                Style="{DynamicResource IconButtonCompact}"
+                                Style="{DynamicResource InspectorToolbarButton}"
                                 Width="28"
                                 Height="28"
+                                Padding="0"
                                 ToolTip="打开输出目录"/>
-                    </WrapPanel>
+                    </StackPanel>
                 </Grid>
 
-                <!-- Row 1: Horizontal Thumbnail Gallery Strip -->
+                <!-- Row 1: Compact History Strip -->
                 <Border Grid.Row="1"
                         Background="{DynamicResource SurfaceBg}"
                         BorderBrush="{DynamicResource BorderBrushSubtle}"
                         BorderThickness="1"
-                        CornerRadius="{DynamicResource RadiusInner}"
-                        Padding="8,6">
+                        CornerRadius="{DynamicResource RadiusPanel}"
+                        Padding="10,6">
                     <Grid>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto"/>
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
 
-                        <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="2,0,10,0">
-                            <TextBlock Text="生成历史" FontSize="12" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                            <TextBlock x:Name="GalleryCountText" Text="0 张" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" Margin="0,2,0,0"/>
+                        <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,12,0">
+                            <TextBlock Text="历史" FontSize="12" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                            <TextBlock x:Name="GalleryCountText" Text="0" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" Margin="0,2,0,0"/>
                         </StackPanel>
 
                         <ScrollViewer x:Name="GalleryScroll"
@@ -328,16 +349,16 @@
                                       VerticalScrollBarVisibility="Disabled"
                                       CanContentScroll="False"
                                       Focusable="False">
-                            <Grid MinHeight="64">
+                            <Grid MinHeight="56">
                                 <StackPanel x:Name="GalleryStripPanel"
                                             Orientation="Horizontal"
                                             VerticalAlignment="Center"/>
                                 <TextBlock x:Name="GalleryEmptyText"
-                                           Text="暂无生成记录，点击「刷新平面预览」或「AI 生成刀线平面稿」后将展示于此"
+                                           Text="暂无记录"
                                            FontSize="11.5"
                                            Foreground="{DynamicResource TextMutedBrush}"
                                            VerticalAlignment="Center"
-                                           Margin="4,0"/>
+                                           Margin="2,0"/>
                             </Grid>
                         </ScrollViewer>
                     </Grid>
@@ -345,7 +366,7 @@
             </Grid>
         </Grid>
 
-        <!-- ==================== Narrow Overlay Drawer Backdrop (< 840 DIP) ==================== -->
+        <!-- ==================== Narrow Drawer Backdrop (< 840 DIP) ==================== -->
         <Border x:Name="DrawerBackdrop"
                 Grid.Column="0"
                 Grid.ColumnSpan="2"
@@ -353,7 +374,7 @@
                 Visibility="Collapsed"
                 Panel.ZIndex="40"/>
 
-        <!-- ==================== Zone 2: Right 4-Tab Parameter Panel (364 DIP) ==================== -->
+        <!-- ==================== Zone 2: Architectural Pro-Tool Inspector (344 DIP) ==================== -->
         <Border x:Name="RightPanel"
                 Grid.Column="1"
                 Background="{DynamicResource DrawerSurfaceBg}"
@@ -368,32 +389,38 @@
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
 
-                <!-- 1. 3-Segment Navigation: 内容 / 参考图 / 生成 (API settings live in unified 设置 → AI → 生图 API) -->
-                <Grid Grid.Row="0" Margin="14,10,14,10">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="Auto"/>
-                    </Grid.ColumnDefinitions>
+                <!-- 1. 3-Segment Navigation: 设计 / 素材 / 生成 -->
+                <Border Grid.Row="0"
+                        BorderBrush="{DynamicResource DividerBrush}"
+                        BorderThickness="0,0,0,1"
+                        Padding="14,7,14,7">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
 
-                    <Border Grid.Column="0" Style="{DynamicResource SegmentedTrack}" HorizontalAlignment="Stretch">
-                        <UniformGrid Columns="3">
-                            <RadioButton x:Name="TabContent" Style="{DynamicResource SegmentedItem}" Content="内容" IsChecked="True" Padding="4,4" FontSize="12.5" GroupName="PackRightTabs"/>
-                            <RadioButton x:Name="TabRefs" Style="{DynamicResource SegmentedItem}" Content="参考图" Padding="4,4" FontSize="12.5" GroupName="PackRightTabs"/>
-                            <RadioButton x:Name="TabGenerate" Style="{DynamicResource SegmentedItem}" Content="生成" Padding="4,4" FontSize="12.5" GroupName="PackRightTabs"/>
-                        </UniformGrid>
-                    </Border>
+                        <Border Grid.Column="0" Style="{DynamicResource SegmentedTrack}" MinHeight="28" HorizontalAlignment="Stretch">
+                            <UniformGrid Columns="3">
+                                <RadioButton x:Name="TabContent" Style="{DynamicResource SegmentedItem}" Content="设计" IsChecked="True" MinHeight="24" Padding="4,1" FontSize="12" GroupName="PackRightTabs"/>
+                                <RadioButton x:Name="TabRefs" Style="{DynamicResource SegmentedItem}" Content="素材" MinHeight="24" Padding="4,1" FontSize="12" GroupName="PackRightTabs"/>
+                                <RadioButton x:Name="TabGenerate" Style="{DynamicResource SegmentedItem}" Content="生成" MinHeight="24" Padding="4,1" FontSize="12" GroupName="PackRightTabs"/>
+                            </UniformGrid>
+                        </Border>
 
-                    <Button x:Name="CloseDrawerBtn"
-                            Grid.Column="1"
-                            Style="{DynamicResource IconButtonCompact}"
-                            Width="28"
-                            Height="28"
-                            Margin="6,0,0,0"
-                            Visibility="Collapsed"
-                            ToolTip="收起设计参数面板"/>
-                </Grid>
+                        <Button x:Name="CloseDrawerBtn"
+                                Grid.Column="1"
+                                Style="{DynamicResource InspectorToolbarButton}"
+                                Width="28"
+                                Height="28"
+                                Padding="0"
+                                Margin="6,0,0,0"
+                                Visibility="Collapsed"
+                                ToolTip="收起面板"/>
+                    </Grid>
+                </Border>
 
-                <!-- 2. Middle Scrollable Tab Panels -->
+                <!-- 2. Scrollable Inspector Body -->
                 <ScrollViewer x:Name="ParamsScroll"
                               Grid.Row="1"
                               VerticalScrollBarVisibility="Auto"
@@ -401,69 +428,61 @@
                               Focusable="False"
                               FocusVisualStyle="{x:Null}"
                               CanContentScroll="False">
-                    <StackPanel Margin="14,2,14,16">
+                    <StackPanel Margin="14,12,14,16">
 
-                        <!-- ==================== TAB 1: 内容（提示词主导 + 可选排版/风格灵感 + 认证图标图库） ==================== -->
+                        <!-- ==================== TAB 1: 设计 ==================== -->
                         <StackPanel x:Name="PanelContent" Visibility="Visible">
 
-                            <!-- 1. Prominent Free Design Prompt Box (Prompt Leads Everything!) -->
-                            <Grid Margin="2,0,2,4">
-                                <TextBlock Text="自由设计提示词（核心主导）" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center"/>
-                                <Button x:Name="ClearBriefPromptBtn"
-                                        Style="{DynamicResource GhostButtonCompact}"
-                                        Height="22"
-                                        Padding="6,0"
-                                        Content="清空"
-                                        HorizontalAlignment="Right"/>
-                            </Grid>
-                            <TextBox x:Name="BriefPromptBox"
-                                     Style="{DynamicResource MultilineTextBox}"
-                                     Height="74"
-                                     AcceptsReturn="True"
-                                     TextWrapping="Wrap"
-                                     VerticalScrollBarVisibility="Auto"
-                                     FontSize="12.5"
-                                     Margin="0,0,0,6"
-                                     ToolTip="直接描述你想要的包装风格、色调、构图和材质，例如：高端极简雾面黑蓝牙耳机礼盒，正面大图+细金线点缀，留白高级感"/>
-
-                            <!-- Non-Blocking Clarification / Prompt Inspiration Card (auto-shows when prompt is blank or vague) -->
-                            <Border x:Name="ClarificationHintCard"
-                                    Style="{DynamicResource SubtleCardBorder}"
-                                    Padding="10,8"
-                                    Margin="0,0,0,10"
-                                    Visibility="Visible">
-                                <StackPanel>
-                                    <TextBlock x:Name="ClarificationHintTitle"
-                                               Text="不确定怎么描述？点下方灵感一键填入，或按提示补充："
-                                               FontSize="11.5"
-                                               FontWeight="Medium"
-                                               Foreground="{DynamicResource TextPrimaryBrush}"
-                                               TextWrapping="Wrap"/>
-                                    <TextBlock x:Name="ClarificationHintDetail"
-                                               FontSize="11"
-                                               Foreground="{DynamicResource TextMutedBrush}"
-                                               TextWrapping="Wrap"
-                                               Margin="0,3,0,6"/>
-                                    <WrapPanel x:Name="PromptInspirationChipsPanel"/>
+                            <!-- Brief Input (Unified CornerRadius=6) -->
+                            <Grid Margin="1,0,1,6">
+                                <TextBlock Text="设计指令" FontSize="12" FontWeight="Medium" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                    <Button x:Name="RefreshFlatPreviewBtn"
+                                            Style="{DynamicResource InspectorToolbarButton}"
+                                            Height="22"
+                                            Padding="6,0"
+                                            FontSize="11"
+                                            Content="刷新排版"
+                                            Margin="0,0,2,0"
+                                            ToolTip="按当前文案刷新 2D 排版预览"/>
+                                    <Button x:Name="ClearBriefPromptBtn"
+                                            Style="{DynamicResource InspectorToolbarButton}"
+                                            Height="22"
+                                            Padding="6,0"
+                                            FontSize="11"
+                                            Content="清空"/>
                                 </StackPanel>
-                            </Border>
-
-                            <!-- 2. Product Category Chips -->
-                            <Grid Margin="2,0,2,6">
-                                <TextBlock Text="产品品类" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center"/>
-                                <Button x:Name="FillCategorySampleBtn"
-                                        Style="{DynamicResource GhostButtonCompact}"
-                                        Height="24"
-                                        Padding="8,0"
-                                        Content="填充参考文案"
-                                        HorizontalAlignment="Right"
-                                        ToolTip="按当前选中品类自动填充商业参考文案与默认认证图标"/>
                             </Grid>
-                            <WrapPanel x:Name="CategoryChipsPanel" Margin="0,0,0,8"/>
+                            <Grid>
+                                <TextBox x:Name="BriefPromptBox"
+                                         Style="{DynamicResource InspectorMultilineTextBox}"
+                                         Height="88"
+                                         AcceptsReturn="True"
+                                         TextWrapping="Wrap"
+                                         VerticalScrollBarVisibility="Auto"/>
+                                <TextBlock x:Name="BriefPromptPlaceholder"
+                                           Text="描述风格、色调、材质与视觉焦点…"
+                                           FontSize="12"
+                                           Foreground="{DynamicResource PlaceholderBrush}"
+                                           Margin="12,9,12,0"
+                                           VerticalAlignment="Top"
+                                           TextWrapping="Wrap"
+                                           IsHitTestVisible="False"/>
+                            </Grid>
 
-                            <!-- 3. Product Copy Fields -->
-                            <TextBlock Text="产品名称" Style="{DynamicResource FieldLabelText}" Margin="2,0,0,4"/>
-                            <TextBox x:Name="ProductNameBox" Height="32" Margin="0,0,0,8" ToolTip="包装主标题产品名"/>
+                            <Rectangle Style="{DynamicResource HairlineHorizontal}" Margin="0,14,0,14"/>
+
+                            <!-- Core Copy (ALL inputs unified CornerRadius=6) -->
+                            <TextBlock Text="核心文案" FontSize="12" FontWeight="Medium" Foreground="{DynamicResource TextSecondaryBrush}" Margin="1,0,0,8"/>
+
+                            <Grid Margin="0,0,0,8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="42"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="品类" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center"/>
+                                <ComboBox x:Name="CategoryCombo" Grid.Column="1" Style="{DynamicResource InspectorComboBox}"/>
+                            </Grid>
 
                             <Grid Margin="0,0,0,8">
                                 <Grid.ColumnDefinitions>
@@ -472,353 +491,594 @@
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
                                 <StackPanel Grid.Column="0">
-                                    <TextBlock Text="型号 / SKU" Style="{DynamicResource FieldLabelText}" Margin="2,0,0,4"/>
-                                    <TextBox x:Name="ModelCodeBox" Height="32" ToolTip="例如 AP-520 / VS-X1 PRO"/>
+                                    <TextBlock Text="品牌" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" Margin="1,0,0,4"/>
+                                    <TextBox x:Name="BrandNameBox" Style="{DynamicResource InspectorTextBox}"/>
                                 </StackPanel>
                                 <StackPanel Grid.Column="2">
-                                    <TextBlock Text="品牌名称" Style="{DynamicResource FieldLabelText}" Margin="2,0,0,4"/>
-                                    <TextBox x:Name="BrandNameBox" Height="32" ToolTip="印于盒面左上角或顶盖的品牌标"/>
+                                    <TextBlock Text="产品名" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" Margin="1,0,0,4"/>
+                                    <TextBox x:Name="ProductNameBox" Style="{DynamicResource InspectorTextBox}"/>
                                 </StackPanel>
                             </Grid>
 
-                            <TextBlock Text="主标语 / 副标题" Style="{DynamicResource FieldLabelText}" Margin="2,0,0,4"/>
-                            <TextBox x:Name="TaglineBox" Height="32" Margin="0,0,0,8" ToolTip="突出产品核心定位的一句话标语"/>
+                            <TextBlock Text="副标题" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" Margin="1,0,0,4"/>
+                            <TextBox x:Name="TaglineBox" Style="{DynamicResource InspectorTextBox}" Margin="0,0,0,8"/>
 
-                            <TextBlock Text="核心卖点（每行一条）" Style="{DynamicResource FieldLabelText}" Margin="2,0,0,4"/>
-                            <TextBox x:Name="SellingPointsBox"
-                                     Style="{DynamicResource MultilineTextBox}"
-                                     Height="74"
-                                     AcceptsReturn="True"
-                                     TextWrapping="Wrap"
-                                     VerticalScrollBarVisibility="Auto"
-                                     Margin="0,0,0,8"/>
+                            <!-- Collapsible Secondary Copy -->
+                            <Button x:Name="ToggleMoreCopyBtn"
+                                    Style="{DynamicResource InspectorToolbarButton}"
+                                    Height="26"
+                                    Padding="4,0"
+                                    HorizontalAlignment="Stretch"
+                                    HorizontalContentAlignment="Stretch">
+                                <Grid>
+                                    <TextBlock Text="更多文案" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+                                    <TextBlock x:Name="MoreCopyToggleLabel" Text="展开" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                </Grid>
+                            </Button>
 
-                            <TextBlock Text="底部规格与参数" Style="{DynamicResource FieldLabelText}" Margin="2,0,0,4"/>
-                            <TextBox x:Name="SpecSummaryBox"
-                                     Style="{DynamicResource MultilineTextBox}"
-                                     Height="48"
-                                     AcceptsReturn="True"
-                                     TextWrapping="Wrap"
-                                     VerticalScrollBarVisibility="Auto"
-                                     Margin="0,0,0,10"/>
+                            <StackPanel x:Name="MoreCopyPanel" Visibility="Collapsed" Margin="0,6,0,0">
+                                <TextBlock Text="型号" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" Margin="1,0,0,4"/>
+                                <TextBox x:Name="ModelCodeBox" Style="{DynamicResource InspectorTextBox}" Margin="0,0,0,8"/>
 
-                            <Rectangle Style="{DynamicResource HairlineHorizontal}" Margin="0,2,0,10"/>
+                                <TextBlock Text="卖点" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" Margin="1,0,0,4"/>
+                                <TextBox x:Name="SellingPointsBox"
+                                         Style="{DynamicResource InspectorMultilineTextBox}"
+                                         Height="68"
+                                         AcceptsReturn="True"
+                                         TextWrapping="Wrap"
+                                         VerticalScrollBarVisibility="Auto"
+                                         Margin="0,0,0,8"/>
 
-                            <!-- 4. Interactive Vector Certification Icon Library Picker (16 Authentic Icons + 5 Regional Presets) -->
-                            <Border Style="{DynamicResource SubtleCardBorder}" Padding="10,9" Margin="0,0,0,10">
+                                <TextBlock Text="规格" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" Margin="1,0,0,4"/>
+                                <TextBox x:Name="SpecSummaryBox"
+                                         Style="{DynamicResource InspectorMultilineTextBox}"
+                                         Height="52"
+                                         AcceptsReturn="True"
+                                         TextWrapping="Wrap"
+                                         VerticalScrollBarVisibility="Auto"/>
+                            </StackPanel>
+
+                            <Rectangle Style="{DynamicResource HairlineHorizontal}" Margin="0,14,0,14"/>
+
+                            <!-- Certifications & Barcode -->
+                            <Grid Margin="1,0,1,6">
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Text="认证与条码" FontSize="12" FontWeight="Medium" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+                                    <TextBlock x:Name="CertSelectedCountText" Text="0" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                    <Button x:Name="ClearCertsBtn"
+                                            Style="{DynamicResource InspectorToolbarButton}"
+                                            Height="22"
+                                            Padding="6,0"
+                                            FontSize="11"
+                                            Content="清空"
+                                            Margin="0,0,2,0"/>
+                                    <Button x:Name="ToggleCertGridBtn"
+                                            Style="{DynamicResource InspectorToolbarButton}"
+                                            Height="22"
+                                            Padding="6,0"
+                                            FontSize="11"
+                                            Content="选择"/>
+                                </StackPanel>
+                            </Grid>
+
+                            <WrapPanel x:Name="CertActivePillsPanel" Margin="0,0,0,6"/>
+
+                            <Border x:Name="CertPickerDrawer"
+                                    Visibility="Collapsed"
+                                    Background="{DynamicResource SurfaceBg}"
+                                    BorderBrush="{DynamicResource BorderBrushSubtle}"
+                                    BorderThickness="1"
+                                    CornerRadius="{DynamicResource RadiusPanel}"
+                                    Padding="8"
+                                    Margin="0,2,0,8">
                                 <StackPanel>
-                                    <Grid Margin="0,0,0,6">
-                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                            <TextBlock Text="认证与包装标识图库" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center"/>
-                                            <TextBlock x:Name="CertSelectedCountText" Text="已选 0 项" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" Margin="6,0,0,0" VerticalAlignment="Center"/>
-                                        </StackPanel>
-                                        <Button x:Name="ClearCertsBtn"
-                                                Style="{DynamicResource GhostButtonCompact}"
-                                                Height="22"
-                                                Padding="7,0"
-                                                Content="清空"
-                                                HorizontalAlignment="Right"/>
-                                    </Grid>
-
-                                    <!-- Quick Regional Presets Row -->
                                     <WrapPanel x:Name="CertPresetChipsPanel" Margin="0,0,0,6"/>
-
-                                    <!-- 16 Vector Certification Icon Toggle Tiles -->
-                                    <WrapPanel x:Name="CertIconsGridPanel" Margin="0,2,0,2"/>
-
-                                    <TextBlock x:Name="CertSummaryText"
-                                               FontSize="11"
-                                               Foreground="{DynamicResource TextMutedBrush}"
-                                               TextWrapping="Wrap"
-                                               Margin="2,4,2,0"
-                                               Text="勾选的矢量标识将同步排入 2D 平面稿背面、1:1 毫米导出 SVG 及 AI 生图提示词"/>
+                                    <UniformGrid x:Name="CertIconsGridPanel" Columns="4"/>
                                 </StackPanel>
                             </Border>
 
-                            <!-- 5. Optional Soft Inspiration: Layout Archetype & Visual Style (Default = 跟随提示词（自由）) -->
-                            <Grid Margin="2,0,2,5">
-                                <TextBlock Text="排版结构灵感（可选）" FontSize="12.5" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center"/>
-                                <TextBlock Text="默认跟随提示词" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
-                            </Grid>
-                            <WrapPanel x:Name="LayoutTemplateChipsPanel" Margin="0,0,0,4"/>
-                            <TextBlock x:Name="LayoutTemplateDescText"
-                                       FontSize="11"
-                                       Foreground="{DynamicResource TextMutedBrush}"
-                                       TextWrapping="Wrap"
-                                       Margin="2,0,2,10"/>
+                            <CheckBox x:Name="IncludeBarcodeToggle"
+                                      Style="{DynamicResource ToggleSwitchRight}"
+                                      Content="条码"
+                                      IsChecked="True"
+                                      FontSize="12"
+                                      Margin="1,4,1,0"/>
 
-                            <TextBlock Text="视觉氛围灵感（可选）" FontSize="12.5" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}" Margin="2,0,0,5"/>
-                            <ComboBox x:Name="VisualStyleCombo" Height="32" Margin="0,0,0,4"/>
-                            <TextBlock x:Name="VisualStyleDescText"
-                                       FontSize="11"
-                                       Foreground="{DynamicResource TextMutedBrush}"
-                                       TextWrapping="Wrap"
-                                       Margin="2,0,2,8"/>
+                            <Rectangle Style="{DynamicResource HairlineHorizontal}" Margin="0,14,0,10"/>
 
-                            <!-- Optional Color Theme Swatches + Editable Hex -->
-                            <Grid Margin="2,0,2,4">
-                                <TextBlock Text="可选配色覆盖（留空则跟随提示词）" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center"/>
-                                <Button x:Name="ClearColorsBtn"
-                                        Style="{DynamicResource GhostButtonCompact}"
-                                        Height="20"
-                                        Padding="6,0"
-                                        Content="清空配色"
-                                        HorizontalAlignment="Right"/>
-                            </Grid>
-                            <WrapPanel x:Name="ColorSwatchesPanel" Margin="0,0,0,8"/>
+                            <!-- Collapsible Style & Color -->
+                            <Button x:Name="ToggleStyleSectionBtn"
+                                    Style="{DynamicResource InspectorToolbarButton}"
+                                    Height="26"
+                                    Padding="4,0"
+                                    HorizontalAlignment="Stretch"
+                                    HorizontalContentAlignment="Stretch">
+                                <Grid>
+                                    <TextBlock Text="风格配色" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+                                    <TextBlock x:Name="StyleSectionToggleLabel" Text="展开" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                </Grid>
+                            </Button>
 
-                            <Grid Margin="0,0,0,10">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="8"/>
-                                    <ColumnDefinition Width="*"/>
-                                </Grid.ColumnDefinitions>
-                                <StackPanel Grid.Column="0">
-                                    <StackPanel Orientation="Horizontal" Margin="2,0,0,4">
-                                        <Border x:Name="PrimaryColorPreview"
-                                                Width="12"
-                                                Height="12"
-                                                CornerRadius="0"
-                                                BorderBrush="{DynamicResource BorderBrushStrong}"
-                                                BorderThickness="1"
-                                                Margin="0,0,5,0"
-                                                VerticalAlignment="Center"/>
-                                        <TextBlock Text="主背景色 Hex" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+                            <StackPanel x:Name="StyleSectionPanel" Visibility="Collapsed" Margin="0,8,0,0">
+                                <Grid Margin="0,0,0,8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="8"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="版式" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" Margin="1,0,0,4"/>
+                                        <ComboBox x:Name="LayoutTemplateCombo" Style="{DynamicResource InspectorComboBox}"/>
                                     </StackPanel>
-                                    <TextBox x:Name="PrimaryColorBox" Height="30" MaxLength="9" ToolTip="留空由提示词自由发挥，或输入如 #F5F7FA"/>
-                                </StackPanel>
-                                <StackPanel Grid.Column="2">
-                                    <StackPanel Orientation="Horizontal" Margin="2,0,0,4">
-                                        <Border x:Name="AccentColorPreview"
-                                                Width="12"
-                                                Height="12"
-                                                CornerRadius="0"
-                                                BorderBrush="{DynamicResource BorderBrushStrong}"
-                                                BorderThickness="1"
-                                                Margin="0,0,5,0"
-                                                VerticalAlignment="Center"/>
-                                        <TextBlock Text="点缀强调色 Hex" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock Text="风格" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" Margin="1,0,0,4"/>
+                                        <ComboBox x:Name="VisualStyleCombo" Style="{DynamicResource InspectorComboBox}"/>
                                     </StackPanel>
-                                    <TextBox x:Name="AccentColorBox" Height="30" MaxLength="9" ToolTip="留空由提示词自由发挥，或输入如 #2563EB"/>
-                                </StackPanel>
-                            </Grid>
+                                </Grid>
 
-                            <Grid Margin="0,2,0,0">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="8"/>
-                                    <ColumnDefinition Width="Auto"/>
-                                </Grid.ColumnDefinitions>
-                                <Button x:Name="RefreshFlatPreviewBtn"
-                                        Grid.Column="0"
-                                        Style="{DynamicResource SecondaryButton}"
-                                        Height="32"
-                                        Content="刷新平面预览"
-                                        ToolTip="零 API 费用，以多光标协同绘制动效刷新 2D 刀线平面排版"/>
-                                <Button x:Name="SaveDefaultsBtn"
-                                        Grid.Column="2"
-                                        Style="{DynamicResource GhostButtonCompact}"
-                                        Height="32"
-                                        Padding="10,0"
-                                        Content="设为默认"
-                                        ToolTip="将当前品类/认证/排版与生成默认保存给新建任务"/>
-                            </Grid>
+                                <Grid Margin="1,2,1,6">
+                                    <TextBlock Text="色板" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center"/>
+                                    <Button x:Name="ClearColorsBtn"
+                                            Style="{DynamicResource InspectorToolbarButton}"
+                                            Height="20"
+                                            Padding="6,0"
+                                            FontSize="11"
+                                            Content="重置"
+                                            HorizontalAlignment="Right"/>
+                                </Grid>
+                                <WrapPanel x:Name="ColorSwatchesPanel" Margin="0,0,0,8"/>
+
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="8"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0">
+                                        <StackPanel Orientation="Horizontal" Margin="1,0,0,4">
+                                            <Border x:Name="PrimaryColorPreview"
+                                                    Width="10"
+                                                    Height="10"
+                                                    CornerRadius="0"
+                                                    BorderBrush="{DynamicResource BorderBrushStrong}"
+                                                    BorderThickness="1"
+                                                    Margin="0,0,5,0"
+                                                    VerticalAlignment="Center"/>
+                                            <TextBlock Text="主色" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                        <TextBox x:Name="PrimaryColorBox" Style="{DynamicResource InspectorTextBox}" MaxLength="9"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2">
+                                        <StackPanel Orientation="Horizontal" Margin="1,0,0,4">
+                                            <Border x:Name="AccentColorPreview"
+                                                    Width="10"
+                                                    Height="10"
+                                                    CornerRadius="0"
+                                                    BorderBrush="{DynamicResource BorderBrushStrong}"
+                                                    BorderThickness="1"
+                                                    Margin="0,0,5,0"
+                                                    VerticalAlignment="Center"/>
+                                            <TextBlock Text="点缀" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                        <TextBox x:Name="AccentColorBox" Style="{DynamicResource InspectorTextBox}" MaxLength="9"/>
+                                    </StackPanel>
+                                </Grid>
+                            </StackPanel>
                         </StackPanel>
 
-                        <!-- ==================== TAB 2: 参考图 ==================== -->
+                        <!-- ==================== TAB 2: 素材 (No duplicate 刀线结构 block!) ==================== -->
                         <StackPanel x:Name="PanelRefs" Visibility="Collapsed">
-                            <!-- Auto-Attach Dieline Blueprint Card -->
-                            <Border Style="{DynamicResource SubtleCardBorder}" Padding="11,10" Margin="0,0,0,10">
-                                <StackPanel>
-                                    <CheckBox x:Name="AttachDielineRefToggle"
-                                              Style="{DynamicResource ToggleSwitchRight}"
-                                              Content="自动附带当前刀线结构图作为参考"
-                                              IsChecked="True"
-                                              FontSize="12.5"
-                                              ToolTip="AI 生图时将当前同步的刀线白底结构图一并发送，大幅提升盒型与比例还原度"/>
-                                    <Grid x:Name="DielineBlueprintPreviewRow" Margin="0,8,0,0">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="Auto"/>
-                                            <ColumnDefinition Width="*"/>
-                                            <ColumnDefinition Width="Auto"/>
-                                        </Grid.ColumnDefinitions>
-                                        <Border x:Name="DielineBlueprintThumbFrame"
-                                                Grid.Column="0"
-                                                Width="60"
-                                                Height="42"
-                                                CornerRadius="0"
-                                                Background="{DynamicResource CanvasPaperBg}"
-                                                BorderBrush="{DynamicResource BorderBrushSubtle}"
-                                                BorderThickness="1"
-                                                Margin="0,0,8,0">
-                                            <Image x:Name="DielineBlueprintThumb"
-                                                   Stretch="Uniform"
-                                                   RenderOptions.BitmapScalingMode="HighQuality"/>
-                                        </Border>
-                                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                            <TextBlock x:Name="DielineRefTitle" Text="未同步刀线结构图" FontSize="12" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                                            <TextBlock x:Name="DielineRefMeta" Text="点击右侧同步按钮获取刀线蓝图" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" TextWrapping="Wrap" Margin="0,2,0,0"/>
-                                        </StackPanel>
-                                        <Button x:Name="RefSyncDielineBtn"
-                                                Grid.Column="2"
-                                                Style="{DynamicResource GhostButtonCompact}"
-                                                Height="26"
-                                                Padding="8,0"
-                                                Content="同步"
-                                                VerticalAlignment="Center"/>
-                                    </Grid>
-                                </StackPanel>
-                            </Border>
 
-                            <!-- Card 1: Product Photos (Multiple) -->
+                            <!-- Product Photo Header -->
+                            <Grid Margin="1,0,1,6">
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Text="产品图" FontSize="12" FontWeight="Medium" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+                                    <TextBlock x:Name="ProductPhotoCountText" Text="0" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                                </StackPanel>
+                                <Button x:Name="AddProductPhotoBtn"
+                                        Style="{DynamicResource InspectorToolbarButton}"
+                                        Height="24"
+                                        Padding="8,0"
+                                        FontSize="11.5"
+                                        Background="{DynamicResource SurfaceBg}"
+                                        BorderBrush="{DynamicResource BorderBrushSubtle}"
+                                        BorderThickness="1"
+                                        Content="上传"
+                                        HorizontalAlignment="Right"/>
+                            </Grid>
+
+                            <!-- Product Photo Drop Zone / List -->
                             <Border x:Name="ProductPhotoDropCard"
-                                    Style="{DynamicResource SubtleCardBorder}"
                                     AllowDrop="True"
-                                    Padding="11,10"
-                                    Margin="0,0,0,10">
+                                    Background="{DynamicResource SurfaceBg}"
+                                    BorderBrush="{DynamicResource BorderBrushSubtle}"
+                                    BorderThickness="1"
+                                    CornerRadius="{DynamicResource RadiusPanel}"
+                                    Padding="8"
+                                    Margin="0,0,0,8">
                                 <StackPanel>
-                                    <Grid Margin="0,0,0,6">
-                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                            <TextBlock Text="产品实拍图" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center"/>
-                                            <TextBlock x:Name="ProductPhotoCountText" Text="0 张" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" Margin="6,0,0,0" VerticalAlignment="Center"/>
-                                        </StackPanel>
-                                        <Button x:Name="AddProductPhotoBtn"
-                                                Style="{DynamicResource SecondaryButtonCompact}"
-                                                Height="26"
-                                                Padding="10,0"
-                                                Content="添加图片"
-                                                HorizontalAlignment="Right"/>
-                                    </Grid>
-                                    <TextBlock Text="支持多选或直接拖入 PNG/JPG/WEBP（自动用于 2D 正面贴图与 AI 生图主体）"
-                                               FontSize="11"
+                                    <TextBlock x:Name="ProductPhotoEmptyHint"
+                                               Text="拖入或上传产品图"
+                                               FontSize="11.5"
                                                Foreground="{DynamicResource TextMutedBrush}"
-                                               TextWrapping="Wrap"
-                                               Margin="0,0,0,6"/>
+                                               HorizontalAlignment="Center"
+                                               Margin="0,10"/>
                                     <StackPanel x:Name="ProductPhotoListPanel"/>
                                 </StackPanel>
                             </Border>
 
-                            <!-- Card 2: Brand Logo -->
-                            <Border x:Name="LogoDropCard"
-                                    Style="{DynamicResource SubtleCardBorder}"
-                                    AllowDrop="True"
-                                    Padding="11,10"
-                                    Margin="0,0,0,10">
+                            <!-- Studio-Matted Transparency Checkerboard Preview + Before/After Toggle -->
+                            <Border x:Name="RetouchCompareCard"
+                                    Visibility="Collapsed"
+                                    Background="{DynamicResource SurfaceBg}"
+                                    BorderBrush="{DynamicResource BorderBrushSubtle}"
+                                    BorderThickness="1"
+                                    CornerRadius="{DynamicResource RadiusPanel}"
+                                    Padding="8"
+                                    Margin="0,0,0,8">
                                 <StackPanel>
-                                    <Grid Margin="0,0,0,6">
+                                    <Grid Margin="0,0,0,7">
                                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                            <TextBlock Text="品牌 Logo" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center"/>
-                                            <TextBlock x:Name="LogoCountText" Text="0 张" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                                            <Border x:Name="RetouchStatusBadge"
+                                                    Visibility="Collapsed"
+                                                    Background="{DynamicResource SuccessSoftBrush}"
+                                                    BorderBrush="{DynamicResource SuccessBorderBrush}"
+                                                    BorderThickness="1"
+                                                    CornerRadius="{DynamicResource RadiusField}"
+                                                    Padding="6,1"
+                                                    Margin="0,0,6,0"
+                                                    VerticalAlignment="Center">
+                                                <TextBlock x:Name="RetouchStatusBadgeText"
+                                                           Text="已精修"
+                                                           FontSize="10.5"
+                                                           FontWeight="Medium"
+                                                           Foreground="{DynamicResource SuccessBrush}"
+                                                           VerticalAlignment="Center"/>
+                                            </Border>
+                                            <TextBlock x:Name="RetouchCompareMeta"
+                                                       Text=""
+                                                       FontSize="11"
+                                                       Foreground="{DynamicResource TextMutedBrush}"
+                                                       VerticalAlignment="Center"/>
                                         </StackPanel>
-                                        <Button x:Name="AddLogoBtn"
-                                                Style="{DynamicResource SecondaryButtonCompact}"
-                                                Height="26"
-                                                Padding="10,0"
-                                                Content="上传 Logo"
-                                                HorizontalAlignment="Right"/>
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                            <Border Style="{DynamicResource SegmentedTrack}" MinHeight="24" VerticalAlignment="Center">
+                                                <UniformGrid Columns="2">
+                                                    <RadioButton x:Name="RetouchShowAfterBtn"
+                                                                 Style="{DynamicResource SegmentedItem}"
+                                                                 Content="精修"
+                                                                 IsChecked="True"
+                                                                 MinHeight="20"
+                                                                 Padding="8,1"
+                                                                 FontSize="11"
+                                                                 GroupName="PackRetouchCompare"/>
+                                                    <RadioButton x:Name="RetouchShowBeforeBtn"
+                                                                 Style="{DynamicResource SegmentedItem}"
+                                                                 Content="原图"
+                                                                 MinHeight="20"
+                                                                 Padding="8,1"
+                                                                 FontSize="11"
+                                                                 GroupName="PackRetouchCompare"/>
+                                                </UniformGrid>
+                                            </Border>
+                                            <Button x:Name="ClearRetouchBtn"
+                                                    Style="{DynamicResource InspectorToolbarButton}"
+                                                    Width="22"
+                                                    Height="22"
+                                                    Padding="0"
+                                                    Margin="4,0,0,0"
+                                                    VerticalAlignment="Center"
+                                                    ToolTip="清除精修图"/>
+                                        </StackPanel>
                                     </Grid>
-                                    <TextBlock Text="推荐透明底 PNG；将印制于包装正面品牌位与顶盖"
-                                               FontSize="11"
+
+                                    <!-- Studio-Matted Frame with Subtle Checkerboard Backdrop (Cleanly showcases alpha transparency!) -->
+                                    <Border x:Name="RetouchStudioMatFrame"
+                                            CornerRadius="{DynamicResource RadiusPanel}"
+                                            Height="152"
+                                            BorderBrush="{DynamicResource BorderBrushSubtle}"
+                                            BorderThickness="1"
+                                            Padding="10"
+                                            ClipToBounds="True">
+                                        <Image x:Name="RetouchCompareImage"
+                                               Stretch="Uniform"
+                                               RenderOptions.BitmapScalingMode="HighQuality"/>
+                                    </Border>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Single Clean Retouch CTA -->
+                            <Button x:Name="RetouchProductBtn"
+                                    Style="{DynamicResource InspectorToolbarButton}"
+                                    Height="30"
+                                    Background="{DynamicResource SecondaryBtnBg}"
+                                    BorderBrush="{DynamicResource BorderBrushSubtle}"
+                                    BorderThickness="1"
+                                    HorizontalAlignment="Stretch"
+                                    Margin="0,0,0,2">
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
+                                    <ContentControl x:Name="RetouchProductIcon" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                                    <TextBlock x:Name="RetouchProductLabel" Text="精修产品图" FontSize="12" FontWeight="Medium" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+
+                            <Rectangle Style="{DynamicResource HairlineHorizontal}" Margin="0,14,0,14"/>
+
+                            <!-- Brand Logo (Compact) -->
+                            <Grid Margin="1,0,1,6">
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Text="品牌 Logo" FontSize="12" FontWeight="Medium" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+                                    <TextBlock x:Name="LogoCountText" Text="0" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                                </StackPanel>
+                                <Button x:Name="AddLogoBtn"
+                                        Style="{DynamicResource InspectorToolbarButton}"
+                                        Height="24"
+                                        Padding="8,0"
+                                        FontSize="11.5"
+                                        Background="{DynamicResource SurfaceBg}"
+                                        BorderBrush="{DynamicResource BorderBrushSubtle}"
+                                        BorderThickness="1"
+                                        Content="上传"
+                                        HorizontalAlignment="Right"/>
+                            </Grid>
+                            <Border x:Name="LogoDropCard"
+                                    AllowDrop="True"
+                                    Background="{DynamicResource SurfaceBg}"
+                                    BorderBrush="{DynamicResource BorderBrushSubtle}"
+                                    BorderThickness="1"
+                                    CornerRadius="{DynamicResource RadiusPanel}"
+                                    Padding="8">
+                                <StackPanel>
+                                    <TextBlock x:Name="LogoEmptyHint"
+                                               Text="拖入或上传 Logo"
+                                               FontSize="11.5"
                                                Foreground="{DynamicResource TextMutedBrush}"
-                                               TextWrapping="Wrap"
-                                               Margin="0,0,0,6"/>
+                                               HorizontalAlignment="Center"
+                                               Margin="0,8"/>
                                     <StackPanel x:Name="LogoListPanel"/>
                                 </StackPanel>
                             </Border>
 
-                            <!-- Card 3: Style Reference -->
+                            <Rectangle Style="{DynamicResource HairlineHorizontal}" Margin="0,14,0,14"/>
+
+                            <!-- Style References (Compact Grid) -->
+                            <Grid Margin="1,0,1,6">
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Text="风格参考" FontSize="12" FontWeight="Medium" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+                                    <TextBlock x:Name="StyleRefCountText" Text="0" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                                </StackPanel>
+                                <Button x:Name="AddStyleRefBtn"
+                                        Style="{DynamicResource InspectorToolbarButton}"
+                                        Height="24"
+                                        Padding="8,0"
+                                        FontSize="11.5"
+                                        Background="{DynamicResource SurfaceBg}"
+                                        BorderBrush="{DynamicResource BorderBrushSubtle}"
+                                        BorderThickness="1"
+                                        Content="添加"
+                                        HorizontalAlignment="Right"/>
+                            </Grid>
                             <Border x:Name="StyleRefDropCard"
-                                    Style="{DynamicResource SubtleCardBorder}"
                                     AllowDrop="True"
-                                    Padding="11,10"
-                                    Margin="0,0,0,10">
+                                    Background="{DynamicResource SurfaceBg}"
+                                    BorderBrush="{DynamicResource BorderBrushSubtle}"
+                                    BorderThickness="1"
+                                    CornerRadius="{DynamicResource RadiusPanel}"
+                                    Padding="8"
+                                    Margin="0,0,0,8">
                                 <StackPanel>
-                                    <Grid Margin="0,0,0,6">
-                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                            <TextBlock Text="风格参考图" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center"/>
-                                            <TextBlock x:Name="StyleRefCountText" Text="0 张" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" Margin="6,0,0,0" VerticalAlignment="Center"/>
-                                        </StackPanel>
-                                        <Button x:Name="AddStyleRefBtn"
-                                                Style="{DynamicResource SecondaryButtonCompact}"
-                                                Height="26"
-                                                Padding="10,0"
-                                                Content="添加参考"
-                                                HorizontalAlignment="Right"/>
-                                    </Grid>
-                                    <TextBlock Text="参考其配色、光影、材质与排版语言（不直接复制无关文字）"
-                                               FontSize="11"
+                                    <TextBlock x:Name="StyleRefEmptyHint"
+                                               Text="拖入参考图"
+                                               FontSize="11.5"
                                                Foreground="{DynamicResource TextMutedBrush}"
-                                               TextWrapping="Wrap"
-                                               Margin="0,0,0,6"/>
-                                    <StackPanel x:Name="StyleRefListPanel"/>
+                                               HorizontalAlignment="Center"
+                                               Margin="0,8"/>
+                                    <WrapPanel x:Name="StyleRefListPanel"/>
                                 </StackPanel>
                             </Border>
 
                             <Button x:Name="ClearAllRefsBtn"
-                                    Style="{DynamicResource GhostButtonCompact}"
-                                    Height="28"
-                                    Content="清空全部参考图"
+                                    Style="{DynamicResource InspectorToolbarButton}"
+                                    Height="24"
+                                    Padding="8,0"
+                                    FontSize="11.5"
+                                    Content="清空素材"
                                     HorizontalAlignment="Right"/>
                         </StackPanel>
 
-                        <!-- ==================== TAB 3: 生成（默认 2D 刀线平面设计稿，统一接入 设置 → AI → 生图 API） ==================== -->
+                        <!-- ==================== TAB 3: 生成 (Zero duplicates, quiet model row + connected vertical stepper!) ==================== -->
                         <StackPanel x:Name="PanelGenerate" Visibility="Collapsed">
-                            <!-- Compact API Status Banner (1-click opens unified 设置 → AI → 生图 API) -->
+
+                            <!-- Ultra-Clean Model & Engine Row (Preserves ApiStatusBanner / GenApiStatusTitle / OpenImageApiSettingsBtn contract) -->
                             <Border x:Name="ApiStatusBanner"
-                                    Background="{DynamicResource WarningSoftBrush}"
-                                    BorderBrush="{DynamicResource WarningBorderBrush}"
+                                    Background="Transparent"
+                                    BorderThickness="0"
+                                    Margin="0,0,0,4">
+                                <StackPanel>
+                                    <Grid Margin="1,0,0,6">
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <Ellipse x:Name="EngineStatusDot"
+                                                     Width="6"
+                                                     Height="6"
+                                                     Fill="{DynamicResource WarningBrush}"
+                                                     Margin="0,0,6,0"
+                                                     VerticalAlignment="Center"/>
+                                            <TextBlock Text="生图模型"
+                                                       FontSize="12"
+                                                       FontWeight="Medium"
+                                                       Foreground="{DynamicResource TextSecondaryBrush}"
+                                                       VerticalAlignment="Center"/>
+                                            <TextBlock x:Name="GenApiStatusTitle"
+                                                       Text="未配置"
+                                                       FontSize="11"
+                                                       Foreground="{DynamicResource TextMutedBrush}"
+                                                       Margin="6,0,0,0"
+                                                       MaxWidth="150"
+                                                       TextTrimming="CharacterEllipsis"
+                                                       VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                        <Button x:Name="OpenImageApiSettingsBtn"
+                                                Style="{DynamicResource InspectorToolbarButton}"
+                                                Height="22"
+                                                Padding="6,0"
+                                                FontSize="11"
+                                                HorizontalAlignment="Right"
+                                                VerticalAlignment="Center"
+                                                Content="前往设置配置"
+                                                ToolTip="配置中转站与图像引擎"/>
+                                    </Grid>
+
+                                    <ComboBox x:Name="RelayModelCombo"
+                                              Style="{DynamicResource InspectorComboBox}"/>
+                                </StackPanel>
+                            </Border>
+
+                            <Rectangle Style="{DynamicResource HairlineHorizontal}" Margin="0,12,0,12"/>
+
+                            <!-- Sleek Connected Vertical 3-Step Pipeline Stepper (Echoing Left AI Timeline!) -->
+                            <TextBlock Text="生成流程" FontSize="12" FontWeight="Medium" Foreground="{DynamicResource TextSecondaryBrush}" Margin="1,0,0,8"/>
+
+                            <Border Background="{DynamicResource SurfaceBg}"
+                                    BorderBrush="{DynamicResource BorderBrushSubtle}"
                                     BorderThickness="1"
-                                    CornerRadius="{DynamicResource RadiusInner}"
-                                    Padding="10,9"
-                                    Margin="0,0,0,12">
+                                    CornerRadius="{DynamicResource RadiusPanel}"
+                                    Padding="10,8">
                                 <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="Auto"/>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                    </Grid.ColumnDefinitions>
-                                    <Border x:Name="GenApiStatusIcon" Width="16" Height="16" Margin="0,1,8,0" VerticalAlignment="Top"/>
-                                    <StackPanel Grid.Column="1">
-                                        <TextBlock x:Name="GenApiStatusTitle"
-                                                   Text="未配置生图 API Key"
-                                                   FontSize="12.5"
-                                                   FontWeight="Medium"
-                                                   Foreground="{DynamicResource TextPrimaryBrush}"
-                                                   TextWrapping="Wrap"/>
-                                        <TextBlock x:Name="GenApiStatusDetail"
-                                                   Text="离线 2D 排版仍可正常使用 · 可在「设置 → AI → 生图 API」配置中转站与自定义模型"
-                                                   FontSize="11.5"
-                                                   Foreground="{DynamicResource TextSecondaryBrush}"
-                                                   TextWrapping="Wrap"
-                                                   Margin="0,2,0,0"/>
+                                    <!-- Continuous 1px Vertical Hairline Rail -->
+                                    <Rectangle Width="1"
+                                               Fill="{DynamicResource DividerBrush}"
+                                               HorizontalAlignment="Left"
+                                               VerticalAlignment="Stretch"
+                                               Margin="9.5,14,0,14"/>
+
+                                    <StackPanel>
+                                        <!-- Step 1: 产品图精修 -->
+                                        <Grid MinHeight="38">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="20"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Border x:Name="Step1Dot"
+                                                    Grid.Column="0"
+                                                    Width="18"
+                                                    Height="18"
+                                                    CornerRadius="{DynamicResource RadiusPanel}"
+                                                    Background="{DynamicResource DrawerSurfaceBg}"
+                                                    BorderBrush="{DynamicResource BorderBrushStrong}"
+                                                    BorderThickness="1"
+                                                    HorizontalAlignment="Center"
+                                                    VerticalAlignment="Center">
+                                                <TextBlock x:Name="Step1DotText" Text="1" FontSize="10.5" FontWeight="Medium" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Border>
+                                            <StackPanel Grid.Column="1" Margin="8,0,6,0" VerticalAlignment="Center">
+                                                <TextBlock Text="产品图精修" FontSize="12.5" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                                <TextBlock x:Name="Step1StatusText" Text="未上传" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" Margin="0,1,0,0"/>
+                                            </StackPanel>
+                                            <Button x:Name="Step1RunBtn"
+                                                    Grid.Column="2"
+                                                    Style="{DynamicResource InspectorToolbarButton}"
+                                                    Height="24"
+                                                    Padding="8,0"
+                                                    FontSize="11.5"
+                                                    Background="{DynamicResource DrawerSurfaceBg}"
+                                                    BorderBrush="{DynamicResource BorderBrushSubtle}"
+                                                    BorderThickness="1"
+                                                    Content="精修"
+                                                    VerticalAlignment="Center"/>
+                                        </Grid>
+
+                                        <Rectangle Style="{DynamicResource HairlineHorizontal}" Margin="28,6,0,6"/>
+
+                                        <!-- Step 2: 平面位图生成 -->
+                                        <Grid MinHeight="38">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="20"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Border x:Name="Step2Dot"
+                                                    Grid.Column="0"
+                                                    Width="18"
+                                                    Height="18"
+                                                    CornerRadius="{DynamicResource RadiusPanel}"
+                                                    Background="{DynamicResource DrawerSurfaceBg}"
+                                                    BorderBrush="{DynamicResource BorderBrushStrong}"
+                                                    BorderThickness="1"
+                                                    HorizontalAlignment="Center"
+                                                    VerticalAlignment="Center">
+                                                <TextBlock x:Name="Step2DotText" Text="2" FontSize="10.5" FontWeight="Medium" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Border>
+                                            <StackPanel Grid.Column="1" Margin="8,0,6,0" VerticalAlignment="Center">
+                                                <TextBlock Text="平面位图生成" FontSize="12.5" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                                <TextBlock x:Name="Step2StatusText" Text="待生成" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" Margin="0,1,0,0"/>
+                                            </StackPanel>
+                                            <Button x:Name="Step2RunBtn"
+                                                    Grid.Column="2"
+                                                    Style="{DynamicResource InspectorToolbarButton}"
+                                                    Height="24"
+                                                    Padding="8,0"
+                                                    FontSize="11.5"
+                                                    Background="{DynamicResource DrawerSurfaceBg}"
+                                                    BorderBrush="{DynamicResource BorderBrushSubtle}"
+                                                    BorderThickness="1"
+                                                    Content="生成"
+                                                    VerticalAlignment="Center"/>
+                                        </Grid>
+
+                                        <Rectangle Style="{DynamicResource HairlineHorizontal}" Margin="28,6,0,6"/>
+
+                                        <!-- Step 3: 排版优化转曲 -->
+                                        <Grid MinHeight="38">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="20"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Border x:Name="Step3Dot"
+                                                    Grid.Column="0"
+                                                    Width="18"
+                                                    Height="18"
+                                                    CornerRadius="{DynamicResource RadiusPanel}"
+                                                    Background="{DynamicResource DrawerSurfaceBg}"
+                                                    BorderBrush="{DynamicResource BorderBrushStrong}"
+                                                    BorderThickness="1"
+                                                    HorizontalAlignment="Center"
+                                                    VerticalAlignment="Center">
+                                                <TextBlock x:Name="Step3DotText" Text="3" FontSize="10.5" FontWeight="Medium" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Border>
+                                            <StackPanel Grid.Column="1" Margin="8,0,6,0" VerticalAlignment="Center">
+                                                <TextBlock Text="排版优化转曲" FontSize="12.5" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                                <TextBlock x:Name="Step3StatusText" Text="待优化" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" Margin="0,1,0,0"/>
+                                            </StackPanel>
+                                            <Button x:Name="Step3RunBtn"
+                                                    Grid.Column="2"
+                                                    Style="{DynamicResource InspectorToolbarButton}"
+                                                    Height="24"
+                                                    Padding="8,0"
+                                                    FontSize="11.5"
+                                                    Background="{DynamicResource DrawerSurfaceBg}"
+                                                    BorderBrush="{DynamicResource BorderBrushSubtle}"
+                                                    BorderThickness="1"
+                                                    Content="转曲"
+                                                    VerticalAlignment="Center"/>
+                                        </Grid>
                                     </StackPanel>
-                                    <Button x:Name="OpenImageApiSettingsBtn"
-                                            Grid.Column="2"
-                                            Style="{DynamicResource SecondaryButtonCompact}"
-                                            Height="26"
-                                            Padding="9,0"
-                                            Margin="8,0,0,0"
-                                            Content="前往设置配置"
-                                            VerticalAlignment="Center"/>
                                 </Grid>
                             </Border>
 
-                            <!-- Generation Mode: 刀线平面设计稿 (Default!) | 3D 预览 (Secondary) -->
-                            <TextBlock Text="生成模式" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}" Margin="2,0,0,6"/>
-                            <Border Style="{DynamicResource SegmentedTrack}" Margin="0,0,0,12">
-                                <UniformGrid Columns="2">
-                                    <RadioButton x:Name="GenModeFlatBtn" Style="{DynamicResource SegmentedItem}" Content="刀线平面设计稿" IsChecked="True" Padding="6,4" FontSize="12" GroupName="PackGenMode"/>
-                                    <RadioButton x:Name="GenMode3DBtn" Style="{DynamicResource SegmentedItem}" Content="3D 预览（次要）" Padding="6,4" FontSize="12" GroupName="PackGenMode"/>
-                                </UniformGrid>
-                            </Border>
+                            <Rectangle Style="{DynamicResource HairlineHorizontal}" Margin="0,12,0,12"/>
 
-                            <!-- Studio Angle (kept quietly secondary, hidden in default 2D flat mode) -->
-                            <StackPanel x:Name="AngleSection" Visibility="Collapsed" Margin="0,0,0,10">
-                                <TextBlock Text="3D 参考视角" Style="{DynamicResource FieldLabelText}" Margin="2,0,0,4"/>
-                                <ComboBox x:Name="RenderAngleCombo" Height="32"/>
+                            <!-- Compact Output Settings (No duplicate mode/export buttons!) -->
+                            <TextBlock Text="输出设置" FontSize="12" FontWeight="Medium" Foreground="{DynamicResource TextSecondaryBrush}" Margin="1,0,0,8"/>
+
+                            <StackPanel x:Name="AngleSection" Visibility="Collapsed" Margin="0,0,0,8">
+                                <TextBlock Text="3D 视角" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" Margin="1,0,0,4"/>
+                                <ComboBox x:Name="RenderAngleCombo" Style="{DynamicResource InspectorComboBox}"/>
                             </StackPanel>
 
-                            <!-- Aspect Ratio & Output Size -->
                             <Grid Margin="0,0,0,10">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*"/>
@@ -826,105 +1086,111 @@
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
                                 <StackPanel Grid.Column="0">
-                                    <TextBlock Text="画面比例" Style="{DynamicResource FieldLabelText}" Margin="2,0,0,4"/>
-                                    <ComboBox x:Name="AspectRatioCombo" Height="32"/>
+                                    <TextBlock Text="比例" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" Margin="1,0,0,4"/>
+                                    <ComboBox x:Name="AspectRatioCombo" Style="{DynamicResource InspectorComboBox}"/>
                                 </StackPanel>
                                 <StackPanel Grid.Column="2">
-                                    <TextBlock Text="输出分辨率" Style="{DynamicResource FieldLabelText}" Margin="2,0,0,4"/>
-                                    <ComboBox x:Name="OutputSizeCombo" Height="32"/>
+                                    <TextBlock Text="分辨率" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" Margin="1,0,0,4"/>
+                                    <ComboBox x:Name="OutputSizeCombo" Style="{DynamicResource InspectorComboBox}"/>
                                 </StackPanel>
                             </Grid>
 
-                            <!-- Variant Count 1-4 -->
-                            <Grid Margin="2,0,2,12">
+                            <Grid Margin="1,0,1,10">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="Auto"/>
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
-                                <TextBlock Text="生成张数" FontSize="12.5" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,12,0"/>
-                                <Border Grid.Column="1" Style="{DynamicResource SegmentedTrack}" HorizontalAlignment="Stretch" MinWidth="184">
+                                <TextBlock Text="张数" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                                <Border Grid.Column="1" Style="{DynamicResource SegmentedTrack}" MinHeight="28" HorizontalAlignment="Stretch">
                                     <UniformGrid Columns="4">
-                                        <RadioButton x:Name="Variant1Btn" Style="{DynamicResource SegmentedItem}" Content="1张" IsChecked="True" Padding="4,2" MinWidth="36" FontSize="11.5" GroupName="PackVariants"/>
-                                        <RadioButton x:Name="Variant2Btn" Style="{DynamicResource SegmentedItem}" Content="2张" Padding="4,2" MinWidth="36" FontSize="11.5" GroupName="PackVariants"/>
-                                        <RadioButton x:Name="Variant3Btn" Style="{DynamicResource SegmentedItem}" Content="3张" Padding="4,2" MinWidth="36" FontSize="11.5" GroupName="PackVariants"/>
-                                        <RadioButton x:Name="Variant4Btn" Style="{DynamicResource SegmentedItem}" Content="4张" Padding="4,2" MinWidth="36" FontSize="11.5" GroupName="PackVariants"/>
+                                        <RadioButton x:Name="Variant1Btn" Style="{DynamicResource SegmentedItem}" Content="1" IsChecked="True" MinHeight="24" Padding="4,1" FontSize="12" GroupName="PackVariants"/>
+                                        <RadioButton x:Name="Variant2Btn" Style="{DynamicResource SegmentedItem}" Content="2" MinHeight="24" Padding="4,1" FontSize="12" GroupName="PackVariants"/>
+                                        <RadioButton x:Name="Variant3Btn" Style="{DynamicResource SegmentedItem}" Content="3" MinHeight="24" Padding="4,1" FontSize="12" GroupName="PackVariants"/>
+                                        <RadioButton x:Name="Variant4Btn" Style="{DynamicResource SegmentedItem}" Content="4" MinHeight="24" Padding="4,1" FontSize="12" GroupName="PackVariants"/>
                                     </UniformGrid>
                                 </Border>
                             </Grid>
 
-                            <!-- Full Editable Prompt Preview -->
-                            <Grid Margin="2,0,2,6">
-                                <TextBlock Text="发送给生图模型的完整提示词" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center"/>
-                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                                    <Button x:Name="AutoBuildPromptBtn"
-                                            Style="{DynamicResource GhostButtonCompact}"
-                                            Height="24"
-                                            Padding="7,0"
-                                            Content="刷新预览"
-                                            ToolTip="将当前自由设计指令、刀线规格、参考图与勾选认证合并为最终提示词"/>
-                                </StackPanel>
-                            </Grid>
+                            <CheckBox x:Name="OutlineTextToggle"
+                                      Style="{DynamicResource ToggleSwitchRight}"
+                                      Content="文字转曲 (SVG)"
+                                      IsChecked="True"
+                                      FontSize="12"
+                                      Margin="1,2,1,8"/>
 
-                            <TextBox x:Name="PromptPreviewBox"
-                                     Style="{DynamicResource MultilineTextBox}"
-                                     Height="184"
-                                     AcceptsReturn="True"
-                                     TextWrapping="Wrap"
-                                     VerticalScrollBarVisibility="Auto"
-                                     FontSize="12"
-                                     Margin="0,0,0,8"/>
+                            <CheckBox x:Name="EmbedBitmapToggle"
+                                      Style="{DynamicResource ToggleSwitchRight}"
+                                      Content="嵌入高清位图"
+                                      IsChecked="True"
+                                      FontSize="12"
+                                      Margin="1,0,1,8"/>
 
-                            <TextBlock x:Name="GenPromptHintText"
-                                       Text="说明：你的自由设计提示词位于最高优先级，风格与排版灵感不会覆盖你的指令；生图期间画板将实时呈现 4 位 AI 设计师协同绘制动效。"
-                                       FontSize="11"
-                                       Foreground="{DynamicResource TextMutedBrush}"
-                                       TextWrapping="Wrap"/>
+                            <CheckBox x:Name="VectorizeMotifsToggle"
+                                      Style="{DynamicResource ToggleSwitchRight}"
+                                      Content="图形矢量化"
+                                      IsChecked="True"
+                                      FontSize="12"
+                                      Margin="1,0,1,8"/>
+
+                            <!-- Collapsible Full Prompt Preview -->
+                            <Button x:Name="TogglePromptPreviewBtn"
+                                    Style="{DynamicResource InspectorToolbarButton}"
+                                    Height="26"
+                                    Padding="4,0"
+                                    HorizontalAlignment="Stretch"
+                                    HorizontalContentAlignment="Stretch">
+                                <Grid>
+                                    <TextBlock Text="提示词预览" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+                                    <TextBlock x:Name="PromptPreviewToggleLabel" Text="展开" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                </Grid>
+                            </Button>
+
+                            <StackPanel x:Name="PromptPreviewPanel" Visibility="Collapsed" Margin="0,6,0,0">
+                                <Button x:Name="AutoBuildPromptBtn"
+                                        Style="{DynamicResource InspectorToolbarButton}"
+                                        Height="22"
+                                        Padding="6,0"
+                                        FontSize="11"
+                                        Content="重置"
+                                        HorizontalAlignment="Right"
+                                        Margin="0,0,0,4"/>
+                                <TextBox x:Name="PromptPreviewBox"
+                                         Style="{DynamicResource InspectorMultilineTextBox}"
+                                         Height="110"
+                                         AcceptsReturn="True"
+                                         TextWrapping="Wrap"
+                                         VerticalScrollBarVisibility="Auto"
+                                         FontSize="11.5"/>
+                            </StackPanel>
                         </StackPanel>
 
                     </StackPanel>
                 </ScrollViewer>
 
-                <!-- 3. Pinned Bottom Primary Generation Footer -->
-                <StackPanel Grid.Row="2" Margin="14,6,14,14">
-                    <Button x:Name="OutputDirCompactBtn"
-                            Style="{DynamicResource GhostButtonCompact}"
-                            Height="26"
-                            Padding="6,0"
-                            Margin="0,0,0,4"
-                            HorizontalAlignment="Stretch"
-                            HorizontalContentAlignment="Left">
-                        <Grid VerticalAlignment="Center">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto"/>
-                                <ColumnDefinition Width="*"/>
-                            </Grid.ColumnDefinitions>
-                            <ContentControl x:Name="OutputDirIcon" Grid.Column="0" Margin="0,0,7,0" VerticalAlignment="Center"/>
-                            <TextBlock x:Name="OutputDirLabel"
-                                       Grid.Column="1"
-                                       FontSize="11.5"
-                                       Foreground="{DynamicResource TextMutedBrush}"
-                                       TextTrimming="CharacterEllipsis"
-                                       VerticalAlignment="Center"/>
-                        </Grid>
-                    </Button>
+                <!-- 3. Ultra-Clean Pinned Footer (Zero raw filesystem paths!) -->
+                <Border Grid.Row="2"
+                        BorderBrush="{DynamicResource DividerBrush}"
+                        BorderThickness="0,1,0,0"
+                        Padding="14,10,14,14">
+                    <StackPanel>
+                        <TextBlock x:Name="FooterSummaryText"
+                                   FontSize="11"
+                                   Foreground="{DynamicResource TextMutedBrush}"
+                                   TextAlignment="Center"
+                                   TextTrimming="CharacterEllipsis"
+                                   Margin="2,0,2,8"/>
 
-                    <TextBlock x:Name="FooterSummaryText"
-                               FontSize="11.5"
-                               Foreground="{DynamicResource TextSecondaryBrush}"
-                               TextAlignment="Center"
-                               TextTrimming="CharacterEllipsis"
-                               Margin="2,0,2,6"/>
-
-                    <Button x:Name="GeneratePrimaryBtn"
-                            Style="{DynamicResource PrimaryButton}"
-                            Height="36"
-                            HorizontalAlignment="Stretch">
-                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
-                            <ContentControl x:Name="GeneratePrimaryIcon" Margin="0,0,7,0" VerticalAlignment="Center"/>
-                            <TextBlock x:Name="GeneratePrimaryLabel" Text="AI 生成刀线平面稿" FontSize="13.5" FontWeight="Medium" VerticalAlignment="Center"/>
-                        </StackPanel>
-                    </Button>
-                </StackPanel>
+                        <Button x:Name="GeneratePrimaryBtn"
+                                Style="{DynamicResource PrimaryButton}"
+                                Height="36"
+                                HorizontalAlignment="Stretch">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
+                                <ContentControl x:Name="GeneratePrimaryIcon" Margin="0,0,7,0" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="GeneratePrimaryLabel" Text="生成平面位图" FontSize="13.5" FontWeight="Medium" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </Border>
             </Grid>
         </Border>
     </Grid>

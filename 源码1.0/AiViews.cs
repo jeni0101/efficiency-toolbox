@@ -89,6 +89,7 @@ partial class Studio
     readonly Dictionary<string, FrameworkElement> entryWidgets = new Dictionary<string, FrameworkElement>();
     readonly HashSet<string> expandedThinkingIds = new HashSet<string>(StringComparer.Ordinal);
     readonly HashSet<string> expandedStepDetailIds = new HashSet<string>(StringComparer.Ordinal);
+    readonly Dictionary<string, string> resolvedQuickOptionEntries = new Dictionary<string, string>(StringComparer.Ordinal);
     readonly List<ResponsiveMarkdownTableState> responsiveMarkdownTables = new List<ResponsiveMarkdownTableState>();
 
     bool homeExamplesExpanded;
@@ -139,6 +140,115 @@ partial class Studio
     public IList<string> GetPendingAiAttachments()
     {
         return new List<string>(pendingAttachments);
+    }
+
+    public bool IsOnlineAiReady()
+    {
+        if (aiOrchestrator != null)
+            return aiOrchestrator.ShouldUseOnline();
+        if (settings == null)
+            return false;
+        if (string.IsNullOrWhiteSpace(settings.BaseUrl) || string.IsNullOrWhiteSpace(settings.Model))
+            return false;
+        if (settings.HasApiKey())
+            return true;
+        return OpenAiClient.IsLocalEndpoint(settings.BaseUrl);
+    }
+
+    public bool SubmitPromptFromPlugin(string prompt, IList<string> attachmentPaths, bool autoSend)
+    {
+        string trimmed = (prompt ?? "").Trim();
+        List<string> files = NormalizeUniquePaths(attachmentPaths);
+        if (string.IsNullOrEmpty(trimmed) && files.Count == 0)
+            return false;
+
+        if (win != null && !win.Dispatcher.HasShutdownStarted && !win.Dispatcher.CheckAccess())
+        {
+            win.Dispatcher.BeginInvoke(new Action(delegate
+            {
+                SubmitPromptFromPluginOnUi(trimmed, files, autoSend);
+            }));
+            return true;
+        }
+
+        return SubmitPromptFromPluginOnUi(trimmed, files, autoSend);
+    }
+
+    bool SubmitPromptFromPluginOnUi(string trimmed, List<string> files, bool autoSend)
+    {
+        if (homeViewRoot == null)
+            BuildHomeView();
+        WireOrchestratorOnce();
+
+        List<string> validFiles = new List<string>();
+        if (files != null)
+        {
+            for (int i = 0; i < files.Count; i++)
+            {
+                string reason;
+                if (ValidateAttachmentPath(files[i], out reason))
+                    validFiles.Add(files[i]);
+            }
+        }
+
+        CloseAiPopovers(false);
+        if (IsCompactMode)
+        {
+            CloseNarrowHelpOverlay();
+            CloseSidebarOverlay();
+        }
+        else
+        {
+            if (!aiDockVisibleInWorkspace)
+            {
+                userToggledAiDockInWorkspace = true;
+                aiDockVisibleInWorkspace = true;
+                ApplyWorkspaceDrawerColumns();
+                UpdateResponsiveChrome();
+                RefreshNavVisualStates();
+            }
+            if (GetEffectiveWindowWidth() < 920.0)
+            {
+                UiFeedback.ToastInfo("当前窗口较窄，拉宽窗口后可查看右侧主 AI 对话栏", win);
+            }
+        }
+
+        if (autoSend)
+        {
+            if (IsAiTurnActive)
+            {
+                if (validFiles.Count > 0)
+                    AttachFilesToAiComposer(validFiles.ToArray());
+                if (!string.IsNullOrEmpty(trimmed))
+                    FillComposerDraft(trimmed);
+                FocusAiInput();
+                UiFeedback.ToastInfo("当前 AI 正在回复中，已为你填入输入框，完成后可立即发送", win);
+                return false;
+            }
+
+            FocusAiInput();
+            RunPluginPromptAsync(trimmed, validFiles);
+            return true;
+        }
+
+        if (validFiles.Count > 0)
+            AttachFilesToAiComposer(validFiles.ToArray());
+        if (!string.IsNullOrEmpty(trimmed))
+            FillComposerDraft(trimmed);
+        FocusAiInput();
+        return true;
+    }
+
+    async void RunPluginPromptAsync(string prompt, List<string> files)
+    {
+        try
+        {
+            await SubmitHomeAiPromptAsync(prompt, files);
+        }
+        catch (Exception ex)
+        {
+            UiFeedback.ToastError("发送到主 AI 对话失败：" + ex.GetBaseException().Message, win);
+        }
     }
 
     FrameworkElement BuildHomeView()
@@ -377,7 +487,7 @@ partial class Studio
             Name = "AiChatScroll",
             VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
             HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
-            Padding = new Thickness(14, 4, 14, 8)
+            Padding = new Thickness(14, 4, 14, 34)
         };
         RenderOptions.SetClearTypeHint(aiChatScroll, ClearTypeHint.Enabled);
         chatMessagesPanel = new StackPanel
@@ -391,21 +501,36 @@ partial class Studio
         aiChatScroll.SizeChanged += delegate { UpdateResponsiveMarkdownTables(); };
         chatFeedContainer.Children.Add(aiChatScroll);
 
-        // Subtle back-to-bottom pill when user scrolled up
+        // Centered subtle floating back-to-bottom pill (never covers right-aligned 详情/收起 toggles!)
         scrollToBottomBtn = new Button
         {
             Name = "AiScrollToBottomBtn",
-            Content = "回到底部",
             Height = 26,
-            Padding = new Thickness(10, 0, 10, 0),
-            FontSize = 11.5,
-            HorizontalAlignment = HorizontalAlignment.Right,
+            HorizontalAlignment = HorizontalAlignment.Center,
             VerticalAlignment = VerticalAlignment.Bottom,
-            Margin = new Thickness(0, 0, 12, 8),
+            Margin = new Thickness(0, 0, 0, 6),
             Cursor = Cursors.Hand,
+            FocusVisualStyle = null,
             Visibility = Visibility.Collapsed
         };
-        ApplyStyleIfFound(scrollToBottomBtn, "SecondaryButtonCompact");
+        ApplyStyleIfFound(scrollToBottomBtn, "TimelineScrollToBottomPill");
+        if (scrollToBottomBtn.Style == null)
+            ApplyStyleIfFound(scrollToBottomBtn, "SecondaryButtonCompact");
+        var scrollPillInner = new StackPanel
+        {
+            Orientation = Orientation.Horizontal,
+            VerticalAlignment = VerticalAlignment.Center
+        };
+        var downIc = UiTheme.BuildStrokeIcon("IconGeoChevronDown", 11, "IconDefaultBrush", 1.5);
+        downIc.Margin = new Thickness(0, 0.5, 4, 0);
+        scrollPillInner.Children.Add(downIc);
+        scrollPillInner.Children.Add(new TextBlock
+        {
+            Text = "回到底部",
+            FontSize = 11.5,
+            VerticalAlignment = VerticalAlignment.Center
+        });
+        scrollToBottomBtn.Content = scrollPillInner;
         AutomationProperties.SetName(scrollToBottomBtn, "回到底部");
         scrollToBottomBtn.Click += delegate
         {
@@ -2608,6 +2733,7 @@ partial class Studio
         entryWidgets.Clear();
         expandedThinkingIds.Clear();
         expandedStepDetailIds.Clear();
+        resolvedQuickOptionEntries.Clear();
         responsiveMarkdownTables.Clear();
         if (chatMessagesPanel != null) chatMessagesPanel.Children.Clear();
         userScrolledUp = false;
@@ -2648,12 +2774,12 @@ partial class Studio
         }
 
         double distFromBottom = scrollable - aiChatScroll.VerticalOffset;
-        if (distFromBottom > 36)
+        if (distFromBottom > 56)
         {
             userScrolledUp = true;
             scrollToBottomBtn.Visibility = Visibility.Visible;
         }
-        else if (distFromBottom <= 14)
+        else if (distFromBottom <= 20)
         {
             userScrolledUp = false;
             scrollToBottomBtn.Visibility = Visibility.Collapsed;
@@ -2686,6 +2812,7 @@ partial class Studio
             entryWidgets.Clear();
             expandedThinkingIds.Clear();
             expandedStepDetailIds.Clear();
+            resolvedQuickOptionEntries.Clear();
             responsiveMarkdownTables.Clear();
             if (chatMessagesPanel != null) chatMessagesPanel.Children.Clear();
             userScrolledUp = false;
@@ -2702,6 +2829,7 @@ partial class Studio
             entryWidgets.Clear();
             expandedThinkingIds.Clear();
             expandedStepDetailIds.Clear();
+            resolvedQuickOptionEntries.Clear();
             responsiveMarkdownTables.Clear();
             if (aiOrchestrator != null)
             {
@@ -2884,24 +3012,25 @@ partial class Studio
             wrap.Children.Add(attStack);
         }
 
-        // Right-aligned pill matching 02-AI对话.png (#3F3F3F dark / #E7E7E7 light, R=16, borderless)
+        // Refined right-aligned user bubble (crisp R=10 architectural frame + hairline border + airy typography)
         var bubble = new Border
         {
-            CornerRadius = new CornerRadius(16),
-            BorderThickness = new Thickness(0),
-            Padding = new Thickness(14, 9, 14, 9),
+            CornerRadius = new CornerRadius(10),
+            BorderThickness = new Thickness(1),
+            Padding = new Thickness(12, 8, 12, 8),
             HorizontalAlignment = HorizontalAlignment.Right
         };
         bubble.SetResourceReference(Border.BackgroundProperty, "UserMessageBg");
+        bubble.SetResourceReference(Border.BorderBrushProperty, "UserMessageBorderBrush");
         RenderOptions.SetClearTypeHint(bubble, ClearTypeHint.Enabled);
 
         var txt = new TextBlock
         {
             Text = entry.Text ?? "",
-            FontSize = 13.5,
+            FontSize = 13,
             FontWeight = FontWeights.Normal,
             TextWrapping = TextWrapping.Wrap,
-            LineHeight = 20
+            LineHeight = 19.5
         };
         txt.SetResourceReference(TextBlock.ForegroundProperty, "TextPrimaryBrush");
         bubble.Child = txt;
@@ -2946,16 +3075,10 @@ partial class Studio
             return stack;
         }
 
-        // Zone 1: Thinking Block
-        if (hasThinking)
+        // Zone 1 + Zone 2: Unified Vertical Execution Trace Timeline (Thinking header + Tool steps on one continuous hairline rail)
+        if (hasThinking || hasSteps)
         {
-            stack.Children.Add(BuildThinkingCollapsibleBlock(entry));
-        }
-
-        // Zone 2: Live Operation Steps Timeline
-        if (hasSteps)
-        {
-            stack.Children.Add(BuildOperationStepsTimeline(entry));
+            stack.Children.Add(BuildExecutionTraceTimeline(entry, hasThinking, hasSteps, hasText));
         }
 
         // Zone 3: Streaming / Final Native WPF Markdown Answer
@@ -2963,6 +3086,12 @@ partial class Studio
         {
             var mdRoot = BuildMarkdownContent(entry.Text, entry.IsStreaming);
             stack.Children.Add(mdRoot);
+        }
+
+        // Zone 4: Interactive Quick-Reply Option Buttons (e.g. Packaging Design directions)
+        if (!entry.IsStreaming && entry.QuickOptions != null && entry.QuickOptions.Count > 0)
+        {
+            stack.Children.Add(BuildQuickOptionsBlock(entry));
         }
 
         // Live phase footer while still streaming after thinking/steps started
@@ -3124,37 +3253,213 @@ partial class Studio
         return stack;
     }
 
-    FrameworkElement BuildThinkingCollapsibleBlock(AiChatEntry entry)
+    FrameworkElement BuildQuickOptionsBlock(AiChatEntry entry)
+    {
+        string entryId = entry != null && !string.IsNullOrEmpty(entry.Id) ? entry.Id : "";
+        string chosenLabel = null;
+        bool isResolved = !string.IsNullOrEmpty(entryId)
+            && resolvedQuickOptionEntries.TryGetValue(entryId, out chosenLabel);
+
+        var container = new StackPanel
+        {
+            Margin = new Thickness(0, 10, 0, 2)
+        };
+        RenderOptions.SetClearTypeHint(container, ClearTypeHint.Enabled);
+
+        var captionTxt = new TextBlock
+        {
+            Text = isResolved ? ("已选择：" + chosenLabel) : "快捷选择方向",
+            FontSize = 11.5,
+            Margin = new Thickness(0, 0, 0, 6),
+            TextTrimming = TextTrimming.CharacterEllipsis
+        };
+        captionTxt.SetResourceReference(TextBlock.ForegroundProperty, "TextMutedBrush");
+        container.Children.Add(captionTxt);
+
+        var wrap = new WrapPanel
+        {
+            Name = "AiQuickOptionsPanel"
+        };
+        RenderOptions.SetClearTypeHint(wrap, ClearTypeHint.Enabled);
+
+        double maxBtnWidth = Math.Max(200.0, GetMarkdownAvailableWidth());
+        List<Button> cardButtons = new List<Button>();
+
+        for (int i = 0; i < entry.QuickOptions.Count; i++)
+        {
+            AiQuickOption opt = entry.QuickOptions[i];
+            if (opt == null)
+                continue;
+            string label = !string.IsNullOrWhiteSpace(opt.Label)
+                ? opt.Label.Trim()
+                : (opt.ReplyText ?? "").Trim();
+            string reply = !string.IsNullOrWhiteSpace(opt.ReplyText)
+                ? opt.ReplyText.Trim()
+                : label;
+            if (string.IsNullOrEmpty(label) || string.IsNullOrEmpty(reply))
+                continue;
+
+            var lblTxt = new TextBlock
+            {
+                Text = label,
+                TextTrimming = TextTrimming.CharacterEllipsis,
+                VerticalAlignment = VerticalAlignment.Center
+            };
+
+            var btn = new Button
+            {
+                Content = lblTxt,
+                Margin = new Thickness(0, 0, 6, 6),
+                MaxWidth = maxBtnWidth,
+                HorizontalContentAlignment = HorizontalAlignment.Left,
+                Cursor = Cursors.Hand,
+                FocusVisualStyle = null,
+                ToolTip = !string.IsNullOrWhiteSpace(opt.Detail) ? opt.Detail.Trim() : reply
+            };
+            ApplyStyleIfFound(btn, opt.IsPrimary ? "PrimaryButtonCompact" : "SecondaryButtonCompact");
+            RenderOptions.SetClearTypeHint(btn, ClearTypeHint.Enabled);
+            AutomationProperties.SetName(btn, "快捷方案：" + label);
+
+            if (isResolved)
+            {
+                btn.IsEnabled = false;
+                btn.Opacity = string.Equals(chosenLabel, label, StringComparison.Ordinal) ? 0.85 : 0.5;
+            }
+
+            string capturedLabel = label;
+            string capturedReply = reply;
+            Button capturedBtn = btn;
+            btn.Click += async delegate
+            {
+                if (IsAiTurnActive)
+                    return;
+                if (!string.IsNullOrEmpty(entryId) && resolvedQuickOptionEntries.ContainsKey(entryId))
+                    return;
+
+                if (!string.IsNullOrEmpty(entryId))
+                    resolvedQuickOptionEntries[entryId] = capturedLabel;
+
+                captionTxt.Text = "已选择：" + capturedLabel;
+                for (int bIdx = 0; bIdx < cardButtons.Count; bIdx++)
+                {
+                    Button other = cardButtons[bIdx];
+                    other.IsEnabled = false;
+                    other.Opacity = ReferenceEquals(other, capturedBtn) ? 0.85 : 0.5;
+                }
+
+                await SubmitHomeAiPromptAsync(capturedReply, null);
+            };
+
+            cardButtons.Add(btn);
+            wrap.Children.Add(btn);
+        }
+
+        container.Children.Add(wrap);
+        return container;
+    }
+
+    private enum TimelineNodeKind
+    {
+        ThinkingDone,
+        ThinkingLive,
+        Running,
+        Success,
+        Warning,
+        Error,
+        Neutral
+    }
+
+    FrameworkElement BuildExecutionTraceTimeline(AiChatEntry entry, bool hasThinking, bool hasSteps, bool hasFollowingText)
+    {
+        var timeline = new StackPanel
+        {
+            Name = "AiExecutionTimeline",
+            Margin = new Thickness(0, 2, 0, hasFollowingText ? 10 : 2)
+        };
+        RenderOptions.SetClearTypeHint(timeline, ClearTypeHint.Enabled);
+
+        List<AiOperationStep> validSteps = new List<AiOperationStep>();
+        if (hasSteps && entry.OperationSteps != null)
+        {
+            for (int i = 0; i < entry.OperationSteps.Count; i++)
+            {
+                if (entry.OperationSteps[i] != null)
+                    validSteps.Add(entry.OperationSteps[i]);
+            }
+        }
+
+        if (hasThinking)
+        {
+            timeline.Children.Add(BuildThinkingTimelineRow(entry, validSteps.Count));
+        }
+
+        for (int i = 0; i < validSteps.Count; i++)
+        {
+            bool isFirstRow = !hasThinking && i == 0;
+            bool isLastRow = (i == validSteps.Count - 1);
+            timeline.Children.Add(BuildOperationStepTimelineRow(validSteps[i], isFirstRow, isLastRow));
+        }
+
+        return timeline;
+    }
+
+    FrameworkElement BuildThinkingTimelineRow(AiChatEntry entry, int stepCount)
     {
         string entryId = entry.Id ?? "";
+        bool hasSteps = stepCount > 0;
         bool expanded = expandedThinkingIds.Contains(entryId) || entry.IsThinkingLive;
 
-        var card = new Border
+        var rowGrid = new Grid
         {
-            CornerRadius = new CornerRadius(10),
-            BorderThickness = new Thickness(1),
-            Padding = new Thickness(10, 7, 10, 7),
-            Margin = new Thickness(0, 0, 0, 10)
+            UseLayoutRounding = true,
+            SnapsToDevicePixels = true
         };
-        card.SetResourceReference(Border.BackgroundProperty, "SurfaceElevatedBg");
-        card.SetResourceReference(Border.BorderBrushProperty, "PanelBorderBrush");
-        RenderOptions.SetClearTypeHint(card, ClearTypeHint.Enabled);
+        rowGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(19) });
+        rowGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
 
-        var root = new StackPanel();
+        // Rail column (x center = 9.5px; header height=23 at Top=2 -> node center Y = 13.5, nodeTop = 6.0)
+        var railCol = new Grid
+        {
+            Width = 19,
+            HorizontalAlignment = HorizontalAlignment.Left,
+            VerticalAlignment = VerticalAlignment.Stretch
+        };
+        var lowerRail = new System.Windows.Shapes.Rectangle
+        {
+            Width = 1,
+            HorizontalAlignment = HorizontalAlignment.Center,
+            VerticalAlignment = VerticalAlignment.Stretch,
+            Margin = new Thickness(0, 14, 0, hasSteps ? 0 : 6),
+            SnapsToDevicePixels = true,
+            Visibility = (hasSteps || expanded) ? Visibility.Visible : Visibility.Collapsed
+        };
+        lowerRail.SetResourceReference(System.Windows.Shapes.Shape.FillProperty, "TimelineRailBrush");
+        railCol.Children.Add(lowerRail);
+
+        FrameworkElement anchorNode = BuildTimelineStatusNode(
+            entry.IsThinkingLive ? TimelineNodeKind.ThinkingLive : TimelineNodeKind.ThinkingDone,
+            6.0);
+        Panel.SetZIndex(anchorNode, 2);
+        railCol.Children.Add(anchorNode);
+        Grid.SetColumn(railCol, 0);
+        rowGrid.Children.Add(railCol);
+
+        // Content column
+        var contentStack = new StackPanel
+        {
+            Margin = new Thickness(7, 0, 0, hasSteps ? 6 : 2)
+        };
 
         var headerBtn = new Button
         {
-            Background = Brushes.Transparent,
-            BorderThickness = new Thickness(0),
-            Padding = new Thickness(0),
-            Height = double.NaN,
-            MinHeight = 20,
+            Margin = new Thickness(-5, 2, 0, 0),
+            Height = 23,
             HorizontalAlignment = HorizontalAlignment.Stretch,
-            HorizontalContentAlignment = HorizontalAlignment.Left,
+            HorizontalContentAlignment = HorizontalAlignment.Stretch,
             Cursor = Cursors.Hand,
             FocusVisualStyle = null
         };
-        ApplyStyleIfFound(headerBtn, "CompactLinkRowButton");
+        ApplyStyleIfFound(headerBtn, "TimelineHeaderRowButton");
         if (headerBtn.Style == null)
         {
             headerBtn.Background = Brushes.Transparent;
@@ -3162,54 +3467,86 @@ partial class Studio
         }
 
         var headerGrid = new Grid();
-        headerGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         headerGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
         headerGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
 
-        FrameworkElement leadIcon = entry.IsThinkingLive
-            ? (FrameworkElement)UiFeedback.CreateSpinner(12, "IconPrimaryBrush", 1.6)
-            : UiTheme.BuildStrokeIcon("IconGeoSparkleSmall", 12, "TextMutedBrush");
-        leadIcon.Margin = new Thickness(0, 0, 6, 0);
-        leadIcon.VerticalAlignment = VerticalAlignment.Center;
-        Grid.SetColumn(leadIcon, 0);
-        headerGrid.Children.Add(leadIcon);
+        var leftGroup = new StackPanel
+        {
+            Orientation = Orientation.Horizontal,
+            VerticalAlignment = VerticalAlignment.Center
+        };
 
-        string durText = entry.ThinkingDurationMs >= 100
-            ? (" · " + (entry.ThinkingDurationMs / 1000.0).ToString("0.0", System.Globalization.CultureInfo.InvariantCulture) + "s")
-            : "";
         var titleTxt = new TextBlock
         {
-            Text = (entry.IsThinkingLive ? "正在思考" : "思考过程") + durText,
-            FontSize = 11.5,
+            Text = entry.IsThinkingLive ? "正在思考" : "思考过程",
+            FontSize = 12,
             FontWeight = FontWeights.Medium,
             VerticalAlignment = VerticalAlignment.Center
         };
-        titleTxt.SetResourceReference(TextBlock.ForegroundProperty, entry.IsThinkingLive ? "TextSecondaryBrush" : "TextMutedBrush");
-        Grid.SetColumn(titleTxt, 1);
-        headerGrid.Children.Add(titleTxt);
+        titleTxt.SetResourceReference(TextBlock.ForegroundProperty, entry.IsThinkingLive ? "TextPrimaryBrush" : "TextSecondaryBrush");
+        leftGroup.Children.Add(titleTxt);
 
-        var chevHost = new Border { VerticalAlignment = VerticalAlignment.Center };
-        chevHost.Child = UiTheme.BuildStrokeIcon(expanded ? "IconGeoChevronDown" : "IconGeoChevronRight", 11, "IconMutedBrush");
-        Grid.SetColumn(chevHost, 2);
-        headerGrid.Children.Add(chevHost);
+        if (entry.ThinkingDurationMs >= 100)
+        {
+            var durTxt = new TextBlock
+            {
+                Text = (entry.ThinkingDurationMs / 1000.0).ToString("0.0", System.Globalization.CultureInfo.InvariantCulture) + "s",
+                FontSize = 10.5,
+                Margin = new Thickness(6, 0.5, 0, 0),
+                VerticalAlignment = VerticalAlignment.Center,
+                Opacity = 0.78
+            };
+            durTxt.SetResourceReference(TextBlock.FontFamilyProperty, "UiMonoFontFamily");
+            durTxt.SetResourceReference(TextBlock.ForegroundProperty, "TextMutedBrush");
+            leftGroup.Children.Add(durTxt);
+        }
+
+        var chevHost = new Border
+        {
+            Margin = new Thickness(4, 0.5, 0, 0),
+            VerticalAlignment = VerticalAlignment.Center
+        };
+        chevHost.Child = UiTheme.BuildStrokeIcon(expanded ? "IconGeoChevronDown" : "IconGeoChevronRight", 10, "IconMutedBrush");
+        leftGroup.Children.Add(chevHost);
+
+        Grid.SetColumn(leftGroup, 0);
+        headerGrid.Children.Add(leftGroup);
+
+        if (hasSteps)
+        {
+            var countTxt = new TextBlock
+            {
+                Text = stepCount + " 步",
+                FontSize = 11,
+                Margin = new Thickness(8, 0, 0, 0),
+                VerticalAlignment = VerticalAlignment.Center,
+                Opacity = 0.72
+            };
+            countTxt.SetResourceReference(TextBlock.ForegroundProperty, "TextMutedBrush");
+            Grid.SetColumn(countTxt, 1);
+            headerGrid.Children.Add(countTxt);
+        }
 
         headerBtn.Content = headerGrid;
-        root.Children.Add(headerBtn);
+        contentStack.Children.Add(headerBtn);
 
         var bodyBorder = new Border
         {
-            Margin = new Thickness(0, 7, 0, 1),
-            Padding = new Thickness(8, 2, 2, 2),
-            BorderThickness = new Thickness(2, 0, 0, 0),
+            Margin = new Thickness(0, 5, 5, 2),
+            Padding = new Thickness(9, 6, 9, 6),
+            CornerRadius = new CornerRadius(7),
+            BorderThickness = new Thickness(1),
             Visibility = expanded ? Visibility.Visible : Visibility.Collapsed
         };
-        bodyBorder.SetResourceReference(Border.BorderBrushProperty, "BorderBrushStrong");
+        bodyBorder.SetResourceReference(Border.BackgroundProperty, "TimelineDetailSurfaceBg");
+        bodyBorder.SetResourceReference(Border.BorderBrushProperty, "TimelineMediaBorderBrush");
+        RenderOptions.SetClearTypeHint(bodyBorder, ClearTypeHint.Enabled);
 
         var bodyTxt = new TextBlock
         {
             Text = entry.ThinkingContent ?? "",
-            FontSize = 12,
-            LineHeight = 18.5,
+            FontSize = 11.5,
+            LineHeight = 18,
             TextWrapping = TextWrapping.Wrap
         };
         bodyTxt.SetResourceReference(TextBlock.ForegroundProperty, "TextSecondaryBrush");
@@ -3231,225 +3568,678 @@ partial class Studio
         {
             bodyBorder.Child = bodyTxt;
         }
-        root.Children.Add(bodyBorder);
+        contentStack.Children.Add(bodyBorder);
 
         headerBtn.Click += delegate
         {
             bool next = bodyBorder.Visibility != Visibility.Visible;
             bodyBorder.Visibility = next ? Visibility.Visible : Visibility.Collapsed;
-            chevHost.Child = UiTheme.BuildStrokeIcon(next ? "IconGeoChevronDown" : "IconGeoChevronRight", 11, "IconMutedBrush");
-            if (next) expandedThinkingIds.Add(entryId);
-            else expandedThinkingIds.Remove(entryId);
+            chevHost.Child = UiTheme.BuildStrokeIcon(next ? "IconGeoChevronDown" : "IconGeoChevronRight", 10, "IconMutedBrush");
+            if (!hasSteps)
+                lowerRail.Visibility = next ? Visibility.Visible : Visibility.Collapsed;
+            if (next)
+            {
+                expandedThinkingIds.Add(entryId);
+                AnimateTimelineReveal(bodyBorder);
+            }
+            else
+            {
+                expandedThinkingIds.Remove(entryId);
+            }
         };
 
-        card.Child = root;
-        return card;
+        Grid.SetColumn(contentStack, 1);
+        rowGrid.Children.Add(contentStack);
+        return rowGrid;
     }
 
-    FrameworkElement BuildOperationStepsTimeline(AiChatEntry entry)
-    {
-        var timeline = new StackPanel { Margin = new Thickness(0, 0, 0, 8) };
-        List<AiOperationStep> steps = entry.OperationSteps;
-        if (steps == null || steps.Count == 0)
-            return timeline;
-
-        for (int i = 0; i < steps.Count; i++)
-        {
-            AiOperationStep step = steps[i];
-            if (step == null) continue;
-            timeline.Children.Add(BuildSingleOperationStepCard(step));
-        }
-
-        return timeline;
-    }
-
-    FrameworkElement BuildSingleOperationStepCard(AiOperationStep step)
+    FrameworkElement BuildOperationStepTimelineRow(AiOperationStep step, bool isFirstRow, bool isLastRow)
     {
         string stepId = step.Id ?? Guid.NewGuid().ToString("N");
         string label = !string.IsNullOrWhiteSpace(step.DisplayLabel)
             ? step.DisplayLabel
             : AiOrchestrator.GetToolDisplayLabel(step.ToolName);
-        string durSuffix = (!step.IsRunning && step.DurationMs >= 30)
-            ? (" · " + (step.DurationMs >= 1000
-                ? ((step.DurationMs / 1000.0).ToString("0.0", System.Globalization.CultureInfo.InvariantCulture) + "s")
-                : (step.DurationMs + "ms")))
-            : "";
-
-        var card = new Border
-        {
-            CornerRadius = new CornerRadius(10),
-            BorderThickness = new Thickness(1),
-            Padding = new Thickness(10, 6, 10, 6),
-            Margin = new Thickness(0, 0, 0, 5)
-        };
-        card.SetResourceReference(Border.BackgroundProperty, "SurfaceElevatedBg");
-        card.SetResourceReference(Border.BorderBrushProperty, "PanelBorderBrush");
-        RenderOptions.SetClearTypeHint(card, ClearTypeHint.Enabled);
-
-        var stack = new StackPanel();
-        var hdrGrid = new Grid();
-        hdrGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-        hdrGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-        hdrGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-
-        FrameworkElement statusVisual;
-        if (step.IsRunning)
-            statusVisual = UiFeedback.CreateSpinner(12, "IconPrimaryBrush", 1.6);
-        else if (step.IsError)
-            statusVisual = UiTheme.BuildStrokeIcon("IconGeoAlert", 13, "DangerBrush");
-        else if (step.IsWaitingConfirmation)
-            statusVisual = UiTheme.BuildStrokeIcon("IconGeoClock", 13, "WarningBrush");
-        else
-            statusVisual = UiTheme.BuildStrokeIcon("IconGeoCheck", 13, "SuccessBrush");
-
-        statusVisual.Margin = new Thickness(0, 1, 7, 0);
-        statusVisual.VerticalAlignment = VerticalAlignment.Center;
-        Grid.SetColumn(statusVisual, 0);
-        hdrGrid.Children.Add(statusVisual);
-
-        string titleText = step.IsRunning
-            ? (!string.IsNullOrWhiteSpace(step.ProgressText) ? step.ProgressText : ("正在" + label + "…"))
-            : (label + durSuffix);
-        var titleTxt = new TextBlock
-        {
-            Text = titleText,
-            FontSize = 12,
-            FontWeight = FontWeights.Medium,
-            VerticalAlignment = VerticalAlignment.Center,
-            TextTrimming = TextTrimming.CharacterEllipsis
-        };
-        titleTxt.SetResourceReference(TextBlock.ForegroundProperty, step.IsError ? "DangerBrush" : "TextPrimaryBrush");
-        Grid.SetColumn(titleTxt, 1);
-        hdrGrid.Children.Add(titleTxt);
+        string durText = !step.IsRunning ? FormatTimelineDuration(step.DurationMs, 30) : "";
 
         bool hasDetails = !string.IsNullOrWhiteSpace(step.ArgsSummary) || !string.IsNullOrWhiteSpace(step.ResultSummary);
         bool showDetails = expandedStepDetailIds.Contains(stepId) || step.IsError;
+        bool hasRunningArgs = step.IsRunning && !string.IsNullOrWhiteSpace(step.ArgsSummary);
+        bool hasThumb = !string.IsNullOrWhiteSpace(step.ThumbnailPath) && File.Exists(step.ThumbnailPath);
 
-        StackPanel detailHost = null;
+        bool canFocusTask = !step.IsRunning && (
+            (!string.IsNullOrEmpty(step.TargetTaskId) && IsTaskOpen(step.TargetTaskId))
+            || (!string.IsNullOrEmpty(step.NavigateKey) && !string.Equals(step.NavigateKey, "home", StringComparison.OrdinalIgnoreCase)));
+        bool hasOutputFolder = !step.IsRunning && !string.IsNullOrEmpty(step.OutputFolder) && Directory.Exists(step.OutputFolder);
+        bool hasReportPath = !step.IsRunning && !string.IsNullOrEmpty(step.ReportPath) && File.Exists(step.ReportPath);
+        bool hasActions = canFocusTask || hasOutputFolder || hasReportPath;
+
+        bool hasPersistentSubContent = hasRunningArgs || hasThumb || hasActions;
+
+        // Exact odd-pixel vertical rhythm:
+        // First row:  top=2, header=23 -> nodeCenterY=13.5, nodeTop=6,  lowerRailTop=14
+        // Other rows: hairline(1)+gap(5)=6, header=23 -> nodeCenterY=17.5, nodeTop=10, upperRailH=18, lowerRailTop=18
+        double nodeTop = isFirstRow ? 6.0 : 10.0;
+        double lowerRailTop = isFirstRow ? 14.0 : 18.0;
+
+        var rowGrid = new Grid
+        {
+            UseLayoutRounding = true,
+            SnapsToDevicePixels = true
+        };
+        rowGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(19) });
+        rowGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+
+        // Column 0: Continuous 1px vertical hairline rail + circular status node
+        var railCol = new Grid
+        {
+            Width = 19,
+            HorizontalAlignment = HorizontalAlignment.Left,
+            VerticalAlignment = VerticalAlignment.Stretch
+        };
+
+        if (!isFirstRow)
+        {
+            var upperRail = new System.Windows.Shapes.Rectangle
+            {
+                Width = 1,
+                Height = 18,
+                HorizontalAlignment = HorizontalAlignment.Center,
+                VerticalAlignment = VerticalAlignment.Top,
+                SnapsToDevicePixels = true
+            };
+            upperRail.SetResourceReference(System.Windows.Shapes.Shape.FillProperty, "TimelineRailBrush");
+            railCol.Children.Add(upperRail);
+        }
+
+        var lowerRail = new System.Windows.Shapes.Rectangle
+        {
+            Width = 1,
+            HorizontalAlignment = HorizontalAlignment.Center,
+            VerticalAlignment = VerticalAlignment.Stretch,
+            Margin = new Thickness(0, lowerRailTop, 0, isLastRow ? 6 : 0),
+            SnapsToDevicePixels = true,
+            Visibility = (!isLastRow || hasPersistentSubContent || (hasDetails && !step.IsRunning && showDetails))
+                ? Visibility.Visible
+                : Visibility.Collapsed
+        };
+        lowerRail.SetResourceReference(System.Windows.Shapes.Shape.FillProperty, "TimelineRailBrush");
+        railCol.Children.Add(lowerRail);
+
+        TimelineNodeKind nodeKind = step.IsRunning
+            ? TimelineNodeKind.Running
+            : (step.IsError
+                ? TimelineNodeKind.Error
+                : (step.IsWaitingConfirmation ? TimelineNodeKind.Warning : TimelineNodeKind.Success));
+        FrameworkElement statusNode = BuildTimelineStatusNode(nodeKind, nodeTop);
+        Panel.SetZIndex(statusNode, 2);
+        railCol.Children.Add(statusNode);
+
+        Grid.SetColumn(railCol, 0);
+        rowGrid.Children.Add(railCol);
+
+        // Column 1: Lightweight horizontal branch row (no boxed cards!)
+        var contentStack = new StackPanel
+        {
+            Margin = new Thickness(7, 0, 0, isLastRow ? 4 : 6)
+        };
+
+        if (!isFirstRow)
+        {
+            var sep = new System.Windows.Shapes.Rectangle
+            {
+                Height = 1,
+                Margin = new Thickness(0, 0, 5, 5),
+                SnapsToDevicePixels = true
+            };
+            sep.SetResourceReference(System.Windows.Shapes.Shape.FillProperty, "TimelineSeparatorBrush");
+            contentStack.Children.Add(sep);
+        }
+
+        var hdrBorder = new Border
+        {
+            CornerRadius = new CornerRadius(6),
+            Background = Brushes.Transparent,
+            Margin = new Thickness(-5, isFirstRow ? 2 : 0, 0, 0),
+            Padding = new Thickness(5, 0, 0, 0),
+            Height = 23
+        };
+        hdrBorder.MouseEnter += delegate { hdrBorder.SetResourceReference(Border.BackgroundProperty, "TimelineRowHoverBg"); };
+        hdrBorder.MouseLeave += delegate { hdrBorder.Background = Brushes.Transparent; };
+
+        var hdrGrid = new Grid();
+        hdrGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        hdrGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+
+        // Title + muted duration (title trims gracefully without ever cutting off duration)
+        var titleCluster = new Grid
+        {
+            HorizontalAlignment = HorizontalAlignment.Left,
+            VerticalAlignment = VerticalAlignment.Center
+        };
+        titleCluster.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        titleCluster.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+
+        string titleText = step.IsRunning
+            ? (!string.IsNullOrWhiteSpace(step.ProgressText) ? step.ProgressText : ("正在" + label + "…"))
+            : label;
+        var titleTxt = new TextBlock
+        {
+            Text = titleText,
+            FontSize = 12.5,
+            FontWeight = step.IsRunning ? FontWeights.Medium : FontWeights.Normal,
+            VerticalAlignment = VerticalAlignment.Center,
+            TextTrimming = TextTrimming.CharacterEllipsis,
+            ToolTip = titleText
+        };
+        titleTxt.SetResourceReference(TextBlock.ForegroundProperty, step.IsError ? "DangerBrush" : "TextPrimaryBrush");
+        Grid.SetColumn(titleTxt, 0);
+        titleCluster.Children.Add(titleTxt);
+
+        if (!string.IsNullOrEmpty(durText))
+        {
+            var durTxt = new TextBlock
+            {
+                Text = durText,
+                FontSize = 10.5,
+                Margin = new Thickness(6, 0.5, 4, 0),
+                VerticalAlignment = VerticalAlignment.Center,
+                Opacity = 0.75
+            };
+            durTxt.SetResourceReference(TextBlock.FontFamilyProperty, "UiMonoFontFamily");
+            durTxt.SetResourceReference(TextBlock.ForegroundProperty, "TextMutedBrush");
+            Grid.SetColumn(durTxt, 1);
+            titleCluster.Children.Add(durTxt);
+        }
+
+        Grid.SetColumn(titleCluster, 0);
+        hdrGrid.Children.Add(titleCluster);
+
+        Border detailCard = null;
         if (hasDetails && !step.IsRunning)
         {
-            detailHost = new StackPanel
-            {
-                Margin = new Thickness(20, 4, 0, 0),
-                Visibility = showDetails ? Visibility.Visible : Visibility.Collapsed
-            };
+            detailCard = BuildTimelineDetailCard(step.ArgsSummary, step.ResultSummary, showDetails);
 
             var toggleBtn = new Button
             {
-                Height = 20,
-                Padding = new Thickness(5, 0, 5, 0),
-                FontSize = 11,
+                Margin = new Thickness(4, 0, 0, 0),
+                VerticalAlignment = VerticalAlignment.Center,
                 Cursor = Cursors.Hand,
                 FocusVisualStyle = null,
                 Content = showDetails ? "收起" : "详情"
             };
-            ApplyStyleIfFound(toggleBtn, "GhostButtonCompact");
+            ApplyStyleIfFound(toggleBtn, "TimelineMicroButton");
+            if (toggleBtn.Style == null)
+                ApplyStyleIfFound(toggleBtn, "GhostButtonCompact");
+
+            Border capturedDetail = detailCard;
             toggleBtn.Click += delegate
             {
-                bool next = detailHost.Visibility != Visibility.Visible;
-                detailHost.Visibility = next ? Visibility.Visible : Visibility.Collapsed;
+                bool next = capturedDetail.Visibility != Visibility.Visible;
+                capturedDetail.Visibility = next ? Visibility.Visible : Visibility.Collapsed;
                 toggleBtn.Content = next ? "收起" : "详情";
-                if (next) expandedStepDetailIds.Add(stepId);
-                else expandedStepDetailIds.Remove(stepId);
+                if (isLastRow)
+                    lowerRail.Visibility = (hasPersistentSubContent || next) ? Visibility.Visible : Visibility.Collapsed;
+                if (next)
+                {
+                    expandedStepDetailIds.Add(stepId);
+                    AnimateTimelineReveal(capturedDetail);
+                }
+                else
+                {
+                    expandedStepDetailIds.Remove(stepId);
+                }
             };
-            Grid.SetColumn(toggleBtn, 2);
+            Grid.SetColumn(toggleBtn, 1);
             hdrGrid.Children.Add(toggleBtn);
         }
 
-        stack.Children.Add(hdrGrid);
+        hdrBorder.Child = hdrGrid;
+        contentStack.Children.Add(hdrBorder);
 
-        if (step.IsRunning && !string.IsNullOrWhiteSpace(step.ArgsSummary))
+        if (hasRunningArgs)
         {
             var runArg = new TextBlock
             {
                 Text = step.ArgsSummary,
-                FontSize = 11,
-                Margin = new Thickness(20, 2, 0, 0),
+                FontSize = 11.5,
+                Margin = new Thickness(0, 2, 5, 2),
                 TextWrapping = TextWrapping.Wrap
             };
             runArg.SetResourceReference(TextBlock.ForegroundProperty, "TextMutedBrush");
-            stack.Children.Add(runArg);
+            contentStack.Children.Add(runArg);
         }
 
-        if (detailHost != null)
+        if (detailCard != null)
         {
-            if (!string.IsNullOrWhiteSpace(step.ArgsSummary))
-            {
-                var argLine = new TextBlock
-                {
-                    Text = "参数：" + step.ArgsSummary,
-                    FontSize = 11.5,
-                    TextWrapping = TextWrapping.Wrap,
-                    Margin = new Thickness(0, 0, 0, 3)
-                };
-                argLine.SetResourceReference(TextBlock.ForegroundProperty, "TextMutedBrush");
-                detailHost.Children.Add(argLine);
-            }
-            if (!string.IsNullOrWhiteSpace(step.ResultSummary))
-            {
-                var resLine = BuildFormattedTextBlock(step.ResultSummary, 12, FontWeights.Normal, 18.5, "TextSecondaryBrush");
-                detailHost.Children.Add(resLine);
-            }
-            stack.Children.Add(detailHost);
+            contentStack.Children.Add(detailCard);
         }
 
-        // Clickable screenshot/diff thumbnail if captured on disk
-        if (!string.IsNullOrWhiteSpace(step.ThumbnailPath) && File.Exists(step.ThumbnailPath))
+        // Studio-matted compact media artifact card (combines thumbnail + metadata + inline action micro-links cleanly!)
+        List<Button> stepActionLinks = new List<Button>();
+        if (hasActions)
         {
-            var bmp = LoadThumbnailSafe(step.ThumbnailPath, 240);
-            if (bmp != null)
-            {
-                var frame = new Border
-                {
-                    CornerRadius = new CornerRadius(0),
-                    BorderThickness = new Thickness(1),
-                    Margin = new Thickness(20, 5, 0, 2),
-                    HorizontalAlignment = HorizontalAlignment.Left,
-                    ClipToBounds = true,
-                    Cursor = Cursors.Hand,
-                    ToolTip = "点击查看大图：" + step.ThumbnailPath
-                };
-                frame.SetResourceReference(Border.BackgroundProperty, "SurfaceBg");
-                frame.SetResourceReference(Border.BorderBrushProperty, "PanelBorderBrush");
-                frame.Child = new Image { Source = bmp, Width = 128, Height = 80, Stretch = Stretch.Uniform };
-                string capPath = step.ThumbnailPath;
-                frame.MouseLeftButtonDown += delegate { Launch(capPath); };
-                stack.Children.Add(frame);
-            }
-        }
-
-        // Compact post-step actions (only when target exists!)
-        if (!step.IsRunning)
-        {
-            var actions = new WrapPanel { Margin = new Thickness(20, 4, 0, 0) };
-            bool canFocusTask = (!string.IsNullOrEmpty(step.TargetTaskId) && IsTaskOpen(step.TargetTaskId))
-                || (!string.IsNullOrEmpty(step.NavigateKey) && !string.Equals(step.NavigateKey, "home", StringComparison.OrdinalIgnoreCase));
             if (canFocusTask)
             {
                 string tid = step.TargetTaskId;
                 string nav = step.NavigateKey;
-                actions.Children.Add(MakeCompactResultAction("查看任务", delegate
+                stepActionLinks.Add(MakeTimelineActionLink("IconGeoExternal", hasThumb ? "查看" : "查看任务", delegate
                 {
                     if (!string.IsNullOrEmpty(tid) && IsTaskOpen(tid)) ActivateTaskById(tid);
                     else if (!string.IsNullOrEmpty(nav)) OpenOrFocusTool(nav);
                 }));
             }
-            if (!string.IsNullOrEmpty(step.OutputFolder) && Directory.Exists(step.OutputFolder))
+            if (hasOutputFolder)
             {
                 string outDir = step.OutputFolder;
-                actions.Children.Add(MakeCompactResultAction("打开目录", delegate { Launch(outDir); }));
+                stepActionLinks.Add(MakeTimelineActionLink("IconGeoFolder", hasThumb ? "目录" : "打开目录", delegate { Launch(outDir); }));
             }
-            if (!string.IsNullOrEmpty(step.ReportPath) && File.Exists(step.ReportPath))
+            if (hasReportPath)
             {
                 string rpt = step.ReportPath;
-                actions.Children.Add(MakeCompactResultAction("查看报告", delegate { Launch(rpt); }));
+                stepActionLinks.Add(MakeTimelineActionLink("IconGeoDocument", hasThumb ? "报告" : "查看报告", delegate { Launch(rpt); }));
             }
-            if (actions.Children.Count > 0)
-                stack.Children.Add(actions);
         }
 
-        card.Child = stack;
+        bool mediaRendered = false;
+        if (hasThumb)
+        {
+            FrameworkElement mediaCard = BuildTimelineMediaArtifactCard(step.ThumbnailPath, label, stepActionLinks);
+            if (mediaCard != null)
+            {
+                mediaCard.Margin = new Thickness(0, 5, 5, 2);
+                contentStack.Children.Add(mediaCard);
+                mediaRendered = true;
+            }
+        }
+
+        if (!mediaRendered && stepActionLinks.Count > 0)
+        {
+            var actions = new WrapPanel { Margin = new Thickness(-5, 2, 0, 0) };
+            for (int aIdx = 0; aIdx < stepActionLinks.Count; aIdx++)
+                actions.Children.Add(stepActionLinks[aIdx]);
+            contentStack.Children.Add(actions);
+        }
+
+        Grid.SetColumn(contentStack, 1);
+        rowGrid.Children.Add(contentStack);
+        return rowGrid;
+    }
+
+    static string FormatTimelineDuration(long durationMs, long minMs)
+    {
+        if (durationMs < minMs)
+            return "";
+        if (durationMs >= 1000)
+            return (durationMs / 1000.0).ToString("0.0", System.Globalization.CultureInfo.InvariantCulture) + "s";
+        return durationMs + "ms";
+    }
+
+    static FrameworkElement BuildTimelineStatusNode(TimelineNodeKind kind, double topMargin)
+    {
+        var host = new Grid
+        {
+            Width = 15,
+            Height = 15,
+            HorizontalAlignment = HorizontalAlignment.Center,
+            VerticalAlignment = VerticalAlignment.Top,
+            Margin = new Thickness(0, topMargin, 0, 0),
+            UseLayoutRounding = false,
+            SnapsToDevicePixels = false
+        };
+
+        // Crisp background halo cleanly masks the 1px vertical hairline behind the node
+        double haloSize = (kind == TimelineNodeKind.ThinkingDone || kind == TimelineNodeKind.ThinkingLive || kind == TimelineNodeKind.Running)
+            ? 15.0
+            : 11.0;
+        var halo = new System.Windows.Shapes.Ellipse
+        {
+            Width = haloSize,
+            Height = haloSize,
+            HorizontalAlignment = HorizontalAlignment.Center,
+            VerticalAlignment = VerticalAlignment.Center
+        };
+        halo.SetResourceReference(System.Windows.Shapes.Shape.FillProperty, "TimelineNodeBg");
+        host.Children.Add(halo);
+
+        if (kind == TimelineNodeKind.ThinkingLive)
+        {
+            host.Children.Add(UiFeedback.CreateSpinner(11, "TimelineNodeStrokeRunning", 1.4));
+            return host;
+        }
+        if (kind == TimelineNodeKind.ThinkingDone)
+        {
+            host.Children.Add(UiTheme.BuildStrokeIcon("IconGeoSparkleSmall", 11.5, "TimelineNodeStrokeNeutral", 1.3));
+            return host;
+        }
+        if (kind == TimelineNodeKind.Running)
+        {
+            host.Children.Add(UiFeedback.CreateSpinner(11, "TimelineNodeStrokeRunning", 1.4));
+            return host;
+        }
+
+        if (kind == TimelineNodeKind.Success)
+        {
+            // Ultra-restrained architectural 7.5px monochrome graphite-silver hollow ring (Linear / Antigravity grade)
+            var ring = new System.Windows.Shapes.Ellipse
+            {
+                Width = 7.5,
+                Height = 7.5,
+                StrokeThickness = 1.45,
+                HorizontalAlignment = HorizontalAlignment.Center,
+                VerticalAlignment = VerticalAlignment.Center
+            };
+            ring.SetResourceReference(System.Windows.Shapes.Shape.StrokeProperty, "TimelineNodeStrokeSuccess");
+            ring.SetResourceReference(System.Windows.Shapes.Shape.FillProperty, "TimelineNodeBg");
+            host.Children.Add(ring);
+            return host;
+        }
+
+        if (kind == TimelineNodeKind.Error || kind == TimelineNodeKind.Warning)
+        {
+            string dotBrush = kind == TimelineNodeKind.Error ? "TimelineNodeStrokeDanger" : "TimelineNodeStrokeWarning";
+            var dot = new System.Windows.Shapes.Ellipse
+            {
+                Width = 6.5,
+                Height = 6.5,
+                HorizontalAlignment = HorizontalAlignment.Center,
+                VerticalAlignment = VerticalAlignment.Center
+            };
+            dot.SetResourceReference(System.Windows.Shapes.Shape.FillProperty, dotBrush);
+            host.Children.Add(dot);
+            return host;
+        }
+
+        var neutralRing = new System.Windows.Shapes.Ellipse
+        {
+            Width = 7,
+            Height = 7,
+            StrokeThickness = 1.35,
+            HorizontalAlignment = HorizontalAlignment.Center,
+            VerticalAlignment = VerticalAlignment.Center
+        };
+        neutralRing.SetResourceReference(System.Windows.Shapes.Shape.StrokeProperty, "TimelineNodeStrokeNeutral");
+        neutralRing.SetResourceReference(System.Windows.Shapes.Shape.FillProperty, "TimelineNodeBg");
+        host.Children.Add(neutralRing);
+        return host;
+    }
+
+    Border BuildTimelineDetailCard(string argsSummary, string resultSummary, bool visible)
+    {
+        var card = new Border
+        {
+            Margin = new Thickness(0, 5, 5, 2),
+            Padding = new Thickness(9, 6, 9, 6),
+            CornerRadius = new CornerRadius(7),
+            BorderThickness = new Thickness(1),
+            Visibility = visible ? Visibility.Visible : Visibility.Collapsed
+        };
+        card.SetResourceReference(Border.BackgroundProperty, "TimelineDetailSurfaceBg");
+        card.SetResourceReference(Border.BorderBrushProperty, "TimelineMediaBorderBrush");
+        RenderOptions.SetClearTypeHint(card, ClearTypeHint.Enabled);
+
+        var body = new StackPanel();
+        if (!string.IsNullOrWhiteSpace(argsSummary))
+        {
+            var argLine = new TextBlock
+            {
+                Text = "参数：" + argsSummary,
+                FontSize = 11,
+                LineHeight = 16.5,
+                TextWrapping = TextWrapping.Wrap,
+                Margin = new Thickness(0, 0, 0, string.IsNullOrWhiteSpace(resultSummary) ? 0 : 4)
+            };
+            argLine.SetResourceReference(TextBlock.ForegroundProperty, "TextMutedBrush");
+            body.Children.Add(argLine);
+        }
+        if (!string.IsNullOrWhiteSpace(resultSummary))
+        {
+            var resLine = BuildFormattedTextBlock(resultSummary, 11.5, FontWeights.Normal, 17.5, "TextSecondaryBrush");
+            body.Children.Add(resLine);
+        }
+
+        card.Child = body;
         return card;
+    }
+
+    static bool TryReadImagePixelDimensions(string imagePath, out int pxW, out int pxH)
+    {
+        pxW = 0;
+        pxH = 0;
+        try
+        {
+            using (var fs = File.OpenRead(imagePath))
+            {
+                BitmapDecoder dec = BitmapDecoder.Create(fs, BitmapCreateOptions.DelayCreation, BitmapCacheOption.None);
+                if (dec != null && dec.Frames != null && dec.Frames.Count > 0)
+                {
+                    pxW = dec.Frames[0].PixelWidth;
+                    pxH = dec.Frames[0].PixelHeight;
+                    return pxW > 0 && pxH > 0;
+                }
+            }
+        }
+        catch { }
+        return false;
+    }
+
+    static string FormatTimelineArtifactTitle(string imagePath, string fallbackLabel)
+    {
+        string rawName = "";
+        try { rawName = System.IO.Path.GetFileNameWithoutExtension(imagePath) ?? ""; } catch { }
+        string lower = rawName.ToLowerInvariant();
+        if (lower.Contains("retouch")) return "精修产品图";
+        if (lower.Contains("flat") || lower.Contains("pack") || lower.Contains("artwork")) return "包装平面稿";
+        if (lower.Contains("dieline")) return "刀线预览图";
+        if (lower.Contains("diff") || lower.Contains("proof")) return "校验差异图";
+        if (lower.Contains("vision") || lower.Contains("workspace") || lower.Contains("screen")) return "界面状态截图";
+        if (!string.IsNullOrWhiteSpace(rawName) && !rawName.StartsWith("_", StringComparison.Ordinal) && rawName.Length <= 22)
+            return rawName;
+        return !string.IsNullOrWhiteSpace(fallbackLabel) ? fallbackLabel : "生成预览";
+    }
+
+    FrameworkElement BuildTimelineMediaArtifactCard(string imagePath, string stepLabel, List<Button> actionLinks)
+    {
+        var bmp = LoadThumbnailSafe(imagePath, 220);
+        if (bmp == null)
+            return null;
+
+        int origW, origH;
+        if (!TryReadImagePixelDimensions(imagePath, out origW, out origH))
+        {
+            origW = bmp.PixelWidth;
+            origH = bmp.PixelHeight;
+        }
+        string ext = "";
+        try { ext = (System.IO.Path.GetExtension(imagePath) ?? "").TrimStart('.').ToUpperInvariant(); } catch { }
+        string metaText = (origW > 0 && origH > 0)
+            ? (origW + "×" + origH + (string.IsNullOrEmpty(ext) ? "" : (" · " + ext)))
+            : (string.IsNullOrEmpty(ext) ? "图片预览" : (ext + " 预览"));
+
+        var card = new Border
+        {
+            CornerRadius = new CornerRadius(8),
+            BorderThickness = new Thickness(1),
+            Padding = new Thickness(6),
+            HorizontalAlignment = HorizontalAlignment.Stretch,
+            SnapsToDevicePixels = true
+        };
+        card.SetResourceReference(Border.BackgroundProperty, "TimelineMediaCardBg");
+        card.SetResourceReference(Border.BorderBrushProperty, "TimelineMediaBorderBrush");
+        RenderOptions.SetClearTypeHint(card, ClearTypeHint.Enabled);
+        card.MouseEnter += delegate { card.SetResourceReference(Border.BorderBrushProperty, "BorderBrushStrong"); };
+        card.MouseLeave += delegate { card.SetResourceReference(Border.BorderBrushProperty, "TimelineMediaBorderBrush"); };
+
+        var grid = new Grid();
+        grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+
+        // Compact studio-matted thumbnail well (neutral recessed backing + subtle dim scrim on bright paper in dark mode)
+        var wellGrid = new Grid
+        {
+            Width = 60,
+            Height = 46,
+            HorizontalAlignment = HorizontalAlignment.Center,
+            VerticalAlignment = VerticalAlignment.Center
+        };
+        var img = new Image
+        {
+            Source = bmp,
+            MaxWidth = 54,
+            MaxHeight = 40,
+            Stretch = Stretch.Uniform,
+            HorizontalAlignment = HorizontalAlignment.Center,
+            VerticalAlignment = VerticalAlignment.Center,
+            Opacity = UiTheme.IsDark ? 0.90 : 1.0
+        };
+        RenderOptions.SetBitmapScalingMode(img, BitmapScalingMode.HighQuality);
+        wellGrid.Children.Add(img);
+
+        if (UiTheme.IsDark)
+        {
+            // Subtle architectural scrim over bright product shots so stark white paper never glares on obsidian
+            var scrim = new Border
+            {
+                Background = new SolidColorBrush(Color.FromArgb(20, 12, 12, 16)),
+                IsHitTestVisible = false
+            };
+            wellGrid.Children.Add(scrim);
+        }
+
+        var thumbWell = new Border
+        {
+            Width = 62,
+            Height = 48,
+            CornerRadius = new CornerRadius(5),
+            BorderThickness = new Thickness(1),
+            ClipToBounds = true,
+            Cursor = Cursors.Hand,
+            ToolTip = "点击查看大图：" + imagePath,
+            Child = wellGrid
+        };
+        thumbWell.SetResourceReference(Border.BackgroundProperty, "TimelineMediaWellBg");
+        thumbWell.SetResourceReference(Border.BorderBrushProperty, "TimelineMediaBorderBrush");
+        string capPath = imagePath;
+        thumbWell.MouseLeftButtonDown += delegate { Launch(capPath); };
+        Grid.SetColumn(thumbWell, 0);
+        grid.Children.Add(thumbWell);
+
+        // Right metadata + quiet inline action micro-links (compact horizontal title+meta or 2-line layout)
+        var metaGrid = new Grid
+        {
+            Margin = new Thickness(9, 0, 2, 0),
+            VerticalAlignment = VerticalAlignment.Center
+        };
+        metaGrid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        metaGrid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+
+        var headerStack = new StackPanel
+        {
+            Cursor = Cursors.Hand,
+            ToolTip = "点击查看大图：" + imagePath
+        };
+        headerStack.MouseLeftButtonDown += delegate { Launch(capPath); };
+
+        var titleTxt = new TextBlock
+        {
+            Text = FormatTimelineArtifactTitle(imagePath, stepLabel),
+            FontSize = 11.5,
+            FontWeight = FontWeights.Medium,
+            TextTrimming = TextTrimming.CharacterEllipsis
+        };
+        titleTxt.SetResourceReference(TextBlock.ForegroundProperty, "TextPrimaryBrush");
+        headerStack.Children.Add(titleTxt);
+
+        var dimTxt = new TextBlock
+        {
+            Text = metaText,
+            FontSize = 10,
+            Margin = new Thickness(0, 1, 0, 0),
+            Opacity = 0.72,
+            TextTrimming = TextTrimming.CharacterEllipsis
+        };
+        dimTxt.SetResourceReference(TextBlock.FontFamilyProperty, "UiMonoFontFamily");
+        dimTxt.SetResourceReference(TextBlock.ForegroundProperty, "TextMutedBrush");
+        headerStack.Children.Add(dimTxt);
+
+        Grid.SetRow(headerStack, 0);
+        metaGrid.Children.Add(headerStack);
+
+        if (actionLinks != null && actionLinks.Count > 0)
+        {
+            var actions = new WrapPanel { Margin = new Thickness(-5, 2, 0, -2) };
+            for (int i = 0; i < actionLinks.Count; i++)
+                actions.Children.Add(actionLinks[i]);
+            Grid.SetRow(actions, 1);
+            metaGrid.Children.Add(actions);
+        }
+
+        Grid.SetColumn(metaGrid, 1);
+        grid.Children.Add(metaGrid);
+        card.Child = grid;
+        return card;
+    }
+
+    Button MakeTimelineActionLink(string iconGeoKey, string label, Action onClick)
+    {
+        var btn = new Button
+        {
+            Margin = new Thickness(0, 0, 4, 0),
+            Cursor = Cursors.Hand,
+            FocusVisualStyle = null
+        };
+        ApplyStyleIfFound(btn, "TimelineActionLinkButton");
+        if (btn.Style == null)
+            ApplyStyleIfFound(btn, "GhostButtonCompact");
+
+        var inner = new StackPanel
+        {
+            Orientation = Orientation.Horizontal,
+            VerticalAlignment = VerticalAlignment.Center
+        };
+        if (!string.IsNullOrEmpty(iconGeoKey))
+        {
+            var ic = UiTheme.BuildStrokeIcon(iconGeoKey, 11, "IconMutedBrush", 1.35);
+            ic.Margin = new Thickness(0, 0, 4, 0);
+            ic.VerticalAlignment = VerticalAlignment.Center;
+            inner.Children.Add(ic);
+        }
+        var lbl = new TextBlock
+        {
+            Text = label ?? "",
+            FontSize = 11.5,
+            VerticalAlignment = VerticalAlignment.Center
+        };
+        inner.Children.Add(lbl);
+        btn.Content = inner;
+        btn.Click += delegate { if (onClick != null) onClick(); };
+        return btn;
+    }
+
+    static void AnimateTimelineReveal(UIElement element)
+    {
+        if (element == null)
+            return;
+        try
+        {
+            if (!SystemParameters.ClientAreaAnimation)
+            {
+                element.BeginAnimation(UIElement.OpacityProperty, null);
+                element.Opacity = 1.0;
+                return;
+            }
+            var anim = new System.Windows.Media.Animation.DoubleAnimation(0.0, 1.0, new Duration(TimeSpan.FromMilliseconds(140)));
+            anim.EasingFunction = new System.Windows.Media.Animation.CubicEase
+            {
+                EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut
+            };
+            anim.FillBehavior = System.Windows.Media.Animation.FillBehavior.Stop;
+            element.Opacity = 1.0;
+            element.BeginAnimation(UIElement.OpacityProperty, anim, System.Windows.Media.Animation.HandoffBehavior.SnapshotAndReplace);
+        }
+        catch
+        {
+            element.Opacity = 1.0;
+        }
     }
 
     double GetMarkdownAvailableWidth()
@@ -5218,40 +6008,46 @@ partial class Studio
 
     FrameworkElement BuildProgressCard(AiChatEntry entry)
     {
-        // Structured live operation step row (spinner + crisp Chinese step label + optional param summary)
-        var card = new Border
+        // Lightweight single-step timeline row matching the unified vertical execution trace
+        bool hasArgs = !string.IsNullOrWhiteSpace(entry.ToolArgsSummary);
+        var rowGrid = new Grid
         {
-            CornerRadius = new CornerRadius(10),
-            BorderThickness = new Thickness(1),
-            Padding = new Thickness(10, 7, 10, 7),
-            Margin = new Thickness(0, 4, 4, 6)
+            Margin = new Thickness(0, 4, 4, 6),
+            UseLayoutRounding = true,
+            SnapsToDevicePixels = true
         };
-        card.SetResourceReference(Border.BackgroundProperty, "SurfaceElevatedBg");
-        card.SetResourceReference(Border.BorderBrushProperty, "PanelBorderBrush");
-        RenderOptions.SetClearTypeHint(card, ClearTypeHint.Enabled);
+        rowGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(19) });
+        rowGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
 
-        var grid = new Grid();
-        grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-        grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-
-        if (entry.IsBusy)
+        var railCol = new Grid
         {
-            var sp = UiFeedback.CreateSpinner(13, "IconPrimaryBrush", 1.7);
-            sp.Margin = new Thickness(0, 1, 8, 0);
-            sp.VerticalAlignment = VerticalAlignment.Top;
-            Grid.SetColumn(sp, 0);
-            grid.Children.Add(sp);
-        }
-        else
+            Width = 19,
+            HorizontalAlignment = HorizontalAlignment.Left,
+            VerticalAlignment = VerticalAlignment.Stretch
+        };
+        if (hasArgs)
         {
-            var ic = UiTheme.BuildStrokeIcon("IconGeoCheck", 13, "SuccessBrush");
-            ic.Margin = new Thickness(0, 2, 8, 0);
-            ic.VerticalAlignment = VerticalAlignment.Top;
-            Grid.SetColumn(ic, 0);
-            grid.Children.Add(ic);
+            var rail = new System.Windows.Shapes.Rectangle
+            {
+                Width = 1,
+                HorizontalAlignment = HorizontalAlignment.Center,
+                VerticalAlignment = VerticalAlignment.Stretch,
+                Margin = new Thickness(0, 14, 0, 4),
+                SnapsToDevicePixels = true
+            };
+            rail.SetResourceReference(System.Windows.Shapes.Shape.FillProperty, "TimelineRailBrush");
+            railCol.Children.Add(rail);
         }
+        FrameworkElement node = BuildTimelineStatusNode(entry.IsBusy ? TimelineNodeKind.Running : TimelineNodeKind.Success, 6.0);
+        Panel.SetZIndex(node, 2);
+        railCol.Children.Add(node);
+        Grid.SetColumn(railCol, 0);
+        rowGrid.Children.Add(railCol);
 
-        var infoStack = new StackPanel();
+        var infoStack = new StackPanel
+        {
+            Margin = new Thickness(7, 2, 0, 2)
+        };
         string stepTitle = !string.IsNullOrWhiteSpace(entry.ProgressText)
             ? entry.ProgressText
             : (!string.IsNullOrWhiteSpace(entry.ToolName) ? ("正在" + AiOrchestrator.GetToolDisplayLabel(entry.ToolName) + "…") : (entry.Text ?? "正在执行…"));
@@ -5259,13 +6055,15 @@ partial class Studio
         {
             Text = stepTitle,
             FontSize = 12.5,
-            FontWeight = FontWeights.Medium,
+            FontWeight = entry.IsBusy ? FontWeights.Medium : FontWeights.Normal,
+            MinHeight = 23,
+            VerticalAlignment = VerticalAlignment.Center,
             TextWrapping = TextWrapping.Wrap
         };
         text.SetResourceReference(TextBlock.ForegroundProperty, "TextPrimaryBrush");
         infoStack.Children.Add(text);
 
-        if (!string.IsNullOrWhiteSpace(entry.ToolArgsSummary))
+        if (hasArgs)
         {
             var argTxt = new TextBlock
             {
@@ -5279,9 +6077,8 @@ partial class Studio
         }
 
         Grid.SetColumn(infoStack, 1);
-        grid.Children.Add(infoStack);
-        card.Child = grid;
-        return card;
+        rowGrid.Children.Add(infoStack);
+        return rowGrid;
     }
 
     FrameworkElement BuildResultCard(AiChatEntry entry)
@@ -5293,134 +6090,23 @@ partial class Studio
         string stepLabel = !string.IsNullOrWhiteSpace(entry.ToolName)
             ? AiOrchestrator.GetToolDisplayLabel(entry.ToolName)
             : (ok ? "操作已完成" : "操作失败");
-        string durSuffix = entry.DurationMs >= 50
-            ? (" · " + (entry.DurationMs >= 1000
-                ? ((entry.DurationMs / 1000.0).ToString("0.0", System.Globalization.CultureInfo.InvariantCulture) + "s")
-                : (entry.DurationMs + "ms")))
-            : "";
+        string durText = FormatTimelineDuration(entry.DurationMs, 50);
 
-        var card = new Border
-        {
-            CornerRadius = new CornerRadius(10),
-            BorderThickness = new Thickness(1),
-            Padding = new Thickness(10, 7, 10, 7),
-            Margin = new Thickness(0, 4, 4, 8)
-        };
-        card.SetResourceReference(Border.BackgroundProperty, "SurfaceElevatedBg");
-        card.SetResourceReference(Border.BorderBrushProperty, "PanelBorderBrush");
-        RenderOptions.SetClearTypeHint(card, ClearTypeHint.Enabled);
-
-        var stack = new StackPanel();
-
-        // Compact timeline header row: status icon + clear Chinese step label + timing + expand toggle
         bool isOnlineToolStep = entry.SourceEngine == AiEngineSource.Online && !string.IsNullOrWhiteSpace(entry.ToolName);
+        bool hasDetails = !string.IsNullOrWhiteSpace(entry.ToolArgsSummary) || !string.IsNullOrWhiteSpace(msg);
         bool showDetails = !isOnlineToolStep || expandedStepDetailIds.Contains(entryId) || !ok;
 
-        var hdrGrid = new Grid();
-        hdrGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-        hdrGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-        hdrGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-
-        var icon = UiTheme.BuildStrokeIcon(ok ? "IconGeoCheck" : "IconGeoAlert", 13, ok ? "SuccessBrush" : "DangerBrush");
-        icon.Margin = new Thickness(0, 1, 7, 0);
-        icon.VerticalAlignment = VerticalAlignment.Center;
-        Grid.SetColumn(icon, 0);
-        hdrGrid.Children.Add(icon);
-
-        var hdrTitle = new TextBlock
-        {
-            Text = stepLabel + durSuffix,
-            FontSize = 12,
-            FontWeight = FontWeights.Medium,
-            VerticalAlignment = VerticalAlignment.Center,
-            TextTrimming = TextTrimming.CharacterEllipsis
-        };
-        hdrTitle.SetResourceReference(TextBlock.ForegroundProperty, "TextPrimaryBrush");
-        Grid.SetColumn(hdrTitle, 1);
-        hdrGrid.Children.Add(hdrTitle);
-
-        var detailHost = new StackPanel
-        {
-            Margin = new Thickness(20, 5, 0, 0),
-            Visibility = showDetails ? Visibility.Visible : Visibility.Collapsed
-        };
-
-        var toggleBtn = new Button
-        {
-            Height = 20,
-            Padding = new Thickness(5, 0, 5, 0),
-            FontSize = 11,
-            Cursor = Cursors.Hand,
-            FocusVisualStyle = null,
-            Content = showDetails ? "收起" : "详情"
-        };
-        ApplyStyleIfFound(toggleBtn, "GhostButtonCompact");
-        toggleBtn.Click += delegate
-        {
-            bool next = detailHost.Visibility != Visibility.Visible;
-            detailHost.Visibility = next ? Visibility.Visible : Visibility.Collapsed;
-            toggleBtn.Content = next ? "收起" : "详情";
-            if (next) expandedStepDetailIds.Add(entryId);
-            else expandedStepDetailIds.Remove(entryId);
-        };
-        Grid.SetColumn(toggleBtn, 2);
-        hdrGrid.Children.Add(toggleBtn);
-        stack.Children.Add(hdrGrid);
-
-        if (!string.IsNullOrWhiteSpace(entry.ToolArgsSummary))
-        {
-            var argLine = new TextBlock
-            {
-                Text = "参数：" + entry.ToolArgsSummary,
-                FontSize = 11.5,
-                TextWrapping = TextWrapping.Wrap,
-                Margin = new Thickness(0, 0, 0, 4)
-            };
-            argLine.SetResourceReference(TextBlock.ForegroundProperty, "TextMutedBrush");
-            detailHost.Children.Add(argLine);
-        }
-
-        if (!string.IsNullOrWhiteSpace(msg))
-        {
-            var body = BuildFormattedTextBlock(msg, 12.5, FontWeights.Normal, 19.5, "TextSecondaryBrush");
-            body.Margin = new Thickness(0, 0, 0, 6);
-            detailHost.Children.Add(body);
-        }
-
-        stack.Children.Add(detailHost);
-
-        // Optional real diff/preview/vision screenshot thumbnails (ALWAYS visible when captured so user sees what AI saw!)
+        List<string> validThumbs = new List<string>();
         if (res != null && res.PreviewPaths != null && res.PreviewPaths.Count > 0)
         {
-            var thumbs = new WrapPanel { Margin = new Thickness(20, 6, 0, 2) };
             int limit = Math.Min(3, res.PreviewPaths.Count);
             for (int i = 0; i < limit; i++)
             {
-                string path = res.PreviewPaths[i];
-                if (string.IsNullOrEmpty(path) || !File.Exists(path)) continue;
-                var bmp = LoadThumbnailSafe(path, 240);
-                if (bmp == null) continue;
-                var frame = new Border
-                {
-                    CornerRadius = new CornerRadius(0), // Preserve artwork/screenshot geometry (no rounded crop!)
-                    BorderThickness = new Thickness(1),
-                    Margin = new Thickness(0, 0, 6, 4),
-                    ClipToBounds = true,
-                    Cursor = Cursors.Hand,
-                    ToolTip = "点击查看大图：" + path
-                };
-                frame.SetResourceReference(Border.BackgroundProperty, "SurfaceBg");
-                frame.SetResourceReference(Border.BorderBrushProperty, "PanelBorderBrush");
-                frame.Child = new Image { Source = bmp, Width = 128, Height = 80, Stretch = Stretch.Uniform };
-                string captured = path;
-                frame.MouseLeftButtonDown += delegate { Launch(captured); };
-                thumbs.Children.Add(frame);
+                string p = res.PreviewPaths[i];
+                if (!string.IsNullOrEmpty(p) && File.Exists(p))
+                    validThumbs.Add(p);
             }
-            if (thumbs.Children.Count > 0) stack.Children.Add(thumbs);
         }
-
-        // Post-completion actions: ONLY shown when task/path actually exists!
-        var actions = new WrapPanel { Margin = new Thickness(20, 4, 0, 0) };
 
         string targetTaskId = !string.IsNullOrEmpty(entry.TargetTaskId)
             ? entry.TargetTaskId
@@ -5428,38 +6114,213 @@ partial class Studio
         string navKey = res != null ? res.NavigateKey : "";
         bool canFocusTask = (!string.IsNullOrEmpty(targetTaskId) && IsTaskOpen(targetTaskId))
             || (!string.IsNullOrEmpty(navKey) && !string.Equals(navKey, "home", StringComparison.OrdinalIgnoreCase));
+        bool hasOutFolder = res != null && !string.IsNullOrEmpty(res.OutputFolder) && Directory.Exists(res.OutputFolder);
+        bool hasReportPath = res != null && !string.IsNullOrEmpty(res.ReportPath) && File.Exists(res.ReportPath);
+        bool hasActions = canFocusTask || hasOutFolder || hasReportPath;
+        bool hasPersistentSub = validThumbs.Count > 0 || hasActions;
 
-        if (canFocusTask)
+        var rowGrid = new Grid
         {
-            string capturedTaskId = targetTaskId;
-            string capturedNavKey = navKey;
-            var viewBtn = MakeCompactResultAction("查看任务", delegate
+            Margin = new Thickness(0, 4, 4, 8),
+            UseLayoutRounding = true,
+            SnapsToDevicePixels = true
+        };
+        rowGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(19) });
+        rowGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+
+        var railCol = new Grid
+        {
+            Width = 19,
+            HorizontalAlignment = HorizontalAlignment.Left,
+            VerticalAlignment = VerticalAlignment.Stretch
+        };
+        var lowerRail = new System.Windows.Shapes.Rectangle
+        {
+            Width = 1,
+            HorizontalAlignment = HorizontalAlignment.Center,
+            VerticalAlignment = VerticalAlignment.Stretch,
+            Margin = new Thickness(0, 14, 0, 6),
+            SnapsToDevicePixels = true,
+            Visibility = (hasPersistentSub || (hasDetails && showDetails)) ? Visibility.Visible : Visibility.Collapsed
+        };
+        lowerRail.SetResourceReference(System.Windows.Shapes.Shape.FillProperty, "TimelineRailBrush");
+        railCol.Children.Add(lowerRail);
+
+        FrameworkElement statusNode = BuildTimelineStatusNode(ok ? TimelineNodeKind.Success : TimelineNodeKind.Error, 6.0);
+        Panel.SetZIndex(statusNode, 2);
+        railCol.Children.Add(statusNode);
+        Grid.SetColumn(railCol, 0);
+        rowGrid.Children.Add(railCol);
+
+        var stack = new StackPanel
+        {
+            Margin = new Thickness(7, 0, 0, 2)
+        };
+
+        var hdrBorder = new Border
+        {
+            CornerRadius = new CornerRadius(6),
+            Background = Brushes.Transparent,
+            Margin = new Thickness(-5, 2, 0, 0),
+            Padding = new Thickness(5, 0, 0, 0),
+            Height = 23
+        };
+        hdrBorder.MouseEnter += delegate { hdrBorder.SetResourceReference(Border.BackgroundProperty, "TimelineRowHoverBg"); };
+        hdrBorder.MouseLeave += delegate { hdrBorder.Background = Brushes.Transparent; };
+
+        var hdrGrid = new Grid();
+        hdrGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        hdrGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+
+        var titleCluster = new Grid
+        {
+            HorizontalAlignment = HorizontalAlignment.Left,
+            VerticalAlignment = VerticalAlignment.Center
+        };
+        titleCluster.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        titleCluster.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+
+        var hdrTitle = new TextBlock
+        {
+            Text = stepLabel,
+            FontSize = 12.5,
+            FontWeight = FontWeights.Normal,
+            VerticalAlignment = VerticalAlignment.Center,
+            TextTrimming = TextTrimming.CharacterEllipsis,
+            ToolTip = stepLabel
+        };
+        hdrTitle.SetResourceReference(TextBlock.ForegroundProperty, ok ? "TextPrimaryBrush" : "DangerBrush");
+        Grid.SetColumn(hdrTitle, 0);
+        titleCluster.Children.Add(hdrTitle);
+
+        if (!string.IsNullOrEmpty(durText))
+        {
+            var durTxt = new TextBlock
             {
-                if (!string.IsNullOrEmpty(capturedTaskId) && IsTaskOpen(capturedTaskId))
-                    ActivateTaskById(capturedTaskId);
-                else if (!string.IsNullOrEmpty(capturedNavKey))
-                    OpenOrFocusTool(capturedNavKey);
-            });
-            actions.Children.Add(viewBtn);
+                Text = durText,
+                FontSize = 10.5,
+                Margin = new Thickness(6, 0.5, 4, 0),
+                VerticalAlignment = VerticalAlignment.Center,
+                Opacity = 0.75
+            };
+            durTxt.SetResourceReference(TextBlock.FontFamilyProperty, "UiMonoFontFamily");
+            durTxt.SetResourceReference(TextBlock.ForegroundProperty, "TextMutedBrush");
+            Grid.SetColumn(durTxt, 1);
+            titleCluster.Children.Add(durTxt);
         }
 
-        if (res != null && !string.IsNullOrEmpty(res.OutputFolder) && Directory.Exists(res.OutputFolder))
+        Grid.SetColumn(titleCluster, 0);
+        hdrGrid.Children.Add(titleCluster);
+
+        Border detailCard = null;
+        if (hasDetails)
         {
-            string outDir = res.OutputFolder;
-            actions.Children.Add(MakeCompactResultAction("打开目录", delegate { Launch(outDir); }));
+            detailCard = BuildTimelineDetailCard(entry.ToolArgsSummary, msg, showDetails);
+
+            var toggleBtn = new Button
+            {
+                Margin = new Thickness(4, 0, 0, 0),
+                VerticalAlignment = VerticalAlignment.Center,
+                Cursor = Cursors.Hand,
+                FocusVisualStyle = null,
+                Content = showDetails ? "收起" : "详情"
+            };
+            ApplyStyleIfFound(toggleBtn, "TimelineMicroButton");
+            if (toggleBtn.Style == null)
+                ApplyStyleIfFound(toggleBtn, "GhostButtonCompact");
+
+            Border capturedDetail = detailCard;
+            toggleBtn.Click += delegate
+            {
+                bool next = capturedDetail.Visibility != Visibility.Visible;
+                capturedDetail.Visibility = next ? Visibility.Visible : Visibility.Collapsed;
+                toggleBtn.Content = next ? "收起" : "详情";
+                lowerRail.Visibility = (hasPersistentSub || next) ? Visibility.Visible : Visibility.Collapsed;
+                if (next)
+                {
+                    expandedStepDetailIds.Add(entryId);
+                    AnimateTimelineReveal(capturedDetail);
+                }
+                else
+                {
+                    expandedStepDetailIds.Remove(entryId);
+                }
+            };
+            Grid.SetColumn(toggleBtn, 1);
+            hdrGrid.Children.Add(toggleBtn);
         }
 
-        if (res != null && !string.IsNullOrEmpty(res.ReportPath) && File.Exists(res.ReportPath))
+        hdrBorder.Child = hdrGrid;
+        stack.Children.Add(hdrBorder);
+
+        if (detailCard != null)
         {
-            string rpt = res.ReportPath;
-            actions.Children.Add(MakeCompactResultAction("查看报告", delegate { Launch(rpt); }));
+            stack.Children.Add(detailCard);
         }
 
-        if (actions.Children.Count > 0)
+        List<Button> resultActions = new List<Button>();
+        if (hasActions)
+        {
+            bool compactLabel = validThumbs.Count == 1;
+            if (canFocusTask)
+            {
+                string capturedTaskId = targetTaskId;
+                string capturedNavKey = navKey;
+                resultActions.Add(MakeTimelineActionLink("IconGeoExternal", compactLabel ? "查看" : "查看任务", delegate
+                {
+                    if (!string.IsNullOrEmpty(capturedTaskId) && IsTaskOpen(capturedTaskId))
+                        ActivateTaskById(capturedTaskId);
+                    else if (!string.IsNullOrEmpty(capturedNavKey))
+                        OpenOrFocusTool(capturedNavKey);
+                }));
+            }
+            if (hasOutFolder)
+            {
+                string outDir = res.OutputFolder;
+                resultActions.Add(MakeTimelineActionLink("IconGeoFolder", compactLabel ? "目录" : "打开目录", delegate { Launch(outDir); }));
+            }
+            if (hasReportPath)
+            {
+                string rpt = res.ReportPath;
+                resultActions.Add(MakeTimelineActionLink("IconGeoDocument", compactLabel ? "报告" : "查看报告", delegate { Launch(rpt); }));
+            }
+        }
+
+        bool actionsEmbedded = false;
+        if (validThumbs.Count == 1)
+        {
+            FrameworkElement mediaCard = BuildTimelineMediaArtifactCard(validThumbs[0], stepLabel, resultActions);
+            if (mediaCard != null)
+            {
+                mediaCard.Margin = new Thickness(0, 5, 5, 2);
+                stack.Children.Add(mediaCard);
+                actionsEmbedded = true;
+            }
+        }
+        else if (validThumbs.Count > 1)
+        {
+            var thumbs = new StackPanel { Margin = new Thickness(0, 5, 5, 2) };
+            for (int i = 0; i < validThumbs.Count; i++)
+            {
+                FrameworkElement mediaCard = BuildTimelineMediaArtifactCard(validThumbs[i], stepLabel, null);
+                if (mediaCard == null) continue;
+                mediaCard.Margin = new Thickness(0, 0, 0, 4);
+                thumbs.Children.Add(mediaCard);
+            }
+            if (thumbs.Children.Count > 0) stack.Children.Add(thumbs);
+        }
+
+        if (!actionsEmbedded && resultActions.Count > 0)
+        {
+            var actions = new WrapPanel { Margin = new Thickness(-5, 2, 0, 0) };
+            for (int i = 0; i < resultActions.Count; i++)
+                actions.Children.Add(resultActions[i]);
             stack.Children.Add(actions);
+        }
 
-        card.Child = stack;
-        return card;
+        Grid.SetColumn(stack, 1);
+        rowGrid.Children.Add(stack);
+        return rowGrid;
     }
 
     FrameworkElement BuildErrorCard(AiChatEntry entry)

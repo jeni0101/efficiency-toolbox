@@ -1,0 +1,751 @@
+{
+  "sector_id": "sector_1",
+  "industries": [
+    "I01",
+    "I02",
+    "I03",
+    "I04",
+    "I05"
+  ],
+  "total_samples": 2500,
+  "total_unique_brands": 373,
+  "sector_overview": {
+    "top_layout_topologies": [
+      [
+        "swiss_poster_grid",
+        628
+      ],
+      [
+        "quiet_luxury_emboss",
+        560
+      ],
+      [
+        "split_color_poster",
+        286
+      ],
+      [
+        "cyber_tech_blueprint",
+        237
+      ],
+      [
+        "bauhaus_modular_poster",
+        186
+      ],
+      [
+        "flavor_series_matrix",
+        141
+      ],
+      [
+        "apothecary_label_grid",
+        118
+      ],
+      [
+        "editorial_bleed_type",
+        90
+      ],
+      [
+        "craft_stamp_woodcut",
+        87
+      ],
+      [
+        "monogram_pattern_frame",
+        68
+      ],
+      [
+        "window_cutout_theater",
+        50
+      ],
+      [
+        "oriental_scroll_plaque",
+        49
+      ]
+    ],
+    "top_typo_lockups": [
+      [
+        "condensed_allcaps_tracked",
+        841
+      ],
+      [
+        "serif_contrast_editorial",
+        427
+      ],
+      [
+        "tabular_mono_data",
+        384
+      ],
+      [
+        "stacked_bilingual_block",
+        339
+      ],
+      [
+        "giant_numeral_anchor",
+        285
+      ],
+      [
+        "oversized_display_bleed",
+        177
+      ],
+      [
+        "vertical_cjk_seal",
+        27
+      ],
+      [
+        "calligraphy_badge",
+        20
+      ]
+    ],
+    "top_hero_mechanisms": [
+      [
+        "photo_studio",
+        932
+      ],
+      [
+        "data_infographic_spec",
+        415
+      ],
+      [
+        "color_block_geometry",
+        350
+      ],
+      [
+        "material_texture_emboss",
+        343
+      ],
+      [
+        "monogram_emblem",
+        190
+      ],
+      [
+        "super_typography",
+        175
+      ],
+      [
+        "bespoke_illustration",
+        68
+      ],
+      [
+        "guilloche_pattern",
+        27
+      ]
+    ],
+    "top_panel_continuities": [
+      [
+        "inner_lid_story",
+        614
+      ],
+      [
+        "wrap_band_360",
+        581
+      ],
+      [
+        "framed_back_spec",
+        499
+      ],
+      [
+        "spine_index_code",
+        351
+      ],
+      [
+        "diecut_sleeve_reveal",
+        252
+      ],
+      [
+        "subbox_flavor_color_code",
+        120
+      ],
+      [
+        "bleed_edge_type",
+        83
+      ]
+    ],
+    "price_tier_distribution": {
+      "premium": 1070,
+      "masstige": 550,
+      "luxury": 557,
+      "mass": 265,
+      "collectible": 58
+    },
+    "full_bleed_dark_ground_pct": 37.52,
+    "saturated_brand_ground_pct": 4.36,
+    "avg_whitespace_pct": 43.18,
+    "avg_hero_mass_pct": 34.22,
+    "avg_type_mass_pct": 22.6,
+    "avg_margin_pct": 8.17
+  },
+  "by_industry": {
+    "I01": {
+      "industry_id": "I01",
+      "count": 500,
+      "unique_brands": 81,
+      "top_layout_topologies": [
+        [
+          "swiss_poster_grid",
+          137
+        ],
+        [
+          "quiet_luxury_emboss",
+          102
+        ],
+        [
+          "cyber_tech_blueprint",
+          43
+        ],
+        [
+          "flavor_series_matrix",
+          39
+        ],
+        [
+          "editorial_bleed_type",
+          37
+        ],
+        [
+          "craft_stamp_woodcut",
+          33
+        ]
+      ],
+      "top_typo_lockups": [
+        [
+          "condensed_allcaps_tracked",
+          189
+        ],
+        [
+          "serif_contrast_editorial",
+          82
+        ],
+        [
+          "tabular_mono_data",
+          65
+        ],
+        [
+          "stacked_bilingual_block",
+          63
+        ],
+        [
+          "giant_numeral_anchor",
+          48
+        ]
+      ],
+      "top_hero_mechanisms": [
+        [
+          "photo_studio",
+          254
+        ],
+        [
+          "monogram_emblem",
+          59
+        ],
+        [
+          "data_infographic_spec",
+          53
+        ],
+        [
+          "material_texture_emboss",
+          52
+        ],
+        [
+          "color_block_geometry",
+          48
+        ]
+      ],
+      "top_panel_continuities": [
+        [
+          "inner_lid_story",
+          116
+        ],
+        [
+          "wrap_band_360",
+          107
+        ],
+        [
+          "framed_back_spec",
+          92
+        ],
+        [
+          "spine_index_code",
+          63
+        ],
+        [
+          "subbox_flavor_color_code",
+          46
+        ]
+      ],
+      "price_tier_distribution": {
+        "premium": 212,
+        "masstige": 91,
+        "luxury": 111,
+        "mass": 70,
+        "collectible": 16
+      },
+      "full_bleed_dark_ground_pct": 41.8,
+      "saturated_brand_ground_pct": 2.6,
+      "light_neutral_ground_pct": 55.6,
+      "avg_composition_ratios": {
+        "whitespace_pct": 42.92,
+        "hero_mass_pct": 35.52,
+        "type_mass_pct": 21.56,
+        "margin_pct": 8.47,
+        "aspect_w_h": 0.97
+      },
+      "industry_name": "音频与真无线耳机"
+    },
+    "I02": {
+      "industry_id": "I02",
+      "count": 500,
+      "unique_brands": 70,
+      "top_layout_topologies": [
+        [
+          "swiss_poster_grid",
+          127
+        ],
+        [
+          "quiet_luxury_emboss",
+          126
+        ],
+        [
+          "split_color_poster",
+          73
+        ],
+        [
+          "bauhaus_modular_poster",
+          62
+        ],
+        [
+          "cyber_tech_blueprint",
+          40
+        ],
+        [
+          "editorial_bleed_type",
+          17
+        ]
+      ],
+      "top_typo_lockups": [
+        [
+          "condensed_allcaps_tracked",
+          161
+        ],
+        [
+          "stacked_bilingual_block",
+          101
+        ],
+        [
+          "giant_numeral_anchor",
+          96
+        ],
+        [
+          "serif_contrast_editorial",
+          67
+        ],
+        [
+          "tabular_mono_data",
+          51
+        ]
+      ],
+      "top_hero_mechanisms": [
+        [
+          "photo_studio",
+          213
+        ],
+        [
+          "color_block_geometry",
+          102
+        ],
+        [
+          "material_texture_emboss",
+          73
+        ],
+        [
+          "data_infographic_spec",
+          56
+        ],
+        [
+          "monogram_emblem",
+          41
+        ]
+      ],
+      "top_panel_continuities": [
+        [
+          "wrap_band_360",
+          148
+        ],
+        [
+          "inner_lid_story",
+          145
+        ],
+        [
+          "framed_back_spec",
+          75
+        ],
+        [
+          "spine_index_code",
+          59
+        ],
+        [
+          "diecut_sleeve_reveal",
+          39
+        ]
+      ],
+      "price_tier_distribution": {
+        "masstige": 97,
+        "collectible": 15,
+        "premium": 267,
+        "luxury": 102,
+        "mass": 19
+      },
+      "full_bleed_dark_ground_pct": 44.2,
+      "saturated_brand_ground_pct": 7.2,
+      "light_neutral_ground_pct": 48.6,
+      "avg_composition_ratios": {
+        "whitespace_pct": 45.44,
+        "hero_mass_pct": 32.92,
+        "type_mass_pct": 21.65,
+        "margin_pct": 8.0,
+        "aspect_w_h": 0.76
+      },
+      "industry_name": "智能手机与可穿戴数码"
+    },
+    "I03": {
+      "industry_id": "I03",
+      "count": 500,
+      "unique_brands": 72,
+      "top_layout_topologies": [
+        [
+          "cyber_tech_blueprint",
+          120
+        ],
+        [
+          "swiss_poster_grid",
+          115
+        ],
+        [
+          "split_color_poster",
+          95
+        ],
+        [
+          "quiet_luxury_emboss",
+          86
+        ],
+        [
+          "craft_stamp_woodcut",
+          20
+        ],
+        [
+          "bauhaus_modular_poster",
+          19
+        ]
+      ],
+      "top_typo_lockups": [
+        [
+          "condensed_allcaps_tracked",
+          145
+        ],
+        [
+          "tabular_mono_data",
+          140
+        ],
+        [
+          "oversized_display_bleed",
+          116
+        ],
+        [
+          "serif_contrast_editorial",
+          47
+        ],
+        [
+          "giant_numeral_anchor",
+          25
+        ]
+      ],
+      "top_hero_mechanisms": [
+        [
+          "photo_studio",
+          184
+        ],
+        [
+          "data_infographic_spec",
+          133
+        ],
+        [
+          "color_block_geometry",
+          104
+        ],
+        [
+          "monogram_emblem",
+          34
+        ],
+        [
+          "bespoke_illustration",
+          20
+        ]
+      ],
+      "top_panel_continuities": [
+        [
+          "diecut_sleeve_reveal",
+          132
+        ],
+        [
+          "framed_back_spec",
+          118
+        ],
+        [
+          "inner_lid_story",
+          116
+        ],
+        [
+          "spine_index_code",
+          80
+        ],
+        [
+          "wrap_band_360",
+          40
+        ]
+      ],
+      "price_tier_distribution": {
+        "premium": 275,
+        "luxury": 64,
+        "masstige": 123,
+        "collectible": 26,
+        "mass": 12
+      },
+      "full_bleed_dark_ground_pct": 65.4,
+      "saturated_brand_ground_pct": 5.6,
+      "light_neutral_ground_pct": 29.0,
+      "avg_composition_ratios": {
+        "whitespace_pct": 38.24,
+        "hero_mass_pct": 37.95,
+        "type_mass_pct": 23.81,
+        "margin_pct": 7.88,
+        "aspect_w_h": 1.19
+      },
+      "industry_name": "电竞外设与电脑硬件"
+    },
+    "I04": {
+      "industry_id": "I04",
+      "count": 500,
+      "unique_brands": 75,
+      "top_layout_topologies": [
+        [
+          "swiss_poster_grid",
+          163
+        ],
+        [
+          "quiet_luxury_emboss",
+          125
+        ],
+        [
+          "bauhaus_modular_poster",
+          72
+        ],
+        [
+          "split_color_poster",
+          51
+        ],
+        [
+          "cyber_tech_blueprint",
+          32
+        ],
+        [
+          "flavor_series_matrix",
+          22
+        ]
+      ],
+      "top_typo_lockups": [
+        [
+          "condensed_allcaps_tracked",
+          176
+        ],
+        [
+          "stacked_bilingual_block",
+          125
+        ],
+        [
+          "giant_numeral_anchor",
+          99
+        ],
+        [
+          "serif_contrast_editorial",
+          56
+        ],
+        [
+          "tabular_mono_data",
+          39
+        ]
+      ],
+      "top_hero_mechanisms": [
+        [
+          "photo_studio",
+          233
+        ],
+        [
+          "material_texture_emboss",
+          121
+        ],
+        [
+          "data_infographic_spec",
+          107
+        ],
+        [
+          "color_block_geometry",
+          28
+        ],
+        [
+          "bespoke_illustration",
+          6
+        ]
+      ],
+      "top_panel_continuities": [
+        [
+          "wrap_band_360",
+          135
+        ],
+        [
+          "framed_back_spec",
+          122
+        ],
+        [
+          "inner_lid_story",
+          119
+        ],
+        [
+          "spine_index_code",
+          65
+        ],
+        [
+          "diecut_sleeve_reveal",
+          27
+        ]
+      ],
+      "price_tier_distribution": {
+        "premium": 183,
+        "masstige": 124,
+        "luxury": 121,
+        "mass": 72
+      },
+      "full_bleed_dark_ground_pct": 25.6,
+      "saturated_brand_ground_pct": 0.2,
+      "light_neutral_ground_pct": 74.2,
+      "avg_composition_ratios": {
+        "whitespace_pct": 42.21,
+        "hero_mass_pct": 34.22,
+        "type_mass_pct": 23.57,
+        "margin_pct": 7.93,
+        "aspect_w_h": 0.92
+      },
+      "industry_name": "智能小家电与桌面3C配件"
+    },
+    "I05": {
+      "industry_id": "I05",
+      "count": 500,
+      "unique_brands": 94,
+      "top_layout_topologies": [
+        [
+          "quiet_luxury_emboss",
+          121
+        ],
+        [
+          "apothecary_label_grid",
+          106
+        ],
+        [
+          "swiss_poster_grid",
+          86
+        ],
+        [
+          "flavor_series_matrix",
+          64
+        ],
+        [
+          "split_color_poster",
+          35
+        ],
+        [
+          "oriental_scroll_plaque",
+          25
+        ]
+      ],
+      "top_typo_lockups": [
+        [
+          "serif_contrast_editorial",
+          175
+        ],
+        [
+          "condensed_allcaps_tracked",
+          170
+        ],
+        [
+          "tabular_mono_data",
+          89
+        ],
+        [
+          "stacked_bilingual_block",
+          28
+        ],
+        [
+          "giant_numeral_anchor",
+          17
+        ]
+      ],
+      "top_hero_mechanisms": [
+        [
+          "super_typography",
+          140
+        ],
+        [
+          "material_texture_emboss",
+          84
+        ],
+        [
+          "color_block_geometry",
+          68
+        ],
+        [
+          "data_infographic_spec",
+          66
+        ],
+        [
+          "monogram_emblem",
+          51
+        ]
+      ],
+      "top_panel_continuities": [
+        [
+          "wrap_band_360",
+          151
+        ],
+        [
+          "inner_lid_story",
+          118
+        ],
+        [
+          "framed_back_spec",
+          92
+        ],
+        [
+          "spine_index_code",
+          84
+        ],
+        [
+          "subbox_flavor_color_code",
+          42
+        ]
+      ],
+      "price_tier_distribution": {
+        "masstige": 115,
+        "premium": 133,
+        "luxury": 159,
+        "collectible": 1,
+        "mass": 92
+      },
+      "full_bleed_dark_ground_pct": 10.6,
+      "saturated_brand_ground_pct": 6.2,
+      "light_neutral_ground_pct": 83.2,
+      "avg_composition_ratios": {
+        "whitespace_pct": 47.09,
+        "hero_mass_pct": 30.49,
+        "type_mass_pct": 22.42,
+        "margin_pct": 8.58,
+        "aspect_w_h": 0.68
+      },
+      "industry_name": "护肤与院线功能美妆"
+    }
+  }
+}

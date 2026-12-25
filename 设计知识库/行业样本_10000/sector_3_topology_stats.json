@@ -1,0 +1,457 @@
+{
+  "sector": "sector_3_beverages_snacks_confectionery",
+  "industries": [
+    "I11",
+    "I12",
+    "I13",
+    "I14",
+    "I15"
+  ],
+  "total_samples": 2500,
+  "unique_brands_total": 1102,
+  "layout_topology_distribution": {
+    "swiss_poster_grid": 284,
+    "craft_stamp_woodcut": 250,
+    "editorial_bleed_type": 248,
+    "flavor_series_matrix": 244,
+    "quiet_luxury_emboss": 239,
+    "window_cutout_theater": 220,
+    "split_color_poster": 213,
+    "monogram_pattern_frame": 201,
+    "oriental_scroll_plaque": 191,
+    "apothecary_label_grid": 180,
+    "bauhaus_modular_poster": 161,
+    "cyber_tech_blueprint": 69
+  },
+  "typo_lockup_distribution": {
+    "serif_contrast_editorial": 397,
+    "giant_numeral_anchor": 394,
+    "stacked_bilingual_block": 389,
+    "condensed_allcaps_tracked": 386,
+    "oversized_display_bleed": 286,
+    "tabular_mono_data": 276,
+    "calligraphy_badge": 220,
+    "vertical_cjk_seal": 152
+  },
+  "hero_mechanism_distribution": {
+    "bespoke_illustration": 497,
+    "super_typography": 412,
+    "photo_studio": 312,
+    "color_block_geometry": 299,
+    "monogram_emblem": 261,
+    "material_texture_emboss": 257,
+    "guilloche_pattern": 234,
+    "data_infographic_spec": 228
+  },
+  "panel_continuity_distribution": {
+    "subbox_flavor_color_code": 490,
+    "wrap_band_360": 455,
+    "diecut_sleeve_reveal": 382,
+    "framed_back_spec": 366,
+    "inner_lid_story": 323,
+    "bleed_edge_type": 251,
+    "spine_index_code": 233
+  },
+  "price_tier_distribution": {
+    "masstige": 1171,
+    "premium": 883,
+    "luxury": 317,
+    "mass": 77,
+    "collectible": 52
+  },
+  "channel_distribution": {
+    "retail_shelf": 1263,
+    "boutique_gift": 1128,
+    "ecommerce": 94,
+    "dtc_unboxing": 15
+  },
+  "per_industry": {
+    "I11": {
+      "industry_name": "白酒洋酒与精酿啤酒",
+      "file": "I11_500.jsonl",
+      "sample_count": 500,
+      "unique_brands": 176,
+      "unique_brand_sku_pairs": 500,
+      "placeholder_hits": 0,
+      "avg_composition_ratios": {
+        "whitespace_pct": 43.78,
+        "hero_mass_pct": 34.81,
+        "type_mass_pct": 14.6,
+        "margin_pct": 10.39,
+        "aspect_w_h": 0.445
+      },
+      "sub_segments": {
+        "单一麦芽与威士忌": 144,
+        "精酿啤酒与西打": 111,
+        "中国传统与新派白酒": 76,
+        "金酒伏特加与白烈酒": 60,
+        "清酒烧酎与利口酒": 50,
+        "龙舌兰与梅斯卡尔": 38,
+        "精品烈酒与低度微醺": 12,
+        "干邑白兰地与葡萄酒": 9
+      },
+      "layout_topology": {
+        "craft_stamp_woodcut": 76,
+        "quiet_luxury_emboss": 73,
+        "oriental_scroll_plaque": 60,
+        "swiss_poster_grid": 58,
+        "monogram_pattern_frame": 56,
+        "apothecary_label_grid": 45,
+        "editorial_bleed_type": 44,
+        "window_cutout_theater": 21,
+        "cyber_tech_blueprint": 20,
+        "split_color_poster": 17,
+        "flavor_series_matrix": 15,
+        "bauhaus_modular_poster": 15
+      },
+      "typo_lockup": {
+        "tabular_mono_data": 88,
+        "giant_numeral_anchor": 82,
+        "stacked_bilingual_block": 81,
+        "serif_contrast_editorial": 80,
+        "condensed_allcaps_tracked": 68,
+        "calligraphy_badge": 41,
+        "oversized_display_bleed": 33,
+        "vertical_cjk_seal": 27
+      },
+      "hero_mechanism": {
+        "bespoke_illustration": 91,
+        "material_texture_emboss": 88,
+        "super_typography": 78,
+        "guilloche_pattern": 67,
+        "monogram_emblem": 66,
+        "data_infographic_spec": 64,
+        "color_block_geometry": 25,
+        "photo_studio": 21
+      },
+      "panel_continuity": {
+        "wrap_band_360": 111,
+        "spine_index_code": 95,
+        "framed_back_spec": 84,
+        "diecut_sleeve_reveal": 81,
+        "inner_lid_story": 54,
+        "bleed_edge_type": 43,
+        "subbox_flavor_color_code": 32
+      },
+      "price_tier": {
+        "premium": 431,
+        "luxury": 53,
+        "collectible": 16
+      },
+      "channel": {
+        "boutique_gift": 255,
+        "retail_shelf": 245
+      }
+    },
+    "I12": {
+      "industry_name": "新式饮料与功能饮品",
+      "file": "I12_500.jsonl",
+      "sample_count": 500,
+      "unique_brands": 186,
+      "unique_brand_sku_pairs": 500,
+      "placeholder_hits": 0,
+      "avg_composition_ratios": {
+        "whitespace_pct": 44.02,
+        "hero_mass_pct": 30.86,
+        "type_mass_pct": 17.04,
+        "margin_pct": 9.75,
+        "aspect_w_h": 0.426
+      },
+      "sub_segments": {
+        "气泡水与精酿汽水": 140,
+        "天然矿泉水与功能水": 69,
+        "电解质与运动能量饮": 63,
+        "植物基奶与谷物饮": 58,
+        "康普茶与发酵功能饮": 48,
+        "即饮原叶茶与草本饮": 48,
+        "冷压NFC果汁与果蔬饮": 42,
+        "无醇特调与RTD即饮": 32
+      },
+      "layout_topology": {
+        "swiss_poster_grid": 81,
+        "flavor_series_matrix": 59,
+        "split_color_poster": 58,
+        "editorial_bleed_type": 56,
+        "bauhaus_modular_poster": 51,
+        "apothecary_label_grid": 48,
+        "quiet_luxury_emboss": 44,
+        "window_cutout_theater": 44,
+        "cyber_tech_blueprint": 30,
+        "oriental_scroll_plaque": 14,
+        "monogram_pattern_frame": 10,
+        "craft_stamp_woodcut": 5
+      },
+      "typo_lockup": {
+        "condensed_allcaps_tracked": 99,
+        "tabular_mono_data": 87,
+        "stacked_bilingual_block": 77,
+        "oversized_display_bleed": 74,
+        "giant_numeral_anchor": 71,
+        "serif_contrast_editorial": 59,
+        "calligraphy_badge": 18,
+        "vertical_cjk_seal": 15
+      },
+      "hero_mechanism": {
+        "super_typography": 97,
+        "bespoke_illustration": 88,
+        "color_block_geometry": 87,
+        "photo_studio": 84,
+        "data_infographic_spec": 66,
+        "monogram_emblem": 30,
+        "material_texture_emboss": 27,
+        "guilloche_pattern": 21
+      },
+      "panel_continuity": {
+        "wrap_band_360": 121,
+        "subbox_flavor_color_code": 99,
+        "framed_back_spec": 92,
+        "bleed_edge_type": 74,
+        "diecut_sleeve_reveal": 58,
+        "spine_index_code": 51,
+        "inner_lid_story": 5
+      },
+      "price_tier": {
+        "masstige": 439,
+        "premium": 34,
+        "mass": 18,
+        "collectible": 7,
+        "luxury": 2
+      },
+      "channel": {
+        "retail_shelf": 465,
+        "boutique_gift": 35
+      }
+    },
+    "I13": {
+      "industry_name": "中式糕点与节令礼盒",
+      "file": "I13_500.jsonl",
+      "sample_count": 500,
+      "unique_brands": 271,
+      "unique_brand_sku_pairs": 500,
+      "placeholder_hits": 0,
+      "avg_composition_ratios": {
+        "whitespace_pct": 45.52,
+        "hero_mass_pct": 33.41,
+        "type_mass_pct": 13.96,
+        "margin_pct": 11.02,
+        "aspect_w_h": 1.204
+      },
+      "sub_segments": {
+        "中秋月饼礼盒": 131,
+        "传统酥点与糕饼": 104,
+        "日式和果子与羊羹": 97,
+        "端午春节节令礼盒": 78,
+        "新中式国潮糕点": 49,
+        "婚庆伴手礼与茶点": 41
+      },
+      "layout_topology": {
+        "oriental_scroll_plaque": 94,
+        "window_cutout_theater": 86,
+        "monogram_pattern_frame": 64,
+        "craft_stamp_woodcut": 57,
+        "quiet_luxury_emboss": 53,
+        "split_color_poster": 44,
+        "flavor_series_matrix": 40,
+        "editorial_bleed_type": 27,
+        "swiss_poster_grid": 24,
+        "bauhaus_modular_poster": 7,
+        "cyber_tech_blueprint": 4
+      },
+      "typo_lockup": {
+        "calligraphy_badge": 109,
+        "vertical_cjk_seal": 105,
+        "stacked_bilingual_block": 103,
+        "serif_contrast_editorial": 95,
+        "giant_numeral_anchor": 55,
+        "oversized_display_bleed": 29,
+        "tabular_mono_data": 4
+      },
+      "hero_mechanism": {
+        "bespoke_illustration": 121,
+        "monogram_emblem": 83,
+        "material_texture_emboss": 80,
+        "super_typography": 78,
+        "guilloche_pattern": 59,
+        "color_block_geometry": 40,
+        "photo_studio": 37,
+        "data_infographic_spec": 2
+      },
+      "panel_continuity": {
+        "inner_lid_story": 128,
+        "subbox_flavor_color_code": 122,
+        "diecut_sleeve_reveal": 121,
+        "wrap_band_360": 48,
+        "spine_index_code": 35,
+        "framed_back_spec": 30,
+        "bleed_edge_type": 16
+      },
+      "price_tier": {
+        "luxury": 168,
+        "premium": 165,
+        "masstige": 156,
+        "collectible": 11
+      },
+      "channel": {
+        "boutique_gift": 454,
+        "retail_shelf": 46
+      }
+    },
+    "I14": {
+      "industry_name": "巧克力糖果与西式烘焙",
+      "file": "I14_500.jsonl",
+      "sample_count": 500,
+      "unique_brands": 245,
+      "unique_brand_sku_pairs": 500,
+      "placeholder_hits": 0,
+      "avg_composition_ratios": {
+        "whitespace_pct": 43.55,
+        "hero_mass_pct": 34.35,
+        "type_mass_pct": 14.93,
+        "margin_pct": 10.44,
+        "aspect_w_h": 0.865
+      },
+      "sub_segments": {
+        "精品Bean-to-Bar巧克力": 177,
+        "精品糖果与润喉糖": 108,
+        "礼盒巧克力与西点": 79,
+        "黄油曲奇与精品饼干": 67,
+        "节庆烘焙与手作面包": 37,
+        "法式甜点与西式烘焙": 32
+      },
+      "layout_topology": {
+        "craft_stamp_woodcut": 66,
+        "monogram_pattern_frame": 65,
+        "quiet_luxury_emboss": 63,
+        "flavor_series_matrix": 59,
+        "apothecary_label_grid": 49,
+        "swiss_poster_grid": 49,
+        "editorial_bleed_type": 41,
+        "window_cutout_theater": 35,
+        "split_color_poster": 33,
+        "bauhaus_modular_poster": 20,
+        "oriental_scroll_plaque": 20
+      },
+      "typo_lockup": {
+        "serif_contrast_editorial": 136,
+        "condensed_allcaps_tracked": 103,
+        "giant_numeral_anchor": 71,
+        "stacked_bilingual_block": 66,
+        "oversized_display_bleed": 49,
+        "tabular_mono_data": 36,
+        "calligraphy_badge": 36,
+        "vertical_cjk_seal": 3
+      },
+      "hero_mechanism": {
+        "bespoke_illustration": 111,
+        "guilloche_pattern": 85,
+        "monogram_emblem": 79,
+        "material_texture_emboss": 57,
+        "super_typography": 55,
+        "photo_studio": 50,
+        "color_block_geometry": 36,
+        "data_infographic_spec": 27
+      },
+      "panel_continuity": {
+        "subbox_flavor_color_code": 112,
+        "diecut_sleeve_reveal": 102,
+        "inner_lid_story": 101,
+        "framed_back_spec": 87,
+        "wrap_band_360": 61,
+        "bleed_edge_type": 31,
+        "spine_index_code": 6
+      },
+      "price_tier": {
+        "premium": 215,
+        "masstige": 156,
+        "luxury": 89,
+        "mass": 26,
+        "collectible": 14
+      },
+      "channel": {
+        "boutique_gift": 381,
+        "retail_shelf": 118,
+        "dtc_unboxing": 1
+      }
+    },
+    "I15": {
+      "industry_name": "休闲零食与健康代餐",
+      "file": "I15_500.jsonl",
+      "sample_count": 500,
+      "unique_brands": 240,
+      "unique_brand_sku_pairs": 500,
+      "placeholder_hits": 0,
+      "avg_composition_ratios": {
+        "whitespace_pct": 34.91,
+        "hero_mass_pct": 37.96,
+        "type_mass_pct": 20.04,
+        "margin_pct": 8.59,
+        "aspect_w_h": 0.786
+      },
+      "sub_segments": {
+        "风味薯片与膨化零食": 130,
+        "轻食代餐与功能麦片": 109,
+        "低卡解压与新式零食": 69,
+        "蛋白棒与运动能量棒": 66,
+        "混合坚果与冻干果干": 61,
+        "肉类海味高蛋白零食": 45,
+        "健康功能休闲零食": 20
+      },
+      "layout_topology": {
+        "editorial_bleed_type": 80,
+        "swiss_poster_grid": 72,
+        "flavor_series_matrix": 71,
+        "bauhaus_modular_poster": 68,
+        "split_color_poster": 61,
+        "craft_stamp_woodcut": 46,
+        "apothecary_label_grid": 38,
+        "window_cutout_theater": 34,
+        "cyber_tech_blueprint": 15,
+        "monogram_pattern_frame": 6,
+        "quiet_luxury_emboss": 6,
+        "oriental_scroll_plaque": 3
+      },
+      "typo_lockup": {
+        "condensed_allcaps_tracked": 116,
+        "giant_numeral_anchor": 115,
+        "oversized_display_bleed": 101,
+        "stacked_bilingual_block": 62,
+        "tabular_mono_data": 61,
+        "serif_contrast_editorial": 27,
+        "calligraphy_badge": 16,
+        "vertical_cjk_seal": 2
+      },
+      "hero_mechanism": {
+        "photo_studio": 120,
+        "color_block_geometry": 111,
+        "super_typography": 104,
+        "bespoke_illustration": 86,
+        "data_infographic_spec": 69,
+        "material_texture_emboss": 5,
+        "monogram_emblem": 3,
+        "guilloche_pattern": 2
+      },
+      "panel_continuity": {
+        "subbox_flavor_color_code": 125,
+        "wrap_band_360": 114,
+        "bleed_edge_type": 87,
+        "framed_back_spec": 73,
+        "spine_index_code": 46,
+        "inner_lid_story": 35,
+        "diecut_sleeve_reveal": 20
+      },
+      "price_tier": {
+        "masstige": 420,
+        "premium": 38,
+        "mass": 33,
+        "luxury": 5,
+        "collectible": 4
+      },
+      "channel": {
+        "retail_shelf": 389,
+        "ecommerce": 94,
+        "dtc_unboxing": 14,
+        "boutique_gift": 3
+      }
+    }
+  }
+}

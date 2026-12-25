@@ -1,0 +1,2450 @@
+{
+  "schema_version": "expand_v1",
+  "group": "he-expand-1",
+  "range": "I21-I40",
+  "total_industries": 20,
+  "samples_per_industry": 100,
+  "total_samples": 2000,
+  "industries": [
+    {
+      "industry_id": "I21",
+      "category_key": "camera_drone_gear",
+      "display_name": "摄影器材与无人机配件",
+      "display_name_en": "Camera Gear & Drone Accessories",
+      "legacy_bucket": "custom",
+      "mapped_system_key": "swiss_flagship",
+      "preferred_topology": "cyber_tech_blueprint",
+      "preferred_typo_lockup": "tabular_mono_data",
+      "preferred_hero_mechanism": "photo_studio",
+      "preferred_motif": "TechnicalGrid",
+      "palette_a": [
+        "#F2F3F5",
+        "#1E2229",
+        "#E05A2B",
+        "#14161A"
+      ],
+      "palette_b": [
+        "#181A1E",
+        "#2C313A",
+        "#F2A900",
+        "#F0F2F5"
+      ],
+      "whitespace_range": [
+        38,
+        60
+      ],
+      "margin_pct": 8.0,
+      "type_scale": 1.414,
+      "max_tac": 280,
+      "matsuda": "L",
+      "craft_finishes": [
+        "哑光黑卡局部UV",
+        "原浆纸模塑内托",
+        "压纹瓦楞折纸结构",
+        "激光微刻序列号"
+      ],
+      "compliance_icons": [
+        "CE",
+        "FCC",
+        "RoHS",
+        "FSC环保",
+        "锂电警示"
+      ],
+      "anti_patterns": [
+        "过度炫光霓虹渐变",
+        "廉价透明吸塑挂卡",
+        "参数表无网格对齐",
+        "色彩超过4种"
+      ],
+      "match_keywords": [
+        "摄影",
+        "无人机",
+        "镜头",
+        "滤镜",
+        "三脚架",
+        "云台",
+        "相机",
+        "ND镜",
+        "camera",
+        "drone",
+        "gimbal",
+        "lens",
+        "tripod"
+      ],
+      "prompt_keywords_zh": [
+        "精密工业感",
+        "模块化纸塑内托",
+        "光学蓝图线框",
+        "哑黑与警示橙",
+        "开箱仪轨"
+      ],
+      "prompt_keywords_en": [
+        "precision optical engineering",
+        "plastic-free molded pulp",
+        "blueprint schematic lines",
+        "matte charcoal safety orange",
+        "creator gear unboxing"
+      ],
+      "top_topology_stats": {
+        "sample_count": 100,
+        "top_topologies": {
+          "cyber_tech_blueprint": 28,
+          "swiss_poster_grid": 24,
+          "quiet_luxury_emboss": 16,
+          "bauhaus_modular_poster": 12,
+          "split_color_poster": 10,
+          "window_cutout_theater": 10
+        },
+        "top_typo_lockups": {
+          "tabular_mono_data": 32,
+          "condensed_allcaps_tracked": 26,
+          "stacked_bilingual_block": 16,
+          "giant_numeral_anchor": 16,
+          "oversized_display_bleed": 10
+        },
+        "top_hero_mechanisms": {
+          "photo_studio": 34,
+          "data_infographic_spec": 28,
+          "material_texture_emboss": 14,
+          "super_typography": 12,
+          "color_block_geometry": 12
+        },
+        "panel_continuity": {
+          "framed_back_spec": 26,
+          "inner_lid_story": 24,
+          "spine_index_code": 18,
+          "diecut_sleeve_reveal": 16,
+          "wrap_band_360": 16
+        },
+        "price_tier_distribution": {
+          "luxury": 20,
+          "mass": 18,
+          "masstige": 24,
+          "collectible": 10,
+          "premium": 28
+        },
+        "dark_ground_pct": 34.0,
+        "avg_whitespace_pct": 49.9,
+        "avg_hero_mass_pct": 32.8,
+        "avg_type_mass_pct": 17.3
+      }
+    },
+    {
+      "industry_id": "I22",
+      "category_key": "mechanical_keyboard_keycap",
+      "display_name": "机械键盘与定制键帽",
+      "display_name_en": "Mechanical Keyboards & Keycaps",
+      "legacy_bucket": "keyboard",
+      "mapped_system_key": "bauhaus_pop",
+      "preferred_topology": "bauhaus_modular_poster",
+      "preferred_typo_lockup": "oversized_display_bleed",
+      "preferred_hero_mechanism": "color_block_geometry",
+      "preferred_motif": "GeometricBlocks",
+      "palette_a": [
+        "#F4F2ED",
+        "#212529",
+        "#E65F43",
+        "#15171A"
+      ],
+      "palette_b": [
+        "#1A1B22",
+        "#2F3240",
+        "#7C6FF7",
+        "#F2F4F8"
+      ],
+      "whitespace_range": [
+        34,
+        56
+      ],
+      "margin_pct": 7.5,
+      "type_scale": 1.618,
+      "max_tac": 290,
+      "matsuda": "Y",
+      "craft_finishes": [
+        "抽屉式键帽托盘",
+        "激凸几何图形压纹",
+        "哑膜覆触感油",
+        "UV专色色块套印"
+      ],
+      "compliance_icons": [
+        "FCC",
+        "CE",
+        "RoHS",
+        "Bluetooth 5.1",
+        "USB-C"
+      ],
+      "anti_patterns": [
+        "千篇一律红黑电竞斜纹",
+        "廉价透明PVC开窗",
+        "文字压住键盘配列图",
+        "色彩饱和度全满溢"
+      ],
+      "match_keywords": [
+        "机械键盘",
+        "键帽",
+        "客制化",
+        "轴体",
+        "热插拔",
+        "矮轴",
+        "航插线",
+        "keycap",
+        "keyboard",
+        "GMK",
+        "NuPhy",
+        "switch"
+      ],
+      "prompt_keywords_zh": [
+        "包豪斯色块",
+        "收藏级键帽托盘",
+        "客制化配列图",
+        "大字号无衬线",
+        "设计师联名"
+      ],
+      "prompt_keywords_en": [
+        "bauhaus modular color blocks",
+        "collector keycap tray",
+        "custom keyboard layout graphic",
+        "oversized neo-grotesk type",
+        "enthusiast mechanical edition"
+      ],
+      "top_topology_stats": {
+        "sample_count": 100,
+        "top_topologies": {
+          "bauhaus_modular_poster": 28,
+          "split_color_poster": 22,
+          "swiss_poster_grid": 18,
+          "flavor_series_matrix": 12,
+          "cyber_tech_blueprint": 10,
+          "editorial_bleed_type": 10
+        },
+        "top_typo_lockups": {
+          "oversized_display_bleed": 28,
+          "condensed_allcaps_tracked": 22,
+          "stacked_bilingual_block": 18,
+          "tabular_mono_data": 16,
+          "giant_numeral_anchor": 16
+        },
+        "top_hero_mechanisms": {
+          "color_block_geometry": 30,
+          "photo_studio": 24,
+          "bespoke_illustration": 20,
+          "super_typography": 16,
+          "data_infographic_spec": 10
+        },
+        "panel_continuity": {
+          "diecut_sleeve_reveal": 24,
+          "subbox_flavor_color_code": 20,
+          "inner_lid_story": 20,
+          "spine_index_code": 18,
+          "wrap_band_360": 18
+        },
+        "price_tier_distribution": {
+          "mass": 18,
+          "collectible": 10,
+          "masstige": 24,
+          "luxury": 20,
+          "premium": 28
+        },
+        "dark_ground_pct": 34.0,
+        "avg_whitespace_pct": 46.4,
+        "avg_hero_mass_pct": 35.1,
+        "avg_type_mass_pct": 18.5
+      }
+    },
+    {
+      "industry_id": "I23",
+      "category_key": "powerbank_gan_charger",
+      "display_name": "移动电源与氮化镓快充",
+      "display_name_en": "Power Banks & GaN Fast Chargers",
+      "legacy_bucket": "powerbank",
+      "mapped_system_key": "swiss_flagship",
+      "preferred_topology": "swiss_poster_grid",
+      "preferred_typo_lockup": "giant_numeral_anchor",
+      "preferred_hero_mechanism": "data_infographic_spec",
+      "preferred_motif": "PowerGauge",
+      "palette_a": [
+        "#F6F7F9",
+        "#1B2028",
+        "#0082F3",
+        "#111317"
+      ],
+      "palette_b": [
+        "#14161B",
+        "#262A33",
+        "#FFCC00",
+        "#F3F5F8"
+      ],
+      "whitespace_range": [
+        40,
+        62
+      ],
+      "margin_pct": 8.0,
+      "type_scale": 1.618,
+      "max_tac": 270,
+      "matsuda": "i",
+      "craft_finishes": [
+        "1:1产品实寸烫哑银线稿",
+        "无塑模塑纸浆内托",
+        "大豆油墨环保白卡",
+        "局部激凸瓦数数字"
+      ],
+      "compliance_icons": [
+        "3C认证",
+        "CCC",
+        "CE",
+        "FCC",
+        "RoHS",
+        "可登机标识"
+      ],
+      "anti_patterns": [
+        "满版闪电特效背景",
+        "瓦数数字与品牌logo抢位",
+        "塑料挂孔易撕裂",
+        "参数堆叠无层级"
+      ],
+      "match_keywords": [
+        "充电宝",
+        "移动电源",
+        "氮化镓",
+        "快充",
+        "充电器",
+        "GaN",
+        "power bank",
+        "charger",
+        "MagSafe",
+        "140W",
+        "100W",
+        "Anker",
+        "闪极"
+      ],
+      "prompt_keywords_zh": [
+        "超大瓦数数字锚点",
+        "瑞士网格参数",
+        "无塑纸模托盘",
+        "科技极简留白",
+        "局部UV产品轮廓"
+      ],
+      "prompt_keywords_en": [
+        "giant wattage numeral anchor",
+        "swiss grid spec layout",
+        "plastic-free molded pulp",
+        "minimalist tech whitespace",
+        "spot UV product silhouette"
+      ],
+      "top_topology_stats": {
+        "sample_count": 100,
+        "top_topologies": {
+          "swiss_poster_grid": 30,
+          "cyber_tech_blueprint": 24,
+          "split_color_poster": 16,
+          "bauhaus_modular_poster": 12,
+          "quiet_luxury_emboss": 10,
+          "window_cutout_theater": 8
+        },
+        "top_typo_lockups": {
+          "giant_numeral_anchor": 30,
+          "tabular_mono_data": 26,
+          "condensed_allcaps_tracked": 20,
+          "stacked_bilingual_block": 14,
+          "oversized_display_bleed": 10
+        },
+        "top_hero_mechanisms": {
+          "data_infographic_spec": 32,
+          "photo_studio": 28,
+          "color_block_geometry": 16,
+          "super_typography": 14,
+          "material_texture_emboss": 10
+        },
+        "panel_continuity": {
+          "framed_back_spec": 28,
+          "wrap_band_360": 20,
+          "diecut_sleeve_reveal": 18,
+          "spine_index_code": 18,
+          "inner_lid_story": 16
+        },
+        "price_tier_distribution": {
+          "collectible": 10,
+          "masstige": 24,
+          "luxury": 20,
+          "premium": 28,
+          "mass": 18
+        },
+        "dark_ground_pct": 34.0,
+        "avg_whitespace_pct": 51.9,
+        "avg_hero_mass_pct": 31.2,
+        "avg_type_mass_pct": 16.9
+      }
+    },
+    {
+      "industry_id": "I24",
+      "category_key": "bluetooth_speaker_turntable",
+      "display_name": "蓝牙音箱与黑胶唱机",
+      "display_name_en": "Bluetooth Speakers & Turntables",
+      "legacy_bucket": "earbuds",
+      "mapped_system_key": "editorial_beauty",
+      "preferred_topology": "editorial_bleed_type",
+      "preferred_typo_lockup": "serif_contrast_editorial",
+      "preferred_hero_mechanism": "photo_studio",
+      "preferred_motif": "SoundWave",
+      "palette_a": [
+        "#EFECE6",
+        "#23211F",
+        "#B68D4C",
+        "#161513"
+      ],
+      "palette_b": [
+        "#141413",
+        "#2A2926",
+        "#D4652F",
+        "#F2EFEA"
+      ],
+      "whitespace_range": [
+        42,
+        66
+      ],
+      "margin_pct": 9.0,
+      "type_scale": 1.618,
+      "max_tac": 290,
+      "matsuda": "L",
+      "craft_finishes": [
+        "特种棉纹灰板裱纸",
+        "烫哑古铜金字标",
+        "重型原浆防震模塑",
+        "声波暗纹压凹"
+      ],
+      "compliance_icons": [
+        "Bluetooth",
+        "Hi-Res Audio",
+        "CE",
+        "FCC",
+        "FSC环保"
+      ],
+      "anti_patterns": [
+        "五彩RGB音浪爆炸图",
+        "劣质亮面瓦楞彩盒",
+        "唱针细节被文字遮挡",
+        "过多促销标签"
+      ],
+      "match_keywords": [
+        "蓝牙音箱",
+        "黑胶",
+        "唱机",
+        "留声机",
+        "音响",
+        "低音炮",
+        "speaker",
+        "turntable",
+        "vinyl",
+        "Marshall",
+        "Sonos",
+        "B&O"
+      ],
+      "prompt_keywords_zh": [
+        "杂志感大留白",
+        "黑胶复古工艺",
+        "哑金与胡桃木色",
+        "建筑级声音器物",
+        "开箱叙事内盖"
+      ],
+      "prompt_keywords_en": [
+        "editorial negative space",
+        "analog vinyl heritage",
+        "matte brass walnut tones",
+        "architectural sound object",
+        "narrative inner lid unboxing"
+      ],
+      "top_topology_stats": {
+        "sample_count": 100,
+        "top_topologies": {
+          "editorial_bleed_type": 24,
+          "quiet_luxury_emboss": 22,
+          "swiss_poster_grid": 18,
+          "split_color_poster": 14,
+          "bauhaus_modular_poster": 12,
+          "craft_stamp_woodcut": 10
+        },
+        "top_typo_lockups": {
+          "serif_contrast_editorial": 26,
+          "oversized_display_bleed": 22,
+          "condensed_allcaps_tracked": 22,
+          "stacked_bilingual_block": 16,
+          "giant_numeral_anchor": 14
+        },
+        "top_hero_mechanisms": {
+          "photo_studio": 38,
+          "super_typography": 20,
+          "material_texture_emboss": 16,
+          "color_block_geometry": 14,
+          "bespoke_illustration": 12
+        },
+        "panel_continuity": {
+          "inner_lid_story": 28,
+          "wrap_band_360": 20,
+          "bleed_edge_type": 18,
+          "framed_back_spec": 18,
+          "spine_index_code": 16
+        },
+        "price_tier_distribution": {
+          "masstige": 24,
+          "luxury": 20,
+          "mass": 18,
+          "premium": 28,
+          "collectible": 10
+        },
+        "dark_ground_pct": 34.0,
+        "avg_whitespace_pct": 53.8,
+        "avg_hero_mass_pct": 30.0,
+        "avg_type_mass_pct": 16.2
+      }
+    },
+    {
+      "industry_id": "I25",
+      "category_key": "ssd_storage_media",
+      "display_name": "固态硬盘与存储数码",
+      "display_name_en": "SSDs, External Drives & Memory Cards",
+      "legacy_bucket": "custom",
+      "mapped_system_key": "cyber_esports",
+      "preferred_topology": "swiss_poster_grid",
+      "preferred_typo_lockup": "giant_numeral_anchor",
+      "preferred_hero_mechanism": "data_infographic_spec",
+      "preferred_motif": "ChipMatrix",
+      "palette_a": [
+        "#14171D",
+        "#252B36",
+        "#E5A93B",
+        "#F2F4F8"
+      ],
+      "palette_b": [
+        "#F5F6F8",
+        "#1F242E",
+        "#E63946",
+        "#101216"
+      ],
+      "whitespace_range": [
+        36,
+        56
+      ],
+      "margin_pct": 8.0,
+      "type_scale": 1.618,
+      "max_tac": 295,
+      "matsuda": "i",
+      "craft_finishes": [
+        "全息防伪激光封贴",
+        "哑黑卡纸烫金/烫银",
+        "无塑模塑内托",
+        "速度等级色带区分"
+      ],
+      "compliance_icons": [
+        "USB4",
+        "NVMe",
+        "IP65防护",
+        "CE",
+        "FCC",
+        "防伪验证"
+      ],
+      "anti_patterns": [
+        "容量与读写速度字号混淆",
+        "过多重叠芯片光效",
+        "塑料吸塑难以撕开",
+        "等级色带与官网不一致"
+      ],
+      "match_keywords": [
+        "固态硬盘",
+        "SSD",
+        "存储卡",
+        "移动硬盘",
+        "CFexpress",
+        "SD卡",
+        "U盘",
+        "NAS",
+        "LaCie",
+        "SanDisk",
+        "Lexar",
+        "storage"
+      ],
+      "prompt_keywords_zh": [
+        "黑金/银分级色带",
+        "大字容量与速度锚点",
+        "工程精密网格",
+        "防伪镭射封口",
+        "IP65三防标识"
+      ],
+      "prompt_keywords_en": [
+        "gold silver tier color coding",
+        "oversized capacity speed numerals",
+        "engineering precision grid",
+        "holographic security seal",
+        "rugged IP65 badge layout"
+      ],
+      "top_topology_stats": {
+        "sample_count": 100,
+        "top_topologies": {
+          "swiss_poster_grid": 30,
+          "cyber_tech_blueprint": 26,
+          "split_color_poster": 16,
+          "flavor_series_matrix": 12,
+          "bauhaus_modular_poster": 8,
+          "quiet_luxury_emboss": 8
+        },
+        "top_typo_lockups": {
+          "giant_numeral_anchor": 30,
+          "tabular_mono_data": 28,
+          "condensed_allcaps_tracked": 22,
+          "stacked_bilingual_block": 12,
+          "oversized_display_bleed": 8
+        },
+        "top_hero_mechanisms": {
+          "data_infographic_spec": 34,
+          "photo_studio": 28,
+          "color_block_geometry": 18,
+          "super_typography": 12,
+          "material_texture_emboss": 8
+        },
+        "panel_continuity": {
+          "framed_back_spec": 30,
+          "spine_index_code": 20,
+          "subbox_flavor_color_code": 18,
+          "diecut_sleeve_reveal": 16,
+          "wrap_band_360": 16
+        },
+        "price_tier_distribution": {
+          "collectible": 10,
+          "luxury": 20,
+          "premium": 28,
+          "mass": 18,
+          "masstige": 24
+        },
+        "dark_ground_pct": 66.0,
+        "avg_whitespace_pct": 46.6,
+        "avg_hero_mass_pct": 35.0,
+        "avg_type_mass_pct": 18.4
+      }
+    },
+    {
+      "industry_id": "I26",
+      "category_key": "smart_home_lighting",
+      "display_name": "智能家居安防与照明",
+      "display_name_en": "Smart Home Security & Lighting",
+      "legacy_bucket": "wearable",
+      "mapped_system_key": "swiss_flagship",
+      "preferred_topology": "swiss_poster_grid",
+      "preferred_typo_lockup": "stacked_bilingual_block",
+      "preferred_hero_mechanism": "photo_studio",
+      "preferred_motif": "ArchitecturalLight",
+      "palette_a": [
+        "#F5F5F3",
+        "#2A2D32",
+        "#4E7EA8",
+        "#181A1E"
+      ],
+      "palette_b": [
+        "#1B1D22",
+        "#313640",
+        "#E59D3B",
+        "#F4F5F7"
+      ],
+      "whitespace_range": [
+        44,
+        66
+      ],
+      "margin_pct": 8.5,
+      "type_scale": 1.5,
+      "max_tac": 270,
+      "matsuda": "V",
+      "craft_finishes": [
+        "原色环保纸浆内衬",
+        "哑光触感白卡",
+        "局部亮光光晕UV",
+        "Matter协议徽标压凹"
+      ],
+      "compliance_icons": [
+        "Matter",
+        "HomeKit",
+        "Zigbee",
+        "CE",
+        "FCC",
+        "FSC环保"
+      ],
+      "anti_patterns": [
+        "杂乱APP界面截图铺满",
+        "过暗监控恐吓风格",
+        "生态兼容标识混乱",
+        "塑料气泡袋包装"
+      ],
+      "match_keywords": [
+        "智能家居",
+        "智能灯",
+        "门锁",
+        "摄像头",
+        "灯带",
+        "传感器",
+        "Aqara",
+        "Philips Hue",
+        "Nanoleaf",
+        "Eufy",
+        "Govee",
+        "smart home"
+      ],
+      "prompt_keywords_zh": [
+        "建筑光影氛围",
+        "无塑环保纸模",
+        "Matter生态徽标",
+        "北欧简约家居",
+        "柔和中性留白"
+      ],
+      "prompt_keywords_en": [
+        "architectural light ambiance",
+        "plastic-free molded pulp",
+        "Matter ecosystem badges",
+        "scandinavian smart home",
+        "calm neutral whitespace"
+      ],
+      "top_topology_stats": {
+        "sample_count": 100,
+        "top_topologies": {
+          "swiss_poster_grid": 28,
+          "bauhaus_modular_poster": 20,
+          "quiet_luxury_emboss": 16,
+          "split_color_poster": 16,
+          "cyber_tech_blueprint": 12,
+          "window_cutout_theater": 8
+        },
+        "top_typo_lockups": {
+          "stacked_bilingual_block": 28,
+          "condensed_allcaps_tracked": 22,
+          "tabular_mono_data": 20,
+          "giant_numeral_anchor": 16,
+          "oversized_display_bleed": 14
+        },
+        "top_hero_mechanisms": {
+          "photo_studio": 34,
+          "color_block_geometry": 22,
+          "data_infographic_spec": 18,
+          "material_texture_emboss": 14,
+          "super_typography": 12
+        },
+        "panel_continuity": {
+          "framed_back_spec": 24,
+          "inner_lid_story": 22,
+          "wrap_band_360": 20,
+          "spine_index_code": 18,
+          "diecut_sleeve_reveal": 16
+        },
+        "price_tier_distribution": {
+          "mass": 18,
+          "masstige": 24,
+          "premium": 28,
+          "collectible": 10,
+          "luxury": 20
+        },
+        "dark_ground_pct": 34.0,
+        "avg_whitespace_pct": 56.8,
+        "avg_hero_mass_pct": 28.0,
+        "avg_type_mass_pct": 15.2
+      }
+    },
+    {
+      "industry_id": "I27",
+      "category_key": "oral_care_hardware",
+      "display_name": "电动牙刷与冲牙器硬件",
+      "display_name_en": "Electric Toothbrushes & Water Flossers",
+      "legacy_bucket": "custom",
+      "mapped_system_key": "editorial_beauty",
+      "preferred_topology": "quiet_luxury_emboss",
+      "preferred_typo_lockup": "condensed_allcaps_tracked",
+      "preferred_hero_mechanism": "photo_studio",
+      "preferred_motif": "CleanArc",
+      "palette_a": [
+        "#F6F6F4",
+        "#2B3A42",
+        "#5DA89E",
+        "#1A2226"
+      ],
+      "palette_b": [
+        "#EFECE8",
+        "#3B3936",
+        "#C99A7E",
+        "#1F1D1B"
+      ],
+      "whitespace_range": [
+        48,
+        70
+      ],
+      "margin_pct": 9.5,
+      "type_scale": 1.5,
+      "max_tac": 250,
+      "matsuda": "i",
+      "craft_finishes": [
+        "特种棉感白卡压凹",
+        "可堆肥纸浆托盘",
+        "烫哑银/浅金徽标",
+        "扁平环保邮寄盒"
+      ],
+      "compliance_icons": [
+        "IPX7防水",
+        "FDA认证",
+        "FSC环保",
+        "CE",
+        "RoHS"
+      ],
+      "anti_patterns": [
+        "夸张牙医恐惧对比图",
+        "PVC透明吸塑泡壳",
+        "过于廉价超市蓝红配色",
+        "文字密集像说明书"
+      ],
+      "match_keywords": [
+        "电动牙刷",
+        "冲牙器",
+        "声波牙刷",
+        "刷头",
+        "口腔",
+        "toothbrush",
+        "flosser",
+        "Sonicare",
+        "Oral-B",
+        "Laifen",
+        "SURI",
+        "usmile"
+      ],
+      "prompt_keywords_zh": [
+        "洁净医美静谧感",
+        "环保扁平纸托",
+        "宽字距极简字标",
+        "大面积呼吸留白",
+        "柔和薄荷/暖灰"
+      ],
+      "prompt_keywords_en": [
+        "clinical luxury minimalism",
+        "compostable pulp tray",
+        "tracked clean wordmark",
+        "generous breathing whitespace",
+        "soft mint warm stone palette"
+      ],
+      "top_topology_stats": {
+        "sample_count": 100,
+        "top_topologies": {
+          "quiet_luxury_emboss": 28,
+          "swiss_poster_grid": 24,
+          "apothecary_label_grid": 14,
+          "split_color_poster": 14,
+          "bauhaus_modular_poster": 10,
+          "editorial_bleed_type": 10
+        },
+        "top_typo_lockups": {
+          "condensed_allcaps_tracked": 28,
+          "stacked_bilingual_block": 22,
+          "serif_contrast_editorial": 18,
+          "tabular_mono_data": 16,
+          "giant_numeral_anchor": 16
+        },
+        "top_hero_mechanisms": {
+          "photo_studio": 36,
+          "material_texture_emboss": 22,
+          "color_block_geometry": 16,
+          "data_infographic_spec": 14,
+          "super_typography": 12
+        },
+        "panel_continuity": {
+          "inner_lid_story": 26,
+          "diecut_sleeve_reveal": 20,
+          "wrap_band_360": 20,
+          "framed_back_spec": 18,
+          "subbox_flavor_color_code": 16
+        },
+        "price_tier_distribution": {
+          "masstige": 24,
+          "premium": 28,
+          "collectible": 10,
+          "luxury": 20,
+          "mass": 18
+        },
+        "dark_ground_pct": 0.0,
+        "avg_whitespace_pct": 61.0,
+        "avg_hero_mass_pct": 25.3,
+        "avg_type_mass_pct": 13.7
+      }
+    },
+    {
+      "industry_id": "I28",
+      "category_key": "hair_dryer_beauty_device",
+      "display_name": "吹风机与个护美容仪",
+      "display_name_en": "Hair Dryers & Beauty Tech Devices",
+      "legacy_bucket": "beauty",
+      "mapped_system_key": "editorial_beauty",
+      "preferred_topology": "quiet_luxury_emboss",
+      "preferred_typo_lockup": "serif_contrast_editorial",
+      "preferred_hero_mechanism": "photo_studio",
+      "preferred_motif": "SculpturalCurve",
+      "palette_a": [
+        "#F0ECE7",
+        "#3A3533",
+        "#C69580",
+        "#1C1918"
+      ],
+      "palette_b": [
+        "#1E1C1E",
+        "#383338",
+        "#D4B07A",
+        "#F4F0EB"
+      ],
+      "whitespace_range": [
+        48,
+        72
+      ],
+      "margin_pct": 10.0,
+      "type_scale": 1.618,
+      "max_tac": 270,
+      "matsuda": "L",
+      "craft_finishes": [
+        "重磅绒面皮纹硬盒",
+        "隐藏式磁吸翻盖",
+        "烫玫瑰金/香槟金",
+        "定制植绒/纸塑内格"
+      ],
+      "compliance_icons": [
+        "CE",
+        "FCC",
+        "CCC",
+        "RoHS",
+        "FSC环保"
+      ],
+      "anti_patterns": [
+        "过度修图网红大脸照",
+        "廉价塑料窗格",
+        "色差大的烫金",
+        "配件凌乱无分格"
+      ],
+      "match_keywords": [
+        "吹风机",
+        "美容仪",
+        "卷发棒",
+        "射频仪",
+        "微电流",
+        "LED面罩",
+        "脱毛仪",
+        "hair dryer",
+        "Dyson",
+        "Laifen",
+        "NuFACE",
+        "ReFa"
+      ],
+      "prompt_keywords_zh": [
+        "静奢礼盒仪轨",
+        "专色匹配机身CMF",
+        "绒面触感硬盒",
+        "香槟金微烫印",
+        "分格配件剧场"
+      ],
+      "prompt_keywords_en": [
+        "quiet luxury presentation case",
+        "CMF matched Pantone exterior",
+        "velvet touch rigid board",
+        "champagne foil minimal lockup",
+        "compartmentalized accessory theater"
+      ],
+      "top_topology_stats": {
+        "sample_count": 100,
+        "top_topologies": {
+          "quiet_luxury_emboss": 34,
+          "editorial_bleed_type": 22,
+          "swiss_poster_grid": 16,
+          "split_color_poster": 12,
+          "monogram_pattern_frame": 10,
+          "window_cutout_theater": 6
+        },
+        "top_typo_lockups": {
+          "serif_contrast_editorial": 28,
+          "condensed_allcaps_tracked": 28,
+          "stacked_bilingual_block": 18,
+          "oversized_display_bleed": 14,
+          "giant_numeral_anchor": 12
+        },
+        "top_hero_mechanisms": {
+          "photo_studio": 38,
+          "material_texture_emboss": 24,
+          "super_typography": 16,
+          "color_block_geometry": 12,
+          "monogram_emblem": 10
+        },
+        "panel_continuity": {
+          "inner_lid_story": 28,
+          "wrap_band_360": 22,
+          "diecut_sleeve_reveal": 18,
+          "framed_back_spec": 16,
+          "spine_index_code": 16
+        },
+        "price_tier_distribution": {
+          "masstige": 24,
+          "collectible": 10,
+          "premium": 28,
+          "luxury": 20,
+          "mass": 18
+        },
+        "dark_ground_pct": 34.0,
+        "avg_whitespace_pct": 62.5,
+        "avg_hero_mass_pct": 24.4,
+        "avg_type_mass_pct": 13.1
+      }
+    },
+    {
+      "industry_id": "I29",
+      "category_key": "artisan_soap_bath_bomb",
+      "display_name": "手工皂与沐浴浴球",
+      "display_name_en": "Artisan Soaps & Bath Bombs",
+      "legacy_bucket": "beauty",
+      "mapped_system_key": "craft_organic",
+      "preferred_topology": "apothecary_label_grid",
+      "preferred_typo_lockup": "serif_contrast_editorial",
+      "preferred_hero_mechanism": "bespoke_illustration",
+      "preferred_motif": "BotanicalEtching",
+      "palette_a": [
+        "#EFE8DA",
+        "#4A5240",
+        "#B76E48",
+        "#231F1A"
+      ],
+      "palette_b": [
+        "#F5EFE6",
+        "#6A7A8C",
+        "#D69E56",
+        "#2B2622"
+      ],
+      "whitespace_range": [
+        38,
+        60
+      ],
+      "margin_pct": 8.0,
+      "type_scale": 1.414,
+      "max_tac": 240,
+      "matsuda": "Y",
+      "craft_finishes": [
+        "未漂白再生棉纸/牛皮纸",
+        "活版凹印压痕",
+        "大豆油墨单色印",
+        "纸绳腰封无胶折叠"
+      ],
+      "compliance_icons": [
+        "零残忍",
+        "纯素配方",
+        "可降解",
+        "FSC环保",
+        "手工冷制"
+      ],
+      "anti_patterns": [
+        "塑料收缩膜紧裹",
+        "荧光香精饱和色块",
+        "卡通泡泡过度堆砌",
+        "无原料溯源信息"
+      ],
+      "match_keywords": [
+        "手工皂",
+        "冷制皂",
+        "浴球",
+        "泡澡球",
+        "沐浴露",
+        "香皂",
+        "磨砂膏",
+        "soap",
+        "bath bomb",
+        "Lush",
+        "Aesop",
+        "Malin"
+      ],
+      "prompt_keywords_zh": [
+        "植物版画插画",
+        "活版凹凸手工纸",
+        "药剂师标签网格",
+        "大地陶土鼠尾草色",
+        "无塑折纸腰封"
+      ],
+      "prompt_keywords_en": [
+        "botanical woodcut illustration",
+        "letterpress textured cotton paper",
+        "apothecary label grid",
+        "terracotta sage earth tones",
+        "glue-free origami paper wrap"
+      ],
+      "top_topology_stats": {
+        "sample_count": 100,
+        "top_topologies": {
+          "apothecary_label_grid": 28,
+          "craft_stamp_woodcut": 24,
+          "flavor_series_matrix": 16,
+          "quiet_luxury_emboss": 12,
+          "split_color_poster": 10,
+          "editorial_bleed_type": 10
+        },
+        "top_typo_lockups": {
+          "serif_contrast_editorial": 26,
+          "stacked_bilingual_block": 20,
+          "tabular_mono_data": 18,
+          "condensed_allcaps_tracked": 18,
+          "calligraphy_badge": 18
+        },
+        "top_hero_mechanisms": {
+          "bespoke_illustration": 32,
+          "material_texture_emboss": 24,
+          "photo_studio": 16,
+          "color_block_geometry": 14,
+          "monogram_emblem": 14
+        },
+        "panel_continuity": {
+          "wrap_band_360": 26,
+          "subbox_flavor_color_code": 22,
+          "inner_lid_story": 20,
+          "diecut_sleeve_reveal": 18,
+          "framed_back_spec": 14
+        },
+        "price_tier_distribution": {
+          "premium": 28,
+          "masstige": 24,
+          "luxury": 20,
+          "mass": 18,
+          "collectible": 10
+        },
+        "dark_ground_pct": 0.0,
+        "avg_whitespace_pct": 50.1,
+        "avg_hero_mass_pct": 32.7,
+        "avg_type_mass_pct": 17.3
+      }
+    },
+    {
+      "industry_id": "I30",
+      "category_key": "sunscreen_outdoor_skincare",
+      "display_name": "防晒与户外运动护肤",
+      "display_name_en": "Sunscreen & Outdoor Sports Skincare",
+      "legacy_bucket": "beauty",
+      "mapped_system_key": "bauhaus_pop",
+      "preferred_topology": "split_color_poster",
+      "preferred_typo_lockup": "oversized_display_bleed",
+      "preferred_hero_mechanism": "color_block_geometry",
+      "preferred_motif": "SunArc",
+      "palette_a": [
+        "#FFFDF5",
+        "#1F4E78",
+        "#F4B400",
+        "#1A1F24"
+      ],
+      "palette_b": [
+        "#F4F7FA",
+        "#0D5C63",
+        "#FF6B35",
+        "#13293D"
+      ],
+      "whitespace_range": [
+        34,
+        56
+      ],
+      "margin_pct": 7.5,
+      "type_scale": 1.618,
+      "max_tac": 280,
+      "matsuda": "V",
+      "craft_finishes": [
+        "防水哑光防滑涂层",
+        "SPF指数专色凸印",
+        "PCR再生铝管/软管",
+        "阳光黄/海蓝撞色"
+      ],
+      "compliance_icons": [
+        "SPF50+",
+        "PA++++",
+        "珊瑚礁友好",
+        "防水防汗",
+        "PCR再生"
+      ],
+      "anti_patterns": [
+        "过度沉闷黑白药瓶",
+        "SPF数字被背景吞没",
+        "无抗水抗汗提示",
+        "油脂感反光膜"
+      ],
+      "match_keywords": [
+        "防晒",
+        "防晒霜",
+        "防晒棒",
+        "晒后修复",
+        "户外护肤",
+        "SPF",
+        "PA++++",
+        "sunscreen",
+        "Supergoop",
+        "Anessa",
+        "Vacation",
+        "La Roche-Posay"
+      ],
+      "prompt_keywords_zh": [
+        "阳光撞色色块",
+        "超大SPF数字锚点",
+        "防滑哑光防水",
+        "珊瑚礁友好图标",
+        "复古泳池明快感"
+      ],
+      "prompt_keywords_en": [
+        "sunlit split color blocks",
+        "giant SPF numeral anchor",
+        "matte sweatproof grip finish",
+        "reef-safe compliance badge",
+        "retro poolside vibrancy"
+      ],
+      "top_topology_stats": {
+        "sample_count": 100,
+        "top_topologies": {
+          "split_color_poster": 28,
+          "bauhaus_modular_poster": 22,
+          "swiss_poster_grid": 18,
+          "flavor_series_matrix": 14,
+          "editorial_bleed_type": 10,
+          "apothecary_label_grid": 8
+        },
+        "top_typo_lockups": {
+          "oversized_display_bleed": 26,
+          "giant_numeral_anchor": 26,
+          "condensed_allcaps_tracked": 18,
+          "stacked_bilingual_block": 16,
+          "tabular_mono_data": 14
+        },
+        "top_hero_mechanisms": {
+          "color_block_geometry": 30,
+          "photo_studio": 22,
+          "bespoke_illustration": 20,
+          "super_typography": 16,
+          "data_infographic_spec": 12
+        },
+        "panel_continuity": {
+          "subbox_flavor_color_code": 24,
+          "wrap_band_360": 22,
+          "framed_back_spec": 20,
+          "bleed_edge_type": 18,
+          "spine_index_code": 16
+        },
+        "price_tier_distribution": {
+          "luxury": 20,
+          "mass": 18,
+          "premium": 28,
+          "masstige": 24,
+          "collectible": 10
+        },
+        "dark_ground_pct": 0.0,
+        "avg_whitespace_pct": 45.1,
+        "avg_hero_mass_pct": 35.6,
+        "avg_type_mass_pct": 19.3
+      }
+    },
+    {
+      "industry_id": "I31",
+      "category_key": "nails_beauty_tools",
+      "display_name": "美甲穿戴甲与美妆工具",
+      "display_name_en": "Press-On Nails & Beauty Tools",
+      "legacy_bucket": "beauty",
+      "mapped_system_key": "bauhaus_pop",
+      "preferred_topology": "window_cutout_theater",
+      "preferred_typo_lockup": "oversized_display_bleed",
+      "preferred_hero_mechanism": "photo_studio",
+      "preferred_motif": "CapsuleFrame",
+      "palette_a": [
+        "#FBF5F3",
+        "#2A2426",
+        "#E07A8C",
+        "#1F191B"
+      ],
+      "palette_b": [
+        "#F4F1EC",
+        "#3D2B3D",
+        "#C8A464",
+        "#1B151A"
+      ],
+      "whitespace_range": [
+        34,
+        58
+      ],
+      "margin_pct": 7.5,
+      "type_scale": 1.618,
+      "max_tac": 270,
+      "matsuda": "V",
+      "craft_finishes": [
+        "异形模切开窗",
+        "软触哑膜覆面",
+        "局部珠光UV",
+        "烫浅玫瑰金"
+      ],
+      "compliance_icons": [
+        "零残忍",
+        "纯素材质",
+        "可回收卡纸",
+        "CE"
+      ],
+      "anti_patterns": [
+        "廉价荧光粉配黑边",
+        "吸塑窗反光遮挡甲型",
+        "字号过小拥挤",
+        "工具散落无卡槽"
+      ],
+      "match_keywords": [
+        "穿戴甲",
+        "美甲",
+        "甲片",
+        "指甲油",
+        "睫毛夹",
+        "眉夹",
+        "化妆刷",
+        "beauty tool",
+        "press-on nails",
+        "Tweezerman",
+        "Glossier",
+        "Olive & June"
+      ],
+      "prompt_keywords_zh": [
+        "异形开窗展示甲型",
+        "马卡龙柔粉中性",
+        "胶囊圆角几何",
+        "可收纳工具盘",
+        "轻快摩登排版"
+      ],
+      "prompt_keywords_en": [
+        "die-cut window nail theater",
+        "pastel blush neutral palette",
+        "rounded capsule geometry",
+        "organized vanity tray",
+        "playful modern typography"
+      ],
+      "top_topology_stats": {
+        "sample_count": 100,
+        "top_topologies": {
+          "window_cutout_theater": 30,
+          "flavor_series_matrix": 20,
+          "bauhaus_modular_poster": 16,
+          "split_color_poster": 14,
+          "quiet_luxury_emboss": 12,
+          "editorial_bleed_type": 8
+        },
+        "top_typo_lockups": {
+          "oversized_display_bleed": 26,
+          "condensed_allcaps_tracked": 22,
+          "stacked_bilingual_block": 20,
+          "serif_contrast_editorial": 18,
+          "giant_numeral_anchor": 14
+        },
+        "top_hero_mechanisms": {
+          "photo_studio": 34,
+          "color_block_geometry": 22,
+          "super_typography": 16,
+          "bespoke_illustration": 16,
+          "material_texture_emboss": 12
+        },
+        "panel_continuity": {
+          "diecut_sleeve_reveal": 28,
+          "subbox_flavor_color_code": 24,
+          "inner_lid_story": 18,
+          "wrap_band_360": 16,
+          "framed_back_spec": 14
+        },
+        "price_tier_distribution": {
+          "masstige": 24,
+          "luxury": 20,
+          "premium": 28,
+          "mass": 18,
+          "collectible": 10
+        },
+        "dark_ground_pct": 0.0,
+        "avg_whitespace_pct": 48.3,
+        "avg_hero_mass_pct": 34.1,
+        "avg_type_mass_pct": 17.6
+      }
+    },
+    {
+      "industry_id": "I32",
+      "category_key": "contact_lens_eye_care",
+      "display_name": "隐形眼镜与美瞳护理",
+      "display_name_en": "Contact Lenses & Eye Care Solutions",
+      "legacy_bucket": "beauty",
+      "mapped_system_key": "editorial_beauty",
+      "preferred_topology": "flavor_series_matrix",
+      "preferred_typo_lockup": "tabular_mono_data",
+      "preferred_hero_mechanism": "color_block_geometry",
+      "preferred_motif": "IrisRing",
+      "palette_a": [
+        "#F5F7FA",
+        "#2B3A4A",
+        "#7C9CBF",
+        "#182028"
+      ],
+      "palette_b": [
+        "#FAF4F2",
+        "#4B3B47",
+        "#B88C9E",
+        "#211920"
+      ],
+      "whitespace_range": [
+        44,
+        68
+      ],
+      "margin_pct": 8.0,
+      "type_scale": 1.414,
+      "max_tac": 250,
+      "matsuda": "i",
+      "craft_finishes": [
+        "抽屉式扁平纸盒",
+        "虹膜渐变局部UV",
+        "易撕医疗铝箔",
+        "合规参数内页折叠"
+      ],
+      "compliance_icons": [
+        "NMPA三类",
+        "CE",
+        "ISO15223",
+        "UV防护",
+        "含水量标识"
+      ],
+      "anti_patterns": [
+        "恐怖眼球特写放大",
+        "合规代码挤满正面",
+        "美甲难撕开的铝箔",
+        "缺乏花色直径标注"
+      ],
+      "match_keywords": [
+        "美瞳",
+        "隐形眼镜",
+        "日抛",
+        "护理液",
+        "润眼液",
+        "镜盒",
+        "contact lens",
+        "Olens",
+        "Moody",
+        "Alcon",
+        "Bausch",
+        "CooperVision"
+      ],
+      "prompt_keywords_zh": [
+        "虹膜环色块矩阵",
+        "洁净医疗与美妆平衡",
+        "抽屉滑动扁盒",
+        "内藏合规信息页",
+        "水润柔光UV"
+      ],
+      "prompt_keywords_en": [
+        "iris ring color matrix",
+        "clinical beauty balance",
+        "slim sliding drawer carton",
+        "concealed compliance inner flap",
+        "aqueous gloss spot UV"
+      ],
+      "top_topology_stats": {
+        "sample_count": 100,
+        "top_topologies": {
+          "flavor_series_matrix": 28,
+          "swiss_poster_grid": 24,
+          "apothecary_label_grid": 16,
+          "split_color_poster": 12,
+          "quiet_luxury_emboss": 12,
+          "window_cutout_theater": 8
+        },
+        "top_typo_lockups": {
+          "tabular_mono_data": 26,
+          "stacked_bilingual_block": 24,
+          "condensed_allcaps_tracked": 20,
+          "giant_numeral_anchor": 16,
+          "serif_contrast_editorial": 14
+        },
+        "top_hero_mechanisms": {
+          "color_block_geometry": 28,
+          "photo_studio": 24,
+          "data_infographic_spec": 20,
+          "bespoke_illustration": 16,
+          "material_texture_emboss": 12
+        },
+        "panel_continuity": {
+          "subbox_flavor_color_code": 28,
+          "framed_back_spec": 22,
+          "diecut_sleeve_reveal": 20,
+          "inner_lid_story": 16,
+          "spine_index_code": 14
+        },
+        "price_tier_distribution": {
+          "masstige": 24,
+          "mass": 18,
+          "premium": 28,
+          "collectible": 10,
+          "luxury": 20
+        },
+        "dark_ground_pct": 0.0,
+        "avg_whitespace_pct": 56.5,
+        "avg_hero_mass_pct": 28.5,
+        "avg_type_mass_pct": 15.0
+      }
+    },
+    {
+      "industry_id": "I33",
+      "category_key": "mens_grooming_aftershave",
+      "display_name": "男士理容与须后护理",
+      "display_name_en": "Men's Grooming & Aftershave Care",
+      "legacy_bucket": "beauty",
+      "mapped_system_key": "neo_chinese_luxury",
+      "preferred_topology": "apothecary_label_grid",
+      "preferred_typo_lockup": "condensed_allcaps_tracked",
+      "preferred_hero_mechanism": "material_texture_emboss",
+      "preferred_motif": "BarberStripe",
+      "palette_a": [
+        "#EFECE6",
+        "#1F2D3A",
+        "#C15A36",
+        "#15191E"
+      ],
+      "palette_b": [
+        "#1C1D1F",
+        "#333538",
+        "#B38E5D",
+        "#F0EDE7"
+      ],
+      "whitespace_range": [
+        42,
+        66
+      ],
+      "margin_pct": 8.5,
+      "type_scale": 1.5,
+      "max_tac": 280,
+      "matsuda": "L",
+      "craft_finishes": [
+        "哑光深蓝/炭黑触感纸",
+        "压凹金属铭牌感字标",
+        "胡桃木/再生纸模内托",
+        "局部亮光线条UV"
+      ],
+      "compliance_icons": [
+        "皮肤科测试",
+        "FSC环保",
+        "无铝盐",
+        "可回收铝瓶"
+      ],
+      "anti_patterns": [
+        "老旧闪电碳纤维纹路",
+        "过度荧光蓝绿攻击性",
+        "塑料泡壳难以开箱",
+        "字间距过紧拥挤"
+      ],
+      "match_keywords": [
+        "男士理容",
+        "剃须刀",
+        "须后水",
+        "刮胡膏",
+        "胡须油",
+        "发泥",
+        "aftershave",
+        "Harry's",
+        "Bevel",
+        "Gillette",
+        "Baxter",
+        "shaving"
+      ],
+      "prompt_keywords_zh": [
+        "现代理发厅精致感",
+        "深海蓝陶土橙撞色",
+        "重磅哑面金属质感",
+        "药剂师标签序列",
+        "环保剃须替换盒"
+      ],
+      "prompt_keywords_en": [
+        "modern barbershop refinement",
+        "slate navy terracotta accents",
+        "weighted matte metallic feel",
+        "apothecary numbered labels",
+        "refillable razor cartridge box"
+      ],
+      "top_topology_stats": {
+        "sample_count": 100,
+        "top_topologies": {
+          "apothecary_label_grid": 26,
+          "swiss_poster_grid": 22,
+          "split_color_poster": 18,
+          "quiet_luxury_emboss": 16,
+          "craft_stamp_woodcut": 10,
+          "editorial_bleed_type": 8
+        },
+        "top_typo_lockups": {
+          "condensed_allcaps_tracked": 28,
+          "serif_contrast_editorial": 20,
+          "stacked_bilingual_block": 18,
+          "tabular_mono_data": 18,
+          "giant_numeral_anchor": 16
+        },
+        "top_hero_mechanisms": {
+          "photo_studio": 28,
+          "material_texture_emboss": 26,
+          "color_block_geometry": 18,
+          "super_typography": 16,
+          "monogram_emblem": 12
+        },
+        "panel_continuity": {
+          "inner_lid_story": 24,
+          "wrap_band_360": 22,
+          "framed_back_spec": 20,
+          "spine_index_code": 18,
+          "diecut_sleeve_reveal": 16
+        },
+        "price_tier_distribution": {
+          "premium": 28,
+          "mass": 18,
+          "masstige": 24,
+          "collectible": 10,
+          "luxury": 20
+        },
+        "dark_ground_pct": 34.0,
+        "avg_whitespace_pct": 54.8,
+        "avg_hero_mass_pct": 29.2,
+        "avg_type_mass_pct": 16.0
+      }
+    },
+    {
+      "industry_id": "I34",
+      "category_key": "home_fragrance_diffuser",
+      "display_name": "家居香氛喷雾与无火藤条",
+      "display_name_en": "Home Fragrance, Reed Diffusers & Sprays",
+      "legacy_bucket": "beauty",
+      "mapped_system_key": "neo_chinese_luxury",
+      "preferred_topology": "quiet_luxury_emboss",
+      "preferred_typo_lockup": "serif_contrast_editorial",
+      "preferred_hero_mechanism": "material_texture_emboss",
+      "preferred_motif": "OvalMedallion",
+      "palette_a": [
+        "#EFECE5",
+        "#242220",
+        "#B08D57",
+        "#181614"
+      ],
+      "palette_b": [
+        "#1B1A19",
+        "#34322F",
+        "#C8B89A",
+        "#F2EFE8"
+      ],
+      "whitespace_range": [
+        52,
+        74
+      ],
+      "margin_pct": 10.5,
+      "type_scale": 1.618,
+      "max_tac": 250,
+      "matsuda": "i",
+      "craft_finishes": [
+        "特种棉纹艺术纸",
+        "深击凸/盲压无墨",
+        "丝带蝴蝶结/棉绳",
+        "重型原浆防震瓶托"
+      ],
+      "compliance_icons": [
+        "IFRA香精标准",
+        "FSC环保",
+        "可替换内芯",
+        "天然植物精油"
+      ],
+      "anti_patterns": [
+        "满版花瓣摄影背景",
+        "廉价塑料亮面覆膜",
+        "过于饱和糖果粉紫",
+        "瓶托晃动不稳"
+      ],
+      "match_keywords": [
+        "无火香薰",
+        "藤条",
+        "室内喷雾",
+        "家居香氛",
+        "扩香石",
+        "香氛蜡烛",
+        "diffuser",
+        "room spray",
+        "Diptyque",
+        "Jo Malone",
+        "观夏",
+        "闻献"
+      ],
+      "prompt_keywords_zh": [
+        "静奢盲压纹章",
+        "椭圆古典标签",
+        "大面积棉纸呼吸",
+        "哑光黑缎带结",
+        "玻璃瓶建筑感"
+      ],
+      "prompt_keywords_en": [
+        "quiet luxury blind deboss",
+        "classic oval medallion label",
+        "generous cotton paper breathing",
+        "matte black grosgrain ribbon",
+        "architectural glass vessel"
+      ],
+      "top_topology_stats": {
+        "sample_count": 100,
+        "top_topologies": {
+          "quiet_luxury_emboss": 34,
+          "apothecary_label_grid": 20,
+          "editorial_bleed_type": 18,
+          "monogram_pattern_frame": 12,
+          "swiss_poster_grid": 8,
+          "oriental_scroll_plaque": 8
+        },
+        "top_typo_lockups": {
+          "serif_contrast_editorial": 32,
+          "condensed_allcaps_tracked": 24,
+          "calligraphy_badge": 16,
+          "stacked_bilingual_block": 16,
+          "vertical_cjk_seal": 12
+        },
+        "top_hero_mechanisms": {
+          "material_texture_emboss": 30,
+          "photo_studio": 24,
+          "monogram_emblem": 18,
+          "bespoke_illustration": 16,
+          "super_typography": 12
+        },
+        "panel_continuity": {
+          "inner_lid_story": 26,
+          "wrap_band_360": 24,
+          "spine_index_code": 18,
+          "diecut_sleeve_reveal": 16,
+          "framed_back_spec": 16
+        },
+        "price_tier_distribution": {
+          "masstige": 24,
+          "mass": 18,
+          "collectible": 10,
+          "premium": 28,
+          "luxury": 20
+        },
+        "dark_ground_pct": 34.0,
+        "avg_whitespace_pct": 62.6,
+        "avg_hero_mass_pct": 23.9,
+        "avg_type_mass_pct": 13.5
+      }
+    },
+    {
+      "industry_id": "I35",
+      "category_key": "oriental_incense_ritual",
+      "display_name": "线香盘香与东方焚香",
+      "display_name_en": "Oriental Incense Sticks & Rituals",
+      "legacy_bucket": "custom",
+      "mapped_system_key": "neo_chinese_luxury",
+      "preferred_topology": "oriental_scroll_plaque",
+      "preferred_typo_lockup": "vertical_cjk_seal",
+      "preferred_hero_mechanism": "material_texture_emboss",
+      "preferred_motif": "SealPlaque",
+      "palette_a": [
+        "#EFE8DB",
+        "#2A2420",
+        "#9E3B2E",
+        "#1A1613"
+      ],
+      "palette_b": [
+        "#22201E",
+        "#3B3732",
+        "#C4A36C",
+        "#EFE9DE"
+      ],
+      "whitespace_range": [
+        50,
+        74
+      ],
+      "margin_pct": 10.0,
+      "type_scale": 1.414,
+      "max_tac": 250,
+      "matsuda": "i",
+      "craft_finishes": [
+        "宣纸/和纸质感裱糊",
+        "朱红印章烫哑色",
+        "桐木/抽屉榫卯结构",
+        "竖排活字压凹"
+      ],
+      "compliance_icons": [
+        "天然沉檀香",
+        "无化学粘合",
+        "FSC环保",
+        "手工制香"
+      ],
+      "anti_patterns": [
+        "庸俗金光佛像堆砌",
+        "大红大紫廉价烫金",
+        "无香气前中后调说明",
+        "线香断折无防震"
+      ],
+      "match_keywords": [
+        "线香",
+        "盘香",
+        "塔香",
+        "焚香",
+        "沉香",
+        "檀香",
+        "合香",
+        "香插",
+        "incense",
+        "Shoyeido",
+        "Nippon Kodo",
+        "Kuumba"
+      ],
+      "prompt_keywords_zh": [
+        "竖排题签牌匾",
+        "和纸宣纸肌理",
+        "朱红印章锚点",
+        "桐木抽屉仪式",
+        "禅意大留白"
+      ],
+      "prompt_keywords_en": [
+        "vertical plaque typography",
+        "washi xuan paper texture",
+        "vermilion seal stamp anchor",
+        "paulownia drawer unboxing",
+        "zen contemplative whitespace"
+      ],
+      "top_topology_stats": {
+        "sample_count": 100,
+        "top_topologies": {
+          "oriental_scroll_plaque": 34,
+          "quiet_luxury_emboss": 24,
+          "craft_stamp_woodcut": 16,
+          "editorial_bleed_type": 10,
+          "flavor_series_matrix": 10,
+          "swiss_poster_grid": 6
+        },
+        "top_typo_lockups": {
+          "vertical_cjk_seal": 32,
+          "calligraphy_badge": 22,
+          "serif_contrast_editorial": 20,
+          "condensed_allcaps_tracked": 14,
+          "stacked_bilingual_block": 12
+        },
+        "top_hero_mechanisms": {
+          "material_texture_emboss": 30,
+          "monogram_emblem": 22,
+          "bespoke_illustration": 18,
+          "photo_studio": 16,
+          "super_typography": 14
+        },
+        "panel_continuity": {
+          "inner_lid_story": 26,
+          "wrap_band_360": 22,
+          "diecut_sleeve_reveal": 20,
+          "spine_index_code": 18,
+          "subbox_flavor_color_code": 14
+        },
+        "price_tier_distribution": {
+          "masstige": 24,
+          "premium": 28,
+          "collectible": 10,
+          "luxury": 20,
+          "mass": 18
+        },
+        "dark_ground_pct": 34.0,
+        "avg_whitespace_pct": 62.3,
+        "avg_hero_mass_pct": 24.5,
+        "avg_type_mass_pct": 13.2
+      }
+    },
+    {
+      "industry_id": "I36",
+      "category_key": "luxury_fabric_laundry",
+      "display_name": "高端织物洗护与留香珠",
+      "display_name_en": "Luxury Fabric Care & Scent Beads",
+      "legacy_bucket": "custom",
+      "mapped_system_key": "editorial_beauty",
+      "preferred_topology": "apothecary_label_grid",
+      "preferred_typo_lockup": "serif_contrast_editorial",
+      "preferred_hero_mechanism": "super_typography",
+      "preferred_motif": "BotanicalDrop",
+      "palette_a": [
+        "#F4F2ED",
+        "#2C353D",
+        "#8A9A86",
+        "#181C20"
+      ],
+      "palette_b": [
+        "#EFEAE2",
+        "#3B312B",
+        "#C19A6B",
+        "#1E1916"
+      ],
+      "whitespace_range": [
+        44,
+        68
+      ],
+      "margin_pct": 8.5,
+      "type_scale": 1.5,
+      "max_tac": 250,
+      "matsuda": "i",
+      "craft_finishes": [
+        "铝瓶哑光丝印",
+        "防水石塑纸标签",
+        "莫兰迪雾面压纹",
+        "可堆肥纸盒补充装"
+      ],
+      "compliance_icons": [
+        "植物酵素",
+        "可生物降解",
+        "无荧光剂",
+        "PCR再生瓶",
+        "护色配方"
+      ],
+      "anti_patterns": [
+        "超大爆炸红黄促销标",
+        "荧光蓝塑料大桶感",
+        "看不清香型层次",
+        "无剂量指导图标"
+      ],
+      "match_keywords": [
+        "洗衣液",
+        "留香珠",
+        "柔顺剂",
+        "织物喷雾",
+        "羊绒洗",
+        "洗衣凝珠",
+        "laundry",
+        "scent beads",
+        "The Laundress",
+        "DedCool",
+        "Laundrin",
+        "Blueland"
+      ],
+      "prompt_keywords_zh": [
+        "香水级瓶标排版",
+        "莫兰迪低饱和雾面",
+        "药剂师标签网格",
+        "铝瓶与纸盒补充",
+        "洁净留白呼吸感"
+      ],
+      "prompt_keywords_en": [
+        "perfume-grade label layout",
+        "muted morandi matte tones",
+        "apothecary grid typography",
+        "aluminum vessel paper refill",
+        "serene clean whitespace"
+      ],
+      "top_topology_stats": {
+        "sample_count": 100,
+        "top_topologies": {
+          "apothecary_label_grid": 28,
+          "quiet_luxury_emboss": 24,
+          "swiss_poster_grid": 18,
+          "flavor_series_matrix": 14,
+          "split_color_poster": 10,
+          "bauhaus_modular_poster": 6
+        },
+        "top_typo_lockups": {
+          "serif_contrast_editorial": 26,
+          "condensed_allcaps_tracked": 24,
+          "stacked_bilingual_block": 20,
+          "tabular_mono_data": 16,
+          "oversized_display_bleed": 14
+        },
+        "top_hero_mechanisms": {
+          "super_typography": 26,
+          "photo_studio": 24,
+          "material_texture_emboss": 22,
+          "color_block_geometry": 16,
+          "bespoke_illustration": 12
+        },
+        "panel_continuity": {
+          "subbox_flavor_color_code": 24,
+          "wrap_band_360": 24,
+          "framed_back_spec": 20,
+          "spine_index_code": 16,
+          "inner_lid_story": 16
+        },
+        "price_tier_distribution": {
+          "premium": 28,
+          "luxury": 20,
+          "mass": 18,
+          "masstige": 24,
+          "collectible": 10
+        },
+        "dark_ground_pct": 0.0,
+        "avg_whitespace_pct": 56.0,
+        "avg_hero_mass_pct": 28.6,
+        "avg_type_mass_pct": 15.3
+      }
+    },
+    {
+      "industry_id": "I37",
+      "category_key": "eco_home_cleaning",
+      "display_name": "家居清洁与环保洗碗耗材",
+      "display_name_en": "Eco Home Cleaning & Dish Tablets",
+      "legacy_bucket": "custom",
+      "mapped_system_key": "craft_organic",
+      "preferred_topology": "bauhaus_modular_poster",
+      "preferred_typo_lockup": "stacked_bilingual_block",
+      "preferred_hero_mechanism": "color_block_geometry",
+      "preferred_motif": "RecycleCycle",
+      "palette_a": [
+        "#F2F5F0",
+        "#264653",
+        "#2A9D8F",
+        "#1B262C"
+      ],
+      "palette_b": [
+        "#F4EFE6",
+        "#3D5A45",
+        "#E07A5F",
+        "#1F2421"
+      ],
+      "whitespace_range": [
+        40,
+        62
+      ],
+      "margin_pct": 8.0,
+      "type_scale": 1.5,
+      "max_tac": 240,
+      "matsuda": "V",
+      "craft_finishes": [
+        "100%可堆肥防潮纸盒",
+        "大豆油墨环保单/双色",
+        "无塑纸袋替换装",
+        "模块化色块指引"
+      ],
+      "compliance_icons": [
+        "B-Corp",
+        "零塑料",
+        "可堆肥",
+        "植物基",
+        "FSC环保"
+      ],
+      "anti_patterns": [
+        "油污恶心前后对比图",
+        "亮面覆膜不可回收",
+        "化学警告过于刺眼",
+        "缺乏使用步骤图标"
+      ],
+      "match_keywords": [
+        "洗碗块",
+        "清洁片",
+        "环保清洁",
+        "洗洁精",
+        "浓缩液",
+        "可降解",
+        "dish tablet",
+        "eco cleaning",
+        "Blueland",
+        "everdrop",
+        "Kinfill",
+        "Grove"
+      ],
+      "prompt_keywords_zh": [
+        "零塑料环保纸盒",
+        "植物鼠尾草绿",
+        "包豪斯色块分类",
+        "替换补充步骤图标",
+        "现代家居台面美学"
+      ],
+      "prompt_keywords_en": [
+        "zero-plastic compostable carton",
+        "botanical sage teal palette",
+        "bauhaus functional color coding",
+        "refill step iconography",
+        "modern countertop aesthetic"
+      ],
+      "top_topology_stats": {
+        "sample_count": 100,
+        "top_topologies": {
+          "bauhaus_modular_poster": 26,
+          "swiss_poster_grid": 24,
+          "apothecary_label_grid": 18,
+          "split_color_poster": 14,
+          "craft_stamp_woodcut": 10,
+          "flavor_series_matrix": 8
+        },
+        "top_typo_lockups": {
+          "stacked_bilingual_block": 28,
+          "condensed_allcaps_tracked": 22,
+          "tabular_mono_data": 18,
+          "oversized_display_bleed": 18,
+          "giant_numeral_anchor": 14
+        },
+        "top_hero_mechanisms": {
+          "color_block_geometry": 28,
+          "data_infographic_spec": 22,
+          "bespoke_illustration": 18,
+          "super_typography": 16,
+          "material_texture_emboss": 16
+        },
+        "panel_continuity": {
+          "framed_back_spec": 24,
+          "subbox_flavor_color_code": 22,
+          "wrap_band_360": 20,
+          "inner_lid_story": 18,
+          "spine_index_code": 16
+        },
+        "price_tier_distribution": {
+          "masstige": 24,
+          "luxury": 20,
+          "mass": 18,
+          "collectible": 10,
+          "premium": 28
+        },
+        "dark_ground_pct": 0.0,
+        "avg_whitespace_pct": 52.2,
+        "avg_hero_mass_pct": 31.2,
+        "avg_type_mass_pct": 16.6
+      }
+    },
+    {
+      "industry_id": "I38",
+      "category_key": "kitchenware_knife_ceramic",
+      "display_name": "厨具刀具与餐瓷礼盒",
+      "display_name_en": "Kitchenware, Chef Knives & Ceramic Tableware",
+      "legacy_bucket": "custom",
+      "mapped_system_key": "neo_chinese_luxury",
+      "preferred_topology": "quiet_luxury_emboss",
+      "preferred_typo_lockup": "serif_contrast_editorial",
+      "preferred_hero_mechanism": "photo_studio",
+      "preferred_motif": "CraftStamp",
+      "palette_a": [
+        "#EFEAE2",
+        "#262320",
+        "#8B5E3C",
+        "#161412"
+      ],
+      "palette_b": [
+        "#1A1918",
+        "#2E2B28",
+        "#C8B89E",
+        "#F2EEE7"
+      ],
+      "whitespace_range": [
+        48,
+        70
+      ],
+      "margin_pct": 9.5,
+      "type_scale": 1.618,
+      "max_tac": 270,
+      "matsuda": "i",
+      "craft_finishes": [
+        "未漂白原浆瓦楞",
+        "烫哑银/古铜钢印",
+        "抽屉式防割刀托",
+        "宣纸棉布护套"
+      ],
+      "compliance_icons": [
+        "食品接触级",
+        "FSC环保",
+        "无铅釉面",
+        "手工锻造"
+      ],
+      "anti_patterns": [
+        "满版食材爆炸油腻图",
+        "亮面廉价彩印",
+        "锋利刀刃缺乏固定卡槽",
+        "瓷器堆叠无缓冲"
+      ],
+      "match_keywords": [
+        "主厨刀",
+        "刀具",
+        "餐具",
+        "陶瓷",
+        "碗碟",
+        "锅具",
+        "厨具",
+        "knife",
+        "tableware",
+        "Shun",
+        "Zwilling",
+        "Hasami",
+        "Kinto"
+      ],
+      "prompt_keywords_zh": [
+        "静奢器物美学",
+        "原浆瓦楞缓冲格",
+        "刀刃轮廓线稿",
+        "波佐见烧素雅",
+        "匠人铭牌压凹"
+      ],
+      "prompt_keywords_en": [
+        "quiet luxury object aesthetic",
+        "raw corrugated protective grid",
+        "blade silhouette line art",
+        "hasami porcelain minimalism",
+        "artisan plaque debossing"
+      ],
+      "top_topology_stats": {
+        "sample_count": 100,
+        "top_topologies": {
+          "quiet_luxury_emboss": 30,
+          "swiss_poster_grid": 22,
+          "oriental_scroll_plaque": 16,
+          "craft_stamp_woodcut": 14,
+          "editorial_bleed_type": 10,
+          "bauhaus_modular_poster": 8
+        },
+        "top_typo_lockups": {
+          "serif_contrast_editorial": 28,
+          "condensed_allcaps_tracked": 22,
+          "stacked_bilingual_block": 18,
+          "vertical_cjk_seal": 18,
+          "tabular_mono_data": 14
+        },
+        "top_hero_mechanisms": {
+          "photo_studio": 34,
+          "material_texture_emboss": 26,
+          "monogram_emblem": 14,
+          "bespoke_illustration": 14,
+          "data_infographic_spec": 12
+        },
+        "panel_continuity": {
+          "inner_lid_story": 28,
+          "wrap_band_360": 20,
+          "spine_index_code": 18,
+          "framed_back_spec": 18,
+          "diecut_sleeve_reveal": 16
+        },
+        "price_tier_distribution": {
+          "premium": 28,
+          "mass": 18,
+          "masstige": 24,
+          "luxury": 20,
+          "collectible": 10
+        },
+        "dark_ground_pct": 34.0,
+        "avg_whitespace_pct": 59.7,
+        "avg_hero_mass_pct": 26.4,
+        "avg_type_mass_pct": 13.9
+      }
+    },
+    {
+      "industry_id": "I39",
+      "category_key": "insulated_tumbler_deskware",
+      "display_name": "保温杯咖啡杯与桌面器物",
+      "display_name_en": "Insulated Tumblers, Coffee Mugs & Deskware",
+      "legacy_bucket": "custom",
+      "mapped_system_key": "swiss_flagship",
+      "preferred_topology": "swiss_poster_grid",
+      "preferred_typo_lockup": "condensed_allcaps_tracked",
+      "preferred_hero_mechanism": "photo_studio",
+      "preferred_motif": "CylinderSilhouette",
+      "palette_a": [
+        "#F2F0EC",
+        "#232528",
+        "#4E6E5D",
+        "#151719"
+      ],
+      "palette_b": [
+        "#1B1E23",
+        "#2F353F",
+        "#D97A4A",
+        "#F2F0EB"
+      ],
+      "whitespace_range": [
+        42,
+        66
+      ],
+      "margin_pct": 8.5,
+      "type_scale": 1.618,
+      "max_tac": 265,
+      "matsuda": "L",
+      "craft_finishes": [
+        "原色重磅瓦楞卡槽",
+        "潘通专色杯身匹配",
+        "烫哑黑/白简笔轮廓",
+        "无塑提手礼盒"
+      ],
+      "compliance_icons": [
+        "304不锈钢",
+        "BPA-Free",
+        "FSC环保",
+        "保温时长标"
+      ],
+      "anti_patterns": [
+        "塑料气泡膜紧裹",
+        "俗艳风景背景图",
+        "保温数字杂乱无章",
+        "开盖方式未图示"
+      ],
+      "match_keywords": [
+        "保温杯",
+        "咖啡杯",
+        "随行杯",
+        "马克杯",
+        "水壶",
+        "桌面杯",
+        "tumbler",
+        "mug",
+        "Fellow",
+        "Kinto",
+        "Stanley",
+        "Yeti"
+      ],
+      "prompt_keywords_zh": [
+        "圆柱杯体极简轮廓",
+        "重磅原浆无塑卡槽",
+        "潘通专色哑光面",
+        "保温时长数据角标",
+        "都市通勤桌面美学"
+      ],
+      "prompt_keywords_en": [
+        "cylinder silhouette minimalism",
+        "heavy plastic-free corrugated lock",
+        "matte pantone color matching",
+        "thermal spec corner badge",
+        "urban deskware aesthetic"
+      ],
+      "top_topology_stats": {
+        "sample_count": 100,
+        "top_topologies": {
+          "swiss_poster_grid": 28,
+          "split_color_poster": 20,
+          "quiet_luxury_emboss": 18,
+          "bauhaus_modular_poster": 14,
+          "editorial_bleed_type": 10,
+          "window_cutout_theater": 10
+        },
+        "top_typo_lockups": {
+          "condensed_allcaps_tracked": 26,
+          "stacked_bilingual_block": 20,
+          "giant_numeral_anchor": 20,
+          "tabular_mono_data": 18,
+          "oversized_display_bleed": 16
+        },
+        "top_hero_mechanisms": {
+          "photo_studio": 34,
+          "color_block_geometry": 22,
+          "material_texture_emboss": 18,
+          "super_typography": 14,
+          "data_infographic_spec": 12
+        },
+        "panel_continuity": {
+          "wrap_band_360": 24,
+          "framed_back_spec": 22,
+          "inner_lid_story": 20,
+          "diecut_sleeve_reveal": 18,
+          "subbox_flavor_color_code": 16
+        },
+        "price_tier_distribution": {
+          "masstige": 24,
+          "premium": 28,
+          "mass": 18,
+          "luxury": 20,
+          "collectible": 10
+        },
+        "dark_ground_pct": 34.0,
+        "avg_whitespace_pct": 53.8,
+        "avg_hero_mass_pct": 29.9,
+        "avg_type_mass_pct": 16.2
+      }
+    },
+    {
+      "industry_id": "I40",
+      "category_key": "bedding_sleep_giftbox",
+      "display_name": "床上家纺与香氛助眠礼盒",
+      "display_name_en": "Luxury Bedding & Sleep Mist Gift Boxes",
+      "legacy_bucket": "custom",
+      "mapped_system_key": "editorial_beauty",
+      "preferred_topology": "quiet_luxury_emboss",
+      "preferred_typo_lockup": "serif_contrast_editorial",
+      "preferred_hero_mechanism": "material_texture_emboss",
+      "preferred_motif": "LinenWeave",
+      "palette_a": [
+        "#EFECE6",
+        "#2C3340",
+        "#B5A188",
+        "#1A1E26"
+      ],
+      "palette_b": [
+        "#1B202E",
+        "#2E364A",
+        "#D2B888",
+        "#F3EFE8"
+      ],
+      "whitespace_range": [
+        52,
+        76
+      ],
+      "margin_pct": 10.5,
+      "type_scale": 1.618,
+      "max_tac": 260,
+      "matsuda": "i",
+      "craft_finishes": [
+        "160g棉感织纹特种纸",
+        "盲压凹静奢徽标",
+        "棉斜纹提手拉带",
+        "深午夜蓝哑金烫印"
+      ],
+      "compliance_icons": [
+        "OEKO-TEX",
+        "桑蚕丝6A",
+        "有机棉",
+        "FSC环保"
+      ],
+      "anti_patterns": [
+        "满版大花被罩摄影",
+        "廉价透明拉链PVC袋",
+        "刺眼亮紫荧光梦境",
+        "包装塌软缺乏撑骨"
+      ],
+      "match_keywords": [
+        "家纺",
+        "床品",
+        "四件套",
+        "真丝枕套",
+        "眼罩",
+        "助眠",
+        "枕头喷雾",
+        "bedding",
+        "sleep mist",
+        "Tekla",
+        "Slip",
+        "Brooklinen",
+        "Parachute"
+      ],
+      "prompt_keywords_zh": [
+        "高支棉纹特种纸",
+        "午夜蓝与燕麦亚麻",
+        "盲压凹极简字标",
+        "慢开箱仪式织带",
+        "助眠喷雾+丝绸眼罩"
+      ],
+      "prompt_keywords_en": [
+        "high-cotton weave specialty paper",
+        "midnight indigo oatmeal linen",
+        "blind debossed serif wordmark",
+        "slow-unboxing twill pull-tab",
+        "sleep mist silk mask set"
+      ],
+      "top_topology_stats": {
+        "sample_count": 100,
+        "top_topologies": {
+          "quiet_luxury_emboss": 36,
+          "editorial_bleed_type": 22,
+          "apothecary_label_grid": 14,
+          "monogram_pattern_frame": 12,
+          "swiss_poster_grid": 10,
+          "oriental_scroll_plaque": 6
+        },
+        "top_typo_lockups": {
+          "serif_contrast_editorial": 34,
+          "condensed_allcaps_tracked": 26,
+          "stacked_bilingual_block": 16,
+          "calligraphy_badge": 12,
+          "vertical_cjk_seal": 12
+        },
+        "top_hero_mechanisms": {
+          "material_texture_emboss": 34,
+          "photo_studio": 24,
+          "monogram_emblem": 16,
+          "super_typography": 14,
+          "bespoke_illustration": 12
+        },
+        "panel_continuity": {
+          "inner_lid_story": 30,
+          "wrap_band_360": 22,
+          "spine_index_code": 18,
+          "diecut_sleeve_reveal": 16,
+          "framed_back_spec": 14
+        },
+        "price_tier_distribution": {
+          "masstige": 24,
+          "mass": 18,
+          "luxury": 20,
+          "premium": 28,
+          "collectible": 10
+        },
+        "dark_ground_pct": 34.0,
+        "avg_whitespace_pct": 64.5,
+        "avg_hero_mass_pct": 23.0,
+        "avg_type_mass_pct": 12.4
+      }
+    }
+  ]
+}
